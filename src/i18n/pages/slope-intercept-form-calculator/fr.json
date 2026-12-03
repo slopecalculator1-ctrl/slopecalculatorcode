@@ -1,0 +1,477 @@
+{
+  "slug": "slope-intercept-form-calculator",
+  "title": "Calculateur de forme pente-ordonnée à l’origine (y = mx + b) – Étapes 2027",
+  "description": "Trouvez la forme pente-ordonnée à l’origine y = mx + b à partir d’une pente et d’une ordonnée, d’une pente et d’un point, de deux points ou d’une équation sous forme standard en 2027, avec les étapes.",
+  "h1": "Calculateur de forme pente-ordonnée à l’origine",
+  "lead": "Le **Calculateur de forme pente-ordonnée à l’origine** écrit n'importe quelle ligne droite sous la forme y = mx + b. Entrez une pente et une ordonnée à l'origine, une pente et un point, deux points ou une équation de forme standard, et obtenez la forme de pente à l'origine avec les ordonnées à l'origine, les étapes et un graphique.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Calculateur de forme pente-ordonnée à l’origine",
+      "modeLabel": "Mode calculatrice",
+      "modeSlopeIntercept": "Pente et ordonnée à l’origine",
+      "modeSlopePoint": "Pente et point",
+      "modeTwoPoints": "Deux points",
+      "modeConvert": "Convertir l'équation",
+      "modeYIntercept": "Trouver l’ordonnée à l’origine",
+      "slopeLabel": "Pente (m)",
+      "yInterceptLabel": "Interception Y (b)",
+      "slopeSliderLabel": "Ajuster la pente (m)",
+      "yInterceptSliderLabel": "Ajuster l'ordonnée à l'origine (b)",
+      "inputHint": "Entrez un nombre, un nombre décimal ou une fraction.",
+      "slopePointHint": "Entrez la pente et un point sur la ligne.",
+      "twoPointsHint": "Entrez les coordonnées de deux points sur la ligne.",
+      "pointALabel": "Point A",
+      "pointBLabel": "Point B",
+      "convertLabel": "Équation linéaire",
+      "convertHint": "Entrez une équation telle que y = 2x + 1, 2x + 4y = 12 ou x = 4.",
+      "yintHint": "Entrez une équation telle que y = 2x + 1 ou 2x + 4y = 12 pour trouver son ordonnée à l'origine.",
+      "calculateButton": "Calculer",
+      "resetButton": "Réinitialiser",
+      "tryExampleButton": "Essayez un exemple",
+      "resultsHeading": "Résultat",
+      "resultEmptyInitial": "Entrez une pente et une ordonnée à l’origine pour calculer la forme de l’ordonnée à l’origine.",
+      "resultLabel": "Forme pente-ordonnée à l’origine",
+      "copyButton": "Copier le résultat",
+      "graphSummary": "Graphique",
+      "zoomInButton": "Zoomer",
+      "zoomOutButton": "Zoom arrière",
+      "graphResetButton": "Réinitialiser le graphique",
+      "detailsSummary": "Résultats détaillés",
+      "detailSlope": "Pente (m)",
+      "detailYIntercept": "Interception Y (b)",
+      "detailXIntercept": "Interception X",
+      "detailStandard": "Forme standard",
+      "detailPointSlope": "Forme point-pente",
+      "detailClassification": "Classification",
+      "stepsHeading": "Solution étape par étape",
+      "stepsEmpty": "Les étapes de calcul apparaîtront ici après avoir calculé la forme d'origine de la pente.",
+      "graphTitle": "Graphique linéaire",
+      "graphDescription": "Graphique interactif montrant la ligne. Faites glisser un point pour le modifier ou utilisez les touches fléchées lorsqu'un point est mis au point.",
+      "graphAriaLabel": "Graphique de coordonnées interactif",
+      "graphEmptyText": "Entrez des valeurs pour tracer la ligne."
+    },
+    "templates": {
+      "errorDistinctPoints": "Entrez deux points distincts pour déterminer une ligne unique.",
+      "errorDegenerateAll": "Cette équation est satisfaite par chaque point, elle ne détermine donc pas une ligne droite unique.",
+      "errorDegenerateNone": "Cette équation n’a pas de solution, elle ne représente donc pas une ligne droite.",
+      "errorNoUniqueLine": "Cette équation ne représente pas une ligne droite unique.",
+      "errorEmpty": "Vérifiez les entrées ci-dessus - la forme d'origine de la pente ne peut pas encore être calculé.",
+      "graphDescEmpty": "Aucun graphique n'est encore affiché. Entrez des valeurs valides pour tracer la ligne.",
+      "graphDescLine": "Graphique de la droite {equation}. Il croise l'axe des y en (0, {yInt}) et l'axe des x en ({xInt}, 0).",
+      "graphDescLineNoXInt": "Graphique de la droite {equation}. Il croise l'axe y en (0, {yInt}).",
+      "graphDescVertical": "Graphique de la ligne verticale {equation}. Il ne peut pas être écrit comme y = mx + b.",
+      "noteNoYIntercept": "Une ligne verticale ne traverse jamais l’axe y, elle n’a donc pas d’ordonnée à l’origine.",
+      "noteVertical": "Une ligne verticale ne peut pas être écrite sous forme d’ordonnée à l’origine, car sa pente n’est pas définie.",
+      "noteHorizontal": "Ligne horizontale — la pente est 0.",
+      "noteNegative": "Pente négative — la ligne tombe de gauche à droite.",
+      "notePositive": "Pente positive — la ligne monte de gauche à droite.",
+      "classificationVertical": "Ligne verticale",
+      "classificationZero": "Pente nulle",
+      "classificationNegative": "Pente négative",
+      "classificationPositive": "Pente positive",
+      "primaryNoYIntercept": "Pas d'ordonnée à l'origine",
+      "statusNoYIntercept": "Pas d'ordonnée à l'origine : la ligne est verticale.",
+      "statusVertical": "Ligne verticale {equation}. Il n'a pas de forme d'pente-ordonnée à l’origine.",
+      "statusResult": "La forme d'pente-ordonnée à l’origine est {equation}.",
+      "statusReset": "Réinitialisation de la calculatrice. Entrez des valeurs pour calculer la forme d'origine de la pente.",
+      "copyTitle": "Calculateur de forme d'pente-ordonnée à l’origine - CalculatorSlope",
+      "copySlopeIntercept": "Forme d'pente-ordonnée à l’origine : {equation}",
+      "copyLineNoForm": "Ligne : {equation} (pas de forme d'pente-ordonnée à l’origine)",
+      "copySlope": "Pente : {slope}",
+      "copySlopeUndefined": "Pente : indéfinie",
+      "copyYIntercept": "Interception Y : {value}",
+      "copyYInterceptEmpty": "Interception Y : –",
+      "copyXIntercept": "Interception X : {value}",
+      "copyXInterceptEmpty": "Interception X : –",
+      "copyStandard": "Forme standard : {equation}",
+      "copyPointSlope": "Forme point-pente : {form}",
+      "copyPointSlopeEmpty": "Forme point-pente : —",
+      "copySuccess": "Copié dans le presse-papiers.",
+      "copyFailed": "Échec de la copie : sélectionnez les résultats manuellement.",
+      "detailSlopeUndefined": "Indéfini",
+      "detailSlopeApprox": "{slope} (≈ {decimal})",
+      "detailXInterceptEvery": "Chaque point sur la ligne",
+      "graphRunLabel": "Course : {run}",
+      "graphRiseLabel": "Montée : {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphUndefinedSlope": "Pente indéfinie",
+      "graphYIntPrefix": "y-int",
+      "graphXIntPrefix": "x-int",
+      "graphPointAriaDraggable": "Pointez {name} sur ({x}, {y}). Utilisez les touches fléchées pour le déplacer.",
+      "graphPointAriaStatic": "Pointez {name} sur ({x}, {y})",
+      "stepTitleFindXInt": "Étape {n} : Trouver l'ordonnée à l'origine x",
+      "stepXInterceptInfiniteDetail": "La ligne est y = 0, l'axe des x lui-même, donc chaque point de la ligne est une abscisse à l'origine. Il n’existe pas de valeur unique à l’origine x.",
+      "stepXInterceptInfiniteResult": "Une infinité d’abscisses à l’origine",
+      "stepXInterceptNoneDetail": "La ligne est horizontale et ne traverse jamais l’axe des x, elle n’a donc pas d’ordonnée à l’origine.",
+      "stepXInterceptNoneResult": "Pas d’abscisse à l’origine",
+      "stepXInterceptFormula": "x = −b/m",
+      "stepXInterceptSubstitution": "x = {negB} / {m} = {xInt}",
+      "stepXInterceptDetail": "L'abscisse à l'origine est où y = 0. Définissez y = 0 dans y = mx + b et résolvez x.",
+      "stepXInterceptResult": "Interception x = {xInt}",
+      "stepTitleStateResult": "Étape {n} : énoncer le résultat",
+      "stepStateResultDetail": "La forme d'origine de la pente est {equation}. La pente est {m}, donc la droite {classification}.",
+      "stepClassificationHorizontal": "horizontal",
+      "stepClassificationFalls": "tombe de gauche à droite",
+      "stepClassificationRises": "monte de gauche à droite",
+      "stepTitleIdentifySI": "Étape 1 : identifier la pente et l'ordonnée à l'origine",
+      "stepIdentifySIDetail": "La pente est m = {m} et l'ordonnée à l'origine est b = {b}. La ligne croise l'axe des y en (0, {b}).",
+      "stepIdentifySIResult": "m = {m}, b = {b}",
+      "stepTitleWriteForm": "Étape {n} : Écrivez la forme d'origine de la pente",
+      "stepWriteFormFormula": "y = mx + b",
+      "stepWriteFormDetail": "Dans y = mx + b, m est la pente et b est l'ordonnée à l'origine.",
+      "stepWriteFormResult": "y = mx + b",
+      "stepTitleSubstitute": "Étape 3 : remplacez m et b",
+      "stepSubstituteDetail": "Remplacez m par {m} et b par {b}.",
+      "stepTitleIdentifySP": "Etape 1 : Identifier la pente et le point",
+      "stepIdentifySPDetail": "La pente est m = {m} et la droite passe par {point}, donc x₁ = {x1} et y₁ = {y1}.",
+      "stepIdentifySPResult": "m = {m}, point {point}",
+      "stepTitleFindB": "Étape {n} : trouver l'ordonnée à l'origine",
+      "stepFindBFormula": "b = y₁ − mx₁",
+      "stepFindBSubstitution": "b = {y1} − {m} × {x1} = {y1} − {mx1} = {b}",
+      "stepFindBDetail": "L'ordonnée à l'origine b est la valeur de y lorsque x = 0. Remplacez le point connu par y = mx + b et résolvez b.",
+      "stepFindBResult": "b = {b}",
+      "stepTwoPointsFindBDetail": "Remplacez le premier point par y = mx + b et résolvez b.",
+      "stepIdenticalDetail": "Deux points identiques ne déterminent pas une ligne unique, il n'y a donc pas de forme d'origine de pente à écrire.",
+      "stepIdenticalResult": "Pas de ligne unique",
+      "stepVerticalDetail": "Une ligne verticale ne peut pas s’écrire y = mx + b, car sa pente n’est pas définie. La ligne est {standard}.",
+      "stepVerticalResult": "Pas de forme d'pente-ordonnée à l’origine",
+      "stepTitleCheck": "Étape 1 : Vérifiez l'équation",
+      "stepCheckDetail": "Cette équation ne représente pas une ligne droite unique, il n’y a donc aucune forme pente-ordonnée à l’origine à trouver.",
+      "stepCheckResult": "Pas de ligne unique",
+      "stepTitleIdentifyLine": "Étape 1 : Identifiez la ligne",
+      "stepIdentifyLineDetail": "L'équation décrit la ligne verticale {standard}. Une ligne verticale a une pente indéfinie.",
+      "stepIdentifyLineDetailYInt": "L'équation décrit la ligne verticale {standard}.",
+      "stepWriteFormVerticalDetail": "Une ligne verticale ne peut pas être écrite sous la forme y = mx + b, car cette forme nécessite une pente définie. La ligne est {standard}.",
+      "stepWriteFormVerticalResult": "Pas de forme d'pente-ordonnée à l’origine",
+      "stepTitleRead": "Étape 1 : lire la pente et l'ordonnée à l'origine",
+      "stepReadDetail": "L'équation est déjà sous forme d'ordonnée à l'origine, donc la pente est m = {m} et l'ordonnée à l'origine est b = {b}.",
+      "stepReadDetailPlain": "La pente est m = {m} et l'ordonnée à l'origine est b = {b}.",
+      "stepTitleIdentifyABC": "Étape 1 : identifier A, B et C",
+      "stepIdentifyABCDetail": "Sous la forme standard Ax + By = C, A = {a}, B = {b} et C = {c}.",
+      "stepIdentifyABCResult": "A = {a}, B = {b}, C = {c}",
+      "stepTitleFindSlopeB": "Étape 2 : Trouver la pente et l'ordonnée à l'origine",
+      "stepFindSlopeBFormula": "m = −A / B, b = C / B (B ≠ 0)",
+      "stepFindSlopeBSubstitution": "m = −({a}) / {b} = {m} ; b = {c} / {b} = {bVal}",
+      "stepFindSlopeBDetail": "Résolvez Ax + By = C pour y : By = −Ax + C, puis divisez par B.",
+      "stepFindSlopeBResult": "m = {m}, b = {bVal}",
+      "stepCheckYIntDetail": "Cette équation ne représente pas une ligne droite unique, il n’y a donc pas d’ordonnée à l’origine à trouver.",
+      "stepFindYIntVerticalDetail": "Une ligne verticale ne traverse jamais l’axe y, elle n’a donc pas d’ordonnée à l’origine. Son abscisse à l’origine est {xInt}.",
+      "stepFindYIntVerticalResult": "Pas d'ordonnée à l'origine",
+      "stepTitleIdentifyBC": "Étape 1 : identifier B et C",
+      "stepIdentifyBCDetail": "Sous la forme standard Ax + By = C, B = {b} et C = {c}.",
+      "stepIdentifyBCResult": "B = {b}, C = {c}",
+      "stepTitleSolveYInt": "Étape 2 : résoudre l'ordonnée à l'origine",
+      "stepSolveYIntFormula": "b = C / B (B ≠ 0)",
+      "stepSolveYIntSubstitution": "b = {c} / {b} = {bVal}",
+      "stepSolveYIntDetail": "L'ordonnée à l'origine est la valeur de y lorsque x = 0. Le réglage de x = 0 dans Ax + By = C donne By = C, donc b = C / B.",
+      "stepSolveYIntResult": "b = {bVal}",
+      "stepStateYIntDetail": "La ligne croise l'axe des y en (0, {b}).",
+      "stepStateYIntResult": "ordonnée à l'origine = {b}",
+      "stepTitleReadYInt": "Étape 1 : lire l'ordonnée à l'origine",
+      "stepReadYIntDetail": "L'équation est sous forme d'ordonnée à l'origine, donc l'ordonnée à l'origine est le terme constant : b = {b}.",
+      "stepReadYIntResult": "b = {b}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Diagramme de calcul de la forme d'pente-ordonnée à l’origine : y = 3x + 1 — pente 3, ordonnée à l'origine 1",
+          "caption": "Calculateur de forme d'pente-ordonnée à l’origine - y = 3x + 1 - pente 3, ordonnée à l'origine 1",
+          "height": 300,
+          "src": "/images/slope-intercept-form-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "La forme d'pente-ordonnée à l’origine écrit l'équation d'une ligne droite comme y = mx + b. Le nombre m est la pente : il vous indique la pente de la ligne et si elle monte ou descend de gauche à droite. Le nombre b est l'ordonnée à l'origine : la ligne traverse l'axe des y au point (0, b).",
+          "type": "p"
+        },
+        {
+          "text": "C'est la forme la plus directe pour lire une ligne de son équation. Lorsque vous voyez y = 3x + 1, vous savez immédiatement que la pente est 3 et que la ligne coupe l'axe des y en (0, 1) — aucun calcul n'est nécessaire. Chaque ligne droite, à l'exception d'une ligne verticale, peut être écrite sous forme d'ordonnée à l'origine.",
+          "type": "p"
+        }
+      ],
+      "h2": "Qu'est-ce que la forme pente-ordonnée à l’origine ?",
+      "id": "what-is-slope-intercept-form"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "y = mx + b",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Symbole",
+            "Signification"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Pente de la ligne"
+            ],
+            [
+              "<em>b</em>",
+              "Interception Y – la valeur y à l'endroit où la ligne croise l'axe y"
+            ],
+            [
+              "<em>x</em>",
+              "Coordonnée horizontale d'un point sur la ligne"
+            ],
+            [
+              "<em>y</em>",
+              "Coordonnée verticale d'un point sur la ligne"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "Lorsque la pente et un point sont connus, l'ordonnée à l'origine vient de b = y₁ − mx₁. Lorsque deux points sont connus, la pente vient d'abord de m = (y₂ − y₁) / (x₂ − x₁), puis b découle de la même formule.",
+          "type": "p"
+        },
+        {
+          "tex": "b = y_1 - mx_1",
+          "type": "formula"
+        },
+        {
+          "text": "À partir d'une équation standard Ax + By = C avec B ≠ 0, la pente et l'origine sont m = −A / B et b = C / B.",
+          "type": "p"
+        },
+        {
+          "tex": "m = -\\frac{A}{B}, \\quad b = \\frac{C}{B} \\quad (B \\neq 0)",
+          "type": "formula"
+        }
+      ],
+      "h2": "Formule de forme d'pente-ordonnée à l’origine",
+      "id": "slope-intercept-form-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "À partir d’une pente et d’une ordonnée à l’origine",
+          "type": "h3"
+        },
+        {
+          "text": "Choisissez le mode Pente et ordonnée à l’origine et saisissez m et b. La calculatrice écrit y = mx + b immédiatement. Faites glisser les curseurs pour voir la droite pivoter autour de l’ordonnée à l’origine quand m change, et monter ou descendre quand b change.",
+          "type": "p"
+        },
+        {
+          "text": "À partir d'une pente et d'un point",
+          "type": "h3"
+        },
+        {
+          "text": "Choisissez le mode Pente &amp; Point et entrez la pente et un point sur la ligne. La calculatrice trouve b = y₁ − mx₁ puis écrit l'équation.",
+          "type": "p"
+        },
+        {
+          "text": "À partir de deux points",
+          "type": "h3"
+        },
+        {
+          "text": "Choisissez le mode Deux points et entrez les deux points. La calculatrice trouve la pente à partir des deux points, puis l'ordonnée à l'origine, puis l'équation.",
+          "type": "p"
+        },
+        {
+          "text": "Convertir une équation",
+          "type": "h3"
+        },
+        {
+          "text": "Choisissez le mode Convertir l'équation et entrez une équation linéaire sous n'importe quelle forme acceptée, par exemple 2x + 4y = 12. La calculatrice le réécrit comme y = mx + b et affiche la pente et les ordonnées à l’origine.",
+          "type": "p"
+        },
+        {
+          "text": "Trouver l’ordonnée à l’origine",
+          "type": "h3"
+        },
+        {
+          "text": "Choisissez le mode Trouver l’ordonnée à l’origine et entrez une équation linéaire. La calculatrice renvoie b — la valeur de y à l'endroit où la ligne croise l'axe y — avec le fonctionnement affiché.",
+          "type": "p"
+        }
+      ],
+      "h2": "Comment utiliser le Calculateur de forme pente-ordonnée à l’origine",
+      "id": "how-to-use"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Chaque exemple ci-dessous montre le calcul complet. Sélectionnez &ldquo;Try This Sample&rdquo; pour le charger dans la calculatrice ci-dessus.",
+          "type": "p"
+        },
+        {
+          "answer": "Réponse : y = 3x + 1. L'ordonnée à l'origine est 1 et l'ordonnée à l'origine x est −1/3.",
+          "given": "Soit : la pente m = 3 et le point (2, 7).",
+          "mode": "two-points",
+          "steps": [
+            "Trouvez l'ordonnée à l'origine : b = y₁ − mx₁ = 7 − 3 × 2 = 7 − 6 = 1.",
+            "Remplacez m = 3 et b = 1 par y = mx + b.",
+            "L'abscisse à l'origine est −b / m = −1 / 3."
+          ],
+          "title": "Exemple 1 — Pente et un point",
+          "type": "example",
+          "values": {
+            "x1": "2",
+            "x2": "0",
+            "y1": "7",
+            "y2": "1"
+          }
+        },
+        {
+          "answer": "Réponse : y = −0.5x + 3. La pente est −1/2 et l'ordonnée à l'origine est 3.",
+          "given": "Étant donné : 2x + 4y = 12.",
+          "mode": "two-points",
+          "steps": [
+            "Identifiez A = 2, B = 4 et C = 12.",
+            "Trouvez la pente : m = −A / B = −2 / 4 = −1/2.",
+            "Trouvez l'ordonnée à l'origine : b = C / B = 12 / 4 = 3."
+          ],
+          "title": "Exemple 2 — Convertir une équation de forme standard",
+          "type": "example",
+          "values": {
+            "x1": "0",
+            "x2": "6",
+            "y1": "3",
+            "y2": "0"
+          }
+        },
+        {
+          "answer": "Réponse : y = −0.5x. La ligne passe par l'origine.",
+          "given": "Étant donné : pente m = −1/2 et ordonnée à l'origine b = 0.",
+          "mode": "two-points",
+          "steps": [
+            "Remplacez m = −1/2 et b = 0 par y = mx + b.",
+            "L'équation est y = −0.5x.",
+            "La ligne passe par l'origine (0, 0)."
+          ],
+          "title": "Exemple 3 — Ligne passant par l'origine",
+          "type": "example",
+          "values": {
+            "x1": "0",
+            "x2": "2",
+            "y1": "0",
+            "y2": "-1"
+          }
+        }
+      ],
+      "h2": "Exemples de Calculateur de forme pente-ordonnée à l’origine",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Lignes verticales.** Une ligne verticale a une pente indéfinie, elle ne peut donc pas être écrite sous la forme y = mx + b. Son équation est x = a, où a est la coordonnée x partagée. La calculatrice rapporte cela au lieu d'une forme d'pente-ordonnée à l’origine.",
+          "type": "p"
+        },
+        {
+          "text": "**Lignes horizontales.** Une ligne horizontale a une pente de 0, donc sa forme d'origine de pente est y = b. Il n'a pas d'abscisse à l'origine sauf si b = 0.",
+          "type": "p"
+        },
+        {
+          "text": "**Abscisses à l’origine.** Lorsque la pente n’est pas nulle, l’abscisse à l’origine est −b / m. La droite y = 0 est l’axe des x lui-même, donc chaque point sur celle-ci est une abscisse à l’origine ; une droite horizontale non nulle n’a aucune abscisse à l’origine.",
+          "type": "p"
+        },
+        {
+          "text": "**Équations dégénérées.** Une équation telle que 0x + 0y = 0 est satisfaite par chaque point, et 0x + 0y = 5 n'a ​​aucune solution. Ni l’un ni l’autre ne détermine une ligne droite unique, donc ni l’un ni l’autre n’a de forme pente-ordonnée à l’origine.",
+          "type": "p"
+        }
+      ],
+      "h2": "Cas particuliers et limitations",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "trouver la pente d’une droite à partir de deux points, d’une équation, ou de la montée et de la course.",
+              "href": "/",
+              "name": "Calculateur de pente"
+            },
+            {
+              "description": "écrire une ligne passant par un point connu avec une pente connue.",
+              "href": "/point-slope-form-calculator/",
+              "name": "Calculateur de forme point-pente"
+            },
+            {
+              "description": "trouver toutes les formes d'une ligne à partir de deux points.",
+              "href": "/line-equation-calculator/",
+              "name": "Calculateur d’équation de droite"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Calculatrices associées",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Questions fréquentes",
+    "items": [
+      {
+        "answer": "La forme de la pente à l'origine est y = mx + b, où m est la pente de la ligne et b est l'ordonnée à l'origine. La ligne croise l'axe des y en (0, b). C'est le moyen le plus direct de lire la pente et l'ordonnée à l'origine d'une équation.",
+        "question": "Quelle est la forme à l’origine de la pente d’une ligne ?"
+      },
+      {
+        "answer": "Utilisez b = y₁ − mx₁. Remplacez la pente et le point par y = mx + b et résolvez b. Par exemple, avec une pente de 3 et le point (2, 7) : b = 7 − 3 × 2 = 7 − 6 = 1, donc la droite est y = 3x + 1.",
+        "question": "Comment trouver b quand on connaît la pente et un point ?"
+      },
+      {
+        "answer": "Lorsque B n'est pas nul, la pente est m = −A / B et l'ordonnée à l'origine est b = C / B. Par exemple, 2x + 4y = 12 donne m = −2 / 4 = −1/2 et b = 12 / 4 = 3, donc la forme de la pente à l'origine est y = −0.5x + 3.",
+        "question": "Comment convertir la forme standard Ax + By = C en forme d'pente-ordonnée à l’origine ?"
+      },
+      {
+        "answer": "Une ligne verticale a une pente indéfinie, car le changement horizontal entre deux de ses points est nul et la division par zéro n'est pas définie. La forme d'pente-ordonnée à l’origine nécessite une pente définie, donc une ligne verticale est écrite sous la forme x = a, où a est la coordonnée x partagée.",
+        "question": "Pourquoi une ligne verticale ne peut-elle pas s’écrire sous la forme y = mx + b ?"
+      },
+      {
+        "answer": "Lorsque la pente n'est pas nulle, l'abscisse à l'origine est x = −b / m. Pour y = 3x + 1, l'abscisse à l'origine est −1/3. Une ligne horizontale autre que y = 0 n'a ​​pas d'abscisse à l'origine, et la ligne y = 0 a une infinité d'abscisse à l'origine car c'est l'axe des x lui-même.",
+        "question": "Quelle est l'abscisse à l'origine de y = mx + b ?"
+      },
+      {
+        "answer": "Une ligne horizontale a une pente de 0, donc sa forme d'pente-ordonnée à l’origine est y = b, où b est la hauteur de la ligne. Par exemple, la ligne passant par (0, 5) et (3, 5) est y = 5.",
+        "question": "À quoi ressemble la forme pente-ordonnée à l’origine d’une ligne horizontale ?"
+      },
+      {
+        "answer": "Si l'équation est déjà sous la forme y = mx + b, l'ordonnée à l'origine est le terme constant b. S'il est sous la forme standard Ax + By = C, l'ordonnée à l'origine est b = C / B. Vous pouvez également utiliser le mode Rechercher l'ordonnée en Y de cette calculatrice et saisir directement l'équation.",
+        "question": "Comment trouver l’ordonnée à l’origine d’une équation ?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Comment utiliser le Calculateur de forme pente-ordonnée à l’origine",
+    "steps": [
+      {
+        "name": "À partir d’une pente et d’une ordonnée à l’origine",
+        "text": "Choisissez le mode Pente et ordonnée à l’origine et entrez m et b. La calculatrice écrit y = mx + b à la fois. Faites glisser les curseurs pour voir la ligne tourner autour de l'ordonnée à l'origine lorsque m change, et se déplacer vers le haut ou vers le bas lorsque b change."
+      },
+      {
+        "name": "À partir d'une pente et d'un point",
+        "text": "Choisissez le mode Pente et point et entrez la pente et un point sur la ligne. La calculatrice trouve b = y₁ − mx₁ puis écrit l'équation."
+      },
+      {
+        "name": "À partir de deux points",
+        "text": "Choisissez le mode Deux points et entrez les deux points. La calculatrice trouve la pente à partir des deux points, puis l'ordonnée à l'origine, puis l'équation."
+      },
+      {
+        "name": "Convertir une équation",
+        "text": "Choisissez le mode Convertir l'équation et entrez une équation linéaire sous n'importe quelle forme acceptée, par exemple 2x + 4y = 12. La calculatrice le réécrit comme y = mx + b et affiche la pente et les ordonnées à l’origine."
+      },
+      {
+        "name": "Trouver l’ordonnée à l’origine",
+        "text": "Choisissez le mode Trouver l’ordonnée à l’origine et entrez une équation linéaire. La calculatrice renvoie b — la valeur de y à l'endroit où la ligne croise l'axe y — avec le fonctionnement affiché."
+      }
+    ]
+  },
+  "tryIt": "Essayer cet exemple",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Accueil"
+    },
+    {
+      "label": "Calculateur de forme pente-ordonnée à l’origine"
+    }
+  ],
+  "authorNote": "<strong>Auteur : James Smith</strong><br />\nLe contenu mathématique de cette page suit les normes éditoriales de CalculatorSlope : les formules sont vérifiées, les exemples sont tirés de la calculatrice elle-même et les cas particuliers sont indiqués clairement.\nConsultez la <a href=\"/editorial-policy/\">politique éditoriale</a> pour savoir comment les formules et les exemples sont vérifiés."
+}

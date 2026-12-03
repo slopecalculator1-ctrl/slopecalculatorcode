@@ -1,0 +1,655 @@
+{
+  "slug": "ada-ramp-calculator",
+  "title": "Calculateur de rampe ADA – Pente maximale 1:12 et paliers 2027",
+  "description": "Concevez une rampe pour fauteuil roulant conforme aux normes ADA 405 en 2027 : longueur minimale à la pente maximale de 1:12, paliers et vérification complète de conformité pour une rampe existante.",
+  "h1": "Calculateur de rampe ADA — pente maximale 1:12",
+  "lead": "Le **Calculateur de rampe ADA** conçoit une rampe pour fauteuil roulant selon les normes ADA pour les rampes (§405) : la course minimale à la pente maximale 1:12, le nombre de courses et d'paliers et un contrôle de conformité pour une rampe existante.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Calculateur de rampe ADA",
+      "modeRise": "Montée totale",
+      "modeAvailableRun": "Course disponible",
+      "modeCheck": "Vérifier une rampe",
+      "totalRiseLabel": "Montée totale (pouces)",
+      "totalRiseHint": "Entrez la hauteur totale que la rampe doit gravir, en pouces.",
+      "availableRunLabel": "Course disponible (pieds)",
+      "availableRunHint": "Entrez l'espace horizontal disponible pour la rampe, en pieds.",
+      "riseInchesLabel": "Montée (pouces)",
+      "checkRiseHint": "Entrez la montée de la rampe en pouces.",
+      "runInchesLabel": "Course (pouces)",
+      "checkRunHint": "Entrez la course de la rampe en pouces.",
+      "calculateButton": "Calculer la rampe",
+      "modeLabel": "Mode calculatrice",
+      "resetButton": "Réinitialiser",
+      "tryExampleButton": "Essayez un exemple",
+      "resultsHeading": "Résultat",
+      "copyButton": "Copier le résultat",
+      "graphSummary": "Graphique",
+      "zoomInButton": "Zoomer",
+      "zoomOutButton": "Zoom arrière",
+      "graphResetButton": "Réinitialiser le graphique",
+      "detailsSummary": "Résultats détaillés",
+      "stepsHeading": "Solution étape par étape",
+      "copyTitle": "Calculateur de rampe ADA — CalculatorSlope",
+      "resultEmptyInitial": "Entrez l'montée totale pour calculer la course minimale de la rampe ADA.",
+      "stepsEmpty": "Les étapes de calcul apparaîtront ici après avoir calculé le résultat.",
+      "graphTitle": "Graphique de pente",
+      "graphDescription": "Graphique interactif montrant la ligne passant par les deux points. Faites glisser un point pour le modifier ou utilisez les touches fléchées lorsqu'un point est mis au point.",
+      "graphAriaLabel": "Graphique de coordonnées interactif",
+      "graphUndefinedSlopeLabel": "Pente indéfinie",
+      "graphEmptyText": "Entrez deux points pour tracer la ligne."
+    },
+    "templates": {
+      "inFt": "{p0} po/pi",
+      "uphill": "montée",
+      "downhill": "descente",
+      "level": "niveau",
+      "noLine": "pas de ligne",
+      "identifyTheRiseAndThe": "Identifiez la montée et la course",
+      "riseRun": "Montée = {p0}, course = {p1} ({p2}).",
+      "noUniqueLine": "Pas de ligne unique",
+      "riseAndRunAreBoth": "La montée et la course sont toutes deux nulles, donc les deux points sont identiques et il n'existe pas de pente unique.",
+      "divideRiseByRun": "Diviser la montée par la course",
+      "mRiseRun": "m = montée / course",
+      "m0": "m = {p0} / 0",
+      "divisionByZeroIsNot": "La division par zéro n'est pas définie, donc la pente n'est pas définie. La ligne est verticale.",
+      "slopeUndefined": "Pente : indéfinie",
+      "divideRiseByRunTo": "Divisez la montée par la course pour obtenir la pente",
+      "m": "m = {p0} / {p1} = {p2}",
+      "asADecimalM": "Sous forme décimale, m ≈ {p0}.",
+      "asADecimalM2": "Sous forme décimale, m = {p0}.",
+      "slopeM": "Pente m = {p0}",
+      "convertTheSlopeToA": "Convertir la pente en pourcentage",
+      "gradeM100": "déclivité % = m × 100",
+      "grade100": "déclivité % = {p0} × 100 = {p1}",
+      "grade": "Déclivité : {p0}",
+      "convertTheSlopeToAn": "Convertir la pente en angle",
+      "θArctanM": "θ = arctan(m)",
+      "θArctan": "θ = arctan({p0}) = {p1}",
+      "theSignedAngleIsThe": "L'angle signé est {p0} ; l'inclinaison de la ligne est {p1}.",
+      "angleSigned": "Angle : {p0} (signé)",
+      "slopeM2": "Pente (m)",
+      "decimalSlope": "Pente décimale",
+      "percentGrade": "Déclivité en pourcentage",
+      "signedAngle": "Angle signé",
+      "lineInclination": "Inclinaison de la ligne",
+      "ratio1N": "Rapport (1:N)",
+      "ratioHV": "Rapport (H:V)",
+      "inchesPerFoot": "Pouces par pied",
+      "millimetresPerMetre": "Millimètres par mètre",
+      "mmM": "{p0}mm/m",
+      "undefined": "Indéfini",
+      "noLineIsDrawnRise": "Aucune ligne n'est tracée : la montée et la course sont toutes deux nulles, donc aucune ligne unique n'existe.",
+      "graphOfTheVerticalRise": "Graphique de la verticale {p0} : montée de {p1} avec course nulle. La pente n'est pas définie.",
+      "graphOfTheAsA": "Graphique du {p0} sous forme de triangle rectangle avec la montée {p1} ",
+      "andRunTheSlopeIs": "et une course de {p0}. La pente est {p1} ",
+      "gradeSignedAngle": "(Déclivité {p0}, angle signé {p1}).",
+      "riseAndRunAreBoth2": "La montée et la course sont toutes deux nulles, il n'y a donc pas de pente à calculer.",
+      "undefinedSlopeTheLineIs": "Pente non définie — la ligne est verticale. La pente n'est pas définie car le changement horizontal est nul.",
+      "zeroSlopeTheSurfaceIs": "Pente nulle : la surface est plane.",
+      "gradeSignedAngleInclination": "Nuance {p0}, {p1} (angle signé {p2}, inclinaison {p3}).",
+      "calculatorslope": "{p0} — CalculatorSlope",
+      "riseRun2": "Montée : {p0}, Course : {p1}",
+      "slope": "Pente : {p0} ({p1})",
+      "slope2": "Pente : {p0}",
+      "signedAngle2": "Angle signé : {p0}",
+      "ratio": "Rapport : {p0}",
+      "slopeRatio": "Rapport de pente",
+      "slopeLength": "Longueur de la pente",
+      "riseOverRun": "montée sur course",
+      "1Level": "1:∞ (niveau)",
+      "theSurfaceIsLevelThere": "La surface est plane : il n'y a pas d'élévation pour aucun passage, donc le rapport n'a pas de N fini.",
+      "1UnitOfRiseFor": "Unité d'montée 1 pour chaque unité de course {p0} (grade {p1}, {p2}).",
+      "percentGradeConvertedToA": "pourcentage de pente converti en pente",
+      "convertThePercentGradeTo": "Convertir la déclivité en pourcentage en pente décimale",
+      "mPercent100": "m = pourcentage / 100",
+      "m100": "m = {p0} / 100 = {p1}",
+      "decimalSlopeM": "Pente décimale m = {p0}",
+      "expressTheSlopeAsA": "Exprimer la pente sous forme de rapport",
+      "a0GradeIsLevel": "Une déclivité 0% est un niveau : il n'y a pas d'montée pour aucune course, donc le rapport n'a pas de N fini.",
+      "ratio1Level": "Rapport : 1 : ∞ (niveau)",
+      "1NWhereN1": "1:N, où N = 1 / m",
+      "n1": "N = 1 / {p0} = {p1}",
+      "ratioLevelNoRise": "Ratio : niveau (pas de montée)",
+      "gradeRatio": "Déclivité {p0} = rapport {p1} ({p2}).",
+      "a0GradeIsLevel2": "Une déclivité 0% est un niveau, il n'y a donc aucune montée pour aucune course.",
+      "a90AngleIsA": "Un angle 90° est une ligne verticale, il n’a donc pas de rapport fini. Entrez un angle sous 90°.",
+      "thatAngleHasNoDefined": "Cet angle n'a pas de pente définie. Entrez un angle entre −90° et 90°.",
+      "angleConvertedToASlope": "angle converti en pente",
+      "convertTheAngleToA": "Convertir l'angle en pente décimale",
+      "mTanΘ": "m = tan(θ)",
+      "mTan": "m = tan({p0}°) = {p1}",
+      "a0AngleIsLevel": "Un angle 0° est de niveau : il n'y a pas d'montée pour aucune course, donc le rapport n'a pas de N fini.",
+      "ratioGrade": "{p0} = rapport {p1} (grade {p2}).",
+      "a0AngleIsLevel2": "Un angle 0° est de niveau, il n'y a donc aucune montée pour aucune course.",
+      "degrees": "Degrés",
+      "decimalSlopeM2": "Pente décimale (m)",
+      "risePer100Ft": "Montée par 100 pi",
+      "ft": "{p0} pi",
+      "signedAngleInclinationDecimalSlope": "Angle signé {p0} (inclinaison {p1}), pente décimale {p2}{p3}.",
+      "ratio2": ", rapport {p0}",
+      "graphOfTheConvertedSlope": "Graphique de la pente convertie sous forme de triangle rectangle avec élévation {p0} ",
+      "overARunOf1": "sur une course de 1. La pente est {p0} ",
+      "grade2": "(Déclivité {p0}, {p1}).",
+      "slopeConversionCalculatorSlope": "Conversion de pente — CalculatorSlope",
+      "source": "Source : {p0}",
+      "degrees2": "Diplômes : {p0}",
+      "percentGrade2": "Déclivité en pourcentage : {p0}",
+      "decimalSlope2": "Pente décimale : {p0}",
+      "inchesPerFoot2": "Pouces par pied : {p0}",
+      "aZeroSlopeIsLevel": "Une pente nulle est plane : il n'y a pas d'montée pour aucun passage, donc le rapport n'a pas de N fini.",
+      "levelNoRise": "niveau (pas de montée)",
+      "a90AngleIsA2": "Un angle 90° est une ligne verticale, il n'a donc pas de pente finie à convertir. Entrez un angle sous 90°.",
+      "convertDegreesToADecimal": "Convertir les degrés en pente décimale",
+      "convertTheDecimalSlopeTo": "Convertir la pente décimale en pourcentage",
+      "convertTheDecimalSlopeTo2": "Convertir la pente décimale en angle",
+      "angle": "Angle : {p0}",
+      "aRatioOf10": "Un rapport 1:0 signifierait une montée verticale sans course. Entrez une course non nulle.",
+      "convertTheRatioToA": "Convertir le rapport en pente décimale",
+      "m1N": "m = 1/N",
+      "m1": "m = 1 / {p0} = {p1}",
+      "m2": "m = {p0}",
+      "convertInchesPerFootTo": "Convertir les pouces par pied en pente décimale",
+      "mInFt12": "m = (po/pi) / 12",
+      "m12": "m = {p0} / 12 = {p1}",
+      "grade3": "Grade",
+      "slopeGrade": "Niveau de pente",
+      "elevationChangeOverHorizontalDistance": "changement d'altitude sur une distance horizontale",
+      "gradeSignedAngleInclinationFt": "Déclivité {p0} = angle signé {p1} (inclinaison {p2}) {p3}, {p4} pieds d'élévation par 100 pieds de course.",
+      "readTheRisePer100": "Lire l'montée par unités 100 d'course",
+      "risePer100Percent": "montée par 100 = pourcentage",
+      "meansUnitsOfRisePer": "{p0} signifie unités d'montée {p1} par unités d'course 100.",
+      "risePer100FtFt": "Montée par 100 pi : {p0} pi",
+      "heightAndDistanceSlope": "Hauteur et distance de pente",
+      "heightChangeOverHorizontalDistance": "changement de hauteur sur la distance horizontale",
+      "findTheTrueSlopeLength": "Trouver la vraie longueur de la pente (hypoténuse)",
+      "lRise²Run²": "L = √(montée² + course²)",
+      "l²²": "L = √({p0}² + {p1}²) = √{p2} = {p3}",
+      "slopeLength2": "Longueur de la pente : {p0}",
+      "theHorizontalDistanceCannotBe": "La distance horizontale ne peut pas être nulle. Entrez une distance non nulle.",
+      "multiplyTheSlopeByThe": "Multipliez la pente par la distance horizontale",
+      "heightMDistance": "hauteur = m × distance",
+      "height": "height = {p0} × {p1} = {p2}",
+      "heightChange": "Changement de hauteur : {p0}",
+      "roofPitch": "Pente du toit",
+      "angle2": "Angle",
+      "rafterFactor": "Facteur de chevron",
+      "pitchGradeDecimalSlopeRafter": "Pente {p0} = déclivité {p1}, pente décimale {p2}, facteur de chevron {p3}.",
+      "convertThePitchToA": "Convertir la pente du toit en pente décimale",
+      "mX12": "m = X / 12",
+      "findTheRafterFactor": "Trouver le facteur de chevron",
+      "rafterFactor1M²": "facteur de chevron = √(1 + m²)",
+      "rafterFactor1²": "facteur de chevron = √(1 + {p0}²) = {p1}",
+      "multiplyTheHorizontalRunBy": "Multipliez la course horizontale par le facteur de chevron pour obtenir la longueur du chevron le long de la pente.",
+      "rafterFactor2": "Facteur de chevron : {p0}",
+      "graphOfTheRoofSlope": "Graphique de la pente du toit sous forme de triangle rectangle avec élévation {p0} ",
+      "overA12InchRun": "sur une course de 12 pouces (pas {p0}, {p1}).",
+      "roofPitchCalculatorSlope": "Pente du toit — CalculatorSlope",
+      "pitch": "Pente : {p0}",
+      "theHorizontalRunCannotBe": "La course horizontale ne peut pas être nulle. Entrez une course non nulle en pieds.",
+      "rafterLength": "Longueur des chevrons",
+      "forAPitchOverA": "Pour une pente {p0} sur une course horizontale de {p1} pi : montée totale {p2} pi, angle {p3}.",
+      "horizontalRun": "Course horizontale",
+      "totalRise": "Montée totale",
+      "multiplyTheRunByThe": "Multipliez la course par le facteur de chevron",
+      "rafterLengthRunRafterFactor": "longueur du chevron = course × facteur de chevron",
+      "rafterLengthFt": "longueur du chevron = {p0} × {p1} = {p2} pi",
+      "rafterLengthFt2": "Longueur du chevron : {p0} pi",
+      "findTheTotalRise": "Trouver la montée totale",
+      "totalRiseRunM": "montée totale = course × m",
+      "totalRiseFt": "élévation totale = {p0} × {p1} = {p2} pi",
+      "totalRiseFt2": "Montée totale : {p0} pi",
+      "rampSlope": "Pente de la rampe",
+      "rampLength": "Longueur de la rampe",
+      "findTheRampLengthHypotenuse": "Trouver la longueur de la rampe (hypoténuse)",
+      "l²²2": "L = √({p0}² + {p1}²) = {p2}",
+      "rampLength2": "Longueur de la rampe : {p0}",
+      "enterAPositiveTotalRise": "Entrez une montée totale positive en pouces.",
+      "minimumHorizontalRun": "Course horizontale minimale",
+      "atTheADAMaximumSlope": "À la pente maximale ADA de 1:12 (8.33%, 4.76°), un {p0} po de montée nécessite au moins {p1} po ({p2} pi) de course horizontale.",
+      "in": "{p0} po",
+      "maximumSlope": "Pente maximale",
+      "inFt2": "{p0} po ({p1} pieds)",
+      "rampSurfaceLength": "Longueur de la surface de la rampe",
+      "runsNeeded": "Courses nécessaires",
+      "intermediateLandings": "Paliers intermédiaires",
+      "totalFootprintWithLandings": "Empreinte totale avec paliers",
+      "minimumClearWidth": "Largeur libre minimale",
+      "36In": "36 po",
+      "maximumCrossSlope": "Pente transversale maximale",
+      "handrails": "Mains courantes",
+      "requiredOnBothSidesRise": "Obligatoire des deux côtés (montée au-dessus de 6 po)",
+      "notRequiredBy4058": "Non requis par §405.8 (augmente 6 ou moins)",
+      "applyTheADAMaximumSlope": "Appliquer la pente maximale ADA de 1:12",
+      "minimumRunRise12": "course minimale = montée × 12",
+      "minimumRun12In": "course minimale = {p0} × 12 = {p1} po",
+      "minimumRunInFt": "Longueur minimale : {p0} po ({p1} pi)",
+      "splitTheRiseIntoRuns": "Divisez la montée en courses d’au plus 30 po",
+      "runsCeilRise30": "courses = ceil(montée / 30)",
+      "runsCeil30": "courses = ceil({p0} / 30) = {p1}",
+      "ada4056LimitsThe": "ADA §405.6 limite l'montée de n'importe quel passage unique à 30 pouces. Chaque course après la première nécessite un palier en palier.",
+      "runIntermediateLanding": "{p0} course{p1}, {p2} palier{p3} intermédiaire{p3}",
+      "findTheRampSurfaceLength": "Trouver la longueur de la surface de la rampe",
+      "l²²In": "L = √({p0}² + {p1}²) = {p2} po",
+      "surfaceLengthIn": "Longueur de la surface : {p0} po",
+      "addTheLandingsToGet": "Ajoutez les paliers pour obtenir l'empreinte totale",
+      "footprintRunIntermediateTopBottom": "empreinte = course + (paliers intermédiaires + haut + bas) × 60 po",
+      "footprint60In": "empreinte = {p0} + {p1} × 60 = {p2} po",
+      "landingsAreAtLeast60": "Les paliers mesurent au moins 60 pouces de long (§405.7) : un en haut, un en bas et un entre les courses.",
+      "totalFootprintInFt": "Empreinte totale : {p0} po ({p1} pi)",
+      "graphOfTheADARamp": "Graphique de la rampe ADA sous forme de triangle rectangle avec une montée {p0} po ",
+      "overAMinimumRunOf": "sur une course minimale de {p0} po (pente 1:12, 8.33%, 4.76°).",
+      "adaRampCalculatorSlope": "Rampe ADA — CalculatorSlope",
+      "totalRiseIn": "Montée totale : {p0} po",
+      "minimumRunAt112": "Course minimale à 1:12 : {p0} po ({p1} pi)",
+      "runsIntermediateLandings": "Courses : {p0}, paliers intermédiaires : {p1}",
+      "totalFootprintWithLandingsIn": "Empreinte totale avec paliers : {p0} po",
+      "enterAPositiveAvailableRun": "Entrez une course disponible positive en pieds.",
+      "maximumRiseAt112": "Montée maximale à 1:12",
+      "withFtOfRunAvailable": "Avec {p0} pi de course disponibles, la montée la plus élevée qui reste égale ou inférieure à la pente maximale ADA de 1:12 est de {p1} po ({p2} pi).",
+      "availableRun": "Course disponible",
+      "ftIn": "{p0} pieds ({p1} pouces)",
+      "maximumRise": "Montée maximale",
+      "landingNeeded": "Palier nécessaire",
+      "yesRiseOver30In": "Oui - dépasser 30 nécessite un palier intermédiaire",
+      "noRiseIs30In": "Non - l'montée est de 30 ou moins",
+      "convertTheAvailableRunTo": "Convertir la course disponible en pouces",
+      "ft12In": "{p0} avec × 12 = {p1} po",
+      "theRiseAndTheRun": "La montée et la course doivent être dans la même unité avant de se diviser.",
+      "maximumRiseRun12": "montée maximale = course / 12",
+      "maximumRise12In": "montée maximale = {p0} / 12 = {p1} po",
+      "maximumRiseIn": "Montée maximale : {p0} po",
+      "checkThe30InchLimit": "Vérifiez la limite 30-pouces par course",
+      "oneRunAllowsAtMost": "une course permet au plus 30 po de montée (§405.6)",
+      "inIsOver30In": "{p0} po est supérieur à 30 po, la rampe nécessite donc au moins un palier intermédiaire.",
+      "inIsWithinThe30": "{p0} po est dans la limite 30, donc une seule course suffit.",
+      "graphOfTheSteepestADA": "Graphique de la rampe ADA la plus raide correspondant à la course disponible : montez {p0} po ",
+      "overInOfRun1": "sur {p0} po de course (pente 1:12, 8.33 %).",
+      "availableRunFt": "Course disponible : {p0} pi",
+      "maximumRiseAt1122": "Montée maximale à 1:12 : {p0} po",
+      "enterAPositiveRiseIn": "Entrez une montée positive en pouces.",
+      "enterAPositiveRunIn": "Entrez une course positive en pouces.",
+      "complianceCheck": "Contrôle de conformité",
+      "compliant": "Conforme",
+      "notCompliant": "Non conforme",
+      "thisRampSSlopeIs": "La pente de cette rampe est {p0} ({p1}), qui est égale ou inférieure au maximum ADA de 1:12 (8.33 %).",
+      "thisRampSSlopeIs2": "La pente de cette rampe est {p0} ({p1}), plus raide que le maximum ADA de 1:12 (8.33%). La course est {p2} en bref.",
+      "rise": "Montée",
+      "run": "Course",
+      "actualSlope": "Pente réelle",
+      "actualAngle": "Angle réel",
+      "adaMaximumSlope": "Pente maximale ADA",
+      "minimumRunRequired": "Course minimale requise",
+      "verdict": "Verdict",
+      "compliantWith4052Slope": "Conforme à §405.2 (pente uniquement)",
+      "notCompliantRunIsIn": "Non conforme — la course est plus courte de {p0} po",
+      "maximumRisePerRun": "Montée maximale par course",
+      "30In4056": "30 po (§405.6)",
+      "36In4055": "36 po (§405.5)",
+      "calculateTheActualSlope": "Calculer la pente réelle",
+      "m3": "m = {p0} / {p1} = {p2} ({p3})",
+      "actualSlope2": "Pente réelle : {p0}",
+      "calculateTheMinimumRunThe": "Calculer l'course minimale autorisée par l'ADA",
+      "minimumRunIn": "Course minimale : {p0} po",
+      "compareTheActualRunWith": "Comparez l'course réelle avec l'course minimale",
+      "inInSoTheSlope": "{p0} po ≥ {p1} po, donc la pente est égale ou inférieure à 1:12.",
+      "inInSoTheSlope2": "{p0} po < {p1} po, donc la pente est plus raide que 1:12 de {p2} po of course.",
+      "thisCheckCoversTheRunning": "Ce contrôle porte uniquement sur la pente longitudinale. La largeur, la pente transversale, les paliers, les mains courantes et la protection des bords doivent également être conformes à l’ADA §405 — vérifiez les normes ADA actuelles.",
+      "verdictCompliantSlopeOnly": "Verdict : conforme (pente uniquement)",
+      "verdictNotCompliant": "Verdict : non conforme",
+      "graphOfTheCheckedRamp": "Graphique de la rampe vérifiée sous forme de triangle rectangle avec une montée {p0} po ",
+      "overARunOfIn": "sur une course de {p0} po (déclivité {p1}).",
+      "adaRampComplianceCheckCalculatorSlope": "Vérification de conformité de la rampe ADA — CalculatorSlope",
+      "riseInRunIn": "Montée : {p0} po, Course : {p1} po",
+      "actualSlope3": "Pente réelle : {p0} ({p1})",
+      "verdict2": "Verdict : {p0}",
+      "compliantSlopeOnly": "Conforme (pente uniquement)",
+      "roadGrade": "Déclivité de la route",
+      "risePerMile": "Montée par mile",
+      "ftMi": "{p0} pieds/mi",
+      "findTheRisePerMile": "Trouver la montée par mile",
+      "risePerMileGrade5": "élévation par mile = pente × 5,280 pi",
+      "risePerMile5280": "montée par mile = {p0} × 5,280 = {p1} pi",
+      "risePerMileFtMi": "Montée par mile : {p0} pi/mi",
+      "graphOfTheRoadGrade": "Graphique de la pente de la route sous la forme d'un triangle rectangle avec une élévation {p0} ",
+      "overARunOf12": "sur une course de 1 (déclivité {p0}, {p1}).",
+      "theDistanceCannotBeZero": "La distance ne peut pas être nulle. Entrez une distance non nulle en pieds.",
+      "drainageGrade": "Déclivité de drainage",
+      "dropOverDistance": "chuter à distance",
+      "falling": "chute",
+      "fallPerFoot": "Chute par pied",
+      "fallPer10Ft": "Chute par 10 pi",
+      "graphOfTheDrainageFall": "Graphique de la chute de drainage sous la forme d'un triangle rectangle avec une baisse de {p0} po ",
+      "overFtGrade": "sur {p0} pi (déclivité {p1}).",
+      "dropNeeded": "Dépôt nécessaire",
+      "aGradeOverFtNeeds": "Une déclivité {p0} sur {p1} pi nécessite une baisse de {p2} po ({p3} pi).",
+      "multiplyTheSlopeByThe2": "Multipliez la pente par la distance en pieds",
+      "dropFtMDistanceFt": "chute (pieds) = m distance × (pieds)",
+      "dropFt": "chute = {p0} × {p1} = {p2} pied",
+      "dropIn": "Déposer : {p0} po",
+      "thePipeLengthCannotBe": "La longueur du tuyau ne peut pas être nulle. Entrez une longueur non nulle en pieds.",
+      "pipeSlope": "Pente du tuyau",
+      "pipeLengthAlongTheSlope": "Longueur du tuyau le long de la pente",
+      "dropOverPipeLength": "chute sur la longueur du tuyau",
+      "graphOfThePipeFall": "Graphique de la chute du tuyau sous la forme d'un triangle rectangle avec une goutte de {p0} po ",
+      "enterAPositivePipeRun": "Entrez un tronçon de tuyau positif en pieds.",
+      "totalDrop": "Baisse totale",
+      "commonGuidanceForAInch": "Les indications courantes pour un tuyau de {p0} pouces sont de {p1} po/pi (déclivité {p2}). Sur {p3} pi, cela représente une chute totale de {p4} po. Vérifiez le code de plomberie local — il s’agit d’une indication, pas d’une exigence du code.",
+      "takeTheCommonGuidanceFor": "Suivez les conseils courants pour cette taille de tuyau",
+      "inchPipeInFtIs": "Tuyau de {p0} pouces : {p1} po/pi est la chute minimale couramment utilisée.",
+      "thisIsCommonGuidanceNot": "Il s’agit d’une orientation courante, pas d’une citation de code. Les codes de plomberie varient selon la juridiction – vérifiez le code local.",
+      "multiplyTheFallPerFoot": "Multipliez la chute par pied par la course",
+      "totalDropInFtRun": "chute totale = (po/pi) × course (pi)",
+      "totalDropIn": "chute totale = {p0} × {p1} = {p2} po",
+      "totalDropIn2": "Baisse totale : {p0} po",
+      "convertTheFallToA": "Convertir la chute en pourcentage",
+      "gradeInFt12100": "pente % = (po/pi ÷ 12) × 100",
+      "grade12100": "déclivité % = ({p0} ÷ 12) × 100 = {p1}",
+      "landscapeGrade": "Déclivité paysage",
+      "feetAndInchesSlope": "Pente en pieds et en pouces",
+      "riseOverRunInInches": "montée sur course en pouces",
+      "riseTotal": "Montée (totale)",
+      "in2": "{p0} ({p1} po)",
+      "runTotal": "Course (total)",
+      "metricSlope": "Pente métrique",
+      "slopeLengthM": "Longueur de la pente (m)",
+      "riseOverRunInMetres": "montée sur course en mètres",
+      "risePer100M": "Montée par 100 m",
+      "m4": "{p0} m",
+      "fallPer10M": "Chute par 10 m",
+      "mm": "{p0} mm",
+      "graphOfTheMetricSlope": "Graphique de la pente métrique sous forme de triangle rectangle d'élévation {p0} m ",
+      "overARunOfM": "sur une course de {p0} m (déclivité {p1}).",
+      "checkTheInputsAboveThe": "Vérifiez les entrées ci-dessus – le résultat ne peut pas encore être calculé.",
+      "noGraphIsShownYet": "Aucun graphique n'est encore affiché. Entrez des valeurs valides pour dessiner la pente.",
+      "enterValuesToCalculateThe": "Entrez des valeurs pour calculer le résultat.",
+      "calculatorResetEnterValuesTo": "Réinitialisation de la calculatrice. Entrez des valeurs pour calculer le résultat.",
+      "statusResult": "{label} : {value}.",
+      "copiedToClipboard": "Copié dans le presse-papiers.",
+      "copyFailedSelectTheResults": "Échec de la copie : sélectionnez les résultats manuellement.",
+      "graphRunLabel": "Course : {run}",
+      "graphRiseLabel": "Montée : {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphPointAriaDraggable": "Pointez {point} sur ({x}, {y}). Utilisez les touches fléchées pour le déplacer.",
+      "graphPointAriaStatic": "Pointez {point} sur ({x}, {y})",
+      "graphPointValueText": "({x}, {y})",
+      "graphPointLabel": "{point} ({x}, {y})"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is",
+      "h2": "Qu'est-ce qu'une rampe ADA ?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/ada-ramp-calculator-diagram.svg",
+          "alt": "Schéma du calculateur de rampe ADA : pente maximale 1:12 – une montée de 30 po nécessite une course de 30 pi",
+          "caption": "Calculateur de rampe ADA — Pente maximale 1:12 — une montée de 30 po nécessite une course de 30 pi",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Les normes ADA pour la conception accessible, section 405, définissent les exigences relatives aux rampes sur les itinéraires accessibles. Une rampe peut avoir une pente de roulement non plus raide que 1:12 — un pouce d'élévation pour chaque pouce 12 de course, ce qui correspond à une pente 8.33 % à 4.76°. La montée d'une seule course est limitée à 30 pouces, donc les montées plus élevées nécessitent des paliers de niveau entre les courses."
+        },
+        {
+          "type": "p",
+          "text": "La même section limite la pente transversale à 1:48, nécessite une largeur libre d'au moins 36 pouces et nécessite des mains courantes des deux côtés lorsque la montée dépasse 6 pouces. Ce calculateur applique les limites de pente et de montée pour trouver la course minimale, le nombre de courses et les paliers, et vérifie une rampe existante par rapport au maximum 1:12."
+        }
+      ]
+    },
+    {
+      "id": "formula",
+      "h2": "Formules de rampe ADA",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{course minimale} = \\text{montée} \\times 12 \\quad \\text{et} \\quad \\text{courses} = \\left\\lceil \\frac{\\text{montée}}{30} \\right\\rceil"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Symbole",
+            "Signification"
+          ],
+          "rows": [
+            [
+              "<em>montée</em>",
+              "Élévation verticale totale en pouces"
+            ],
+            [
+              "<em>course minimale</em>",
+              "Course horizontale la plus courte autorisée à la pente maximale 1:12, en pouces"
+            ],
+            [
+              "<em>exécute</em>",
+              "Nombre de parcours de rampe – chaque parcours permet une élévation maximale de 30 pouces (§405.6)"
+            ],
+            [
+              "<em>1:12</em>",
+              "Pente de course maximale ADA (§405.2) : déclivité de 8.33%, 4.76°"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "L'empreinte totale ajoute les paliers : un en haut, un en bas et un entre les courses, chacun d'entre eux mesurant au moins 60 pouces de long (§405.7). Une élévation de 36 pouces nécessite 432 pouces de course et un palier intermédiaire, ce qui donne une empreinte totale de 432 + 3 × 60 = 612 pouces, ou 51 pieds."
+        }
+      ]
+    },
+    {
+      "id": "how-to",
+      "h2": "Comment utiliser le Calculateur de rampe ADA",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "De la montée totale"
+        },
+        {
+          "type": "p",
+          "text": "Choisissez le mode Montée totale et entrez la hauteur totale que la rampe doit gravir, en pouces. Le calculateur donne la course horizontale minimale à 1:12, la longueur de la surface de la rampe, le nombre de courses, les paliers intermédiaires et l’emprise totale avec paliers."
+        },
+        {
+          "type": "h3",
+          "text": "À partir de l'course disponible"
+        },
+        {
+          "type": "p",
+          "text": "Choisissez le mode Course disponible et entrez l'espace horizontal disponible, en pieds. Le calculateur indique la montée la plus élevée qui reste égale ou inférieure à 1:12, et indique si cette montée nécessite un palier intermédiaire."
+        },
+        {
+          "type": "h3",
+          "text": "Vérification d'une rampe existante"
+        },
+        {
+          "type": "p",
+          "text": "Choisissez le mode Vérifier une rampe et entrez la montée et la course de la rampe en pouces. Le calculateur donne la pente et le rapport réels, la course minimale autorisée par l'ADA et si la pente est conforme à §405.2."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Exemples de calculateur de rampe ADA",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Chaque exemple ci-dessous montre le calcul complet. Sélectionnez &ldquo;Try This Sample&rdquo; pour le charger dans la calculatrice ci-dessus."
+        },
+        {
+          "type": "example",
+          "title": "Exemple 1 — Une montée de 30 pouces",
+          "given": "Étant donné : montée totale = 30 po.",
+          "steps": [
+            "Course minimale = 30 × 12 = 360 po (30 pi).",
+            "Courses = ceil(30 / 30) = 1, donc aucun palier intermédiaire n'est nécessaire.",
+            "Longueur de la surface = √(30² + 360²) = 361.25 pouces.",
+            "Empreinte avec paliers supérieur et inférieur = 360 + 2 × 60 = 480 po (40 pi)."
+          ],
+          "answer": "Réponse : longueur minimale 30 pieds, une longueur de surface 361.25 pouces.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "360",
+            "y2": "30"
+          },
+          "mode": "rise"
+        },
+        {
+          "type": "example",
+          "title": "Exemple 2 — Une montée de 36 pouces",
+          "given": "Étant donné : montée totale = 36 po.",
+          "steps": [
+            "Course minimale = 36 × 12 = 432 po (36 pi).",
+            "Courses = ceil(36 / 30) = 2, donc un palier intermédiaire est nécessaire.",
+            "Chaque course grimpe 18 par rapport à 216 po de course.",
+            "Empreinte avec paliers = 432 + 3 × 60 = 612 po (51 pi)."
+          ],
+          "answer": "Réponse : course minimale 36 pi, ​​deux courses, un palier intermédiaire, 51 pi total.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "432",
+            "y2": "36"
+          },
+          "mode": "rise"
+        },
+        {
+          "type": "example",
+          "title": "Exemple 3 — Vérification d'une rampe existante",
+          "given": "Étant donné : montée = 9 po, course = 100 po.",
+          "steps": [
+            "Pente réelle = 9 / 100 = 0.09, qui est une pente 9%.",
+            "Ratio : 1 / 0.09 = 11.1, donc le ratio est 1:11.1.",
+            "Course minimale à 1:12 = 9 × 12 = 108 po.",
+            "La course est 100, ce qui est 8 en bref — la rampe n'est pas conforme."
+          ],
+          "answer": "Réponse : Pente 9%, non conforme — l'course est 8 en abrégé de 1:12.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "100",
+            "y2": "9"
+          },
+          "mode": "rise"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Cas particuliers et limitations",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cette page résume les normes ADA §405 à des fins de calcul. Il ne s’agit pas d’un avis juridique et il n’approuve pas une conception. Les exigences doivent être vérifiées par rapport aux normes ADA actuelles, et les codes locaux peuvent ajouter des exigences supplémentaires."
+        },
+        {
+          "type": "p",
+          "text": "Le contrôle de conformité porte uniquement sur la pente courante. La largeur, la pente transversale, les paliers, les mains courantes, la protection des bords et les surfaces doivent également répondre à §405 : une rampe qui réussit le contrôle de pente peut toujours échouer pour une autre exigence."
+        },
+        {
+          "type": "p",
+          "text": "Dans les bâtiments existants où 1:12 n’est pas possible en raison des limites d’espace, l’ADA autorise des pentes plus raides pour les montées courtes : 1:10 pour les montées jusqu’à 6 pouces et 1:8 pour les montées jusqu’à 3 pouces. Les nouvelles constructions doivent toujours respecter 1:12."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Calculatrices associées",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Calculateur de pente",
+              "href": "/",
+              "description": "trouver la pente d’une droite à partir de deux points, d’une équation, ou de la montée et de la course."
+            },
+            {
+              "name": "Calculateur de pente en pourcentage",
+              "href": "/slope-percentage-calculator/",
+              "description": "convertir une pente en pourcentage, ou un pourcentage en pente décimale."
+            },
+            {
+              "name": "Calculateur de conversion pente en degrés",
+              "href": "/slope-to-degrees-calculator/",
+              "description": "convertir une pente en angle en degrés ou un angle en pente."
+            },
+            {
+              "name": "Calculateur de pente de rampe",
+              "href": "/ramp-slope-calculator/",
+              "description": "calculez la pente, l'angle et la longueur de n'importe quelle rampe."
+            },
+            {
+              "name": "Calculateur de déclivité de pente",
+              "href": "/slope-grade-calculator/",
+              "description": "travailler directement avec la déclivité en pourcentage."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Questions fréquentes",
+    "items": [
+      {
+        "question": "Quelle est la pente maximale ADA pour une rampe pour fauteuil roulant ?",
+        "answer": "La pente de course maximale est de 1:12 — 1 pouce d'élévation pour chaque 12 pouces de course horizontale, une pente 8.33% à 4.76° (ADA §405.2). Il s’agit de la pente la plus forte autorisée pour une nouvelle construction."
+      },
+      {
+        "question": "Quelle doit être la longueur d'une rampe pour une élévation de 30 pouces ?",
+        "answer": "Chez 1:12, une élévation de 30 pouces nécessite 360 pouces (30 pieds) de course horizontale. La longueur de la surface de la rampe est √(30² + 360²) = 361.25 pouces. Un seul passage suffit, puisque 30 pouces est l'montée maximale par passage."
+      },
+      {
+        "question": "Quand les paliers sont-ils requis sur une rampe ADA ?",
+        "answer": "Un palier en palier est requis en haut et en bas de chaque rampe, tous les 30 pouces d'élévation et à chaque changement de direction. Les paliers mesurent au moins 60 pouces de long et sont aussi larges que la rampe."
+      },
+      {
+        "question": "L'ADA exige-t-elle des mains courantes sur les rampes ?",
+        "answer": "Oui, des deux côtés de toute rampe présentant une élévation supérieure à 6 pouces (§405.8). Les mains courantes mesurent de 34 à 38 pouces de hauteur et s'étendent de 12 pouces au-delà du haut et du bas de la rampe."
+      },
+      {
+        "question": "Quelle est la pente transversale maximale pour une rampe ADA ?",
+        "answer": "La pente transversale – la pente sur toute la largeur de la rampe – ne peut pas être plus raide que 1:48, qui est une pente 2.08% (§405.3)."
+      },
+      {
+        "question": "Quelle est la largeur libre minimale d’une rampe ADA ?",
+        "answer": "La largeur libre est de 36 pouces minimum, mesurée entre les mains courantes là où elles sont fournies (§405.5)."
+      },
+      {
+        "question": "Les pentes plus raides sont-elles autorisées en vertu de l'ADA ?",
+        "answer": "Uniquement dans les bâtiments existants où une pente 1:12 n'est pas possible en raison des limites d'espace : 1:10 pour les élévations jusqu'à 6 pouces et 1:8 pour les élévations jusqu'à 3 pouces. Les nouvelles constructions doivent toujours respecter 1:12."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Comment utiliser le Calculateur de rampe ADA",
+    "steps": [
+      {
+        "name": "De la montée totale",
+        "text": "Choisissez le mode Montée totale et entrez la hauteur totale que la rampe doit gravir, en pouces. Le calculateur donne la course horizontale minimale à 1:12, la longueur de la surface de la rampe, le nombre de courses, les paliers intermédiaires et l’emprise totale avec paliers."
+      },
+      {
+        "name": "À partir de l'course disponible",
+        "text": "Choisissez le mode Course disponible et entrez l'espace horizontal disponible, en pieds. Le calculateur indique la montée la plus élevée qui reste égale ou inférieure à 1:12, et indique si cette montée nécessite un palier intermédiaire."
+      },
+      {
+        "name": "Vérification d'une rampe existante",
+        "text": "Choisissez le mode Vérifier une rampe et entrez la montée et la course de la rampe en pouces. Le calculateur donne la pente et le rapport réels, la course minimale autorisée par l'ADA et si la pente est conforme à §405.2."
+      }
+    ]
+  },
+  "tryIt": "Essayer cet exemple",
+  "breadcrumbs": [
+    {
+      "label": "Accueil",
+      "href": "/"
+    },
+    {
+      "label": "Calculateur de rampe ADA"
+    }
+  ],
+  "authorNote": "<strong>Auteur : James Smith</strong><br />\nLe contenu mathématique de cette page suit les <a href=\"/editorial-policy/\">normes éditoriales</a> de CalculatorSlope : les formules sont vérifiées, les exemples sont tirés de la calculatrice elle-même et les cas particuliers sont indiqués clairement.",
+  "webAppName": "Calculateur de rampe ADA"
+}

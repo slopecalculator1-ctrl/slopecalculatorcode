@@ -1,0 +1,366 @@
+{
+  "slug": "golf-slope-calculator",
+  "title": "Calcolatore di pendenza da golf – Differenziale di handicap 2027",
+  "description": "Calcola il differenziale di handicap e l’handicap di campo dallo slope rating USGA nel 2027. Inserisci il punteggio, il course rating e lo slope rating da 55 a 155.",
+  "h1": "Calcolatore di pendenza da golf",
+  "lead": "Il **Calcolatore di pendenza per il golf** calcola il differenziale del tuo handicap di golf e l'handicap del campo dallo slope rating USGA.",
+  "introBlocks": [
+    {
+      "type": "lead",
+      "text": "Innanzitutto, una distinzione importante: lo **slope rating** del golf è un **concetto diverso** dalla pendenza geometrica di una retta. Uno slope rating (55–155) è una valutazione di difficoltà per un campo da golf — quanto è più difficile per un giocatore bogey rispetto a un giocatore scratch. Non è il dislivello sulla distanza e non si misura in gradi o percentuali."
+    }
+  ],
+  "calculator": {
+    "ui": {
+      "graphGaugeTitle": "Scala di slope rating",
+      "graphGaugeDescription": "Scala orizzontale dal grado di pendenza 55 (molto facile) a 155 (molto difficile). La classificazione standard 113 è contrassegnata. Trascina il contrassegno o utilizza i tasti freccia per modificare lo slope rating.",
+      "graphGaugeAriaLabel": "Scala di slope rating da 55 a 155",
+      "graphGaugeStandardLabel": "113: standard",
+      "graphGaugeBandEasier": "Più facile",
+      "graphGaugeBandAverage": "Media",
+      "graphGaugeBandHarder": "Più forte",
+      "graphGaugeEmptyText": "Inserisci uno slope rating da 55 a 155.",
+      "graphGaugeVeryEasy": "Molto facile",
+      "graphGaugeBelowAverage": "Sotto la media",
+      "graphGaugeAverage": "Media",
+      "graphGaugeAboveAverage": "Sopra la media",
+      "graphGaugeVeryDifficult": "Molto difficile",
+      "calculatorHeading": "Calcolatore di pendenza per il golf",
+      "modeLabel": "Modalità calcolatrice",
+      "modeDifferential": "Differenziale di handicap",
+      "modeCourseHandicap": "Handicap del corso",
+      "hintDifferential": "Inserisci il tuo punteggio lordo corretto per il round, il course rating e lo slope rating del percorso (55–155).",
+      "scoreLabel": "Punteggio lordo corretto",
+      "ratingLabel": "Course rating",
+      "slopeLabel": "Slope rating (55–155)",
+      "inputHint": "Inserisci un numero o un decimale. La slope rating deve essere compresa tra 55 e 155.",
+      "hintCourseHandicap": "Inserisci il tuo indice di handicap, il coefficiente di pendenza, il rating del corso e il par del percorso per trovare il tuo handicap del percorso.",
+      "handicapIndexLabel": "Indice di handicap",
+      "parLabel": "Par",
+      "calculateButton": "Calcolare",
+      "resetButton": "Reset",
+      "tryExampleButton": "Prova un esempio",
+      "resultsHeading": "Risultato",
+      "resultEmptyInitial": "Inserisci il tuo punteggio, course rating e slope rating.",
+      "resultLabel": "Differenziale di handicap",
+      "copyButton": "Copia risultato",
+      "detailsSummary": "Risultati dettagliati",
+      "stepsHeading": "Soluzione passo dopo passo",
+      "stepsEmpty": "I passaggi del calcolo verranno visualizzati qui dopo il calcolo."
+    },
+    "templates": {
+      "enterASlopeRatingFrom": "Inserisci uno slope rating da 55 a 155.",
+      "enterAnAdjustedGrossScore": "Inserisci un punteggio lordo rettificato maggiore di zero.",
+      "step1SubtractTheCourse": "Passaggio 1: sottrai la course rating dal punteggio",
+      "scoreCourseRating": "Punteggio − Course rating",
+      "theCourseRatingIsThe": "Il punteggio del campo è il punteggio che ci si aspetta che un giocatore di golf scratch ottenga sul campo. La differenza mostra quanto il round fosse al di sopra o al di sotto di tale standard.",
+      "scoreCourseRating2": "Punteggio − Course rating = {p0}",
+      "step2MultiplyBy113": "Passaggio 2: moltiplicare per 113",
+      "scoreCourseRating113": "(Punteggio − Course rating) × 113",
+      "113IsTheSlopeRating": "113 è il grado di pendenza di un percorso di difficoltà standard. Moltiplicando per 113 si normalizza la differenza in modo da poter confrontare i round su percorsi di diversa difficoltà.",
+      "step3DivideByThe": "Passaggio 3: dividere per la pendenza",
+      "differentialScoreCourseRating113": "Differenziale = (Punteggio − Course rating) × 113 / Slope rating",
+      "dividingByTheCourseS": "Dividendo per la pendenza del campo di {p0} si aggiusta la difficoltà del campo per un giocatore di golf bogey rispetto a un giocatore di golf scratch.",
+      "differential": "Differenziale = {p0}",
+      "step4RoundToOne": "Passaggio 4: arrotondamento alla prima cifra decimale",
+      "handicapDifferentialsAreRoundedTo": "I differenziali di handicap vengono arrotondati al decimo più vicino, come fa l'USGA quando li registra.",
+      "handicapDifferential": "Differenziale handicap = {p0}",
+      "unroundedValueFromAScore": "Valore non arrotondato: {p0} — da un punteggio di {p1}, un course rating di {p2} e uno Slope Rating di {p3}.",
+      "adjustedGrossScore": "Punteggio lordo corretto",
+      "courseRating": "Course rating",
+      "slopeRating": "Slope rating",
+      "handicapDifferential2": "Differenziale di handicap",
+      "unroundedDifferential": "Differenziale non arrotondato",
+      "step1ScaleTheHandicap": "Passaggio 1: scalare l'indice di handicap in base al grado di pendenza",
+      "handicapIndexSlopeRating113": "Indice di handicap × (Slope rating / 113)",
+      "113IsTheSlopeRating2": "113 è il grado di pendenza di un percorso di difficoltà standard. Una pendenza superiore a 113 aumenta l'handicap del percorso; sotto 113 lo abbassa.",
+      "step2AddTheDifference": "Passaggio 2: aggiungere la differenza tra course rating e par",
+      "courseHandicapHandicapIndexSlope": "Handicap del percorso = Indice di handicap × (Slope rating / 113) + (Classificazione del percorso − Par)",
+      "theCourseRatingMinusPar": "La valutazione del campo meno il par si adatta ai campi che sono più difficili o più facili del par per un giocatore di golf scratch.",
+      "courseHandicap": "Handicap del percorso = {p0}",
+      "step3RoundToThe": "Passaggio 3: arrotondare al numero intero più vicino",
+      "courseHandicapsAreWholeNumbers": "Gli handicap del percorso sono numeri interi, quindi il risultato viene arrotondato all'intero più vicino.",
+      "unroundedValueFromAHandicap": "Valore non arrotondato: {p0} — da un indice di handicap di {p1}, uno Slope Rating di {p2}, un Course Rating di {p3} e un par di {p4}.",
+      "handicapIndex": "Indice di handicap",
+      "par": "Par",
+      "courseRatingPar": "Course rating − Par",
+      "courseHandicapUnrounded": "Handicap del percorso (non arrotondato)",
+      "courseHandicap2": "Handicap del percorso",
+      "checkTheInputsAboveThe": "Controlla gli input sopra: il risultato non può ancora essere calcolato.",
+      "noGaugeIsShownYet": "Nessun indicatore è ancora mostrato. Inserisci una valutazione di pendenza valida da 55 a 155.",
+      "lowerIsBetterADifferential": "Più basso è meglio: un differenziale vicino a 0 significa che il round era vicino al punteggio che ci si aspetta che un giocatore di golf scratch otterrà.",
+      "yourCourseHandicapIsThe": "Il tuo handicap sul percorso è il numero di colpi che ricevi su questo percorso.",
+      "slopeRatingScaleFrom55": "Scala di slope rating da 55 a 155. Il segnale è a {p0} ({p1}). La valutazione standard 113 è contrassegnata da una linea tratteggiata. Trascina il contrassegno o utilizza i tasti freccia per modificare lo slope rating.",
+      "handicapDifferentialIs": "Il differenziale di handicap è {p0}.",
+      "courseHandicapIs": "L'handicap del percorso è {p0}.",
+      "enterYourScoreCourseRating": "Inserisci il tuo punteggio, course rating e slope rating.",
+      "calculatorResetEnterValuesTo": "Reimpostazione della calcolatrice. Immettere i valori da calcolare.",
+      "golfSlopeCalculatorCalculatorSlope": "Calcolatore di pendenza per il golf — CalculatorSlope",
+      "handicapDifferential3": "Differenziale handicap: {p0}",
+      "courseHandicap3": "Handicap del percorso: {p0}",
+      "copiedToClipboard": "Copiato negli appunti.",
+      "copyFailedSelectTheResults": "Copia non riuscita: seleziona i risultati manualmente.",
+      "graphGaugeMarkerAria": "Slope rating {value}, {label}. Utilizzare i tasti freccia per modificarlo.",
+      "graphGaugeMarkerValueText": "{value}, {label}"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-golf-slope",
+      "h2": "Che cos'è lo slope rating del golf?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/golf-slope-calculator-diagram.svg",
+          "alt": "Diagramma del Calcolatore di pendenza per il golf: differenziale handicap 11.3 — (85 − 72) × 113 / 130",
+          "caption": "Calcolatore di pendenza per il golf — differenziale handicap 11.3 — (85 − 72) × 113 / 130",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Un punteggio di pendenza del golf misura la difficoltà relativa di un campo per un giocatore di golf bogey (un giocatore con un handicap intorno a 20) rispetto a un giocatore di golf scratch (un giocatore con un handicap di 0). L'USGA valuta ogni percorso da 55 (il minimo) a 155, con 113 come standard per un percorso di difficoltà media. Un punteggio di pendenza più elevato significa che il campo punisce maggiormente i giocatori con handicap più elevato: gli ostacoli, la lunghezza e i pericoli costano a un giocatore di golf bogey più colpi di quanto costano a un giocatore di golf scratch."
+        },
+        {
+          "type": "p",
+          "text": "Lo Slope Rating viene utilizzato in due formule del World Handicap System. Il differenziale di handicap regola il punteggio di un singolo round in base alla difficoltà del percorso su cui è stato girato, in modo da poter confrontare round su percorsi diversi. L'handicap del percorso converte il tuo indice di handicap nel numero di colpi che ricevi su un percorso specifico."
+        }
+      ]
+    },
+    {
+      "id": "golf-slope-formula",
+      "h2": "USGA Formule di slope rating",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "La differenza di handicap per un round è:"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Differenziale} = \\frac{(\\text{Punteggio lordo corretto} - \\text{Course rating}) \\times 113}{\\text{Slope rating}}"
+        },
+        {
+          "type": "p",
+          "text": "L'handicap di un corso è:"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Handicap del percorso} = \\text{Indice di handicap} \\times \\frac{\\text{Slope rating}}{113} + (\\text{Course rating} - \\text{Par})"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Simbolo",
+            "Senso"
+          ],
+          "rows": [
+            [
+              "<em>Punteggio lordo corretto</em>",
+              "Il tuo punteggio per il round, dopo l'equa regolazione del controllo della distanza per buche molto alte"
+            ],
+            [
+              "<em>Course rating</em>",
+              "Il punteggio che ci si aspetta che un giocatore di golf scratch ottenga sul campo (di solito intorno a 68–74)"
+            ],
+            [
+              "<em>Slope rating</em>",
+              "Difficoltà del campo per un giocatore di golf bogey rispetto a un giocatore di golf scratch, da 55 a 155 (113 standard)"
+            ],
+            [
+              "<em>Indice di handicap</em>",
+              "Il tuo numero di handicap portatile, basato sui tuoi migliori differenziali"
+            ],
+            [
+              "<em>Par</em>",
+              "Il par del percorso (normalmente 70–72)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "I differenziali vengono arrotondati alla prima cifra decimale e gli handicap del campo vengono arrotondati al numero intero più vicino."
+        }
+      ]
+    },
+    {
+      "id": "slope-rating-table",
+      "h2": "Spiegazione del rating di pendenza USGA",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Slope rating",
+            "Difficoltà",
+            "Descrizione"
+          ],
+          "rows": [
+            [
+              "55 (minimo)",
+              "Molto facile",
+              "Corso executive piatto, rischi minimi"
+            ],
+            [
+              "90–100",
+              "Sotto la media",
+              "Corso comunale indulgente"
+            ],
+            [
+              "113",
+              "Media",
+              "Standard USGA (percorso neutro)"
+            ],
+            [
+              "120–135",
+              "Sopra la media",
+              "Corso di club impegnativo"
+            ],
+            [
+              "140–155",
+              "Molto difficile",
+              "Percorso di campionato/torneo"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "h2": "Come utilizzare il Calcolatore di pendenza per il golf",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Differenziale di handicap"
+        },
+        {
+          "type": "p",
+          "text": "Inserisci il tuo punteggio lordo corretto per il round, il course rating e lo slope rating. Il calcolatore restituisce il differenziale di handicap per quel round, arrotondato a una cifra decimale. Il tuo indice di handicap si basa sul miglior 8 dei tuoi differenziali 20 più recenti."
+        },
+        {
+          "type": "h3",
+          "text": "Handicap del percorso"
+        },
+        {
+          "type": "p",
+          "text": "Inserisci il tuo indice di handicap e lo slope rating, il course rating e il par del percorso. La calcolatrice restituisce il tuo handicap del percorso — il numero di colpi che ricevi su quel percorso, arrotondato al numero intero più vicino."
+        },
+        {
+          "type": "h3",
+          "text": "Scala di slope rating"
+        },
+        {
+          "type": "p",
+          "text": "L’indicatore mostra dove si colloca lo slope rating del percorso sulla scala 55–155, con lo standard 113 segnato. Trascina l’indicatore, o usa i tasti freccia quando è selezionato, per modificare lo slope rating e vedere il risultato aggiornarsi."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Esempi di calcolatori della pendenza del golf",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ciascun esempio riportato di seguito mostra il calcolo completo. Seleziona &ldquo;Tprova questo esempio&rdquo; per caricarlo nella calcolatrice sopra."
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"example-list\">\n<article class=\"example-card\">\n<h3>Esempio 1 — Differenziale di handicap</h3>\n<p class=\"example-given\">\nDati: punteggio lordo corretto 85, course rating 72.0,\nslope rating 130.\n</p>\n<ol>\n<li>\nSottrai la course rating: 85 − 72.0 = 13.\n</li>\n<li>\nMoltiplicare per 113: 13 × 113 = 1469.\n</li>\n<li>\nDividere per la pendenza: 1469 / 130 = 11.3.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nRisposta: differenziale di handicap 11.3. Il round è stato giocato\ncirca 11 tratti sopra lo standard zero, regolati\nper la difficoltà del percorso.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-golf\ndata-mode=\"differential\"\ndata-score=\"85\"\ndata-rating=\"72.0\"\ndata-slope=\"130\"\n>\nProva questo esempio\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Esempio 2 — Handicap del campo</h3>\n<p class=\"example-given\">\nDati: indice handicap 18.2, pendenza rating 130, percorso\nvalutazione 72.0, par 72.\n</p>\n<ol>\n<li>\nScala l'indice: 18.2 × (130 / 113) ≈ 20.94.\n</li>\n<li>\nAggiungi la course rating meno il par: 72.0 − 72 = 0.\n</li>\n<li>\nArrotondare al numero intero più vicino: 21.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nRisposta: handicap di percorso 21. In questo corso, un giocatore\ncon un indice 18.2 riceve colpi 21.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-golf\ndata-mode=\"course-handicap\"\ndata-hi=\"18.2\"\ndata-slope=\"130\"\ndata-rating=\"72.0\"\ndata-par=\"72\"\n>\nProva questo esempio\n</button>\n</article>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Casi particolari e limitazioni",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Intervallo di slope rating.** Le valutazioni della pendenza vanno da 55 a 155. Un valore esterno a tale intervallo non è un valore di pendenza USGA valido e la calcolatrice non lo accetterà."
+        },
+        {
+          "type": "p",
+          "text": "**Punteggi inferiori alla course rating.** Un punteggio inferiore alla course rating dà un differenziale negativo. Questo è un buon round: il giocatore ha battuto lo standard scratch."
+        },
+        {
+          "type": "p",
+          "text": "**Punteggio lordo corretto.** Il punteggio inserito deve essere il punteggio lordo corretto, con l'equa regolazione del controllo del colpo applicata alle buche molto alte. Un punteggio non corretto dà un differenziale troppo alto."
+        },
+        {
+          "type": "p",
+          "text": "**L'indice di handicap non viene calcolato qui.** Il tuo indice di handicap si basa sul miglior 8 dei tuoi differenziali 20 più recenti, con ulteriori aggiustamenti secondo il World Handicap System. Questo calcolatore calcola solo i differenziali singoli e gli handicap del percorso."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Calcolatori correlati",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Calcolatore di pendenza",
+              "href": "/",
+              "description": "la pendenza geometrica di una linea: un concetto diverso dal rating della pendenza del golf."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Domande frequenti",
+    "items": [
+      {
+        "question": "Cosa significa lo slope rating nel golf?",
+        "answer": "Lo Slope Rating (55–155) misura quanto è più difficile un percorso per un giocatore di golf bogey rispetto a un giocatore di golf scratch. Una pendenza più alta significa che il campo penalizza in modo sproporzionato i giocatori con handicap più alto. Lo standard è 113. Viene utilizzato per convertire il tuo indice di handicap in un handicap di percorso per un percorso specifico. È un grado di difficoltà, non la pendenza geometrica del terreno."
+      },
+      {
+        "question": "Qual è la differenza tra il course rating e lo slope rating?",
+        "answer": "Il Course Rating è il punteggio che ci si aspetta che un giocatore di golf scratch ottenga (di solito intorno a 68–74). Lo Slope Rating (55–155) misura la difficoltà relativa dei golfisti bogey rispetto ai golfisti scratch. Un campo con classificazione 72.5 e pendenza 135 è più difficile per gli handicappati alti rispetto a uno con classificazione 72.5 e pendenza 110, anche se un giocatore di golf scratch otterrebbe un punteggio simile su entrambi."
+      },
+      {
+        "question": "Che cos'è un differenziale di handicap?",
+        "answer": "Un differenziale di handicap misura quanto bene hai giocato in un singolo round, adeguato alla difficoltà del campo. È (punteggio lordo corretto − course rating) × 113 / pendenza rating. Il tuo indice di handicap si basa sul miglior 8 dei tuoi differenziali 20 più recenti. Differenziali più bassi sono migliori."
+      },
+      {
+        "question": "Qual è un buon indice di pendenza?",
+        "answer": "Non esiste uno slope rating buona o cattiva: descrive il percorso, non il giocatore. Una valutazione vicino a 113 è nella media. Sotto 100 è indulgente, 120–135 è impegnativo e 140–155 è molto difficile. Il tuo handicap sul percorso aumenta sui percorsi con pendenza più elevata perché ci si aspetta che il percorso sia più difficile per te."
+      },
+      {
+        "question": "Perché 113 è lo slope rating standard?",
+        "answer": "113 è lo Slope Rating che USGA assegna ad un percorso di difficoltà standard, ed è il punto di riferimento nelle formule di handicap. Un campo classificato 113 gioca esattamente come suggerisce il suo punteggio sia per i golfisti scratch che per quelli bogey, quindi 113 annulla la formula differenziale per tale campo."
+      },
+      {
+        "question": "In cosa differisce un handicap di percorso da un indice di handicap?",
+        "answer": "Il tuo indice di handicap è un numero portatile che viaggia con te da un corso all'altro. Il tuo handicap sul percorso è il numero di colpi che ricevi su un percorso specifico, calcolato dal tuo indice e dallo Slope Rating, dal Course Rating e dal par di quel percorso. Lo stesso indice dà un handicap di percorso diverso su percorsi diversi."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Come utilizzare il Calcolatore di pendenza per il golf",
+    "steps": [
+      {
+        "name": "Differenziale di handicap",
+        "text": "Inserisci il tuo punteggio lordo corretto per il round, il course rating e lo slope rating. Il calcolatore restituisce il differenziale di handicap per quel round, arrotondato a una cifra decimale. Il tuo indice di handicap si basa sul miglior 8 dei tuoi differenziali 20 più recenti."
+      },
+      {
+        "name": "Handicap del percorso",
+        "text": "Inserisci il tuo indice di handicap e lo slope rating, il course rating e il par del percorso. La calcolatrice restituisce il tuo handicap del percorso — il numero di colpi che ricevi su quel percorso, arrotondato al numero intero più vicino."
+      },
+      {
+        "name": "Scala di slope rating",
+        "text": "L’indicatore mostra dove si colloca lo slope rating del percorso sulla scala 55–155, con lo standard 113 segnato. Trascina l’indicatore, o usa i tasti freccia quando è selezionato, per modificare lo slope rating e vedere il risultato aggiornarsi."
+      }
+    ]
+  },
+  "tryIt": "Prova questo esempio",
+  "breadcrumbs": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Calcolatore di pendenza da golf"
+    }
+  ],
+  "authorNote": "<strong>Autore: James Smith</strong><br />\nI contenuti matematici di questa pagina seguono gli <a href=\"/editorial-policy/\">standard editoriali</a> di CalculatorSlope: le formule sono verificate, gli esempi sono ricavati dalla calcolatrice stessa e i casi particolari sono indicati chiaramente."
+}

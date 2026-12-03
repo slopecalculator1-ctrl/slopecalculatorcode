@@ -1,0 +1,375 @@
+{
+  "slug": "linear-regression-calculator",
+  "title": "Calculateur de régression linéaire – Droite d’ajustement et R² 2027",
+  "description": "Calculez la droite d’ajustement des moindres carrés passant par vos points de données en 2027. Obtenez la pente, l’ordonnée à l’origine, R², la corrélation, l’erreur type, les résidus et le graphique.",
+  "h1": "Calculateur de régression linéaire",
+  "lead": "Le **Calculateur de régression linéaire** trouve la droite la mieux ajustée aux moindres carrés à travers un ensemble de points de données. Entrez vos points dans le tableau pour obtenir la pente, l'ordonnée à l'origine, R², la corrélation, l'erreur type et un nuage de points interactif avec les résidus affichés.",
+  "introBlocks": [
+    {
+      "type": "lead",
+      "text": "Une droite de régression est le **meilleur ajustement**, et non une droite exacte passant par deux points. Lorsque vos points ne se trouvent pas tous sur une seule ligne droite, aucune ligne ne passe par chaque point – la ligne de régression est la ligne qui se rapproche le plus de tous à la fois."
+    }
+  ],
+  "calculator": {
+    "ui": {
+      "graphBestFitLabel": "Ligne la mieux adaptée",
+      "graphEmptyText": "Entrez au moins deux points pour dessiner le nuage de points.",
+      "calculatorHeading": "Calculateur de régression linéaire",
+      "tableHint": "Entrez les paires de coordonnées dans le tableau. La calculatrice ajuste la ligne la mieux ajustée des moindres carrés à chacun d’eux.",
+      "tablePointHeader": "Indiquer",
+      "tableXHeader": "X",
+      "tableYHeader": "Oui",
+      "tableRemoveHeader": "Supprimer la ligne",
+      "addRowButton": "Ajouter une ligne",
+      "inputHint": "Entrez un nombre, un nombre décimal ou une fraction. Au moins deux points sont nécessaires et les valeurs x ne peuvent pas toutes être égales.",
+      "calculateButton": "Calculer la régression",
+      "resetButton": "Réinitialiser",
+      "tryExampleButton": "Essayez un exemple",
+      "resultsHeading": "Résultat",
+      "resultEmptyInitial": "Entrez au moins deux points pour calculer la droite de régression.",
+      "copyButton": "Copier le résultat",
+      "graphSummary": "Graphique",
+      "detailsSummary": "Résultats détaillés",
+      "detailSlope": "Pente (exacte)",
+      "detailIntercept": "Interception Y (exacte)",
+      "detailEquation": "Équation de régression",
+      "detailRSquared": "R²",
+      "detailCorrelation": "Corrélation (r)",
+      "detailStdError": "Erreur type",
+      "detailPointsUsed": "Points utilisés",
+      "residualsHeading": "Valeurs prédites et résidus",
+      "residualsPredictedHeader": "Prédit ŷ",
+      "residualsResidualHeader": "Résiduel (y − ŷ)",
+      "stepsHeading": "Solution étape par étape",
+      "stepsEmpty": "Les étapes de calcul apparaîtront ici après avoir calculé la droite de régression."
+    },
+    "templates": {
+      "theRegressionCannotBeCalculated": "La régression ne peut pas être calculée.",
+      "step1CountThePoints": "Étape 1 : Compter les points et additionner les sommes",
+      "thereArePointsTheSums": "Il y a des points {p0}. Les sommes nécessaires pour les moindres carrés sont Σx = {p1}, Σy = {p2}, Σxy = {p3} et Σx² = {p4}.",
+      "nΣxΣyΣxyΣx²": "N = {p0}, Σx = {p1}, Σy = {p2}, Σxy = {p3}, Σx² = {p4}",
+      "step2WriteTheLeast": "Étape 2 : Écrivez la formule de la pente des moindres carrés",
+      "mNΣxyΣxΣyNΣx²Σx": "m = (NΣxy − ΣxΣy) / (NΣx² − (Σx)²)",
+      "theLeastSquaresSlopeIs": "La pente des moindres carrés est la valeur qui rend la somme des carrés des distances verticales entre les points et la ligne aussi petite que possible.",
+      "step3SubstituteTheSums": "Étape 3 : substituer les sommes",
+      "m²": "m = ({p0} × {p1} − {p2} × {p3}) / ({p4} × {p5} − ({p6})²)",
+      "replaceNΣxΣyΣxy": "Remplacez N, Σx, Σy, Σxy et Σx² par leurs valeurs.",
+      "m": "m = {p0}",
+      "step4FindTheIntercept": "Étape 4 : trouver l'intersection via le point moyen",
+      "bȲMX": "b = ȳ − m·x̄",
+      "b": "b = {p0} − {p1} × {p2}",
+      "theBestFitLineAlways": "La droite la mieux ajustée passe toujours par le point moyen (x̄, ȳ) = ({p0}, {p1}).",
+      "b2": "b = {p0}",
+      "step5WriteTheRegression": "Étape 5 : Écrire l'équation de régression",
+      "substituteTheSlopeAndIntercept": "Remplacez la pente et l’ordonnée à l’origine par y = mx + b.",
+      "step6MeasureTheFit": "Étape 6 : mesurez l'ajustement avec R²",
+      "r²1SSresSStot": "R² = 1 − SSres / SStot",
+      "allYValuesAreEqual": "Toutes les valeurs y sont égales, il n’y a donc aucune variation de y que la ligne puisse expliquer. R² n'est pas défini ici, pas 0 ou 1.",
+      "r²MeansAboutOfThe": "R² = {p0} signifie qu'environ {p1} % de la variation de y est expliquée par la ligne. La variation restante concerne les résidus.",
+      "r²IsUndefinedAllY": "R² n'est pas défini (toutes les valeurs y sont égales).",
+      "r²": "R² = {p0}",
+      "scatterPlotWithBestFit": "Nuage de points avec la ligne la mieux ajustée",
+      "scatterPlotOfTheData": "Nuage de points des points de données avec la ligne de meilleur ajustement des moindres carrés et des segments résiduels en pointillés. Faites glisser un point pour le modifier ou utilisez les touches fléchées lorsqu'un point est mis au point.",
+      "row": "Ligne {p0} : {p1}",
+      "checkTheInputsAboveThe": "Vérifiez les entrées ci-dessus - la régression ne peut pas encore être calculée.",
+      "noScatterPlotIsShown": "Aucun nuage de points n'est encore affiché. Entrez des valeurs valides pour dessiner les points.",
+      "r²IsUndefinedHereAll": "R² n'est pas défini ici (toutes les valeurs y sont égales).",
+      "r²AboutOfTheVariation": "R² = {p0} — environ {p1} % de la variation de y est expliquée par la ligne.",
+      "strongLinearFitThePoints": "Ajustement linéaire fort : les points se situent près de la ligne la mieux ajustée.",
+      "moderateLinearFitThePoints": "Ajustement linéaire modéré : les points suivent une ligne, avec une dispersion notable.",
+      "weakLinearFitAStraight": "Ajustement linéaire faible – une ligne droite n’explique qu’une partie de la variation.",
+      "theBestFitLineIs": "La ligne la mieux ajustée est horizontale car chaque valeur y est la même.",
+      "undefined": "Indéfini",
+      "undefinedNeedsMoreThan2": "Non défini (nécessite plus de points 2)",
+      "p": "P{p0} {p1}",
+      "scatterPlotOfPointsWith": "Nuage de points de points {p0} avec la ligne la mieux ajustée {p1}. ",
+      "r²IsUndefinedBecauseAll": "R² n'est pas défini car toutes les valeurs y sont égales.",
+      "r²2": "R² = {p0}.",
+      "dashedRedSegmentsShowEach": " Les segments rouges en pointillés montrent le résiduel de chaque point, la distance verticale entre le point et la ligne.",
+      "bestFitLineSlopeIntercept": "Ligne la mieux ajustée : pente {p0}, intersection {p1}",
+      "r²IsUndefined": ". R² n'est pas défini.",
+      "r²3": ", R² {p0}.",
+      "p2": "P{p0}",
+      "pointXValue": "Point {p0} Valeur X",
+      "pointYValue": "Point {p0} Valeur Y",
+      "remove": "Retirer",
+      "removePoint": "Supprimer le point {p0}",
+      "enterAtLeastTwoPoints": "Entrez au moins deux points pour calculer la droite de régression.",
+      "calculatorResetEnterValuesTo": "Réinitialisation de la calculatrice. Entrez des valeurs pour calculer la droite de régression.",
+      "linearRegressionCalculatorCalculatorSlope": "Calculateur de régression linéaire — CalculatorSlope",
+      "points": "Points : {p0}",
+      "bestFitLine": "Ligne la mieux adaptée : {p0}",
+      "slope": "Pente : {p0}",
+      "intercept": "Interception : {p0}",
+      "r²UndefinedAllYValues": "R² : non défini (toutes les valeurs y sont égales)",
+      "r²4": "R² : {p0}",
+      "correlationRUndefined": "Corrélation r : non définie",
+      "correlationR": "Corrélation r : {p0}",
+      "standardErrorUndefined": "Erreur standard : non définie",
+      "standardError": "Erreur standard : {p0}",
+      "copiedToClipboard": "Copié dans le presse-papiers.",
+      "copyFailedSelectTheResults": "Échec de la copie : sélectionnez les résultats manuellement.",
+      "graphPointAriaDraggable": "Pointez {n} sur ({x}, {y}). Utilisez les touches fléchées pour le déplacer.",
+      "graphPointAriaStatic": "Pointez {n} sur ({x}, {y})",
+      "graphPointValueText": "({x}, {y})",
+      "graphPointLabel": "P{n} ({x}, {y})"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-linear-regression",
+      "h2": "Qu’est-ce que la régression linéaire ?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/linear-regression-calculator-diagram.svg",
+          "alt": "Diagramme du calculateur de régression linéaire : y = 2x + 1, R² = 1 — points sur une ligne droite",
+          "caption": "Calculateur de régression linéaire — y = 2x + 1, R² = 1 — points sur une ligne droite",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "La régression linéaire adapte une ligne droite, y = mx + b, à un ensemble de points de données (x, y). La ligne est choisie par la méthode des moindres carrés : elle minimise la somme des carrés des distances verticales — les résidus — entre les points et la ligne. Le résultat est la ligne droite unique qui résume le mieux la façon dont y change avec x sur l’ensemble de l’ensemble de données."
+        },
+        {
+          "type": "p",
+          "text": "La pente m vous indique de combien y change pour chaque augmentation d’une unité de x. L'ordonnée à l'origine b est la valeur y à laquelle la ligne croise l'axe y. R², le coefficient de détermination, vous indique dans quelle mesure la variation de y explique la ligne : R² = 1 est un ajustement parfait, et des valeurs plus faibles signifient une plus grande dispersion autour de la ligne."
+        },
+        {
+          "type": "p",
+          "text": "La régression linéaire est utilisée partout où une relation linéaire constitue un résumé utile : analyse des tendances, étalonnage des instruments et prédiction simple. Il décrit le modèle dans les données ; cela ne prouve pas en soi que x cause y."
+        }
+      ]
+    },
+    {
+      "id": "linear-regression-formula",
+      "h2": "Formule de régression linéaire",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "La pente des moindres carrés et l'origine sont calculées à partir de quatre sommes sur les données :"
+        },
+        {
+          "type": "formula",
+          "tex": "m = \\frac{N\\sum xy - \\sum x \\sum y}{N\\sum x^2 - (\\sum x)^2}"
+        },
+        {
+          "type": "formula",
+          "tex": "b = \\bar{y} - m\\bar{x}"
+        },
+        {
+          "type": "formula",
+          "tex": "R^2 = 1 - \\frac{SS_{res}}{SS_{tot}}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Symbole",
+            "Signification"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Pente de régression (pente la mieux ajustée)"
+            ],
+            [
+              "<em>b</em>",
+              "Interception Y de la ligne la mieux ajustée"
+            ],
+            [
+              "<em>N</em>",
+              "Nombre de points de données"
+            ],
+            [
+              "<em>&Sigma;x, &Sigma;y, &Sigma;xy, &Sigma;x&sup2;</em>",
+              "Sommes sur tous les points"
+            ],
+            [
+              "<em>x&#772;, &#375;</em>",
+              "Moyenne des valeurs x et moyenne des valeurs y"
+            ],
+            [
+              "<em>SS<sub>res</sub></em>",
+              "Somme des carrés des résidus (y réel moins y prévu)"
+            ],
+            [
+              "<em>SS<sub>tot</sub></em>",
+              "Somme des carrés des différences par rapport à la moyenne de y"
+            ],
+            [
+              "<em>R&sup2;</em>",
+              "Coefficient de détermination, de 0 à 1 (indéfini lorsque toutes les valeurs y sont égales)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "La ligne la mieux ajustée passe toujours par le point moyen (x&#772;, &#375;). Le coefficient de corrélation r est la racine carrée signée de R² : il a le même signe que la pente et va de −1 à +1."
+        }
+      ]
+    },
+    {
+      "id": "how-to-calculate",
+      "h2": "Comment utiliser le Calculateur de régression linéaire",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Entrez les points de données"
+        },
+        {
+          "type": "p",
+          "text": "Ajoutez une ligne pour chaque point et entrez ses valeurs x et y. Vous avez besoin d'au moins deux points et les valeurs x ne peuvent pas toutes être égales. Utilisez Ajouter une ligne pour plus de points et Supprimer pour supprimer une ligne."
+        },
+        {
+          "type": "h3",
+          "text": "Lisez la ligne la mieux adaptée"
+        },
+        {
+          "type": "p",
+          "text": "Appuyez sur Calculer la régression. La calculatrice affiche la pente et l'ordonnée à l'origine sous forme de fractions exactes lorsque cela est possible, l'équation de régression, R², la corrélation et l'erreur type de l'estimation."
+        },
+        {
+          "type": "h3",
+          "text": "Vérifiez le nuage de points et les résidus"
+        },
+        {
+          "type": "p",
+          "text": "Le nuage de points dessine les points, la ligne la mieux ajustée et un segment rouge en pointillés pour chaque résidu (la distance verticale entre un point et la ligne). Faites glisser un point sur le graphique pour voir comment la ligne et R² réagissent. Le tableau des résidus répertorie la valeur prédite et le résidu pour chaque point."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Exemples de calculateur de régression linéaire",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Chaque exemple ci-dessous montre le calcul complet. Sélectionnez &ldquo;Try This Sample&rdquo; pour le charger dans la calculatrice ci-dessus."
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"example-list\">\n<article class=\"example-card\">\n<h3>Exemple 1 — Points sur une ligne droite</h3>\n<p class=\"example-given\">\nÉtant donné : (1, 3), (3, 7), (5, 11).\n</p>\n<ol>\n<li>\nLes sommes sont N = 3, &Sigma;x = 9, &Sigma;y = 21,\n&Sigma;xy = 79, &Sigma;x&sup2; = 35.\n</li>\n<li>\nRemplacez dans la formule de pente : m = (3 × 79 − 9 ×\n21) / (3 × 35 − 9&sup2;) = 48 / 24 = 2.\n</li>\n<li>\nL'ordonnée à l'origine est b = 7 − 2 × 3 = 1. Chaque point réside\nexactement sur la ligne, donc R² = 1.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nRéponse : y = 2x + 1, pente 2, ordonnée à l'origine 1, R² = 1. Le\nla droite de régression est la ligne exacte passant par les points.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-regression\ndata-points=\"1,3;3,7;5,11\"\n>\nEssayez cet exemple\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Exemple 2 — Points dispersés</h3>\n<p class=\"example-given\">\nÉtant donné : (1, 2), (2, 4), (3, 5), (4, 4), (5, 5).\n</p>\n<ol>\n<li>\nLes sommes sont N = 5, &Sigma;x = 15, &Sigma;y = 20,\n&Sigma;xy = 66, &Sigma;x&sup2; = 55.\n</li>\n<li>\nRemplacez dans la formule de pente : m = (5 × 66 − 15 ×\n20) / (5 × 55 − 15&sup2;) = 30 / 50 = 3/5.\n</li>\n<li>\nL'ordonnée à l'origine est b = 4 − (3/5) × 3 = 11/5 = 2.2, donc\nla ligne est y = (3/5)x + 11/5.\n</li>\n<li>\nLes résidus sont −4/5, 3/5, 1, −3/5, −1/5, ce qui donne\nR² = 3/5 = 0.6.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nRéponse : y = (3/5)x + 11/5, pente 0.6, ordonnée à l'origine 2.2,\nR² = 0.6, r ≈ 0.7746. Aucune ligne ne passe\nles cinq points – c’est la meilleure solution.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-regression\ndata-points=\"1,2;2,4;3,5;4,4;5,5\"\n>\nEssayez cet exemple\n</button>\n</article>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Cas particuliers et limitations",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Deux points.** Avec exactement deux points, la droite de régression est la ligne exacte qui les traverse, et R² = 1. L'erreur standard n'est pas définie avec deux points, car il ne reste plus aucun degré de liberté après l'ajustement d'une ligne."
+        },
+        {
+          "type": "p",
+          "text": "**Tous y sont égaux.** La ligne la mieux ajustée est horizontale avec une pente de 0. R² n'est pas défini, pas 0 ou 1, car il n'y a aucune variation de y à expliquer."
+        },
+        {
+          "type": "p",
+          "text": "**Tous x sont égaux.** Les points se trouvent sur une ligne verticale. Il n’existe aucune ligne unique des moindres carrés, et la calculatrice l’indique au lieu d’afficher une pente."
+        },
+        {
+          "type": "p",
+          "text": "**Données non linéaires.** Une ligne droite n'est pas le bon modèle pour les données courbes, et R² sera faible. La régression suppose que la relation est approximativement linéaire ; un R² faible est un signe qu'il faut regarder le nuage de points avant de faire confiance à la ligne."
+        },
+        {
+          "type": "p",
+          "text": "**Valeurs aberrantes.** Un seul point éloigné du reste peut tirer la ligne vers lui-même, car les moindres carrés pénalisent fortement les grands résidus. Vérifiez le tableau des résidus pour les points avec des résidus inhabituellement élevés."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Calculatrices associées",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Calculateur de pente",
+              "href": "/",
+              "description": "trouver la pente exacte entre deux points, à partir d'une équation ou à partir de la montée et de la course."
+            },
+            {
+              "name": "Calculateur de pente à partir d’un tableau et d’un graphique",
+              "href": "/table-slope-calculator/",
+              "description": "trouvez la pente à partir d'un tableau de valeurs, vérifiez si les points sont colinéaires et lisez les pentes des intervalles."
+            },
+            {
+              "name": "Calculateur de pente NumPy",
+              "href": "/numpy-slope-calculator/",
+              "description": "le même ajustement des moindres carrés que np.polyfit, avec du code Python exécutable."
+            },
+            {
+              "name": "Toutes les calculatrices de pente",
+              "href": "/calculators/",
+              "description": "parcourez tous les outils de ce site Web."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Questions fréquentes",
+    "items": [
+      {
+        "question": "Quelle est la différence entre la pente et la pente de régression linéaire ?",
+        "answer": "La pente à deux points donne la pente exacte entre deux points spécifiques. La pente de régression donne la meilleure pente globale pour l'ensemble d'un ensemble de données. Avec exactement deux points, les deux méthodes donnent le même résultat. Avec trois points ou plus qui ne se trouvent pas tous sur une seule ligne, la régression trouve la pente qui minimise l'erreur quadratique totale sur tous les points."
+      },
+      {
+        "question": "Que me dit R² sur l'ajustement ?",
+        "answer": "R² est la proportion de la variation de y expliquée par la ligne ajustée. R² = 1 signifie que chaque point se trouve exactement sur la ligne. R² = 0.6 signifie que la ligne explique environ 60% de la variation. Un R² faible ne signifie pas que la pente est fausse ; cela signifie qu'une ligne droite ne décrit que partiellement les données et que d'autres variables ou une relation courbe peuvent être impliquées."
+      },
+      {
+        "question": "Quelle est la différence entre r et R² ?",
+        "answer": "r (le coefficient de corrélation) va de −1 à +1 et montre la direction et la force de la relation linéaire. R² va de 0 à 1 et affiche uniquement la proportion de variance expliquée. R² = r². Une corrélation de r = −0.9 (fortement négatif) donne R² = 0.81, donc R² perd les informations de direction."
+      },
+      {
+        "question": "Pourquoi R² n'est-il pas défini alors que toutes les valeurs y sont égales ?",
+        "answer": "Lorsque chaque valeur y est la même, il n'y a aucune variation de y que la ligne puisse expliquer : la somme totale des carrés est nulle et R² nécessiterait de la diviser par zéro. La calculatrice signale R² comme indéfini dans ce cas, plutôt que d'inventer une valeur de 0 ou 1. La ligne la mieux ajustée est horizontale, avec une pente de 0."
+      },
+      {
+        "question": "Puis-je prédire les valeurs futures avec la régression linéaire ?",
+        "answer": "Oui, avec prudence. Remplacez une valeur x future dans l’équation y = mx + b pour obtenir un y prédit. Les prédictions à l'intérieur de la plage de vos données (interpolation) sont plus fiables que les prédictions en dehors de celle-ci (extrapolation). L’erreur type donne une idée de l’écart entre les prédictions et les valeurs réelles."
+      },
+      {
+        "question": "Que se passe-t-il lorsque toutes les valeurs de x sont égales ?",
+        "answer": "Les points se trouvent sur une ligne verticale et aucune ligne unique des moindres carrés ne les traverse – la pente nécessiterait d’être divisée par zéro. La calculatrice indique qu'aucune ligne unique ne correspond aux points, au lieu d'afficher une pente trompeuse."
+      },
+      {
+        "question": "Quelle est l’erreur type de l’estimation ?",
+        "answer": "L'erreur type est la distance typique entre les points de données et la droite de régression, dans les mêmes unités que y. Une erreur standard de 0.89 signifie que les prédictions sont généralement erronées d’environ les unités y 0.89. Il est calculé comme la racine carrée de la somme des carrés des résidus divisée par (N − 2), il faut donc plus de deux points."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Comment utiliser le Calculateur de régression linéaire",
+    "steps": [
+      {
+        "name": "Entrez les points de données",
+        "text": "Ajoutez une ligne pour chaque point et entrez ses valeurs x et y. Vous avez besoin d'au moins deux points et les valeurs x ne peuvent pas toutes être égales. Utilisez Ajouter une ligne pour plus de points et Supprimer pour supprimer une ligne."
+      },
+      {
+        "name": "Lisez la ligne la mieux adaptée",
+        "text": "Appuyez sur Calculer la régression. La calculatrice affiche la pente et l'ordonnée à l'origine sous forme de fractions exactes lorsque cela est possible, l'équation de régression, R², la corrélation et l'erreur type de l'estimation."
+      },
+      {
+        "name": "Vérifiez le nuage de points et les résidus",
+        "text": "Le nuage de points dessine les points, la ligne la mieux ajustée et un segment rouge en pointillés pour chaque résidu (la distance verticale entre un point et la ligne). Faites glisser un point sur le graphique pour voir comment la ligne et R² réagissent. Le tableau des résidus répertorie la valeur prédite et le résidu pour chaque point."
+      }
+    ]
+  },
+  "tryIt": "Essayer cet exemple",
+  "breadcrumbs": [
+    {
+      "label": "Accueil",
+      "href": "/"
+    },
+    {
+      "label": "Calculateur de régression linéaire"
+    }
+  ],
+  "authorNote": "<strong>Auteur : James Smith</strong><br />\nLe contenu mathématique de cette page suit les <a href=\"/editorial-policy/\">normes éditoriales</a> de CalculatorSlope : les formules sont vérifiées, les exemples sont tirés de la calculatrice elle-même et les cas particuliers sont indiqués clairement."
+}

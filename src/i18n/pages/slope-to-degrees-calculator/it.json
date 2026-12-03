@@ -1,0 +1,410 @@
+{
+  "slug": "slope-to-degrees-calculator",
+  "title": "Calcolatore di conversione da pendenza a gradi – Angolo e pendenza 2027",
+  "description": "Converti una pendenza in gradi, i gradi in pendenza o una pendenza percentuale in gradi nel 2027. Angolo con segno e inclinazione sono mostrati separatamente, con passaggi.",
+  "h1": "Calcolatore di conversione da pendenza a gradi",
+  "lead": "Il **Calcolatore di pendenza in gradi** converte una pendenza in gradi, gradi in pendenza o una percentuale di pendenza in gradi, con l'angolo con segno e l'inclinazione mostrati separatamente.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Calcolatore della pendenza in gradi",
+      "modeLabel": "Modalità calcolatrice",
+      "modeSlopeToDegrees": "Pendenza in gradi",
+      "modeDegreesToSlope": "Gradi in pendenza",
+      "modePercentToDegrees": "Percentuale in Gradi",
+      "slopeLabel": "Pendenza",
+      "inputHint": "Inserisci un numero, un decimale o una frazione.",
+      "angleLabel": "Angolo (gradi)",
+      "angleHint": "Immettere un angolo in gradi. In 90° (e 90° + k · 180°) la tangente non è definita e la linea è verticale.",
+      "sliderLabel": "Regolare l'angolo",
+      "percentLabel": "Percentuale di pendenza",
+      "percentHint": "Immettere la percentuale di pendenza come numero, ad esempio 100 per 100%.",
+      "calculateButton": "Converti in gradi",
+      "resetButton": "Reset",
+      "tryExampleButton": "Prova un esempio",
+      "resultsHeading": "Risultato",
+      "resultEmptyInitial": "Immettere una pendenza per convertirla in gradi.",
+      "resultLabel": "Angolo segnato",
+      "copyButton": "Copia risultato",
+      "graphSummary": "Grafico",
+      "detailsSummary": "Risultati dettagliati",
+      "detailSlopeExact": "Pendenza (frazione esatta)",
+      "detailSlopeDecimal": "Pendenza (decimale)",
+      "detailSigned": "Angolo segnato",
+      "detailInclination": "Inclinazione",
+      "detailPercent": "Percentuale di pendenza",
+      "stepsHeading": "Soluzione passo dopo passo",
+      "stepsEmpty": "I passaggi del calcolo verranno visualizzati qui dopo aver convertito la pendenza.",
+      "graphAriaLabel": "Grafico interattivo dell'angolo di pendenza",
+      "graphTitle": "Grafico dell'angolo di pendenza",
+      "graphDescription": "Grafico interattivo che mostra la linea di pendenza e il suo angolo rispetto all'orizzontale. Trascina il punto finale per modificare l'angolo oppure utilizza i tasti freccia quando è a fuoco.",
+      "graphVerticalTheta": "θ = 90°",
+      "graphUndefinedSlope": "Pendenza non definita",
+      "graphOriginLabel": "O (0, 0)"
+    },
+    "templates": {
+      "errorSingular": "La tangente non è definita in 90° (e in 90° + k · 180°), quindi questo angolo non ha pendenza finita: la linea è verticale.",
+      "errorTangentUndefined": "La tangente a questo angolo non è definita, quindi la linea è verticale e non ha pendenza finita.",
+      "errorEmpty": "Controlla gli input sopra: l'angolo non può ancora essere calcolato.",
+      "graphDescEmpty": "Nessun angolo è ancora mostrato. Immettere valori validi per disegnare la linea di pendenza e il relativo angolo.",
+      "graphDescVertical": "Grafico di una linea verticale. La pendenza è 90° e la pendenza non è definita.",
+      "graphDescLine": "Grafico di una retta con pendenza {slope}. L'angolo con segno è {signed} e l'inclinazione è {inclination}.",
+      "primaryVertical": "Pendenza non definita",
+      "primarySubVertical": "Inclinazione: 90° — la linea è verticale.",
+      "primaryNoteVertical": "Una linea verticale non ha una pendenza finita, quindi non esiste un angolo di pendenza da cui convertire.",
+      "primarySub": "Inclinazione: {inclination} · Pendenza: {slope}",
+      "primaryNoteNegative": "Pendenza negativa: l'angolo con segno è negativo e l'inclinazione è l'angolo con segno più 180°.",
+      "primaryNoteZero": "Linea orizzontale: la pendenza è 0 e l'angolo è 0°.",
+      "primaryNotePositive": "Pendenza positiva: la linea sale da sinistra a destra.",
+      "detailSlopeUndefined": "Indefinito",
+      "statusVertical": "La linea è verticale: inclinazione 90°, pendenza indefinita.",
+      "statusResult": "L'angolo segnato è {signed}, l'inclinazione {inclination}.",
+      "statusReset": "Reimpostazione della calcolatrice. Immettere i valori da convertire tra pendenza e gradi.",
+      "copyTitle": "Calcolatore della pendenza in gradi — CalculatorSlope",
+      "copySlope": "Pendenza: {slope} (esatta), decimale {decimal}",
+      "copySlopeUndefined": "Pendenza: non definita (linea verticale)",
+      "copySigned": "Angolo segnato: {angle}",
+      "copySignedEmpty": "Angolo con segno: —",
+      "copyInclination": "Inclinazione: {angle}",
+      "copyInclinationEmpty": "Inclinazione: —",
+      "copySuccess": "Copiato negli appunti.",
+      "copyFailed": "Copia non riuscita: seleziona i risultati manualmente.",
+      "graphThetaLabel": "θ = {angle}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphEndpointAriaDraggable": "Punto finale della linea nell'angolo con segno {angle}. Utilizzare i tasti freccia per modificare l'angolazione.",
+      "graphEndpointAriaStatic": "Punto finale della linea nell'angolo con segno {angle}",
+      "stepTitleIdentifySlope": "Passaggio 1: Individuare la pendenza",
+      "stepIdentifySlopePercentDetail": "La percentuale di pendenza è {percent}%, quindi convertila prima in una pendenza decimale: {slope}.",
+      "stepIdentifySlopeDetail": "La pendenza è {slope}.",
+      "stepIdentifySlopeResult": "Pendenza = {slope}",
+      "stepTitleAngleFormula": "Passaggio 2: scrivi la formula dell'angolo",
+      "angleFormula": "θ = arctan(m) × 180 / π",
+      "stepAngleFormulaDetail": "L'angolo con segno θ è la tangente inversa della pendenza, convertita da radianti in gradi.",
+      "stepTitleSubstituteSigned": "Passaggio 3: sostituisci e calcola l'angolo con segno",
+      "stepSubstituteSignedFormula": "θ = arctan({slope}) × 180 / π",
+      "stepSubstituteSignedDetail": "Per {source}, arctan({slope}) fornisce un angolo con segno di {angle}. L'angolo con segno è negativo quando la pendenza è negativa.",
+      "stepSubstituteSignedResult": "Angolo con segno = {angle}",
+      "stepTitleInclination": "Passaggio 4: trova l'inclinazione",
+      "stepInclinationNegativeDetail": "L'inclinazione è misurata dall'asse x positivo in [0°, 180°), quindi aggiungi 180° all'angolo con segno negativo: {signed} + 180° = {inclination}.",
+      "stepInclinationPositiveDetail": "L'angolo segnato è già in [0°, 90°], quindi l'inclinazione è la stessa: {inclination}.",
+      "stepInclinationResult": "Inclinazione = {inclination}",
+      "sourcePercent": "una percentuale di pendenza pari a {percent}% (pendenza {slope})",
+      "sourceSlope": "una pendenza di {slope}",
+      "stepTitleIdentifyAngle": "Passaggio 1: identificare l'angolo",
+      "stepIdentifyAngleDetail": "L'angolo è {angle}. La tangente è qui definita perché l'angolo non è 90° + k · 180°.",
+      "stepIdentifyAngleResult": "Angolo = {angle}",
+      "stepTitleSlopeFormula": "Passaggio 2: scrivere la formula della pendenza",
+      "slopeFormula": "m = tan(θ × π / 180)",
+      "stepSlopeFormulaDetail": "La pendenza è la tangente dell'angolo, con l'angolo prima convertito da gradi in radianti.",
+      "stepTitleSubstituteSlope": "Passaggio 3: sostituisci e dichiara il risultato",
+      "stepSubstituteSlopeFormula": "m = tan({angle})",
+      "stepSubstituteSlopeDetail": "tan({angle}) = {slope} (circa {decimal}), quindi la pendenza è {slope}.",
+      "stepSubstituteSlopeResult": "Pendenza = {slope}",
+      "stepTitleCheckConventions": "Passaggio 4: controlla le due convenzioni sugli angoli",
+      "stepCheckDetail": "La stessa retta ha angolo {signed} e inclinazione {inclination}.",
+      "stepCheckResult": "Angolo con segno = {signed}, Inclinazione = {inclination}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Diagramma del calcolatore della pendenza in gradi: la pendenza 1 è 45° - angolo con segno e inclinazione",
+          "caption": "Calcolatore della pendenza in gradi: la pendenza 1 è 45°: angolo e inclinazione con segno",
+          "height": 300,
+          "src": "/images/slope-to-degrees-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "Una conversione da pendenza a gradi trasforma la pendenza di una linea (un rapporto tra la variazione verticale e quella orizzontale) nell'angolo che la linea forma con l'orizzontale. La conversione utilizza l'arcotangente per la pendenza in gradi e la tangente per la pendenza da gradi.",
+          "type": "p"
+        },
+        {
+          "text": "Questa pagina mostra due angoli per ogni linea e li mantiene separati. L'**angolo con segno** è arctan(m) e varia da −90° a 90°; è negativo quando la linea cade da sinistra a destra. L'**inclinazione** è la stessa linea misurata dall'asse x positivo in [0°, 180°); per una linea cadente è l'angolo con segno più 180°. Una pendenza di −1 ha quindi un angolo con segno di −45° e un'inclinazione di 135°: due descrizioni della stessa linea, non due risposte diverse.",
+          "type": "p"
+        }
+      ],
+      "h2": "Cos'è la conversione da pendenza a gradi?",
+      "id": "what-is-slope-to-degrees"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "\\theta = \\arctan(m) \\times \\frac{180}{\\pi}",
+          "type": "formula"
+        },
+        {
+          "text": "Per tornare da un angolo a una pendenza:",
+          "type": "p"
+        },
+        {
+          "tex": "m = \\tan\\left(\\theta \\times \\frac{\\pi}{180}\\right)",
+          "type": "formula"
+        },
+        {
+          "text": "Da una percentuale di pendenza <em>p</em>, convertire prima in una pendenza decimale:",
+          "type": "p"
+        },
+        {
+          "tex": "\\theta = \\arctan\\left(\\frac{p}{100}\\right) \\times \\frac{180}{\\pi}",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Simbolo",
+            "Senso"
+          ],
+          "rows": [
+            [
+              "<em>θ</em>",
+              "Angolo in gradi (angolo con segno, se non diversamente specificato)"
+            ],
+            [
+              "<em>m</em>",
+              "Pendenza della linea"
+            ],
+            [
+              "<em>p</em>",
+              "Percentuale di pendenza"
+            ],
+            [
+              "<em>Inclinazione</em>",
+              "Angolo dall'asse x positivo, in [0°, 180°)"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "La tangente non è definita in 90° + k · 180°, quindi quegli angoli non hanno pendenza finita: la linea è verticale, con inclinazione 90° e pendenza indefinita.",
+          "type": "p"
+        }
+      ],
+      "h2": "Formula della pendenza in gradi",
+      "id": "slope-to-degrees-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Pendenza in gradi",
+          "type": "h3"
+        },
+        {
+          "text": "Scegliere la modalità Pendenza in gradi, inserire la pendenza, quindi premere Converti in gradi. La calcolatrice mostra l'angolo con segno e l'inclinazione.",
+          "type": "p"
+        },
+        {
+          "text": "Gradi in pendenza",
+          "type": "h3"
+        },
+        {
+          "text": "Scegli la modalità Gradi in pendenza e inserisci l'angolo in gradi oppure sposta il cursore dell'angolo. La calcolatrice mostra la pendenza come frazione esatta, ove possibile, con a fianco il suo valore decimale. Gli angoli di 90° + k · 180° sono riportati come linee verticali senza pendenza finita.",
+          "type": "p"
+        },
+        {
+          "text": "Percentuale in Gradi",
+          "type": "h3"
+        },
+        {
+          "text": "Scegli la modalità Percentuale in gradi e inserisci la percentuale di pendenza come numero, ad esempio 100 per 100%. La calcolatrice divide per 100 per ottenere la pendenza decimale, quindi calcola l'arcotangente.",
+          "type": "p"
+        }
+      ],
+      "h2": "Come utilizzare il Calcolatore di pendenza in gradi",
+      "id": "how-to-calculate"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Ciascun esempio riportato di seguito mostra il calcolo completo. Seleziona &ldquo;Tprova questo esempio&rdquo; per caricarlo nella calcolatrice sopra.",
+          "type": "p"
+        },
+        {
+          "type": "example",
+          "title": "Esempio 1 — La pendenza 1 è 45°",
+          "given": "Dato: pendenza m = 1.",
+          "answer": "Risposta: angolo con segno 45°, inclinazione 45°.",
+          "steps": [
+            "Sostituisci nella formula: θ = arctan(1) × 180 / π.",
+            "arctan(1) = 45°."
+          ],
+          "mode": "slope-to-degrees",
+          "values": {},
+          "attrs": {
+            "slope": "1"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Esempio 2 — Pendenza 0.5",
+          "given": "Dato: pendenza m = 0.5.",
+          "answer": "Risposta: angolo con segno ≈ 26.57°, inclinazione ≈ 26.57°.",
+          "steps": [
+            "Sostituisci nella formula: θ = arctan(0.5) × 180 / π.",
+            "arctan(0.5) ≈ 26.565°."
+          ],
+          "mode": "slope-to-degrees",
+          "values": {},
+          "attrs": {
+            "slope": "0.5"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Esempio 3 — La pendenza % 100 è 45°",
+          "given": "Dato: percentuale di pendenza = 100%.",
+          "answer": "Risposta: angolo con segno 45°, inclinazione 45°.",
+          "steps": [
+            "Convertire in una pendenza decimale: 100 / 100 = 1.",
+            "Sostituto: θ = arctan(1) × 180 / π = 45°."
+          ],
+          "mode": "percent-to-degrees",
+          "values": {
+            "percent": "100"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Esempio 4 — 30° in pendenza",
+          "given": "Dato: angolo θ = 30°.",
+          "answer": "Risposta: pendenza ≈ 0.57735.",
+          "steps": [
+            "Sostituisci nella formula: m = tan(30°).",
+            "tan(30°) = 1/√3 ≈ 0.57735."
+          ],
+          "mode": "degrees-to-slope",
+          "values": {},
+          "attrs": {
+            "angle": "30"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Esempio 5 — Pendenza negativa, due angoli",
+          "given": "Dato: pendenza m = −1.",
+          "answer": "Risposta: angolo con segno −45°, inclinazione 135°. Entrambi descrivono la stessa linea cadente.",
+          "steps": [
+            "Sostituisci nella formula: θ = arctan(−1) × 180 / π.",
+            "arctan(−1) = −45°, quindi l'angolo con segno è −45°.",
+            "L'inclinazione è l'angolo segnato più 180°: −45° + 180° = 135°."
+          ],
+          "mode": "slope-to-degrees",
+          "values": {},
+          "attrs": {
+            "slope": "-1"
+          }
+        }
+      ],
+      "h2": "Esempi di calcolatori della pendenza in gradi",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Linea orizzontale.** Una pendenza di 0 dà un angolo segnato di 0° e un'inclinazione di 0°.",
+          "type": "p"
+        },
+        {
+          "text": "**Linea verticale.** Una linea verticale ha un'inclinazione di 90° e una pendenza indefinita. Non esiste una pendenza finita da cui convertire e inserendo 90° (o 270°, o qualsiasi 90° + k · 180°) come angolo segnala la linea come verticale invece di mostrare un numero grande e fuorviante.",
+          "type": "p"
+        },
+        {
+          "text": "**Pendenze negative.** Una pendenza negativa dà un angolo con segno negativo. L'inclinazione è l'angolo con segno più 180°, quindi rimane in [0°, 180°). Controlla sempre quale convenzione utilizza un risultato prima di confrontare gli angoli.",
+          "type": "p"
+        },
+        {
+          "text": "**Arrotondamento.** La maggior parte delle pendenze fornisce angoli che non sono numeri interi. I risultati vengono arrotondati a due cifre decimali e contrassegnati con ≈ dove il valore è approssimativo.",
+          "type": "p"
+        }
+      ],
+      "h2": "Casi particolari e limitazioni",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "trovare la pendenza di una linea da due punti, un'equazione o alza e distanza, con le frazioni esatte e un grafico.",
+              "href": "/",
+              "name": "Calcolatore di pendenza"
+            },
+            {
+              "description": "convertire una pendenza in una percentuale o una percentuale nuovamente in una pendenza decimale.",
+              "href": "/slope-percentage-calculator/",
+              "name": "Calcolatore di pendenza percentuale"
+            },
+            {
+              "description": "trova la pendenza, il dislivello o la distanza dal dislivello sulla distanza.",
+              "href": "/rise-over-run-calculator/",
+              "name": "Calcolatore di pendenza (dislivello su distanza)"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Calcolatori correlati",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Domande frequenti",
+    "items": [
+      {
+        "answer": "Utilizza l'arcotangente: θ = arctan(m) × 180 / π, dove m è la pendenza. Ad esempio, una pendenza di 1 dà arctan(1) = 45° e una pendenza di 0.5 dà circa 26.57°.",
+        "question": "Come si converte una pendenza in gradi?"
+      },
+      {
+        "answer": "L'angolo con segno è arctan(m) e va da −90° a 90°: è negativo quando la pendenza è negativa. L'inclinazione è la stessa linea misurata dall'asse x positivo in [0°, 180°). Per una pendenza negativa, l'inclinazione è l'angolo con segno più 180°; ad esempio, una pendenza di −1 ha un angolo con segno di −45° e un'inclinazione di 135°. Entrambi descrivono la stessa linea.",
+        "question": "Qual è la differenza tra l'angolo segnato e l'inclinazione?"
+      },
+      {
+        "answer": "Usa la tangente: m = tan(θ × π / 180), dove θ è l'angolo in gradi. Ad esempio, 30° dà tan(30°) = 1/√3 ≈ 0.57735 e 45° dà tan(45°) = 1.",
+        "question": "Come si convertono i gradi in pendenza?"
+      },
+      {
+        "answer": "Una pendenza 100% è una pendenza decimale di 1 e arctan(1) = 45°. In generale, convertire prima la percentuale in una pendenza decimale (dividere per 100), quindi prendere l'arcotangente.",
+        "question": "Qual è l'angolo di pendenza 100%?"
+      },
+      {
+        "answer": "In 90° (e in 90° + k · 180°) la tangente non è definita, quindi non c'è pendenza finita: la linea è verticale. La calcolatrice lo segnala esplicitamente invece di mostrare un numero elevato e fuorviante. Una linea verticale ha un'inclinazione di 90° e una pendenza indefinita.",
+        "question": "Cosa succede ai gradi 90?"
+      },
+      {
+        "answer": "Una linea orizzontale ha una pendenza 0, quindi il suo angolo con segno è arctan(0) = 0° e la sua inclinazione è 0°.",
+        "question": "Che angolo ha una linea orizzontale?"
+      },
+      {
+        "answer": "No. Una percentuale di pendenza e un angolo in gradi misurano la pendenza su scale diverse. Una pendenza 100% è 45°, ma una pendenza 50% è circa 26.57°, non 50°. Converti prima la percentuale in una pendenza decimale, quindi utilizza l'arcotangente.",
+        "question": "Una percentuale di pendenza è uguale a un angolo in gradi?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Come utilizzare il Calcolatore di pendenza in gradi",
+    "steps": [
+      {
+        "name": "Pendenza in gradi",
+        "text": "Scegliere la modalità Pendenza in gradi, inserire la pendenza, quindi premere Converti in gradi. La calcolatrice mostra l'angolo con segno e l'inclinazione."
+      },
+      {
+        "name": "Gradi in pendenza",
+        "text": "Scegli la modalità Gradi in pendenza e inserisci l'angolo in gradi oppure sposta il cursore dell'angolo. La calcolatrice mostra la pendenza come frazione esatta, ove possibile, con a fianco il suo valore decimale. Gli angoli di 90° + k · 180° sono riportati come linee verticali senza pendenza finita."
+      },
+      {
+        "name": "Percentuale in Gradi",
+        "text": "Scegli la modalità Percentuale in gradi e inserisci la percentuale di pendenza come numero, ad esempio 100 per 100%. La calcolatrice divide per 100 per ottenere la pendenza decimale, quindi calcola l'arcotangente."
+      }
+    ]
+  },
+  "tryIt": "Prova questo esempio",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Home"
+    },
+    {
+      "label": "Calcolatore di conversione da pendenza a gradi"
+    }
+  ],
+  "authorNote": "<strong>Autore: James Smith</strong><br />\nI contenuti matematici di questa pagina seguono gli <a href=\"/editorial-policy/\">standard editoriali</a> di CalculatorSlope: le formule sono verificate, gli esempi sono ricavati dalla calcolatrice stessa e i casi particolari sono indicati chiaramente."
+}

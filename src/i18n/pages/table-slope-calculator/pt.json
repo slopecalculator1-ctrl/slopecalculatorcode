@@ -1,0 +1,374 @@
+{
+  "slug": "table-slope-calculator",
+  "title": "Calculadora de inclinação a partir de tabela e gráfico – Passos e verificações 2027",
+  "description": "Encontre a inclinação a partir de uma tabela de valores ou de um gráfico em 2027. Veja a inclinação entre linhas consecutivas, verifique se os pontos são colineares e obtenha os passos.",
+  "h1": "Calculadora de inclinação a partir de tabela e gráfico",
+  "lead": "A **Inclinação da Calculadora de Tabela e Gráfico** encontra a inclinação em uma tabela de valores x e y ou em pontos em um gráfico. Veja a inclinação entre cada par de linhas consecutivas, verifique se os pontos são colineares e obtenha soluções passo a passo.",
+  "calculator": {
+    "ui": {
+      "heading": "Inclinação da calculadora de mesa",
+      "modeTabsLabel": "Modo da calculadora",
+      "tableTab": "Entrada de tabela",
+      "graphTab": "Entrada gráfica",
+      "tableHint": "Insira pares de coordenadas na tabela e escolha quais duas linhas usar como Ponto A e Ponto B. A calculadora mostra a inclinação entre cada par de linhas consecutivas.",
+      "removeRowHidden": "Remover linha",
+      "addRow": "Adicionar linha",
+      "graphHint": "Dica: arraste qualquer ponto do gráfico, clique em um ponto para selecioná-lo ou clique em um espaço vazio para adicionar um ponto. As coordenadas abaixo são os dois pontos selecionados e ficam sincronizadas com a tabela.",
+      "pointALegend": "Ponto A (selecionado)",
+      "pointBLegend": "Ponto B (selecionado)",
+      "pointAHeader": "Ponto A",
+      "pointBHeader": "Ponto B",
+      "xLabel": "X",
+      "yLabel": "S",
+      "inputFormatHint": "Insira um número, um decimal ou uma fração.",
+      "calculate": "Calcular inclinação",
+      "reset": "Redefinir",
+      "tryExample": "Testar um exemplo",
+      "resultEmpty": "Insira pelo menos dois pontos na tabela para encontrar uma inclinação.",
+      "resultLabel": "Inclinação",
+      "primaryNoteConstant": "Inclinação constante – cada inclinação de intervalo é a mesma, então os pontos ficam em uma linha reta.",
+      "resultsHeading": "Resultado",
+      "copyButton": "Copiar resultado",
+      "graphSummary": "Gráfico",
+      "zoomIn": "Aproximar",
+      "zoomOut": "Afastar",
+      "graphReset": "Redefinir gráfico",
+      "detailsSummary": "Resultados detalhados",
+      "resClassificationLabel": "Classificação",
+      "resIntervalsLabel": "Inclinações de intervalo",
+      "resSelectedLabel": "Inclinação entre pontos selecionados",
+      "resEquationLabel": "Equação de linha",
+      "resYInterceptLabel": "Intercepto y",
+      "stepsHeading": "Solução passo a passo",
+      "stepsEmpty": "As etapas do cálculo aparecerão aqui depois que você calcular a inclinação.",
+      "copySuccess": "Copiado para a área de transferência.",
+      "copyFailed": "Falha ao copiar — selecione os resultados manualmente.",
+      "copyTitle": "Inclinação da calculadora de tabela e gráfico - CalculatorSlope",
+      "classificationConstant": "Inclinação constante (colinear)",
+      "classificationNonconstant": "Inclinações não constantes (não colineares)",
+      "classificationVertical": "Intervalo vertical",
+      "classificationIdentical": "Pontos idênticos",
+      "errorEmpty": "Verifique as informações acima — a inclinação ainda não pode ser calculada.",
+      "graphDescEmpty": "Nenhum gráfico é mostrado ainda. Insira valores válidos para desenhar os pontos.",
+      "statusReset": "Reinicialização da calculadora. Insira valores para encontrar a inclinação.",
+      "removeButton": "Remover",
+      "graphAriaLabel": "Gráfico de coordenadas interativo da tabela",
+      "graphTitle": "Gráfico de tabela",
+      "graphDescription": "Gráfico interativo mostrando todos os pontos da tabela. Arraste um ponto para alterá-lo, clique em um ponto para selecioná-lo ou clique em um espaço vazio para adicionar um ponto. Use as teclas de seta quando um ponto estiver focado.",
+      "graphRunLabel": "Execute: {run}",
+      "graphRiseLabel": "Elevação: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphUndefinedSlope": "Inclinação indefinida",
+      "graphPointAriaDraggable": "Linha {n} em ({x}, {y}){selected}. Use as teclas de seta para movê-lo, Enter para selecioná-lo.",
+      "graphPointAriaStatic": "Linha {n} em ({x}, {y})",
+      "graphPointSelectedSuffix": ", selecionado como Ponto {tag}",
+      "graphEmptyText": "Insira pontos na tabela para desenhá-los."
+    },
+    "templates": {
+      "stepNumberedTitle": "Etapa {n}: {title}",
+      "errorRowBoth": "Linha {n}: insira um valor X e um valor Y.",
+      "errorRowX": "Linha {n} (X): {error}",
+      "errorRowY": "Linha {n} (Y): {error}",
+      "errorEmptyTable": "A tabela está vazia. Insira pelo menos dois pontos.",
+      "errorTooFewPoints": "Insira pelo menos dois pontos para encontrar uma inclinação.",
+      "stepTitleReadPoints": "Leia os pontos da tabela",
+      "stepReadDetail": "A tabela contém os pontos {points}.",
+      "intervalIdentical": "As linhas {a} → {b}: {from} e {to} são o mesmo ponto, portanto não há inclinação.",
+      "intervalVertical": "Linhas {a} → {b}: m = ({y2} − {y1}) / ({x2} − {x1}) = {rise} / 0 — indefinido.",
+      "intervalSlope": "Linhas {a} → {b}: m = ({y2} − {y1}) / ({x2} − {x1}) = {rise} / {run} = {slope}.",
+      "stepTitleIntervals": "Encontre a inclinação entre cada par de linhas consecutivas",
+      "intervalsFormula": "mᵢ = (yᵢ₊₁ − yᵢ) / (xᵢ₊₁ − xᵢ)",
+      "stepTitleCompare": "Compare as inclinações do intervalo",
+      "stepCompareConstantDetail": "Cada inclinação de intervalo é {slope}, portanto os pontos estão em uma única linha reta.",
+      "stepCompareConstantResult": "Inclinação constante: m = {slope}.",
+      "stepTitleEquation": "Encontre a equação da reta",
+      "equationFormula": "y = mx + b",
+      "equationSubstitution": "b = y₁ − m·x₁ = {y} − {slope} × {x} = {b}.",
+      "equationDetail": "A interceptação y vem de qualquer ponto da linha.",
+      "equationResultFallback": "y = {slope}x + {b}",
+      "stepCompareNonconstantDetail": "As inclinações do intervalo são {values}, portanto os pontos não estão em uma única linha reta.",
+      "stepCompareNoSlopeResult": "Nenhuma inclinação constante.",
+      "stepCompareVerticalDetail": "Pelo menos um intervalo é vertical: duas linhas compartilham o mesmo valor de x com valores de y diferentes, de modo que o intervalo não tem inclinação.",
+      "stepCompareIdenticalDetail": "Duas linhas consecutivas contêm o mesmo ponto, de modo que esse par não tem inclinação e não determina uma direção.",
+      "stepTitleSelected": "Inclinação entre os pontos selecionados",
+      "stepSelectedIdenticalDetail": "Os pontos selecionados {a} e {b} são idênticos, portanto não determinam uma linha única.",
+      "stepSelectedIdenticalResult": "Nenhuma linha única.",
+      "selectedFormula": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "stepSelectedUndefinedSub": "m = ({y2} − {y1}) / ({x2} − {x1}) = {rise} / 0.",
+      "stepSelectedUndefinedDetail": "O percurso é zero, então a divisão por zero não está definida e a inclinação é indefinida.",
+      "stepSelectedUndefinedResult": "Inclinação entre os pontos selecionados: indefinida.",
+      "stepSelectedSub": "m = ({y2} − {y1}) / ({x2} − {x1}) = {rise} / {run} = {slope}.",
+      "stepSelectedDetail": "Os pontos selecionados são {a} e {b}.",
+      "stepSelectedResult": "Inclinação entre os pontos selecionados: m = {slope}.",
+      "primaryDecimalExact": "Aproximação decimal: {value}",
+      "primaryDecimalApprox": "Aproximação decimal: ≈ {value}",
+      "primaryNoteNonconstant": "Inclinações não constantes — as inclinações dos intervalos são diferentes, de modo que os pontos não ficam em uma linha reta.",
+      "primaryNoteVertical": "Inclinação indefinida — pelo menos um intervalo é vertical. A inclinação é indefinida porque a mudança horizontal é zero.",
+      "primaryNoteIdentical": "Duas linhas contêm pontos idênticos, portanto não determinam uma linha única.",
+      "primaryNoSingleSlope": "Nenhuma inclinação única",
+      "primaryUndefined": "Indefinida",
+      "primaryNoUniqueLine": "Nenhuma linha única",
+      "intervalNoSlope": "Linhas {a} → {b}: sem inclinação",
+      "intervalUndefined": "Linhas {a} → {b}: indefinido",
+      "intervalSlopeDetail": "Linhas {a} → {b}: {slope}",
+      "resSelectedWithClassification": "{slope} ({classification})",
+      "radioAriaA": "Use a linha {n} como ponto A",
+      "radioAriaB": "Use a linha {n} como ponto B",
+      "inputAriaX": "Valor {n} da linha X",
+      "inputAriaY": "Valor da linha {n} Y",
+      "removeAria": "Remover linha {n}",
+      "intervalSlopeWithLabel": "Linhas {a} → {b}: inclinação {slope}",
+      "intervalLabelPrefix": "Inclinações de intervalo — ",
+      "statusConstant": "A inclinação constante é {slope}. Os pontos são colineares.",
+      "statusNonconstant": "As inclinações do intervalo são diferentes. Não existe uma única inclinação constante.",
+      "statusVertical": "A inclinação é indefinida. Pelo menos um intervalo é vertical.",
+      "statusIdentical": "Nenhuma linha única: duas linhas contêm pontos idênticos.",
+      "copyPoints": "Pontos: {points}",
+      "copyClassification": "Classificação: {classification}",
+      "copyIntervalSlope": "Linhas de intervalo {a} → {b}: {slope}",
+      "copyIntervalIdentical": "Linhas de intervalo {a} → {b}: sem inclinação (pontos idênticos)",
+      "copyIntervalUndefined": "Linhas de intervalo {a} → {b}: indefinido (vertical)",
+      "copyConstantSlope": "Inclinação constante: {slope}",
+      "copyConstantSlopeNone": "Inclinação constante: nenhuma",
+      "copySelectedSlope": "Inclinação entre pontos selecionados: {slope}",
+      "copySelectedClassification": "Inclinação entre pontos selecionados: {classification}",
+      "copyEquation": "Equação: {equation}",
+      "copyEquationEmpty": "Equação: -",
+      "graphDescConstant": "Gráfico da tabela aponta {points}. Os pontos são colineares com inclinação constante de {slope}.",
+      "graphDescNonconstant": "Gráfico da tabela aponta {points}. Os pontos não são colineares, portanto nenhuma linha reta se ajusta a eles.",
+      "graphDescVertical": "Gráfico da tabela aponta {points}. Pelo menos um intervalo é vertical, portanto sua inclinação é indefinida.",
+      "graphDescIdentical": "Gráfico da tabela aponta {points}. Duas linhas contêm pontos idênticos, portanto nenhuma linha única é determinada."
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Diagrama de inclinação da calculadora de tabela e gráfico: inclinação 2 - pontos colineares de uma tabela",
+          "caption": "Inclinação da calculadora de tabela e gráfico - inclinação 2 - pontos colineares de uma tabela",
+          "height": 300,
+          "src": "/images/table-slope-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "Uma tabela de valores lista pares de coordenadas xey, geralmente ordenadas por x. A inclinação de uma tabela é encontrada comparando linhas consecutivas: para cada par de linhas, a inclinação entre elas é a variação em y dividida pela variação em x. Quando cada inclinação do intervalo é a mesma, os pontos ficam em uma única linha reta e esse valor compartilhado é a inclinação da linha.",
+          "type": "p"
+        },
+        {
+          "text": "Quando as inclinações dos intervalos diferem, os pontos não formam uma linha reta. Nesse caso, não existe uma inclinação única para toda a tabela — mas a inclinação entre quaisquer dois pontos escolhidos ainda é um número significativo: é a taxa média de variação entre esses dois pontos.",
+          "type": "p"
+        }
+      ],
+      "h2": "O que é uma inclinação de uma mesa?",
+      "id": "what-is-slope-from-a-table"
+    },
+    {
+      "blocks": [
+        {
+          "text": "A inclinação entre as linhas consecutivas i e i + 1 é:",
+          "type": "p"
+        },
+        {
+          "tex": "m_i = \\frac{y_{i+1} - y_i}{x_{i+1} - x_i}",
+          "type": "formula"
+        },
+        {
+          "text": "A inclinação entre quaisquer dois pontos selecionados é a fórmula usual de inclinação:",
+          "type": "p"
+        },
+        {
+          "tex": "m = \\frac{y_2 - y_1}{x_2 - x_1}",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Símbolo",
+            "Significado"
+          ],
+          "rows": [
+            [
+              "<em>m&#8322;</em>",
+              "Inclinação do intervalo entre as linhas i e i + 1"
+            ],
+            [
+              "<em>x&#8322;, y&#8322;</em>",
+              "Coordenadas na linha i da tabela"
+            ],
+            [
+              "<em>x<sub>i+1</sub>, y<sub>i+1</sub></em>",
+              "Coordenadas na próxima linha"
+            ],
+            [
+              "<em>y<sub>i+1</sub> &minus; y<sub>i</sub></em>",
+              "Mudança vertical (elevação) ao longo do intervalo"
+            ],
+            [
+              "<em>x<sub>i+1</sub> &minus; x<sub>i</sub></em>",
+              "Mudança horizontal (percurso) ao longo do intervalo"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "Uma tabela é colinear quando cada inclinação do intervalo é definida e igual. Então a inclinação comum m e qualquer linha fornecem a equação da reta y = mx + b, com b = y &minus; m&middot;x. Uma tabela com um intervalo vertical (mesmo x, y diferente) tem uma inclinação indefinida para esse intervalo, e linhas idênticas não têm inclinação alguma.",
+          "type": "p"
+        }
+      ],
+      "h2": "Inclinação de uma fórmula de tabela",
+      "id": "slope-from-a-table-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Insira seus pontos na tabela acima, um par por linha, em ordem. A calculadora calcula a inclinação entre cada par de linhas consecutivas e as compara:",
+          "type": "p"
+        },
+        {
+          "items": [
+            "**Insira as linhas.** Digite um valor xey em cada linha. Use Adicionar linha para obter mais pontos ou Remover para eliminar uma linha. Frações e decimais são aceitos.",
+            "**Leia as inclinações de intervalo.** Cada par consecutivo fornece uma inclinação de intervalo, mostrada abaixo da tabela e na solução passo a passo.",
+            "**Compare-os.** Se todas as inclinações dos intervalos forem iguais, a tabela é colinear e esse valor é a inclinação da linha. Se forem diferentes, não existe uma única inclinação constante.",
+            "**Selecione dois pontos.** Use os botões de opção Ponto A e Ponto B para escolher duas linhas quaisquer. A calculadora mostra a inclinação, a subida e o percurso exatamente entre esses dois pontos, e o gráfico os destaca."
+          ],
+          "type": "steps"
+        }
+      ],
+      "h2": "Como usar a inclinação da calculadora de tabela e gráfico",
+      "id": "how-to-find-slope-from-a-table"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Mude para o modo Gráfico para trabalhar diretamente com os pontos plotados. Arraste qualquer ponto para movê-lo — a tabela é atualizada para corresponder. Clique em um ponto para selecioná-lo como Ponto A e clique em outro para selecioná-lo como Ponto B; o gráfico desenha o segmento entre eles com um triângulo de elevação e percurso, e a calculadora mostra a inclinação. Clique no espaço vazio do gráfico para adicionar um novo ponto à tabela.",
+          "type": "p"
+        },
+        {
+          "text": "Cada ponto da tabela é plotado. Os pontos são unidos em ordem de linha para que você possa ver a forma dos dados, mas o gráfico apenas desenha uma linha reta completa através dos pontos selecionados quando a tabela é colinear. Os pontos não colineares nunca são mostrados como uma linha exata.",
+          "type": "p"
+        }
+      ],
+      "h2": "Como encontrar a inclinação de um gráfico",
+      "id": "how-to-find-slope-from-a-graph"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Cada exemplo abaixo mostra o cálculo completo. Selecione &ldquo;Tente este exemplo&rdquo; para carregá-lo na calculadora acima.",
+          "type": "p"
+        },
+        {
+          "html": "<div class=\"example-list\"><article class=\"example-card\"><h3>Exemplo 1 — tabela colinear</h3><p class=\"example-given\">Dada: a tabela (1, 3), (3, 7), (5, 11).</p><ol><li>Inclinações de intervalo: m&#8321; = (7 &minus; 3) / (3 &minus; 1) = 4 / 2 = 2; m&#8322; = (11 &minus; 7) / (5 &minus; 3) = 4 / 2 = 2.</li><li>Ambas as inclinações de intervalo são 2, portanto os pontos são colineares.</li><li>A interceptação y é b = 3 &minus; 2 &times; 1 = 1, então a linha é y = 2x + 1.</li></ol><p><span class=\"example-answer\">Resposta: m = 2. A equação da reta é y = 2x + 1.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-table-example=\"collinear\">Teste este exemplo</button></article><article class=\"example-card\"><h3>Exemplo 2 — tabela não colinear</h3><p class=\"example-given\">Dada: a tabela (1, 3), (3, 7), (5, 12).</p><ol><li>Inclinações de intervalo: m&#8321; = (7 &minus; 3) / (3 &minus; 1) = 4 / 2 = 2; m&#8322; = (12 &minus; 7) / (5 &minus; 3) = 5 / 2.</li><li>As inclinações de intervalo 2 e 5/2 não são iguais, portanto os pontos não estão em uma única linha reta.</li><li>A inclinação entre o primeiro e o último ponto é (12 &minus; 3) / (5 &minus; 1) = 9 / 4, mas essa é apenas a inclinação do segmento que os une.</li></ol><p><span class=\"example-answer\">Resposta: nenhuma inclinação constante. As inclinações de intervalo são 2 e 5/2.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-table-example=\"noncollinear\">Teste este exemplo</button></article><article class=\"example-card\"><h3>Exemplo 3 — Tabela constante, inclinação zero</h3><p class=\"example-given\">Dada: a tabela (0, 5), (2, 5), (4, 5).</p><ol><li>Inclinações de intervalo: m&#8321; = (5 &minus; 5) / (2 &minus; 0) = 0 / 2 = 0; m&#8322; = (5 &minus; 5) / (4 &minus; 2) = 0 / 2 = 0.</li><li>Ambas as inclinações de intervalo são 0, portanto os pontos são colineares em uma linha horizontal.</li></ol><p><span class=\"example-answer\">Resposta: m = 0. A linha é y = 5.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-table-example=\"constant-zero\">Teste este exemplo</button></article></div>",
+          "type": "html"
+        }
+      ],
+      "h2": "Inclinação de exemplos de calculadora de tabela e gráfico",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Tabelas não colineares.** Quando as inclinações dos intervalos diferem, a tabela não descreve uma linha reta e não existe uma inclinação única. A calculadora informa isso claramente e ainda fornece a inclinação entre quaisquer dois pontos selecionados.",
+          "type": "p"
+        },
+        {
+          "text": "**Intervalos verticais.** Duas linhas com o mesmo valor de x e valores de y diferentes formam um intervalo vertical cuja inclinação é indefinida. Uma tabela contendo um não tem inclinação constante única.",
+          "type": "p"
+        },
+        {
+          "text": "**Linhas idênticas.** Duas linhas com o mesmo x e o mesmo y são um ponto, não uma direção. Eles não têm inclinação e não determinam uma linha por conta própria.",
+          "type": "p"
+        },
+        {
+          "text": "**Sem linha de regressão.** Esta calculadora informa inclinações exatas entre os pontos inseridos. Ela não ajusta uma linha de melhor ajuste (regressão) através de pontos dispersos, porque uma linha de regressão é uma aproximação, e não a inclinação exata dos dados.",
+          "type": "p"
+        },
+        {
+          "text": "**A ordem das linhas é importante.** As inclinações de intervalo são calculadas entre linhas consecutivas na ordem mostrada. Reordenar as linhas altera quais pares são comparados, portanto, mantenha a tabela na ordem em que os valores foram fornecidos.",
+          "type": "p"
+        }
+      ],
+      "h2": "Casos especiais e limitações",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "encontre a inclinação de dois pontos, uma equação, ou elevação e percurso, com um gráfico interativo e soluções passo a passo.",
+              "href": "/",
+              "name": "Calculadora de inclinação"
+            },
+            {
+              "description": "encontre todas as formas de uma reta a partir de dois pontos.",
+              "href": "/line-equation-calculator/",
+              "name": "Calculadora de equação da reta"
+            },
+            {
+              "description": "encontre a taxa média de variação de uma função em um intervalo ou entre dois pontos.",
+              "href": "/average-rate-change-calculator/",
+              "name": "Calculadora de taxa média de variação"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Calculadoras relacionadas",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Perguntas frequentes",
+    "items": [
+      {
+        "answer": "Calcule a inclinação entre cada par de linhas consecutivas: m = (y₂ − y₁) / (x₂ − x₁) para as linhas 1 e 2, depois as linhas 2 e 3 e assim por diante. Se cada inclinação do intervalo for a mesma, esse valor será a inclinação da reta que atravessa a tabela. Se as inclinações dos intervalos forem diferentes, os pontos não estarão em uma única linha reta.",
+        "question": "Como você encontra a inclinação de uma mesa?"
+      },
+      {
+        "answer": "Isso significa que os pontos não são colineares — eles não estão em uma linha reta — portanto não existe uma inclinação constante única para toda a tabela. Você ainda pode encontrar a inclinação entre dois pontos selecionados, mas essa inclinação descreve apenas o segmento entre esses dois pontos.",
+        "question": "O que significa se as inclinações dos intervalos forem diferentes?"
+      },
+      {
+        "answer": "Sim, quando a mesa é colinear. Depois de conhecer a inclinação constante m, encontre a interceptação y de qualquer linha com b = y − m·x e, em seguida, escreva y = mx + b. Por exemplo, a tabela (1, 3), (3, 7), (5, 11) tem inclinação 2 e b = 3 − 2 × 1 = 1, então a equação é y = 2x + 1.",
+        "question": "Posso encontrar a equação da reta em uma tabela?"
+      },
+      {
+        "answer": "Esse intervalo é vertical: o percurso é zero, então sua inclinação é indefinida. Uma tabela contendo um intervalo vertical não tem inclinação constante única, porque a divisão por zero não está definida.",
+        "question": "O que acontece quando duas linhas têm o mesmo valor de x?"
+      },
+      {
+        "answer": "Duas linhas idênticas são o mesmo ponto, portanto não têm inclinação e não determinam uma direção. A calculadora informa que não existe uma linha única para esse par em vez de mostrar uma inclinação.",
+        "question": "O que acontece quando duas linhas são idênticas?"
+      },
+      {
+        "answer": "Escolha dois pontos na linha e use subida sobre percurso: inclinação = (mudança em y) / (mudança em x). No modo Gráfico acima, arraste os pontos no gráfico ou clique em um ponto para selecioná-lo, e a calculadora mostra a subida, o percurso e a inclinação entre os dois pontos selecionados.",
+        "question": "Como encontro a inclinação de um gráfico?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Como usar a inclinação da calculadora de tabela e gráfico",
+    "steps": [
+      {
+        "name": "Como encontrar a inclinação de uma mesa",
+        "text": "Insira seus pontos na tabela acima, um par por linha, em ordem. A calculadora calcula a inclinação entre cada par de linhas consecutivas e as compara:"
+      },
+      {
+        "name": "Como encontrar a inclinação de um gráfico",
+        "text": "Mude para o modo Gráfico para trabalhar diretamente com os pontos plotados. Arraste qualquer ponto para movê-lo — a tabela é atualizada para corresponder. Clique em um ponto para selecioná-lo como Ponto A e clique em outro para selecioná-lo como Ponto B; o gráfico desenha o segmento entre eles com um triângulo de elevação e percurso, e a calculadora mostra a inclinação. Clique no espaço vazio do gráfico para adicionar um novo ponto à tabela."
+      }
+    ]
+  },
+  "tryIt": "Teste este exemplo",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Início"
+    },
+    {
+      "label": "Calculadora de inclinação a partir de tabela e gráfico"
+    }
+  ],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nO conteúdo matemático desta página segue o CalculatorSlope\npadrões editoriais: fórmulas são verificadas, exemplos são trabalhados\nda própria calculadora, e casos especiais são indicados claramente."
+}

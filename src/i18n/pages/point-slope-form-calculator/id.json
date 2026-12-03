@@ -1,0 +1,355 @@
+{
+  "slug": "point-slope-form-calculator",
+  "title": "Kalkulator Bentuk Titik-Kemiringan – Langkah, Bentuk & Grafik 2027",
+  "description": "Temukan bentuk titik-kemiringan y − y₁ = m(x − x₁) dari titik dan kemiringan atau dari dua titik pada 2027. Dapatkan bentuk slope-intercept, bentuk standar, dan langkah.",
+  "h1": "Kalkulator Bentuk Titik-Kemiringan",
+  "lead": "**Kalkulator Bentuk Titik-Kemiringan** menulis persamaan garis melalui titik yang diketahui dengan kemiringan yang diketahui. Masukkan titik dan kemiringan, atau dua titik, dan dapatkan bentuk titik-kemiringan beserta bentuk slope-intercept dan bentuk standar yang setara, langkah, dan grafik.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Kalkulator bentuk titik-kemiringan",
+      "modeLabel": "Mode kalkulator",
+      "modePointSlope": "Titik & Kemiringan",
+      "modeTwoPoints": "Dua Titik",
+      "dragTip": "Tips: seret titik jangkar pada grafik, atau gunakan tombol panah saat titik difokuskan. Koordinat di bawah diperbarui secara otomatis.",
+      "pointLabel": "Titik",
+      "pointALabel": "Titik A",
+      "pointBLabel": "Titik B",
+      "slopeLabel": "Kemiringan (m)",
+      "slopeSliderLabel": "Sesuaikan kemiringan (m)",
+      "inputHint": "Masukkan angka, desimal, atau pecahan.",
+      "twoPointsHint": "Masukkan koordinat dua titik pada garis.",
+      "calculateButton": "Hitung",
+      "resetButton": "Atur Ulang",
+      "tryExampleButton": "Coba Contoh",
+      "resultsHeading": "Hasil",
+      "resultEmptyInitial": "Masukkan titik dan kemiringan untuk menghitung bentuk titik-kemiringan.",
+      "resultLabel": "Bentuk titik-kemiringan",
+      "copyButton": "Salin Hasil",
+      "graphSummary": "Grafik",
+      "zoomInButton": "Perbesar",
+      "zoomOutButton": "Perkecil",
+      "graphResetButton": "Atur Ulang Grafik",
+      "detailsSummary": "Hasil terperinci",
+      "detailSlope": "Kemiringan (m)",
+      "detailSlopeIntercept": "Bentuk slope-intercept",
+      "detailStandard": "Bentuk standar",
+      "detailYIntercept": "Perpotongan-Y (b)",
+      "detailXIntercept": "Perpotongan-X",
+      "detailClassification": "Klasifikasi",
+      "stepsHeading": "Solusi langkah demi langkah",
+      "stepsEmpty": "Langkah perhitungan akan muncul di sini setelah Anda menghitung bentuk titik-kemiringan.",
+      "graphTitle": "Grafik garis",
+      "graphDescription": "Grafik interaktif yang menunjukkan garis. Seret titik untuk mengubahnya, atau gunakan tombol panah saat titik difokuskan.",
+      "graphAriaLabel": "Grafik koordinat interaktif",
+      "graphEmptyText": "Masukkan nilai untuk menggambar garis."
+    },
+    "templates": {
+      "errorDistinctPoints": "Masukkan dua titik berbeda untuk menentukan garis yang unik.",
+      "errorEmpty": "Periksa input di atas — bentuk titik-kemiringan belum dapat dihitung.",
+      "graphDescEmpty": "Belum ada grafik yang ditampilkan. Masukkan nilai yang valid untuk menggambar garis.",
+      "graphDescVertical": "Grafik garis vertikal {equation} melalui titik jangkar {anchor}. Garis tidak memiliki bentuk titik-kemiringan.",
+      "graphDescLine": "Grafik garis melalui titik jangkar {anchor} dengan kemiringan {slope}. Bentuk titik-kemiringannya adalah {equation}.",
+      "noteVertical": "Garis vertikal tidak memiliki kemiringan berhingga, sehingga tidak memiliki bentuk titik-kemiringan. Garisnya adalah x = koordinat-x titik jangkar.",
+      "noteHorizontal": "Garis horizontal — kemiringannya 0.",
+      "noteNegative": "Kemiringan negatif — garis turun dari kiri ke kanan.",
+      "notePositive": "Kemiringan positif — garis naik dari kiri ke kanan.",
+      "classificationVertical": "Garis vertikal",
+      "classificationZero": "Kemiringan nol",
+      "classificationNegative": "Kemiringan negatif",
+      "classificationPositive": "Kemiringan positif",
+      "statusVertical": "Garis vertikal {equation}. Garis tidak memiliki bentuk titik-kemiringan.",
+      "statusResult": "Bentuk titik-kemiringan adalah {equation}.",
+      "statusReset": "Kalkulator diatur ulang. Masukkan nilai untuk menghitung bentuk titik-kemiringan.",
+      "copyTitle": "Kalkulator Bentuk Titik-Kemiringan — CalculatorSlope",
+      "copyAnchor": "Titik jangkar: {point}",
+      "copyPointSlope": "Bentuk titik-kemiringan: {equation}",
+      "copyLineNoForm": "Garis: {equation} (tanpa bentuk titik-kemiringan)",
+      "copySlope": "Kemiringan: {slope}",
+      "copySlopeUndefined": "Kemiringan: tidak terdefinisi",
+      "copySlopeIntercept": "Bentuk slope-intercept: {form}",
+      "copySlopeInterceptEmpty": "Bentuk slope-intercept: —",
+      "copyStandard": "Bentuk standar: {equation}",
+      "copyYIntercept": "Perpotongan-Y: {value}",
+      "copyYInterceptEmpty": "Perpotongan-Y: —",
+      "copyXIntercept": "Perpotongan-X: {value}",
+      "copyXInterceptEmpty": "Perpotongan-X: —",
+      "copySuccess": "Disalin ke papan klip.",
+      "copyFailed": "Penyalinan gagal — pilih hasilnya secara manual.",
+      "detailSlopeUndefined": "Tidak terdefinisi",
+      "detailSlopeApprox": "{slope} (≈ {decimal})",
+      "detailXInterceptEvery": "Setiap titik pada garis",
+      "graphRunLabel": "Jarak datar: {run}",
+      "graphRiseLabel": "Kenaikan: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphUndefinedSlope": "Kemiringan tidak terdefinisi",
+      "graphYIntPrefix": "perpotongan-y",
+      "graphXIntPrefix": "perpotongan-x",
+      "graphPointAriaDraggable": "Titik {name} di ({x}, {y}). Gunakan tombol panah untuk memindahkannya.",
+      "graphPointAriaStatic": "Titik {name} di ({x}, {y})",
+      "stepTitleIdentifyPS": "Langkah {n}: Kenali titik dan kemiringan",
+      "stepIdentifyPSDetail": "Garis melalui {point}, sehingga x₁ = {x1} dan y₁ = {y1}. Kemiringannya adalah m = {m}.",
+      "stepIdentifyPSResult": "Titik {point}, m = {m}",
+      "stepTitleWritePS": "Langkah {n}: Tulis bentuk titik-kemiringan",
+      "stepWritePSFormula": "y − y₁ = m(x − x₁)",
+      "stepWritePSDetail": "Bentuk titik-kemiringan dibangun di sekitar satu titik yang diketahui (x₁, y₁) dan kemiringan m.",
+      "stepWritePSResult": "y − y₁ = m(x − x₁)",
+      "stepTitleSubstitutePS": "Langkah {n}: Substitusikan titik dan kemiringan",
+      "stepSubstitutePSDetail": "Ganti x₁ dengan {x1}, y₁ dengan {y1}, dan m dengan {m}.",
+      "stepTitleConvert": "Langkah {n}: Ubah ke bentuk slope-intercept",
+      "stepConvertDetail": "Tambahkan y₁ ke kedua sisi untuk menyelesaikan y, lalu gabungkan suku-suku tetap.",
+      "stepTitleStateResult": "Langkah {n}: Nyatakan hasil",
+      "stepStateResultDetail": "Bentuk titik-kemiringannya adalah {pointSlope}. Garis yang sama dalam bentuk slope-intercept adalah {slopeIntercept}, dan dalam bentuk standar adalah {standard}.",
+      "stepIdenticalDetail": "Dua titik yang sama tidak menentukan garis yang unik, sehingga tidak ada bentuk titik-kemiringan untuk ditulis.",
+      "stepIdenticalResult": "Tidak ada garis unik",
+      "stepVerticalDetail": "Garis vertikal tidak memiliki kemiringan berhingga, sehingga tidak memiliki bentuk titik-kemiringan. Garisnya adalah {standard}.",
+      "stepVerticalResult": "Tidak ada bentuk titik-kemiringan",
+      "stepWritePSAnchorDetail": "Gunakan salah satu titik sebagai jangkar. Dengan titik A {pointA}: ganti x₁ dengan {x1}, y₁ dengan {y1}, dan m dengan {m}."
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Diagram Kalkulator Bentuk Titik-Kemiringan: y − 5 = 3(x − 2) melalui jangkar (2, 5)",
+          "caption": "Kalkulator Bentuk Titik-Kemiringan — y − 5 = 3(x − 2) melalui jangkar (2, 5)",
+          "height": 300,
+          "src": "/images/point-slope-form-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "Bentuk titik-kemiringan menulis persamaan garis lurus di sekitar satu titik yang terletak di atasnya. Jika garis melalui titik (x₁, y₁) dan memiliki kemiringan m, bentuk titik-kemiringannya adalah y − y₁ = m(x − x₁). Titik itu berada pada garis berdasarkan konstruksinya: substitusikan x = x₁ dan sisi kanan menjadi nol, sehingga tersisa y = y₁.",
+          "type": "p"
+        },
+        {
+          "text": "Ini adalah bentuk alami ketika Anda mengetahui titik dan kemiringan tetapi bukan perpotongan-y. Mencari perpotongan terlebih dahulu akan menjadi langkah tambahan; bentuk titik-kemiringan melewatinya. Setelah Anda memilikinya, satu penataan ulang menghasilkan bentuk slope-intercept, dan memindahkan suku-sukunya menghasilkan bentuk standar.",
+          "type": "p"
+        }
+      ],
+      "h2": "Apa Itu Bentuk Titik-Kemiringan?",
+      "id": "what-is-point-slope-form"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "y - y_1 = m(x - x_1)",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Simbol",
+            "Arti"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Kemiringan garis"
+            ],
+            [
+              "<em>x&#8321;, y&#8321;</em>",
+              "Koordinat titik yang diketahui pada garis (jangkar)"
+            ],
+            [
+              "<em>x, y</em>",
+              "Koordinat titik lain mana pun pada garis"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "Kemiringan m harus berupa angka berhingga. Garis vertikal tidak memiliki kemiringan berhingga, sehingga tidak memiliki bentuk titik-kemiringan. Ketika titik jangkar memiliki koordinat negatif, pengurangan menjadi penjumlahan: untuk titik (−2, 4), bentuknya ditulis y − 4 = m(x + 2), tidak pernah dengan negatif ganda.",
+          "type": "p"
+        }
+      ],
+      "h2": "Rumus Bentuk Titik-Kemiringan",
+      "id": "point-slope-form-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Dari Titik dan Kemiringan",
+          "type": "h3"
+        },
+        {
+          "text": "Pilih mode Titik &amp; Kemiringan dan masukkan titik jangkar dan kemiringan. Kalkulator menulis bentuk titik-kemiringan, lalu bentuk slope-intercept dan bentuk standar. Seret titik jangkar pada grafik untuk memindahkan garis, atau gunakan penggeser kemiringan untuk memutarnya mengelilingi jangkar.",
+          "type": "p"
+        },
+        {
+          "text": "Dari Dua Titik",
+          "type": "h3"
+        },
+        {
+          "text": "Pilih mode Dua Titik dan masukkan kedua titik. Kalkulator menemukan kemiringan dari kedua titik dan menulis bentuk titik-kemiringan menggunakan titik pertama sebagai jangkar. Titik mana pun dapat digunakan — keduanya menghasilkan garis yang sama.",
+          "type": "p"
+        }
+      ],
+      "h2": "Cara Menggunakan Kalkulator Bentuk Titik-Kemiringan",
+      "id": "how-to-use"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Setiap contoh di bawah menunjukkan perhitungan lengkap. Pilih &ldquo;Coba Contoh Ini&rdquo; untuk memuatnya ke kalkulator di atas.",
+          "type": "p"
+        },
+        {
+          "answer": "Jawaban: y − 5 = 3(x − 2). Dalam bentuk slope-intercept, y = 3x − 1.",
+          "given": "Diketahui: titik (2, 5) dan kemiringan m = 3.",
+          "mode": "two-points",
+          "steps": [
+            "Substitusikan ke dalam y − y₁ = m(x − x₁): y − 5 = 3(x − 2).",
+            "Selesaikan untuk y: y = 3(x − 2) + 5 = 3x − 6 + 5 = 3x − 1.",
+            "Bentuk standarnya adalah 3x − y = 1."
+          ],
+          "title": "Contoh 1 — Titik dan kemiringan",
+          "type": "example",
+          "values": {
+            "x1": "2",
+            "x2": "3",
+            "y1": "5",
+            "y2": "8"
+          }
+        },
+        {
+          "answer": "Jawaban: y − 4 = −0.5(x + 2). Dalam bentuk slope-intercept, y = −0.5x + 3.",
+          "given": "Diketahui: titik (−2, 4) dan kemiringan m = −1/2.",
+          "mode": "two-points",
+          "steps": [
+            "Substitusikan ke dalam y − y₁ = m(x − x₁): y − 4 = −1/2(x − (−2)).",
+            "Mengurangi −2 sama dengan menambah 2: y − 4 = −0.5(x + 2).",
+            "Selesaikan untuk y: y = −0.5(x + 2) + 4 = −0.5x − 1 + 4 = −0.5x + 3."
+          ],
+          "title": "Contoh 2 — Koordinat dan kemiringan negatif",
+          "type": "example",
+          "values": {
+            "x1": "-2",
+            "x2": "0",
+            "y1": "4",
+            "y2": "3"
+          }
+        },
+        {
+          "answer": "Jawaban: y − 4 = 2(x − 0). Dalam bentuk slope-intercept, y = 2x + 4.",
+          "given": "Diketahui: titik (0, 4) dan kemiringan m = 2.",
+          "mode": "two-points",
+          "steps": [
+            "Substitusikan ke dalam y − y₁ = m(x − x₁): y − 4 = 2(x − 0).",
+            "Titik (0, 4) adalah perpotongan-y, sehingga b = 4.",
+            "Selesaikan untuk y: y = 2x + 4."
+          ],
+          "title": "Contoh 3 — Jangkar pada sumbu-y",
+          "type": "example",
+          "values": {
+            "x1": "0",
+            "x2": "1",
+            "y1": "4",
+            "y2": "6"
+          }
+        }
+      ],
+      "h2": "Contoh Kalkulator Bentuk Titik-Kemiringan",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Kemiringan berhingga diperlukan.** Bentuk titik-kemiringan membutuhkan kemiringan berhingga m. Garis vertikal tidak memiliki kemiringan berhingga, sehingga tidak memiliki bentuk titik-kemiringan; persamaannya adalah x = x₁.",
+          "type": "p"
+        },
+        {
+          "text": "**Titik yang sama.** Dua titik yang sama tidak menentukan garis yang unik, sehingga tidak ada kemiringan dan tidak ada bentuk titik-kemiringan untuk ditulis.",
+          "type": "p"
+        },
+        {
+          "text": "**Garis horizontal.** Garis horizontal memiliki kemiringan 0, sehingga bentuk titik-kemiringannya adalah y − y₁ = 0, yang disederhanakan menjadi y = y₁.",
+          "type": "p"
+        },
+        {
+          "text": "**Koordinat negatif.** Mengurangi koordinat negatif ditulis sebagai penjumlahan — y + 2, bukan y − −2 — sehingga bentuknya tetap mudah dibaca.",
+          "type": "p"
+        }
+      ],
+      "h2": "Kasus Khusus dan Batasan",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "temukan kemiringan garis dari dua titik, persamaan, atau kenaikan dan jarak datar.",
+              "href": "/",
+              "name": "Kalkulator Kemiringan"
+            },
+            {
+              "description": "tulis garis sebagai y = mx + b.",
+              "href": "/slope-intercept-form-calculator/",
+              "name": "Kalkulator Bentuk Slope-Intercept"
+            },
+            {
+              "description": "temukan setiap bentuk garis dari dua titik.",
+              "href": "/line-equation-calculator/",
+              "name": "Kalkulator Persamaan Garis"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Kalkulator Terkait",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Pertanyaan yang Sering Diajukan",
+    "items": [
+      {
+        "answer": "Bentuk titik-kemiringan digunakan ketika Anda mengetahui satu titik pada garis dan kemiringan, tetapi bukan perpotongan-y. Bentuk ini memungkinkan Anda menulis persamaan garis sekaligus, tanpa mencari perpotongan terlebih dahulu.",
+        "question": "Untuk apa bentuk titik-kemiringan digunakan?"
+      },
+      {
+        "answer": "Selesaikan untuk y: tambahkan y₁ ke kedua sisi dan jabarkan. Misalnya, y − 5 = 3(x − 2) menjadi y = 3(x − 2) + 5 = 3x − 6 + 5 = 3x − 1. Bentuk slope-intercept-nya adalah y = 3x − 1.",
+        "question": "Bagaimana cara mengubah bentuk titik-kemiringan menjadi bentuk slope-intercept?"
+      },
+      {
+        "answer": "Mengurangi bilangan negatif menjadi penjumlahan: y − (−2) ditulis sebagai y + 2, dan (x − (−3)) ditulis sebagai (x + 3). Kalkulator menulis bentuknya seperti ini, sehingga Anda tidak pernah melihat negatif ganda yang membingungkan.",
+        "question": "Bagaimana jika titik memiliki koordinat negatif?"
+      },
+      {
+        "answer": "Tidak. Garis vertikal tidak memiliki kemiringan berhingga, dan bentuk titik-kemiringan membutuhkan satu. Garis vertikal melalui titik (x₁, y₁) ditulis sebagai x = x₁.",
+        "question": "Bisakah Anda menggunakan bentuk titik-kemiringan untuk garis vertikal?"
+      },
+      {
+        "answer": "Titik mana pun dapat digunakan sebagai jangkar. Kedua persamaan titik-kemiringan tampak berbeda — misalnya, y − 3 = 2(x − 1) dan y − 9 = 2(x − 4) — tetapi keduanya disederhanakan menjadi bentuk slope-intercept yang sama, y = 2x + 1, karena keduanya menggambarkan garis yang sama.",
+        "question": "Titik mana yang Anda gunakan jika memiliki dua titik?"
+      },
+      {
+        "answer": "Bentuk titik-kemiringan dibangun di sekitar titik yang diketahui dan kemiringan: y − y₁ = m(x − x₁). Bentuk slope-intercept dibangun di sekitar kemiringan dan perpotongan-y: y = mx + b. Bentuk titik-kemiringan adalah pilihan alami ketika perpotongannya tidak diketahui; bentuk slope-intercept adalah pilihan alami ketika Anda ingin membaca kemiringan dan perpotongan secara langsung.",
+        "question": "Apa perbedaan bentuk titik-kemiringan dengan bentuk slope-intercept?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Cara Menggunakan Kalkulator Bentuk Titik-Kemiringan",
+    "steps": [
+      {
+        "name": "Dari Titik dan Kemiringan",
+        "text": "Pilih mode Titik & Kemiringan dan masukkan titik jangkar dan kemiringan. Kalkulator menulis bentuk titik-kemiringan, lalu bentuk slope-intercept dan bentuk standar. Seret titik jangkar pada grafik untuk memindahkan garis, atau gunakan penggeser kemiringan untuk memutarnya mengelilingi jangkar."
+      },
+      {
+        "name": "Dari Dua Titik",
+        "text": "Pilih mode Dua Titik dan masukkan kedua titik. Kalkulator menemukan kemiringan dari kedua titik dan menulis bentuk titik-kemiringan menggunakan titik pertama sebagai jangkar. Titik mana pun dapat digunakan — keduanya menghasilkan garis yang sama."
+      }
+    ]
+  },
+  "tryIt": "Coba Contoh Ini",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Beranda"
+    },
+    {
+      "label": "Kalkulator Bentuk Titik-Kemiringan"
+    }
+  ],
+  "authorNote": "<strong>Penulis: James Smith</strong><br />\nKonten matematika di halaman ini mengikuti standar editorial CalculatorSlope: rumus diverifikasi, contoh dikerjakan\ndari kalkulator itu sendiri, dan kasus-kasus khusus dinyatakan dengan jelas.\nLihat <a href=\"/editorial-policy/\">Kebijakan Editorial</a> untuk mengetahui cara\nrumus dan contoh diperiksa."
+}

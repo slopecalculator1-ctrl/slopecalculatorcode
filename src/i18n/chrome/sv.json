@@ -1,0 +1,386 @@
+{
+  "backToTop": "Tillbaka till toppen",
+  "breadcrumbHome": "Startsida",
+  "breadcrumbLabel": "Brödsmulor",
+  "footer": {
+    "allCalculators": "Alla räknare",
+    "browse": "Bläddra",
+    "calculators": "Räknare",
+    "company": "Företag",
+    "contact": "Kontakt",
+    "copyright": "© {year} CalculatorSlope. Alla rättigheter förbehållna.",
+    "description": "Gratis lutningsräknare med exakta bråk, steg-för-steg-lösningar och interaktiva diagram.",
+    "legal": "Juridik"
+  },
+  "footerCalculators": [
+    {
+      "group": "Kärnmatematik",
+      "links": [
+        {
+          "href": "/",
+          "label": "Lutningsräknare"
+        },
+        {
+          "href": "/slope-intercept-form-calculator/",
+          "label": "Räknare för lutning och skärningspunkt"
+        },
+        {
+          "href": "/point-slope-form-calculator/",
+          "label": "Punkt-lutningsräknare"
+        },
+        {
+          "href": "/line-equation-calculator/",
+          "label": "Linjens ekvationsräknare"
+        },
+        {
+          "href": "/parallel-perpendicular-line-calculator/",
+          "label": "Räknare för parallella och vinkelräta linjer"
+        },
+        {
+          "href": "/table-slope-calculator/",
+          "label": "Lutningsräknare från tabell"
+        },
+        {
+          "href": "/rise-over-run-calculator/",
+          "label": "Rise-over-run-räknare"
+        },
+        {
+          "href": "/average-rate-change-calculator/",
+          "label": "Förändringstakträknare"
+        }
+      ]
+    },
+    {
+      "group": "Omvandlingar",
+      "links": [
+        {
+          "href": "/slope-percentage-calculator/",
+          "label": "Lutningsprocenträknare"
+        },
+        {
+          "href": "/slope-to-degrees-calculator/",
+          "label": "Lutning-till-grader-räknare"
+        },
+        {
+          "href": "/slope-ratio-calculator/",
+          "label": "Lutningsförhållanderäknare"
+        },
+        {
+          "href": "/slope-conversion-calculator/",
+          "label": "Lutningsomvandlare"
+        },
+        {
+          "href": "/slope-grade-calculator/",
+          "label": "Lutningsgradsräknare"
+        }
+      ]
+    },
+    {
+      "group": "Bygg & konstruktion",
+      "links": [
+        {
+          "href": "/roof-pitch-calculator/",
+          "label": "Taklutningsräknare"
+        },
+        {
+          "href": "/ramp-slope-calculator/",
+          "label": "Ramplutningsräknare"
+        },
+        {
+          "href": "/road-slope-calculator/",
+          "label": "Väglutningsräknare"
+        },
+        {
+          "href": "/drainage-slope-calculator/",
+          "label": "Dräneringslutningsräknare"
+        },
+        {
+          "href": "/pipe-slope-calculator/",
+          "label": "Rörlutningsräknare"
+        },
+        {
+          "href": "/landscape-slope-calculator/",
+          "label": "Terränglutningsräknare"
+        }
+      ]
+    },
+    {
+      "group": "Tillgänglighet",
+      "links": [
+        {
+          "href": "/ada-ramp-calculator/",
+          "label": "ADA-rampräknare"
+        }
+      ]
+    },
+    {
+      "group": "Mått & enheter",
+      "links": [
+        {
+          "href": "/height-distance-slope-calculator/",
+          "label": "Lutningsräknare för höjd och avstånd"
+        },
+        {
+          "href": "/feet-inches-slope-calculator/",
+          "label": "Lutningsräknare för fot och tum"
+        },
+        {
+          "href": "/metric-slope-calculator/",
+          "label": "Metrisk lutningsräknare"
+        }
+      ]
+    },
+    {
+      "group": "Data & specialräknare",
+      "links": [
+        {
+          "href": "/linear-regression-calculator/",
+          "label": "Linjär regressionsräknare"
+        },
+        {
+          "href": "/numpy-slope-calculator/",
+          "label": "NumPy-lutningsräknare"
+        },
+        {
+          "href": "/qgis-slope-calculator/",
+          "label": "QGIS-lutningsräknare"
+        },
+        {
+          "href": "/desmos-slope-calculator/",
+          "label": "Desmos-lutningsräknare"
+        },
+        {
+          "href": "/golf-slope-calculator/",
+          "label": "Golf-slope-räknare"
+        }
+      ]
+    }
+  ],
+  "footerCompany": [
+    {
+      "href": "/about/",
+      "label": "Om oss"
+    },
+    {
+      "href": "/editorial-policy/",
+      "label": "Redaktionella riktlinjer"
+    },
+    {
+      "href": "/contact/",
+      "label": "Kontakta oss"
+    }
+  ],
+  "footerLegal": [
+    {
+      "href": "/privacy-policy/",
+      "label": "Integritetspolicy"
+    },
+    {
+      "href": "/terms-of-use/",
+      "label": "Användarvillkor"
+    }
+  ],
+  "languageLabel": "Språk",
+  "mainNavLabel": "Huvudnavigering",
+  "nav": {
+    "about": "Om oss",
+    "calculators": "Räknare",
+    "contact": "Kontakta oss",
+    "home": "Startsida",
+    "menu": "Meny"
+  },
+  "navGroups": [
+    {
+      "group": "Kärnmatematik",
+      "links": [
+        {
+          "href": "/",
+          "label": "Lutningsräknare"
+        },
+        {
+          "href": "/",
+          "label": "Tvåpunktslutningsräknare"
+        },
+        {
+          "href": "/",
+          "label": "Lutningsräknare från koordinater"
+        },
+        {
+          "href": "/",
+          "label": "Lutningsräknare med diagram"
+        },
+        {
+          "href": "/",
+          "label": "Linjär lutningsräknare"
+        },
+        {
+          "href": "/",
+          "label": "Geometrilutningsräknare"
+        },
+        {
+          "href": "/#types-of-slope",
+          "label": "Räknare för negativ lutning"
+        },
+        {
+          "href": "/slope-intercept-form-calculator/",
+          "label": "Räknare för lutning och skärningspunkt"
+        },
+        {
+          "href": "/point-slope-form-calculator/",
+          "label": "Punkt-lutningsräknare"
+        },
+        {
+          "href": "/line-equation-calculator/",
+          "label": "Linjens ekvationsräknare"
+        },
+        {
+          "href": "/parallel-perpendicular-line-calculator/",
+          "label": "Räknare för parallella och vinkelräta linjer"
+        },
+        {
+          "href": "/table-slope-calculator/",
+          "label": "Lutningsräknare från tabell"
+        },
+        {
+          "href": "/rise-over-run-calculator/",
+          "label": "Rise-over-run-räknare"
+        },
+        {
+          "href": "/average-rate-change-calculator/",
+          "label": "Förändringstakträknare"
+        }
+      ]
+    },
+    {
+      "group": "Omvandlingar",
+      "links": [
+        {
+          "href": "/slope-percentage-calculator/",
+          "label": "Lutningsprocenträknare"
+        },
+        {
+          "href": "/slope-to-degrees-calculator/",
+          "label": "Lutning-till-grader-räknare"
+        },
+        {
+          "href": "/slope-ratio-calculator/",
+          "label": "Lutningsförhållanderäknare"
+        },
+        {
+          "href": "/slope-conversion-calculator/",
+          "label": "Lutningsomvandlare"
+        },
+        {
+          "href": "/slope-grade-calculator/",
+          "label": "Lutningsgradsräknare"
+        },
+        {
+          "href": "/slope-percentage-calculator/",
+          "label": "Ingenjörslutningsräknare"
+        },
+        {
+          "href": "/slope-percentage-calculator/",
+          "label": "Bygglutningsräknare"
+        }
+      ]
+    },
+    {
+      "group": "Bygg & konstruktion",
+      "links": [
+        {
+          "href": "/roof-pitch-calculator/",
+          "label": "Taklutningsräknare"
+        },
+        {
+          "href": "/ramp-slope-calculator/",
+          "label": "Ramplutningsräknare"
+        },
+        {
+          "href": "/road-slope-calculator/",
+          "label": "Väglutningsräknare"
+        },
+        {
+          "href": "/drainage-slope-calculator/",
+          "label": "Dräneringslutningsräknare"
+        },
+        {
+          "href": "/pipe-slope-calculator/",
+          "label": "Rörlutningsräknare"
+        },
+        {
+          "href": "/landscape-slope-calculator/",
+          "label": "Terränglutningsräknare"
+        }
+      ]
+    },
+    {
+      "group": "Tillgänglighet",
+      "links": [
+        {
+          "href": "/ada-ramp-calculator/",
+          "label": "ADA-rampräknare"
+        }
+      ]
+    },
+    {
+      "group": "Mått & enheter",
+      "links": [
+        {
+          "href": "/height-distance-slope-calculator/",
+          "label": "Lutningsräknare för höjd och avstånd"
+        },
+        {
+          "href": "/feet-inches-slope-calculator/",
+          "label": "Lutningsräknare för fot och tum"
+        },
+        {
+          "href": "/metric-slope-calculator/",
+          "label": "Metrisk lutningsräknare"
+        }
+      ]
+    },
+    {
+      "group": "Data & specialräknare",
+      "links": [
+        {
+          "href": "/linear-regression-calculator/",
+          "label": "Linjär regressionsräknare"
+        },
+        {
+          "href": "/numpy-slope-calculator/",
+          "label": "NumPy-lutningsräknare"
+        },
+        {
+          "href": "/qgis-slope-calculator/",
+          "label": "QGIS-lutningsräknare"
+        },
+        {
+          "href": "/desmos-slope-calculator/",
+          "label": "Desmos-lutningsräknare"
+        },
+        {
+          "href": "/golf-slope-calculator/",
+          "label": "Golf-slope-räknare"
+        }
+      ]
+    },
+    {
+      "group": "Bläddra",
+      "links": [
+        {
+          "href": "/calculators/",
+          "label": "Alla räknare"
+        }
+      ]
+    }
+  ],
+  "search": {
+    "clearLabel": "Rensa sökning",
+    "countTemplate": "Visar {shown} av {total} räknare",
+    "label": "Sök räknare",
+    "noResultsTemplate": "Ingen räknare matchar ”{query}”. Prova en annan sökning.",
+    "placeholder": "Sök räknare…"
+  },
+  "skipLink": "Hoppa till huvudinnehållet",
+  "useButtonTemplate": "Använd {name}"
+}

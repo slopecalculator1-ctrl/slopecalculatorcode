@@ -1,0 +1,504 @@
+{
+  "slug": "qgis-slope-calculator",
+  "title": "QGIS Slope Calculator – Terrain, DEM & Profile 2027",
+  "description": "Calculate terrain slope from elevation data the way QGIS does in 2027: rise over horizontal distance, the Horn algorithm on a 3×3 DEM grid, or a profile.",
+  "h1": "QGIS Slope Calculator",
+  "lead": "The **QGIS Slope Calculator** calculates terrain slope from elevation data the way QGIS does — from two elevation points, from a 3×3 DEM grid with Horn’s algorithm, or along a terrain profile.",
+  "introBlocks": [
+    {
+      "type": "lead",
+      "text": "This web page does **not run QGIS**. It computes the same numbers QGIS’s slope tools produce from elevation data, so you can check a result by hand or learn the method before running the real tool on a raster."
+    }
+  ],
+  "calculator": {
+    "ui": {
+      "graphTriangleTitle": "Slope percentage triangle",
+      "graphTriangleDescription": "Interactive slope triangle. Drag the endpoint to change the rise and run; the slope percentage updates with it.",
+      "graphTriangleOriginLabel": "O (0, 0)",
+      "graphTriangleEmptyText": "Enter values to draw the slope triangle.",
+      "graphDemTitle": "3×3 DEM elevation grid",
+      "graphDemDescription": "Grid of nine elevation cells. Darker cells are higher. An arrow from the center cell shows the aspect direction, the downhill direction.",
+      "graphDemAriaLabel": "3 by 3 DEM elevation grid",
+      "graphDemEmptyText": "Enter nine elevations to draw the DEM grid.",
+      "calculatorHeading": "QGIS slope calculator",
+      "modeLabel": "Calculator mode",
+      "modeTwoPoint": "Two Elevation Points",
+      "modeDem": "3×3 DEM Grid",
+      "modeProfile": "Terrain Profile",
+      "hintTwoPoint": "Enter two elevation points with coordinates, as the QGIS Profile Tool does. Easting and northing use the same unit (usually metres); elevation uses the same unit.",
+      "pointALegend": "Point A",
+      "pointBLegend": "Point B",
+      "eastingLabel": "Easting (X)",
+      "northingLabel": "Northing (Y)",
+      "elevationLabel": "Elevation (Z)",
+      "inputHint": "Enter a number, decimal, or fraction.",
+      "hintDem": "Enter a 3×3 DEM elevation grid, as QGIS reads it from a raster. The slope is calculated for the center cell with Horn’s algorithm, using its eight neighbours.",
+      "demNwLabel": "NW",
+      "demNLabel": "N",
+      "demNeLabel": "NE",
+      "demWLabel": "W",
+      "demCenterLabel": "Center",
+      "demELabel": "E",
+      "demSwLabel": "SW",
+      "demSLabel": "S",
+      "demSeLabel": "SE",
+      "cellSizeLabel": "Cell size (m)",
+      "cellHint": "The ground distance covered by one raster cell, in the same unit as the elevations.",
+      "hintProfile": "Enter the start and end elevations of a terrain profile and the horizontal distance between them.",
+      "startElevationLabel": "Start elevation (m)",
+      "endElevationLabel": "End elevation (m)",
+      "horizontalDistanceLabel": "Horizontal distance (m)",
+      "calculateButton": "Calculate Slope",
+      "resetButton": "Reset",
+      "tryExampleButton": "Try an Example",
+      "resultsHeading": "Result",
+      "resultEmptyInitial": "Enter elevation data to calculate the slope.",
+      "resultLabel": "Slope grade",
+      "copyButton": "Copy Result",
+      "graphSummary": "Graph",
+      "detailsSummary": "Detailed results",
+      "stepsHeading": "Step-by-step solution",
+      "stepsEmpty": "Calculation steps will appear here after you calculate the slope."
+    },
+    "templates": {
+      "nE": "N {p0}° E",
+      "sE": "S {p0}° E",
+      "sW": "S {p0}° W",
+      "nW": "N {p0}° W",
+      "aNearlyLevel03": "A — Nearly level (0–3%)",
+      "bGentlySloping38": "B — Gently sloping (3–8%)",
+      "cStronglySloping815": "C — Strongly sloping (8–15%)",
+      "dModeratelySteep1530": "D — Moderately steep (15–30%)",
+      "eSteep3060": "E — Steep (30–60%)",
+      "fVerySteep60": "F — Very steep (60%+)",
+      "theTwoPointsShareThe": "The two points share the same easting and northing, so there is no horizontal distance and no slope to calculate.",
+      "step1FindTheHorizontal": "Step 1: Find the horizontal distance",
+      "horizontalDistanceΔE²ΔN²": "Horizontal distance = √(ΔE² + ΔN²)",
+      "horizontalDistance²²": "Horizontal distance = √({p0}² + {p1}²)",
+      "theEastingChangesByM": "The easting changes by {p0} m and the northing by {p1} m.",
+      "horizontalDistanceM": "Horizontal distance = {p0} m",
+      "step2FindTheElevation": "Step 2: Find the elevation change",
+      "elevationChangeZ₂Z₁": "Elevation change = Z₂ − Z₁",
+      "elevationChange": "Elevation change = {p0} − {p1}",
+      "theElevationFallsFromA": "The elevation falls from A to B, so the grade is negative (downhill).",
+      "bothPointsHaveTheSame": "Both points have the same elevation, so the ground is level between them.",
+      "theElevationRisesFromA": "The elevation rises from A to B, so the grade is positive (uphill).",
+      "elevationChangeM": "Elevation change = {p0} m",
+      "step3DivideTheElevation": "Step 3: Divide the elevation change by the horizontal distance",
+      "slopeElevationChangeHorizontalDistance": "Slope % = (Elevation change / Horizontal distance) × 100",
+      "slope100": "Slope % = ({p0} / {p1}) × 100",
+      "theSlopeGradeIsThe": "The slope grade is the rise over the horizontal run, expressed as a percentage. It is not an angle in degrees.",
+      "slopeGrade": "Slope grade = {p0}%",
+      "step4ConvertTheGrade": "Step 4: Convert the grade to an angle",
+      "angleArctanSlope100": "Angle = arctan(Slope % / 100)",
+      "angleArctan100": "Angle = arctan({p0} / 100)",
+      "theAngleIsTheArctangent": "The angle is the arctangent of the slope as a decimal.",
+      "angle": "Angle = {p0}°",
+      "horizontalDistance": "Horizontal distance",
+      "m": "{p0} m",
+      "elevationChange2": "Elevation change",
+      "3dDistance": "3D distance",
+      "slopeGrade2": "Slope grade",
+      "slopeAngle": "Slope angle",
+      "directionBearing": "Direction (bearing)",
+      "terrainClassUSDA": "Terrain class (USDA)",
+      "enterACellSizeGreater": "Enter a cell size greater than zero.",
+      "step1ApplyHornS": "Step 1: Apply Horn’s formula for dz/dx",
+      "dzDxNE2E": "dz/dx = ((NE + 2×E + SE) − (NW + 2×W + SW)) / (8 × cell size)",
+      "dzDx228": "dz/dx = (({p0} + 2×{p1} + {p2}) − ({p3} + 2×{p4} + {p5})) / (8 × {p6})",
+      "theEastColumnMinusThe": "The east column minus the west column, weighted so the cells beside the center count double, gives the rate of elevation change from west to east.",
+      "dzDx": "dz/dx = {p0}",
+      "step2ApplyHornS": "Step 2: Apply Horn’s formula for dz/dy",
+      "dzDyNW2N": "dz/dy = ((NW + 2×N + NE) − (SW + 2×S + SE)) / (8 × cell size)",
+      "dzDy228": "dz/dy = (({p0} + 2×{p1} + {p2}) − ({p3} + 2×{p4} + {p5})) / (8 × {p6})",
+      "theNorthRowMinusThe": "The north row minus the south row gives the rate of elevation change from south to north.",
+      "dzDy": "dz/dy = {p0}",
+      "step3CombineTheTwo": "Step 3: Combine the two gradients",
+      "slopeDzDx²DzDy²": "Slope = √(dz/dx² + dz/dy²)",
+      "slope²²": "Slope = √({p0}² + {p1}²)",
+      "theSlopeIsTheMagnitude": "The slope is the magnitude of the gradient vector: the steepest rate of elevation change at the center cell.",
+      "slope": "Slope = {p0}",
+      "step4ExpressTheSlope": "Step 4: Express the slope as a percent and an angle",
+      "slopeSlope100AngleArctan": "Slope % = Slope × 100; Angle = arctan(Slope)",
+      "percentGradeIsTheSlope": "Percent grade is the slope times 100. The angle is the arctangent of the slope.",
+      "slopeAngle2": "Slope = {p0}%, Angle = {p1}°",
+      "step5FindTheAspect": "Step 5: Find the aspect (downhill direction)",
+      "theCenterCellIsFlat": "The center cell is flat (both gradients are zero), so there is no downhill direction and the aspect is undefined.",
+      "theDownhillDirectionIsOpposite": "The downhill direction is opposite the gradient. Aspect = {p0}° clockwise from north, which faces {p1}.",
+      "aspectIsUndefinedFlatCell": "Aspect is undefined (flat cell).",
+      "aspect": "Aspect = {p0}° ({p1})",
+      "dzDxWestToEast": "dz/dx (west to east)",
+      "dzDySouthToNorth": "dz/dy (south to north)",
+      "aspect2": "Aspect",
+      "undefinedFlatCell": "Undefined (flat cell)",
+      "facing": "{p0}° ({p1}-facing)",
+      "cellSize": "Cell size",
+      "enterAHorizontalDistanceGreater": "Enter a horizontal distance greater than zero.",
+      "step1FindTheElevation": "Step 1: Find the elevation change",
+      "theEndElevationIsLower": "The end elevation is lower than the start, so the profile descends.",
+      "startAndEndElevationsAre": "Start and end elevations are equal, so the profile is level.",
+      "theEndElevationIsHigher": "The end elevation is higher than the start, so the profile climbs.",
+      "step2DivideByThe": "Step 2: Divide by the horizontal distance",
+      "averageGradeElevationChangeHorizontal": "Average grade = (Elevation change / Horizontal distance) × 100",
+      "averageGrade100": "Average grade = ({p0} / {p1}) × 100",
+      "thisIsTheAverageGrade": "This is the average grade along the whole profile, not the steepest part of it.",
+      "averageGrade": "Average grade = {p0}%",
+      "step3ConvertTheGrade": "Step 3: Convert the grade to an angle",
+      "angleArctanAverageGrade100": "Angle = arctan(Average grade / 100)",
+      "theAngleIsTheArctangent2": "The angle is the arctangent of the grade as a decimal.",
+      "averageGrade2": "Average grade",
+      "cell": "{p0} cell: {p1}",
+      "checkTheInputsAboveThe": "Check the inputs above — the slope cannot be calculated yet.",
+      "noGraphIsShownYet": "No graph is shown yet. Enter valid values to draw the terrain.",
+      "slopeAngle3": "Slope angle: {p0}°",
+      "horn1981SlopeForThe": "Horn (1981) slope for the center cell of the 3×3 DEM window — the method QGIS uses through GDAL.",
+      "averageGradeAlongTheWhole": "Average grade along the whole profile, not the steepest point on it.",
+      "slopeGradeBetweenTheTwo": "Slope grade between the two elevation points, from rise over horizontal distance.",
+      "33DEMGridThe": "3×3 DEM grid. The center cell is flat, so there is no aspect direction.",
+      "33DEMGridShaded": "3×3 DEM grid, shaded by elevation. The red arrow from the center cell points {p0}° clockwise from north ({p1}-facing) — the downhill direction.",
+      "terrainProfileTriangleWithHorizontal": "Terrain profile triangle with horizontal distance {p0} m and elevation change {p1} m. Drag the endpoint to change the distance or the end elevation. The average grade is {p2}%.",
+      "slopeTriangleWithHorizontalDistance": "Slope triangle with horizontal distance {p0} m and elevation change {p1} m. The slope grade is {p2}%.",
+      "slopeGradeIsAngle": "Slope grade is {p0}%, angle {p1}°.",
+      "enterElevationDataToCalculate": "Enter elevation data to calculate the slope.",
+      "calculatorResetEnterValuesTo": "Calculator reset. Enter values to calculate the slope.",
+      "qgisSlopeCalculatorCalculatorSlope": "QGIS Slope Calculator — CalculatorSlope",
+      "slopeGrade3": "Slope grade: {p0}%",
+      "copiedToClipboard": "Copied to clipboard.",
+      "copyFailedSelectTheResults": "Copy failed — select the results manually.",
+      "graphTriangleRunLabel": "Run: {run}",
+      "graphTriangleRiseLabel": "Rise: {rise}",
+      "graphTriangleEndpointAriaDraggable": "Triangle endpoint at run {run}, rise {rise}. Use arrow keys to move it.",
+      "graphTriangleEndpointAriaStatic": "Triangle endpoint at run {run}, rise {rise}",
+      "graphTriangleEndpointValueText": "run {run}, rise {rise}"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-qgis-slope",
+      "h2": "What Is QGIS Slope?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/qgis-slope-calculator-diagram.svg",
+          "alt": "QGIS Slope Calculator diagram: 26% grade, 14.57° — terrain slope from elevation",
+          "caption": "QGIS Slope Calculator — 26% grade, 14.57° — terrain slope from elevation",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "In QGIS, slope is a terrain measurement: how steeply the ground rises or falls at each cell of a digital elevation model (DEM). QGIS’s slope tool reads a DEM raster and produces a new raster in which every cell holds the slope at that location, in degrees or percent. The calculation uses Horn’s (1981) algorithm, a 3×3 moving window that compares each cell with its eight neighbours."
+        },
+        {
+          "type": "p",
+          "text": "For two points on the ground, slope is simpler: the elevation change divided by the horizontal distance between them — the same rise-over-run idea as the slope of a line, applied to terrain. Along a profile, the average grade is the total elevation change divided by the total horizontal distance. This page calculates all three: two points, the 3×3 DEM window, and the profile average."
+        }
+      ]
+    },
+    {
+      "id": "how-qgis-calculates-slope",
+      "h2": "How QGIS Calculates Slope (Horn’s Method)",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "QGIS processes a raster DEM using a 3×3 kernel to compute the directional derivatives dz/dx and dz/dy at the center cell. Given a 3×3 window with cell size L, QGIS calculates slope as:"
+        },
+        {
+          "type": "formula",
+          "tex": "dz/dx = \\frac{(NE + 2 \\times E + SE) - (NW + 2 \\times W + SW)}{8 \\times L}"
+        },
+        {
+          "type": "formula",
+          "tex": "dz/dy = \\frac{(NW + 2 \\times N + NE) - (SW + 2 \\times S + SE)}{8 \\times L}"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{slope degrees} = \\arctan\\left(\\sqrt{(dz/dx)^2 + (dz/dy)^2}\\right)"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{slope percent} = \\tan(\\text{slope degrees}) \\times 100"
+        },
+        {
+          "type": "p",
+          "text": "The aspect — the downhill direction — is the bearing clockwise from north of the direction opposite the gradient. A flat cell has a slope of 0° and no aspect."
+        },
+        {
+          "type": "h3",
+          "text": "Running the slope tool in QGIS"
+        },
+        {
+          "type": "p",
+          "text": "In QGIS, load the DEM raster, then open Raster &rarr; Analysis &rarr; Slope (or Processing &rarr; Toolbox &rarr; Slope). Select the DEM layer, choose degrees (the default) or percent output, set the Z factor — 1.0 for a projected coordinate system, 111120 for a geographic (latitude and longitude) one — and run it. The output is a slope raster with a value for every cell."
+        }
+      ]
+    },
+    {
+      "id": "slope-formula",
+      "h2": "Slope Formula for Two Elevation Points",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Between two points A and B, with easting, northing, and elevation, the slope grade is the elevation change divided by the horizontal distance:"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Horizontal distance} = \\sqrt{(E_B - E_A)^2 + (N_B - N_A)^2}"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Slope \\%} = \\frac{Z_B - Z_A}{\\text{Horizontal distance}} \\times 100"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Angle} = \\arctan\\left(\\frac{Z_B - Z_A}{\\text{Horizontal distance}}\\right)"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Symbol",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "<em>E, N</em>",
+              "Easting and northing (horizontal coordinates)"
+            ],
+            [
+              "<em>Z</em>",
+              "Elevation"
+            ],
+            [
+              "<em>L</em>",
+              "DEM cell size, in the same unit as the elevations"
+            ],
+            [
+              "<em>dz/dx, dz/dy</em>",
+              "Rate of elevation change west to east, and south to north (Horn’s algorithm)"
+            ],
+            [
+              "<em>Aspect</em>",
+              "Downhill direction, as a bearing clockwise from north"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slope-classification",
+      "h2": "Slope Classification Schemes",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The USDA soil survey classes, shown in the results, group slopes by percent grade:"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Class",
+            "Grade",
+            "Description"
+          ],
+          "rows": [
+            [
+              "A",
+              "0–3%",
+              "Nearly level"
+            ],
+            [
+              "B",
+              "3–8%",
+              "Gently sloping"
+            ],
+            [
+              "C",
+              "8–15%",
+              "Strongly sloping"
+            ],
+            [
+              "D",
+              "15–30%",
+              "Moderately steep"
+            ],
+            [
+              "E",
+              "30–60%",
+              "Steep"
+            ],
+            [
+              "F",
+              "60%+",
+              "Very steep"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The FAO guidelines use a similar scale for global soil mapping and land capability: 0–2% level, up to 30%+ steep. Classes are a summary, not a safety or engineering judgement — a slope’s stability depends on soil, water, and vegetation as well as its grade."
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "h2": "How to Use the QGIS Slope Calculator",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Two elevation points"
+        },
+        {
+          "type": "p",
+          "text": "Enter the easting, northing, and elevation of points A and B. The calculator returns the horizontal distance, the elevation change, the 3D distance, the slope grade and angle, and the bearing from A to B."
+        },
+        {
+          "type": "h3",
+          "text": "3×3 DEM grid"
+        },
+        {
+          "type": "p",
+          "text": "Enter the nine elevations of a DEM window and the cell size. The calculator applies Horn’s algorithm to the center cell and returns dz/dx, dz/dy, the slope grade and angle, and the aspect. The grid diagram shades cells by elevation and draws an arrow in the aspect direction."
+        },
+        {
+          "type": "h3",
+          "text": "Terrain profile"
+        },
+        {
+          "type": "p",
+          "text": "Enter the start and end elevations and the horizontal distance. The calculator returns the average grade along the profile. Drag the triangle endpoint to change the distance or the end elevation."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "QGIS Slope Calculator Examples",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Each example below shows the full calculation. Select &ldquo;Try This Example&rdquo; to load it into the calculator above."
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"example-list\">\n<article class=\"example-card\">\n<h3>Example 1 — Two elevation points</h3>\n<p class=\"example-given\">\nGiven: A = (0, 0, 50 m), B = (120, 160, 102 m).\n</p>\n<ol>\n<li>\nHorizontal distance = √(120² + 160²) = 200 m.\n</li>\n<li>\nElevation change = 102 − 50 = 52 m.\n</li>\n<li>\nSlope grade = (52 / 200) × 100 = 26%. Angle =\narctan(0.26) ≈ 14.57°.\n</li>\n<li>\nBearing from A to B = atan2(120, 160) ≈ 36.87°,\nor N 36.9° E.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nAnswer: slope grade 26%, angle 14.57°, 3D distance\n206.65 m, bearing N 36.9° E.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-qgis\ndata-mode=\"two-point\"\n>\nTry This Example\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Example 2 — 3×3 DEM grid (Horn)</h3>\n<p class=\"example-given\">\nGiven: NW 100, N 102, NE 105, W 101, Center 103, E 106,\nSW 102, S 104, SE 107; cell size 10 m.\n</p>\n<ol>\n<li>\ndz/dx = ((105 + 2×106 + 107) − (100 + 2×101 + 102)) /\n(8 × 10) = 20 / 80 = 0.25.\n</li>\n<li>\ndz/dy = ((100 + 2×102 + 105) − (102 + 2×104 + 107)) /\n(8 × 10) = −8 / 80 = −0.1.\n</li>\n<li>\nSlope = √(0.25² + (−0.1)²) ≈ 0.2693, so the grade is\nabout 26.93% and the angle about 15.07°.\n</li>\n<li>\nThe downhill direction is 248.2° from north\n(WSW-facing).\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nAnswer: dz/dx 0.25, dz/dy −0.1, slope grade 26.93%,\nangle 15.07°, aspect 248.2° (WSW).\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-qgis\ndata-mode=\"dem\"\n>\nTry This Example\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Example 3 — Terrain profile</h3>\n<p class=\"example-given\">\nGiven: start elevation 120 m, end elevation 490 m,\nhorizontal distance 2000 m.\n</p>\n<ol>\n<li>\nElevation change = 490 − 120 = 370 m.\n</li>\n<li>\nAverage grade = (370 / 2000) × 100 = 18.5%.\n</li>\n<li>\nAngle = arctan(0.185) ≈ 10.48°. 3D distance ≈\n2033.94 m.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nAnswer: average grade 18.5%, angle 10.48° — USDA\nclass D, moderately steep.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-qgis\ndata-mode=\"profile\"\n>\nTry This Example\n</button>\n</article>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Common QGIS Slope Issues",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Z factor confusion.** Use 1.0 for a projected coordinate system (UTM, State Plane). Use 111120 for a geographic coordinate system (EPSG:4326) to convert degrees to metres."
+        },
+        {
+          "type": "p",
+          "text": "**Edge effects.** Slope cannot be calculated for the outermost row or column of cells — they have no neighbours on one side."
+        },
+        {
+          "type": "p",
+          "text": "**Resolution matters.** Coarser DEMs (90 m SRTM) underestimate steep slopes and miss narrow features such as ridges and gullies."
+        },
+        {
+          "type": "p",
+          "text": "**Flat areas.** Perfectly flat DEM cells produce a 0° slope and an undefined aspect — filter these in analysis."
+        },
+        {
+          "type": "p",
+          "text": "**NoData handling.** Make sure NoData values are set properly; otherwise they create artificial cliffs at data edges."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Related Calculators",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Slope Calculator",
+              "href": "/",
+              "description": "find the exact slope between two points, from an equation, or from rise and run."
+            },
+            {
+              "name": "Slope from Table & Graph Calculator",
+              "href": "/table-slope-calculator/",
+              "description": "find the slope from a table of values, check whether the points are collinear, and read the interval slopes."
+            },
+            {
+              "name": "Desmos Slope Calculator",
+              "href": "/desmos-slope-calculator/",
+              "description": "slope from two points or an equation, with an interactive graph."
+            },
+            {
+              "name": "All Slope Calculators",
+              "href": "/calculators/",
+              "description": "browse every tool on this website."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Frequently Asked Questions",
+    "items": [
+      {
+        "question": "What algorithm does QGIS use for slope calculation?",
+        "answer": "QGIS uses the Horn (1981) algorithm through GDAL’s gdaldem slope tool. It applies a 3×3 moving window over the DEM raster, calculating the rate of elevation change in the east–west and north–south directions for each cell. The slope is the arctangent of the combined gradient. The same algorithm is used by ArcGIS, GRASS GIS, and most terrain analysis software."
+      },
+      {
+        "question": "What is the Z factor in QGIS slope analysis?",
+        "answer": "The Z factor accounts for differences between horizontal (XY) and vertical (Z) units. If your DEM is in a projected coordinate system (metres for both XY and Z), use a Z factor of 1.0. If your coordinate system is geographic (degrees for XY, metres for Z), use 111120 to convert degrees to metres at the equator. For higher latitudes, adjust with 111120 × cos(latitude)."
+      },
+      {
+        "question": "Should I use degrees or percent for slope output?",
+        "answer": "Use degrees for terrain classification and visualization, and percent for engineering work. Degrees are bounded (0–90°), which makes them easier to colour and classify. Percent can exceed 100% on steep slopes. For construction, road design, and grading, percent grade is the industry standard."
+      },
+      {
+        "question": "What DEM resolution should I use?",
+        "answer": "Use the highest resolution available for your study area. SRTM 30 m data is adequate for regional landscape analysis. For site planning, use LiDAR-derived DEMs (1–5 m). For construction grading, use survey-grade data (under 1 m). Higher resolution captures more terrain detail but produces larger files and slower processing, so match the resolution to your analysis needs."
+      },
+      {
+        "question": "What is the difference between slope and aspect?",
+        "answer": "Slope measures steepness — how much the terrain rises or falls — and is expressed in degrees (0–90°) or percent. Aspect measures direction — which way the slope faces — and is expressed as a compass bearing (0–360°, with 0° = north). Both are calculated from the same 3×3 DEM window. Aspect is undefined for flat areas, where the slope is 0°."
+      },
+      {
+        "question": "Does this page run QGIS?",
+        "answer": "No. This is a web page, not QGIS, and it cannot open or process raster files. It computes the same numbers QGIS’s slope tools produce — the grade between two elevation points, the Horn slope for a 3×3 DEM window, and the average grade along a profile — so you can check a result by hand or learn the method before running the real tool in QGIS."
+      },
+      {
+        "question": "Why can slope not be calculated at the edge of a DEM?",
+        "answer": "Horn’s algorithm needs all eight neighbours of a cell. The outermost row and column of a raster have no neighbours on one side, so QGIS cannot calculate a slope there and those cells get no value. The same applies to cells next to NoData values."
+      }
+    ]
+  },
+  "howto": {
+    "name": "How to Use the QGIS Slope Calculator",
+    "steps": [
+      {
+        "name": "Two elevation points",
+        "text": "Enter the easting, northing, and elevation of points A and B. The calculator returns the horizontal distance, the elevation change, the 3D distance, the slope grade and angle, and the bearing from A to B."
+      },
+      {
+        "name": "3×3 DEM grid",
+        "text": "Enter the nine elevations of a DEM window and the cell size. The calculator applies Horn’s algorithm to the center cell and returns dz/dx, dz/dy, the slope grade and angle, and the aspect. The grid diagram shades cells by elevation and draws an arrow in the aspect direction."
+      },
+      {
+        "name": "Terrain profile",
+        "text": "Enter the start and end elevations and the horizontal distance. The calculator returns the average grade along the profile. Drag the triangle endpoint to change the distance or the end elevation."
+      }
+    ]
+  },
+  "tryIt": "Try This Example",
+  "breadcrumbs": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "QGIS Slope Calculator"
+    }
+  ],
+  "authorNote": "<strong>Author: James Smith</strong><br />\nMathematical content on this page follows the CalculatorSlope\n<a href=\"/editorial-policy/\">editorial standards</a>: formulas are\nverified, examples are worked from the calculator itself, and\nspecial cases are stated plainly."
+}

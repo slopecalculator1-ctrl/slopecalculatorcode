@@ -1,0 +1,626 @@
+{
+  "slug": "landscape-slope-calculator",
+  "title": "Kalkulator Kemiringan Lanskap – Grading Halaman & Penurunan 2027",
+  "description": "Hitung kemiringan lanskap dari perubahan elevasi dan jarak horizontal pada 2027. Dapatkan grade persen, sudut, rasio, dan penurunan per kaki untuk grading halaman.",
+  "h1": "Kalkulator Kemiringan Lansekap",
+  "lead": "**Kalkulator Kemiringan Lanskap** menghitung grade halaman atau lanskap dari perubahan elevasi dan jarak horizontalnya. Masukkan kedua pengukuran dan kalkulator memberikan grade persen, sudut, rasio, dan penurunan per kaki.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Kalkulator kemiringan lanskap",
+      "elevationLabel": "Perubahan elevasi",
+      "inputHint": "Masukkan angka, desimal, atau pecahan.",
+      "distanceLabel": "Jarak horizontal",
+      "calculateButton": "Hitung Grade Lanskap",
+      "modeLabel": "Mode kalkulator",
+      "resetButton": "Atur Ulang",
+      "tryExampleButton": "Coba Contoh",
+      "resultsHeading": "Hasil",
+      "copyButton": "Salin Hasil",
+      "graphSummary": "Grafik",
+      "zoomInButton": "Perbesar",
+      "zoomOutButton": "Perkecil",
+      "graphResetButton": "Atur Ulang Grafik",
+      "detailsSummary": "Hasil terperinci",
+      "stepsHeading": "Solusi langkah demi langkah",
+      "modeRiseRun": "Kenaikan & Jarak Datar",
+      "copyTitle": "Kalkulator Kemiringan Lanskap — CalculatorSlope",
+      "resultEmptyInitial": "Masukkan perubahan elevasi dan jarak horizontal untuk menghitung grade lanskap.",
+      "stepsEmpty": "Langkah perhitungan akan muncul di sini setelah Anda menghitung hasilnya.",
+      "graphTitle": "Grafik kemiringan",
+      "graphDescription": "Grafik interaktif yang menunjukkan garis melalui kedua titik. Seret titik untuk mengubahnya, atau gunakan tombol panah saat titik difokuskan.",
+      "graphAriaLabel": "Grafik koordinat interaktif",
+      "graphUndefinedSlopeLabel": "Kemiringan tidak terdefinisi",
+      "graphEmptyText": "Masukkan dua titik untuk menggambar garis."
+    },
+    "templates": {
+      "inFt": "{p0} in/kaki",
+      "uphill": "menanjak",
+      "downhill": "menurun",
+      "level": "datar",
+      "noLine": "tidak ada garis",
+      "identifyTheRiseAndThe": "Identifikasi kenaikan dan jarak datar",
+      "riseRun": "Kenaikan = {p0}, jarak datar = {p1} ({p2}).",
+      "noUniqueLine": "Tidak ada garis unik",
+      "riseAndRunAreBoth": "Kenaikan dan jarak datar keduanya nol, sehingga kedua titik sama dan tidak ada satu kemiringan.",
+      "divideRiseByRun": "Bagi kenaikan dengan jarak datar",
+      "mRiseRun": "m = kenaikan / jarak datar",
+      "m0": "m = {p0} / 0",
+      "divisionByZeroIsNot": "Pembagian dengan nol tidak terdefinisi, sehingga kemiringan tidak terdefinisi. Garisnya vertikal.",
+      "slopeUndefined": "Kemiringan: tidak terdefinisi",
+      "divideRiseByRunTo": "Bagi kenaikan dengan jarak datar untuk mendapatkan kemiringan",
+      "m": "m = {p0} / {p1} = {p2}",
+      "asADecimalM": "Sebagai desimal, m ≈ {p0}.",
+      "asADecimalM2": "Sebagai desimal, m = {p0}.",
+      "slopeM": "Kemiringan m = {p0}",
+      "convertTheSlopeToA": "Konversi kemiringan ke grade persen",
+      "gradeM100": "grade % = m × 100",
+      "grade100": "grade % = {p0} × 100 = {p1}",
+      "grade": "Grade: {p0}",
+      "convertTheSlopeToAn": "Konversi kemiringan ke sudut",
+      "θArctanM": "θ = arctan(m)",
+      "θArctan": "θ = arctan({p0}) = {p1}",
+      "theSignedAngleIsThe": "Sudut bertandanya adalah {p0}; inklinasi garisnya adalah {p1}.",
+      "angleSigned": "Sudut: {p0} (bertanda)",
+      "slopeM2": "Kemiringan (m)",
+      "decimalSlope": "Kemiringan desimal",
+      "percentGrade": "Grade persen",
+      "signedAngle": "Sudut bertanda",
+      "lineInclination": "Inklinasi garis",
+      "ratio1N": "Rasio (1:N)",
+      "ratioHV": "Rasio (H:V)",
+      "inchesPerFoot": "Inci per kaki",
+      "millimetresPerMetre": "Milimeter per meter",
+      "mmM": "{p0} mm/m",
+      "undefined": "Tidak terdefinisi",
+      "noLineIsDrawnRise": "Tidak ada garis yang digambar: kenaikan dan jarak datar keduanya nol, sehingga tidak ada garis unik.",
+      "graphOfTheVerticalRise": "Grafik {p0} vertikal: kenaikan {p1} dengan jarak datar nol. Kemiringannya tidak terdefinisi.",
+      "graphOfTheAsA": "Grafik {p0} sebagai segitiga siku-siku dengan kenaikan {p1} ",
+      "andRunTheSlopeIs": "dan jarak datar {p0}. Kemiringannya adalah {p1} ",
+      "gradeSignedAngle": "({p0} grade, sudut bertanda {p1}).",
+      "riseAndRunAreBoth2": "Kenaikan dan jarak datar keduanya nol, sehingga tidak ada kemiringan untuk dihitung.",
+      "undefinedSlopeTheLineIs": "Kemiringan tidak terdefinisi — garisnya vertikal. Kemiringan tidak terdefinisi karena perubahan horizontalnya nol.",
+      "zeroSlopeTheSurfaceIs": "Kemiringan nol — permukaannya datar.",
+      "gradeSignedAngleInclination": "{p0} grade, {p1} (sudut bertanda {p2}, inklinasi {p3}).",
+      "calculatorslope": "{p0} — CalculatorSlope",
+      "riseRun2": "Kenaikan: {p0}, Jarak datar: {p1}",
+      "slope": "Kemiringan: {p0} ({p1})",
+      "slope2": "Kemiringan: {p0}",
+      "signedAngle2": "Sudut bertanda: {p0}",
+      "ratio": "Rasio: {p0}",
+      "slopeRatio": "Rasio kemiringan",
+      "slopeLength": "Panjang kemiringan",
+      "riseOverRun": "kenaikan atas jarak datar",
+      "1Level": "1:∞ (datar)",
+      "theSurfaceIsLevelThere": "Permukaannya datar: tidak ada kenaikan untuk jarak datar mana pun, sehingga rasionya tidak memiliki N berhingga.",
+      "1UnitOfRiseFor": "1 satuan kenaikan untuk setiap {p0} satuan jarak datar ({p1} grade, {p2}).",
+      "percentGradeConvertedToA": "grade persen dikonversi ke kemiringan",
+      "convertThePercentGradeTo": "Konversi grade persen ke kemiringan desimal",
+      "mPercent100": "m = persen / 100",
+      "m100": "m = {p0} / 100 = {p1}",
+      "decimalSlopeM": "Kemiringan desimal m = {p0}",
+      "expressTheSlopeAsA": "Nyatakan kemiringan sebagai rasio",
+      "a0GradeIsLevel": "Grade 0% adalah datar: tidak ada kenaikan untuk jarak datar mana pun, sehingga rasionya tidak memiliki N berhingga.",
+      "ratio1Level": "Rasio: 1:∞ (datar)",
+      "1NWhereN1": "1:N, dengan N = 1 / m",
+      "n1": "N = 1 / {p0} = {p1}",
+      "ratioLevelNoRise": "Rasio: datar (tidak ada kenaikan)",
+      "gradeRatio": "{p0} grade = rasio {p1} ({p2}).",
+      "a0GradeIsLevel2": "Grade 0% adalah datar, sehingga tidak ada kenaikan untuk jarak datar mana pun.",
+      "a90AngleIsA": "Sudut 90° adalah garis vertikal, sehingga tidak memiliki rasio berhingga. Masukkan sudut di bawah 90°.",
+      "thatAngleHasNoDefined": "Sudut itu tidak memiliki kemiringan yang terdefinisi. Masukkan sudut antara −90° dan 90°.",
+      "angleConvertedToASlope": "sudut dikonversi ke kemiringan",
+      "convertTheAngleToA": "Konversi sudut ke kemiringan desimal",
+      "mTanΘ": "m = tan(θ)",
+      "mTan": "m = tan({p0}°) = {p1}",
+      "a0AngleIsLevel": "Sudut 0° adalah datar: tidak ada kenaikan untuk jarak datar mana pun, sehingga rasionya tidak memiliki N berhingga.",
+      "ratioGrade": "{p0} = rasio {p1} ({p2} grade).",
+      "a0AngleIsLevel2": "Sudut 0° adalah datar, sehingga tidak ada kenaikan untuk jarak datar mana pun.",
+      "degrees": "Derajat",
+      "decimalSlopeM2": "Kemiringan desimal (m)",
+      "risePer100Ft": "Kenaikan per 100 kaki",
+      "ft": "{p0} kaki",
+      "signedAngleInclinationDecimalSlope": "sudut bertanda {p0} (inklinasi {p1}), kemiringan desimal {p2}{p3}.",
+      "ratio2": ", rasio {p0}",
+      "graphOfTheConvertedSlope": "Grafik kemiringan yang dikonversi sebagai segitiga siku-siku dengan kenaikan {p0} ",
+      "overARunOf1": "di atas jarak datar 1. Kemiringannya adalah {p0} ",
+      "grade2": "({p0} grade, {p1}).",
+      "slopeConversionCalculatorSlope": "Konversi kemiringan — CalculatorSlope",
+      "source": "Sumber: {p0}",
+      "degrees2": "Derajat: {p0}",
+      "percentGrade2": "Grade persen: {p0}",
+      "decimalSlope2": "Kemiringan desimal: {p0}",
+      "inchesPerFoot2": "Inci per kaki: {p0}",
+      "aZeroSlopeIsLevel": "Kemiringan nol adalah datar: tidak ada kenaikan untuk jarak datar mana pun, sehingga rasionya tidak memiliki N berhingga.",
+      "levelNoRise": "datar (tidak ada kenaikan)",
+      "a90AngleIsA2": "Sudut 90° adalah garis vertikal, sehingga tidak memiliki kemiringan berhingga untuk dikonversi. Masukkan sudut di bawah 90°.",
+      "convertDegreesToADecimal": "Konversi derajat ke kemiringan desimal",
+      "convertTheDecimalSlopeTo": "Konversi kemiringan desimal ke grade persen",
+      "convertTheDecimalSlopeTo2": "Konversi kemiringan desimal ke sudut",
+      "angle": "Sudut: {p0}",
+      "aRatioOf10": "Rasio 1:0 berarti kenaikan vertikal tanpa jarak datar. Masukkan jarak datar bukan nol.",
+      "convertTheRatioToA": "Konversi rasio ke kemiringan desimal",
+      "m1N": "m = 1 / N",
+      "m1": "m = 1 / {p0} = {p1}",
+      "m2": "m = {p0}",
+      "convertInchesPerFootTo": "Konversi inci per kaki ke kemiringan desimal",
+      "mInFt12": "m = (in/kaki) / 12",
+      "m12": "m = {p0} / 12 = {p1}",
+      "grade3": "Grade",
+      "slopeGrade": "Grade kemiringan",
+      "elevationChangeOverHorizontalDistance": "perubahan elevasi atas jarak horizontal",
+      "gradeSignedAngleInclinationFt": "{p0} grade = sudut bertanda {p1} (inklinasi {p2}){p3}, {p4} kaki kenaikan per 100 kaki jarak datar.",
+      "readTheRisePer100": "Baca kenaikan per 100 satuan jarak datar",
+      "risePer100Percent": "kenaikan per 100 = persen",
+      "meansUnitsOfRisePer": "{p0} berarti {p1} satuan kenaikan per 100 satuan jarak datar.",
+      "risePer100FtFt": "Kenaikan per 100 kaki: {p0} kaki",
+      "heightAndDistanceSlope": "Kemiringan tinggi dan jarak",
+      "heightChangeOverHorizontalDistance": "perubahan tinggi atas jarak horizontal",
+      "findTheTrueSlopeLength": "Temukan panjang kemiringan sebenarnya (hipotenusa)",
+      "lRise²Run²": "L = √(kenaikan² + jarak datar²)",
+      "l²²": "L = √({p0}² + {p1}²) = √{p2} = {p3}",
+      "slopeLength2": "Panjang kemiringan: {p0}",
+      "theHorizontalDistanceCannotBe": "Jarak horizontal tidak boleh nol. Masukkan jarak bukan nol.",
+      "multiplyTheSlopeByThe": "Kalikan kemiringan dengan jarak horizontal",
+      "heightMDistance": "tinggi = m × jarak",
+      "height": "tinggi = {p0} × {p1} = {p2}",
+      "heightChange": "Perubahan tinggi: {p0}",
+      "roofPitch": "Kemiringan atap",
+      "angle2": "Sudut",
+      "rafterFactor": "Faktor kasau",
+      "pitchGradeDecimalSlopeRafter": "{p0} kemiringan atap = grade {p1}, kemiringan desimal {p2}, faktor kasau {p3}.",
+      "convertThePitchToA": "Konversi kemiringan atap ke kemiringan desimal",
+      "mX12": "m = X / 12",
+      "findTheRafterFactor": "Temukan faktor kasau",
+      "rafterFactor1M²": "faktor kasau = √(1 + m²)",
+      "rafterFactor1²": "faktor kasau = √(1 + {p0}²) = {p1}",
+      "multiplyTheHorizontalRunBy": "Kalikan jarak datar horizontal dengan faktor kasau untuk mendapatkan panjang kasau sepanjang kemiringan.",
+      "rafterFactor2": "Faktor kasau: {p0}",
+      "graphOfTheRoofSlope": "Grafik kemiringan atap sebagai segitiga siku-siku dengan kenaikan {p0} ",
+      "overA12InchRun": "di atas jarak datar 12 inci ({p0} kemiringan atap, {p1}).",
+      "roofPitchCalculatorSlope": "Kemiringan atap — CalculatorSlope",
+      "pitch": "Kemiringan atap: {p0}",
+      "theHorizontalRunCannotBe": "Jarak datar horizontal tidak boleh nol. Masukkan jarak datar bukan nol dalam kaki.",
+      "rafterLength": "Panjang kasau",
+      "forAPitchOverA": "Untuk kemiringan atap {p0} di atas jarak datar horizontal {p1} kaki: total kenaikan {p2} kaki, sudut {p3}.",
+      "horizontalRun": "Jarak datar horizontal",
+      "totalRise": "Total kenaikan",
+      "multiplyTheRunByThe": "Kalikan jarak datar dengan faktor kasau",
+      "rafterLengthRunRafterFactor": "panjang kasau = jarak datar × faktor kasau",
+      "rafterLengthFt": "panjang kasau = {p0} × {p1} = {p2} kaki",
+      "rafterLengthFt2": "Panjang kasau: {p0} kaki",
+      "findTheTotalRise": "Temukan total kenaikan",
+      "totalRiseRunM": "total kenaikan = jarak datar × m",
+      "totalRiseFt": "total kenaikan = {p0} × {p1} = {p2} kaki",
+      "totalRiseFt2": "Total kenaikan: {p0} kaki",
+      "rampSlope": "Kemiringan tanjakan",
+      "rampLength": "Panjang tanjakan",
+      "findTheRampLengthHypotenuse": "Temukan panjang tanjakan (hipotenusa)",
+      "l²²2": "L = √({p0}² + {p1}²) = {p2}",
+      "rampLength2": "Panjang tanjakan: {p0}",
+      "enterAPositiveTotalRise": "Masukkan total kenaikan positif dalam inci.",
+      "minimumHorizontalRun": "Jarak datar horizontal minimum",
+      "atTheADAMaximumSlope": "Pada kemiringan maksimum ADA 1:12 (8.33%, 4.76°), kenaikan {p0} in membutuhkan setidaknya {p1} in ({p2} kaki) jarak datar horizontal.",
+      "in": "{p0} in",
+      "maximumSlope": "Kemiringan maksimum",
+      "inFt2": "{p0} in ({p1} kaki)",
+      "rampSurfaceLength": "Panjang permukaan tanjakan",
+      "runsNeeded": "Jarak datar yang dibutuhkan",
+      "intermediateLandings": "Bordes perantara",
+      "totalFootprintWithLandings": "Total jejak dengan bordes",
+      "minimumClearWidth": "Lebar bersih minimum",
+      "36In": "36 in",
+      "maximumCrossSlope": "Kemiringan melintang maksimum",
+      "handrails": "Pegangan tangan",
+      "requiredOnBothSidesRise": "Diperlukan di kedua sisi (kenaikan lebih dari 6 in)",
+      "notRequiredBy4058": "Tidak diwajibkan oleh §405.8 (kenaikan 6 in atau kurang)",
+      "applyTheADAMaximumSlope": "Terapkan kemiringan maksimum ADA 1:12",
+      "minimumRunRise12": "jarak datar minimum = kenaikan × 12",
+      "minimumRun12In": "jarak datar minimum = {p0} × 12 = {p1} in",
+      "minimumRunInFt": "Jarak datar minimum: {p0} in ({p1} kaki)",
+      "splitTheRiseIntoRuns": "Bagi kenaikan menjadi jarak datar paling banyak 30 in",
+      "runsCeilRise30": "jarak datar = ceil(kenaikan / 30)",
+      "runsCeil30": "jarak datar = ceil({p0} / 30) = {p1}",
+      "ada4056LimitsThe": "ADA §405.6 membatasi kenaikan satu jarak datar mana pun hingga 30 inci. Setiap jarak datar setelah yang pertama membutuhkan bordes datar.",
+      "runIntermediateLanding": "{p0} jarak datar{p1}, {p2} bordes perantara{p3}",
+      "findTheRampSurfaceLength": "Temukan panjang permukaan tanjakan",
+      "l²²In": "L = √({p0}² + {p1}²) = {p2} in",
+      "surfaceLengthIn": "Panjang permukaan: {p0} in",
+      "addTheLandingsToGet": "Tambahkan bordes untuk mendapatkan total jejak",
+      "footprintRunIntermediateTopBottom": "jejak = jarak datar + (bordes perantara + atas + bawah) × 60 in",
+      "footprint60In": "jejak = {p0} + {p1} × 60 = {p2} in",
+      "landingsAreAtLeast60": "Bordes setidaknya 60 inci panjang (§405.7): satu di atas, satu di bawah, dan satu di antara jarak datar.",
+      "totalFootprintInFt": "Total jejak: {p0} in ({p1} kaki)",
+      "graphOfTheADARamp": "Grafik tanjakan ADA sebagai segitiga siku-siku dengan kenaikan {p0} in ",
+      "overAMinimumRunOf": "di atas jarak datar minimum {p0} in (kemiringan 1:12, 8.33%, 4.76°).",
+      "adaRampCalculatorSlope": "Tanjakan ADA — CalculatorSlope",
+      "totalRiseIn": "Total kenaikan: {p0} in",
+      "minimumRunAt112": "Jarak datar minimum pada 1:12: {p0} in ({p1} kaki)",
+      "runsIntermediateLandings": "Jarak datar: {p0}, bordes perantara: {p1}",
+      "totalFootprintWithLandingsIn": "Total jejak dengan bordes: {p0} in",
+      "enterAPositiveAvailableRun": "Masukkan jarak datar tersedia yang positif dalam kaki.",
+      "maximumRiseAt112": "Kenaikan maksimum pada 1:12",
+      "withFtOfRunAvailable": "Dengan {p0} kaki jarak datar tersedia, kenaikan tertinggi yang tetap pada atau di bawah kemiringan maksimum ADA 1:12 adalah {p1} in ({p2} kaki).",
+      "availableRun": "Jarak datar tersedia",
+      "ftIn": "{p0} kaki ({p1} in)",
+      "maximumRise": "Kenaikan maksimum",
+      "landingNeeded": "Bordes dibutuhkan",
+      "yesRiseOver30In": "Ya — kenaikan lebih dari 30 in membutuhkan bordes perantara",
+      "noRiseIs30In": "Tidak — kenaikan 30 in atau kurang",
+      "convertTheAvailableRunTo": "Konversi jarak datar tersedia ke inci",
+      "ft12In": "{p0} kaki × 12 = {p1} in",
+      "theRiseAndTheRun": "Kenaikan dan jarak datar harus dalam satuan yang sama sebelum membagi.",
+      "maximumRiseRun12": "kenaikan maksimum = jarak datar / 12",
+      "maximumRise12In": "kenaikan maksimum = {p0} / 12 = {p1} in",
+      "maximumRiseIn": "Kenaikan maksimum: {p0} in",
+      "checkThe30InchLimit": "Periksa batas 30 inci per jarak datar",
+      "oneRunAllowsAtMost": "satu jarak datar memungkinkan paling banyak 30 in kenaikan (§405.6)",
+      "inIsOver30In": "{p0} in melebihi 30 in, sehingga tanjakan membutuhkan setidaknya satu bordes perantara.",
+      "inIsWithinThe30": "{p0} in berada dalam batas 30 in, sehingga satu jarak datar sudah cukup.",
+      "graphOfTheSteepestADA": "Grafik tanjakan ADA tercuram yang sesuai dengan jarak datar tersedia: kenaikan {p0} in ",
+      "overInOfRun1": "di atas {p0} in jarak datar (kemiringan 1:12, 8.33%).",
+      "availableRunFt": "Jarak datar tersedia: {p0} kaki",
+      "maximumRiseAt1122": "Kenaikan maksimum pada 1:12: {p0} in",
+      "enterAPositiveRiseIn": "Masukkan kenaikan positif dalam inci.",
+      "enterAPositiveRunIn": "Masukkan jarak datar positif dalam inci.",
+      "complianceCheck": "Pemeriksaan kepatuhan",
+      "compliant": "Sesuai",
+      "notCompliant": "Tidak sesuai",
+      "thisRampSSlopeIs": "Kemiringan tanjakan ini adalah {p0} ({p1}), yang berada pada atau di bawah maksimum ADA 1:12 (8.33%).",
+      "thisRampSSlopeIs2": "Kemiringan tanjakan ini adalah {p0} ({p1}), lebih curam daripada maksimum ADA 1:12 (8.33%). Jarak datarnya kurang {p2} in.",
+      "rise": "Kenaikan",
+      "run": "Jarak datar",
+      "actualSlope": "Kemiringan sebenarnya",
+      "actualAngle": "Sudut sebenarnya",
+      "adaMaximumSlope": "Kemiringan maksimum ADA",
+      "minimumRunRequired": "Jarak datar minimum yang diperlukan",
+      "verdict": "Putusan",
+      "compliantWith4052Slope": "Sesuai dengan §405.2 (hanya kemiringan)",
+      "notCompliantRunIsIn": "Tidak sesuai — jarak datar kurang {p0} in",
+      "maximumRisePerRun": "Kenaikan maksimum per jarak datar",
+      "30In4056": "30 in (§405.6)",
+      "36In4055": "36 in (§405.5)",
+      "calculateTheActualSlope": "Hitung kemiringan sebenarnya",
+      "m3": "m = {p0} / {p1} = {p2} ({p3})",
+      "actualSlope2": "Kemiringan sebenarnya: {p0}",
+      "calculateTheMinimumRunThe": "Hitung jarak datar minimum yang diizinkan ADA",
+      "minimumRunIn": "Jarak datar minimum: {p0} in",
+      "compareTheActualRunWith": "Bandingkan jarak datar sebenarnya dengan minimum",
+      "inInSoTheSlope": "{p0} in ≥ {p1} in, sehingga kemiringan berada pada atau di bawah 1:12.",
+      "inInSoTheSlope2": "{p0} in < {p1} in, sehingga kemiringan lebih curam daripada 1:12 sebesar {p2} in jarak datar.",
+      "thisCheckCoversTheRunning": "Pemeriksaan ini hanya mencakup kemiringan lari. Lebar, kemiringan melintang, bordes, pegangan tangan, dan pelindung tepi juga harus memenuhi ADA §405 — periksa Standar ADA saat ini.",
+      "verdictCompliantSlopeOnly": "Putusan: sesuai (hanya kemiringan)",
+      "verdictNotCompliant": "Putusan: tidak sesuai",
+      "graphOfTheCheckedRamp": "Grafik tanjakan yang diperiksa sebagai segitiga siku-siku dengan kenaikan {p0} in ",
+      "overARunOfIn": "di atas jarak datar {p0} in (grade {p1}).",
+      "adaRampComplianceCheckCalculatorSlope": "Pemeriksaan kepatuhan tanjakan ADA — CalculatorSlope",
+      "riseInRunIn": "Kenaikan: {p0} in, Jarak datar: {p1} in",
+      "actualSlope3": "Kemiringan sebenarnya: {p0} ({p1})",
+      "verdict2": "Putusan: {p0}",
+      "compliantSlopeOnly": "Sesuai (hanya kemiringan)",
+      "roadGrade": "Grade jalan",
+      "risePerMile": "Kenaikan per mil",
+      "ftMi": "{p0} kaki/mil",
+      "findTheRisePerMile": "Temukan kenaikan per mil",
+      "risePerMileGrade5": "kenaikan per mil = grade × 5,280 kaki",
+      "risePerMile5280": "kenaikan per mil = {p0} × 5,280 = {p1} kaki",
+      "risePerMileFtMi": "Kenaikan per mil: {p0} kaki/mil",
+      "graphOfTheRoadGrade": "Grafik grade jalan sebagai segitiga siku-siku dengan kenaikan {p0} ",
+      "overARunOf12": "di atas jarak datar 1 (grade {p0}, {p1}).",
+      "theDistanceCannotBeZero": "Jarak tidak boleh nol. Masukkan jarak bukan nol dalam kaki.",
+      "drainageGrade": "Grade drainase",
+      "dropOverDistance": "penurunan atas jarak",
+      "falling": "menurun",
+      "fallPerFoot": "Penurunan per kaki",
+      "fallPer10Ft": "Penurunan per 10 kaki",
+      "graphOfTheDrainageFall": "Grafik penurunan drainase sebagai segitiga siku-siku dengan penurunan {p0} in ",
+      "overFtGrade": "di atas {p0} kaki (grade {p1}).",
+      "dropNeeded": "Penurunan yang dibutuhkan",
+      "aGradeOverFtNeeds": "Grade {p0} di atas {p1} kaki membutuhkan penurunan {p2} in ({p3} kaki).",
+      "multiplyTheSlopeByThe2": "Kalikan kemiringan dengan jarak dalam kaki",
+      "dropFtMDistanceFt": "penurunan (kaki) = m × jarak (kaki)",
+      "dropFt": "penurunan = {p0} × {p1} = {p2} kaki",
+      "dropIn": "Penurunan: {p0} in",
+      "thePipeLengthCannotBe": "Panjang pipa tidak boleh nol. Masukkan panjang bukan nol dalam kaki.",
+      "pipeSlope": "Kemiringan pipa",
+      "pipeLengthAlongTheSlope": "Panjang pipa sepanjang kemiringan",
+      "dropOverPipeLength": "penurunan atas panjang pipa",
+      "graphOfThePipeFall": "Grafik penurunan pipa sebagai segitiga siku-siku dengan penurunan {p0} in ",
+      "enterAPositivePipeRun": "Masukkan jarak datar pipa positif dalam kaki.",
+      "totalDrop": "Total penurunan",
+      "commonGuidanceForAInch": "Panduan umum untuk pipa {p0} inci adalah {p1} in/kaki (grade {p2}). Pada {p3} kaki, total penurunannya adalah {p4} in. Periksa kode pipa setempat — ini panduan, bukan persyaratan kode.",
+      "takeTheCommonGuidanceFor": "Ambil panduan umum untuk ukuran pipa ini",
+      "inchPipeInFtIs": "Pipa {p0} inci: {p1} in/kaki adalah penurunan minimum yang umum digunakan.",
+      "thisIsCommonGuidanceNot": "Ini panduan umum, bukan kutipan kode. Kode pipa berbeda-beda menurut yurisdiksi — periksa kode setempat.",
+      "multiplyTheFallPerFoot": "Kalikan penurunan per kaki dengan jarak datar",
+      "totalDropInFtRun": "total penurunan = (in/kaki) × jarak datar (kaki)",
+      "totalDropIn": "total penurunan = {p0} × {p1} = {p2} in",
+      "totalDropIn2": "Total penurunan: {p0} in",
+      "convertTheFallToA": "Konversi penurunan ke grade persen",
+      "gradeInFt12100": "grade % = (in/kaki ÷ 12) × 100",
+      "grade12100": "grade % = ({p0} ÷ 12) × 100 = {p1}",
+      "landscapeGrade": "Grade lanskap",
+      "feetAndInchesSlope": "Kemiringan kaki dan inci",
+      "riseOverRunInInches": "kenaikan atas jarak datar dalam inci",
+      "riseTotal": "Kenaikan (total)",
+      "in2": "{p0} ({p1} in)",
+      "runTotal": "Jarak datar (total)",
+      "metricSlope": "Kemiringan metrik",
+      "slopeLengthM": "Panjang kemiringan (m)",
+      "riseOverRunInMetres": "kenaikan atas jarak datar dalam meter",
+      "risePer100M": "Kenaikan per 100 m",
+      "m4": "{p0} m",
+      "fallPer10M": "Penurunan per 10 m",
+      "mm": "{p0} mm",
+      "graphOfTheMetricSlope": "Grafik kemiringan metrik sebagai segitiga siku-siku dengan kenaikan {p0} m ",
+      "overARunOfM": "di atas jarak datar {p0} m (grade {p1}).",
+      "checkTheInputsAboveThe": "Periksa input di atas — hasilnya belum dapat dihitung.",
+      "noGraphIsShownYet": "Belum ada grafik yang ditampilkan. Masukkan nilai yang valid untuk menggambar kemiringan.",
+      "enterValuesToCalculateThe": "Masukkan nilai untuk menghitung hasilnya.",
+      "calculatorResetEnterValuesTo": "Kalkulator direset. Masukkan nilai untuk menghitung hasilnya.",
+      "statusResult": "{label}: {value}.",
+      "copiedToClipboard": "Disalin ke papan klip.",
+      "copyFailedSelectTheResults": "Penyalinan gagal — pilih hasilnya secara manual.",
+      "graphRunLabel": "Jarak datar: {run}",
+      "graphRiseLabel": "Kenaikan: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphPointAriaDraggable": "Titik {point} di ({x}, {y}). Gunakan tombol panah untuk memindahkannya.",
+      "graphPointAriaStatic": "Titik {point} di ({x}, {y})",
+      "graphPointValueText": "({x}, {y})",
+      "graphPointLabel": "{point} ({x}, {y})"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is",
+      "h2": "Apa Itu Kemiringan Lanskap?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/landscape-slope-calculator-diagram.svg",
+          "alt": "Diagram Kalkulator Kemiringan Lanskap: grade 20% untuk grading halaman",
+          "caption": "Kalkulator Kemiringan Lanskap — grade 20% untuk grading halaman",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Kemiringan lanskap adalah perubahan elevasi halaman dibagi jarak horizontalnya, ditulis sebagai grade persen. Halaman yang jatuh 5 kaki di atas 25 kaki memiliki grade (5/25) × 100 = 20%, sudut 11.31°, dan rasio 5:1 dalam bentuk H:V. Segitiga yang sama memberikan panjang kemiringan sepanjang tanah."
+        },
+        {
+          "type": "p",
+          "text": "Grade menentukan bagaimana halaman berperilaku: apakah air mengalir menjauhi rumah, apakah tanah dapat dipotong, dan apakah tanah tetap berada di tempatnya atau tererosi. Grade landai mengalir perlahan dan mudah dirawat; grade curam membuang air dengan cepat tetapi lebih sulit dikerjakan dan lebih mungkin tererosi. Kalkulator ini memberikan grade dan sudut sehingga angka di balik penilaian itu jelas."
+        }
+      ]
+    },
+    {
+      "id": "formula",
+      "h2": "Rumus Kemiringan Lanskap",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{grade \\%} = \\frac{\\text{kenaikan}}{\\text{jarak datar}} \\times 100"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Simbol",
+            "Arti"
+          ],
+          "rows": [
+            [
+              "<em>kenaikan</em>",
+              "Perubahan elevasi di seluruh halaman"
+            ],
+            [
+              "<em>jarak datar</em>",
+              "Jarak horizontal di seluruh halaman"
+            ],
+            [
+              "<em>grade %</em>",
+              "Grade persen — kenaikan per 100 satuan jarak datar"
+            ],
+            [
+              "<em>H:V</em>",
+              "Rasio dengan jarak horizontal terlebih dahulu — 5:1 berarti 5 horizontal banding 1 vertikal"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Kenaikan dan jarak datar harus dalam satuan yang sama. Jarak datar adalah jarak horizontal, bukan jarak yang diukur sepanjang kemiringan — untuk grade halaman di bawah 25% keduanya berbeda kurang dari sekitar 3%, tetapi definisinya menggunakan jarak horizontal."
+        }
+      ]
+    },
+    {
+      "id": "how-to",
+      "h2": "Cara Menggunakan Kalkulator Kemiringan Lanskap",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Dari Perubahan Elevasi dan Jarak"
+        },
+        {
+          "type": "p",
+          "text": "Masukkan perubahan elevasi dan jarak horizontal dalam satuan yang sama — kaki dengan kaki, meter dengan meter — lalu tekan Hitung Grade Lanskap. Kalkulator memberikan grade persen, sudut, rasio, dan penurunan per kaki."
+        },
+        {
+          "type": "h3",
+          "text": "Membaca Hasil"
+        },
+        {
+          "type": "p",
+          "text": "Grade memberi tahu Anda kenaikan per 100 satuan jarak datar, sudut memberi tahu Anda kecuraman dalam derajat, dan rasio H:V memberi tahu Anda kemiringan yang sama dalam bentuk yang digunakan pada rencana grading."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Contoh Kalkulator Kemiringan Lanskap",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Setiap contoh di bawah menunjukkan perhitungan lengkap. Pilih &ldquo;Coba Contoh Ini&rdquo; untuk memuatnya ke kalkulator di atas."
+        },
+        {
+          "type": "example",
+          "title": "Contoh 1 — Halaman yang jatuh 5 kaki di atas 25 kaki",
+          "given": "Diketahui: kenaikan = 5 kaki, jarak datar = 25 kaki.",
+          "steps": [
+            "Grade = (5 / 25) × 100 = 20%.",
+            "Sudut = arctan(5 / 25) = arctan(0.2) = 11.31°.",
+            "Rasio: 25 / 5 = 5, sehingga rasio H:V adalah 5:1.",
+            "Penurunan per kaki: 5 / 25 × 12 = 2.4 in/kaki."
+          ],
+          "answer": "Jawaban: grade 20% pada 11.31°, rasio 5:1 H:V.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "25",
+            "y2": "5"
+          },
+          "mode": "rise-run"
+        },
+        {
+          "type": "example",
+          "title": "Contoh 2 — Rumput landai 2%",
+          "given": "Diketahui: kenaikan = 2 kaki, jarak datar = 100 kaki.",
+          "steps": [
+            "Grade = (2 / 100) × 100 = 2%.",
+            "Sudut = arctan(0.02) = 1.15°.",
+            "Rasio: 100 / 2 = 50, sehingga rasio H:V adalah 50:1."
+          ],
+          "answer": "Jawaban: grade 2% pada 1.15°.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "100",
+            "y2": "2"
+          },
+          "mode": "rise-run"
+        },
+        {
+          "type": "example",
+          "title": "Contoh 3 — Kenaikan 10 kaki di atas 40 kaki",
+          "given": "Diketahui: kenaikan = 10 kaki, jarak datar = 40 kaki.",
+          "steps": [
+            "Grade = (10 / 40) × 100 = 25%.",
+            "Sudut = arctan(0.25) = 14.04°.",
+            "Rasio: 40 / 10 = 4, sehingga rasio H:V adalah 4:1.",
+            "Panjang kemiringan = √(10² + 40²) = 41.23 kaki."
+          ],
+          "answer": "Jawaban: grade 25% pada 14.04°, panjang kemiringan 41.23 kaki.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "40",
+            "y2": "10"
+          },
+          "mode": "rise-run"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Kasus Khusus dan Batasan",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ketika jarak datar nol, gradenya tidak terdefinisi. Ketika kenaikan nol, gradenya adalah 0% dan halamannya datar. Kenaikan negatif menghasilkan grade negatif — menurun dari titik acuan."
+        },
+        {
+          "type": "p",
+          "text": "Kalkulator ini hanya melaporkan geometri. Keputusan tentang pemotongan rumput, dinding penahan, dan pengendalian erosi bergantung pada tanah, iklim, peralatan, dan praktik setempat, yang berbeda-beda — halaman ini tidak menyatakannya sebagai aturan."
+        },
+        {
+          "type": "p",
+          "text": "Grade harus jatuh ke arah yang benar. Halaman yang jatuh ke arah rumah mengarahkan air ke fondasi, berapa pun angka gradenya — kalkulator memberikan besarnya grade, bukan arahnya relatif terhadap bangunan."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Kalkulator Terkait",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Kalkulator Kemiringan",
+              "href": "/",
+              "description": "temukan kemiringan garis dari dua titik, persamaan, atau kenaikan dan jarak datar."
+            },
+            {
+              "name": "Kalkulator Persentase Kemiringan",
+              "href": "/slope-percentage-calculator/",
+              "description": "konversi kemiringan ke persentase, atau persentase kembali ke kemiringan desimal."
+            },
+            {
+              "name": "Kalkulator Kemiringan ke Derajat",
+              "href": "/slope-to-degrees-calculator/",
+              "description": "ubah kemiringan menjadi sudut dalam derajat, atau sudut menjadi kemiringan."
+            },
+            {
+              "name": "Kalkulator Grade Kemiringan",
+              "href": "/slope-grade-calculator/",
+              "description": "bekerja dengan grade persen secara langsung."
+            },
+            {
+              "name": "Kalkulator Kemiringan Drainase",
+              "href": "/drainage-slope-calculator/",
+              "description": "bekerja dengan grade drainase permukaan."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Pertanyaan yang Sering Diajukan",
+    "items": [
+      {
+        "question": "Bagaimana cara menghitung kemiringan lanskap?",
+        "answer": "Bagikan perubahan elevasi dengan jarak horizontal dan kalikan dengan 100, dengan kedua pengukuran dalam satuan yang sama. Misalnya, halaman yang turun 5 kaki sepanjang 25 kaki adalah (5/25) × 100 = 20%."
+      },
+      {
+        "question": "Grade berapa yang baik untuk rumput?",
+        "answer": "Kalkulator ini hanya melaporkan geometri, jadi tidak menetapkan grade yang baik. Secara umum, grade landai beberapa persen mengalirkan air tanpa membuat pemotongan rumput sulit, sedangkan grade yang lebih curam mengalirkan lebih cepat dan lebih mudah tererosi. Panduan lokal untuk tanah dan iklim Anda berlaku."
+      },
+      {
+        "question": "Seberapa curam kemiringan halaman 20%?",
+        "answer": "Grade 20% naik 20 kaki untuk setiap 100 kaki jarak horizontal. Itu sudut 11.31° dan rasio 5:1 dalam bentuk H:V."
+      },
+      {
+        "question": "Apa perbedaan antara grade dan rasio?",
+        "answer": "Grade adalah persen: kenaikan atas jarak datar dikali 100. Rasio adalah kemiringan yang sama yang ditulis sebagai kenaikan terhadap jarak datar — 20% adalah rasio 1:5, atau 5:1 dalam bentuk H:V."
+      },
+      {
+        "question": "Bisakah kemiringan lanskap menjadi negatif?",
+        "answer": "Ya. Kenaikan negatif berarti tanah turun dari titik acuan, dan gradenya negatif. Kemiringan yang sama adalah +20% dalam satu arah dan −20% dalam arah berlawanan."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Cara Menggunakan Kalkulator Kemiringan Lanskap",
+    "steps": [
+      {
+        "name": "Dari Perubahan Elevasi dan Jarak",
+        "text": "Masukkan perubahan elevasi dan jarak horizontal dalam satuan yang sama — kaki dengan kaki, meter dengan meter — lalu tekan Hitung Grade Lanskap. Kalkulator memberikan grade persen, sudut, rasio, dan penurunan per kaki."
+      },
+      {
+        "name": "Membaca Hasil",
+        "text": "Grade memberi tahu Anda kenaikan per 100 satuan jarak datar, sudut memberi tahu Anda kecuraman dalam derajat, dan rasio H:V memberi tahu Anda kemiringan yang sama dalam bentuk yang digunakan pada rencana grading."
+      }
+    ]
+  },
+  "tryIt": "Coba Contoh Ini",
+  "breadcrumbs": [
+    {
+      "label": "Beranda",
+      "href": "/"
+    },
+    {
+      "label": "Kalkulator Kemiringan Lansekap"
+    }
+  ],
+  "authorNote": "<strong>Penulis: James Smith</strong><br />\nKonten matematika di halaman ini mengikuti CalculatorSlope\n<a href=\"/editorial-policy/\">standar editorial</a>: rumus\ndiverifikasi, contoh dikerjakan dari kalkulator itu sendiri, dan\nkasus-kasus khusus dinyatakan dengan jelas."
+}

@@ -1,0 +1,414 @@
+{
+  "slug": "slope-percentage-calculator",
+  "title": "Kalkulator Persentase Kemiringan – Ubah Kemiringan menjadi Persen 2027",
+  "description": "Ubah kemiringan menjadi persentase dari kenaikan dan jarak datar, desimal, atau pecahan pada 2027 — atau ubah persentase kemiringan kembali menjadi desimal. Pecahan eksak.",
+  "h1": "Kalkulator Persentase Kemiringan",
+  "lead": "**Kalkulator Persentase Kemiringan** mengubah kemiringan menjadi persentase dari kenaikan dan jarak datar, desimal, atau pecahan — atau mengubah persentase kemiringan kembali menjadi kemiringan desimal.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Kalkulator persentase kemiringan",
+      "modeLabel": "Mode kalkulator",
+      "modeRiseRun": "Kenaikan & Jarak Datar",
+      "modeDecimal": "Kemiringan Desimal",
+      "modeFractional": "Kemiringan Pecahan",
+      "modePercentToDecimal": "Persen ke Desimal",
+      "riseLabel": "Kenaikan (perubahan vertikal)",
+      "runLabel": "Jarak datar (perubahan horizontal)",
+      "decimalLabel": "Kemiringan (desimal)",
+      "numeratorLabel": "Pembilang",
+      "denominatorLabel": "Penyebut",
+      "percentLabel": "Persentase kemiringan",
+      "inputHintRiseRun": "Masukkan angka, desimal, atau pecahan. Gunakan satuan yang sama untuk kenaikan dan jarak datar.",
+      "inputHintDecimal": "Masukkan kemiringan sebagai desimal, misalnya 0.5 atau -0.4.",
+      "inputHintFractional": "Masukkan kemiringan sebagai pecahan, misalnya 3 per 2.",
+      "inputHintPercent": "Masukkan persentase kemiringan sebagai angka, misalnya 25 untuk 25%.",
+      "calculateButton": "Hitung Persentase",
+      "resetButton": "Atur Ulang",
+      "tryExampleButton": "Coba Contoh",
+      "resultsHeading": "Hasil",
+      "resultLabel": "Persentase kemiringan",
+      "copyButton": "Salin Hasil",
+      "graphSummary": "Grafik",
+      "detailsSummary": "Hasil terperinci",
+      "detailSlopeExact": "Kemiringan (pecahan eksak)",
+      "detailSlopeDecimal": "Kemiringan (desimal)",
+      "detailSlopePercent": "Persentase kemiringan",
+      "detailRise": "Kenaikan",
+      "detailRun": "Jarak datar",
+      "stepsHeading": "Solusi langkah demi langkah",
+      "stepsEmpty": "Langkah perhitungan akan muncul di sini setelah Anda menghitung persentase kemiringan.",
+      "resultEmptyInitial": "Masukkan kenaikan dan jarak datar untuk menghitung persentase kemiringan.",
+      "graphTitle": "Segitiga persentase kemiringan",
+      "graphDescription": "Segitiga kemiringan interaktif. Seret titik ujung untuk mengubah kenaikan dan jarak datar; persentase kemiringan ikut diperbarui.",
+      "graphOriginLabel": "O (0, 0)",
+      "graphEmptyText": "Masukkan nilai untuk menggambar segitiga kemiringan."
+    },
+    "templates": {
+      "errorRunZero": "Kemiringan tidak terdefinisi karena perubahan horizontalnya nol.",
+      "errorDenominatorZero": "Penyebut pecahan tidak boleh nol.",
+      "errorEmpty": "Periksa input di atas — persentase kemiringan belum dapat dihitung.",
+      "graphDescEmpty": "Belum ada segitiga yang ditampilkan. Masukkan nilai yang valid untuk menggambar segitiga kemiringan.",
+      "primarySubDecimal": "Kemiringan desimal: {slope} ({decimal})",
+      "primarySubPercentToDecimal": "Kemiringan desimal: {slope}",
+      "noteNegative": "Persentase kemiringan negatif — garis turun dari kiri ke kanan.",
+      "noteZero": "Persentase kemiringan nol — garis horizontal.",
+      "notePositive": "Persentase kemiringan positif — garis naik dari kiri ke kanan.",
+      "graphDescRiseRun": "Segitiga kemiringan dengan kenaikan {rise} dan jarak datar {run}. Persentase kemiringannya adalah {percent}.",
+      "graphDescSlope": "Segitiga kemiringan untuk kemiringan {slope}, digambar dengan jarak datar 1 dan kenaikan {slope}. Persentase kemiringannya adalah {percent}.",
+      "graphRunLabel": "Jarak datar: {run}",
+      "graphRiseLabel": "Kenaikan: {rise}",
+      "graphEndpointAriaDraggable": "Titik ujung segitiga pada jarak datar {run}, kenaikan {rise}. Gunakan tombol panah untuk memindahkannya.",
+      "graphEndpointAriaStatic": "Titik ujung segitiga pada jarak datar {run}, kenaikan {rise}",
+      "graphEndpointValueText": "jarak datar {run}, kenaikan {rise}",
+      "statusResult": "Persentase kemiringan adalah {percent}.",
+      "statusReset": "Kalkulator diatur ulang. Masukkan nilai untuk menghitung persentase kemiringan.",
+      "copyTitle": "Kalkulator Persentase Kemiringan — CalculatorSlope",
+      "copyPercent": "Persentase kemiringan: {percent}",
+      "copySlope": "Kemiringan: {slope} (eksak), desimal {decimal}",
+      "copyRiseRun": "Kenaikan: {rise}, Jarak datar: {run}",
+      "copyRiseRunEmpty": "Kenaikan/Jarak Datar: —",
+      "copySuccess": "Disalin ke papan klip.",
+      "copyFailed": "Penyalinan gagal — pilih hasilnya secara manual.",
+      "stepRiseRun1Title": "Langkah 1: Kenali kenaikan dan jarak datar",
+      "stepRiseRun1Detail": "Kenaikannya adalah {rise} dan jarak datarnya adalah {run}. Keduanya harus menggunakan satuan panjang yang sama.",
+      "stepRiseRun1Result": "Kenaikan = {rise}, Jarak datar = {run}",
+      "stepRiseRun2Title": "Langkah 2: Tulis rumus persentase kemiringan",
+      "stepRiseRun2Formula": "Kemiringan % = (Kenaikan / Jarak Datar) × 100",
+      "stepRiseRun2Detail": "Persentase kemiringan adalah kemiringan (kenaikan dibagi jarak datar) dikalikan 100.",
+      "stepRiseRun3Title": "Langkah 3: Substitusikan nilai",
+      "stepRiseRun3Substitution": "Kemiringan % = ({rise} / {run}) × 100",
+      "stepRiseRun3Detail": "Ganti Kenaikan dengan {rise} dan Jarak Datar dengan {run}.",
+      "stepRiseRun4Title": "Langkah 4: Bagi kenaikan dengan jarak datar",
+      "stepRiseRun4Detail": "Kemiringan adalah {rise} / {run} = {slope}.",
+      "stepRiseRun4Result": "Kemiringan = {slope}",
+      "stepRiseRun5Title": "Langkah 5: Kalikan dengan 100 dan nyatakan hasil",
+      "stepRiseRun5Detail": "{slope} × 100 = {percent}, sehingga persentase kemiringannya adalah {percentDisplay}.",
+      "stepRiseRun5Result": "Kemiringan % = {percentDisplay}",
+      "stepSlope1Title": "Langkah 1: Kenali kemiringan",
+      "stepSlope1Detail": "Kemiringan adalah {slope}.",
+      "stepSlope1Result": "Kemiringan = {slope}",
+      "stepSlope2Title": "Langkah 2: Tulis rumus persentase kemiringan",
+      "stepSlope2Formula": "Kemiringan % = m × 100",
+      "stepSlope2Detail": "Persentase kemiringan adalah kemiringan dikalikan 100.",
+      "stepSlope3Title": "Langkah 3: Substitusikan dan nyatakan hasil",
+      "stepSlope3Substitution": "Kemiringan % = {slope} × 100",
+      "stepSlope3Detail": "{slope} × 100 = {percent}, sehingga persentase kemiringannya adalah {percentDisplay}.",
+      "stepSlope3Result": "Kemiringan % = {percentDisplay}",
+      "stepPercent1Title": "Langkah 1: Kenali persentase kemiringan",
+      "stepPercent1Detail": "Persentase kemiringan adalah {percentDisplay}.",
+      "stepPercent1Result": "Kemiringan % = {percentDisplay}",
+      "stepPercent2Title": "Langkah 2: Tulis rumus konversi",
+      "stepPercent2Formula": "Kemiringan (desimal) = Kemiringan % / 100",
+      "stepPercent2Detail": "Untuk mengubah persentase kembali menjadi kemiringan desimal, bagi dengan 100.",
+      "stepPercent2Result": "Kemiringan = Kemiringan % / 100",
+      "stepPercent3Title": "Langkah 3: Substitusikan dan nyatakan hasil",
+      "stepPercent3Substitution": "Kemiringan = {percent} / 100",
+      "stepPercent3Detail": "{percent} / 100 = {slope}, sehingga kemiringan desimalnya adalah {slope}.",
+      "stepPercent3Result": "Kemiringan = {slope}"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-slope-percentage",
+      "h2": "Apa Itu Persentase Kemiringan?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/slope-percentage-calculator-diagram.svg",
+          "alt": "Diagram Kalkulator Persentase Kemiringan: 25% — kenaikan 5, jarak datar 20",
+          "caption": "Kalkulator Persentase Kemiringan — 25% — kenaikan 5, jarak datar 20",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Persentase kemiringan menyatakan kemiringan garis sebagai persentase. Ini adalah kemiringan — kenaikan dibagi jarak datar — dikalikan 100. Persentase kemiringan 25% berarti garis naik 25 satuan untuk setiap 100 satuan geraknya secara horizontal."
+        },
+        {
+          "type": "p",
+          "text": "Persentase kemiringan adalah cara ringkas untuk menggambarkan kecuraman: 0% berarti datar, 100% naik tepat sebanyak jarak datarnya, dan nilai di atas 100% naik lebih banyak daripada jarak datarnya. Persentase kemiringan negatif menggambarkan garis yang turun dari kiri ke kanan. Persentase kemiringan bukan sudut dalam derajat — keduanya mengukur kecuraman pada skala yang berbeda."
+        }
+      ]
+    },
+    {
+      "id": "slope-percentage-formula",
+      "h2": "Rumus Persentase Kemiringan",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{Persentase Kemiringan \\%} = \\frac{\\text{Kenaikan}}{\\text{Jarak Datar}} \\times 100"
+        },
+        {
+          "type": "p",
+          "text": "Dari kemiringan desimal <em>m</em>, rumusnya lebih sederhana:"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Persentase Kemiringan \\%} = m \\times 100"
+        },
+        {
+          "type": "p",
+          "text": "Dan untuk kembali dari persentase ke kemiringan desimal:"
+        },
+        {
+          "type": "formula",
+          "tex": "m = \\frac{\\text{Persentase Kemiringan \\%}}{100}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Simbol",
+            "Arti"
+          ],
+          "rows": [
+            [
+              "<em>Kemiringan %</em>",
+              "Persentase kemiringan"
+            ],
+            [
+              "<em>Kenaikan</em>",
+              "Perubahan vertikal"
+            ],
+            [
+              "<em>Jarak datar</em>",
+              "Perubahan horizontal (tidak boleh nol)"
+            ],
+            [
+              "<em>m</em>",
+              "Kemiringan sebagai desimal (kenaikan / jarak datar)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Kenaikan dan jarak datar harus menggunakan satuan panjang yang sama, karena persentase adalah rasio — satuannya saling meniadakan. Jarak datar tidak boleh nol: garis vertikal tidak memiliki persentase kemiringan yang berhingga."
+        }
+      ]
+    },
+    {
+      "id": "how-to-calculate",
+      "h2": "Cara Menggunakan Kalkulator Persentase Kemiringan",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Dari Kenaikan dan Jarak Datar"
+        },
+        {
+          "type": "p",
+          "text": "Pilih mode Kenaikan &amp; Jarak Datar, masukkan kenaikan dan jarak datar, lalu tekan Hitung Persentase. Kalkulator membagi kenaikan dengan jarak datar dan mengalikannya dengan 100."
+        },
+        {
+          "type": "h3",
+          "text": "Dari Kemiringan Desimal"
+        },
+        {
+          "type": "p",
+          "text": "Pilih mode Kemiringan Desimal dan masukkan kemiringan, misalnya 0.5 atau −0.4. Kalkulator mengalikannya dengan 100."
+        },
+        {
+          "type": "h3",
+          "text": "Dari Kemiringan Pecahan"
+        },
+        {
+          "type": "p",
+          "text": "Pilih mode Kemiringan Pecahan dan masukkan pembilang dan penyebut, misalnya 3 per 2. Kalkulator mengubah pecahan menjadi kemiringan dan mengalikannya dengan 100."
+        },
+        {
+          "type": "h3",
+          "text": "Dari Persen ke Desimal"
+        },
+        {
+          "type": "p",
+          "text": "Pilih mode Persen ke Desimal dan masukkan persentase sebagai angka, misalnya 25 untuk 25%. Kalkulator membagi dengan 100 untuk menghasilkan kemiringan desimal."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Contoh Kalkulator Persentase Kemiringan",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Setiap contoh di bawah menunjukkan perhitungan lengkap. Pilih &ldquo;Coba Contoh Ini&rdquo; untuk memuatnya ke kalkulator di atas."
+        },
+        {
+          "type": "example",
+          "title": "Contoh 1 — Kenaikan 5, jarak datar 20",
+          "given": "Diketahui: kenaikan = 5 dan jarak datar = 20.",
+          "steps": [
+            "Substitusikan ke dalam rumus: Kemiringan % = (5 / 20) × 100.",
+            "Bagi: 5 / 20 = 1/4 = 0.25.",
+            "Kalikan dengan 100: 0.25 × 100 = 25."
+          ],
+          "answer": "Jawaban: 25%. Kemiringan desimalnya adalah 0.25.",
+          "mode": "rise-run",
+          "values": {
+            "rise": "5",
+            "run": "20"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Contoh 2 — Kemiringan negatif",
+          "given": "Diketahui: kemiringan = −0.4.",
+          "steps": [
+            "Substitusikan ke dalam rumus: Kemiringan % = −0.4 × 100.",
+            "Kalikan: −0.4 × 100 = −40."
+          ],
+          "answer": "Jawaban: −40%. Garis turun dari kiri ke kanan.",
+          "mode": "decimal",
+          "values": {
+            "value": "-0.4"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Contoh 3 — Lebih dari 100%",
+          "given": "Diketahui: kemiringan = 3/2.",
+          "steps": [
+            "Substitusikan ke dalam rumus: Kemiringan % = (3/2) × 100.",
+            "Ubah: 3/2 = 1.5.",
+            "Kalikan: 1.5 × 100 = 150."
+          ],
+          "answer": "Jawaban: 150%. Kenaikannya lebih besar daripada jarak datar, sehingga persentasenya melebihi 100%.",
+          "mode": "fractional",
+          "values": {
+            "num": "3",
+            "den": "2"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Contoh 4 — Persentase kembali menjadi desimal",
+          "given": "Diketahui: persentase kemiringan = 25%.",
+          "steps": [
+            "Substitusikan ke dalam rumus: kemiringan = 25 / 100.",
+            "Bagi: 25 / 100 = 1/4 = 0.25."
+          ],
+          "answer": "Jawaban: kemiringan desimalnya adalah 0.25.",
+          "mode": "percent-to-decimal",
+          "values": {
+            "percent": "25"
+          }
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Kasus Khusus dan Batasan",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Kenaikan nol.** Kenaikan 0 dengan jarak datar bukan nol menghasilkan persentase kemiringan 0% — garisnya horizontal."
+        },
+        {
+          "type": "p",
+          "text": "**Jarak datar nol.** Jarak datar 0 berarti garisnya vertikal. Pembagian dengan nol tidak terdefinisi, sehingga tidak ada persentase kemiringan yang berhingga; kalkulator melaporkan hal ini alih-alih menampilkan angka."
+        },
+        {
+          "type": "p",
+          "text": "**Nilai negatif.** Kenaikan negatif atau jarak datar negatif menghasilkan persentase kemiringan negatif. Tandanya memberi tahu Anda apakah garis naik atau turun dari kiri ke kanan."
+        },
+        {
+          "type": "p",
+          "text": "**Persentase di atas 100%.** Persentase kemiringan dapat melebihi 100% setiap kali kenaikannya lebih besar daripada jarak datar. Ini normal untuk garis curam dan bukan kesalahan."
+        },
+        {
+          "type": "p",
+          "text": "**Persentase bukan sudut.** Persentase kemiringan dan sudut dalam derajat adalah ukuran kecuraman yang berbeda. Mengubah keduanya memerlukan arctangen, bukan penukaran langsung dari persentase ke derajat."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Kalkulator Terkait",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Kalkulator Kemiringan",
+              "href": "/",
+              "description": "temukan kemiringan garis dari dua titik, persamaan, atau kenaikan dan jarak datar, dengan pecahan eksak dan grafik."
+            },
+            {
+              "name": "Kalkulator Kemiringan ke Derajat",
+              "href": "/slope-to-degrees-calculator/",
+              "description": "ubah kemiringan menjadi sudut dalam derajat, atau sudut menjadi kemiringan."
+            },
+            {
+              "name": "Kalkulator Kenaikan per Jarak Datar",
+              "href": "/rise-over-run-calculator/",
+              "description": "temukan kemiringan, kenaikan, atau jarak datar dari kenaikan per jarak datar."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Pertanyaan yang Sering Diajukan",
+    "items": [
+      {
+        "question": "Bagaimana cara mengubah kemiringan menjadi persentase?",
+        "answer": "Kalikan kemiringan dengan 100. Kemiringan adalah kenaikan dibagi jarak datar, sehingga persentase kemiringannya adalah (kenaikan / jarak datar) × 100. Misalnya, kenaikan 5 dan jarak datar 20 menghasilkan kemiringan 5 / 20 = 1/4 = 0.25, dan 0.25 × 100 = 25%."
+      },
+      {
+        "question": "Bisakah persentase kemiringan lebih dari 100%?",
+        "answer": "Ya. Persentase kemiringan di atas 100% hanya berarti kenaikannya lebih besar daripada jarak datar. Kenaikan 3 dan jarak datar 2 menghasilkan kemiringan 3/2 = 1.5, yaitu persentase kemiringan 150%."
+      },
+      {
+        "question": "Bisakah persentase kemiringan bernilai negatif?",
+        "answer": "Ya. Kemiringan negatif menghasilkan persentase kemiringan negatif. Kemiringan −0.4 adalah persentase kemiringan −40%, dan ini menggambarkan garis yang turun dari kiri ke kanan."
+      },
+      {
+        "question": "Berapa persentase kemiringan ketika kenaikannya nol?",
+        "answer": "Nilainya 0%, selama jarak datar tidak nol. Kenaikan 0 berarti garisnya horizontal, dan 0 dibagi jarak datar bukan nol berapa pun adalah 0, sehingga persentase kemiringannya adalah 0%."
+      },
+      {
+        "question": "Apa yang terjadi jika jarak datarnya nol?",
+        "answer": "Tidak ada persentase kemiringan yang berhingga. Jarak datar nol berarti garisnya vertikal, dan pembagian dengan nol tidak terdefinisi, sehingga kemiringan — dan karena itu persentase kemiringan — tidak terdefinisi."
+      },
+      {
+        "question": "Apakah persentase kemiringan sama dengan sudut dalam derajat?",
+        "answer": "Tidak. Persentase kemiringan dan sudut dalam derajat mengukur kecuraman dengan cara yang berbeda. Kemiringan 100% adalah sudut 45°, tetapi kemiringan 50% adalah sekitar 26.57°, bukan 50°. Gunakan <a href=\"/slope-to-degrees-calculator/\">Kalkulator Kemiringan ke Derajat</a> untuk mengubah antara kemiringan dan sudut."
+      },
+      {
+        "question": "Bagaimana cara mengubah persentase kemiringan kembali menjadi desimal?",
+        "answer": "Bagi persentase dengan 100. Persentase kemiringan 25% adalah kemiringan desimal 25 / 100 = 0.25, dan persentase kemiringan 150% adalah kemiringan desimal 1.5."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Cara Menggunakan Kalkulator Persentase Kemiringan",
+    "steps": [
+      {
+        "name": "Dari Kenaikan dan Jarak Datar",
+        "text": "Pilih mode Kenaikan & Jarak Datar, masukkan kenaikan dan jarak datar, lalu tekan Hitung Persentase. Kalkulator membagi kenaikan dengan jarak datar dan mengalikannya dengan 100."
+      },
+      {
+        "name": "Dari Kemiringan Desimal",
+        "text": "Pilih mode Kemiringan Desimal dan masukkan kemiringan, misalnya 0.5 atau −0.4. Kalkulator mengalikannya dengan 100."
+      },
+      {
+        "name": "Dari Kemiringan Pecahan",
+        "text": "Pilih mode Kemiringan Pecahan dan masukkan pembilang dan penyebut, misalnya 3 per 2. Kalkulator mengubah pecahan menjadi kemiringan dan mengalikannya dengan 100."
+      },
+      {
+        "name": "Dari Persen ke Desimal",
+        "text": "Pilih mode Persen ke Desimal dan masukkan persentase sebagai angka, misalnya 25 untuk 25%. Kalkulator membagi dengan 100 untuk menghasilkan kemiringan desimal."
+      }
+    ]
+  },
+  "tryIt": "Coba Contoh Ini",
+  "breadcrumbs": [
+    {
+      "label": "Beranda",
+      "href": "/"
+    },
+    {
+      "label": "Kalkulator Persentase Kemiringan"
+    }
+  ],
+  "authorNote": "<strong>Penulis: James Smith</strong><br />\nKonten matematika di halaman ini mengikuti CalculatorSlope\n<a href=\"/editorial-policy/\">standar editorial</a>: rumus\ndiverifikasi, contoh dikerjakan dari kalkulator itu sendiri, dan\nkasus-kasus khusus dinyatakan dengan jelas."
+}

@@ -1,0 +1,627 @@
+{
+  "slug": "height-distance-slope-calculator",
+  "title": "Calculadora de inclinação por altura e distância – Grau percentual 2027",
+  "description": "Encontre a inclinação a partir da variação de altura e da distância horizontal em 2027. Obtenha o grau percentual, o ângulo, a razão e o comprimento real da inclinação a partir da variação de elevação.",
+  "h1": "Calculadora de inclinação por altura e distância",
+  "lead": "A **Calculadora de inclinação de distância &amp; de altura** encontra a inclinação a partir de uma mudança de altura e uma distância horizontal. Insira quanto o solo sobe ou desce e a distância entre os dois pontos, e a calculadora fornece a inclinação, o ângulo e o comprimento real da inclinação.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Calculadora de inclinação de altura e distância",
+      "modeHeightDistance": "Altura e distância",
+      "modeGradeDistance": "Grau e distância",
+      "heightLabel": "Mudança de altura",
+      "inputHint": "Insira um número, um decimal ou uma fração.",
+      "distanceLabel": "Distância horizontal",
+      "percentLabel": "Grau percentual (%)",
+      "percentHint": "Insira o grau percentual.",
+      "calculateButton": "Calcular inclinação",
+      "modeLabel": "Modo da calculadora",
+      "resetButton": "Redefinir",
+      "tryExampleButton": "Testar um exemplo",
+      "resultsHeading": "Resultado",
+      "copyButton": "Copiar resultado",
+      "graphSummary": "Gráfico",
+      "zoomInButton": "Aproximar",
+      "zoomOutButton": "Afastar",
+      "graphResetButton": "Redefinir gráfico",
+      "detailsSummary": "Resultados detalhados",
+      "stepsHeading": "Solução passo a passo",
+      "copyTitle": "Calculadora de inclinação de altura e distância - CalculatorSlope",
+      "resultEmptyInitial": "Insira a mudança de altura e a distância horizontal para calcular a inclinação.",
+      "stepsEmpty": "As etapas do cálculo aparecerão aqui depois que você calcular o resultado.",
+      "graphTitle": "Gráfico de inclinação",
+      "graphDescription": "Gráfico interativo mostrando a linha que passa pelos dois pontos. Arraste um ponto para alterá-lo ou use as teclas de seta quando um ponto estiver em foco.",
+      "graphAriaLabel": "Gráfico de coordenadas interativo",
+      "graphUndefinedSlopeLabel": "Inclinação indefinida",
+      "graphEmptyText": "Insira dois pontos para desenhar a reta."
+    },
+    "templates": {
+      "inFt": "{p0} pol/pés",
+      "uphill": "ladeira acima",
+      "downhill": "ladeira abaixo",
+      "level": "nivelada",
+      "noLine": "sem reta",
+      "identifyTheRiseAndThe": "Identifique a elevação e o percurso",
+      "riseRun": "Subir = {p0}, executar = {p1} ({p2}).",
+      "noUniqueLine": "Nenhuma linha única",
+      "riseAndRunAreBoth": "Subida e percurso são zero, então os dois pontos são iguais e não existe uma inclinação única.",
+      "divideRiseByRun": "Divida a subida pelo percurso",
+      "mRiseRun": "m = subir / correr",
+      "m0": "m = {p0} / 0",
+      "divisionByZeroIsNot": "A divisão por zero não está definida, portanto a inclinação é indefinida. A linha é vertical.",
+      "slopeUndefined": "Inclinação: indefinida",
+      "divideRiseByRunTo": "Divida a subida pelo percurso para obter a inclinação",
+      "m": "m = {p0} / {p1} = {p2}",
+      "asADecimalM": "Como decimal, m ≈ {p0}.",
+      "asADecimalM2": "Como decimal, m = {p0}.",
+      "slopeM": "Inclinação m = {p0}",
+      "convertTheSlopeToA": "Converta a inclinação em umo grau percentual",
+      "gradeM100": "grau % = m × 100",
+      "grade100": "grau % = {p0} × 100 = {p1}",
+      "grade": "Grau: {p0}",
+      "convertTheSlopeToAn": "Converter a inclinação em um ângulo",
+      "θArctanM": "θ = arctan(m)",
+      "θArctan": "θ = arctan({p0}) = {p1}",
+      "theSignedAngleIsThe": "O ângulo assinado é {p0}; a inclinação da linha é {p1}.",
+      "angleSigned": "Ângulo: {p0} (assinado)",
+      "slopeM2": "Inclinação (m)",
+      "decimalSlope": "Inclinação decimal",
+      "percentGrade": "Grau percentual",
+      "signedAngle": "Ângulo com sinal",
+      "lineInclination": "Inclinação da reta",
+      "ratio1N": "Razão (1:N)",
+      "ratioHV": "Razão (H:V)",
+      "inchesPerFoot": "Polegadas por pé",
+      "millimetresPerMetre": "Milímetros por metro",
+      "mmM": "{p0} mm/m",
+      "undefined": "Indefinida",
+      "noLineIsDrawnRise": "Nenhuma linha é desenhada: elevação e percurso são ambos zero, portanto não existe uma linha única.",
+      "graphOfTheVerticalRise": "Gráfico do {p0} vertical: subida {p1} com percurso zero. A inclinação é indefinida.",
+      "graphOfTheAsA": "Gráfico do {p0} como um triângulo retângulo com elevação {p1} ",
+      "andRunTheSlopeIs": "e execute {p0}. A inclinação é {p1} ",
+      "gradeSignedAngle": "(Grau {p0}, ângulo sinalizado {p1}).",
+      "riseAndRunAreBoth2": "A elevação e o percurso são ambos zero, então não há inclinação a calcular.",
+      "undefinedSlopeTheLineIs": "Inclinação indefinida — a linha é vertical. A inclinação é indefinida porque a mudança horizontal é zero.",
+      "zeroSlopeTheSurfaceIs": "Inclinação zero — a superfície está nivelada.",
+      "gradeSignedAngleInclination": "Grau {p0}, {p1} (ângulo sinalizado {p2}, inclinação {p3}).",
+      "calculatorslope": "{p0} — CalculatorSlope",
+      "riseRun2": "Elevação: {p0}, percurso: {p1}",
+      "slope": "Inclinação: {p0} ({p1})",
+      "slope2": "Inclinação: {p0}",
+      "signedAngle2": "Ângulo assinado: {p0}",
+      "ratio": "Razão: {p0}",
+      "slopeRatio": "Razão de inclinação",
+      "slopeLength": "Comprimento da inclinação",
+      "riseOverRun": "elevação sobre percurso",
+      "1Level": "1:∞ (nível)",
+      "theSurfaceIsLevelThere": "A superfície é nivelada: não há subida para nenhum trecho, então a razão não tem N finito.",
+      "1UnitOfRiseFor": "Unidade de elevação 1 para cada unidade de percurso {p0} (classe {p1}, {p2}).",
+      "percentGradeConvertedToA": "grau percentual convertida em inclinação",
+      "convertThePercentGradeTo": "Converta o grau percentual em uma inclinação decimal",
+      "mPercent100": "m = porcentagem / 100",
+      "m100": "m = {p0} / 100 = {p1}",
+      "decimalSlopeM": "Inclinação decimal m = {p0}",
+      "expressTheSlopeAsA": "Expresse a inclinação como uma razão",
+      "a0GradeIsLevel": "Um grau 0% é nivelada: não há elevação para nenhumo percurso, portanto a razão não tem N finito.",
+      "ratio1Level": "Razão: 1:∞ (nível)",
+      "1NWhereN1": "1:N, onde N = 1 /m",
+      "n1": "N = 1 / {p0} = {p1}",
+      "ratioLevelNoRise": "Razão: nível (sem elevação)",
+      "gradeRatio": "Grau {p0} = razão {p1} ({p2}).",
+      "a0GradeIsLevel2": "Um grau 0% é nivelada, portanto não há elevação em nenhumo percurso.",
+      "a90AngleIsA": "Um ângulo 90° é uma linha vertical, portanto não tem razão finita. Insira um ângulo abaixo de 90°.",
+      "thatAngleHasNoDefined": "Esse ângulo não tem inclinação definida. Insira um ângulo entre −90° e 90°.",
+      "angleConvertedToASlope": "ângulo convertido em inclinação",
+      "convertTheAngleToA": "Converta o ângulo em uma inclinação decimal",
+      "mTanΘ": "m = tan(θ)",
+      "mTan": "m = tan({p0}°) = {p1}",
+      "a0AngleIsLevel": "Um ângulo 0° é nivelado: não há elevação para nenhumo percurso, então a razão não tem N finito.",
+      "ratioGrade": "{p0} = {p1} razão (grau {p2}).",
+      "a0AngleIsLevel2": "Um ângulo 0° é nivelado, portanto não há elevação para nenhumo percurso.",
+      "degrees": "Graus",
+      "decimalSlopeM2": "Inclinação decimal (m)",
+      "risePer100Ft": "Elevação por 100 pés",
+      "ft": "{p0} pés",
+      "signedAngleInclinationDecimalSlope": "Ângulo sinalizado {p0} (inclinação {p1}), inclinação decimal {p2}{p3}.",
+      "ratio2": ", razão {p0}",
+      "graphOfTheConvertedSlope": "Gráfico da inclinação convertida como um triângulo retângulo com elevação {p0} ",
+      "overARunOf1": "durante umo percurso de 1. A inclinação é {p0} ",
+      "grade2": "(Grau {p0}, {p1}).",
+      "slopeConversionCalculatorSlope": "Conversão de inclinação — CalculatorSlope",
+      "source": "Fonte: {p0}",
+      "degrees2": "Graus: {p0}",
+      "percentGrade2": "Grau percentual: {p0}",
+      "decimalSlope2": "Inclinação decimal: {p0}",
+      "inchesPerFoot2": "Polegadas por pé: {p0}",
+      "aZeroSlopeIsLevel": "Uma inclinação zero é nivelada: não há subida para nenhumo percurso, então a razão não tem N finito.",
+      "levelNoRise": "nível (sem elevação)",
+      "a90AngleIsA2": "Um ângulo 90° é uma linha vertical, portanto não tem inclinação finita para converter. Insira um ângulo abaixo de 90°.",
+      "convertDegreesToADecimal": "Converter graus em uma inclinação decimal",
+      "convertTheDecimalSlopeTo": "Converta a inclinação decimal em umo grau percentual",
+      "convertTheDecimalSlopeTo2": "Converta a inclinação decimal em um ângulo",
+      "angle": "Ângulo: {p0}",
+      "aRatioOf10": "Uma razão de 1:0 significaria uma elevação vertical sem percurso. Insira umo percurso diferente de zero.",
+      "convertTheRatioToA": "Converta a razão em uma inclinação decimal",
+      "m1N": "m = 1/N",
+      "m1": "m = 1 / {p0} = {p1}",
+      "m2": "m = {p0}",
+      "convertInchesPerFootTo": "Converter polegadas por pé em uma inclinação decimal",
+      "mInFt12": "m = (pol/pés) / 12",
+      "m12": "m = {p0} / 12 = {p1}",
+      "grade3": "Grau",
+      "slopeGrade": "Grau de inclinação",
+      "elevationChangeOverHorizontalDistance": "mudança de elevação ao longo da distância horizontal",
+      "gradeSignedAngleInclinationFt": "Grau {p0} = ângulo sinalizado {p1} (inclinação {p2}) {p3}, {p4} pés de elevação por 100 pés de percurso.",
+      "readTheRisePer100": "Leia a elevação por unidades de percurso 100",
+      "risePer100Percent": "elevação por 100 = porcentagem",
+      "meansUnitsOfRisePer": "{p0} significa unidades de elevação {p1} por unidades de percurso 100.",
+      "risePer100FtFt": "Elevação por pés 100: pés {p0}",
+      "heightAndDistanceSlope": "Inclinação de altura e distância",
+      "heightChangeOverHorizontalDistance": "mudança de altura ao longo da distância horizontal",
+      "findTheTrueSlopeLength": "Encontre o verdadeiro comprimento da inclinação (hipotenusa)",
+      "lRise²Run²": "L = √(elevação² + percurso²)",
+      "l²²": "L = √({p0}² + {p1}²) = √{p2} = {p3}",
+      "slopeLength2": "Comprimento da inclinação: {p0}",
+      "theHorizontalDistanceCannotBe": "A distância horizontal não pode ser zero. Insira uma distância diferente de zero.",
+      "multiplyTheSlopeByThe": "Multiplique a inclinação pela distância horizontal",
+      "heightMDistance": "altura = m distância ×",
+      "height": "height = {p0} × {p1} = {p2}",
+      "heightChange": "Mudança de altura: {p0}",
+      "roofPitch": "Inclinação do telhado",
+      "angle2": "Ângulo",
+      "rafterFactor": "Fator de viga",
+      "pitchGradeDecimalSlopeRafter": "Passo {p0} = grau {p1}, inclinação decimal {p2}, fator de caibro {p3}.",
+      "convertThePitchToA": "Converta o tom em uma inclinação decimal",
+      "mX12": "m = X / 12",
+      "findTheRafterFactor": "Encontre o fator de caibro",
+      "rafterFactor1M²": "fator de caibro = √(1 + m²)",
+      "rafterFactor1²": "fator de caibro = √(1 + {p0}²) = {p1}",
+      "multiplyTheHorizontalRunBy": "Multiplique o percurso horizontal pelo fator de caibro para obter o comprimento do caibro ao longo da inclinação.",
+      "rafterFactor2": "Fator de viga: {p0}",
+      "graphOfTheRoofSlope": "Gráfico da inclinação do telhado como um triângulo retângulo com elevação {p0} ",
+      "overA12InchRun": "em umo percurso de polegadas 12 (passo {p0}, {p1}).",
+      "roofPitchCalculatorSlope": "Inclinação do telhado – CalculatorSlope",
+      "pitch": "Argumento: {p0}",
+      "theHorizontalRunCannotBe": "O percurso horizontal não pode ser zero. Insira umo percurso diferente de zero em pés.",
+      "rafterLength": "Comprimento do caibro",
+      "forAPitchOverA": "Para uma inclinação {p0} em umo percurso horizontal {p1} pés: elevação total {p2} pés, ângulo {p3}.",
+      "horizontalRun": "Percurso horizontal",
+      "totalRise": "Elevação total",
+      "multiplyTheRunByThe": "Multiplique o percurso pelo fator de caibro",
+      "rafterLengthRunRafterFactor": "comprimento do caibro = fator de caibro executado ×",
+      "rafterLengthFt": "comprimento do caibro = {p0} × {p1} = {p2} pés",
+      "rafterLengthFt2": "Comprimento do caibro: {p0} pés",
+      "findTheTotalRise": "Encontre a elevação total",
+      "totalRiseRunM": "elevação total = percurso × m",
+      "totalRiseFt": "elevação total = {p0} × {p1} = {p2} pés",
+      "totalRiseFt2": "Elevação total: {p0} pés",
+      "rampSlope": "Inclinação da rampa",
+      "rampLength": "Comprimento da rampa",
+      "findTheRampLengthHypotenuse": "Encontre o comprimento da rampa (hipotenusa)",
+      "l²²2": "L = √({p0}² + {p1}²) = {p2}",
+      "rampLength2": "Comprimento da rampa: {p0}",
+      "enterAPositiveTotalRise": "Insira uma elevação total positivo em polegadas.",
+      "minimumHorizontalRun": "Percurso horizontal mínima",
+      "atTheADAMaximumSlope": "Na inclinação máxima ADA de 1:12 (8.33%, 4.76°), um {p0} em subida precisa de pelo menos {p1} em ({p2} pés) de percurso horizontal.",
+      "in": "{p0} em",
+      "maximumSlope": "Inclinação máxima",
+      "inFt2": "{p0} em ({p1} pés)",
+      "rampSurfaceLength": "Comprimento da superfície da rampa",
+      "runsNeeded": "Execuções necessárias",
+      "intermediateLandings": "Desembarques intermediários",
+      "totalFootprintWithLandings": "Pegada total com desembarques",
+      "minimumClearWidth": "Largura livre mínima",
+      "36In": "36 em",
+      "maximumCrossSlope": "Inclinação transversal máxima",
+      "handrails": "Corrimãos",
+      "requiredOnBothSidesRise": "Necessário em ambos os lados (subir acima de 6 em)",
+      "notRequiredBy4058": "Não exigido por §405.8 (aumentar 6 em ou menos)",
+      "applyTheADAMaximumSlope": "Aplique a inclinação máxima ADA de 1:12",
+      "minimumRunRise12": "percurso mínima = elevação × 12",
+      "minimumRun12In": "percurso mínimo = {p0} × 12 = {p1} em",
+      "minimumRunInFt": "Percurso mínima: {p0} em ({p1} pés)",
+      "splitTheRiseIntoRuns": "Divida a elevação em percursos de no máximo 30 em",
+      "runsCeilRise30": "percursos = ceil(rise / 30)",
+      "runsCeil30": "percursos = ceil({p0} / 30) = {p1}",
+      "ada4056LimitsThe": "ADA §405.6 limita a elevação de qualquer percurso única a polegadas 30. Cado percurso após a primeira precisa de um patamar nivelado.",
+      "runIntermediateLanding": "{p0} run{p1}, {p2} patamar intermediário{p3}",
+      "findTheRampSurfaceLength": "Encontre o comprimento da superfície da rampa",
+      "l²²In": "L = √({p0}² + {p1}²) = {p2} em",
+      "surfaceLengthIn": "Comprimento da superfície: {p0} em",
+      "addTheLandingsToGet": "Adicione os patamares para obter a pegada total",
+      "footprintRunIntermediateTopBottom": "pegada = percurso + (intermediário + patamares superiores + inferiores) × 60 em",
+      "footprint60In": "pegada = {p0} + {p1} × 60 = {p2} em",
+      "landingsAreAtLeast60": "Os patamares têm pelo menos 60 polegadas de comprimento (§405.7): um na parte superior, um na parte inferior e um entre os percursos.",
+      "totalFootprintInFt": "Pegada total: {p0} em ({p1} pés)",
+      "graphOfTheADARamp": "Gráfico da rampa ADA como um triângulo retângulo com subida {p0} em ",
+      "overAMinimumRunOf": "sobre umo percurso mínima de {p0} em (inclinação 1:12, 8.33%, 4.76°).",
+      "adaRampCalculatorSlope": "Rampa ADA – CalculatorSlope",
+      "totalRiseIn": "Elevação total: {p0} em",
+      "minimumRunAt112": "Percurso mínima em 1:12: {p0} em ({p1} pés)",
+      "runsIntermediateLandings": "Execuções: {p0}, patamares intermediários: {p1}",
+      "totalFootprintWithLandingsIn": "Pegada total com patamares: {p0} em",
+      "enterAPositiveAvailableRun": "Insira umo percurso disponível positiva em pés.",
+      "maximumRiseAt112": "Elevação máximo em 1:12",
+      "withFtOfRunAvailable": "Com {p0} pés de percurso disponíveis, a subida mais alta que permanece igual ou abaixo da inclinação máxima ADA de 1:12 é {p1} em ({p2} pés).",
+      "availableRun": "Percurso disponível",
+      "ftIn": "{p0} pés ({p1} pol.)",
+      "maximumRise": "Elevação máximo",
+      "landingNeeded": "Aterrissagem necessária",
+      "yesRiseOver30In": "Sim – a subida sobre 30 precisa de um patamar intermediário",
+      "noRiseIs30In": "Não – a elevação é de 30 ou menos",
+      "convertTheAvailableRunTo": "Converta o percurso disponível em polegadas",
+      "ft12In": "{p0} ft × 12 = {p1} em",
+      "theRiseAndTheRun": "A subida e o percurso devem estar na mesma unidade antes da divisão.",
+      "maximumRiseRun12": "elevação máximo = percurso / 12",
+      "maximumRise12In": "elevação máximo = {p0} / 12 = {p1} em",
+      "maximumRiseIn": "Elevação máximo: {p0} em",
+      "checkThe30InchLimit": "Verifique o limite de polegadas 30 por trecho",
+      "oneRunAllowsAtMost": "umo percurso permite no máximo 30 de subida (§405.6)",
+      "inIsOver30In": "{p0} pol. está acima de 30 pol., então a rampa precisa de pelo menos um patamar intermediário.",
+      "inIsWithinThe30": "{p0} in está dentro do limite 30 in, portanto, uma único percurso é suficiente.",
+      "graphOfTheSteepestADA": "Gráfico da rampa ADA mais íngreme que se ajusta à percurso disponível: suba {p0} em ",
+      "overInOfRun1": "acima de {p0} em percurso (inclinação 1:12, 8.33%).",
+      "availableRunFt": "Percurso disponível: {p0} ft",
+      "maximumRiseAt1122": "Elevação máximo em 1:12: {p0} em",
+      "enterAPositiveRiseIn": "Insira uma elevação positivo em polegadas.",
+      "enterAPositiveRunIn": "Insira umo percurso positiva em polegadas.",
+      "complianceCheck": "Verificação de conformidade",
+      "compliant": "Compatível",
+      "notCompliant": "Não compatível",
+      "thisRampSSlopeIs": "A inclinação desta rampa é {p0} ({p1}), que é igual ou inferior ao máximo ADA de 1:12 (8.33%).",
+      "thisRampSSlopeIs2": "A inclinação desta rampa é {p0} ({p1}), mais acentuada que o máximo ADA de 1:12 (8.33%). O percurso é {p2} em resumo.",
+      "rise": "Elevação",
+      "run": "Percurso",
+      "actualSlope": "Inclinação real",
+      "actualAngle": "Ângulo real",
+      "adaMaximumSlope": "Inclinação máxima ADA",
+      "minimumRunRequired": "Percurso mínima necessária",
+      "verdict": "Veredicto",
+      "compliantWith4052Slope": "Compatível com §405.2 (somente inclinação)",
+      "notCompliantRunIsIn": "Não compatível – o percurso é {p0} resumidamente",
+      "maximumRisePerRun": "Elevação máximo por percurso",
+      "30In4056": "30 em (§405.6)",
+      "36In4055": "36 em (§405.5)",
+      "calculateTheActualSlope": "Calcule a inclinação real",
+      "m3": "m = {p0} / {p1} = {p2} ({p3})",
+      "actualSlope2": "Inclinação real: {p0}",
+      "calculateTheMinimumRunThe": "Calcule o percurso mínima que o ADA permite",
+      "minimumRunIn": "Percurso mínima: {p0} em",
+      "compareTheActualRunWith": "Compare o percurso real com a mínima",
+      "inInSoTheSlope": "{p0} em ≥ {p1} em, então a inclinação é igual ou inferior a 1:12.",
+      "inInSoTheSlope2": "{p0} em < {p1} em, então a inclinação é mais acentuada que 1:12 em {p2} em percurso.",
+      "thisCheckCoversTheRunning": "Esta verificação cobre apenas o declive de percurso. Largura, inclinação transversal, patamares, corrimãos e proteção de borda também devem atender à ADA §405 – verifique os padrões atuais da ADA.",
+      "verdictCompliantSlopeOnly": "Veredicto: compatível (somente inclinação)",
+      "verdictNotCompliant": "Veredicto: não conforme",
+      "graphOfTheCheckedRamp": "Gráfico da rampa verificada como um triângulo retângulo com subida {p0} em ",
+      "overARunOfIn": "ao longo de umo percurso de {p0} em (grau {p1}).",
+      "adaRampComplianceCheckCalculatorSlope": "Verificação de conformidade da rampa ADA – CalculatorSlope",
+      "riseInRunIn": "Subir: {p0} em, Percurso: {p1} em",
+      "actualSlope3": "Inclinação real: {p0} ({p1})",
+      "verdict2": "Veredicto: {p0}",
+      "compliantSlopeOnly": "Compatível (somente inclinação)",
+      "roadGrade": "Grau da estrada",
+      "risePerMile": "Elevação por milha",
+      "ftMi": "{p0} pés/mi",
+      "findTheRisePerMile": "Encontre a elevação por milha",
+      "risePerMileGrade5": "elevação por milha = grau × 5,280 pés",
+      "risePerMile5280": "elevação por milha = {p0} × 5,280 = {p1} pés",
+      "risePerMileFtMi": "Elevação por milha: {p0} pés/mi",
+      "graphOfTheRoadGrade": "Gráfico da inclinação da estrada como um triângulo retângulo com elevação {p0} ",
+      "overARunOf12": "em umo percurso de 1 (grau {p0}, {p1}).",
+      "theDistanceCannotBeZero": "A distância não pode ser zero. Insira uma distância diferente de zero em pés.",
+      "drainageGrade": "Grau de drenagem",
+      "dropOverDistance": "cair na distância",
+      "falling": "caindo",
+      "fallPerFoot": "Queda por pé",
+      "fallPer10Ft": "Queda por 10 pés",
+      "graphOfTheDrainageFall": "Gráfico da queda de drenagem como um triângulo retângulo com uma queda de {p0} em ",
+      "overFtGrade": "acima de {p0} pés (grau {p1}).",
+      "dropNeeded": "Queda necessária",
+      "aGradeOverFtNeeds": "Um grau {p0} acima de {p1} pés precisa de uma queda de {p2} em ({p3} pés).",
+      "multiplyTheSlopeByThe2": "Multiplique a inclinação pela distância em pés",
+      "dropFtMDistanceFt": "queda (pés) = m distância × (pés)",
+      "dropFt": "queda = {p0} × {p1} = {p2} pés",
+      "dropIn": "Soltar: {p0} em",
+      "thePipeLengthCannotBe": "O comprimento do tubo não pode ser zero. Insira um comprimento diferente de zero em pés.",
+      "pipeSlope": "Inclinação do tubo",
+      "pipeLengthAlongTheSlope": "Comprimento do tubo ao longo da inclinação",
+      "dropOverPipeLength": "cair sobre o comprimento do tubo",
+      "graphOfThePipeFall": "Gráfico da queda do tubo como um triângulo retângulo com uma queda de {p0} em ",
+      "enterAPositivePipeRun": "Insira um trecho de tubulação positivo em pés.",
+      "totalDrop": "Queda total",
+      "commonGuidanceForAInch": "A orientação comum para um tubo de polegadas {p0} é {p1} pol/pé (classe {p2}). Acima de {p3} pés, isso representa uma queda total de {p4}. Verifique o código de encanamento local - esta é uma orientação, não um requisito de código.",
+      "takeTheCommonGuidanceFor": "Siga a orientação comum para este tamanho de tubo",
+      "inchPipeInFtIs": "Tubo de polegadas {p0}: {p1} pol/ft é a queda mínima comumente usada.",
+      "thisIsCommonGuidanceNot": "Esta é uma orientação comum, não uma citação de código. Os códigos de encanamento variam de acordo com a jurisdição – verifique o código local.",
+      "multiplyTheFallPerFoot": "Multiplique a queda por pé pelo percurso",
+      "totalDropInFtRun": "queda total = (pol./pés) percurso × (pés)",
+      "totalDropIn": "queda total = {p0} × {p1} = {p2} em",
+      "totalDropIn2": "Queda total: {p0} em",
+      "convertTheFallToA": "Converta a queda em umo grau percentual",
+      "gradeInFt12100": "grau % = (polegadas/pés ÷ 12) × 100",
+      "grade12100": "grau % = ({p0} ÷ 12) × 100 = {p1}",
+      "landscapeGrade": "Grau de paisagem",
+      "feetAndInchesSlope": "Inclinação em pés e polegadas",
+      "riseOverRunInInches": "subir ao longo do percurso em polegadas",
+      "riseTotal": "Elevação (total)",
+      "in2": "{p0} ({p1} em)",
+      "runTotal": "Percurso (total)",
+      "metricSlope": "Inclinação métrica",
+      "slopeLengthM": "Comprimento da inclinação (m)",
+      "riseOverRunInMetres": "subida ao longo do percurso em metros",
+      "risePer100M": "Elevação por 100 m",
+      "m4": "{p0}m",
+      "fallPer10M": "Queda por 10 m",
+      "mm": "{p0} mm",
+      "graphOfTheMetricSlope": "Gráfico da inclinação métrica como um triângulo retângulo com elevação {p0} m ",
+      "overARunOfM": "ao longo de umo percurso de {p0} m (grau {p1}).",
+      "checkTheInputsAboveThe": "Verifique os valores acima — o resultado ainda não pode ser calculado.",
+      "noGraphIsShownYet": "Nenhum gráfico é exibido ainda. Insira valores válidos para desenhar a inclinação.",
+      "enterValuesToCalculateThe": "Insira valores para calcular o resultado.",
+      "calculatorResetEnterValuesTo": "Calculadora redefinida. Insira valores para calcular o resultado.",
+      "statusResult": "{label}: {value}.",
+      "copiedToClipboard": "Copiado para a área de transferência.",
+      "copyFailedSelectTheResults": "Falha ao copiar — selecione os resultados manualmente.",
+      "graphRunLabel": "Execute: {run}",
+      "graphRiseLabel": "Elevação: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphPointAriaDraggable": "Aponte {point} para ({x}, {y}). Use as setas para movê-lo.",
+      "graphPointAriaStatic": "Aponte {point} em ({x}, {y})",
+      "graphPointValueText": "({x}, {y})",
+      "graphPointLabel": "{point} ({x}, {y})"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is",
+      "h2": "O que é uma inclinação de altura e distância?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/height-distance-slope-calculator-diagram.svg",
+          "alt": "Diagrama da calculadora de inclinação de altura e distância: grau 15% da mudança de altura e distância",
+          "caption": "Calculadora de inclinação de altura e distância - Grau 15% da mudança de altura e distância",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Cada inclinação forma um triângulo retângulo: a mudança de altura é de um lado, a distância horizontal é do outro e o verdadeiro caminho ao longo do solo é a hipotenusa. Medir a altura e a distância horizontal é a maneira mais direta de encontrar uma inclinação – a inclinação é a altura dividida pela distância, vezes 100."
+        },
+        {
+          "type": "p",
+          "text": "A distância horizontal é a distância do mapa, não a distância medida ao longo da inclinação. Os mapas mostram distâncias horizontais por padrão e a inclinação é definida com o lance horizontal, portanto, usar o comprimento do declive como lance dá uma inclinação menor que a verdadeira."
+        }
+      ]
+    },
+    {
+      "id": "formula",
+      "h2": "Fórmulas de Altura e Distância",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{grau \\%} = \\frac{\\text{altura}}{\\text{distância}} \\times 100 \\quad \\text{e} \\quad L = \\sqrt{H^2 + D^2}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Símbolo",
+            "Significado"
+          ],
+          "rows": [
+            [
+              "<em>H</em>",
+              "Mudança de altura (elevação) — a diferença de elevação entre os dois pontos"
+            ],
+            [
+              "<em>D</em>",
+              "Distância horizontal (percurso) — a distância do mapa entre os dois pontos"
+            ],
+            [
+              "<em>L</em>",
+              "Comprimento real da encosta — a distância ao longo do solo, a hipotenusa"
+            ],
+            [
+              "<em>grau %</em>",
+              "Grau percentual — altura por unidades de distância 100"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "O comprimento da inclinação vem do teorema de Pitágoras: a hipotenusa do triângulo retângulo formada pela altura e pela distância. Para declives suaves abaixo de 10%, o comprimento do declive é menor que 0.5% maior que a distância horizontal; para uma inclinação 45° é cerca de 41% mais longo."
+        }
+      ]
+    },
+    {
+      "id": "how-to",
+      "h2": "Como usar a calculadora de inclinação de altura e distância",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "De altura e distância"
+        },
+        {
+          "type": "p",
+          "text": "Escolha o modo Altura e Distância, insira a mudança de altura e a distância horizontal na mesma unidade e pressione Calcular Inclinação. A calculadora fornece a inclinação, o ângulo, a razão e o comprimento real da inclinação."
+        },
+        {
+          "type": "h3",
+          "text": "De umo grau e uma distância"
+        },
+        {
+          "type": "p",
+          "text": "Escolha o modo Grau e Distância, insira o grau percentual e a distância horizontal. A calculadora multiplica a inclinação pela distância para encontrar a mudança de altura e, em seguida, fornece o ângulo e o comprimento da inclinação."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Exemplos de calculadora de inclinação de altura e distância",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cada exemplo abaixo mostra o cálculo completo. Selecione &ldquo;Tente este exemplo&rdquo; para carregá-lo na calculadora acima."
+        },
+        {
+          "type": "example",
+          "title": "Exemplo 1 — Uma trilha para caminhada",
+          "given": "Dado: mudança de altura = 300 m, distância horizontal = 2,000 m.",
+          "steps": [
+            "Grau = (300 / 2,000) × 100 = 15%.",
+            "Ângulo = arctan(300 / 2,000) = arctan(0.15) = 8.53°.",
+            "Comprimento da inclinação = √(300² + 2,000²) = √4,090,000 = 2,022.37 m."
+          ],
+          "answer": "Resposta: Grau 15% em 8.53°, com um comprimento real de trilha de 2,022.37 m.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "2000",
+            "y2": "300"
+          },
+          "mode": "height-distance"
+        },
+        {
+          "type": "example",
+          "title": "Exemplo 2 — Uma elevação de metros 15 sobre medidores 100",
+          "given": "Dado: mudança de altura = 15 m, distância horizontal = 100 m.",
+          "steps": [
+            "Grau = (15 / 100) × 100 = 15%.",
+            "Ângulo = arctan(0.15) = 8.53°.",
+            "Comprimento da inclinação = √(15² + 100²) = √10,225 = 101.12 m."
+          ],
+          "answer": "Resposta: Grau 15% em 8.53°, comprimento de declive 101.12 m.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "100",
+            "y2": "15"
+          },
+          "mode": "height-distance"
+        },
+        {
+          "type": "example",
+          "title": "Exemplo 3 — Altura de um declive 15%",
+          "given": "Dado: grau = 15%, distância horizontal = 2,000 m.",
+          "steps": [
+            "Converta o grau em uma inclinação decimal: m = 15 / 100 = 0.15.",
+            "Multiplique pela distância: altura = 0.15 × 2,000 = 300 m.",
+            "Ângulo = arctan(0.15) = 8.53°."
+          ],
+          "answer": "Resposta: a mudança de altura é 300 m.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "2000",
+            "y2": "300"
+          },
+          "mode": "height-distance"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Casos especiais e limitações",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A distância deve ser horizontal. Se você tiver apenas a distância medida ao longo da inclinação, a distância horizontal será √ (comprimento da inclinação² − altura²)."
+        },
+        {
+          "type": "p",
+          "text": "Uma distância horizontal zero significa que os dois pontos estão diretamente acima um do outro: a inclinação é indefinida, não infinita."
+        },
+        {
+          "type": "p",
+          "text": "Uma mudança de altura negativa significa que o solo cai entre os pontos. O grau é negativa e o comprimento da inclinação ainda é a hipotenusa do triângulo."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Calculadoras relacionadas",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Calculadora de inclinação",
+              "href": "/",
+              "description": "encontre a inclinação de uma linha de dois pontos, uma equação ou elevação e percurso."
+            },
+            {
+              "name": "Calculadora de porcentagem de inclinação",
+              "href": "/slope-percentage-calculator/",
+              "description": "converter uma inclinação em uma porcentagem ou uma porcentagem de volta em uma inclinação decimal."
+            },
+            {
+              "name": "Calculadora de inclinação para graus",
+              "href": "/slope-to-degrees-calculator/",
+              "description": "converter uma inclinação em um ângulo em graus ou um ângulo em uma inclinação."
+            },
+            {
+              "name": "Calculadora de grau de inclinação",
+              "href": "/slope-grade-calculator/",
+              "description": "trabalhe diretamente com o grau percentual."
+            },
+            {
+              "name": "Calculadora de inclinação de estrada",
+              "href": "/road-slope-calculator/",
+              "description": "trabalhar com inclinações de estradas e elevação por milha."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Perguntas frequentes",
+    "items": [
+      {
+        "question": "Qual é a diferença entre altura e elevação?",
+        "answer": "A elevação é medida a partir de um dado de referência, geralmente o nível do mar, enquanto a altura é uma medida relativa entre dois pontos. Para o cálculo da inclinação você precisa da altura — a diferença de elevação entre os dois pontos — e não de suas elevações absolutas."
+      },
+      {
+        "question": "Devo usar distância horizontal ou distância inclinada?",
+        "answer": "Sempre use a distância horizontal (distância do mapa) para cálculos de inclinação. A inclinação é a elevação sobre o percurso, onde o percurso é horizontal. Se você tiver apenas a distância da inclinação, o componente horizontal será √(distância da inclinação² − altura²)."
+      },
+      {
+        "question": "Por que o comprimento da encosta é maior que a distância horizontal?",
+        "answer": "O comprimento da inclinação é a hipotenusa do triângulo retângulo formado pela altura e distância, portanto é sempre maior que qualquer um dos lados. Para declives suaves abaixo de 10% a diferença está abaixo de 0.5%; para uma inclinação 45° é cerca de 41%."
+      },
+      {
+        "question": "Como você encontra a altura de umo grau?",
+        "answer": "Multiplique a inclinação decimal pela distância: altura = (grau / 100) distância ×. Por exemplo, uma inclinação 15% acima de 2,000 m dá 0.15 × 2,000 = 300 m de mudança de altura."
+      },
+      {
+        "question": "A mudança de altura pode ser negativa?",
+        "answer": "Sim. Uma mudança de altura negativa significa que o solo cai entre os dois pontos e a inclinação é negativa. O comprimento da inclinação é o mesmo de qualquer maneira."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Como usar a calculadora de inclinação de altura e distância",
+    "steps": [
+      {
+        "name": "De altura e distância",
+        "text": "Escolha o modo Altura e Distância, insira a mudança de altura e a distância horizontal na mesma unidade e pressione Calcular Inclinação. A calculadora fornece a inclinação, o ângulo, a razão e o comprimento real da inclinação."
+      },
+      {
+        "name": "De umo grau e uma distância",
+        "text": "Escolha o modo Grau e Distância, insira o grau percentual e a distância horizontal. A calculadora multiplica a inclinação pela distância para encontrar a mudança de altura e, em seguida, fornece o ângulo e o comprimento da inclinação."
+      }
+    ]
+  },
+  "tryIt": "Teste este exemplo",
+  "breadcrumbs": [
+    {
+      "label": "Início",
+      "href": "/"
+    },
+    {
+      "label": "Calculadora de inclinação por altura e distância"
+    }
+  ],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nO conteúdo matemático desta página segue o CalculatorSlope\n<a href=\"/editorial-policy/\">padrões editoriais</a>: as fórmulas são\nverificados, exemplos são trabalhados na própria calculadora e\ncasos especiais são declarados claramente."
+}

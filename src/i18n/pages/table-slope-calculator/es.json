@@ -1,0 +1,374 @@
+{
+  "slug": "table-slope-calculator",
+  "title": "Calculadora de pendiente a partir de tabla y gráfica – Pasos y comprobaciones 2027",
+  "description": "Halla la pendiente a partir de una tabla de valores o de una gráfica en 2027. Observa la pendiente entre filas consecutivas, comprueba si los puntos son colineales y obtén los pasos.",
+  "h1": "Calculadora de pendiente a partir de tabla y gráfica",
+  "lead": "La **Calculadora de pendiente a partir de tablas y gráficos** encuentra la pendiente a partir de una tabla de valores de x e y, o de puntos en un gráfico. Ve la pendiente entre cada par de filas consecutivas, comprueba si los puntos son colineales y obtén soluciones paso a paso.",
+  "calculator": {
+    "ui": {
+      "heading": "Calculadora de pendiente de la tabla",
+      "modeTabsLabel": "Modo de calculadora",
+      "tableTab": "Entrada de tabla",
+      "graphTab": "Entrada de gráfico",
+      "tableHint": "Introduce pares de coordenadas en la tabla, luego elige qué dos filas usar como Punto A y Punto B. La calculadora muestra la pendiente entre cada par de filas consecutivas.",
+      "removeRowHidden": "Quitar fila",
+      "addRow": "Agregar fila",
+      "graphHint": "Consejo: arrastra cualquier punto del gráfico, haz clic en un punto para seleccionarlo o haz clic en un espacio vacío para agregar un punto. Las coordenadas a continuación son los dos puntos seleccionados y permanecen sincronizados con la tabla.",
+      "pointALegend": "Punto A (seleccionado)",
+      "pointBLegend": "Punto B (seleccionado)",
+      "pointAHeader": "Punto A",
+      "pointBHeader": "Punto B",
+      "xLabel": "incógnita",
+      "yLabel": "Y",
+      "inputFormatHint": "Introduce un número, un decimal o una fracción.",
+      "calculate": "Calcular pendiente",
+      "reset": "Restablecer",
+      "tryExample": "Probar un ejemplo",
+      "resultEmpty": "Ingresa al menos dos puntos en la tabla para encontrar una pendiente.",
+      "resultLabel": "Pendiente",
+      "primaryNoteConstant": "Pendiente constante: la pendiente de cada intervalo es la misma, por lo que los puntos se encuentran en una línea recta.",
+      "resultsHeading": "Resultado",
+      "copyButton": "Copiar resultado",
+      "graphSummary": "Gráfica",
+      "zoomIn": "Acercar",
+      "zoomOut": "Alejar",
+      "graphReset": "Restablecer gráfica",
+      "detailsSummary": "Resultados detallados",
+      "resClassificationLabel": "Clasificación",
+      "resIntervalsLabel": "Pendientes de intervalo",
+      "resSelectedLabel": "Pendiente entre puntos seleccionados",
+      "resEquationLabel": "Ecuación lineal",
+      "resYInterceptLabel": "Intersección con y",
+      "stepsHeading": "Solución paso a paso",
+      "stepsEmpty": "Los pasos del cálculo aparecerán aquí después de calcular la pendiente.",
+      "copySuccess": "Copiado al portapapeles.",
+      "copyFailed": "No se pudo copiar; selecciona los resultados manualmente.",
+      "copyTitle": "Calculadora de pendiente a partir de tablas y gráficos — CalculatorSlope",
+      "classificationConstant": "Pendiente constante (colineal)",
+      "classificationNonconstant": "Pendientes no constantes (no colineales)",
+      "classificationVertical": "Intervalo vertical",
+      "classificationIdentical": "Puntos idénticos",
+      "errorEmpty": "Comprueba las entradas anteriores: la pendiente aún no se puede calcular.",
+      "graphDescEmpty": "Aún no se muestra ningún gráfico. Introduce valores válidos para dibujar los puntos.",
+      "statusReset": "Reinicio de la calculadora. Introduce valores para encontrar la pendiente.",
+      "removeButton": "Eliminar",
+      "graphAriaLabel": "Gráfico de coordenadas interactivo de la mesa.",
+      "graphTitle": "Gráfico de tabla",
+      "graphDescription": "Gráfico interactivo que muestra cada punto de la tabla. Arrastra un punto para cambiarlo, haz clic en un punto para seleccionarlo o haz clic en un espacio vacío para agregar un punto. Utiliza las teclas de flecha cuando un punto esté enfocado.",
+      "graphRunLabel": "Recorrido: {run}",
+      "graphRiseLabel": "Subida: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphUndefinedSlope": "Pendiente no definida",
+      "graphPointAriaDraggable": "Fila {n} en ({x}, {y}){selected}. Utiliza las teclas de flecha para moverlo, Intro para seleccionarlo.",
+      "graphPointAriaStatic": "Fila {n} en ({x}, {y})",
+      "graphPointSelectedSuffix": ", seleccionado como Punto {tag}",
+      "graphEmptyText": "Introduce puntos en la tabla para dibujarlos."
+    },
+    "templates": {
+      "stepNumberedTitle": "Paso {n}: {title}",
+      "errorRowBoth": "Fila {n}: introduce un valor X e Y.",
+      "errorRowX": "Fila {n} (X): {error}",
+      "errorRowY": "Fila {n} (Y): {error}",
+      "errorEmptyTable": "La tabla está vacía. Introduce al menos dos puntos.",
+      "errorTooFewPoints": "Introduce al menos dos puntos para hallar una pendiente.",
+      "stepTitleReadPoints": "Leer los puntos de la tabla.",
+      "stepReadDetail": "La tabla contiene los puntos {points}.",
+      "intervalIdentical": "Filas {a} → {b}: {from} y {to} son el mismo punto, por lo que no hay pendiente.",
+      "intervalVertical": "Filas {a} → {b}: m = ({y2} − {y1}) / ({x2} − {x1}) = {rise} / 0 - indefinido.",
+      "intervalSlope": "Filas {a} → {b}: m = ({y2} − {y1}) / ({x2} − {x1}) = {rise} / {run} = {slope}.",
+      "stepTitleIntervals": "Encuentra la pendiente entre cada par de filas consecutivas.",
+      "intervalsFormula": "mᵢ = (yᵢ₊₁ − yᵢ) / (xᵢ₊₁ − xᵢ)",
+      "stepTitleCompare": "Compara las pendientes del intervalo",
+      "stepCompareConstantDetail": "La pendiente de cada intervalo es {slope}, por lo que los puntos se encuentran en una sola línea recta.",
+      "stepCompareConstantResult": "Pendiente constante: m = {slope}.",
+      "stepTitleEquation": "Encuentra la ecuación de la recta.",
+      "equationFormula": "y = mx + b",
+      "equationSubstitution": "b = y₁ − m·x₁ = {y} − {slope} × {x} = {b}.",
+      "equationDetail": "La intersección con el eje y proviene de cualquier punto de la recta.",
+      "equationResultFallback": "y = {slope}x + {b}",
+      "stepCompareNonconstantDetail": "Las pendientes del intervalo son {values}, por lo que los puntos no se encuentran en una sola línea recta.",
+      "stepCompareNoSlopeResult": "No hay una única pendiente constante.",
+      "stepCompareVerticalDetail": "Al menos un intervalo es vertical: dos filas comparten el mismo valor de x con diferentes valores de y, por lo que ese intervalo no tiene pendiente.",
+      "stepCompareIdenticalDetail": "Dos filas consecutivas contienen el mismo punto, por lo que ese par no tiene pendiente y no determina una dirección.",
+      "stepTitleSelected": "Pendiente entre los puntos seleccionados",
+      "stepSelectedIdenticalDetail": "Los puntos seleccionados {a} y {b} son idénticos, por lo que no determinan una línea única.",
+      "stepSelectedIdenticalResult": "Ninguna línea única.",
+      "selectedFormula": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "stepSelectedUndefinedSub": "m = ({y2} − {y1}) / ({x2} − {x1}) = {rise} / 0.",
+      "stepSelectedUndefinedDetail": "El recorrido es cero, por lo que la división por cero no está definida y la pendiente no está definida.",
+      "stepSelectedUndefinedResult": "Pendiente entre los puntos seleccionados: indefinida.",
+      "stepSelectedSub": "m = ({y2} − {y1}) / ({x2} − {x1}) = {rise} / {run} = {slope}.",
+      "stepSelectedDetail": "Los puntos seleccionados son {a} y {b}.",
+      "stepSelectedResult": "Pendiente entre los puntos seleccionados: m = {slope}.",
+      "primaryDecimalExact": "Aproximación decimal: {value}",
+      "primaryDecimalApprox": "Aproximación decimal: ≈ {value}",
+      "primaryNoteNonconstant": "Pendientes no constantes: las pendientes de los intervalos difieren, por lo que los puntos no se encuentran en una línea recta.",
+      "primaryNoteVertical": "Pendiente indefinida: al menos un intervalo es vertical. La pendiente no está definida porque el cambio horizontal es cero.",
+      "primaryNoteIdentical": "Dos filas contienen puntos idénticos, por lo que no determinan una línea única.",
+      "primaryNoSingleSlope": "Ninguna pendiente",
+      "primaryUndefined": "No definida",
+      "primaryNoUniqueLine": "Sin línea única",
+      "intervalNoSlope": "Filas {a} → {b}: sin pendiente",
+      "intervalUndefined": "Filas {a} → {b}: indefinido",
+      "intervalSlopeDetail": "Filas {a} → {b}: {slope}",
+      "resSelectedWithClassification": "{slope} ({classification})",
+      "radioAriaA": "Utiliza la fila {n} como punto A",
+      "radioAriaB": "Utiliza la fila {n} como punto B",
+      "inputAriaX": "Fila {n} Valor X",
+      "inputAriaY": "Valor de fila {n} Y",
+      "removeAria": "Eliminar fila {n}",
+      "intervalSlopeWithLabel": "Filas {a} → {b}: pendiente {slope}",
+      "intervalLabelPrefix": "Pendientes de intervalo — ",
+      "statusConstant": "La pendiente constante es {slope}. Los puntos son colineales.",
+      "statusNonconstant": "Las pendientes de los intervalos difieren. No existe una única pendiente constante.",
+      "statusVertical": "La pendiente no está definida. Al menos un intervalo es vertical.",
+      "statusIdentical": "No hay línea única: dos filas contienen puntos idénticos.",
+      "copyPoints": "Puntos: {points}",
+      "copyClassification": "Clasificación: {classification}",
+      "copyIntervalSlope": "Filas de intervalo {a} → {b}: {slope}",
+      "copyIntervalIdentical": "Filas de intervalo {a} → {b}: sin pendiente (puntos idénticos)",
+      "copyIntervalUndefined": "Filas de intervalo {a} → {b}: indefinidas (vertical)",
+      "copyConstantSlope": "Pendiente constante: {slope}",
+      "copyConstantSlopeNone": "Pendiente constante: ninguna",
+      "copySelectedSlope": "Pendiente entre puntos seleccionados: {slope}",
+      "copySelectedClassification": "Pendiente entre puntos seleccionados: {classification}",
+      "copyEquation": "Ecuación: {equation}",
+      "copyEquationEmpty": "Ecuación: -",
+      "graphDescConstant": "Gráfica de la tabla de puntos {points}. Los puntos son colineales con una pendiente constante de {slope}.",
+      "graphDescNonconstant": "Gráfica de la tabla de puntos {points}. Los puntos no son colineales, por lo que no hay ninguna línea recta que los ajuste.",
+      "graphDescVertical": "Gráfica de la tabla de puntos {points}. Al menos un intervalo es vertical, por lo que su pendiente no está definida.",
+      "graphDescIdentical": "Gráfica de la tabla de puntos {points}. Dos filas contienen puntos idénticos, por lo que no se determina una línea única."
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Diagrama de pendiente de la calculadora de tablas y gráficos: pendiente 2 — puntos colineales de una tabla",
+          "caption": "Pendiente de tabla y calculadora gráfica — pendiente 2 — puntos colineales de una tabla",
+          "height": 300,
+          "src": "/images/table-slope-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "Una tabla de valores enumera pares de coordenadas xey, generalmente ordenadas por x. La pendiente de una tabla se encuentra comparando filas consecutivas: para cada par de filas, la pendiente entre ellas es el cambio en y dividido por el cambio en x. Cuando la pendiente de cada intervalo es la misma, los puntos se encuentran en una sola línea recta y ese valor compartido es la pendiente de la línea.",
+          "type": "p"
+        },
+        {
+          "text": "Cuando las pendientes de los intervalos difieren, los puntos no forman una línea recta. En ese caso, no existe una pendiente única para toda la tabla, pero la pendiente entre dos puntos elegidos sigue siendo un número significativo: es la tasa de cambio promedio entre esos dos puntos.",
+          "type": "p"
+        }
+      ],
+      "h2": "¿Qué es la pendiente de una mesa?",
+      "id": "what-is-slope-from-a-table"
+    },
+    {
+      "blocks": [
+        {
+          "text": "La pendiente entre las filas consecutivas i y i + 1 es:",
+          "type": "p"
+        },
+        {
+          "tex": "m_i = \\frac{y_{i+1} - y_i}{x_{i+1} - x_i}",
+          "type": "formula"
+        },
+        {
+          "text": "La pendiente entre dos puntos seleccionados es la fórmula de pendiente habitual:",
+          "type": "p"
+        },
+        {
+          "tex": "m = \\frac{y_2 - y_1}{x_2 - x_1}",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Símbolo",
+            "Significado"
+          ],
+          "rows": [
+            [
+              "<em>m&#8322;</em>",
+              "Pendiente del intervalo entre las filas i e i + 1"
+            ],
+            [
+              "<em>x&#8322;, y&#8322;</em>",
+              "Coordenadas en la fila i de la tabla."
+            ],
+            [
+              "<em>x<sub>i+1</sub>, y<sub>i+1</sub></em>",
+              "Coordenadas en la siguiente fila"
+            ],
+            [
+              "<em>y<sub>i+1</sub> &minus; y<sub>i</sub></em>",
+              "Cambio vertical (subida) durante el intervalo"
+            ],
+            [
+              "<em>x<sub>i+1</sub> &minus; x<sub>i</sub></em>",
+              "Cambio horizontal (recorrido) durante el intervalo"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "Una tabla es colineal cuando la pendiente de cada intervalo está definida y es igual. Entonces la pendiente común m y cualquier fila dan la ecuación lineal y = mx + b, con b = y &minus; m&middot;x. Una tabla con un intervalo vertical (la misma x, diferente y) tiene una pendiente indefinida para ese intervalo, y filas idénticas no tienen pendiente alguna.",
+          "type": "p"
+        }
+      ],
+      "h2": "Pendiente a partir de una fórmula de tabla",
+      "id": "slope-from-a-table-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Introduce sus puntos en la tabla anterior, un par por fila, en orden. La calculadora calcula la pendiente entre cada par de filas consecutivas y las compara:",
+          "type": "p"
+        },
+        {
+          "items": [
+            "**Introduce las filas.** Escribe un valor x y ay en cada fila. Utiliza Agregar fila para obtener más puntos o Eliminar para eliminar una fila. Se aceptan fracciones y decimales.",
+            "**Lee las pendientes del intervalo.** Cada par consecutivo proporciona una pendiente del intervalo, que se muestra debajo de la tabla y en la solución paso a paso.",
+            "**Compáralos.** Si todas las pendientes de los intervalos son iguales, la tabla es colineal y ese valor es la pendiente de la recta. Si difieren, no existe una pendiente única y constante.",
+            "**Selecciona dos puntos.** Utiliza los botones de opción Punto A y Punto B para elegir dos filas cualesquiera. La calculadora muestra la pendiente, la elevación y el recorrido exactamente entre esos dos puntos, y el gráfico los resalta."
+          ],
+          "type": "steps"
+        }
+      ],
+      "h2": "Cómo utilizar la pendiente de la calculadora de tablas y gráficos",
+      "id": "how-to-find-slope-from-a-table"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Cambie al modo Gráfico para trabajar directamente con los puntos trazados. Arrastra cualquier punto para moverlo: la tabla se actualiza para coincidir. Haz clic en un punto para seleccionarlo como Punto A y haz clic en otro para seleccionarlo como Punto B; la gráfica dibuja el segmento entre ellos con un triángulo de subida y bajada, y la calculadora muestra la pendiente. Haz clic en un espacio vacío en el gráfico para agregar un nuevo punto a la tabla.",
+          "type": "p"
+        },
+        {
+          "text": "Se traza cada punto de la tabla. Los puntos se unen en el orden de las filas para que pueda ver la forma de los datos, pero el gráfico solo dibuja una línea recta completa a través de los puntos seleccionados cuando la tabla es colineal. Los puntos no colineales nunca se muestran como una línea exacta.",
+          "type": "p"
+        }
+      ],
+      "h2": "Cómo encontrar la pendiente a partir de una gráfica",
+      "id": "how-to-find-slope-from-a-graph"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Cada ejemplo a continuación muestra el cálculo completo. Selecciona &ldquo;Try This Ejemplo&rdquo; para cargarlo en la calculadora de arriba.",
+          "type": "p"
+        },
+        {
+          "html": "<div class=\"example-list\"><article class=\"example-card\"><h3>Ejemplo 1: tabla colineal</h3><p class=\"example-given\">Dado: la tabla (1, 3), (3, 7), (5, 11).</p><ol><li>Pendientes de intervalo: m&#8321; = (7 &minus; 3) / (3 &minus; 1) = 4 / 2 = 2; m&#8322; = (11 &minus; 7) / (5 &minus; 3) = 4 / 2 = 2.</li><li>Las pendientes de ambos intervalos son 2, por lo que los puntos son colineales.</li><li>La intersección con el eje y es b = 3 &minus; 2 &times; 1 = 1, por lo que la recta es y = 2x + 1.</li></ol><p><span class=\"example-answer\">Respuesta: m = 2. La ecuación de la recta es y = 2x + 1.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-table-example=\"collinear\">Prueba este ejemplo</button></article><article class=\"example-card\"><h3>Ejemplo 2: tabla no colineal</h3><p class=\"example-given\">Dado: la tabla (1, 3), (3, 7), (5, 12).</p><ol><li>Pendientes de intervalo: m&#8321; = (7 &minus; 3) / (3 &minus; 1) = 4 / 2 = 2; m&#8322; = (12 &minus; 7) / (5 &minus; 3) = 5 / 2.</li><li>Las pendientes de los intervalos 2 y 5/2 no son iguales, por lo que los puntos no se encuentran en una sola línea recta.</li><li>La pendiente entre el primer y el último punto es (12 &minus; 3) / (5 &minus; 1) = 9 / 4, pero esa es solo la pendiente del segmento que los une.</li></ol><p><span class=\"example-answer\">Respuesta: no hay una única pendiente constante. Las pendientes del intervalo son 2 y 5/2.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-table-example=\"noncollinear\">Prueba este ejemplo</button></article><article class=\"example-card\"><h3>Ejemplo 3: tabla de constantes, pendiente cero</h3><p class=\"example-given\">Dado: la tabla (0, 5), (2, 5), (4, 5).</p><ol><li>Pendientes de intervalo: m&#8321; = (5 &minus; 5) / (2 &minus; 0) = 0 / 2 = 0; m&#8322; = (5 &minus; 5) / (4 &minus; 2) = 0 / 2 = 0.</li><li>Las pendientes de ambos intervalos son 0, por lo que los puntos son colineales en una línea horizontal.</li></ol><p><span class=\"example-answer\">Respuesta: m = 0. La recta es y = 5.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-table-example=\"constant-zero\">Prueba este ejemplo</button></article></div>",
+          "type": "html"
+        }
+      ],
+      "h2": "Pendiente a partir de ejemplos de calculadora de tablas y gráficos",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Tablas no colineales.** Cuando las pendientes de los intervalos difieren, la tabla no describe una línea recta y no existe una sola pendiente. La calculadora informa esto claramente y aún proporciona la pendiente entre dos puntos seleccionados.",
+          "type": "p"
+        },
+        {
+          "text": "**Intervalos verticales.** Dos filas con el mismo valor de x y diferentes valores de y forman un intervalo vertical cuya pendiente no está definida. Una tabla que contiene uno no tiene una pendiente única y constante.",
+          "type": "p"
+        },
+        {
+          "text": "**Filas idénticas.** Dos filas con la misma x y la misma y son un punto, no una dirección. No tienen pendiente y no determinan una línea por sí solos.",
+          "type": "p"
+        },
+        {
+          "text": "**Sin línea de regresión.** Esta calculadora informa las pendientes exactas entre los puntos que ingresas. No ajusta una línea de mejor ajuste (regresión) a través de puntos dispersos, porque una línea de regresión es una aproximación, no la pendiente exacta de los datos.",
+          "type": "p"
+        },
+        {
+          "text": "**El orden de las filas importa.** Las pendientes de los intervalos se calculan entre filas consecutivas en el orden que se muestra. Reordenar las filas cambia qué pares se comparan, así que mantenga la tabla en el orden en que se dieron los valores.",
+          "type": "p"
+        }
+      ],
+      "h2": "Casos especiales y limitaciones",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "encuentra la pendiente desde dos puntos, una ecuación o levántese y corra, con un gráfico interactivo y soluciones paso a paso.",
+              "href": "/",
+              "name": "Calculadora de pendientes"
+            },
+            {
+              "description": "halla todas las formas de una recta a partir de dos puntos.",
+              "href": "/line-equation-calculator/",
+              "name": "Calculadora de ecuación de una recta"
+            },
+            {
+              "description": "Encuentra la tasa de cambio promedio de una función en un intervalo o entre dos puntos.",
+              "href": "/average-rate-change-calculator/",
+              "name": "Calculadora de tasa media de cambio"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Calculadoras relacionadas",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Preguntas frecuentes",
+    "items": [
+      {
+        "answer": "Calcula la pendiente entre cada par de filas consecutivas: m = (y₂ − y₁) / (x₂ − x₁) para las filas 1 y 2, luego las filas 2 y 3, y así sucesivamente. Si la pendiente de cada intervalo es la misma, ese valor es la pendiente de la línea que pasa por la tabla. Si las pendientes de los intervalos difieren, los puntos no se encuentran en una sola línea recta.",
+        "question": "¿Cómo se encuentra la pendiente a partir de una tabla?"
+      },
+      {
+        "answer": "Significa que los puntos no son colineales (no se encuentran en una línea recta), por lo que no existe una pendiente única y constante para toda la tabla. Aún puedes encontrar la pendiente entre dos puntos seleccionados, pero esa pendiente describe solo el segmento entre esos dos puntos.",
+        "question": "¿Qué significa si las pendientes de los intervalos son diferentes?"
+      },
+      {
+        "answer": "Sí, cuando la tabla es colineal. Una vez que conozcas la pendiente constante m, encuentra la intersección con el eje y desde cualquier fila con b = y − m·x, luego escribe y = mx + b. Por ejemplo, la tabla (1, 3), (3, 7), (5, 11) tiene pendiente 2 y b = 3 − 2 × 1 = 1, por lo que la ecuación es y = 2x + 1.",
+        "question": "¿Puedo encontrar la ecuación de la recta a partir de una tabla?"
+      },
+      {
+        "answer": "Ese intervalo es vertical: el recorrido es cero, por lo que su pendiente no está definida. Una tabla que contiene un intervalo vertical no tiene una pendiente constante única, porque la división por cero no está definida.",
+        "question": "¿Qué sucede cuando dos filas tienen el mismo valor de x?"
+      },
+      {
+        "answer": "Dos filas idénticas son el mismo punto, por lo que no tienen pendiente y no determinan una dirección. La calculadora informa que no existe una línea única para ese par en lugar de mostrar una pendiente.",
+        "question": "¿Qué sucede cuando dos filas son idénticas?"
+      },
+      {
+        "answer": "Elige dos puntos en la línea y use subida sobre recorrido: pendiente = (cambio en y) / (cambio en x). En el modo Gráfico anterior, arrastra los puntos en el gráfico o haz clic en un punto para seleccionarlo, y la calculadora mostrará la elevación, el recorrido y la pendiente entre los dos puntos seleccionados.",
+        "question": "¿Cómo encuentro la pendiente a partir de una gráfica?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Cómo utilizar la pendiente de la calculadora de tablas y gráficos",
+    "steps": [
+      {
+        "name": "Cómo encontrar la pendiente a partir de una tabla",
+        "text": "Introduce sus puntos en la tabla anterior, un par por fila, en orden. La calculadora calcula la pendiente entre cada par de filas consecutivas y las compara:"
+      },
+      {
+        "name": "Cómo encontrar la pendiente a partir de una gráfica",
+        "text": "Cambie al modo Gráfico para trabajar directamente con los puntos trazados. Arrastra cualquier punto para moverlo: la tabla se actualiza para coincidir. Haz clic en un punto para seleccionarlo como Punto A y haz clic en otro para seleccionarlo como Punto B; la gráfica dibuja el segmento entre ellos con un triángulo de subida y bajada, y la calculadora muestra la pendiente. Haz clic en un espacio vacío en el gráfico para agregar un nuevo punto a la tabla."
+      }
+    ]
+  },
+  "tryIt": "Prueba este ejemplo",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Inicio"
+    },
+    {
+      "label": "Calculadora de pendiente a partir de tabla y gráfica"
+    }
+  ],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nEl contenido matemático de esta página sigue el CalculatorSlope\nEstándares editoriales: se verifican fórmulas, se trabajan ejemplos\ndesde la propia calculadora, y los casos especiales se indican claramente."
+}

@@ -1,0 +1,355 @@
+{
+  "slug": "point-slope-form-calculator",
+  "title": "Nokta-Eğim Formu Hesaplayıcı – Adımlar, Biçimler ve Grafik 2027",
+  "description": "2027'de bir nokta ve bir eğimden veya iki noktadan nokta-eğim biçimini y − y₁ = m(x − x₁) bulun. Eğim-kesim biçimini, standart biçimi ve adımları alın.",
+  "h1": "Nokta-Eğim Formu Hesaplayıcı",
+  "lead": "**Nokta-Eğim Formu Hesaplayıcı**, bilinen eğimli bilinen bir noktadan geçen doğrunun denklemini yazar. Bir nokta ve bir eğim veya iki nokta girin; eşdeğer eğim-kesim ve standart biçimlerle, adımlarla ve bir grafikle nokta-eğim biçimini alın.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Nokta-eğim biçimi hesaplayıcı",
+      "modeLabel": "Hesaplayıcı modu",
+      "modePointSlope": "Nokta ve Eğim",
+      "modeTwoPoints": "İki Nokta",
+      "dragTip": "İpucu: grafikteki dayanak noktasını sürükleyin veya odaklandığında ok tuşlarını kullanın. Aşağıdaki koordinatlar otomatik olarak güncellenir.",
+      "pointLabel": "Nokta",
+      "pointALabel": "A Noktası",
+      "pointBLabel": "B Noktası",
+      "slopeLabel": "Eğim (m)",
+      "slopeSliderLabel": "Eğimi ayarla (m)",
+      "inputHint": "Bir sayı, ondalık veya kesir girin.",
+      "twoPointsHint": "Doğru üzerindeki iki noktanın koordinatlarını girin.",
+      "calculateButton": "Hesapla",
+      "resetButton": "Sıfırla",
+      "tryExampleButton": "Örnek Dene",
+      "resultsHeading": "Sonuç",
+      "resultEmptyInitial": "Nokta-eğim biçimini hesaplamak için bir nokta ve bir eğim girin.",
+      "resultLabel": "Nokta-eğim biçimi",
+      "copyButton": "Sonucu Kopyala",
+      "graphSummary": "Grafik",
+      "zoomInButton": "Yakınlaştır",
+      "zoomOutButton": "Uzaklaştır",
+      "graphResetButton": "Grafiği sıfırla",
+      "detailsSummary": "Ayrıntılı sonuçlar",
+      "detailSlope": "Eğim (m)",
+      "detailSlopeIntercept": "Eğim-kesim biçimi",
+      "detailStandard": "Standart biçim",
+      "detailYIntercept": "Y-kesim noktası (b)",
+      "detailXIntercept": "X-kesim noktası",
+      "detailClassification": "Sınıflandırma",
+      "stepsHeading": "Adım adım çözüm",
+      "stepsEmpty": "Hesaplama adımları, nokta-eğim biçimini hesapladıktan sonra burada görünür.",
+      "graphTitle": "Doğru grafiği",
+      "graphDescription": "Doğruyu gösteren etkileşimli grafik. Değiştirmek için bir noktayı sürükleyin veya bir nokta odaklandığında ok tuşlarını kullanın.",
+      "graphAriaLabel": "Etkileşimli koordinat grafiği",
+      "graphEmptyText": "Doğruyu çizmek için değerler girin."
+    },
+    "templates": {
+      "errorDistinctPoints": "Tek bir doğru belirlemek için iki farklı nokta girin.",
+      "errorEmpty": "Yukarıdaki girdileri kontrol edin — nokta-eğim biçimi henüz hesaplanamıyor.",
+      "graphDescEmpty": "Henüz grafik gösterilmiyor. Doğruyu çizmek için geçerli değerler girin.",
+      "graphDescVertical": "{anchor} dayanak noktasından geçen dik doğrunun {equation} grafiği. Nokta-eğim biçimi yoktur.",
+      "graphDescLine": "{anchor} dayanak noktasından geçen, eğimi {slope} olan doğrunun grafiği. Nokta-eğim biçimi {equation}'dir.",
+      "noteVertical": "Dikey bir doğrunun sonlu eğimi yoktur; bu nedenle nokta-eğim biçimi yoktur. Doğru, x = dayanak noktasının x koordinatıdır.",
+      "noteHorizontal": "Yatay doğru — eğim 0'dır.",
+      "noteNegative": "Negatif eğim — doğru soldan sağa alçalır.",
+      "notePositive": "Pozitif eğim — doğru soldan sağa yükselir.",
+      "classificationVertical": "Dik doğru",
+      "classificationZero": "Sıfır eğim",
+      "classificationNegative": "Negatif eğim",
+      "classificationPositive": "Pozitif eğim",
+      "statusVertical": "Dikey doğru {equation}. Nokta-eğim biçimi yoktur.",
+      "statusResult": "Nokta-eğim biçimi {equation}'dir.",
+      "statusReset": "Hesaplayıcı sıfırlandı. Nokta-eğim biçimini hesaplamak için değerler girin.",
+      "copyTitle": "Nokta-Eğim Formu Hesaplayıcı — CalculatorSlope",
+      "copyAnchor": "Dayanak noktası: {point}",
+      "copyPointSlope": "Nokta-eğim biçimi: {equation}",
+      "copyLineNoForm": "Doğru: {equation} (nokta-eğim biçimi yok)",
+      "copySlope": "Eğim: {slope}",
+      "copySlopeUndefined": "Eğim: tanımsız",
+      "copySlopeIntercept": "Eğim-kesim biçimi: {form}",
+      "copySlopeInterceptEmpty": "Eğim-kesim biçimi: —",
+      "copyStandard": "Standart biçim: {equation}",
+      "copyYIntercept": "Y-kesim noktası: {value}",
+      "copyYInterceptEmpty": "Y-kesim noktası: —",
+      "copyXIntercept": "X-kesim noktası: {value}",
+      "copyXInterceptEmpty": "X-kesim noktası: —",
+      "copySuccess": "Panoya kopyalandı.",
+      "copyFailed": "Kopyalama başarısız — sonuçları el ile seçin.",
+      "detailSlopeUndefined": "Tanımsız",
+      "detailSlopeApprox": "{slope} (≈ {decimal})",
+      "detailXInterceptEvery": "Doğru üzerindeki her nokta",
+      "graphRunLabel": "Mesafe: {run}",
+      "graphRiseLabel": "Yükselme: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphUndefinedSlope": "Tanımsız eğim",
+      "graphYIntPrefix": "y-kes",
+      "graphXIntPrefix": "x-kes",
+      "graphPointAriaDraggable": "{name} noktası ({x}, {y}) konumunda. Taşımak için ok tuşlarını kullanın.",
+      "graphPointAriaStatic": "{name} noktası ({x}, {y}) konumunda",
+      "stepTitleIdentifyPS": "Adım {n}: Noktayı ve eğimi belirleyin",
+      "stepIdentifyPSDetail": "Doğru {point} noktasından geçer; bu nedenle x₁ = {x1} ve y₁ = {y1}. Eğim m = {m}'dir.",
+      "stepIdentifyPSResult": "{point} noktası, m = {m}",
+      "stepTitleWritePS": "Adım {n}: Nokta-eğim biçimini yazın",
+      "stepWritePSFormula": "y − y₁ = m(x − x₁)",
+      "stepWritePSDetail": "Nokta-eğim biçimi, bir bilinen nokta (x₁, y₁) ve m eğimi etrafında kurulur.",
+      "stepWritePSResult": "y − y₁ = m(x − x₁)",
+      "stepTitleSubstitutePS": "Adım {n}: Noktayı ve eğimi yerine koyun",
+      "stepSubstitutePSDetail": "x₁ yerine {x1}, y₁ yerine {y1} ve m yerine {m} koyun.",
+      "stepTitleConvert": "Adım {n}: Eğim-kesim biçimine dönüştürün",
+      "stepConvertDetail": "y'yi çözmek için her iki tarafa y₁ ekleyin, ardından sabit terimleri birleştirin.",
+      "stepTitleStateResult": "Adım {n}: Sonucu belirtin",
+      "stepStateResultDetail": "Nokta-eğim biçimi {pointSlope}'dir. Aynı doğru eğim-kesim biçiminde {slopeIntercept}, standart biçimde {standard}'dir.",
+      "stepIdenticalDetail": "İki özdeş nokta tek bir doğru belirlemez; bu nedenle yazılacak nokta-eğim biçimi yoktur.",
+      "stepIdenticalResult": "Tek bir doğru yok",
+      "stepVerticalDetail": "Dikey bir doğrunun sonlu eğimi yoktur; bu nedenle nokta-eğim biçimi yoktur. Doğru {standard}'dir.",
+      "stepVerticalResult": "Nokta-eğim biçimi yok",
+      "stepWritePSAnchorDetail": "Her iki noktayı da dayanak olarak kullanabilirsiniz. A {pointA} noktasıyla: x₁ yerine {x1}, y₁ yerine {y1} ve m yerine {m} koyun."
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Nokta-Eğim Formu Hesaplayıcı şeması: (2, 5) dayanak noktasından geçen y − 5 = 3(x − 2)",
+          "caption": "Nokta-Eğim Formu Hesaplayıcı — (2, 5) dayanak noktasından geçen y − 5 = 3(x − 2)",
+          "height": 300,
+          "src": "/images/point-slope-form-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "Nokta-eğim biçimi, üzerinde yer alan bir nokta etrafında bir doğrunun denklemini yazar. Doğru (x₁, y₁) noktasından geçiyor ve eğimi m ise, nokta-eğim biçimi y − y₁ = m(x − x₁)'dir. Nokta, kurulum gereği doğru üzerindedir: x = x₁ koyun; sağ taraf sıfır olur ve y = y₁ kalır.",
+          "type": "p"
+        },
+        {
+          "text": "Bir nokta ve bir eğim biliyor ama y-kesim noktasını bilmiyorsanız doğal biçimdir. Önce kesim noktasını bulmak fazladan bir adım olur; nokta-eğim biçimi bunu atlar. Elde ettiğinizde, tek bir yeniden düzenleme eğim-kesim biçimini verir ve terimleri taşımak standart biçimi verir.",
+          "type": "p"
+        }
+      ],
+      "h2": "Nokta-Eğim Biçimi Nedir?",
+      "id": "what-is-point-slope-form"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "y - y_1 = m(x - x_1)",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Sembol",
+            "Anlamı"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Doğrunun eğimi"
+            ],
+            [
+              "<em>x&#8321;, y&#8321;</em>",
+              "Doğru üzerindeki bilinen bir noktanın koordinatları (dayanak)"
+            ],
+            [
+              "<em>x, y</em>",
+              "Doğru üzerindeki başka herhangi bir noktanın koordinatları"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "m eğimi sonlu bir sayı olmalıdır. Dikey bir doğrunun sonlu eğimi yoktur; bu nedenle nokta-eğim biçimi yoktur. Dayanak noktasının negatif koordinatları olduğunda çıkarma toplama olur: (−2, 4) noktası için biçim y − 4 = m(x + 2) olarak yazılır, asla çift negatifle yazılmaz.",
+          "type": "p"
+        }
+      ],
+      "h2": "Nokta-Eğim Biçimi Formülü",
+      "id": "point-slope-form-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Bir Nokta ve Bir Eğimden",
+          "type": "h3"
+        },
+        {
+          "text": "Nokta ve Eğim modunu seçin ve dayanak noktasını ile eğimi girin. Hesaplayıcı nokta-eğim biçimini, ardından eğim-kesim ve standart biçimleri yazar. Doğruyu yeniden konumlandırmak için grafikte dayanak noktasını sürükleyin veya dayanak etrafında döndürmek için eğim kaydırıcısını kullanın.",
+          "type": "p"
+        },
+        {
+          "text": "İki Noktadan",
+          "type": "h3"
+        },
+        {
+          "text": "İki Nokta modunu seçin ve her iki noktayı girin. Hesaplayıcı iki noktadan eğimi bulur ve ilk noktayı dayanak olarak kullanarak nokta-eğim biçimini yazar. Her iki nokta da işe yarar — ikisi de aynı doğruyu verir.",
+          "type": "p"
+        }
+      ],
+      "h2": "Nokta-Eğim Formu Hesaplayıcı Nasıl Kullanılır",
+      "id": "how-to-use"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Aşağıdaki her örnek tam hesaplamayı gösterir. Yukarıdaki hesaplayıcıya yüklemek için “Örnek Dene”yi seçin.",
+          "type": "p"
+        },
+        {
+          "answer": "Cevap: y − 5 = 3(x − 2). Eğim-kesim biçiminde y = 3x − 1.",
+          "given": "Verilen: nokta (2, 5) ve eğim m = 3.",
+          "mode": "two-points",
+          "steps": [
+            "y − y₁ = m(x − x₁) denkleminde yerine koyun: y − 5 = 3(x − 2).",
+            "y'yi çözün: y = 3(x − 2) + 5 = 3x − 6 + 5 = 3x − 1.",
+            "Standart biçim 3x − y = 1'dir."
+          ],
+          "title": "Örnek 1 — Nokta ve eğim",
+          "type": "example",
+          "values": {
+            "x1": "2",
+            "x2": "3",
+            "y1": "5",
+            "y2": "8"
+          }
+        },
+        {
+          "answer": "Cevap: y − 4 = −0.5(x + 2). Eğim-kesim biçiminde y = −0.5x + 3.",
+          "given": "Verilen: nokta (−2, 4) ve eğim m = −1/2.",
+          "mode": "two-points",
+          "steps": [
+            "y − y₁ = m(x − x₁) denkleminde yerine koyun: y − 4 = −1/2(x − (−2)).",
+            "−2 çıkarmak 2 eklemekle aynıdır: y − 4 = −0.5(x + 2).",
+            "y'yi çözün: y = −0.5(x + 2) + 4 = −0.5x − 1 + 4 = −0.5x + 3."
+          ],
+          "title": "Örnek 2 — Negatif koordinatlar ve eğim",
+          "type": "example",
+          "values": {
+            "x1": "-2",
+            "x2": "0",
+            "y1": "4",
+            "y2": "3"
+          }
+        },
+        {
+          "answer": "Cevap: y − 4 = 2(x − 0). Eğim-kesim biçiminde y = 2x + 4.",
+          "given": "Verilen: nokta (0, 4) ve eğim m = 2.",
+          "mode": "two-points",
+          "steps": [
+            "y − y₁ = m(x − x₁) denkleminde yerine koyun: y − 4 = 2(x − 0).",
+            "(0, 4) noktası y-kesim noktasıdır; bu nedenle b = 4.",
+            "y'yi çözün: y = 2x + 4."
+          ],
+          "title": "Örnek 3 — Y ekseninde dayanak",
+          "type": "example",
+          "values": {
+            "x1": "0",
+            "x2": "1",
+            "y1": "4",
+            "y2": "6"
+          }
+        }
+      ],
+      "h2": "Nokta-Eğim Formu Hesaplayıcı Örnekleri",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Sonlu eğim gereklidir.** Nokta-eğim biçimi sonlu bir m eğimi gerektirir. Dikey bir doğrunun sonlu eğimi yoktur; bu nedenle nokta-eğim biçimi yoktur; denklemi x = x₁'dir.",
+          "type": "p"
+        },
+        {
+          "text": "**Özdeş noktalar.** İki özdeş nokta tek bir doğru belirlemez; bu nedenle yazılacak eğim ve nokta-eğim biçimi yoktur.",
+          "type": "p"
+        },
+        {
+          "text": "**Yatay doğrular.** Yatay bir doğrunun eğimi 0'dır; bu nedenle nokta-eğim biçimi y − y₁ = 0'dır ve y = y₁ olarak sadeleşir.",
+          "type": "p"
+        },
+        {
+          "text": "**Negatif koordinatlar.** Negatif bir koordinatı çıkarmak toplama olarak yazılır — y + 2, y − −2 değil — böylece biçim okunaklı kalır.",
+          "type": "p"
+        }
+      ],
+      "h2": "Özel Durumlar ve Sınırlamalar",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "iki noktadan, bir denklemden veya yükselme ve mesafeden bir doğrunun eğimini bulun.",
+              "href": "/",
+              "name": "Eğim Hesaplayıcı"
+            },
+            {
+              "description": "bir doğruyu y = mx + b olarak yazın.",
+              "href": "/slope-intercept-form-calculator/",
+              "name": "Eğim-Kesim Formu Hesaplayıcı"
+            },
+            {
+              "description": "iki noktadan bir doğrunun her biçimini bulun.",
+              "href": "/line-equation-calculator/",
+              "name": "Doğru Denklemi Hesaplayıcı"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "İlgili Hesaplayıcılar",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Sıkça Sorulan Sorular",
+    "items": [
+      {
+        "answer": "Nokta-eğim biçimi, bir doğru üzerindeki bir noktayı ve eğimi biliyor ama y-kesim noktasını bilmiyorsanız kullanılır. Önce kesim noktasını bulmadan doğrunun denklemini bir kerede yazmanızı sağlar.",
+        "question": "Nokta-eğim biçimi ne için kullanılır?"
+      },
+      {
+        "answer": "y'yi çözün: her iki tarafa y₁ ekleyin ve açın. Örneğin, y − 5 = 3(x − 2), y = 3(x − 2) + 5 = 3x − 6 + 5 = 3x − 1 olur. Eğim-kesim biçimi y = 3x − 1'dir.",
+        "question": "Nokta-eğim biçimi eğim-kesim biçimine nasıl dönüştürülür?"
+      },
+      {
+        "answer": "Negatif bir sayıyı çıkarmak toplama olur: y − (−2), y + 2 olarak yazılır ve (x − (−3)), (x + 3) olarak yazılır. Hesaplayıcı biçimi bu şekilde yazar; bu nedenle kafa karıştırıcı bir çift negatif asla görmezsiniz.",
+        "question": "Noktanın negatif koordinatları varsa ne olur?"
+      },
+      {
+        "answer": "Hayır. Dikey bir doğrunun sonlu eğimi yoktur ve nokta-eğim biçimi bir tane gerektirir. (x₁, y₁) noktasından geçen dikey bir doğru bunun yerine x = x₁ olarak yazılır.",
+        "question": "Dikey bir doğru için nokta-eğim biçimi kullanılabilir mi?"
+      },
+      {
+        "answer": "Her iki nokta da dayanak olarak işe yarar. İki nokta-eğim denklemi farklı görünür — örneğin, y − 3 = 2(x − 1) ve y − 9 = 2(x − 4) — ama ikisi de aynı eğim-kesim biçimine, y = 2x + 1'e sadeleşir; çünkü aynı doğruyu tanımlarlar.",
+        "question": "İki noktanız olduğunda hangi noktayı kullanırsınız?"
+      },
+      {
+        "answer": "Nokta-eğim biçimi bilinen bir nokta ve bir eğim etrafında kurulur: y − y₁ = m(x − x₁). Eğim-kesim biçimi eğim ve y-kesim noktası etrafında kurulur: y = mx + b. Kesim noktası bilinmediğinde nokta-eğim biçimi doğal seçimdir; eğimi ve kesim noktasını doğrudan okumak istediğinizde eğim-kesim biçimi doğal seçimdir.",
+        "question": "Nokta-eğim biçimi eğim-kesim biçiminden nasıl farklıdır?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Nokta-Eğim Formu Hesaplayıcı Nasıl Kullanılır",
+    "steps": [
+      {
+        "name": "Bir Nokta ve Bir Eğimden",
+        "text": "Nokta ve Eğim modunu seçin ve dayanak noktasını ile eğimi girin. Hesaplayıcı nokta-eğim biçimini, ardından eğim-kesim ve standart biçimleri yazar. Doğruyu yeniden konumlandırmak için grafikte dayanak noktasını sürükleyin veya dayanak etrafında döndürmek için eğim kaydırıcısını kullanın."
+      },
+      {
+        "name": "İki Noktadan",
+        "text": "İki Nokta modunu seçin ve her iki noktayı girin. Hesaplayıcı iki noktadan eğimi bulur ve ilk noktayı dayanak olarak kullanarak nokta-eğim biçimini yazar. Her iki nokta da işe yarar — ikisi de aynı doğruyu verir."
+      }
+    ]
+  },
+  "tryIt": "Örnek Dene",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Ana Sayfa"
+    },
+    {
+      "label": "Nokta-Eğim Formu Hesaplayıcı"
+    }
+  ],
+  "authorNote": "<strong>Yazar: James Smith</strong><br />\nBu sayfadaki matematiksel içerik CalculatorSlope yayın standartlarına uyar:\nformüller doğrulanmıştır, örnekler hesaplayıcının kendisinden çalışılmıştır ve\nözel durumlar açıkça belirtilmiştir.\nFormüllerin ve örneklerin nasıl denetlendiğini öğrenmek için <a href=\"/editorial-policy/\">Yayın Politikası</a> sayfasına bakın."
+}

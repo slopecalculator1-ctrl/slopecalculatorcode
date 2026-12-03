@@ -1,0 +1,688 @@
+{
+  "slug": "",
+  "title": "ステップとグラフ付き傾き計算機 2027 | CalculatorSlope",
+  "description": "2027年、2点、方程式、または上昇と水平距離から直線の傾きを計算します。正確な分数、小数、グラフ、ステップバイステップの解法を取得できます。",
+  "h1": "ステップとグラフ付き傾き計算機",
+  "lead": "2点、方程式、グラフ、または上昇と水平距離から直線の傾きを求めます。すぐに結果が得られ、インタラクティブなグラフとステップバイステップの解法があります。",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "傾き計算機",
+      "modeLabel": "計算機モード",
+      "modeTwoPoints": "2点",
+      "modeEquation": "方程式",
+      "modeRiseRun": "上昇と水平距離",
+      "modeGraph": "グラフ",
+      "modeTable": "表",
+      "graphModeHint": "ヒント: グラフ上の点をドラッグするか、グラフをクリックして最も近い点を移動します。以下の座標は自動的に更新されます。",
+      "pointALegend": "点A",
+      "pointBLegend": "点B",
+      "x1Label": "X₁",
+      "y1Label": "Y₁",
+      "x2Label": "X₂",
+      "y2Label": "Y₂",
+      "inputHintPoints": "数値、小数、または分数を入力してください。",
+      "equationLabel": "一次方程式",
+      "equationHint": "方程式を入力してください。例: y = 2x + 1、y = −1/2x + 3、2x + 4y = 12、x = 4。",
+      "riseLabel": "上昇（垂直方向の変化）",
+      "runLabel": "水平距離（水平方向の変化）",
+      "tableHint": "表に座標ペアを入力し、点Aと点Bとして使う2つの行を選択してください。",
+      "tableHeaderA": "点A",
+      "tableHeaderB": "点B",
+      "tableHeaderX": "X",
+      "tableHeaderY": "Y",
+      "tableRemoveHeader": "行を削除",
+      "addRowButton": "行を追加",
+      "calculateButton": "傾きを計算",
+      "resetButton": "リセット",
+      "tryExampleButton": "例を試す",
+      "resultsHeading": "結果",
+      "resultEmptyInitial": "2点の座標を入力して傾きを計算してください。",
+      "resultLabel": "傾き",
+      "primaryUndefined": "未定義",
+      "copyButton": "結果をコピー",
+      "graphSummary": "グラフ",
+      "zoomInButton": "拡大",
+      "zoomOutButton": "縮小",
+      "graphResetButton": "グラフをリセット",
+      "detailsSummary": "詳細な結果",
+      "detailExactSlope": "正確な傾き",
+      "detailDecimalSlope": "小数の傾き",
+      "detailClassification": "分類",
+      "detailRise": "上昇",
+      "detailRun": "水平距離",
+      "detailLineEquation": "直線の方程式",
+      "detailYIntercept": "y切片",
+      "detailXIntercept": "x切片",
+      "detailSlopePercentage": "傾きパーセント",
+      "detailSignedAngle": "符号付き傾き角度",
+      "stepsHeading": "ステップバイステップの解法",
+      "stepsEmpty": "計算ステップは、傾きを計算した後にここに表示されます。",
+      "classificationPositive": "正の傾き",
+      "classificationNegative": "負の傾き",
+      "classificationZero": "傾きゼロ",
+      "classificationUndefined": "未定義の傾き",
+      "classificationIdentical": "一意の直線なし",
+      "graphTitle": "傾きグラフ",
+      "graphDescription": "2点を通る直線を示すインタラクティブなグラフ。点をドラッグして変更するか、点にフォーカスした状態で矢印キーを使用してください。",
+      "graphAriaLabel": "インタラクティブな座標グラフ",
+      "graphUndefinedSlopeLabel": "未定義の傾き",
+      "graphEmptyText": "2点を入力して直線を描きます。"
+    },
+    "templates": {
+      "step1Title": "ステップ1: 2点を特定する",
+      "step1Detail": "2点はA{pointA}とB{pointB}です。点Aはx₁ = {x1}、y₁ = {y1}を与え、点Bはx₂ = {x2}、y₂ = {y2}を与えます。",
+      "step1Result": "A{pointA}、B{pointB}",
+      "stepIdenticalTitle": "ステップ2: 点が直線を決定するかどうかを確認する",
+      "stepIdenticalDetail": "両方の点は{pointA}であるため、x₂ − x₁ = 0、y₂ − y₁ = 0です。2つの同一の点では一意の直線は決まりません。1点を通る直線は無数にあるため、計算する単一の傾きはありません。",
+      "stepIdenticalResult": "一意の直線なし",
+      "step2Title": "ステップ2: 傾きの公式を書く",
+      "step2Formula": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "step2Detail": "傾きmは、yの変化（上昇）をxの変化（水平距離）で割ったものです。",
+      "step2Result": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "step3Title": "ステップ3: 座標を代入する",
+      "step3Substitution": "m = ({y2} − {y1}) / ({x2} − {x1})",
+      "step3Detail": "y₂を{y2}に、y₁を{y1}に、x₂を{x2}に、x₁を{x1}に置き換えます。",
+      "step3Result": "m = ({y2} − {y1}) / ({x2} − {x1})",
+      "step4Title": "ステップ4: 上昇と水平距離を計算する",
+      "step4Detail": "上昇 = y₂ − y₁ = {y2} − {y1} = {rise}。水平距離 = x₂ − x₁ = {x2} − {x1} = {run}。",
+      "step4Result": "上昇 = {rise}、水平距離 = {run}",
+      "step5UndefinedTitle": "ステップ5: 上昇を水平距離で割る",
+      "step5UndefinedDetail": "水平距離は0のため、傾きはm = {rise} / 0となります。ゼロによる除算は未定義であるため、この傾きは数値として計算できません。",
+      "step5UndefinedResult": "m = 未定義",
+      "step6UndefinedTitle": "ステップ6: 結果を述べる",
+      "step6UndefinedDetail": "2点を通る直線は垂直であり、垂直な直線の傾きは未定義です。",
+      "step6UndefinedResult": "傾きは未定義",
+      "step5Title": "ステップ5: 分数を簡約する",
+      "step5ZeroDetail": "上昇は0のため、m = 0 / {run} = 0です。分子がゼロの場合、傾きは常に0になります。",
+      "step5ZeroResult": "m = 0",
+      "step5GcdDetail": "分子と分母を最大公約数{gcd}で割ります。{rise} / {run} = {slope}。",
+      "step5GcdResult": "m = {slope}",
+      "step5SimpleDetail": "分数{rise} / {run}は、すでに最も簡単な形です。",
+      "step5SimpleResult": "m = {slope}",
+      "step5ExactDetail": "傾きは、正確な分数{slope}として、すでに最も簡単な形です。",
+      "step5ExactResult": "m = {slope}",
+      "step6Title": "ステップ6: 結果を述べる",
+      "step6Detail": "{pointA}と{pointB}を通る直線の傾きは{slope}です。",
+      "step6Result": "m = {slope}",
+      "step6ApproxDetail": "{pointA}と{pointB}を通る直線の傾きは{slope}で、小数では約{decimal}です。",
+      "step6ApproxResult": "m = {slope} ≈ {decimal}",
+      "primaryDecimalExact": "小数近似: {decimal}",
+      "primaryDecimalApprox": "小数近似: ≈ {decimal}",
+      "primaryNotePositive": "正の傾き — 直線は左から右へ上昇します。",
+      "primaryNoteNegative": "負の傾き — 直線は左から右へ下降します。",
+      "primaryNoteZero": "傾きゼロ — 直線は水平です。",
+      "primaryNoteUndefined": "未定義の傾き — 直線は垂直です。水平方向の変化がゼロのため、傾きは未定義です。",
+      "primaryNoteIdentical": "点が同一であるため、一意の直線は決まりません。",
+      "errorEmpty": "上の入力を確認してください — 傾きはまだ計算できません。",
+      "errorDegenerateAll": "この方程式はすべての点で満たされるため、一意の直線は決まりません。",
+      "errorDegenerateNone": "この方程式には解がないため、直線を表しません。",
+      "errorNoUniqueLine": "この方程式は一意の直線を表しません。",
+      "errorChooseTwoRows": "傾きを計算する2つの表の行を選択してください。",
+      "graphDescEmpty": "グラフはまだ表示されていません。有効な値を入力して直線を描きます。",
+      "graphDescIdentical": "両方の点は{pointA}であるため、一意の直線は描けません。",
+      "graphDescUndefined": "{pointA}と{pointB}を通る垂直な直線のグラフ。傾きは未定義です。",
+      "graphDescLine": "{pointA}と{pointB}を通る直線のグラフ。直線は{direction}で、傾きは{slope}です。",
+      "directionPositive": "左から右へ上昇します",
+      "directionNegative": "左から右へ下降します",
+      "directionZero": "水平です",
+      "graphRunLabel": "水平距離: {run}",
+      "graphRiseLabel": "上昇: {rise}",
+      "graphPointAriaDraggable": "点{point}（{x}, {y}）。矢印キーを使って移動してください。",
+      "graphPointAriaStatic": "点{point}（{x}, {y}）",
+      "statusIdentical": "一意の直線なし: 点が同一です。",
+      "statusUndefined": "傾きは未定義です。直線は垂直です。",
+      "statusResult": "傾きは{slope}です。{classification}。",
+      "statusReset": "計算機がリセットされました。値を入力して傾きを計算してください。",
+      "copyTitle": "傾き計算機 — CalculatorSlope",
+      "copyPoints": "点: A{pointA}、B{pointB}",
+      "copySlope": "傾き: {slope}（正確）、小数{decimal}",
+      "copySlopeClassification": "傾き: {classification}",
+      "copyClassification": "分類: {classification}",
+      "copyRiseRun": "上昇: {rise}、水平距離: {run}",
+      "copyEquation": "方程式: {equation}",
+      "copyEquationEmpty": "方程式: —",
+      "copyYIntercept": "y切片: {value}",
+      "copyXIntercept": "x切片: {value}",
+      "copyPercent": "傾きパーセント: {value}",
+      "copyAngle": "符号付き傾き角度: {value}",
+      "copySuccess": "クリップボードにコピーしました。",
+      "copyFailed": "コピーに失敗しました — 結果を手動で選択してください。",
+      "tableRowAAria": "行{row}を点Aとして使う",
+      "tableRowBAria": "行{row}を点Bとして使う",
+      "tableRowXAria": "行{row}のX値",
+      "tableRowYAria": "行{row}のY値",
+      "tableRemoveAria": "行{row}を削除",
+      "tableRemoveButton": "削除",
+      "intervalSlope": "行{a} → {b}: 傾き{slope}",
+      "intervalSlopeEmpty": "行{a} → {b}: —",
+      "intervalSlopesPrefix": "区間の傾き — {intervals}"
+    }
+  },
+  "webAppName": "傾き計算機",
+  "includeWebSite": true,
+  "sections": [
+    {
+      "id": "what-is-a-slope-calculator",
+      "h2": "傾き計算機とは？",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/slope-calculator-diagram.svg",
+          "alt": "傾き計算機の図: m = 2 — (2, 3)と(6, 11)を通る直線y = 2x − 1",
+          "caption": "傾き計算機 — m = 2 — (2, 3)と(6, 11)を通る直線y = 2x − 1",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "この**傾き計算機**は、直線の傾きを求めます。直線がどれだけ急で、左から右へ移動するにつれて上昇するか下降するかを表す数値です。直線上の2点を与えると、正確な分数と小数で傾きを返し、直線の方程式とインタラクティブなグラフも示します。"
+        },
+        {
+          "type": "p",
+          "text": "傾きは、直線関係が重要になる代数と幾何学全体で使われます。直線の方程式を求めること、変化率を比較すること、グラフから値を読み取ることです。直線が急になるほど傾きは大きくなります。平らな直線の傾きはゼロで、垂直な直線には傾きがまったくありません。"
+        }
+      ]
+    },
+    {
+      "id": "slope-formula",
+      "h2": "傾きの公式",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "m = \\frac{y_2 - y_1}{x_2 - x_1}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "記号",
+            "意味"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "直線の傾き"
+            ],
+            [
+              "<em>x&#8321;, y&#8321;</em>",
+              "第1の点の座標"
+            ],
+            [
+              "<em>x&#8322;, y&#8322;</em>",
+              "第2の点の座標"
+            ],
+            [
+              "<em>&Delta;y = y&#8322; &minus; y&#8321;</em>",
+              "垂直方向の変化（上昇）"
+            ],
+            [
+              "<em>&Delta;x = x&#8322; &minus; x&#8321;</em>",
+              "水平方向の変化（水平距離）"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "傾きは、垂直方向の変化と水平方向の変化の比率です。分母はゼロにはなりません。x&#8322; = x&#8321;の場合、2点は同じx座標を共有し、直線は垂直で、傾きは未定義です。"
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "h2": "傾き計算機の使い方",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "2点から傾きを計算する"
+        },
+        {
+          "type": "p",
+          "text": "2点モードを選択し、点Aと点Bの座標を入力してから、傾きを計算を押します。計算機は正確な分数、小数値、直線の方程式、グラフを示します。"
+        },
+        {
+          "type": "h3",
+          "text": "方程式から傾きを計算する"
+        },
+        {
+          "type": "p",
+          "text": "方程式モードを選択し、一次方程式（例: y = 2x + 1）を入力します。計算機は方程式から傾きを読み取り、対応する直線を描きます。"
+        },
+        {
+          "type": "h3",
+          "text": "上昇と水平距離を使って傾きを計算する"
+        },
+        {
+          "type": "p",
+          "text": "上昇と水平距離モードを選択し、上昇（垂直方向の変化）と水平距離（水平方向の変化）を入力します。傾きは上昇を水平距離で割ったものです。"
+        },
+        {
+          "type": "h3",
+          "text": "グラフまたは表から傾きを計算する"
+        },
+        {
+          "type": "p",
+          "text": "グラフモードでは、グラフ上の2点をドラッグするか、グラフをクリックして最も近い点を移動します。表モードでは、表に座標ペアを入力し、点として使う2つの行を選択します。両方のモードで、結果、ステップ、グラフが一緒に更新されます。"
+        }
+      ]
+    },
+    {
+      "id": "types-of-slope",
+      "h2": "傾きの種類",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "すべての直線は、傾きの符号によって決まる4つの種類のいずれかに当てはまります。"
+        },
+        {
+          "type": "typeGrid",
+          "cards": [
+            {
+              "src": "/images/slope-calculator-positive-slope-graph.svg",
+              "alt": "傾き計算機の図: 正の傾きの直線のグラフ、左から右へ上昇",
+              "width": 320,
+              "height": 200,
+              "heading": "正の傾き",
+              "text": "正の傾きの直線は左から右へ上昇します。xが増加すると、yも増加します。(2, 3)と(6, 11)を通る直線の傾きは2です。"
+            },
+            {
+              "src": "/images/slope-calculator-negative-slope-graph.svg",
+              "alt": "傾き計算機の図: 負の傾きの直線のグラフ、左から右へ下降",
+              "width": 320,
+              "height": 200,
+              "heading": "負の傾き",
+              "text": "負の傾きの直線は左から右へ下降します。xが増加すると、yは減少します。(1, 5)と(4, &minus;1)を通る直線の傾きは&minus;2です。"
+            },
+            {
+              "src": "/images/slope-calculator-horizontal-line-zero-slope.svg",
+              "alt": "傾き計算機の図: 傾きゼロの水平な直線のグラフ",
+              "width": 320,
+              "height": 200,
+              "heading": "傾きゼロ",
+              "text": "水平な直線の傾きはゼロです。y値は決して変わらないため、上昇は0で、0をゼロでない水平距離で割ると0になります。(2, 4)と(7, 4)の点は傾き0を与えます。"
+            },
+            {
+              "src": "/images/slope-calculator-vertical-line-undefined-slope.svg",
+              "alt": "傾き計算機の図: 未定義の傾きの垂直な直線のグラフ",
+              "width": 320,
+              "height": 200,
+              "heading": "未定義の傾き",
+              "text": "垂直な直線の傾きは未定義です。x値は決して変わらないため、水平距離は0で、ゼロによる除算は定義されていません。(3, 1)と(3, 8)の点は垂直な直線を形成します。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "傾き計算機の例",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "以下の各例は、完全な計算を示しています。上の計算機に読み込むには&ldquo;この例を試す&rdquo;を選択してください。"
+        },
+        {
+          "type": "example",
+          "title": "例1 — 正の傾き",
+          "given": "与えられた条件: A = (2, 3)、B = (6, 11)。",
+          "steps": [
+            "傾きの公式に代入する: m = (11 − 3) / (6 − 2)。",
+            "上昇と水平距離を計算する: 上昇 = 8、水平距離 = 4。",
+            "簡約する: m = 8 / 4 = 2。"
+          ],
+          "answer": "答え: m = 2。直線の方程式はy = 2x − 1です。",
+          "mode": "two-points",
+          "values": {
+            "x1": "2",
+            "y1": "3",
+            "x2": "6",
+            "y2": "11"
+          }
+        },
+        {
+          "type": "example",
+          "title": "例2 — 負の傾き",
+          "given": "与えられた条件: A = (1, 5)、B = (4, −1)。",
+          "steps": [
+            "傾きの公式に代入する: m = (−1 − 5) / (4 − 1)。",
+            "上昇と水平距離を計算する: 上昇 = −6、水平距離 = 3。",
+            "簡約する: m = −6 / 3 = −2。"
+          ],
+          "answer": "答え: m = −2。直線は左から右へ下降します。",
+          "mode": "two-points",
+          "values": {
+            "x1": "1",
+            "y1": "5",
+            "x2": "4",
+            "y2": "-1"
+          }
+        },
+        {
+          "type": "example",
+          "title": "例3 — 分数の傾き",
+          "given": "与えられた条件: A = (1, 2)、B = (5, 5)。",
+          "steps": [
+            "傾きの公式に代入する: m = (5 − 2) / (5 − 1)。",
+            "上昇と水平距離を計算する: 上昇 = 3、水平距離 = 4。",
+            "分数3 / 4は、すでに最も簡単な形です。"
+          ],
+          "answer": "答え: m = 3/4 = 0.75。",
+          "mode": "two-points",
+          "values": {
+            "x1": "1",
+            "y1": "2",
+            "x2": "5",
+            "y2": "5"
+          }
+        },
+        {
+          "type": "example",
+          "title": "例4 — 水平な直線",
+          "given": "与えられた条件: A = (2, 4)、B = (7, 4)。",
+          "steps": [
+            "傾きの公式に代入する: m = (4 − 4) / (7 − 2)。",
+            "上昇は0、水平距離は5です。",
+            "簡約する: m = 0 / 5 = 0。"
+          ],
+          "answer": "答え: m = 0。直線は水平です。",
+          "mode": "two-points",
+          "values": {
+            "x1": "2",
+            "y1": "4",
+            "x2": "7",
+            "y2": "4"
+          }
+        },
+        {
+          "type": "example",
+          "title": "例5 — 垂直な直線",
+          "given": "与えられた条件: A = (3, 1)、B = (3, 8)。",
+          "steps": [
+            "傾きの公式に代入する: m = (8 − 1) / (3 − 3)。",
+            "上昇は7、水平距離は0です。",
+            "ゼロによる除算は定義されていないため、傾きはありません。"
+          ],
+          "answer": "答え: 傾きは未定義です。直線は垂直です。",
+          "mode": "two-points",
+          "values": {
+            "x1": "3",
+            "y1": "1",
+            "x2": "3",
+            "y2": "8"
+          }
+        },
+        {
+          "type": "example",
+          "title": "例6 — 同一の点",
+          "given": "与えられた条件: A = (2, 3)、B = (2, 3)。",
+          "steps": [
+            "上昇は3 − 3 = 0、水平距離は2 − 2 = 0です。",
+            "2つの同一の点では一意の直線は決まりません。"
+          ],
+          "answer": "答え: 計算する傾きはありません。点は一意の直線を決定しません。",
+          "mode": "two-points",
+          "values": {
+            "x1": "2",
+            "y1": "3",
+            "x2": "2",
+            "y2": "3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "関連する計算機",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "CalculatorSlopeのすべての計算機を、用途別にグループ化しました。各ツールはインタラクティブで、計算過程をステップバイステップで示します。"
+        },
+        {
+          "type": "search"
+        },
+        {
+          "type": "relatedGroups"
+        },
+        {
+          "type": "p",
+          "text": "<a href=\"/calculators/\">すべての傾き計算機を見る</a>（1ページ）。"
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "よくある質問",
+    "items": [
+      {
+        "question": "2点間の傾きはどう求めますか？",
+        "answer": "公式m = (y₂ − y₁) / (x₂ − x₁)を使います。y座標を引き、x座標を引き、割ります。例えば、点(2, 3)と(6, 11)は(11 − 3) / (6 − 2) = 8 / 4 = 2を与えます。"
+      },
+      {
+        "question": "傾きの公式は何ですか？",
+        "answer": "傾きの公式はm = (y₂ − y₁) / (x₂ − x₁)です。ここで、(x₁, y₁)と(x₂, y₂)は直線上の2点です。言葉で言えば、傾きは上昇÷水平距離です。垂直方向の変化を水平方向の変化で割ったものです。"
+      },
+      {
+        "question": "傾きは負になることがありますか？",
+        "answer": "はい。負の傾きは、直線が左から右へ移動するにつれて下がることを意味します。例えば、(1, 5)と(4, −1)を通る直線の傾きは−2です。"
+      },
+      {
+        "question": "水平な直線の傾きは何ですか？",
+        "answer": "水平な直線の傾きは0です。y値が等しいため、上昇は0で、0をゼロでない水平距離で割ると0になります。"
+      },
+      {
+        "question": "なぜ垂直な直線の傾きは未定義なのですか？",
+        "answer": "垂直な直線は、すべての点で同じx座標を持つため、水平方向の変化（水平距離）は0です。傾きは上昇を水平距離で割ったもので、ゼロによる除算は定義されていないため、垂直な直線には傾きがありません。"
+      },
+      {
+        "question": "分数と小数を使って傾きを計算できますか？",
+        "answer": "はい。1/2のような分数や0.75のような小数を、どの座標欄にも入力できます。計算機は、正確な簡約された分数と小数値を一緒に返します。"
+      },
+      {
+        "question": "一次方程式から傾きをどう求めますか？",
+        "answer": "方程式がy = mx + bの形で書かれている場合、傾きはm、つまりxに掛けられる数です。例えば、y = 2x + 1の傾きは2です。この計算機を方程式モードに切り替えて、方程式を直接入力することもできます。"
+      },
+      {
+        "question": "両方の座標点が同一の場合、どうなりますか？",
+        "answer": "2つの同一の点では一意の直線は決まりません。1点を通る直線は無数にあります。そのため、計算する傾きはありません。計算機は、傾きの代わりに「一意の直線なし」と報告します。"
+      }
+    ]
+  },
+  "howto": {
+    "name": "傾き計算機の使い方",
+    "steps": [
+      {
+        "name": "2点から傾きを計算する",
+        "text": "2点モードを選択し、点Aと点Bの座標を入力してから、傾きを計算を押します。計算機は正確な分数、小数値、直線の方程式、グラフを示します。"
+      },
+      {
+        "name": "方程式から傾きを計算する",
+        "text": "方程式モードを選択し、一次方程式（例: y = 2x + 1）を入力します。計算機は方程式から傾きを読み取り、対応する直線を描きます。"
+      },
+      {
+        "name": "上昇と水平距離を使って傾きを計算する",
+        "text": "上昇と水平距離モードを選択し、上昇（垂直方向の変化）と水平距離（水平方向の変化）を入力します。傾きは上昇を水平距離で割ったものです。"
+      },
+      {
+        "name": "グラフまたは表から傾きを計算する",
+        "text": "グラフモードでは、グラフ上の2点をドラッグするか、グラフをクリックして最も近い点を移動します。表モードでは、表に座標ペアを入力し、点として使う2つの行を選択します。両方のモードで、結果、ステップ、グラフが一緒に更新されます。"
+      }
+    ]
+  },
+  "tryIt": "この例を試す",
+  "breadcrumbs": [],
+  "authorNote": "<strong>著者: James Smith</strong><br />\nこのページの数学コンテンツは、CalculatorSlopeの編集基準に従っています。公式は\n検証され、例は計算機自体から作成され、\n特殊なケースは明確に述べられています。",
+  "relatedGroups": [
+    {
+      "heading": "基礎数学",
+      "entries": [
+        {
+          "name": "傾き切片形計算機",
+          "href": "/slope-intercept-form-calculator/",
+          "description": "y = mx + b形の直線の傾きとy切片を求めます。"
+        },
+        {
+          "name": "点斜式計算機",
+          "href": "/point-slope-form-calculator/",
+          "description": "点と傾きから直線を点斜式で書きます。"
+        },
+        {
+          "name": "直線の方程式計算機",
+          "href": "/line-equation-calculator/",
+          "description": "2点から直線の方程式を、傾き切片形、点斜式、標準形で求めます。"
+        },
+        {
+          "name": "平行線と垂直線の計算機",
+          "href": "/parallel-perpendicular-line-calculator/",
+          "description": "与えられた直線に平行または垂直で、ある点を通る直線を求めます。"
+        },
+        {
+          "name": "表からの傾き計算機",
+          "href": "/table-slope-calculator/",
+          "description": "値の表から傾きを求め、グラフも一緒に表示します。"
+        },
+        {
+          "name": "上昇÷水平距離計算機",
+          "href": "/rise-over-run-calculator/",
+          "description": "他の2つの値から傾き、上昇、または水平距離を求めます。"
+        },
+        {
+          "name": "変化率計算機",
+          "href": "/average-rate-change-calculator/",
+          "description": "区間における関数の平均変化率を求めます。"
+        }
+      ]
+    },
+    {
+      "heading": "変換",
+      "entries": [
+        {
+          "name": "傾きパーセント計算機",
+          "href": "/slope-percentage-calculator/",
+          "description": "傾きをパーセント勾配に変換し、パーセント勾配を傾きに戻します。"
+        },
+        {
+          "name": "傾き角度計算機",
+          "href": "/slope-to-degrees-calculator/",
+          "description": "傾きを度単位の角度に変換し、角度を傾きに戻します。"
+        },
+        {
+          "name": "傾き比率計算機",
+          "href": "/slope-ratio-calculator/",
+          "description": "傾きを1:12のような比率で表します。"
+        },
+        {
+          "name": "傾き変換計算機",
+          "href": "/slope-conversion-calculator/",
+          "description": "傾きをパーセント、角度、比率、小数の間で変換します。"
+        },
+        {
+          "name": "傾き勾配計算機",
+          "href": "/slope-grade-calculator/",
+          "description": "上昇と水平距離から傾きの勾配をパーセントで求めます。"
+        }
+      ]
+    },
+    {
+      "heading": "建設と建築",
+      "entries": [
+        {
+          "name": "屋根勾配計算機",
+          "href": "/roof-pitch-calculator/",
+          "description": "上昇と水平距離から屋根勾配を、比率または角度で求めます。"
+        },
+        {
+          "name": "ランプ勾配計算機",
+          "href": "/ramp-slope-calculator/",
+          "description": "上昇と水平距離からランプの傾きをチェックします。"
+        },
+        {
+          "name": "道路勾配計算機",
+          "href": "/road-slope-calculator/",
+          "description": "上昇と水平距離から道路の勾配を求めます。"
+        },
+        {
+          "name": "排水勾配計算機",
+          "href": "/drainage-slope-calculator/",
+          "description": "落差と距離から、水を排水するために必要な勾配を求めます。"
+        },
+        {
+          "name": "パイプ勾配計算機",
+          "href": "/pipe-slope-calculator/",
+          "description": "落差と距離からパイプの勾配を求めます。"
+        },
+        {
+          "name": "造園勾配計算機",
+          "href": "/landscape-slope-calculator/",
+          "description": "造園と整地のために地面の勾配を求めます。"
+        }
+      ]
+    },
+    {
+      "heading": "アクセシビリティ",
+      "entries": [
+        {
+          "name": "ADAランプ計算機",
+          "href": "/ada-ramp-calculator/",
+          "description": "ランプをADAの最大勾配1:12（8.33%）と照らし合わせてチェックします。"
+        }
+      ]
+    },
+    {
+      "heading": "測定と単位",
+      "entries": [
+        {
+          "name": "高さと距離の傾き計算機",
+          "href": "/height-distance-slope-calculator/",
+          "description": "他の2つの値から高さ、距離、または傾きを求めます。"
+        },
+        {
+          "name": "フィートとインチの傾き計算機",
+          "href": "/feet-inches-slope-calculator/",
+          "description": "フィートとインチの入力で傾きを計算します。"
+        },
+        {
+          "name": "メートル法の傾き計算機",
+          "href": "/metric-slope-calculator/",
+          "description": "メートル法の単位で傾きを計算します。"
+        }
+      ]
+    },
+    {
+      "heading": "データと専門分野",
+      "entries": [
+        {
+          "name": "直線回帰計算機",
+          "href": "/linear-regression-calculator/",
+          "description": "データ点の集合に最小二乗法の最適な直線を当てはめ、R²と残差を示します。"
+        },
+        {
+          "name": "NumPy傾き計算機",
+          "href": "/numpy-slope-calculator/",
+          "description": "NumPyの方法で傾きを求めます。データ用の実行可能なnp.polyfitコード付きです。"
+        },
+        {
+          "name": "QGIS傾き計算機",
+          "href": "/qgis-slope-calculator/",
+          "description": "QGISのように標高データから地形の傾きを計算します。"
+        },
+        {
+          "name": "Desmos傾き計算機",
+          "href": "/desmos-slope-calculator/",
+          "description": "Desmosの方法で点または方程式から傾きを求めます。ドラッグ可能なグラフ付きです。"
+        },
+        {
+          "name": "ゴルフ傾き計算機",
+          "href": "/golf-slope-calculator/",
+          "description": "スロープレーティングからゴルフのハンディキャップ・ディファレンシャルまたはコースハンディキャップを計算します。"
+        }
+      ]
+    }
+  ],
+  "search": {
+    "label": "計算機を検索",
+    "placeholder": "計算機を検索…",
+    "clearLabel": "検索をクリア",
+    "countTemplate": "{total}件の計算機のうち{shown}件を表示しています",
+    "noResultsTemplate": "&ldquo;{query}&rdquo;に一致する計算機はありません。別の検索を試してください。",
+    "targetId": "related-calculators"
+  }
+}

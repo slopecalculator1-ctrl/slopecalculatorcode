@@ -1,0 +1,410 @@
+{
+  "slug": "slope-to-degrees-calculator",
+  "title": "Calculadora de inclinação para graus – Converta ângulo e inclinação 2027",
+  "description": "Converta uma inclinação em graus, graus em inclinação ou uma porcentagem de inclinação em graus em 2027. O ângulo com sinal e a inclinação são mostrados separadamente, com passos.",
+  "h1": "Calculadora de inclinação para graus",
+  "lead": "A **Calculadora de inclinação em graus** converte uma inclinação em graus, graus em inclinação ou uma porcentagem de inclinação em graus — com o ângulo assinado e a inclinação mostrados separadamente.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Calculadora de inclinação em graus",
+      "modeLabel": "Modo da calculadora",
+      "modeSlopeToDegrees": "Inclinação em graus",
+      "modeDegreesToSlope": "Graus de inclinação",
+      "modePercentToDegrees": "Porcentagem em Graus",
+      "slopeLabel": "Inclinação",
+      "inputHint": "Insira um número, um decimal ou uma fração.",
+      "angleLabel": "Ângulo (graus)",
+      "angleHint": "Insira um ângulo em graus. Em 90° (e 90° + k · 180°) a tangente é indefinida e a linha é vertical.",
+      "sliderLabel": "Ajuste o ângulo",
+      "percentLabel": "Porcentagem de inclinação",
+      "percentHint": "Insira a porcentagem de inclinação como um número, por exemplo 100 para 100%.",
+      "calculateButton": "Converter em graus",
+      "resetButton": "Redefinir",
+      "tryExampleButton": "Testar um exemplo",
+      "resultsHeading": "Resultado",
+      "resultEmptyInitial": "Insira uma inclinação para convertê-la em graus.",
+      "resultLabel": "Ângulo com sinal",
+      "copyButton": "Copiar resultado",
+      "graphSummary": "Gráfico",
+      "detailsSummary": "Resultados detalhados",
+      "detailSlopeExact": "Inclinação (fração exata)",
+      "detailSlopeDecimal": "Inclinação (decimal)",
+      "detailSigned": "Ângulo com sinal",
+      "detailInclination": "Inclinação",
+      "detailPercent": "Porcentagem de inclinação",
+      "stepsHeading": "Solução passo a passo",
+      "stepsEmpty": "As etapas de cálculo aparecerão aqui depois de converter a inclinação.",
+      "graphAriaLabel": "Gráfico interativo do ângulo de inclinação",
+      "graphTitle": "Gráfico de ângulo de inclinação",
+      "graphDescription": "Gráfico interativo mostrando a linha de inclinação e seu ângulo com a horizontal. Arraste o ponto final para alterar o ângulo ou use as teclas de seta quando estiver focado.",
+      "graphVerticalTheta": "θ = 90°",
+      "graphUndefinedSlope": "Inclinação indefinida",
+      "graphOriginLabel": "O (0, 0)"
+    },
+    "templates": {
+      "errorSingular": "A tangente é indefinida em 90° (e em 90° + k · 180°), portanto este ângulo não tem inclinação finita - a linha é vertical.",
+      "errorTangentUndefined": "A tangente é indefinida neste ângulo, então a linha é vertical e não tem inclinação finita.",
+      "errorEmpty": "Verifique as entradas acima — o ângulo ainda não pode ser calculado.",
+      "graphDescEmpty": "Nenhum ângulo é mostrado ainda. Insira valores válidos para desenhar a linha de inclinação e seu ângulo.",
+      "graphDescVertical": "Gráfico de uma linha vertical. A inclinação é 90° e a inclinação é indefinida.",
+      "graphDescLine": "Gráfico de uma reta com inclinação {slope}. O ângulo sinalizado é {signed} e a inclinação é {inclination}.",
+      "primaryVertical": "Inclinação indefinida",
+      "primarySubVertical": "Inclinação: 90° — a linha é vertical.",
+      "primaryNoteVertical": "Uma linha vertical não tem inclinação finita, portanto não há ângulo de inclinação a partir do qual converter.",
+      "primarySub": "Inclinação: {inclination} · Inclinação: {slope}",
+      "primaryNoteNegative": "Inclinação negativa — o ângulo sinalizado é negativo e a inclinação é o ângulo sinalizado mais 180°.",
+      "primaryNoteZero": "Linha horizontal — a inclinação é 0 e o ângulo é 0°.",
+      "primaryNotePositive": "Inclinação positiva — a reta sobe da esquerda para a direita.",
+      "detailSlopeUndefined": "Indefinida",
+      "statusVertical": "A linha é vertical: inclinação 90°, inclinação indefinida.",
+      "statusResult": "O ângulo assinado é {signed}, inclinação {inclination}.",
+      "statusReset": "Reinicialização da calculadora. Insira valores para converter entre inclinação e graus.",
+      "copyTitle": "Calculadora de inclinação em graus — CalculatorSlope",
+      "copySlope": "Inclinação: {slope} (exato), decimal {decimal}",
+      "copySlopeUndefined": "Inclinação: Indefinida (linha vertical)",
+      "copySigned": "Ângulo assinado: {angle}",
+      "copySignedEmpty": "Ângulo assinado: -",
+      "copyInclination": "Inclinação: {angle}",
+      "copyInclinationEmpty": "Inclinação: -",
+      "copySuccess": "Copiado para a área de transferência.",
+      "copyFailed": "Falha ao copiar — selecione os resultados manualmente.",
+      "graphThetaLabel": "θ = {angle}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphEndpointAriaDraggable": "Ponto final da linha no ângulo sinalizado {angle}. Use as teclas de seta para alterar o ângulo.",
+      "graphEndpointAriaStatic": "Ponto final da linha no ângulo sinalizado {angle}",
+      "stepTitleIdentifySlope": "Etapa 1: Identifique a inclinação",
+      "stepIdentifySlopePercentDetail": "A porcentagem de inclinação é {percent}%, então primeiro converta-a em uma inclinação decimal: {slope}.",
+      "stepIdentifySlopeDetail": "A inclinação é {slope}.",
+      "stepIdentifySlopeResult": "Inclinação = {slope}",
+      "stepTitleAngleFormula": "Etapa 2: Escreva a fórmula do ângulo",
+      "angleFormula": "θ = arctan(m) × 180 / π",
+      "stepAngleFormulaDetail": "O ângulo sinalizado θ é a tangente inversa da inclinação, convertida de radianos para graus.",
+      "stepTitleSubstituteSigned": "Etapa 3: Substitua e calcule o ângulo assinado",
+      "stepSubstituteSignedFormula": "θ = arctan({slope}) × 180 / π",
+      "stepSubstituteSignedDetail": "Para {source}, arctan({slope}) fornece um ângulo assinado de {angle}. O ângulo assinado é negativo quando a inclinação é negativa.",
+      "stepSubstituteSignedResult": "Ângulo assinado = {angle}",
+      "stepTitleInclination": "Etapa 4: Encontre a inclinação",
+      "stepInclinationNegativeDetail": "A inclinação é medida a partir do eixo x positivo em [0°, 180°), então adicione 180° ao ângulo assinado negativo: {signed} + 180° = {inclination}.",
+      "stepInclinationPositiveDetail": "O ângulo sinalizado já está em [0°, 90°], então a inclinação é a mesma: {inclination}.",
+      "stepInclinationResult": "Inclinação = {inclination}",
+      "sourcePercent": "uma porcentagem de inclinação de {percent}% (inclinação {slope})",
+      "sourceSlope": "uma inclinação de {slope}",
+      "stepTitleIdentifyAngle": "Etapa 1: Identifique o ângulo",
+      "stepIdentifyAngleDetail": "O ângulo é {angle}. A tangente é definida aqui porque o ângulo não é 90° + k · 180°.",
+      "stepIdentifyAngleResult": "Ângulo = {angle}",
+      "stepTitleSlopeFormula": "Etapa 2: Escreva a fórmula da inclinação",
+      "slopeFormula": "m = tan(θ × π / 180)",
+      "stepSlopeFormulaDetail": "A inclinação é a tangente do ângulo, com o ângulo primeiro convertido de graus para radianos.",
+      "stepTitleSubstituteSlope": "Passo 3: Substitua e apresente o resultado",
+      "stepSubstituteSlopeFormula": "m = tan({angle})",
+      "stepSubstituteSlopeDetail": "tan({angle}) = {slope} (aproximadamente {decimal}), então a inclinação é {slope}.",
+      "stepSubstituteSlopeResult": "Inclinação = {slope}",
+      "stepTitleCheckConventions": "Etapa 4: verifique as convenções dos dois ângulos",
+      "stepCheckDetail": "A mesma linha possui um ângulo sinalizado de {signed} e uma inclinação de {inclination}.",
+      "stepCheckResult": "Ângulo sinalizado = {signed}, Inclinação = {inclination}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Diagrama da calculadora de inclinação em graus: inclinação 1 é 45° - ângulo e inclinação sinalizados",
+          "caption": "Calculadora de inclinação em graus - inclinação 1 é 45° - ângulo e inclinação sinalizados",
+          "height": 300,
+          "src": "/images/slope-to-degrees-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "Uma conversão de inclinação em graus transforma a inclinação de uma linha – uma razão entre a mudança vertical e horizontal – no ângulo que a linha faz com a horizontal. A conversão utiliza o arco tangente para inclinação em graus e a tangente para graus em inclinação.",
+          "type": "p"
+        },
+        {
+          "text": "Esta página mostra dois ângulos para cada linha e os mantém separados. O **ângulo sinalizado** é arctan(m) e varia de −90° a 90°; é negativo quando a linha cai da esquerda para a direita. A **inclinação** é a mesma linha medida a partir do eixo x positivo em [0°, 180°); para uma linha descendente é o ângulo sinalizado mais 180°. Uma inclinação de −1, portanto, tem um ângulo sinalizado de −45° e uma inclinação de 135° – duas descrições da mesma linha, não duas respostas diferentes.",
+          "type": "p"
+        }
+      ],
+      "h2": "O que é uma conversão de inclinação em graus?",
+      "id": "what-is-slope-to-degrees"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "\\theta = \\arctan(m) \\times \\frac{180}{\\pi}",
+          "type": "formula"
+        },
+        {
+          "text": "Para voltar de um ângulo para uma inclinação:",
+          "type": "p"
+        },
+        {
+          "tex": "m = \\tan\\left(\\theta \\times \\frac{\\pi}{180}\\right)",
+          "type": "formula"
+        },
+        {
+          "text": "A partir de uma porcentagem de inclinação <em>p</em>, converta primeiro para uma inclinação decimal:",
+          "type": "p"
+        },
+        {
+          "tex": "\\theta = \\arctan\\left(\\frac{p}{100}\\right) \\times \\frac{180}{\\pi}",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Símbolo",
+            "Significado"
+          ],
+          "rows": [
+            [
+              "<em>θ</em>",
+              "Ângulo em graus (ângulo sinalizado, salvo indicação em contrário)"
+            ],
+            [
+              "<em>m</em>",
+              "Inclinação da reta"
+            ],
+            [
+              "<em>p</em>",
+              "Porcentagem de inclinação"
+            ],
+            [
+              "<em>Inclinação</em>",
+              "Ângulo do eixo x positivo, em [0°, 180°)"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "A tangente é indefinida em 90° + k · 180°, portanto esses ângulos não têm inclinação finita: a linha é vertical, com inclinação de 90° e inclinação indefinida.",
+          "type": "p"
+        }
+      ],
+      "h2": "Fórmula de inclinação em graus",
+      "id": "slope-to-degrees-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Inclinação em graus",
+          "type": "h3"
+        },
+        {
+          "text": "Escolha o modo Inclinação em Graus, insira a inclinação e pressione Converter em Graus. A calculadora mostra o ângulo assinado e a inclinação.",
+          "type": "p"
+        },
+        {
+          "text": "Graus de inclinação",
+          "type": "h3"
+        },
+        {
+          "text": "Escolha o modo Graus para Inclinação e insira o ângulo em graus ou mova o controle deslizante de ângulo. A calculadora mostra a inclinação como uma fração exata sempre que possível, com seu valor decimal ao lado. Os ângulos de 90° + k · 180° são relatados como linhas verticais sem inclinação finita.",
+          "type": "p"
+        },
+        {
+          "text": "Porcentagem em Graus",
+          "type": "h3"
+        },
+        {
+          "text": "Escolha o modo Porcentagem para Graus e insira a porcentagem de inclinação como um número, por exemplo 100 para 100%. A calculadora divide por 100 para obter a inclinação decimal e, em seguida, calcula o arco tangente.",
+          "type": "p"
+        }
+      ],
+      "h2": "Como usar a calculadora de inclinação em graus",
+      "id": "how-to-calculate"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Cada exemplo abaixo mostra o cálculo completo. Selecione &ldquo;Tente este exemplo&rdquo; para carregá-lo na calculadora acima.",
+          "type": "p"
+        },
+        {
+          "type": "example",
+          "title": "Exemplo 1 — Inclinação 1 é 45°",
+          "given": "Dado: inclinação m = 1.",
+          "answer": "Resposta: ângulo assinado 45°, inclinação 45°.",
+          "steps": [
+            "Substitua na fórmula: θ = arctan(1) × 180 / π.",
+            "arctan(1) = 45°."
+          ],
+          "mode": "slope-to-degrees",
+          "values": {},
+          "attrs": {
+            "slope": "1"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Exemplo 2 — Inclinação 0.5",
+          "given": "Dado: inclinação m = 0.5.",
+          "answer": "Resposta: ângulo assinado ≈ 26.57°, inclinação ≈ 26.57°.",
+          "steps": [
+            "Substitua na fórmula: θ = arctan(0.5) × 180 / π.",
+            "arctan(0.5) ≈ 26.565°."
+          ],
+          "mode": "slope-to-degrees",
+          "values": {},
+          "attrs": {
+            "slope": "0.5"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Exemplo 3 — A inclinação% de 100 é 45°",
+          "given": "Dado: porcentagem de inclinação = 100%.",
+          "answer": "Resposta: ângulo assinado 45°, inclinação 45°.",
+          "steps": [
+            "Converta para uma inclinação decimal: 100 / 100 = 1.",
+            "Substitua: θ = arctan(1) × 180 / π = 45°."
+          ],
+          "mode": "percent-to-degrees",
+          "values": {
+            "percent": "100"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Exemplo 4 — 30° para inclinação",
+          "given": "Dado: ângulo θ = 30°.",
+          "answer": "Resposta: inclinação ≈ 0.57735.",
+          "steps": [
+            "Substitua na fórmula: m = tan(30°).",
+            "tan(30°) = 1/√3 ≈ 0.57735."
+          ],
+          "mode": "degrees-to-slope",
+          "values": {},
+          "attrs": {
+            "angle": "30"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Exemplo 5 — Inclinação negativa, dois ângulos",
+          "given": "Dado: inclinação m = −1.",
+          "answer": "Resposta: ângulo assinado −45°, inclinação 135°. Ambos descrevem a mesma linha descendente.",
+          "steps": [
+            "Substitua na fórmula: θ = arctan(−1) × 180 / π.",
+            "arctan(−1) = −45°, então o ângulo assinado é −45°.",
+            "A inclinação é o ângulo sinalizado mais 180°: −45° + 180° = 135°."
+          ],
+          "mode": "slope-to-degrees",
+          "values": {},
+          "attrs": {
+            "slope": "-1"
+          }
+        }
+      ],
+      "h2": "Exemplos de calculadora de inclinação em graus",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Linha horizontal.** Uma inclinação de 0 fornece um ângulo sinalizado de 0° e uma inclinação de 0°.",
+          "type": "p"
+        },
+        {
+          "text": "**Linha vertical.** Uma linha vertical tem uma inclinação de 90° e uma inclinação indefinida. Não há inclinação finita para converter, e inserir 90° (ou 270°, ou qualquer 90° + k · 180°) como um ângulo relata a linha como vertical em vez de mostrar um número grande enganoso.",
+          "type": "p"
+        },
+        {
+          "text": "**Inclinações negativas.** Uma inclinação negativa fornece um ângulo com sinal negativo. A inclinação é o ângulo sinalizado mais 180°, então fica em [0°, 180°). Sempre verifique qual convenção um resultado usa antes de comparar ângulos.",
+          "type": "p"
+        },
+        {
+          "text": "**Arredondamento.** A maioria das inclinações fornece ângulos que não são números inteiros. Os resultados são arredondados para duas casas decimais e marcados com ≈ onde o valor é aproximado.",
+          "type": "p"
+        }
+      ],
+      "h2": "Casos especiais e limitações",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "encontre a inclinação de uma reta a partir de dois pontos, uma equação, ou elevação e percurso, com frações exatas e um gráfico.",
+              "href": "/",
+              "name": "Calculadora de inclinação"
+            },
+            {
+              "description": "converter uma inclinação em uma porcentagem ou uma porcentagem de volta em uma inclinação decimal.",
+              "href": "/slope-percentage-calculator/",
+              "name": "Calculadora de porcentagem de inclinação"
+            },
+            {
+              "description": "encontre a inclinação, suba ou percurso de subida em percurso.",
+              "href": "/rise-over-run-calculator/",
+              "name": "Calculadora de elevação sobre percurso"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Calculadoras relacionadas",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Perguntas frequentes",
+    "items": [
+      {
+        "answer": "Use o arco tangente: θ = arctan(m) × 180 / π, onde m é a inclinação. Por exemplo, uma inclinação de 1 dá arctan(1) = 45°, e uma inclinação de 0.5 dá cerca de 26.57°.",
+        "question": "Como você converte uma inclinação em graus?"
+      },
+      {
+        "answer": "O ângulo sinalizado é arctan(m) e varia de −90° a 90°: é negativo quando a inclinação é negativa. A inclinação é a mesma linha medida a partir do eixo x positivo em [0°, 180°). Para uma inclinação negativa, a inclinação é o ângulo sinalizado mais 180° — por exemplo, uma inclinação de −1 tem um ângulo sinalizado de −45° e uma inclinação de 135°. Ambos descrevem a mesma linha.",
+        "question": "Qual é a diferença entre o ângulo sinalizado e a inclinação?"
+      },
+      {
+        "answer": "Use a tangente: m = tan(θ × π / 180), onde θ é o ângulo em graus. Por exemplo, 30° fornece tan(30°) = 1/√3 ≈ 0.57735 e 45° fornece tan(45°) = 1.",
+        "question": "Como você converte graus em inclinação?"
+      },
+      {
+        "answer": "Uma inclinação 100% é uma inclinação decimal de 1 e arctan(1) = 45°. Em geral, converta primeiro a porcentagem em uma inclinação decimal (divida por 100) e, em seguida, calcule o arco tangente.",
+        "question": "Qual ângulo é uma inclinação 100%?"
+      },
+      {
+        "answer": "Em 90° (e em 90° + k · 180°) a tangente é indefinida, portanto não há inclinação finita - a linha é vertical. A calculadora relata isso explicitamente em vez de mostrar um grande número enganoso. Uma linha vertical tem uma inclinação de 90° e uma inclinação indefinida.",
+        "question": "O que acontece nos graus 90?"
+      },
+      {
+        "answer": "Uma linha horizontal tem uma inclinação de 0, então seu ângulo com sinal é arctan(0) = 0° e sua inclinação é 0°.",
+        "question": "Qual é o ângulo de uma linha horizontal?"
+      },
+      {
+        "answer": "Não. Uma porcentagem de inclinação e um ângulo em graus medem a inclinação em diferentes escalas. Uma inclinação 100% é 45°, mas uma inclinação 50% é sobre 26.57°, não 50°. Converta primeiro a porcentagem em uma inclinação decimal e depois use o arco tangente.",
+        "question": "Uma porcentagem de inclinação é igual a um ângulo em graus?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Como usar a calculadora de inclinação em graus",
+    "steps": [
+      {
+        "name": "Inclinação em graus",
+        "text": "Escolha o modo Inclinação em Graus, insira a inclinação e pressione Converter em Graus. A calculadora mostra o ângulo assinado e a inclinação."
+      },
+      {
+        "name": "Graus de inclinação",
+        "text": "Escolha o modo Graus para Inclinação e insira o ângulo em graus ou mova o controle deslizante de ângulo. A calculadora mostra a inclinação como uma fração exata sempre que possível, com seu valor decimal ao lado. Os ângulos de 90° + k · 180° são relatados como linhas verticais sem inclinação finita."
+      },
+      {
+        "name": "Porcentagem em Graus",
+        "text": "Escolha o modo Porcentagem para Graus e insira a porcentagem de inclinação como um número, por exemplo 100 para 100%. A calculadora divide por 100 para obter a inclinação decimal e, em seguida, calcula o arco tangente."
+      }
+    ]
+  },
+  "tryIt": "Teste este exemplo",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Início"
+    },
+    {
+      "label": "Calculadora de inclinação para graus"
+    }
+  ],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nO conteúdo matemático desta página segue o CalculatorSlope\n<a href=\"/editorial-policy/\">padrões editoriais</a>: as fórmulas são\nverificados, exemplos são trabalhados na própria calculadora e\ncasos especiais são declarados claramente."
+}

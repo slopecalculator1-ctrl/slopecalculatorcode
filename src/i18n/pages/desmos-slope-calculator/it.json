@@ -1,0 +1,443 @@
+{
+  "slug": "desmos-slope-calculator",
+  "title": "Calcolatore di pendenza Desmos – Punti, equazioni e grafici 2027",
+  "description": "Trova la pendenza alla maniera di Desmos nel 2027: da due punti, da un’equazione lineare o per rette parallele e perpendicolari. Trascina i punti sul grafico interattivo.",
+  "h1": "Calcolatore di pendenza Desmos",
+  "lead": "Il **Calcolatore di pendenza Desmos** trova la pendenza nel modo Desmos — da due punti, da un'equazione lineare o per linee parallele e perpendicolari — con un grafico trascinabile che si aggiorna mentre lavori.",
+  "introBlocks": [
+    {
+      "type": "lead",
+      "text": "Questa pagina **non è affiliata a Desmos** e non esegue la calcolatrice grafica Desmos. Qui insegna lo stesso metodo ed esegue gli stessi calcoli, così puoi controllare un risultato senza uscire dalla pagina."
+    }
+  ],
+  "calculator": {
+    "ui": {
+      "graphTitle": "Grafico della pendenza",
+      "graphDescription": "Grafico interattivo che mostra la linea che passa per i due punti. Trascina un punto per modificarlo oppure utilizza i tasti freccia quando un punto è focalizzato.",
+      "graphAriaLabel": "Grafico delle coordinate interattivo",
+      "graphUndefinedSlopeLabel": "Pendenza non definita",
+      "graphEmptyText": "Immettere due punti per tracciare la linea.",
+      "graphDualGivenLabel": "Linea data (tratteggiata)",
+      "graphDualResultLabel": "Nuova linea (continua)",
+      "graphDualEmptyText": "Immettere una pendenza e un punto per tracciare le linee.",
+      "calculatorHeading": "Calcolatore di pendenza Desmos",
+      "modeLabel": "Modalità calcolatrice",
+      "modeTwoPoints": "Due punti",
+      "modeEquation": "Equazione",
+      "modeParallelPerp": "Parallelo e perpendicolare",
+      "graphModeHint": "Suggerimento: trascina i punti sul grafico o fai clic sul grafico per spostare il punto più vicino. Le coordinate sottostanti si aggiornano automaticamente.",
+      "pointALegend": "Punto A",
+      "pointBLegend": "Punto B",
+      "inputHint": "Inserisci un numero, un decimale o una frazione.",
+      "equationLabel": "Equazione lineare",
+      "equationHint": "Inserisci un'equazione come y = 2x + 1, y = −1/2x + 3, 2x + 4y = 12 o x = 4.",
+      "ppHint": "Trova una retta parallela o perpendicolare ad una retta data che passa per un punto.",
+      "ppEquationLabel": "Linea data",
+      "ppEquationHint": "Inserisci un'equazione lineare come y = 3x + 1 o x = 4.",
+      "ppLegend": "La nuova linea è",
+      "ppParallelLabel": "Parallelo alla linea data",
+      "ppPerpendicularLabel": "Perpendicolare alla linea data",
+      "throughXLabel": "Attraverso X",
+      "throughYLabel": "Attraverso Y",
+      "calculateButton": "Calcola la pendenza",
+      "resetButton": "Reset",
+      "tryExampleButton": "Prova un esempio",
+      "resultsHeading": "Risultato",
+      "resultEmptyInitial": "Immettere le coordinate di due punti per calcolare la pendenza.",
+      "resultLabel": "Pendenza",
+      "copyButton": "Copia risultato",
+      "graphSummary": "Grafico",
+      "detailsSummary": "Risultati dettagliati",
+      "stepsHeading": "Soluzione passo dopo passo",
+      "stepsEmpty": "I passaggi del calcolo verranno visualizzati qui dopo aver calcolato la pendenza."
+    },
+    "templates": {
+      "noUniqueLine": "Nessuna linea unica",
+      "pointA": "Punto A",
+      "pointB": "Punto B",
+      "slope": "Pendenza",
+      "lineEquation": "Equazione della linea",
+      "step1CompareTheTwo": "Passaggio 1: confronta i due punti",
+      "bothPointsAreTwoIdentical": "Entrambi i punti sono {p0}. Due punti identici non determinano un'unica linea: infinite linee passano per un unico punto.",
+      "noUniqueLineSoThere": "Nessuna linea univoca, quindi non c'è pendenza da calcolare.",
+      "step1ApplyTheSlope": "Passaggio 1: applicare la formula della pendenza",
+      "mY₂Y₁X₂X₁": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "m": "m = ({p0} − {p1}) / ({p2} − {p3})",
+      "theRiseIsAndThe": "Il dislivello è {p0} e la distanza è {p1}.",
+      "mIsUndefined": "m non è definito",
+      "m2": "m = {p0}",
+      "step2WriteTheEquation": "Passaggio 2: scrivere l'equazione della retta",
+      "theRunIs0So": "La distanza è 0, quindi la retta è verticale: ogni punto su di essa ha x = {p0}.",
+      "withSlopeAndYIntercept": "Con pendenza {p0} e intercetta y {p1}, la linea è {p2}.",
+      "step3ReadTheSlope": "Passaggio 3: leggere la pendenza nel modo Desmos",
+      "inDesmosTypingX": "In Desmos, digitando x = ",
+      "drawsThisVerticalLineIt": " disegna questa linea verticale. Non ha pendenza, perché il coefficiente di x in y = mx + b non esiste per una linea verticale.",
+      "inDesmosTypingTheEquation": "In Desmos, digitando l'equazione nell'elenco delle espressioni si disegna la linea e la pendenza è il coefficiente di x: ",
+      "plottingTheTwoPointsAnd": ". Tracciando i due punti e leggendo il dislivello sulla distanza si ottiene lo stesso numero.",
+      "slopeUndefinedVerticalLine": "Pendenza: indefinita (linea verticale).",
+      "slope2": "Pendenza: {p0}",
+      "undefined": "Indefinito",
+      "classification": "Classificazione",
+      "rise": "Dislivello",
+      "run": "Distanza",
+      "yIntercept": "Intercetta Y",
+      "xIntercept": "Intercetta X",
+      "slopePercentage": "Percentuale di pendenza",
+      "signedSlopeAngle": "Angolo di pendenza con segno",
+      "degenerateAll": "degenerate-all",
+      "thisEquationIsSatisfiedBy": "Questa equazione è soddisfatta da ogni punto, quindi non determina un'unica retta.",
+      "degenerateNone": "degenerate-none",
+      "thisEquationHasNoSolution": "Questa equazione non ha soluzione, quindi non rappresenta una linea retta.",
+      "thisEquationDoesNotRepresent": "Questa equazione non rappresenta una linea retta unica.",
+      "equation": "Equazione",
+      "undefinedSlope": "Pendenza non definita",
+      "step1RecognizeTheVertical": "Passaggio 1: riconoscere la linea verticale",
+      "theEquationHasNoY": "L'equazione {p0} non ha termine y, quindi x è {p1} in ogni punto della retta.",
+      "verticalLineX": "Linea verticale x = {p0}",
+      "step2ReadTheSlope": "Passaggio 2: leggere la pendenza",
+      "aVerticalLineCannotBe": "Una linea verticale non può essere scritta come y = mx + b, quindi non c'è alcun coefficiente di x da leggere. La distanza è 0 e la divisione per zero non è definita.",
+      "slopeUndefined": "Pendenza: indefinita.",
+      "step1WriteTheEquation": "Passaggio 1: scrivere l'equazione nella forma pendenza-intercetta",
+      "yMxB": "y = mx + b",
+      "theEquationRearrangesTo": "L'equazione si riorganizza in {p0}.",
+      "step2ReadTheCoefficient": "Passaggio 2: leggere il coefficiente di x",
+      "inYMxBThe": "In y = mx + b, la pendenza è m, il numero moltiplicato per x. Questo è il numero che Desmos mostra come pendenza della linea graficata.",
+      "step3ReadTheIntercepts": "Passaggio 3: leggere le intercette",
+      "theYInterceptIsThe": "L'intercetta y è {p0} (la linea attraversa l'asse y in (0, {p1})).{p2}",
+      "theXInterceptIs": " L'intercetta x è {p0}.",
+      "yIntercept2": "Intercetta Y: {p0}",
+      "equationEntered": "Equazione inserita",
+      "slopeInterceptForm": "Forma pendenza-intercetta",
+      "standardForm": "Forma standard",
+      "undefinedVerticalLine": "Non definito (linea verticale)",
+      "parallelLinesHaveTheSame": "Le rette parallele hanno la stessa pendenza.",
+      "perpendicularLinesMeetAt90": "Le linee perpendicolari si incontrano in 90°, quindi le loro pendenze sono reciproche negative (il loro prodotto è −1).",
+      "step1ReadTheSlope": "Passaggio 1: leggere la pendenza della linea data",
+      "theGivenLineIsVertical": "La linea {p0} data è verticale, quindi la sua pendenza non è definita.",
+      "theGivenLineIsSo": "La retta data è {p0}, quindi la sua pendenza è {p1}.",
+      "givenSlopeUndefinedVerticalLine": "Pendenza data: indefinita (linea verticale).",
+      "givenSlope": "Pendenza data: {p0}",
+      "step2TheNewSlope": "Passaggio 2: la nuova pendenza è uguale alla pendenza data",
+      "step2TakeTheNegative": "Passaggio 2: prendi il reciproco negativo della pendenza data",
+      "m₂M₁": "m₂ = m₁",
+      "m₂1M₁": "m₂ = −1 / m₁",
+      "aLineParallelToA": " Anche una linea parallela ad una linea verticale è verticale.",
+      "aLinePerpendicularToA": " Una linea perpendicolare ad una linea verticale è orizzontale.",
+      "aLinePerpendicularToA2": " Una linea perpendicolare ad una linea orizzontale è verticale.",
+      "newSlope": "Nuova pista: {p0}",
+      "step3PutTheNew": "Passaggio 3: fai passare la nuova linea attraverso il punto",
+      "yY₁M₂XX₁": "y − y₁ = m₂(x − x₁)",
+      "theNewLineIsVertical": "La nuova linea è verticale attraverso {p0}, quindi la sua equazione è x = {p1}.",
+      "yX": "y − {p0} = {p1}(x − {p2})",
+      "theNewLinePassesThrough": "La nuova linea passa per {p0}.",
+      "givenLine": "Linea data",
+      "givenSlope2": "Data la pendenza",
+      "throughPoint": "Punto passante",
+      "parallelSlope": "Pendenza parallela",
+      "perpendicularSlope": "Pendenza perpendicolare",
+      "parallelLine": "Linea parallela",
+      "perpendicularLine": "Linea perpendicolare",
+      "parallelAndPerpendicularLinesGraph": "Grafico delle linee parallele e perpendicolari",
+      "graphShowingTheGivenLine": "Grafico che mostra la linea data come linea tratteggiata e la nuova linea parallela o perpendicolare come linea continua passante per il punto. Trascina il punto per spostare la nuova linea oppure utilizza i tasti freccia quando il punto è focalizzato.",
+      "checkTheInputsAboveThe": "Controlla gli input sopra: la pendenza non può ancora essere calcolata.",
+      "noGraphIsShownYet": "Nessun grafico è ancora mostrato. Immettere valori validi per tracciare la linea.",
+      "perpendicularLinesMeetAt902": "Le linee perpendicolari si incontrano in 90°: il grafico segna l'angolo retto all'intersezione.",
+      "parallelLinesHaveTheSame2": "Le rette parallele hanno la stessa pendenza e non si incontrano mai.",
+      "undefinedSlopeTheLineIs": "Pendenza non definita: la linea è verticale. La pendenza non è definita perché la variazione orizzontale è zero.",
+      "thePointsAreIdenticalSo": "I punti sono identici, quindi non determinano una linea unica.",
+      "theSlopeIsTheCoefficient": "La pendenza è il coefficiente di x nell’equazione della retta.",
+      "graphOfTheGivenLine": "Grafico della linea data (tratteggiata) e della linea {p0} (continua) fino a {p1}. Trascina il punto per spostare la nuova linea.",
+      "thePoint": "il punto",
+      "bothPointsAreIdenticalSo": "Entrambi i punti sono identici, quindi non è possibile tracciare una linea univoca.",
+      "graphOfTheLineThrough": "Grafico della retta passante per {p0} e {p1}.",
+      "theSlopeIs": " La pendenza è {p0}.",
+      "theSlopeIsUndefined": " La pendenza non è definita.",
+      "slopeIsUndefinedTheLine": "La pendenza non è definita. La linea è verticale.",
+      "noUniqueLineThePoints": "Nessuna linea unica: i punti sono identici.",
+      "slopeIs": "La pendenza è {p0}.",
+      "enterTheCoordinatesOfTwo": "Immettere le coordinate di due punti per calcolare la pendenza.",
+      "calculatorResetEnterValuesTo": "Reimpostazione della calcolatrice. Immettere i valori per calcolare la pendenza.",
+      "y2x1": "y = 2x + 1",
+      "y3x1": "y = 3x + 1",
+      "desmosSlopeCalculatorCalculatorSlope": "Calcolatore di pendenza Desmos — CalculatorSlope",
+      "copiedToClipboard": "Copiato negli appunti.",
+      "copyFailedSelectTheResults": "Copia non riuscita: seleziona i risultati manualmente.",
+      "graphRunLabel": "Distanza: {run}",
+      "graphRiseLabel": "Dislivello: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphPointAriaDraggable": "Puntare {point} in ({x}, {y}). Usa i tasti freccia per spostarlo.",
+      "graphPointAriaStatic": "Punto {point} in ({x}, {y})",
+      "graphPointValueText": "({x}, {y})",
+      "graphPointLabel": "{point} ({x}, {y})",
+      "graphDualPointAriaDraggable": "Puntare a ({x}, {y}). Usa i tasti freccia per spostarlo.",
+      "graphDualPointAriaStatic": "Puntare a ({x}, {y})",
+      "graphDualPointValueText": "({x}, {y})",
+      "graphDualPointLabel": "P ({x}, {y})"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-desmos-slope",
+      "h2": "Qual è il metodo della pendenza Desmos?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/desmos-slope-calculator-diagram.svg",
+          "alt": "Diagramma del Calcolatore di pendenza Desmos: pendenza 2 da due punti, letta dall'equazione",
+          "caption": "Calcolatore di pendenza Desmos: pendenza 2 da due punti, letta dall'equazione",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Desmos è una calcolatrice grafica online gratuita. Per trovare una pendenza in Desmos, inserisci ciò che sai nell'elenco delle espressioni (un'equazione, due punti o una tabella di dati) e Desmos lo disegna. La pendenza si legge poi dal grafico o dall'equazione stessa: in y = mx + b, la pendenza è m, il coefficiente di x."
+        },
+        {
+          "type": "p",
+          "text": "I tre metodi in questa pagina rispecchiano tale flusso di lavoro. Due punti traccia i punti e traccia la linea che li attraversa. Equazione prende un'equazione lineare e ne legge la pendenza. Parallelo &amp; Perpendicolare trova una nuova linea passante per un punto con la giusta relazione di pendenza con una determinata linea. In ogni caso il grafico e i numeri provengono dallo stesso calcolo, quindi concordano sempre."
+        }
+      ]
+    },
+    {
+      "id": "slope-formula",
+      "h2": "Concetti chiave sulla pendenza in algebra",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Forma dell'intercettazione della pendenza"
+        },
+        {
+          "type": "formula",
+          "tex": "y = mx + b"
+        },
+        {
+          "type": "p",
+          "text": "m = pendenza, b = intercetta y."
+        },
+        {
+          "type": "h3",
+          "text": "Forma punto-pendenza"
+        },
+        {
+          "type": "formula",
+          "tex": "y - y_1 = m(x - x_1)"
+        },
+        {
+          "type": "p",
+          "text": "Data la pendenza m passante per il punto (x₁, y₁)."
+        },
+        {
+          "type": "h3",
+          "text": "Formula della pendenza"
+        },
+        {
+          "type": "formula",
+          "tex": "m = \\frac{y_2 - y_1}{x_2 - x_1}"
+        },
+        {
+          "type": "p",
+          "text": "Dislivello su distanza tra due punti."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Simbolo",
+            "Senso"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Pendenza della linea"
+            ],
+            [
+              "<em>b</em>",
+              "Intercetta Y: punto in cui la linea incrocia l'asse y"
+            ],
+            [
+              "<em>x&#8321;, y&#8321;</em>",
+              "Coordinate di un punto noto sulla linea"
+            ],
+            [
+              "<em>x&#8322;, y&#8322;</em>",
+              "Coordinate di un secondo punto sulla linea"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "h2": "Come utilizzare il Calcolatore di pendenza Desmos",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Da un'equazione"
+        },
+        {
+          "type": "p",
+          "text": "In Desmos, digita l'equazione nell'elenco delle espressioni, ad esempio y = 2x + 3. La linea appare sul grafico e la pendenza è il coefficiente di x: 2. Se l'equazione è in un'altra forma, ad esempio 2x + 3y = 6, riorganizzala prima nella forma pendenza-intercetta o lascia che lo faccia la modalità Equazione in questa pagina."
+        },
+        {
+          "type": "h3",
+          "text": "Da due punti"
+        },
+        {
+          "type": "p",
+          "text": "Traccia i due punti, quindi digita la formula della pendenza (y₂ − y₁) / (x₂ − x₁) con le coordinate sostituite, oppure disegna la linea che passa attraverso i punti e leggi la sua equazione. Trascinando i punti sul grafico in questa pagina si ottiene la stessa cosa: la pendenza si aggiorna man mano che i punti si spostano."
+        },
+        {
+          "type": "h3",
+          "text": "Da una tabella (regressione)"
+        },
+        {
+          "type": "p",
+          "text": "Inserisci i dati sotto forma di tabella, quindi digita y₁ ~ mx₁ + b. Desmos adatta la linea dei minimi quadrati e riporta la pendenza m e l'intercetta b più adatte. Questo è lo stesso calcolo del <a href=\"/linear-regression-calculator/\">Linformatore di regressione lineare</a> su questo sito web."
+        },
+        {
+          "type": "h3",
+          "text": "Rette parallele e perpendicolari"
+        },
+        {
+          "type": "p",
+          "text": "Una retta parallela ad una retta data ha la stessa pendenza. Una retta perpendicolare ad essa ha pendenza reciproca negativa, quindi m₁ × m₂ = −1. In Desmos, digita la nuova equazione attraverso il tuo punto; in questa pagina, la modalità Parallelo &amp; Perpendicolare lo trova per te e segna l'angolo retto sul grafico."
+        },
+        {
+          "type": "p",
+          "text": "Per provare questi passaggi nello strumento reale, apri la calcolatrice grafica <a href=\"https://www.desmos.com/calculator\" target=\"_blank\" rel=\"noopener\">Desmos</a>."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Esempi di calcolatori di pendenza Desmos",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ciascun esempio riportato di seguito mostra il calcolo completo. Seleziona &ldquo;Tprova questo esempio&rdquo; per caricarlo nella calcolatrice sopra."
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"example-list\">\n<article class=\"example-card\">\n<h3>Esempio 1 — Due punti</h3>\n<p class=\"example-given\">\nDati: (1, 2) e (4, 8).\n</p>\n<ol>\n<li>\nPendenza: m = (8 − 2) / (4 − 1) = 6 / 3 = 2.\n</li>\n<li>\nIntercetta: b = 2 − 2 × 1 = 0, quindi la linea è y = 2x.\n</li>\n<li>\nIn Desmos, digitando y = 2x si disegna la stessa linea e\nil coefficiente di x è 2.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nRisposta: pendenza 2, retta y = 2x.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-desmos\ndata-mode=\"two-points\"\ndata-x1=\"1\"\ndata-y1=\"2\"\ndata-x2=\"4\"\ndata-y2=\"8\"\n>\nProva questo esempio\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Esempio 2 — Da un'equazione</h3>\n<p class=\"example-given\">\nDato: 2x + 4y = 12.\n</p>\n<ol>\n<li>\nRiorganizzare nella forma pendenza-intercetta: 4y = −2x + 12,\nquindi y = −(1/2)x + 3.\n</li>\n<li>\nIl coefficiente di x è −1/2.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nRisposta: pendenza −1/2, intercetta y 3, retta y = −(1/2)x + 3.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-desmos\ndata-mode=\"equation\"\ndata-equation=\"2x + 4y = 12\"\n>\nProva questo esempio\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Esempio 3 — Linee parallele e perpendicolari</h3>\n<p class=\"example-given\">\nDato: trova le rette parallele e perpendicolari a y = 3x + 1\nche passano (2, 5).\n</p>\n<ol>\n<li>\nData la pendenza m = 3.\n</li>\n<li>\nPendenza parallela = 3 (stessa pendenza). Parallelo: y − 5 =\n3(x − 2), quindi y = 3x − 1.\n</li>\n<li>\nPendenza perpendicolare = −1/3 (reciproco negativo).\nPerpendicolare: y − 5 = −(1/3)(x − 2), quindi\ny = −(1/3)x + 17/3.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nRisposta: retta parallela y = 3x − 1; linea perpendicolare\ny = −(1/3)x + 17/3.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-desmos\ndata-mode=\"parallel-perp\"\ndata-equation=\"y = 3x + 1\"\ndata-px=\"2\"\ndata-py=\"5\"\ndata-kind=\"parallel\"\n>\nProva questo esempio\n</button>\n</article>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Casi particolari e limitazioni",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Linee verticali.** Una linea verticale, x = 4, non può essere scritta come y = mx + b, quindi non esiste alcun coefficiente di x da leggere. La sua pendenza non è definita."
+        },
+        {
+          "type": "p",
+          "text": "**Linee orizzontali.** Una linea orizzontale, y = 5, ha una pendenza di 0. In Desmos appare come una linea piatta e la sua equazione non ha termine x."
+        },
+        {
+          "type": "p",
+          "text": "**Punti identici.** Due punti identici non determinano una linea unica, quindi non c'è pendenza da calcolare — in Desmos o altrove."
+        },
+        {
+          "type": "p",
+          "text": "**Perpendicolare a una linea orizzontale o verticale.** La regola del reciproco negativo si applica solo a pendenze finite diverse da zero. La perpendicolare ad una linea orizzontale è verticale e la perpendicolare a una linea verticale è orizzontale."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Calcolatori correlati",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Calcolatore di pendenza",
+              "href": "/",
+              "description": "trova la pendenza esatta tra due punti, da un'equazione o da alza e distanza."
+            },
+            {
+              "name": "Calcolatore di pendenza da tabella e grafico",
+              "href": "/table-slope-calculator/",
+              "description": "trova la pendenza da una tabella di valori, controlla se i punti sono collineari e leggi le pendenze dell'intervallo."
+            },
+            {
+              "name": "Calcolatore di pendenza QGIS",
+              "href": "/qgis-slope-calculator/",
+              "description": "calcolare la pendenza del terreno dai dati di elevazione, come fa QGIS."
+            },
+            {
+              "name": "Tutti i calcolatori di pendenza",
+              "href": "/calculators/",
+              "description": "sfoglia tutti gli strumenti su questo sito web."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Domande frequenti",
+    "items": [
+      {
+        "question": "Come trovi la pendenza su Desmos?",
+        "answer": "In Desmos, inserisci la tua equazione (come y = 2x + 3) nell'elenco delle espressioni. Il coefficiente di x è la pendenza. Per due punti, digitare la formula della pendenza (y₂ − y₁) / (x₂ − x₁). Puoi anche utilizzare la regressione Desmos: inserisci una tabella di dati, quindi digita y₁ ~ mx₁ + b per ottenere automaticamente la pendenza più adatta."
+      },
+      {
+        "question": "Cos'è una pendenza negativa?",
+        "answer": "Una pendenza negativa significa che la linea scende da sinistra a destra. All'aumentare di x, y diminuisce. Ad esempio, y = −2x + 5 ha una pendenza di −2, il che significa che y diminuisce di 2 per ogni aumento unitario 1 in x. Graficamente, le pendenze negative si inclinano da in alto a sinistra a in basso a destra."
+      },
+      {
+        "question": "Cos'è una pendenza indefinita?",
+        "answer": "Una linea verticale ha una pendenza indefinita perché la distanza (x₂ − x₁) è zero, causando la divisione per zero. L'equazione di una linea verticale è x = costante (ad esempio, x = 3). Tutti i punti sulla linea hanno lo stesso valore x. Al contrario, una linea orizzontale ha una pendenza esattamente pari a 0 (y = costante)."
+      },
+      {
+        "question": "Perché la pendenza perpendicolare è il reciproco negativo?",
+        "answer": "Due rette sono perpendicolari (si incontrano in 90°) quando il prodotto delle loro pendenze è uguale a −1: m₁ × m₂ = −1. Ciò significa m₂ = −1/m₁ (capovolgi la frazione e cambia il segno). Ad esempio, se una linea ha pendenza 3 (= 3/1), la pendenza perpendicolare è −1/3. Questa relazione deriva dalla geometria degli angoli retti sul piano delle coordinate."
+      },
+      {
+        "question": "Questa calcolatrice è affiliata a Desmos?",
+        "answer": "No. Questa pagina non è affiliata a Desmos e non esegue la calcolatrice grafica Desmos. Insegna lo stesso metodo (digita un'equazione o due punti e leggi la pendenza) ed esegue i calcoli qui, con un grafico trascinabile, così puoi controllare il risultato senza uscire dalla pagina."
+      },
+      {
+        "question": "Come si rappresenta graficamente una linea dalla sua pendenza e dall'intercetta y in Desmos?",
+        "answer": "Digitare l'equazione nella forma pendenza-intercetta, y = mx + b, nell'elenco delle espressioni. Ad esempio, y = 2x + 1 disegna una linea con pendenza 2 che attraversa l'asse y in 1. Puoi anche digitare un punto come (2, 5) e una linea che lo attraversa oppure utilizzare un cursore per m e b per osservare lo spostamento della linea man mano che i valori cambiano."
+      },
+      {
+        "question": "Qual è la sintassi di regressione Desmos per una pendenza ottimale?",
+        "answer": "Inserisci i tuoi dati come tabella, quindi digita y₁ ~ mx₁ + b nell'elenco delle espressioni. Desmos adatta la retta dei minimi quadrati e riporta la pendenza m e l'intercetta b. È lo stesso calcolo dei minimi quadrati del calcolatore di regressione lineare su questo sito."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Come utilizzare il Calcolatore di pendenza Desmos",
+    "steps": [
+      {
+        "name": "Da un'equazione",
+        "text": "In Desmos, digita l'equazione nell'elenco delle espressioni, ad esempio y = 2x + 3. La linea appare sul grafico e la pendenza è il coefficiente di x: 2. Se l'equazione è in un'altra forma, ad esempio 2x + 3y = 6, riorganizzala prima nella forma pendenza-intercetta o lascia che lo faccia la modalità Equazione in questa pagina."
+      },
+      {
+        "name": "Da due punti",
+        "text": "Traccia i due punti, quindi digita la formula della pendenza (y₂ − y₁) / (x₂ − x₁) con le coordinate sostituite, oppure disegna la linea che passa attraverso i punti e leggi la sua equazione. Trascinando i punti sul grafico in questa pagina si ottiene la stessa cosa: la pendenza si aggiorna man mano che i punti si spostano."
+      },
+      {
+        "name": "Da una tabella (regressione)",
+        "text": "Inserisci i dati sotto forma di tabella, quindi digita y₁ ~ mx₁ + b. Desmos adatta la linea dei minimi quadrati e riporta la pendenza m e l'intercetta b più adatte. Questo è lo stesso calcolo del calcolatore di regressione lineare su questo sito web."
+      },
+      {
+        "name": "Rette parallele e perpendicolari",
+        "text": "Una retta parallela ad una retta data ha la stessa pendenza. Una retta perpendicolare ad essa ha pendenza reciproca negativa, quindi m₁ × m₂ = −1. In Desmos, digita la nuova equazione attraverso il tuo punto; in questa pagina, la modalità Parallelo e Perpendicolare lo trova per te e segna l'angolo retto sul grafico."
+      }
+    ]
+  },
+  "tryIt": "Prova questo esempio",
+  "breadcrumbs": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Calcolatore di pendenza Desmos"
+    }
+  ],
+  "authorNote": "<strong>Autore: James Smith</strong><br />\nI contenuti matematici di questa pagina seguono gli <a href=\"/editorial-policy/\">standard editoriali</a> di CalculatorSlope: le formule sono verificate, gli esempi sono ricavati dalla calcolatrice stessa e i casi particolari sono indicati chiaramente."
+}

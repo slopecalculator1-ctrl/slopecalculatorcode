@@ -1,0 +1,443 @@
+{
+  "slug": "desmos-slope-calculator",
+  "title": "Kalkulator Kemiringan Desmos – Titik, Persamaan & Grafik 2027",
+  "description": "Cari kemiringan cara Desmos pada 2027: dari dua titik, dari persamaan linear, atau untuk garis sejajar dan tegak lurus. Seret titik pada grafik interaktif.",
+  "h1": "Kalkulator Kemiringan Desmos",
+  "lead": "**Kalkulator Kemiringan Desmos** mencari kemiringan cara Desmos — dari dua titik, dari persamaan linear, atau untuk garis sejajar dan tegak lurus — dengan grafik yang dapat diseret yang diperbarui saat Anda bekerja.",
+  "introBlocks": [
+    {
+      "type": "lead",
+      "text": "Halaman ini **tidak berafiliasi dengan Desmos** dan tidak menjalankan kalkulator grafik Desmos. Halaman ini mengajarkan metode yang sama dan melakukan perhitungan yang sama di sini, sehingga Anda dapat memeriksa hasil tanpa meninggalkan halaman."
+    }
+  ],
+  "calculator": {
+    "ui": {
+      "graphTitle": "Grafik kemiringan",
+      "graphDescription": "Grafik interaktif yang menunjukkan garis melalui kedua titik. Seret titik untuk mengubahnya, atau gunakan tombol panah saat titik difokuskan.",
+      "graphAriaLabel": "Grafik koordinat interaktif",
+      "graphUndefinedSlopeLabel": "Kemiringan tidak terdefinisi",
+      "graphEmptyText": "Masukkan dua titik untuk menggambar garis.",
+      "graphDualGivenLabel": "Garis yang diberikan (putus-putus)",
+      "graphDualResultLabel": "Garis baru (padat)",
+      "graphDualEmptyText": "Masukkan kemiringan dan titik untuk menggambar garis.",
+      "calculatorHeading": "Kalkulator kemiringan Desmos",
+      "modeLabel": "Mode kalkulator",
+      "modeTwoPoints": "Dua Titik",
+      "modeEquation": "Persamaan",
+      "modeParallelPerp": "Sejajar & Tegak Lurus",
+      "graphModeHint": "Tips: seret titik pada grafik, atau klik grafik untuk memindahkan titik terdekat. Koordinat di bawah diperbarui secara otomatis.",
+      "pointALegend": "Titik A",
+      "pointBLegend": "Titik B",
+      "inputHint": "Masukkan angka, desimal, atau pecahan.",
+      "equationLabel": "Persamaan linear",
+      "equationHint": "Masukkan persamaan seperti y = 2x + 1, y = −1/2x + 3, 2x + 4y = 12, atau x = 4.",
+      "ppHint": "Cari garis yang sejajar atau tegak lurus dengan garis yang diberikan yang melewati sebuah titik.",
+      "ppEquationLabel": "Garis yang diberikan",
+      "ppEquationHint": "Masukkan persamaan linear seperti y = 3x + 1 atau x = 4.",
+      "ppLegend": "Garis baru adalah",
+      "ppParallelLabel": "Sejajar dengan garis yang diberikan",
+      "ppPerpendicularLabel": "Tegak lurus dengan garis yang diberikan",
+      "throughXLabel": "Melalui X",
+      "throughYLabel": "Melalui Y",
+      "calculateButton": "Hitung Kemiringan",
+      "resetButton": "Atur Ulang",
+      "tryExampleButton": "Coba Contoh",
+      "resultsHeading": "Hasil",
+      "resultEmptyInitial": "Masukkan koordinat dua titik untuk menghitung kemiringan.",
+      "resultLabel": "Kemiringan",
+      "copyButton": "Salin Hasil",
+      "graphSummary": "Grafik",
+      "detailsSummary": "Hasil terperinci",
+      "stepsHeading": "Solusi langkah demi langkah",
+      "stepsEmpty": "Langkah perhitungan akan muncul di sini setelah Anda menghitung kemiringan."
+    },
+    "templates": {
+      "noUniqueLine": "Tidak ada garis unik",
+      "pointA": "Titik A",
+      "pointB": "Titik B",
+      "slope": "Kemiringan",
+      "lineEquation": "Persamaan garis",
+      "step1CompareTheTwo": "Langkah 1: Bandingkan kedua titik",
+      "bothPointsAreTwoIdentical": "Kedua titik adalah {p0}. Dua titik yang identik tidak menentukan garis yang unik — garis yang tak terhingga banyaknya melewati satu titik.",
+      "noUniqueLineSoThere": "Tidak ada garis unik, jadi tidak ada kemiringan untuk dihitung.",
+      "step1ApplyTheSlope": "Langkah 1: Terapkan rumus kemiringan",
+      "mY₂Y₁X₂X₁": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "m": "m = ({p0} − {p1}) / ({p2} − {p3})",
+      "theRiseIsAndThe": "Kenaikan adalah {p0} dan jarak datar adalah {p1}.",
+      "mIsUndefined": "m tidak terdefinisi",
+      "m2": "m = {p0}",
+      "step2WriteTheEquation": "Langkah 2: Tulis persamaan garis",
+      "theRunIs0So": "Jarak datarnya 0, jadi garis vertikal: setiap titik padanya memiliki x = {p0}.",
+      "withSlopeAndYIntercept": "Dengan kemiringan {p0} dan perpotongan-y {p1}, garisnya adalah {p2}.",
+      "step3ReadTheSlope": "Langkah 3: Baca kemiringan cara Desmos",
+      "inDesmosTypingX": "Di Desmos, mengetik x = ",
+      "drawsThisVerticalLineIt": " menggambar garis vertikal ini. Garis ini tidak memiliki kemiringan, karena koefisien x dalam y = mx + b tidak ada untuk garis vertikal.",
+      "inDesmosTypingTheEquation": "Di Desmos, mengetik persamaan ke dalam daftar ekspresi menggambar garis, dan kemiringan adalah koefisien x: ",
+      "plottingTheTwoPointsAnd": ". Mem-plot kedua titik dan membaca kenaikan atas jarak datar memberikan angka yang sama.",
+      "slopeUndefinedVerticalLine": "Kemiringan: tidak terdefinisi (garis vertikal).",
+      "slope2": "Kemiringan: {p0}",
+      "undefined": "Tidak terdefinisi",
+      "classification": "Klasifikasi",
+      "rise": "Kenaikan",
+      "run": "Jarak datar",
+      "yIntercept": "Perpotongan-Y",
+      "xIntercept": "Perpotongan-X",
+      "slopePercentage": "Persentase kemiringan",
+      "signedSlopeAngle": "Sudut kemiringan bertanda",
+      "degenerateAll": "degenerate-all",
+      "thisEquationIsSatisfiedBy": "Persamaan ini dipenuhi oleh setiap titik, sehingga tidak menentukan satu garis lurus yang unik.",
+      "degenerateNone": "degenerate-none",
+      "thisEquationHasNoSolution": "Persamaan ini tidak memiliki solusi, sehingga tidak mewakili garis lurus.",
+      "thisEquationDoesNotRepresent": "Persamaan ini tidak mewakili garis lurus yang unik.",
+      "equation": "Persamaan",
+      "undefinedSlope": "Kemiringan tidak terdefinisi",
+      "step1RecognizeTheVertical": "Langkah 1: Kenali garis vertikal",
+      "theEquationHasNoY": "Persamaan {p0} tidak memiliki suku y, jadi x adalah {p1} di setiap titik pada garis.",
+      "verticalLineX": "Garis vertikal x = {p0}",
+      "step2ReadTheSlope": "Langkah 2: Baca kemiringan",
+      "aVerticalLineCannotBe": "Garis vertikal tidak dapat ditulis sebagai y = mx + b, jadi tidak ada koefisien x untuk dibaca. Jarak datarnya 0, dan pembagian dengan nol tidak terdefinisi.",
+      "slopeUndefined": "Kemiringan: tidak terdefinisi.",
+      "step1WriteTheEquation": "Langkah 1: Tulis persamaan dalam bentuk slope-intercept",
+      "yMxB": "y = mx + b",
+      "theEquationRearrangesTo": "Persamaan disusun ulang menjadi {p0}.",
+      "step2ReadTheCoefficient": "Langkah 2: Baca koefisien x",
+      "inYMxBThe": "Dalam y = mx + b, kemiringan adalah m, angka yang dikalikan dengan x. Itulah angka yang ditampilkan Desmos sebagai kemiringan garis yang digrafik.",
+      "step3ReadTheIntercepts": "Langkah 3: Baca intercept",
+      "theYInterceptIsThe": "Perpotongan-y adalah {p0} (garis memotong sumbu-y di (0, {p1})).{p2}",
+      "theXInterceptIs": " Perpotongan-x adalah {p0}.",
+      "yIntercept2": "Perpotongan-Y: {p0}",
+      "equationEntered": "Persamaan yang dimasukkan",
+      "slopeInterceptForm": "Bentuk slope-intercept",
+      "standardForm": "Bentuk standar",
+      "undefinedVerticalLine": "Tidak terdefinisi (garis vertikal)",
+      "parallelLinesHaveTheSame": "Garis sejajar memiliki kemiringan yang sama.",
+      "perpendicularLinesMeetAt90": "Garis tegak lurus bertemu pada 90°, jadi kemiringannya adalah kebalikan negatif (hasil kalinya −1).",
+      "step1ReadTheSlope": "Langkah 1: Baca kemiringan garis yang diberikan",
+      "theGivenLineIsVertical": "Garis yang diberikan {p0} vertikal, jadi kemiringannya tidak terdefinisi.",
+      "theGivenLineIsSo": "Garis yang diberikan adalah {p0}, jadi kemiringannya adalah {p1}.",
+      "givenSlopeUndefinedVerticalLine": "Kemiringan yang diberikan: tidak terdefinisi (garis vertikal).",
+      "givenSlope": "Kemiringan yang diberikan: {p0}",
+      "step2TheNewSlope": "Langkah 2: Kemiringan baru sama dengan kemiringan yang diberikan",
+      "step2TakeTheNegative": "Langkah 2: Ambil kebalikan negatif dari kemiringan yang diberikan",
+      "m₂M₁": "m₂ = m₁",
+      "m₂1M₁": "m₂ = −1 / m₁",
+      "aLineParallelToA": " Garis yang sejajar dengan garis vertikal juga vertikal.",
+      "aLinePerpendicularToA": " Garis yang tegak lurus dengan garis vertikal horizontal.",
+      "aLinePerpendicularToA2": " Garis yang tegak lurus dengan garis horizontal vertikal.",
+      "newSlope": "Kemiringan baru: {p0}",
+      "step3PutTheNew": "Langkah 3: Letakkan garis baru melalui titik",
+      "yY₁M₂XX₁": "y − y₁ = m₂(x − x₁)",
+      "theNewLineIsVertical": "Garis baru vertikal melalui {p0}, jadi persamaannya adalah x = {p1}.",
+      "yX": "y − {p0} = {p1}(x − {p2})",
+      "theNewLinePassesThrough": "Garis baru melewati {p0}.",
+      "givenLine": "Garis yang diberikan",
+      "givenSlope2": "Kemiringan yang diberikan",
+      "throughPoint": "Melalui titik",
+      "parallelSlope": "Kemiringan sejajar",
+      "perpendicularSlope": "Kemiringan tegak lurus",
+      "parallelLine": "Garis sejajar",
+      "perpendicularLine": "Garis tegak lurus",
+      "parallelAndPerpendicularLinesGraph": "Grafik garis sejajar dan tegak lurus",
+      "graphShowingTheGivenLine": "Grafik menunjukkan garis yang diberikan sebagai garis putus-putus dan garis sejajar atau tegak lurus yang baru sebagai garis padat melalui titik. Seret titik untuk memindahkan garis baru, atau gunakan tombol panah saat titik difokuskan.",
+      "checkTheInputsAboveThe": "Periksa input di atas — kemiringan belum dapat dihitung.",
+      "noGraphIsShownYet": "Belum ada grafik yang ditampilkan. Masukkan nilai yang valid untuk menggambar garis.",
+      "perpendicularLinesMeetAt902": "Garis tegak lurus bertemu pada 90° — grafik menandai sudut siku-siku di persimpangan.",
+      "parallelLinesHaveTheSame2": "Garis sejajar memiliki kemiringan yang sama dan tidak pernah bertemu.",
+      "undefinedSlopeTheLineIs": "Kemiringan tidak terdefinisi — garisnya vertikal. Kemiringan tidak terdefinisi karena perubahan horizontalnya nol.",
+      "thePointsAreIdenticalSo": "Titik-titik itu sama, sehingga tidak menentukan garis yang unik.",
+      "theSlopeIsTheCoefficient": "Kemiringan adalah koefisien x dalam persamaan garis.",
+      "graphOfTheGivenLine": "Grafik garis yang diberikan (putus-putus) dan garis {p0} (padat) melalui {p1}. Seret titik untuk memindahkan garis baru.",
+      "thePoint": "titik",
+      "bothPointsAreIdenticalSo": "Kedua titik identik, jadi tidak ada garis unik yang dapat digambar.",
+      "graphOfTheLineThrough": "Grafik garis melalui {p0} dan {p1}.",
+      "theSlopeIs": " Kemiringannya adalah {p0}.",
+      "theSlopeIsUndefined": " Kemiringan tidak terdefinisi.",
+      "slopeIsUndefinedTheLine": "Kemiringan tidak terdefinisi. Garisnya vertikal.",
+      "noUniqueLineThePoints": "Tidak ada garis unik: titik-titik itu sama.",
+      "slopeIs": "Kemiringan adalah {p0}.",
+      "enterTheCoordinatesOfTwo": "Masukkan koordinat dua titik untuk menghitung kemiringan.",
+      "calculatorResetEnterValuesTo": "Kalkulator diatur ulang. Masukkan nilai untuk menghitung kemiringan.",
+      "y2x1": "y = 2x + 1",
+      "y3x1": "y = 3x + 1",
+      "desmosSlopeCalculatorCalculatorSlope": "Kalkulator Kemiringan Desmos — CalculatorSlope",
+      "copiedToClipboard": "Disalin ke papan klip.",
+      "copyFailedSelectTheResults": "Penyalinan gagal — pilih hasilnya secara manual.",
+      "graphRunLabel": "Jarak datar: {run}",
+      "graphRiseLabel": "Kenaikan: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphPointAriaDraggable": "Titik {point} di ({x}, {y}). Gunakan tombol panah untuk memindahkannya.",
+      "graphPointAriaStatic": "Titik {point} di ({x}, {y})",
+      "graphPointValueText": "({x}, {y})",
+      "graphPointLabel": "{point} ({x}, {y})",
+      "graphDualPointAriaDraggable": "Titik di ({x}, {y}). Gunakan tombol panah untuk memindahkannya.",
+      "graphDualPointAriaStatic": "Titik di ({x}, {y})",
+      "graphDualPointValueText": "({x}, {y})",
+      "graphDualPointLabel": "P ({x}, {y})"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-desmos-slope",
+      "h2": "Apa Itu Metode Kemiringan Desmos?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/desmos-slope-calculator-diagram.svg",
+          "alt": "Diagram Kalkulator Kemiringan Desmos: kemiringan 2 dari dua titik, dibaca dari persamaan",
+          "caption": "Kalkulator Kemiringan Desmos — kemiringan 2 dari dua titik, dibaca dari persamaan",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Desmos adalah kalkulator grafik online gratis. Untuk menemukan kemiringan di Desmos, Anda mengetik apa yang Anda ketahui ke dalam daftar ekspresi — persamaan, dua titik, atau tabel data — dan Desmos menggambarnya. Kemiringan kemudian dibaca dari grafik atau dari persamaan itu sendiri: dalam y = mx + b, kemiringan adalah m, koefisien x."
+        },
+        {
+          "type": "p",
+          "text": "Ketiga metode pada halaman ini mencerminkan alur kerja itu. Dua Titik mem-plot titik-titik dan menggambar garis yang melewatinya. Persamaan mengambil persamaan linear dan membaca kemiringan darinya. Sejajar &amp; Tegak Lurus menemukan garis baru melalui sebuah titik dengan hubungan kemiringan yang tepat terhadap garis yang diberikan. Dalam setiap kasus, grafik dan angka berasal dari perhitungan yang sama, jadi keduanya selalu cocok."
+        }
+      ]
+    },
+    {
+      "id": "slope-formula",
+      "h2": "Konsep Kemiringan Utama dalam Aljabar",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Bentuk Slope-Intercept"
+        },
+        {
+          "type": "formula",
+          "tex": "y = mx + b"
+        },
+        {
+          "type": "p",
+          "text": "m = kemiringan, b = perpotongan-y."
+        },
+        {
+          "type": "h3",
+          "text": "Bentuk Titik-Kemiringan"
+        },
+        {
+          "type": "formula",
+          "tex": "y - y_1 = m(x - x_1)"
+        },
+        {
+          "type": "p",
+          "text": "Kemiringan m yang diberikan melalui titik (x₁, y₁)."
+        },
+        {
+          "type": "h3",
+          "text": "Rumus Kemiringan"
+        },
+        {
+          "type": "formula",
+          "tex": "m = \\frac{y_2 - y_1}{x_2 - x_1}"
+        },
+        {
+          "type": "p",
+          "text": "Kenaikan atas jarak datar antara dua titik."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Simbol",
+            "Arti"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Kemiringan garis"
+            ],
+            [
+              "<em>b</em>",
+              "Perpotongan-Y — tempat garis memotong sumbu-y"
+            ],
+            [
+              "<em>x&#8321;, y&#8321;</em>",
+              "Koordinat titik yang diketahui pada garis"
+            ],
+            [
+              "<em>x&#8322;, y&#8322;</em>",
+              "Koordinat titik kedua pada garis"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "h2": "Cara Menggunakan Kalkulator Kemiringan Desmos",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Dari persamaan"
+        },
+        {
+          "type": "p",
+          "text": "Di Desmos, ketik persamaan ke dalam daftar ekspresi — misalnya, y = 2x + 3. Garis muncul pada grafik, dan kemiringan adalah koefisien x: 2. Jika persamaan dalam bentuk lain, seperti 2x + 3y = 6, susun ulang ke bentuk slope-intercept terlebih dahulu, atau biarkan mode Persamaan pada halaman ini melakukannya."
+        },
+        {
+          "type": "h3",
+          "text": "Dari dua titik"
+        },
+        {
+          "type": "p",
+          "text": "Plot kedua titik, lalu ketik rumus kemiringan (y₂ − y₁) / (x₂ − x₁) dengan koordinat yang disubstitusikan, atau gambar garis melalui titik-titik dan baca persamaannya. Menyeret titik-titik pada grafik di halaman ini melakukan hal yang sama: kemiringan diperbarui saat titik bergerak."
+        },
+        {
+          "type": "h3",
+          "text": "Dari tabel (regresi)"
+        },
+        {
+          "type": "p",
+          "text": "Masukkan data sebagai tabel, lalu ketik y₁ ~ mx₁ + b. Desmos memasang garis kuadrat terkecil dan melaporkan kemiringan best-fit m dan intercept b. Itu perhitungan yang sama seperti <a href=\"/linear-regression-calculator/\">Kalkulator Regresi Linear</a> di situs web ini."
+        },
+        {
+          "type": "h3",
+          "text": "Garis sejajar dan tegak lurus"
+        },
+        {
+          "type": "p",
+          "text": "Garis yang sejajar dengan garis yang diberikan memiliki kemiringan yang sama. Garis yang tegak lurus dengannya memiliki kemiringan kebalikan negatif, jadi m₁ × m₂ = −1. Di Desmos, ketik persamaan baru melalui titik Anda; pada halaman ini, mode Sejajar &amp; Tegak Lurus menemukannya untuk Anda dan menandai sudut siku-siku pada grafik."
+        },
+        {
+          "type": "p",
+          "text": "Untuk mencoba langkah-langkah ini di alat asli, buka <a href=\"https://www.desmos.com/calculator\" target=\"_blank\" rel=\"noopener\">kalkulator grafik Desmos</a>."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Contoh Kalkulator Kemiringan Desmos",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Setiap contoh di bawah menunjukkan perhitungan lengkap. Pilih &ldquo;Coba Contoh Ini&rdquo; untuk memuatnya ke kalkulator di atas."
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"example-list\">\n<article class=\"example-card\">\n<h3>Contoh 1 — Dua titik</h3>\n<p class=\"example-given\">\nDiketahui: (1, 2) dan (4, 8).\n</p>\n<ol>\n<li>\nKemiringan: m = (8 − 2) / (4 − 1) = 6 / 3 = 2.\n</li>\n<li>\nIntercept: b = 2 − 2 × 1 = 0, jadi garisnya adalah y = 2x.\n</li>\n<li>\nDi Desmos, mengetik y = 2x menggambar garis yang sama, dan\nkoefisien x adalah 2.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nJawaban: kemiringan 2, garis y = 2x.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-desmos\ndata-mode=\"two-points\"\ndata-x1=\"1\"\ndata-y1=\"2\"\ndata-x2=\"4\"\ndata-y2=\"8\"\n>\nCoba Contoh Ini\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Contoh 2 — Dari persamaan</h3>\n<p class=\"example-given\">\nDiketahui: 2x + 4y = 12.\n</p>\n<ol>\n<li>\nSusun ulang ke bentuk slope-intercept: 4y = −2x + 12,\njadi y = −(1/2)x + 3.\n</li>\n<li>\nKoefisien x adalah −1/2.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nJawaban: kemiringan −1/2, perpotongan-y 3, garis y = −(1/2)x + 3.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-desmos\ndata-mode=\"equation\"\ndata-equation=\"2x + 4y = 12\"\n>\nCoba Contoh Ini\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Contoh 3 — Garis sejajar dan tegak lurus</h3>\n<p class=\"example-given\">\nDiketahui: cari garis sejajar dan tegak lurus dengan y = 3x + 1\nyang melewati (2, 5).\n</p>\n<ol>\n<li>\nKemiringan yang diberikan m = 3.\n</li>\n<li>\nKemiringan sejajar = 3 (kemiringan yang sama). Sejajar: y − 5 =\n3(x − 2), jadi y = 3x − 1.\n</li>\n<li>\nKemiringan tegak lurus = −1/3 (kebalikan negatif).\nTegak lurus: y − 5 = −(1/3)(x − 2), jadi\ny = −(1/3)x + 17/3.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nJawaban: garis sejajar y = 3x − 1; garis tegak lurus\ny = −(1/3)x + 17/3.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-desmos\ndata-mode=\"parallel-perp\"\ndata-equation=\"y = 3x + 1\"\ndata-px=\"2\"\ndata-py=\"5\"\ndata-kind=\"parallel\"\n>\nCoba Contoh Ini\n</button>\n</article>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Kasus Khusus dan Batasan",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Garis vertikal.** Garis vertikal, x = 4, tidak dapat ditulis sebagai y = mx + b, jadi tidak ada koefisien x untuk dibaca. Kemiringannya tidak terdefinisi."
+        },
+        {
+          "type": "p",
+          "text": "**Garis horizontal.** Garis horizontal, y = 5, memiliki kemiringan 0. Di Desmos garis ini tampak sebagai garis datar, dan persamaannya tidak memiliki suku x."
+        },
+        {
+          "type": "p",
+          "text": "**Titik identik.** Dua titik yang identik tidak menentukan garis yang unik, jadi tidak ada kemiringan untuk dihitung — di Desmos atau di tempat lain."
+        },
+        {
+          "type": "p",
+          "text": "**Tegak lurus dengan garis horizontal atau vertikal.** Aturan kebalikan negatif hanya berlaku untuk kemiringan berhingga dan bukan nol. Tegak lurus dengan garis horizontal adalah vertikal, dan tegak lurus dengan garis vertikal adalah horizontal."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Kalkulator Terkait",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Kalkulator Kemiringan",
+              "href": "/",
+              "description": "menemukan kemiringan eksak antara dua titik, dari persamaan, atau dari kenaikan dan jarak datar."
+            },
+            {
+              "name": "Kalkulator Kemiringan dari Tabel & Grafik",
+              "href": "/table-slope-calculator/",
+              "description": "temukan kemiringan dari tabel nilai, periksa apakah titik-titik itu kolinear, dan baca kemiringan interval."
+            },
+            {
+              "name": "Kalkulator Kemiringan QGIS",
+              "href": "/qgis-slope-calculator/",
+              "description": "menghitung kemiringan medan dari data elevasi, seperti yang dilakukan QGIS."
+            },
+            {
+              "name": "Semua Kalkulator Kemiringan",
+              "href": "/calculators/",
+              "description": "menjelajahi setiap alat di situs web ini."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Pertanyaan yang Sering Diajukan",
+    "items": [
+      {
+        "question": "Bagaimana cara menemukan kemiringan di Desmos?",
+        "answer": "Di Desmos, masukkan persamaan Anda (seperti y = 2x + 3) dalam daftar ekspresi. Koefisien x adalah kemiringan. Untuk dua titik, ketik rumus kemiringan (y₂ − y₁) / (x₂ − x₁). Anda juga dapat menggunakan regresi Desmos: masukkan tabel data, lalu ketik y₁ ~ mx₁ + b untuk mendapatkan kemiringan best-fit secara otomatis."
+      },
+      {
+        "question": "Apa itu kemiringan negatif?",
+        "answer": "Kemiringan negatif berarti garis turun dari kiri ke kanan. Saat x bertambah, y berkurang. Misalnya, y = −2x + 5 memiliki kemiringan −2, berarti y turun 2 untuk setiap kenaikan 1 satuan dalam x. Secara grafis, kemiringan negatif miring dari kiri atas ke kanan bawah."
+      },
+      {
+        "question": "Apa itu kemiringan tidak terdefinisi?",
+        "answer": "Garis vertikal memiliki kemiringan tidak terdefinisi karena jarak datar (x₂ − x₁) adalah nol, menyebabkan pembagian dengan nol. Persamaan garis vertikal adalah x = konstanta (misalnya, x = 3). Semua titik pada garis memiliki nilai-x yang sama. Sebaliknya, garis horizontal memiliki kemiringan tepat 0 (y = konstanta)."
+      },
+      {
+        "question": "Mengapa kemiringan tegak lurus adalah kebalikan negatif?",
+        "answer": "Dua garis tegak lurus (bertemu pada 90°) ketika hasil kali kemiringannya sama dengan −1: m₁ × m₂ = −1. Ini berarti m₂ = −1/m₁ (balik pecahan dan ubah tandanya). Misalnya, jika satu garis memiliki kemiringan 3 (= 3/1), kemiringan tegak lurus adalah −1/3. Hubungan ini berasal dari geometri sudut siku-siku pada bidang koordinat."
+      },
+      {
+        "question": "Apakah kalkulator ini berafiliasi dengan Desmos?",
+        "answer": "Tidak. Halaman ini tidak berafiliasi dengan Desmos dan tidak menjalankan kalkulator grafik Desmos. Halaman ini mengajarkan metode yang sama — ketik persamaan atau dua titik dan baca kemiringan — dan melakukan perhitungan di sini, dengan grafik yang dapat diseret, sehingga Anda dapat memeriksa hasil tanpa meninggalkan halaman."
+      },
+      {
+        "question": "Bagaimana cara menggrafik garis dari kemiringan dan perpotongan-y-nya di Desmos?",
+        "answer": "Ketik persamaan dalam bentuk slope-intercept, y = mx + b, ke dalam daftar ekspresi. Misalnya, y = 2x + 1 menggambar garis dengan kemiringan 2 yang memotong sumbu-y di 1. Anda juga dapat mengetik sebuah titik seperti (2, 5) dan garis yang melewatinya, atau menggunakan slider untuk m dan b untuk melihat garis bergerak saat nilai berubah."
+      },
+      {
+        "question": "Apa sintaks regresi Desmos untuk kemiringan best-fit?",
+        "answer": "Masukkan data Anda sebagai tabel, lalu ketik y₁ ~ mx₁ + b dalam daftar ekspresi. Desmos memasang garis kuadrat terkecil dan melaporkan kemiringan m dan intercept b. Itu perhitungan kuadrat terkecil yang sama seperti kalkulator regresi linear di situs web ini."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Cara Menggunakan Kalkulator Kemiringan Desmos",
+    "steps": [
+      {
+        "name": "Dari persamaan",
+        "text": "Di Desmos, ketik persamaan ke dalam daftar ekspresi — misalnya, y = 2x + 3. Garis muncul pada grafik, dan kemiringan adalah koefisien x: 2. Jika persamaan dalam bentuk lain, seperti 2x + 3y = 6, susun ulang ke bentuk slope-intercept terlebih dahulu, atau biarkan mode Persamaan pada halaman ini melakukannya."
+      },
+      {
+        "name": "Dari dua titik",
+        "text": "Plot kedua titik, lalu ketik rumus kemiringan (y₂ − y₁) / (x₂ − x₁) dengan koordinat yang disubstitusikan, atau gambar garis melalui titik-titik dan baca persamaannya. Menyeret titik-titik pada grafik di halaman ini melakukan hal yang sama: kemiringan diperbarui saat titik bergerak."
+      },
+      {
+        "name": "Dari tabel (regresi)",
+        "text": "Masukkan data sebagai tabel, lalu ketik y₁ ~ mx₁ + b. Desmos memasang garis kuadrat terkecil dan melaporkan kemiringan best-fit m dan intercept b. Itu perhitungan yang sama seperti Kalkulator Regresi Linear di situs web ini."
+      },
+      {
+        "name": "Garis sejajar dan tegak lurus",
+        "text": "Garis yang sejajar dengan garis yang diberikan memiliki kemiringan yang sama. Garis yang tegak lurus dengannya memiliki kemiringan kebalikan negatif, jadi m₁ × m₂ = −1. Di Desmos, ketik persamaan baru melalui titik Anda; pada halaman ini, mode Sejajar &amp; Tegak Lurus menemukannya untuk Anda dan menandai sudut siku-siku pada grafik."
+      }
+    ]
+  },
+  "tryIt": "Coba Contoh Ini",
+  "breadcrumbs": [
+    {
+      "label": "Beranda",
+      "href": "/"
+    },
+    {
+      "label": "Kalkulator Kemiringan Desmos"
+    }
+  ],
+  "authorNote": "<strong>Penulis: James Smith</strong><br />\nKonten matematika di halaman ini mengikuti CalculatorSlope\n<a href=\"/editorial-policy/\">standar editorial</a>: rumus\ndiverifikasi, contoh dikerjakan dari kalkulator itu sendiri, dan\nkasus-kasus khusus dinyatakan dengan jelas."
+}

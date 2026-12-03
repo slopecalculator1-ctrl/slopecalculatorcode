@@ -1,0 +1,443 @@
+{
+  "slug": "desmos-slope-calculator",
+  "title": "Calculadora de inclinação Desmos – Pontos, equações e gráficos 2027",
+  "description": "Encontre a inclinação do jeito Desmos em 2027: a partir de dois pontos, de uma equação linear ou para retas paralelas e perpendiculares. Arraste pontos no gráfico interativo.",
+  "h1": "Calculadora de inclinação Desmos",
+  "lead": "A **Calculadora de Inclinação Desmos** encontra a inclinação no sentido Desmos — a partir de dois pontos, de uma equação linear ou para linhas paralelas e perpendiculares — com um gráfico arrastável que é atualizado conforme você trabalha.",
+  "introBlocks": [
+    {
+      "type": "lead",
+      "text": "Esta página **não é afiliada ao Desmos** e não executa a calculadora gráfica Desmos. Ele ensina o mesmo método e realiza os mesmos cálculos aqui, para que você possa conferir um resultado sem sair da página."
+    }
+  ],
+  "calculator": {
+    "ui": {
+      "graphTitle": "Gráfico de inclinação",
+      "graphDescription": "Gráfico interativo mostrando a linha que passa pelos dois pontos. Arraste um ponto para alterá-lo ou use as teclas de seta quando um ponto estiver em foco.",
+      "graphAriaLabel": "Gráfico de coordenadas interativo",
+      "graphUndefinedSlopeLabel": "Inclinação indefinida",
+      "graphEmptyText": "Insira dois pontos para desenhar a reta.",
+      "graphDualGivenLabel": "Linha dada (tracejada)",
+      "graphDualResultLabel": "Nova linha (sólida)",
+      "graphDualEmptyText": "Insira uma inclinação e um ponto para desenhar as linhas.",
+      "calculatorHeading": "Calculadora de inclinação Desmos",
+      "modeLabel": "Modo da calculadora",
+      "modeTwoPoints": "Dois pontos",
+      "modeEquation": "Equação",
+      "modeParallelPerp": "Paralelo e Perpendicular",
+      "graphModeHint": "Dica: arraste os pontos no gráfico ou clique no gráfico para mover o ponto mais próximo. As coordenadas abaixo são atualizadas automaticamente.",
+      "pointALegend": "Ponto A",
+      "pointBLegend": "Ponto B",
+      "inputHint": "Insira um número, um decimal ou uma fração.",
+      "equationLabel": "Equação linear",
+      "equationHint": "Insira uma equação como y = 2x + 1, y = −1/2x + 3, 2x + 4y = 12 ou x = 4.",
+      "ppHint": "Encontre uma linha paralela ou perpendicular a uma determinada linha que passa por um ponto.",
+      "ppEquationLabel": "Linha dada",
+      "ppEquationHint": "Insira uma equação linear como y = 3x + 1 ou x = 4.",
+      "ppLegend": "A nova linha é",
+      "ppParallelLabel": "Paralelo à linha dada",
+      "ppPerpendicularLabel": "Perpendicular à linha dada",
+      "throughXLabel": "Através de X",
+      "throughYLabel": "Através de Y",
+      "calculateButton": "Calcular inclinação",
+      "resetButton": "Redefinir",
+      "tryExampleButton": "Testar um exemplo",
+      "resultsHeading": "Resultado",
+      "resultEmptyInitial": "Insira as coordenadas de dois pontos para calcular a inclinação.",
+      "resultLabel": "Inclinação",
+      "copyButton": "Copiar resultado",
+      "graphSummary": "Gráfico",
+      "detailsSummary": "Resultados detalhados",
+      "stepsHeading": "Solução passo a passo",
+      "stepsEmpty": "As etapas do cálculo aparecerão aqui depois que você calcular a inclinação."
+    },
+    "templates": {
+      "noUniqueLine": "Nenhuma linha única",
+      "pointA": "Ponto A",
+      "pointB": "Ponto B",
+      "slope": "Inclinação",
+      "lineEquation": "Equação de linha",
+      "step1CompareTheTwo": "Etapa 1: compare os dois pontos",
+      "bothPointsAreTwoIdentical": "Ambos os pontos são {p0}. Dois pontos idênticos não determinam uma linha única – um número infinito de linhas passa por um único ponto.",
+      "noUniqueLineSoThere": "Nenhuma linha única, portanto não há inclinação para calcular.",
+      "step1ApplyTheSlope": "Etapa 1: Aplicar a fórmula de inclinação",
+      "mY₂Y₁X₂X₁": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "m": "m = ({p0} − {p1}) / ({p2} − {p3})",
+      "theRiseIsAndThe": "A subida é {p0} e o percurso é {p1}.",
+      "mIsUndefined": "m é indefinido",
+      "m2": "m = {p0}",
+      "step2WriteTheEquation": "Etapa 2: Escreva a equação da reta",
+      "theRunIs0So": "O percurso é 0, então a linha é vertical: cada ponto nela tem x = {p0}.",
+      "withSlopeAndYIntercept": "Com inclinação {p0} e interceptação em y {p1}, a linha é {p2}.",
+      "step3ReadTheSlope": "Etapa 3: Leia a inclinação do modo Desmos",
+      "inDesmosTypingX": "Em Desmos, digitando x = ",
+      "drawsThisVerticalLineIt": " desenha esta linha vertical. Não tem inclinação, porque o coeficiente de x em y = mx + b não existe para uma reta vertical.",
+      "inDesmosTypingTheEquation": "Em Desmos, digitar a equação na lista de expressões desenha a linha e a inclinação é o coeficiente de x: ",
+      "plottingTheTwoPointsAnd": ". Traçar os dois pontos e ler a subida ao longo do percurso dá o mesmo número.",
+      "slopeUndefinedVerticalLine": "Inclinação: indefinida (linha vertical).",
+      "slope2": "Inclinação: {p0}",
+      "undefined": "Indefinida",
+      "classification": "Classificação",
+      "rise": "Elevação",
+      "run": "Percurso",
+      "yIntercept": "Intercepto y",
+      "xIntercept": "Intercepto x",
+      "slopePercentage": "Porcentagem de inclinação",
+      "signedSlopeAngle": "Ângulo de inclinação assinado",
+      "degenerateAll": "degenerate-all",
+      "thisEquationIsSatisfiedBy": "Esta equação é satisfeita por todos os pontos, portanto não determina uma linha reta única.",
+      "degenerateNone": "degenerate-none",
+      "thisEquationHasNoSolution": "Esta equação não tem solução, portanto não representa uma linha reta.",
+      "thisEquationDoesNotRepresent": "Esta equação não representa uma única reta.",
+      "equation": "Equação",
+      "undefinedSlope": "Inclinação indefinida",
+      "step1RecognizeTheVertical": "Etapa 1: Reconhecer a linha vertical",
+      "theEquationHasNoY": "A equação {p0} não tem termo y, então x é {p1} em todos os pontos da reta.",
+      "verticalLineX": "Linha vertical x = {p0}",
+      "step2ReadTheSlope": "Etapa 2: Leia a inclinação",
+      "aVerticalLineCannotBe": "Uma linha vertical não pode ser escrita como y = mx + b, portanto não há coeficiente de x para ler. A percurso é 0 e a divisão por zero não está definida.",
+      "slopeUndefined": "Inclinação: indefinida.",
+      "step1WriteTheEquation": "Etapa 1: Escreva a equação na forma de interceptação de inclinação",
+      "yMxB": "y = mx + b",
+      "theEquationRearrangesTo": "A equação é reorganizada para {p0}.",
+      "step2ReadTheCoefficient": "Etapa 2: Leia o coeficiente de x",
+      "inYMxBThe": "Em y = mx + b, a inclinação é m, o número multiplicado por x. Esse é o número que Desmos mostra como a inclinação da linha representada graficamente.",
+      "step3ReadTheIntercepts": "Etapa 3: leia as interceptações",
+      "theYInterceptIsThe": "A interceptação y é {p0} (a linha cruza o eixo y em (0, {p1})).{p2}",
+      "theXInterceptIs": " A interceptação x é {p0}.",
+      "yIntercept2": "Interceptação Y: {p0}",
+      "equationEntered": "Equação inserida",
+      "slopeInterceptForm": "Forma inclinação-intercepto",
+      "standardForm": "Forma padrão",
+      "undefinedVerticalLine": "Indefinido (linha vertical)",
+      "parallelLinesHaveTheSame": "Retas paralelas têm a mesma inclinação.",
+      "perpendicularLinesMeetAt90": "As linhas perpendiculares se encontram em 90°, portanto suas inclinações são recíprocas negativas (seu produto é −1).",
+      "step1ReadTheSlope": "Etapa 1: leia a inclinação da linha fornecida",
+      "theGivenLineIsVertical": "A reta {p0} fornecida é vertical, portanto sua inclinação é indefinida.",
+      "theGivenLineIsSo": "A reta dada é {p0}, então sua inclinação é {p1}.",
+      "givenSlopeUndefinedVerticalLine": "Inclinação dada: indefinida (linha vertical).",
+      "givenSlope": "Inclinação dada: {p0}",
+      "step2TheNewSlope": "Etapa 2: A nova inclinação é igual à inclinação fornecida",
+      "step2TakeTheNegative": "Etapa 2: calcule o recíproco negativo da inclinação dada",
+      "m₂M₁": "m₂ = m₁",
+      "m₂1M₁": "m₂ = −1 / m₁",
+      "aLineParallelToA": " Uma linha paralela a uma linha vertical também é vertical.",
+      "aLinePerpendicularToA": " Uma linha perpendicular a uma linha vertical é horizontal.",
+      "aLinePerpendicularToA2": " Uma linha perpendicular a uma linha horizontal é vertical.",
+      "newSlope": "Nova inclinação: {p0}",
+      "step3PutTheNew": "Passo 3: Coloque a nova linha através do ponto",
+      "yY₁M₂XX₁": "y − y₁ = m₂(x − x₁)",
+      "theNewLineIsVertical": "A nova linha é vertical através de {p0}, então sua equação é x = {p1}.",
+      "yX": "e − {p0} = {p1}(x − {p2})",
+      "theNewLinePassesThrough": "A nova linha passa por {p0}.",
+      "givenLine": "Linha dada",
+      "givenSlope2": "Dada inclinação",
+      "throughPoint": "Através do ponto",
+      "parallelSlope": "Inclinação paralela",
+      "perpendicularSlope": "Inclinação perpendicular",
+      "parallelLine": "Linha paralela",
+      "perpendicularLine": "Linha perpendicular",
+      "parallelAndPerpendicularLinesGraph": "Gráfico de linhas paralelas e perpendiculares",
+      "graphShowingTheGivenLine": "Gráfico mostrando a reta dada como uma reta tracejada e a nova reta paralela ou perpendicular como uma reta sólida que passa pelo ponto. Arraste o ponto para mover a nova linha ou use as teclas de seta quando o ponto estiver focado.",
+      "checkTheInputsAboveThe": "Verifique as informações acima — a inclinação ainda não pode ser calculada.",
+      "noGraphIsShownYet": "Nenhum gráfico é exibido ainda. Insira valores válidos para desenhar a reta.",
+      "perpendicularLinesMeetAt902": "As linhas perpendiculares se encontram em 90° — o gráfico marca o ângulo reto na interseção.",
+      "parallelLinesHaveTheSame2": "Retas paralelas têm a mesma inclinação e nunca se encontram.",
+      "undefinedSlopeTheLineIs": "Inclinação indefinida — a linha é vertical. A inclinação é indefinida porque a mudança horizontal é zero.",
+      "thePointsAreIdenticalSo": "Os pontos são idênticos, portanto não determinam uma linha única.",
+      "theSlopeIsTheCoefficient": "A inclinação é o coeficiente de x na equação da reta.",
+      "graphOfTheGivenLine": "Gráfico da linha fornecida (tracejada) e da linha {p0} (sólida) através de {p1}. Arraste o ponto para mover a nova linha.",
+      "thePoint": "o ponto",
+      "bothPointsAreIdenticalSo": "Ambos os pontos são idênticos, portanto nenhuma linha única pode ser desenhada.",
+      "graphOfTheLineThrough": "Gráfico da reta através de {p0} e {p1}.",
+      "theSlopeIs": " A inclinação é {p0}.",
+      "theSlopeIsUndefined": " A inclinação é indefinida.",
+      "slopeIsUndefinedTheLine": "A inclinação é indefinida. A linha é vertical.",
+      "noUniqueLineThePoints": "Nenhuma linha única: os pontos são idênticos.",
+      "slopeIs": "A inclinação é {p0}.",
+      "enterTheCoordinatesOfTwo": "Insira as coordenadas de dois pontos para calcular a inclinação.",
+      "calculatorResetEnterValuesTo": "Calculadora redefinida. Insira valores para calcular a inclinação.",
+      "y2x1": "y = 2x + 1",
+      "y3x1": "y = 3x + 1",
+      "desmosSlopeCalculatorCalculatorSlope": "Calculadora de inclinação Desmos - CalculatorSlope",
+      "copiedToClipboard": "Copiado para a área de transferência.",
+      "copyFailedSelectTheResults": "Falha ao copiar — selecione os resultados manualmente.",
+      "graphRunLabel": "Execute: {run}",
+      "graphRiseLabel": "Elevação: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphPointAriaDraggable": "Aponte {point} para ({x}, {y}). Use as setas para movê-lo.",
+      "graphPointAriaStatic": "Aponte {point} em ({x}, {y})",
+      "graphPointValueText": "({x}, {y})",
+      "graphPointLabel": "{point} ({x}, {y})",
+      "graphDualPointAriaDraggable": "Aponte para ({x}, {y}). Use as setas para movê-lo.",
+      "graphDualPointAriaStatic": "Aponte para ({x}, {y})",
+      "graphDualPointValueText": "({x}, {y})",
+      "graphDualPointLabel": "P ({x}, {y})"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-desmos-slope",
+      "h2": "O que é o método de inclinação Desmos?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/desmos-slope-calculator-diagram.svg",
+          "alt": "Diagrama da calculadora de inclinação Desmos: inclinação 2 de dois pontos, lido na equação",
+          "caption": "Calculadora de inclinação Desmos - inclinação 2 de dois pontos, lida na equação",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Desmos é uma calculadora gráfica online gratuita. Para encontrar uma inclinação em Desmos, você digita o que sabe na lista de expressões – uma equação, dois pontos ou uma tabela de dados – e Desmos desenha. A inclinação é então lida no gráfico ou na própria equação: em y = mx + b, a inclinação é m, o coeficiente de x."
+        },
+        {
+          "type": "p",
+          "text": "Os três métodos nesta página refletem esse fluxo de trabalho. Dois Pontos plota os pontos e desenha a linha através deles. Equação pega uma equação linear e lê a inclinação dela. Paralela &amp; Perpendicular encontra uma nova linha através de um ponto com a relação de inclinação correta para uma determinada linha. Em cada caso, o gráfico e os números vêm do mesmo cálculo, portanto sempre concordam."
+        }
+      ]
+    },
+    {
+      "id": "slope-formula",
+      "h2": "Principais conceitos de inclinação em álgebra",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Formulário de interceptação de inclinação"
+        },
+        {
+          "type": "formula",
+          "tex": "y = mx + b"
+        },
+        {
+          "type": "p",
+          "text": "m = inclinação, b = interceptação y."
+        },
+        {
+          "type": "h3",
+          "text": "Formulário Ponto-Inclinação"
+        },
+        {
+          "type": "formula",
+          "tex": "y - y_1 = m(x - x_1)"
+        },
+        {
+          "type": "p",
+          "text": "Dada a inclinação m através do ponto (x₁, y₁)."
+        },
+        {
+          "type": "h3",
+          "text": "Fórmula de Inclinação"
+        },
+        {
+          "type": "formula",
+          "tex": "m = \\frac{y_2 - y_1}{x_2 - x_1}"
+        },
+        {
+          "type": "p",
+          "text": "Elevação sobre o percurso entre dois pontos."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Símbolo",
+            "Significado"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Inclinação da reta"
+            ],
+            [
+              "<em>b</em>",
+              "Interceptação Y - onde a linha cruza o eixo y"
+            ],
+            [
+              "<em>x&#8321;, y&#8321;</em>",
+              "Coordenadas de um ponto conhecido na linha"
+            ],
+            [
+              "<em>x&#8322;, y&#8322;</em>",
+              "Coordenadas de um segundo ponto na linha"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "h2": "Como usar a calculadora de inclinação Desmos",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "De uma equação"
+        },
+        {
+          "type": "p",
+          "text": "Em Desmos, digite a equação na lista de expressões — por exemplo, y = 2x + 3. A linha aparece no gráfico e a inclinação é o coeficiente de x: 2. Se a equação estiver em outra forma, como 2x + 3y = 6, reorganize-a primeiro para a forma de interceptação de inclinação ou deixe o modo Equação nesta página fazer isso."
+        },
+        {
+          "type": "h3",
+          "text": "De dois pontos"
+        },
+        {
+          "type": "p",
+          "text": "Trace os dois pontos e digite a fórmula de inclinação (y₂ − y₁) / (x₂ − x₁) com as coordenadas substituídas ou desenhe a linha através dos pontos e leia sua equação. Arrastar os pontos no gráfico desta página faz a mesma coisa: a inclinação é atualizada à medida que os pontos se movem."
+        },
+        {
+          "type": "h3",
+          "text": "De uma tabela (regressão)"
+        },
+        {
+          "type": "p",
+          "text": "Insira os dados como uma tabela e digite y₁ ~ mx₁ + b. Desmos se ajusta à linha de mínimos quadrados e relata a inclinação m e a interceptação b de melhor ajuste. Esse é o mesmo cálculo da Calculadora de regressão linear <a href=\"/linear-regression-calculator/\"></a> neste site."
+        },
+        {
+          "type": "h3",
+          "text": "Linhas paralelas e perpendiculares"
+        },
+        {
+          "type": "p",
+          "text": "Uma linha paralela a uma determinada linha tem a mesma inclinação. Uma linha perpendicular a ela tem inclinação recíproca negativa, então m₁ × m₂ = −1. Em Desmos, digite a nova equação através do seu ponto; nesta página, o modo Parallel &amp; Perpendicular encontra para você e marca o ângulo reto no gráfico."
+        },
+        {
+          "type": "p",
+          "text": "Para experimentar essas etapas na ferramenta real, abra a calculadora gráfica <a href=\"https://www.desmos.com/calculator\" target=\"_blank\" rel=\"noopener\">Desmos</a>."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Exemplos de calculadora de inclinação Desmos",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cada exemplo abaixo mostra o cálculo completo. Selecione &ldquo;Tente este exemplo&rdquo; para carregá-lo na calculadora acima."
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"example-list\">\n<article class=\"example-card\">\n<h3>Exemplo 1 — Dois pontos</h3>\n<p class=\"example-given\">\nDado: (1, 2) e (4, 8).\n</p>\n<ol>\n<li>\nInclinação: m = (8 − 2) / (4 − 1) = 6 / 3 = 2.\n</li>\n<li>\nInterceptação: b = 2 − 2 × 1 = 0, então a linha é y = 2x.\n</li>\n<li>\nEm Desmos, digitar y = 2x desenha a mesma linha e\no coeficiente de x é 2.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nResposta: inclinação 2, linha y = 2x.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-desmos\ndata-mode=\"two-points\"\ndata-x1=\"1\"\ndata-y1=\"2\"\ndata-x2=\"4\"\ndata-y2=\"8\"\n>\nExperimente este exemplo\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Exemplo 2 — De uma equação</h3>\n<p class=\"example-given\">\nDado: 2x + 4y = 12.\n</p>\n<ol>\n<li>\nReorganize para a forma de interceptação de inclinação: 4y = −2x + 12,\nentão y = −(1/2)x + 3.\n</li>\n<li>\nO coeficiente de x é −1/2.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nResposta: inclinação −1/2, interceptação y 3, linha y = −(1/2)x + 3.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-desmos\ndata-mode=\"equation\"\ndata-equation=\"2x + 4y = 12\"\n>\nExperimente este exemplo\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Exemplo 3 — Linhas paralelas e perpendiculares</h3>\n<p class=\"example-given\">\nDado: encontre linhas paralelas e perpendiculares a y = 3x + 1\nque passam (2, 5).\n</p>\n<ol>\n<li>\nDada a inclinação m = 3.\n</li>\n<li>\nInclinação paralela = 3 (mesma inclinação). Paralelo: y − 5 =\n3(x − 2), então y = 3x − 1.\n</li>\n<li>\nInclinação perpendicular = −1/3 (recíproco negativo).\nPerpendicular: y − 5 = −(1/3)(x − 2), então\ny = −(1/3)x + 17/3.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nResposta: reta paralela y = 3x − 1; linha perpendicular\ny = −(1/3)x + 17/3.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-desmos\ndata-mode=\"parallel-perp\"\ndata-equation=\"y = 3x + 1\"\ndata-px=\"2\"\ndata-py=\"5\"\ndata-kind=\"parallel\"\n>\nExperimente este exemplo\n</button>\n</article>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Casos especiais e limitações",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Linhas verticais.** Uma linha vertical, x = 4, não pode ser escrita como y = mx + b, portanto não há coeficiente de x para ler. Sua inclinação é indefinida."
+        },
+        {
+          "type": "p",
+          "text": "**Linhas horizontais.** Uma linha horizontal, y = 5, tem uma inclinação de 0. Em Desmos aparece como uma linha plana e sua equação não tem termo x."
+        },
+        {
+          "type": "p",
+          "text": "**Pontos idênticos.** Dois pontos idênticos não determinam uma linha única, portanto não há inclinação para calcular — em Desmos ou em qualquer outro lugar."
+        },
+        {
+          "type": "p",
+          "text": "**Perpendicular a uma linha horizontal ou vertical.** A regra recíproca negativa aplica-se apenas a declives finitos e diferentes de zero. Perpendicular a uma linha horizontal é vertical e perpendicular a uma linha vertical é horizontal."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Calculadoras relacionadas",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Calculadora de inclinação",
+              "href": "/",
+              "description": "encontre a inclinação exata entre dois pontos, a partir de uma equação ou de elevação e percurso."
+            },
+            {
+              "name": "Calculadora de inclinação a partir de tabela e gráfico",
+              "href": "/table-slope-calculator/",
+              "description": "encontre a inclinação em uma tabela de valores, verifique se os pontos são colineares e leia as inclinações do intervalo."
+            },
+            {
+              "name": "Calculadora de inclinação QGIS",
+              "href": "/qgis-slope-calculator/",
+              "description": "calcule a inclinação do terreno a partir de dados de elevação, como faz o QGIS."
+            },
+            {
+              "name": "Todas as calculadoras de inclinação",
+              "href": "/calculators/",
+              "description": "navegue em todas as ferramentas deste site."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Perguntas frequentes",
+    "items": [
+      {
+        "question": "Como você encontra a inclinação no Desmos?",
+        "answer": "Em Desmos, insira sua equação (como y = 2x + 3) na lista de expressões. O coeficiente de x é a inclinação. Para dois pontos, digite a fórmula de inclinação (y₂ − y₁) / (x₂ − x₁). Você também pode usar a regressão Desmos: insira uma tabela de dados e digite y₁ ~ mx₁ + b para obter a inclinação de melhor ajuste automaticamente."
+      },
+      {
+        "question": "O que é uma inclinação negativa?",
+        "answer": "Uma inclinação negativa significa que a linha desce da esquerda para a direita. À medida que x aumenta, y diminui. Por exemplo, y = −2x + 5 tem uma inclinação de −2, o que significa que y cai em 2 para cada elevação de unidade 1 em x. Graficamente, as inclinações negativas inclinam-se do canto superior esquerdo para o canto inferior direito."
+      },
+      {
+        "question": "O que é uma inclinação indefinida?",
+        "answer": "Uma linha vertical tem uma inclinação indefinida porque o percurso (x₂ − x₁) é zero, causando divisão por zero. A equação de uma reta vertical é x = constante (por exemplo, x = 3). Todos os pontos da reta têm o mesmo valor de x. Em contraste, uma linha horizontal tem uma inclinação exatamente 0 (y = constante)."
+      },
+      {
+        "question": "Por que a inclinação perpendicular é a recíproca negativa?",
+        "answer": "Duas retas são perpendiculares (elas se encontram em 90°) quando o produto de suas inclinações é igual a −1: m₁ × m₂ = −1. Isso significa m₂ = −1/m₁ (inverta a fração e mude o sinal). Por exemplo, se uma linha tiver inclinação 3 (= 3/1), a inclinação perpendicular será −1/3. Essa relação vem da geometria dos ângulos retos no plano coordenado."
+      },
+      {
+        "question": "Esta calculadora é afiliada ao Desmos?",
+        "answer": "Esta página não é afiliada ao Desmos e não executa a calculadora gráfica Desmos. Ele ensina o mesmo método — digitar uma equação ou dois pontos e ler a inclinação — e realiza os cálculos aqui, com um gráfico arrastável, para você conferir o resultado sem sair da página."
+      },
+      {
+        "question": "Como faço para representar graficamente uma linha a partir de sua inclinação e interceptação em y em Desmos?",
+        "answer": "Digite a equação na forma de interceptação de inclinação, y = mx + b, na lista de expressões. Por exemplo, y = 2x + 1 desenha uma linha com inclinação 2 que cruza o eixo y em 1. Você também pode digitar um ponto como (2, 5) e uma linha através dele ou usar um controle deslizante para m e b para observar o movimento da linha conforme os valores mudam."
+      },
+      {
+        "question": "Qual é a sintaxe de regressão Desmos para uma inclinação de melhor ajuste?",
+        "answer": "Insira seus dados como uma tabela e digite y₁ ~ mx₁ + b na lista de expressões. Desmos se ajusta à linha de mínimos quadrados e informa a inclinação m e a interceptação b. É o mesmo cálculo de mínimos quadrados da calculadora de regressão linear neste site."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Como usar a calculadora de inclinação Desmos",
+    "steps": [
+      {
+        "name": "De uma equação",
+        "text": "Em Desmos, digite a equação na lista de expressões — por exemplo, y = 2x + 3. A linha aparece no gráfico e a inclinação é o coeficiente de x: 2. Se a equação estiver em outra forma, como 2x + 3y = 6, reorganize-a primeiro para a forma de interceptação de inclinação ou deixe o modo Equação nesta página fazer isso."
+      },
+      {
+        "name": "De dois pontos",
+        "text": "Trace os dois pontos e digite a fórmula de inclinação (y₂ − y₁) / (x₂ − x₁) com as coordenadas substituídas ou desenhe a linha através dos pontos e leia sua equação. Arrastar os pontos no gráfico desta página faz a mesma coisa: a inclinação é atualizada à medida que os pontos se movem."
+      },
+      {
+        "name": "De uma tabela (regressão)",
+        "text": "Insira os dados como uma tabela e digite y₁ ~ mx₁ + b. Desmos se ajusta à linha de mínimos quadrados e relata a inclinação m e a interceptação b de melhor ajuste. Esse é o mesmo cálculo da Calculadora de Regressão Linear neste site."
+      },
+      {
+        "name": "Linhas paralelas e perpendiculares",
+        "text": "Uma linha paralela a uma determinada linha tem a mesma inclinação. Uma linha perpendicular a ela tem inclinação recíproca negativa, então m₁ × m₂ = −1. Em Desmos, digite a nova equação através do seu ponto; nesta página, o modo Paralelo e Perpendicular encontra para você e marca o ângulo reto no gráfico."
+      }
+    ]
+  },
+  "tryIt": "Teste este exemplo",
+  "breadcrumbs": [
+    {
+      "label": "Início",
+      "href": "/"
+    },
+    {
+      "label": "Calculadora de inclinação Desmos"
+    }
+  ],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nO conteúdo matemático desta página segue o CalculatorSlope\n<a href=\"/editorial-policy/\">padrões editoriais</a>: as fórmulas são\nverificados, exemplos são trabalhados na própria calculadora e\ncasos especiais são declarados claramente."
+}

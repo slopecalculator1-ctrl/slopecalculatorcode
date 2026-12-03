@@ -1,0 +1,386 @@
+{
+  "backToTop": "العودة إلى الأعلى",
+  "breadcrumbHome": "الرئيسية",
+  "breadcrumbLabel": "مسار التنقل",
+  "footer": {
+    "allCalculators": "كل الآلات الحاسبة",
+    "browse": "تصفح",
+    "calculators": "الآلات الحاسبة",
+    "company": "الشركة",
+    "contact": "اتصل بنا",
+    "copyright": "© {year} CalculatorSlope. جميع الحقوق محفوظة.",
+    "description": "آلات حاسبة مجانية للميل بكسور دقيقة وحلول خطوة بخطوة ورسوم تفاعلية.",
+    "legal": "قانوني"
+  },
+  "footerCalculators": [
+    {
+      "group": "الرياضيات الأساسية",
+      "links": [
+        {
+          "href": "/",
+          "label": "حاسبة الميل"
+        },
+        {
+          "href": "/slope-intercept-form-calculator/",
+          "label": "حاسبة صيغة الميل والتقاطع"
+        },
+        {
+          "href": "/point-slope-form-calculator/",
+          "label": "حاسبة صيغة نقطة الميل"
+        },
+        {
+          "href": "/line-equation-calculator/",
+          "label": "حاسبة معادلة الخط"
+        },
+        {
+          "href": "/parallel-perpendicular-line-calculator/",
+          "label": "حاسبة الخط الموازي والمتعامد"
+        },
+        {
+          "href": "/table-slope-calculator/",
+          "label": "حاسبة الميل من الجدول"
+        },
+        {
+          "href": "/rise-over-run-calculator/",
+          "label": "حاسبة الارتفاع على المسافة الأفقية"
+        },
+        {
+          "href": "/average-rate-change-calculator/",
+          "label": "حاسبة معدل التغير"
+        }
+      ]
+    },
+    {
+      "group": "التحويلات",
+      "links": [
+        {
+          "href": "/slope-percentage-calculator/",
+          "label": "حاسبة النسبة المئوية للميل"
+        },
+        {
+          "href": "/slope-to-degrees-calculator/",
+          "label": "حاسبة الميل إلى الدرجات"
+        },
+        {
+          "href": "/slope-ratio-calculator/",
+          "label": "حاسبة نسبة الميل"
+        },
+        {
+          "href": "/slope-conversion-calculator/",
+          "label": "حاسبة تحويل الميل"
+        },
+        {
+          "href": "/slope-grade-calculator/",
+          "label": "حاسبة درجة الميل"
+        }
+      ]
+    },
+    {
+      "group": "البناء والتشييد",
+      "links": [
+        {
+          "href": "/roof-pitch-calculator/",
+          "label": "حاسبة ميل السقف"
+        },
+        {
+          "href": "/ramp-slope-calculator/",
+          "label": "حاسبة ميل المنحدر"
+        },
+        {
+          "href": "/road-slope-calculator/",
+          "label": "حاسبة ميل الطريق"
+        },
+        {
+          "href": "/drainage-slope-calculator/",
+          "label": "حاسبة ميل التصريف"
+        },
+        {
+          "href": "/pipe-slope-calculator/",
+          "label": "حاسبة ميل الأنبوب"
+        },
+        {
+          "href": "/landscape-slope-calculator/",
+          "label": "حاسبة ميل المناظر الطبيعية"
+        }
+      ]
+    },
+    {
+      "group": "إمكانية الوصول",
+      "links": [
+        {
+          "href": "/ada-ramp-calculator/",
+          "label": "حاسبة منحدر ADA"
+        }
+      ]
+    },
+    {
+      "group": "القياس والوحدات",
+      "links": [
+        {
+          "href": "/height-distance-slope-calculator/",
+          "label": "حاسبة ميل الارتفاع والمسافة"
+        },
+        {
+          "href": "/feet-inches-slope-calculator/",
+          "label": "حاسبة ميل القدم والبوصة"
+        },
+        {
+          "href": "/metric-slope-calculator/",
+          "label": "حاسبة الميل المتري"
+        }
+      ]
+    },
+    {
+      "group": "البيانات والمتخصصة",
+      "links": [
+        {
+          "href": "/linear-regression-calculator/",
+          "label": "حاسبة الانحدار الخطي"
+        },
+        {
+          "href": "/numpy-slope-calculator/",
+          "label": "حاسبة ميل NumPy"
+        },
+        {
+          "href": "/qgis-slope-calculator/",
+          "label": "حاسبة ميل QGIS"
+        },
+        {
+          "href": "/desmos-slope-calculator/",
+          "label": "حاسبة ميل Desmos"
+        },
+        {
+          "href": "/golf-slope-calculator/",
+          "label": "حاسبة ميل الجولف"
+        }
+      ]
+    }
+  ],
+  "footerCompany": [
+    {
+      "href": "/about/",
+      "label": "من نحن"
+    },
+    {
+      "href": "/editorial-policy/",
+      "label": "السياسة التحريرية"
+    },
+    {
+      "href": "/contact/",
+      "label": "اتصل بنا"
+    }
+  ],
+  "footerLegal": [
+    {
+      "href": "/privacy-policy/",
+      "label": "سياسة الخصوصية"
+    },
+    {
+      "href": "/terms-of-use/",
+      "label": "شروط الاستخدام"
+    }
+  ],
+  "languageLabel": "اللغة",
+  "mainNavLabel": "التنقل الرئيسي",
+  "nav": {
+    "about": "من نحن",
+    "calculators": "الآلات الحاسبة",
+    "contact": "اتصل بنا",
+    "home": "الرئيسية",
+    "menu": "القائمة"
+  },
+  "navGroups": [
+    {
+      "group": "الرياضيات الأساسية",
+      "links": [
+        {
+          "href": "/",
+          "label": "حاسبة الميل"
+        },
+        {
+          "href": "/",
+          "label": "حاسبة ميل النقطتين"
+        },
+        {
+          "href": "/",
+          "label": "حاسبة الميل من الإحداثيات"
+        },
+        {
+          "href": "/",
+          "label": "حاسبة الميل مع الرسم"
+        },
+        {
+          "href": "/",
+          "label": "حاسبة الميل الخطي"
+        },
+        {
+          "href": "/",
+          "label": "حاسبة ميل الهندسة"
+        },
+        {
+          "href": "/#types-of-slope",
+          "label": "حاسبة الميل السالب"
+        },
+        {
+          "href": "/slope-intercept-form-calculator/",
+          "label": "حاسبة صيغة الميل والتقاطع"
+        },
+        {
+          "href": "/point-slope-form-calculator/",
+          "label": "حاسبة صيغة نقطة الميل"
+        },
+        {
+          "href": "/line-equation-calculator/",
+          "label": "حاسبة معادلة الخط"
+        },
+        {
+          "href": "/parallel-perpendicular-line-calculator/",
+          "label": "حاسبة الخط الموازي والمتعامد"
+        },
+        {
+          "href": "/table-slope-calculator/",
+          "label": "حاسبة الميل من الجدول"
+        },
+        {
+          "href": "/rise-over-run-calculator/",
+          "label": "حاسبة الارتفاع على المسافة الأفقية"
+        },
+        {
+          "href": "/average-rate-change-calculator/",
+          "label": "حاسبة معدل التغير"
+        }
+      ]
+    },
+    {
+      "group": "التحويلات",
+      "links": [
+        {
+          "href": "/slope-percentage-calculator/",
+          "label": "حاسبة النسبة المئوية للميل"
+        },
+        {
+          "href": "/slope-to-degrees-calculator/",
+          "label": "حاسبة الميل إلى الدرجات"
+        },
+        {
+          "href": "/slope-ratio-calculator/",
+          "label": "حاسبة نسبة الميل"
+        },
+        {
+          "href": "/slope-conversion-calculator/",
+          "label": "حاسبة تحويل الميل"
+        },
+        {
+          "href": "/slope-grade-calculator/",
+          "label": "حاسبة درجة الميل"
+        },
+        {
+          "href": "/slope-percentage-calculator/",
+          "label": "حاسبة الميل الهندسي"
+        },
+        {
+          "href": "/slope-percentage-calculator/",
+          "label": "حاسبة ميل البناء"
+        }
+      ]
+    },
+    {
+      "group": "البناء والتشييد",
+      "links": [
+        {
+          "href": "/roof-pitch-calculator/",
+          "label": "حاسبة ميل السقف"
+        },
+        {
+          "href": "/ramp-slope-calculator/",
+          "label": "حاسبة ميل المنحدر"
+        },
+        {
+          "href": "/road-slope-calculator/",
+          "label": "حاسبة ميل الطريق"
+        },
+        {
+          "href": "/drainage-slope-calculator/",
+          "label": "حاسبة ميل التصريف"
+        },
+        {
+          "href": "/pipe-slope-calculator/",
+          "label": "حاسبة ميل الأنبوب"
+        },
+        {
+          "href": "/landscape-slope-calculator/",
+          "label": "حاسبة ميل المناظر الطبيعية"
+        }
+      ]
+    },
+    {
+      "group": "إمكانية الوصول",
+      "links": [
+        {
+          "href": "/ada-ramp-calculator/",
+          "label": "حاسبة منحدر ADA"
+        }
+      ]
+    },
+    {
+      "group": "القياس والوحدات",
+      "links": [
+        {
+          "href": "/height-distance-slope-calculator/",
+          "label": "حاسبة ميل الارتفاع والمسافة"
+        },
+        {
+          "href": "/feet-inches-slope-calculator/",
+          "label": "حاسبة ميل القدم والبوصة"
+        },
+        {
+          "href": "/metric-slope-calculator/",
+          "label": "حاسبة الميل المتري"
+        }
+      ]
+    },
+    {
+      "group": "البيانات والمتخصصة",
+      "links": [
+        {
+          "href": "/linear-regression-calculator/",
+          "label": "حاسبة الانحدار الخطي"
+        },
+        {
+          "href": "/numpy-slope-calculator/",
+          "label": "حاسبة ميل NumPy"
+        },
+        {
+          "href": "/qgis-slope-calculator/",
+          "label": "حاسبة ميل QGIS"
+        },
+        {
+          "href": "/desmos-slope-calculator/",
+          "label": "حاسبة ميل Desmos"
+        },
+        {
+          "href": "/golf-slope-calculator/",
+          "label": "حاسبة ميل الجولف"
+        }
+      ]
+    },
+    {
+      "group": "تصفح",
+      "links": [
+        {
+          "href": "/calculators/",
+          "label": "كل الآلات الحاسبة"
+        }
+      ]
+    }
+  ],
+  "search": {
+    "clearLabel": "مسح البحث",
+    "countTemplate": "عرض {shown} من {total} آلة حاسبة",
+    "label": "ابحث في الآلات الحاسبة",
+    "noResultsTemplate": "لا توجد آلات حاسبة تطابق «{query}». جرّب بحثًا آخر.",
+    "placeholder": "ابحث في الآلات الحاسبة…"
+  },
+  "skipLink": "تخطَّ إلى المحتوى الرئيسي",
+  "useButtonTemplate": "استخدم {name}"
+}

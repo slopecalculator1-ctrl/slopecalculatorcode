@@ -1,0 +1,270 @@
+---
+/**
+ * GolfSlopeCalculator.astro — golf slope calculator shell.
+ * Static HTML rendered by Astro; interactivity is wired by
+ * src/lib/calculators/golfSlopeCalculator.ts (single shared state, math
+ * engine as the source of truth). Initial values are the worked example
+ * score 85, course rating 72.0, slope rating 130 — calculated on load.
+ * Golf's "slope rating" is a difficulty rating (55–155), not the
+ * geometric slope of a line.
+ *
+ * i18n: all static labels/buttons/hints come from the `strings` prop
+ * (defaults to EN_STRINGS). The prop is serialised into a
+ * <script type="application/json"> block and read by the module script,
+ * which passes it to initGolfSlopeCalculator() — so the
+ * client-side strings match the server-rendered ones. (Do NOT use
+ * define:vars here: Astro inlines those scripts verbatim inside an
+ * IIFE, which breaks the `import` and leaves the calculator dead.)
+ * Initial result text is rendered from the same templates with the
+ * worked-example values, so the first paint is localised too — not
+ * English behind a JS run.
+ */
+import { EN_STRINGS, fillTemplate, type GolfStrings } from '../../lib/calculators/golfSlopeCalculator.js';
+import { EN_ERRORS, type SharedErrors } from '../../i18n/errors.js';
+
+export interface Props {
+	strings?: GolfStrings;
+	errors?: SharedErrors;
+}
+
+const { strings = EN_STRINGS, errors = EN_ERRORS } = Astro.props;
+const ui = (key: string): string => strings.ui[key] ?? EN_STRINGS.ui[key] ?? key;
+const tpl = (key: string, vars: Record<string, string> = {}): string =>
+	fillTemplate(strings.templates[key] ?? EN_STRINGS.templates[key] ?? key, vars);
+
+// Initial (worked-example) result text, rendered from the templates.
+const initialSub = tpl('unroundedValueFromAScore', { p0: '11.3', p1: '85', p2: '72', p3: '130' });
+const initialNote = tpl('lowerIsBetterADifferential');
+const initialGraphDesc = tpl('slopeRatingScaleFrom55', { p0: '130', p1: ui('graphGaugeAboveAverage') });
+---
+
+<section class="calc-section" id="golf-slope-calculator" aria-labelledby="calculator-heading">
+	<h2 id="calculator-heading" class="visually-hidden">{ui('calculatorHeading')}</h2>
+
+	<div
+		class="mode-tabs"
+		role="tablist"
+		aria-label={ui('modeLabel')}
+		id="mode-tabs"
+	>
+		<button
+			type="button"
+			role="tab"
+			id="tab-differential"
+			aria-selected="true"
+			aria-controls="panel-differential"
+			data-mode-tab="differential"
+		>
+			{ui('modeDifferential')}
+		</button>
+		<button
+			type="button"
+			role="tab"
+			id="tab-course-handicap"
+			aria-selected="false"
+			aria-controls="panel-course-handicap"
+			data-mode-tab="course-handicap"
+			tabindex="-1"
+		>
+			{ui('modeCourseHandicap')}
+		</button>
+	</div>
+
+	<div class="calc-workspace">
+		<div class="calc-card" id="input-panel">
+			<div data-mode-panel="differential" id="panel-differential">
+				<p class="field-hint">
+					{ui('hintDifferential')}
+				</p>
+				<div class="coord-grid">
+					<div class="field">
+						<label for="score-input">{ui('scoreLabel')}</label>
+						<input
+							id="score-input"
+							name="score"
+							inputmode="decimal"
+							autocomplete="off"
+							value="85"
+							aria-describedby="input-format-hint"
+						/>
+					</div>
+					<div class="field">
+						<label for="rating-input">{ui('ratingLabel')}</label>
+						<input
+							id="rating-input"
+							name="rating"
+							inputmode="decimal"
+							autocomplete="off"
+							value="72.0"
+							aria-describedby="input-format-hint"
+						/>
+					</div>
+					<div class="field">
+						<label for="slope-input">{ui('slopeLabel')}</label>
+						<input
+							id="slope-input"
+							name="slope"
+							inputmode="decimal"
+							autocomplete="off"
+							value="130"
+							aria-describedby="input-format-hint"
+						/>
+					</div>
+				</div>
+				<p class="field-hint" id="input-format-hint">
+					{ui('inputHint')}
+				</p>
+			</div>
+
+			<div data-mode-panel="course-handicap" id="panel-course-handicap" hidden>
+				<p class="field-hint">
+					{ui('hintCourseHandicap')}
+				</p>
+				<div class="coord-grid">
+					<div class="field">
+						<label for="hi-input">{ui('handicapIndexLabel')}</label>
+						<input
+							id="hi-input"
+							name="hi"
+							inputmode="decimal"
+							autocomplete="off"
+							value="18.2"
+							aria-describedby="input-format-hint"
+						/>
+					</div>
+					<div class="field">
+						<label for="ch-slope-input">{ui('slopeLabel')}</label>
+						<input
+							id="ch-slope-input"
+							name="ch-slope"
+							inputmode="decimal"
+							autocomplete="off"
+							value="130"
+							aria-describedby="input-format-hint"
+						/>
+					</div>
+					<div class="field">
+						<label for="ch-rating-input">{ui('ratingLabel')}</label>
+						<input
+							id="ch-rating-input"
+							name="ch-rating"
+							inputmode="decimal"
+							autocomplete="off"
+							value="72.0"
+							aria-describedby="input-format-hint"
+						/>
+					</div>
+					<div class="field">
+						<label for="par-input">{ui('parLabel')}</label>
+						<input
+							id="par-input"
+							name="par"
+							inputmode="decimal"
+							autocomplete="off"
+							value="72"
+							aria-describedby="input-format-hint"
+						/>
+					</div>
+				</div>
+			</div>
+
+			<div class="calc-actions">
+				<button type="button" class="btn btn-primary" id="calculate-btn">
+					{ui('calculateButton')}
+				</button>
+				<button type="button" class="btn btn-secondary" id="reset-btn">
+					{ui('resetButton')}
+				</button>
+				<button type="button" class="btn btn-ghost" id="try-example-btn">
+					{ui('tryExampleButton')}
+				</button>
+			</div>
+
+			<div
+				id="calc-error"
+				class="validation-message"
+				role="alert"
+				hidden
+			></div>
+			<p id="result-status" class="visually-hidden" aria-live="polite"></p>
+		</div>
+
+		<div class="calc-card" id="results-panel" aria-labelledby="results-heading">
+			<h3 id="results-heading" class="visually-hidden">{ui('resultsHeading')}</h3>
+			<div id="result-empty" class="result-empty" hidden>
+				{ui('resultEmptyInitial')}
+			</div>
+			<div id="result-content">
+				<p class="result-label">{ui('resultLabel')}</p>
+				<p class="result-primary" id="primary-result">11.3</p>
+				<p class="text-small text-muted" id="primary-sub">
+					{initialSub}
+				</p>
+				<p class="result-note" id="primary-note">
+					{initialNote}
+				</p>
+				<div class="calc-actions">
+					<button type="button" class="btn btn-secondary" id="copy-btn">
+						{ui('copyButton')}
+					</button>
+					<span
+						id="copy-feedback"
+						class="text-small text-muted"
+						role="status"
+						aria-live="polite"
+					></span>
+				</div>
+			</div>
+
+			<details id="graph-details" open>
+				<summary>{ui('graphGaugeTitle')}</summary>
+				<div class="graph-wrap">
+					<div id="graph-container"></div>
+				</div>
+				<p class="graph-desc" id="graph-desc">
+					{initialGraphDesc}
+				</p>
+			</details>
+
+			<details id="details-details" open>
+				<summary>{ui('detailsSummary')}</summary>
+				<dl class="result-grid" id="result-grid"></dl>
+			</details>
+		</div>
+	</div>
+
+	<section aria-labelledby="steps-heading" class="calc-card" id="steps-section">
+		<h2 id="steps-heading" class="visually-hidden">{ui('stepsHeading')}</h2>
+		<div id="steps-empty" class="result-empty" hidden>
+			{ui('stepsEmpty')}
+		</div>
+		<ol class="steps" id="steps-list"></ol>
+	</section>
+</section>
+
+<!-- Calculator strings for the client script (same object as the `strings`
+	prop). Read by the module script below. NOT define:vars: Astro inlines
+	define:vars scripts verbatim inside an IIFE, so the `import` inside
+	one is a syntax error and the calculator never initialises. A plain
+	module script is bundled normally and its import is rewritten to the
+	/_astro/ asset. -->
+<script type="application/json" id="golf-slope-strings" set:html={JSON.stringify(strings)} />
+<script type="application/json" id="golf-slope-errors" set:html={JSON.stringify(errors)} />
+
+<script>
+	import { initGolfSlopeCalculator } from '../../lib/calculators/golfSlopeCalculator.js';
+
+	const stringsEl = document.getElementById('golf-slope-strings');
+	const strings = stringsEl?.textContent
+		? JSON.parse(stringsEl.textContent)
+		: undefined;
+	const errorsEl = document.getElementById('golf-slope-errors');
+	const errors = errorsEl?.textContent
+		? JSON.parse(errorsEl.textContent)
+		: undefined;
+	initGolfSlopeCalculator(
+		document.getElementById('golf-slope-calculator'),
+		strings,
+		errors,
+	);
+</script>

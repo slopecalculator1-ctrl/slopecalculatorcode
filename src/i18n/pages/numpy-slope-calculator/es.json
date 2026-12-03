@@ -1,0 +1,391 @@
+{
+  "slug": "numpy-slope-calculator",
+  "title": "Calculadora de pendiente NumPy – Pendiente, intersección y R² con polyfit 2027",
+  "description": "Calcula la pendiente al estilo NumPy en 2027: el ajuste por mínimos cuadrados de np.polyfit(x, y, 1). Introduce puntos de datos, obtén la pendiente, la intersección y R², y copia código ejecutable.",
+  "h1": "Calculadora de pendiente NumPy",
+  "lead": "La **Calculadora de pendiente NumPy** calcula la pendiente en el sentido NumPy. Introduce sus puntos de datos y la calculadora se ajustará a la línea de mínimos cuadrados (exactamente lo que calcula <code>np.polyfit(x, y, 1)</code>) y le mostrará el código Python ejecutable para los mismos números.",
+  "calculator": {
+    "ui": {
+      "graphBestFitLabel": "Línea de mejor ajuste",
+      "graphEmptyText": "Introduce al menos dos puntos para dibujar el diagrama de dispersión.",
+      "calculatorHeading": "Calculadora de pendiente NumPy",
+      "modeLabel": "Modo de calculadora",
+      "modeData": "Puntos de datos",
+      "modeTwoPoints": "Dos puntos",
+      "pointsLabel": "Puntos de datos (x, y)",
+      "pointsHint": "Introduce un punto por línea como x, y, por ejemplo \"1, 1.9\". Se aceptan números, decimales y fracciones.",
+      "hintTwoPoints": "Introduce dos puntos para calcular la pendiente entre ellos. Con exactamente dos puntos, np.polyfit devuelve la línea exacta que los atraviesa.",
+      "pointALegend": "Punto A",
+      "pointBLegend": "Punto B",
+      "inputHint": "Introduce un número, un decimal o una fracción.",
+      "calculateButton": "Calcular pendiente",
+      "resetButton": "Restablecer",
+      "tryExampleButton": "Probar un ejemplo",
+      "codeTitle": "Código Python para estos números",
+      "copyCodeButton": "Copiar código",
+      "codeHint": "Ejecute este código en Python con NumPy instalado e imprimirá la misma pendiente e intersección que se muestran arriba.",
+      "resultsHeading": "Resultado",
+      "resultEmptyInitial": "Introduce puntos de datos para calcular la pendiente.",
+      "resultLabel": "Pendiente (np.polyfit)",
+      "copyButton": "Copiar resultado",
+      "graphSummary": "Gráfica",
+      "detailsSummary": "Resultados detallados",
+      "detailSlope": "Pendiente (exacta)",
+      "detailIntercept": "Intersección en Y (exacta)",
+      "detailEquation": "Línea ajustada",
+      "detailRSquared": "R²",
+      "detailCorrelation": "Correlación (r)",
+      "detailPointsUsed": "Puntos utilizados",
+      "stepsHeading": "Solución paso a paso",
+      "stepsEmpty": "Los pasos del cálculo aparecerán aquí después de calcular la pendiente."
+    },
+    "templates": {
+      "lineEnterEachPointAs": "Línea {p0}: introduce cada punto como x, y (por ejemplo \"1, 1.9\").",
+      "line": "Línea {p0}: {p1}",
+      "enterAtLeastTwoPoints": "Introduce al menos dos puntos, uno por línea.",
+      "step1ReadTheData": "Paso 1: leer los datos en dos matrices",
+      "thereArePointsInNumPy": "Hay puntos {p0}. En NumPy se convierten en x = {p1} e y = {p2}.",
+      "n": "N = {p0}",
+      "step2FitWithNp": "Paso 2: encajar con np.polyfit(x, y, 1)",
+      "mNΣxyΣxΣyNΣx²Σx": "m = (NΣxy − ΣxΣy) / (NΣx² − (Σx)²)",
+      "npPolyfitWithDegree1": "np.polyfit con grado 1 ajusta y = mx + b por mínimos cuadrados: elige la pendiente y la intersección que minimizan la suma de los residuos al cuadrado. La fórmula anterior es lo que calcula internamente.",
+      "slopeInterceptNpPolyfitX": "pendiente, intersección = np.polyfit(x, y, 1)",
+      "step3StateTheSlope": "Paso 3: Indique la pendiente y la intersección",
+      "theFittedSlopeIsAnd": "La pendiente ajustada es {p0} y la intersección es {p1}.",
+      "slopeIntercept": "Pendiente = {p0}, Intercepción = {p1}",
+      "step4CheckTheFit": "Paso 4: Comprueba el ajuste con R²",
+      "r²1SSresSStot": "R² = 1 − SSres / SStot",
+      "allYValuesAreEqual": "Todos los valores de y son iguales, por lo que no hay variación en y que la línea pueda explicar. R² no está definido aquí, no 0 o 1.",
+      "r²MeansAboutOfThe": "R² = {p0} significa que aproximadamente {p1}% de la variación en y se explica por la línea ajustada.",
+      "r²IsUndefinedAllY": "R² no está definido (todos los valores de y son iguales).",
+      "r²": "R² = {p0}",
+      "enterTwoDistinctPointsTo": "Introduce dos puntos distintos para determinar una única recta.",
+      "theSlopeIsUndefinedBecause": "La pendiente no está definida porque el cambio horizontal es cero.",
+      "step1ApplyTheSlope": "Paso 1: aplicar la fórmula de pendiente",
+      "mY₂Y₁X₂X₁": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "m": "m = ({p0} − {p1}) / ({p2} − {p3})",
+      "theRiseIsAndThe": "La subida es {p0} y el recorrido es {p1}.",
+      "m2": "m = {p0}",
+      "step2FindTheIntercept": "Paso 2: Encuentra la intersección",
+      "bY₁MX₁": "b = y₁ − m·x₁",
+      "b": "b = {p0} − {p1} × {p2}",
+      "theInterceptIsTheY": "La intersección es el valor de y donde la línea cruza el eje y.",
+      "b2": "b = {p0}",
+      "step3CompareWithNp": "Paso 3: comparar con np.polyfit",
+      "withExactlyTwoPointsNp": "Con exactamente dos puntos, np.polyfit(x, y, 1) devuelve la línea exacta que los pasa, por lo que da la misma pendiente e intersección. R² es 1 porque ambos puntos se encuentran exactamente sobre la recta.",
+      "r²1": "{p0}, R² = 1",
+      "scatterPlotWithBestFit": "Diagrama de dispersión con línea de mejor ajuste",
+      "scatterPlotOfTheData": "Diagrama de dispersión de los puntos de datos con la línea de mejor ajuste de mínimos cuadrados. Arrastra un punto para cambiarlo o use las teclas de flecha cuando un punto esté enfocado.",
+      "checkTheInputsAboveThe": "Comprueba las entradas anteriores: la pendiente aún no se puede calcular.",
+      "noScatterPlotIsShown": "Aún no se muestra ningún diagrama de dispersión. Introduce valores válidos para dibujar los puntos.",
+      "interceptTheFittedLineIs": "Intersección: {p0}: la línea ajustada es {p1}.",
+      "nearPerfectFitThePoints": "Ajuste casi perfecto: los puntos se encuentran casi exactamente en la línea ajustada, como informa np.polyfit.",
+      "moderateFitTheLineCaptures": "Ajuste moderado: la línea captura la tendencia, con dispersión a su alrededor.",
+      "weakFitAStraightLine": "Ajuste débil: una línea recta explica sólo una parte de la variación.",
+      "theFittedLineIsHorizontal": "La línea ajustada es horizontal porque cada valor de y es el mismo.",
+      "undefined": "No definida",
+      "scatterPlotOfPointsWith": "Diagrama de dispersión de puntos {p0} con la línea de mejor ajuste {p1}. ",
+      "r²IsUndefinedBecauseAll": "R² no está definido porque todos los valores de y son iguales.",
+      "r²2": "R² = {p0}.",
+      "slopeIs": "La pendiente es {p0}.",
+      "enterDataPointsToCalculate": "Introduce puntos de datos para calcular la pendiente.",
+      "calculatorResetEnterValuesTo": "Calculadora restablecida. Introduce valores para calcular la pendiente.",
+      "copiedToClipboard": "Copiado al portapapeles.",
+      "copyFailedSelectTheText": "Error al copiar: selecciona el texto manualmente.",
+      "numpySlopeCalculatorCalculatorSlope": "Calculadora de pendiente NumPy — CalculatorSlope",
+      "points": "Puntos: {p0}",
+      "slope": "Pendiente: {p0}",
+      "intercept": "Intercepción: {p0}",
+      "equation": "Ecuación: {p0}",
+      "r²UndefinedAllYValues": "R²: indefinido (todos los valores de y son iguales)",
+      "r²3": "R²: {p0}",
+      "methodLeastSquaresTheSame": "Método: mínimos cuadrados, igual que np.polyfit(x, y, 1).",
+      "graphPointAriaDraggable": "Apunte {n} a ({x}, {y}). Utiliza las teclas de flecha para moverlo.",
+      "graphPointAriaStatic": "Punto {n} en ({x}, {y})",
+      "graphPointValueText": "({x}, {y})",
+      "graphPointLabel": "P{n} ({x}, {y})"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-numpy-slope",
+      "h2": "¿Qué es una pendiente NumPy?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/numpy-slope-calculator-diagram.svg",
+          "alt": "Diagrama de la calculadora de pendiente NumPy: np.polyfit pendiente 2.01, R² = 0.9974",
+          "caption": "Calculadora de pendiente NumPy — np.polyfit pendiente 2.01, R² = 0.9974",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "En NumPy, la pendiente de un conjunto de datos suele ser la pendiente de la línea de mejor ajuste de mínimos cuadrados, devuelta por <code>np.polyfit(x, y, 1)</code>. El <code>1</code> es el grado del polinomio: una recta, y = mx + b. La función devuelve los dos coeficientes, primero la pendiente y luego la intersección. A diferencia de la pendiente exacta entre dos puntos, la pendiente Polyfit se ajusta mejor a todo el conjunto de datos: con tres o más puntos dispersos, ninguna línea pasa por todos ellos."
+        },
+        {
+          "type": "p",
+          "text": "Esta calculadora realiza la misma aritmética de mínimos cuadrados en su navegador, por lo que su pendiente, intersección y R² coinciden con lo que devuelve Polyfit para los mismos datos. El bloque de código Python en la página siempre usa los números actualmente en la calculadora y su salida impresa coincide con el resultado anterior; ejecútelo en Python para verificar."
+        }
+      ]
+    },
+    {
+      "id": "numpy-slope-formula",
+      "h2": "Fórmula de mínimos cuadrados (lo que calcula Polyfit)",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "<code>np.polyfit(x, y, 1)</code> minimiza la suma de residuos al cuadrado. La pendiente que devuelve es:"
+        },
+        {
+          "type": "formula",
+          "tex": "m = \\frac{N\\sum xy - \\sum x \\sum y}{N\\sum x^2 - (\\sum x)^2}"
+        },
+        {
+          "type": "formula",
+          "tex": "b = \\bar{y} - m\\bar{x}"
+        },
+        {
+          "type": "formula",
+          "tex": "R^2 = 1 - \\frac{SS_{res}}{SS_{tot}}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Símbolo",
+            "Significado"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Pendiente devuelta por np.polyfit(x, y, 1) como primer coeficiente"
+            ],
+            [
+              "<em>b</em>",
+              "Intercepción devuelta por np.polyfit(x, y, 1) como segundo coeficiente"
+            ],
+            [
+              "<em>N</em>",
+              "Número de puntos de datos"
+            ],
+            [
+              "<em>x&#772;, &#375;</em>",
+              "Media de los valores de x y media de los valores de y"
+            ],
+            [
+              "<em>R&sup2;</em>",
+              "Coeficiente de determinación, de 0 a 1 (indefinido cuando todos los valores de y son iguales)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "numpy-methods",
+      "h2": "Métodos NumPy para pendiente",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "NumPy y SciPy ofrecen varias formas de obtener una pendiente y responden diferentes preguntas:"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Método",
+            "Función",
+            "Lo mejor para"
+          ],
+          "rows": [
+            [
+              "np.polyfit",
+              "<code>polyfit(x, y, 1)</code>",
+              "Una única pendiente de mejor ajuste; devuelve [pendiente, intersección]"
+            ],
+            [
+              "np.gradiente",
+              "<code>gradient(y, x)</code>",
+              "Pendiente punto por punto (derivada numérica) usando diferencias centrales"
+            ],
+            [
+              "scipy linregress",
+              "<code>linregress(x, y)</code>",
+              "Estadísticas completas: pendiente, intersección, r, valor p, error estándar"
+            ],
+            [
+              "np.linalg.lstsq",
+              "<code>lstsq(A, y)</code>",
+              "Mínimos cuadrados generales, incluidas múltiples variables"
+            ],
+            [
+              "np.diff",
+              "<code>diff(y) / diff(x)</code>",
+              "Pendiente entre cada par de puntos consecutivos"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "<code>np.polyfit</code> y <code>linregress</code> dan la misma pendiente. <code>np.gradient</code> y <code>np.diff</code> dan un tipo diferente de respuesta (una pendiente en cada punto o entre cada par) en lugar de una pendiente de mejor ajuste para todo el conjunto de datos."
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "h2": "Cómo utilizar la calculadora de pendiente NumPy",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Ajustar puntos de datos"
+        },
+        {
+          "type": "p",
+          "text": "En el modo Puntos de datos, introduce un punto por línea como x, y. La calculadora ajusta la línea de mínimos cuadrados y actualiza el bloque de código Python para que coincida. Arrastra un punto en el diagrama de dispersión para cambiarlo o use las teclas de flecha cuando un punto esté enfocado."
+        },
+        {
+          "type": "h3",
+          "text": "Dos puntos"
+        },
+        {
+          "type": "p",
+          "text": "En el modo Dos puntos, introduce dos puntos. Con exactamente dos puntos, Polyfit devuelve la línea exacta a través de ellos, por lo que la pendiente es la misma que la subida sobre el recorrido y R² es 1."
+        },
+        {
+          "type": "h3",
+          "text": "Copia el código"
+        },
+        {
+          "type": "p",
+          "text": "Utiliza Copiar código para copiar el fragmento de Python para sus datos actuales, luego ejecútelo en Python con NumPy instalado. La pendiente y la intersección impresas coincidirán con la calculadora."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Ejemplos de calculadora de pendiente NumPy",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cada ejemplo a continuación muestra el cálculo completo. Selecciona &ldquo;Try This Ejemplo&rdquo; para cargarlo en la calculadora de arriba."
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"example-list\">\n<article class=\"example-card\">\n<h3>Ejemplo 1: polifit en cinco puntos</h3>\n<p class=\"example-given\">\nDado: x = [1, 2, 3, 4, 5], y = [1.9, 4.1, 5.8, 8.2, 9.9].\n</p>\n<ol>\n<li>\nLas sumas son N = 5, &Sigma;x = 15, &Sigma;y = 29.9,\n&Sigma;xy = 109.8, &Sigma;x&sup2; = 55.\n</li>\n<li>\nPendiente: m = (5 × 109.8 − 15 × 29.9) / (5 × 55 − 15&sup2;)\n= 100.5 / 50 = 2.01.\n</li>\n<li>\nIntercepción: b = 5.98 − 2.01 × 3 = −0.05. R² ≈ 0.9974.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nRespuesta: pendiente 2.01, intercepto −0.05, R² ≈ 0.9974.\nAl ejecutar np.polyfit en las mismas matrices, se imprime Slope:\n2.0100 e Intercept: −0.0500.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-numpy\ndata-mode=\"data\"\ndata-points=\"1, 1.9;2, 4.1;3, 5.8;4, 8.2;5, 9.9\"\n>\nPruebe este ejemplo\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Ejemplo 2: dos puntos</h3>\n<p class=\"example-given\">\nDado: (1, 2) y (4, 8).\n</p>\n<ol>\n<li>\nPendiente: m = (8 − 2) / (4 − 1) = 6 / 3 = 2.\n</li>\n<li>\nIntersección: b = 2 − 2 × 1 = 0, entonces la recta es y = 2x.\n</li>\n<li>\nCon dos puntos, polyfit devuelve la línea exacta y\nR² = 1.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nRespuesta: pendiente 2, intercepto 0, y = 2x, R² = 1.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-numpy\ndata-mode=\"two-points\"\n>\nPruebe este ejemplo\n</button>\n</article>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Casos especiales y limitaciones",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Dos puntos.** Polyfit con dos puntos devuelve la línea exacta que los pasa, y R² = 1. La regresión y la pendiente exacta coinciden."
+        },
+        {
+          "type": "p",
+          "text": "**Todos y son iguales.** La línea ajustada es horizontal con una pendiente de 0 y R² no está definida; no hay variación en y para explicar."
+        },
+        {
+          "type": "p",
+          "text": "**Todos x iguales.** Los puntos se encuentran en una línea vertical. Polyfit no puede ajustarse a una línea única y la calculadora lo dice en lugar de mostrar una pendiente."
+        },
+        {
+          "type": "p",
+          "text": "**Datos no lineales.** Un ajuste de grado 1 es el modelo incorrecto para datos curvos. Utiliza polyfit con un grado mayor o np.gradient para la pendiente local en cada punto."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Calculadoras relacionadas",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Calculadora de pendientes",
+              "href": "/",
+              "description": "encuentra la pendiente exacta entre dos puntos, a partir de una ecuación o de subir y correr."
+            },
+            {
+              "name": "Calculadora de pendiente a partir de tabla y gráfica",
+              "href": "/table-slope-calculator/",
+              "description": "encuentra la pendiente a partir de una tabla de valores, comprueba si los puntos son colineales y lee las pendientes de los intervalos."
+            },
+            {
+              "name": "Calculadora de regresión lineal",
+              "href": "/linear-regression-calculator/",
+              "description": "la línea de mejor ajuste, R², correlación y residuos para cualquier conjunto de datos."
+            },
+            {
+              "name": "Todas las calculadoras de pendientes",
+              "href": "/calculators/",
+              "description": "explore todas las herramientas de este sitio web."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Preguntas frecuentes",
+    "items": [
+      {
+        "question": "¿Qué calcula realmente np.polyfit(x, y, 1)?",
+        "answer": "Ajusta un polinomio de grado 1 (una línea recta y = mx + b) a los datos mediante mínimos cuadrados y devuelve los coeficientes [pendiente, intersección]. La pendiente es la pendiente de mínimos cuadrados: el valor que minimiza la suma de las distancias verticales al cuadrado desde los puntos hasta la recta. Esta calculadora realiza exactamente el mismo cálculo, por lo que su resultado coincide con Polyfit para los mismos datos."
+      },
+      {
+        "question": "¿Cuál es la diferencia entre Polyfit y Linregress?",
+        "answer": "np.polyfit devuelve solo los coeficientes (pendiente e intersección), mientras que scipy.stats.linregress también devuelve el valor r, el valor p y el error estándar. Ambos calculan la misma pendiente usando mínimos cuadrados. Utiliza Polyfit para una pendiente rápida; Utiliza linregress cuando también necesite medidas estadísticas."
+      },
+      {
+        "question": "¿Cómo calculo la pendiente para datos no lineales con NumPy?",
+        "answer": "Utiliza np.gradient() para la pendiente en cada punto, o np.polyfit(x, y, n) con n mayor que 1 para un ajuste polinomial. np.gradient utiliza diferencias centrales para calcular dy/dx en cada punto de datos, dando una pendiente local que varía a lo largo de la curva. Para datos exponenciales, ajuste log(y) contra x para linealizarlo primero."
+      },
+      {
+        "question": "¿Qué me dice R² sobre la pendiente?",
+        "answer": "R² mide qué tan bien se ajusta a los datos el modelo lineal con esa pendiente. R² = 1.0 significa que todos los puntos caen exactamente en la línea. R² = 0 significa que la pendiente no tiene valor predictivo. R² por encima de 0.95 es una fuerte relación lineal. Un R² bajo no significa que la pendiente sea incorrecta, sino que los datos pueden no ser lineales."
+      },
+      {
+        "question": "¿Cómo uso np.diff para encontrar la pendiente?",
+        "answer": "Utiliza pendientes = np.diff(y) / np.diff(x) para calcular la pendiente entre cada par de puntos consecutivos. Esto da (n − 1) valores de pendiente para n puntos de datos. Es la derivada numérica más simple pero es más sensible al ruido que np.gradient. Utiliza np.gradient para obtener resultados más suaves o polyfit para obtener una única pendiente de mejor ajuste."
+      },
+      {
+        "question": "¿Necesito tener instalado NumPy para usar esta calculadora?",
+        "answer": "No. Esta calculadora se ejecuta completamente en su navegador y realiza la misma aritmética de mínimos cuadrados que realiza Polyfit. El bloque de código Python en la página es para usar en su propio entorno, donde es necesario instalar NumPy (pip install numpy)."
+      },
+      {
+        "question": "¿Por qué el ejemplo de código cambia cuando edito los datos?",
+        "answer": "El bloque de código siempre muestra el código de los números actualmente en la calculadora, por lo que la salida impresa en los comentarios siempre coincide con el resultado anterior. Cópielo y ejecútelo en Python para comparar la calculadora con el NumPy real."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Cómo utilizar la calculadora de pendiente NumPy",
+    "steps": [
+      {
+        "name": "Ajustar puntos de datos",
+        "text": "En el modo Puntos de datos, introduce un punto por línea como x, y. La calculadora ajusta la línea de mínimos cuadrados y actualiza el bloque de código Python para que coincida. Arrastra un punto en el diagrama de dispersión para cambiarlo o use las teclas de flecha cuando un punto esté enfocado."
+      },
+      {
+        "name": "Dos puntos",
+        "text": "En el modo Dos puntos, introduce dos puntos. Con exactamente dos puntos, Polyfit devuelve la línea exacta a través de ellos, por lo que la pendiente es la misma que la subida sobre el recorrido y R² es 1."
+      },
+      {
+        "name": "Copia el código",
+        "text": "Utiliza Copiar código para copiar el fragmento de Python para sus datos actuales, luego ejecútelo en Python con NumPy instalado. La pendiente y la intersección impresas coincidirán con la calculadora."
+      }
+    ]
+  },
+  "tryIt": "Prueba este ejemplo",
+  "breadcrumbs": [
+    {
+      "label": "Inicio",
+      "href": "/"
+    },
+    {
+      "label": "Calculadora de pendiente NumPy"
+    }
+  ],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nEl contenido matemático de esta página sigue el CalculatorSlope\n<a href=\"/editorial-policy/\">estándares editoriales</a>: las fórmulas son\nverificado, los ejemplos se trabajan desde la propia calculadora, y\nLos casos especiales se indican claramente."
+}

@@ -1,0 +1,321 @@
+{
+  "slug": "average-rate-change-calculator",
+  "title": "Average Rate of Change Calculator – Steps & Graph 2027",
+  "description": "Calculate the average rate of change of a function over an interval, or between two points, in 2027. See f(a), f(b), Δx, Δy, the secant line, and steps.",
+  "h1": "Average Rate of Change Calculator",
+  "lead": "The **Average Rate of Change Calculator** finds the average rate of change of a function over an interval, or between two points. See the function values at both endpoints, the changes in x and f(x), the secant line, and the full step-by-step working.",
+  "calculator": {
+    "ui": {
+      "heading": "Average rate of change calculator",
+      "modeTabsLabel": "Calculator mode",
+      "functionTab": "Function + Interval",
+      "twoPointsTab": "Two Points",
+      "functionLabel": "Function f(x)",
+      "functionHint": "Enter a function of x, for example x^2, 2x + 3, sin(x), or sqrt(x). Supported: + − × ÷ ^, parentheses, sin, cos, tan, sqrt, abs, log, ln, exp, pi, e.",
+      "aLabel": "a (start of interval)",
+      "bLabel": "b (end of interval)",
+      "labelA": "a",
+      "labelFa": "f(a)",
+      "labelB": "b",
+      "labelFb": "f(b)",
+      "inputFormatHint": "Enter a number, decimal, or fraction. The endpoints must be different, and the function must be defined at both of them.",
+      "twoPointsHint": "Enter the x-values of the two endpoints and the function values at those points. The average rate is the change in the function value divided by the change in x.",
+      "firstPointLegend": "First point (a, f(a))",
+      "secondPointLegend": "Second point (b, f(b))",
+      "calculate": "Calculate Rate of Change",
+      "reset": "Reset",
+      "tryExample": "Try an Example",
+      "resultsHeading": "Result",
+      "resultEmpty": "Enter a function and an interval to calculate the average rate of change.",
+      "resultLabel": "Average rate of change",
+      "primaryNote": "Average rate of change over the interval — the slope of the secant line, not the instantaneous rate.",
+      "copyButton": "Copy Result",
+      "graphSummary": "Graph",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "graphReset": "Reset graph",
+      "detailsSummary": "Detailed results",
+      "resFunctionLabel": "Function",
+      "resFaLabel": "f(a)",
+      "resFbLabel": "f(b)",
+      "resDeltaXLabel": "Change in x (Δx)",
+      "resDeltaYLabel": "Change in f(x) (Δy)",
+      "resRateLabel": "Average rate of change",
+      "resRateDecimalLabel": "Average rate (decimal)",
+      "stepsHeading": "Step-by-step solution",
+      "stepsEmpty": "Calculation steps will appear here after you calculate the average rate of change.",
+      "copySuccess": "Copied to clipboard.",
+      "copyFailed": "Copy failed — select the results manually.",
+      "copyTitle": "Average Rate of Change Calculator — CalculatorSlope",
+      "errorEmpty": "Check the inputs above — the average rate cannot be calculated yet.",
+      "graphDescEmpty": "No graph is shown yet. Enter valid values to draw the function.",
+      "statusReset": "Calculator reset. Enter values to calculate the average rate of change.",
+      "graphAriaLabel": "Interactive function graph",
+      "graphTitle": "Function graph",
+      "graphDescription": "Interactive graph showing the function and the secant line through the two interval endpoints. Drag an endpoint along the curve to change the interval, or use the arrow keys when a point is focused.",
+      "graphRateLabel": "Average rate = {rate}",
+      "graphEndpointAriaDraggable": "Endpoint {tag} at ({x}, {y}). Use arrow keys to move it along the curve.",
+      "graphEndpointAriaStatic": "Endpoint {tag} at ({x}, {y})",
+      "graphEmptyText": "Enter a function and interval to draw the graph."
+    },
+    "templates": {
+      "errorEndpointsEqual": "The interval endpoints must be different.",
+      "errorFunctionUndefined": "The function is undefined at one or both interval endpoints.",
+      "errorEndpointA": "Endpoint a: {error}",
+      "errorEndpointB": "Endpoint b: {error}",
+      "stepNumberedTitle": "Step {n}: {title}",
+      "stepTitleIdentifyPoints": "Identify the two points",
+      "stepIdentifyPointsDetail": "The interval runs from a = {a} to b = {b}, with f(a) = {fa} and f(b) = {fb}. The two points are ({a}, {fa}) and ({b}, {fb}).",
+      "stepTitleRateFormula": "Write the average rate of change formula",
+      "rateFormula": "Average rate of change = [f(b) − f(a)] / (b − a)",
+      "stepRateFormulaDetail": "The average rate of change is the change in the function value divided by the change in x.",
+      "stepTitleSubstitute": "Substitute the values",
+      "stepSubstituteSub": "[f(b) − f(a)] / (b − a) = ({fb} − {fa}) / ({b} − {a}).",
+      "stepSubstituteDetail": "Replace f(a) and f(b) with the function values at the endpoints.",
+      "stepTitleChanges": "Calculate the changes",
+      "stepChangesSub": "Δy = f(b) − f(a) = {deltaY}; Δx = b − a = {deltaX}.",
+      "stepChangesDetail": "Δy is the change in the function value; Δx is the length of the interval.",
+      "stepTitleDivide": "Divide and state the result",
+      "stepDivideSub": "Average rate = Δy / Δx = {deltaY} / {deltaX} = {rate}.",
+      "stepDivideDetail": "This is the average rate of change over the interval — the slope of the secant line — not the instantaneous rate of change at a single point.",
+      "stepDivideResult": "Average rate of change = {rate}.",
+      "stepTitleIdentifyFunction": "Identify the function and the interval",
+      "stepIdentifyFunctionDetail": "The function is f(x) = {fn}, and the interval is [{a}, {b}].",
+      "stepTitleEvaluate": "Evaluate the function at the endpoints",
+      "stepEvaluateSub": "f({a}) = {fa}; f({b}) = {fb}.",
+      "stepEvaluateDetail": "Both endpoints must be inside the domain of the function; otherwise the average rate cannot be calculated.",
+      "stepSubstituteFunctionDetail": "Replace f(a) and f(b) with the values found in Step 2.",
+      "primaryDecimal": "Decimal approximation: {value}",
+      "graphDescFunction": "Graph of f(x) = {fn} with the secant line through ({ax}, {ay}) and ({bx}, {by}). The average rate of change is {rate}.",
+      "graphDescTwoPoints": "Graph of the points ({ax}, {ay}) and ({bx}, {by}) with the secant line between them. The average rate of change is {rate}.",
+      "resFunction": "f(x) = {fn}",
+      "resFa": "f({a}) = {fa}",
+      "resFb": "f({b}) = {fb}",
+      "statusRate": "Average rate of change is {rate}.",
+      "copyFunction": "Function: f(x) = {fn}",
+      "copyModeTwoPoints": "Mode: Two Points",
+      "copyInterval": "Interval: [{a}, {b}]",
+      "copyValues": "f(a) = {fa}, f(b) = {fb}",
+      "copyDeltas": "Δx = {dx}, Δy = {dy}",
+      "copyRate": "Average rate of change: {rate}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Average Rate of Change Calculator diagram: average rate of change 4 over [1, 3] for f(x) = x²",
+          "caption": "Average Rate of Change Calculator — average rate of change 4 over [1, 3] for f(x) = x²",
+          "height": 300,
+          "src": "/images/average-rate-change-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "The average rate of change of a function over an interval tells you how fast the function value changes, on average, as x moves from one end of the interval to the other. It is the change in the function value divided by the change in x — the same idea as slope, applied to a function over an interval instead of a straight line between two points.",
+          "type": "p"
+        },
+        {
+          "text": "On the graph, the average rate of change is the slope of the secant line: the straight line joining the two points (a, f(a)) and (b, f(b)) on the curve. A positive average rate means the function rose on balance over the interval; a negative one means it fell; zero means it ended at the same value it started at.",
+          "type": "p"
+        }
+      ],
+      "h2": "What Is the Average Rate of Change?",
+      "id": "what-is-average-rate-of-change"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "\\text{Average rate of change} = \\frac{f(b) - f(a)}{b - a}",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Symbol",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "<em>f(x)</em>",
+              "The function whose rate of change is measured"
+            ],
+            [
+              "<em>a</em>",
+              "Start of the interval (first x-value)"
+            ],
+            [
+              "<em>b</em>",
+              "End of the interval (second x-value)"
+            ],
+            [
+              "<em>f(a), f(b)</em>",
+              "Function values at the endpoints"
+            ],
+            [
+              "<em>&Delta;y = f(b) &minus; f(a)</em>",
+              "Change in the function value"
+            ],
+            [
+              "<em>&Delta;x = b &minus; a</em>",
+              "Length of the interval (must not be zero)"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "The endpoints must be different (a &ne; b), and the function must be defined and finite at both endpoints. The result is an average over the whole interval: it says nothing about how the function behaved in the middle.",
+          "type": "p"
+        }
+      ],
+      "h2": "Average Rate of Change Formula",
+      "id": "average-rate-of-change-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "From a Function and an Interval",
+          "type": "h3"
+        },
+        {
+          "text": "Choose the Function + Interval mode, enter the function — for example x^2 or 2x + 3 — then enter the endpoints a and b and press Calculate Rate of Change. The calculator evaluates f(a) and f(b), substitutes them into the formula, and shows the changes &Delta;x and &Delta;y alongside the secant line on the graph. Drag either endpoint along the curve to change the interval, or edit the endpoints directly.",
+          "type": "p"
+        },
+        {
+          "text": "From Two Points",
+          "type": "h3"
+        },
+        {
+          "text": "Choose the Two Points mode and enter a and f(a) for the first point, then b and f(b) for the second. The average rate is (f(b) &minus; f(a)) / (b &minus; a) — the slope between the two points. Use this mode when you already know the function values and do not need to enter the function itself.",
+          "type": "p"
+        }
+      ],
+      "h2": "How to Use the Average Rate of Change Calculator",
+      "id": "how-to-calculate-average-rate-of-change"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Each example below shows the full calculation. Select &ldquo;Try This Example&rdquo; to load it into the calculator above.",
+          "type": "p"
+        },
+        {
+          "html": "<div class=\"example-list\"><article class=\"example-card\"><h3>Example 1 — Quadratic function</h3><p class=\"example-given\">Given: f(x) = x&sup2;, over the interval [1, 3].</p><ol><li>Evaluate at the endpoints: f(1) = 1&sup2; = 1; f(3) = 3&sup2; = 9.</li><li>Substitute into the formula: [f(3) &minus; f(1)] / (3 &minus; 1) = (9 &minus; 1) / (3 &minus; 1).</li><li>Calculate the changes: &Delta;y = 8, &Delta;x = 2.</li><li>Divide: 8 / 2 = 4.</li></ol><p><span class=\"example-answer\">Answer: the average rate of change is 4.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-rate-example=\"quadratic\">Try This Example</button></article><article class=\"example-card\"><h3>Example 2 — Linear function, constant rate</h3><p class=\"example-given\">Given: f(x) = 2x + 3, over the interval [0, 4].</p><ol><li>Evaluate at the endpoints: f(0) = 3; f(4) = 2 &times; 4 + 3 = 11.</li><li>Substitute into the formula: [f(4) &minus; f(0)] / (4 &minus; 0) = (11 &minus; 3) / (4 &minus; 0).</li><li>Calculate the changes: &Delta;y = 8, &Delta;x = 4.</li><li>Divide: 8 / 4 = 2.</li></ol><p><span class=\"example-answer\">Answer: the average rate of change is 2. A linear function has the same average rate over every interval.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-rate-example=\"linear\">Try This Example</button></article><article class=\"example-card\"><h3>Example 3 — Two points</h3><p class=\"example-given\">Given: the points (0, 3) and (4, 11).</p><ol><li>The change in the function value is &Delta;y = 11 &minus; 3 = 8.</li><li>The change in x is &Delta;x = 4 &minus; 0 = 4.</li><li>Divide: average rate = &Delta;y / &Delta;x = 8 / 4 = 2.</li></ol><p><span class=\"example-answer\">Answer: the average rate of change is 2.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-rate-example=\"two-points\">Try This Example</button></article></div>",
+          "type": "html"
+        }
+      ],
+      "h2": "Average Rate of Change Calculator Examples",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "The average rate of change is measured over an interval, and its graph is the secant line through the two endpoints. The instantaneous rate of change — the derivative — is measured at a single point, and its graph is the tangent line at that point. The two agree only when the function is linear, or in the limit as the interval shrinks to a point. This calculator finds the average rate only; it does not compute derivatives.",
+          "type": "p"
+        }
+      ],
+      "h2": "Average Rate vs Instantaneous Rate",
+      "id": "average-vs-instantaneous"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Equal endpoints.** When a = b, the interval has zero length and the formula divides by zero. The endpoints must be different.",
+          "type": "p"
+        },
+        {
+          "text": "**Undefined at an endpoint.** If f is undefined or not finite at a or b — for example 1/x at x = 0, or sqrt(x) at a negative x — the average rate cannot be calculated over that interval. Choose endpoints inside the domain of the function.",
+          "type": "p"
+        },
+        {
+          "text": "**Discontinuities inside the interval.** The average rate is still defined when the function is defined at both endpoints, even if it jumps in between — but the single number then says very little about the behavior inside the interval. The graph breaks the curve at gaps instead of joining across them.",
+          "type": "p"
+        },
+        {
+          "text": "**Rounding.** Function values are computed in floating-point arithmetic. Results that cannot be written exactly in a few decimals are marked with &asymp; so a rounded value is never presented as exact.",
+          "type": "p"
+        }
+      ],
+      "h2": "Special Cases and Limitations",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "find the slope from two points, an equation, or rise and run, with an interactive graph and step-by-step solutions.",
+              "href": "/",
+              "name": "Slope Calculator"
+            },
+            {
+              "description": "find the slope from a table of values, check whether the points are collinear, and read the interval slopes.",
+              "href": "/table-slope-calculator/",
+              "name": "Slope from Table & Graph Calculator"
+            },
+            {
+              "description": "find every form of a line from two points.",
+              "href": "/line-equation-calculator/",
+              "name": "Equation of a Line Calculator"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Related Calculators",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Frequently Asked Questions",
+    "items": [
+      {
+        "answer": "The average rate of change of a function f over the interval [a, b] is [f(b) − f(a)] / (b − a): the change in the function value divided by the change in x. It is the slope of the secant line joining the points (a, f(a)) and (b, f(b)) on the graph of the function.",
+        "question": "What is the average rate of change?"
+      },
+      {
+        "answer": "The average rate of change describes a whole interval: it is the slope of the secant line between the two endpoints. The instantaneous rate of change (the derivative) describes a single point: it is the slope of the tangent line at that point. As the interval shrinks toward a point, the average rate approaches the instantaneous rate, but they are not the same thing.",
+        "question": "How is the average rate of change different from the instantaneous rate of change?"
+      },
+      {
+        "answer": "The average rate cannot be calculated, because f(a) or f(b) does not exist. For example, f(x) = 1/x is undefined at x = 0, and f(x) = sqrt(x) is undefined for negative x. Choose an interval whose endpoints are both inside the domain of the function.",
+        "question": "What happens when the function is undefined at an endpoint?"
+      },
+      {
+        "answer": "Yes. A negative average rate means the function decreased over the interval on balance; a zero average rate means f(b) = f(a), so the function ended where it started — even if it went up and down in between.",
+        "question": "Can the average rate of change be negative or zero?"
+      },
+      {
+        "answer": "For a linear function such as f(x) = 2x + 3, the graph is a straight line with slope 2, so the secant line between any two points is that same line. The average rate is 2 over every interval, which is also the slope of the function.",
+        "question": "Why is the average rate of a linear function always the same?"
+      },
+      {
+        "answer": "When a = b, the formula becomes [f(a) − f(a)] / (a − a) = 0 / 0, which is not defined. The interval endpoints must be different. The calculator reports this as an error instead of showing a number.",
+        "question": "What happens when the two endpoints are the same?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "How to Use the Average Rate of Change Calculator",
+    "steps": [
+      {
+        "name": "From a Function and an Interval",
+        "text": "Choose the Function + Interval mode, enter the function — for example x^2 or 2x + 3 — then enter the endpoints a and b and press Calculate Rate of Change. The calculator evaluates f(a) and f(b), substitutes them into the formula, and shows the changes Δx and Δy alongside the secant line on the graph. Drag either endpoint along the curve to change the interval, or edit the endpoints directly."
+      },
+      {
+        "name": "From Two Points",
+        "text": "Choose the Two Points mode and enter a and f(a) for the first point, then b and f(b) for the second. The average rate is (f(b) − f(a)) / (b − a) — the slope between the two points. Use this mode when you already know the function values and do not need to enter the function itself."
+      }
+    ]
+  },
+  "tryIt": "Try This Example",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Home"
+    },
+    {
+      "label": "Average Rate of Change Calculator"
+    }
+  ],
+  "authorNote": "<strong>Author: James Smith</strong><br />\nMathematical content on this page follows the CalculatorSlope\neditorial standards: formulas are verified, examples are worked\nfrom the calculator itself, and special cases are stated plainly."
+}

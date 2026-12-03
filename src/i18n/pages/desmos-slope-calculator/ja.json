@@ -1,0 +1,443 @@
+{
+  "slug": "desmos-slope-calculator",
+  "title": "Desmos傾き計算機 – 点、方程式、グラフ 2027",
+  "description": "2027年、Desmosの方法で傾きを求めます。2点、一次方程式、または平行線と垂直線から。インタラクティブなグラフ上で点をドラッグできます。",
+  "h1": "Desmos傾き計算機",
+  "lead": "この**Desmos傾き計算機**は、Desmosの方法で傾きを求めます。2点、一次方程式、または平行線と垂直線から、作業に合わせて更新されるドラッグ可能なグラフ付きです。",
+  "introBlocks": [
+    {
+      "type": "lead",
+      "text": "このページは**Desmosとは提携しておらず**、Desmosのグラフ計算機を実行しません。同じ方法を教え、同じ計算をここで行うため、ページを離れることなく結果を確認できます。"
+    }
+  ],
+  "calculator": {
+    "ui": {
+      "graphTitle": "傾きグラフ",
+      "graphDescription": "2点を通る直線を示すインタラクティブなグラフ。点をドラッグして変更するか、点にフォーカスした状態で矢印キーを使用してください。",
+      "graphAriaLabel": "インタラクティブな座標グラフ",
+      "graphUndefinedSlopeLabel": "未定義の傾き",
+      "graphEmptyText": "2点を入力して直線を描きます。",
+      "graphDualGivenLabel": "与えられた直線（破線）",
+      "graphDualResultLabel": "新しい直線（実線）",
+      "graphDualEmptyText": "傾きと点を入力して直線を描きます。",
+      "calculatorHeading": "Desmos傾き計算機",
+      "modeLabel": "計算機モード",
+      "modeTwoPoints": "2点",
+      "modeEquation": "方程式",
+      "modeParallelPerp": "平行と垂直",
+      "graphModeHint": "ヒント: グラフ上の点をドラッグするか、グラフをクリックして最も近い点を移動します。以下の座標は自動的に更新されます。",
+      "pointALegend": "点A",
+      "pointBLegend": "点B",
+      "inputHint": "数値、小数、または分数を入力してください。",
+      "equationLabel": "一次方程式",
+      "equationHint": "方程式を入力してください。例: y = 2x + 1、y = −1/2x + 3、2x + 4y = 12、x = 4。",
+      "ppHint": "与えられた直線に平行または垂直で、ある点を通る直線を求めます。",
+      "ppEquationLabel": "与えられた直線",
+      "ppEquationHint": "一次方程式を入力してください。例: y = 3x + 1またはx = 4。",
+      "ppLegend": "新しい直線は",
+      "ppParallelLabel": "与えられた直線に平行",
+      "ppPerpendicularLabel": "与えられた直線に垂直",
+      "throughXLabel": "Xを通る",
+      "throughYLabel": "Yを通る",
+      "calculateButton": "傾きを計算",
+      "resetButton": "リセット",
+      "tryExampleButton": "例を試す",
+      "resultsHeading": "結果",
+      "resultEmptyInitial": "2点の座標を入力して傾きを計算してください。",
+      "resultLabel": "傾き",
+      "copyButton": "結果をコピー",
+      "graphSummary": "グラフ",
+      "detailsSummary": "詳細な結果",
+      "stepsHeading": "ステップバイステップの解法",
+      "stepsEmpty": "計算ステップは、傾きを計算した後にここに表示されます。"
+    },
+    "templates": {
+      "noUniqueLine": "一意の直線なし",
+      "pointA": "点A",
+      "pointB": "点B",
+      "slope": "傾き",
+      "lineEquation": "直線の方程式",
+      "step1CompareTheTwo": "ステップ1: 2点を比較する",
+      "bothPointsAreTwoIdentical": "両方の点は{p0}です。2つの同一の点では一意の直線は決まりません。1点を通る直線は無数にあります。",
+      "noUniqueLineSoThere": "一意の直線がないため、計算する傾きはありません。",
+      "step1ApplyTheSlope": "ステップ1: 傾きの公式を適用する",
+      "mY₂Y₁X₂X₁": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "m": "m = ({p0} − {p1}) / ({p2} − {p3})",
+      "theRiseIsAndThe": "上昇は{p0}、水平距離は{p1}です。",
+      "mIsUndefined": "mは未定義",
+      "m2": "m = {p0}",
+      "step2WriteTheEquation": "ステップ2: 直線の方程式を書く",
+      "theRunIs0So": "水平距離は0のため、直線は垂直です。その上のすべての点のx = {p0}です。",
+      "withSlopeAndYIntercept": "傾き{p0}、y切片{p1}の直線は{p2}です。",
+      "step3ReadTheSlope": "ステップ3: Desmosの方法で傾きを読む",
+      "inDesmosTypingX": "Desmosでは、x = ",
+      "drawsThisVerticalLineIt": "と入力すると、この垂直な直線が描かれます。y = mx + bにおけるxの係数は垂直な直線には存在しないため、傾きはありません。",
+      "inDesmosTypingTheEquation": "Desmosでは、式を式リストに入力すると直線が描かれ、傾きはxの係数です。",
+      "plottingTheTwoPointsAnd": "2点をプロットして上昇÷水平距離を読むと同じ数値になります。",
+      "slopeUndefinedVerticalLine": "傾き: 未定義（垂直な直線）。",
+      "slope2": "傾き: {p0}",
+      "undefined": "未定義",
+      "classification": "分類",
+      "rise": "上昇",
+      "run": "水平距離",
+      "yIntercept": "y切片",
+      "xIntercept": "x切片",
+      "slopePercentage": "傾きパーセント",
+      "signedSlopeAngle": "符号付き傾き角度",
+      "degenerateAll": "degenerate-all",
+      "thisEquationIsSatisfiedBy": "この方程式はすべての点で満たされるため、一意の直線は決まりません。",
+      "degenerateNone": "degenerate-none",
+      "thisEquationHasNoSolution": "この方程式には解がないため、直線を表しません。",
+      "thisEquationDoesNotRepresent": "この方程式は一意の直線を表しません。",
+      "equation": "方程式",
+      "undefinedSlope": "未定義の傾き",
+      "step1RecognizeTheVertical": "ステップ1: 垂直な直線を認識する",
+      "theEquationHasNoY": "方程式{p0}にはyの項がないため、直線上のすべての点でxは{p1}です。",
+      "verticalLineX": "垂直な直線 x = {p0}",
+      "step2ReadTheSlope": "ステップ2: 傾きを読む",
+      "aVerticalLineCannotBe": "垂直な直線はy = mx + bの形に書けないため、読むべきxの係数はありません。水平距離は0で、ゼロによる除算は定義されていません。",
+      "slopeUndefined": "傾き: 未定義。",
+      "step1WriteTheEquation": "ステップ1: 方程式を傾き切片形で書く",
+      "yMxB": "y = mx + b",
+      "theEquationRearrangesTo": "方程式は{p0}に変形されます。",
+      "step2ReadTheCoefficient": "ステップ2: xの係数を読む",
+      "inYMxBThe": "y = mx + bでは、傾きはm、つまりxに掛けられる数です。これがDesmosがグラフ化された直線の傾きとして示す数です。",
+      "step3ReadTheIntercepts": "ステップ3: 切片を読む",
+      "theYInterceptIsThe": "y切片は{p0}です（直線は(0, {p1})でy軸と交わります）。{p2}",
+      "theXInterceptIs": "x切片は{p0}です。",
+      "yIntercept2": "y切片: {p0}",
+      "equationEntered": "入力された方程式",
+      "slopeInterceptForm": "傾き切片形",
+      "standardForm": "標準形",
+      "undefinedVerticalLine": "未定義（垂直な直線）",
+      "parallelLinesHaveTheSame": "平行な直線は同じ傾きを持ちます。",
+      "perpendicularLinesMeetAt90": "垂直な直線は90°で交わるため、その傾きは負の逆数です（積は−1です）。",
+      "step1ReadTheSlope": "ステップ1: 与えられた直線の傾きを読む",
+      "theGivenLineIsVertical": "与えられた直線{p0}は垂直であるため、その傾きは未定義です。",
+      "theGivenLineIsSo": "与えられた直線は{p0}であるため、その傾きは{p1}です。",
+      "givenSlopeUndefinedVerticalLine": "与えられた傾き: 未定義（垂直な直線）。",
+      "givenSlope": "与えられた傾き: {p0}",
+      "step2TheNewSlope": "ステップ2: 新しい傾きは与えられた傾きと等しい",
+      "step2TakeTheNegative": "ステップ2: 与えられた傾きの負の逆数を取る",
+      "m₂M₁": "m₂ = m₁",
+      "m₂1M₁": "m₂ = −1 / m₁",
+      "aLineParallelToA": "垂直な直線に平行な直線も垂直です。",
+      "aLinePerpendicularToA": "垂直な直線に垂直な直線は水平です。",
+      "aLinePerpendicularToA2": "水平な直線に垂直な直線は垂直です。",
+      "newSlope": "新しい傾き: {p0}",
+      "step3PutTheNew": "ステップ3: 新しい直線をその点を通るようにする",
+      "yY₁M₂XX₁": "y − y₁ = m₂(x − x₁)",
+      "theNewLineIsVertical": "新しい直線は{p0}を通る垂直な直線であるため、その方程式はx = {p1}です。",
+      "yX": "y − {p0} = {p1}(x − {p2})",
+      "theNewLinePassesThrough": "新しい直線は{p0}を通ります。",
+      "givenLine": "与えられた直線",
+      "givenSlope2": "与えられた傾き",
+      "throughPoint": "通る点",
+      "parallelSlope": "平行な傾き",
+      "perpendicularSlope": "垂直な傾き",
+      "parallelLine": "平行線",
+      "perpendicularLine": "垂直線",
+      "parallelAndPerpendicularLinesGraph": "平行線と垂直線のグラフ",
+      "graphShowingTheGivenLine": "与えられた直線を破線、新しい平行線または垂直線をその点を通る実線として示すグラフ。点をドラッグして新しい直線を移動するか、点にフォーカスした状態で矢印キーを使用してください。",
+      "checkTheInputsAboveThe": "上の入力を確認してください — 傾きはまだ計算できません。",
+      "noGraphIsShownYet": "グラフはまだ表示されていません。有効な値を入力して直線を描きます。",
+      "perpendicularLinesMeetAt902": "垂直な直線は90°で交わります。グラフでは交点に直角が示されています。",
+      "parallelLinesHaveTheSame2": "平行な直線は同じ傾きを持ち、決して交わりません。",
+      "undefinedSlopeTheLineIs": "未定義の傾き — 直線は垂直です。水平方向の変化がゼロのため、傾きは未定義です。",
+      "thePointsAreIdenticalSo": "点が同一であるため、一意の直線は決まりません。",
+      "theSlopeIsTheCoefficient": "傾きは、直線の方程式におけるxの係数です。",
+      "graphOfTheGivenLine": "与えられた直線（破線）と{p0}の直線（実線）が{p1}を通るグラフ。点をドラッグして新しい直線を移動してください。",
+      "thePoint": "その点",
+      "bothPointsAreIdenticalSo": "両方の点が同一であるため、一意の直線は描けません。",
+      "graphOfTheLineThrough": "{p0}と{p1}を通る直線のグラフ。",
+      "theSlopeIs": "傾きは{p0}です。",
+      "theSlopeIsUndefined": "傾きは未定義です。",
+      "slopeIsUndefinedTheLine": "傾きは未定義です。直線は垂直です。",
+      "noUniqueLineThePoints": "一意の直線なし: 点が同一です。",
+      "slopeIs": "傾きは{p0}です。",
+      "enterTheCoordinatesOfTwo": "2点の座標を入力して傾きを計算してください。",
+      "calculatorResetEnterValuesTo": "計算機がリセットされました。値を入力して傾きを計算してください。",
+      "y2x1": "y = 2x + 1",
+      "y3x1": "y = 3x + 1",
+      "desmosSlopeCalculatorCalculatorSlope": "Desmos傾き計算機 — CalculatorSlope",
+      "copiedToClipboard": "クリップボードにコピーしました。",
+      "copyFailedSelectTheResults": "コピーに失敗しました — 結果を手動で選択してください。",
+      "graphRunLabel": "水平距離: {run}",
+      "graphRiseLabel": "上昇: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphPointAriaDraggable": "点{point}（{x}, {y}）。矢印キーを使って移動してください。",
+      "graphPointAriaStatic": "点{point}（{x}, {y}）",
+      "graphPointValueText": "({x}, {y})",
+      "graphPointLabel": "{point}（{x}, {y}）",
+      "graphDualPointAriaDraggable": "点（{x}, {y}）。矢印キーを使って移動してください。",
+      "graphDualPointAriaStatic": "点（{x}, {y}）",
+      "graphDualPointValueText": "({x}, {y})",
+      "graphDualPointLabel": "P（{x}, {y}）"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-desmos-slope",
+      "h2": "Desmosの傾きの方法とは？",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/desmos-slope-calculator-diagram.svg",
+          "alt": "Desmos傾き計算機の図: 2点からの傾き2、方程式から読み取る",
+          "caption": "Desmos傾き計算機 — 2点からの傾き2、方程式から読み取る",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Desmosは無料のオンライングラフ計算機です。Desmosで傾きを求めるには、知っているもの（方程式、2点、またはデータの表）を式リストに入力すると、Desmosがそれを描きます。傾きはグラフまたは方程式自体から読み取ります。y = mx + bでは、傾きはm、つまりxの係数です。"
+        },
+        {
+          "type": "p",
+          "text": "このページの3つの方法は、その手順を反映しています。2点では点をプロットし、それらを通る直線を描きます。方程式では一次方程式から傾きを読み取ります。平行と垂直では、与えられた直線に対して正しい傾きの関係を持つ、ある点を通る新しい直線を求めます。いずれの場合も、グラフと数値は同じ計算から得られるため、常に一致します。"
+        }
+      ]
+    },
+    {
+      "id": "slope-formula",
+      "h2": "代数における重要な傾きの概念",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "傾き切片形"
+        },
+        {
+          "type": "formula",
+          "tex": "y = mx + b"
+        },
+        {
+          "type": "p",
+          "text": "m = 傾き、b = y切片。"
+        },
+        {
+          "type": "h3",
+          "text": "点斜式"
+        },
+        {
+          "type": "formula",
+          "tex": "y - y_1 = m(x - x_1)"
+        },
+        {
+          "type": "p",
+          "text": "点(x₁, y₁)を通る、与えられた傾きm。"
+        },
+        {
+          "type": "h3",
+          "text": "傾きの公式"
+        },
+        {
+          "type": "formula",
+          "tex": "m = \\frac{y_2 - y_1}{x_2 - x_1}"
+        },
+        {
+          "type": "p",
+          "text": "2点間の上昇÷水平距離。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "記号",
+            "意味"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "直線の傾き"
+            ],
+            [
+              "<em>b</em>",
+              "y切片 — 直線がy軸と交わる点"
+            ],
+            [
+              "<em>x&#8321;, y&#8321;</em>",
+              "直線上の既知の点の座標"
+            ],
+            [
+              "<em>x&#8322;, y&#8322;</em>",
+              "直線上の2番目の点の座標"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "h2": "Desmos傾き計算機の使い方",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "方程式から"
+        },
+        {
+          "type": "p",
+          "text": "Desmosでは、方程式を式リストに入力します。例: y = 2x + 3。直線がグラフに表示され、傾きはxの係数（2）です。方程式が2x + 3y = 6のような別の形の場合は、まず傾き切片形に変形するか、このページの方程式モードに任せてください。"
+        },
+        {
+          "type": "h3",
+          "text": "2点から"
+        },
+        {
+          "type": "p",
+          "text": "2点をプロットし、座標を代入した傾きの公式(y₂ − y₁) / (x₂ − x₁)を入力するか、点を通る直線を描いてその方程式を読み取ります。このページでグラフ上の点をドラッグすると同じことができます。点が動くと傾きが更新されます。"
+        },
+        {
+          "type": "h3",
+          "text": "表から（回帰）"
+        },
+        {
+          "type": "p",
+          "text": "データを表として入力し、y₁ ~ mx₁ + bと入力します。Desmosは最小二乗法の直線を当てはめ、最適な傾きmと切片bを報告します。これはこのウェブサイトの<a href=\"/linear-regression-calculator/\">直線回帰計算機</a>と同じ計算です。"
+        },
+        {
+          "type": "h3",
+          "text": "平行線と垂直線"
+        },
+        {
+          "type": "p",
+          "text": "与えられた直線に平行な直線は同じ傾きを持ちます。垂直な直線は負の逆数の傾きを持つため、m₁ × m₂ = −1です。Desmosでは、自分の点を通る新しい方程式を入力します。このページでは、平行と垂直モードが代わりに求め、グラフに直角を示します。"
+        },
+        {
+          "type": "p",
+          "text": "実際のツールでこれらの手順を試すには、<a href=\"https://www.desmos.com/calculator\" target=\"_blank\" rel=\"noopener\">Desmosグラフ計算機</a>を開いてください。"
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Desmos傾き計算機の例",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "以下の各例は、完全な計算を示しています。上の計算機に読み込むには&ldquo;この例を試す&rdquo;を選択してください。"
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"example-list\">\n<article class=\"example-card\">\n<h3>例1 — 2点</h3>\n<p class=\"example-given\">\n与えられた条件: (1, 2)と(4, 8)。\n</p>\n<ol>\n<li>\n傾き: m = (8 − 2) / (4 − 1) = 6 / 3 = 2。\n</li>\n<li>\n切片: b = 2 − 2 × 1 = 0のため、直線はy = 2xです。\n</li>\n<li>\nDesmosでは、y = 2xと入力すると同じ直線が描かれ、\nxの係数は2です。\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\n答え: 傾き2、直線y = 2x。\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-desmos\ndata-mode=\"two-points\"\ndata-x1=\"1\"\ndata-y1=\"2\"\ndata-x2=\"4\"\ndata-y2=\"8\"\n>\nこの例を試す\n</button>\n</article>\n<article class=\"example-card\">\n<h3>例2 — 方程式から</h3>\n<p class=\"example-given\">\n与えられた条件: 2x + 4y = 12。\n</p>\n<ol>\n<li>\n傾き切片形に変形する: 4y = −2x + 12、\nつまりy = −(1/2)x + 3。\n</li>\n<li>\nxの係数は−1/2です。\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\n答え: 傾き−1/2、y切片3、直線y = −(1/2)x + 3。\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-desmos\ndata-mode=\"equation\"\ndata-equation=\"2x + 4y = 12\"\n>\nこの例を試す\n</button>\n</article>\n<article class=\"example-card\">\n<h3>例3 — 平行線と垂直線</h3>\n<p class=\"example-given\">\n与えられた条件: y = 3x + 1に平行および垂直で、\n(2, 5)を通る直線を求めます。\n</p>\n<ol>\n<li>\n与えられた傾きm = 3。\n</li>\n<li>\n平行な傾き = 3（同じ傾き）。平行線: y − 5 =\n3(x − 2)、つまりy = 3x − 1。\n</li>\n<li>\n垂直な傾き = −1/3（負の逆数）。\n垂直線: y − 5 = −(1/3)(x − 2)、つまり\ny = −(1/3)x + 17/3。\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\n答え: 平行線y = 3x − 1、垂直線\ny = −(1/3)x + 17/3。\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-desmos\ndata-mode=\"parallel-perp\"\ndata-equation=\"y = 3x + 1\"\ndata-px=\"2\"\ndata-py=\"5\"\ndata-kind=\"parallel\"\n>\nこの例を試す\n</button>\n</article>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "特殊なケースと制限",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**垂直な直線。** 垂直な直線x = 4はy = mx + bの形に書けないため、読むべきxの係数はありません。その傾きは未定義です。"
+        },
+        {
+          "type": "p",
+          "text": "**水平な直線。** 水平な直線y = 5の傾きは0です。Desmosでは平らな直線として表示され、その方程式にはxの項がありません。"
+        },
+        {
+          "type": "p",
+          "text": "**同一の点。** 2つの同一の点では一意の直線は決まらないため、計算する傾きはありません。Desmosでも、他の場所でも同じです。"
+        },
+        {
+          "type": "p",
+          "text": "**水平線または垂直線に対する垂直線。** 負の逆数の規則は、有限でゼロでない傾きにのみ適用されます。水平な直線に垂直な直線は垂直であり、垂直な直線に垂直な直線は水平です。"
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "関連する計算機",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "傾き計算機",
+              "href": "/",
+              "description": "2点間、方程式、または上昇と水平距離から正確な傾きを求めます。"
+            },
+            {
+              "name": "表とグラフによる傾き計算機",
+              "href": "/table-slope-calculator/",
+              "description": "値の表から傾きを求め、点が同一直線上にあるかを確認し、区間の傾きを読み取ります。"
+            },
+            {
+              "name": "QGIS傾き計算機",
+              "href": "/qgis-slope-calculator/",
+              "description": "QGISのように標高データから地形の傾きを計算します。"
+            },
+            {
+              "name": "すべての傾き計算機",
+              "href": "/calculators/",
+              "description": "このウェブサイトのすべてのツールを閲覧します。"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "よくある質問",
+    "items": [
+      {
+        "question": "Desmosで傾きをどう求めますか？",
+        "answer": "Desmosでは、式（例: y = 2x + 3）を式リストに入力します。xの係数が傾きです。2点の場合は、傾きの公式(y₂ − y₁) / (x₂ − x₁)を入力します。Desmosの回帰を使うこともできます。データの表を入力し、y₁ ~ mx₁ + bと入力すると、最適な傾きが自動的に得られます。"
+      },
+      {
+        "question": "負の傾きとは何ですか？",
+        "answer": "負の傾きとは、直線が左から右へ下がることを意味します。xが増加すると、yは減少します。例えば、y = −2x + 5の傾きは−2で、xが1単位増加するごとにyは2下がることを意味します。グラフでは、負の傾きは左上から右下へ傾きます。"
+      },
+      {
+        "question": "未定義の傾きとは何ですか？",
+        "answer": "垂直な直線の傾きは未定義です。水平距離(x₂ − x₁)がゼロで、ゼロによる除算になるためです。垂直な直線の方程式はx = 定数（例: x = 3）です。直線上のすべての点は同じx値を持ちます。対照的に、水平な直線の傾きはちょうど0です（y = 定数）。"
+      },
+      {
+        "question": "垂直な傾きが負の逆数なのはなぜですか？",
+        "answer": "2本の直線は、傾きの積が−1に等しいときに垂直です（90°で交わります）。m₁ × m₂ = −1。つまり、m₂ = −1/m₁（分数をひっくり返して符号を変えます）です。例えば、1本の直線の傾きが3（= 3/1）の場合、垂直な傾きは−1/3です。この関係は、座標平面上の直角の幾何学から来ています。"
+      },
+      {
+        "question": "この計算機はDesmosと提携していますか？",
+        "answer": "いいえ。このページはDesmosと提携しておらず、Desmosのグラフ計算機も実行しません。同じ方法（方程式または2点を入力して傾きを読む）を教え、ドラッグ可能なグラフとともにここで計算を行うため、ページを離れることなく結果を確認できます。"
+      },
+      {
+        "question": "Desmosで傾きとy切片から直線をグラフ化するにはどうすればよいですか？",
+        "answer": "傾き切片形の方程式y = mx + bを式リストに入力します。例えば、y = 2x + 1は傾き2でy軸を1で横切る直線を描きます。(2, 5)のような点を入力して、その点を通る直線を描くこともできます。mとbのスライダーを使って、値が変わると直線が動くのを見ることもできます。"
+      },
+      {
+        "question": "最適な傾きを求めるDesmosの回帰構文は何ですか？",
+        "answer": "データを表として入力し、式リストにy₁ ~ mx₁ + bと入力します。Desmosは最小二乗法の直線を当てはめ、傾きmと切片bを報告します。これはこのウェブサイトの直線回帰計算機と同じ最小二乗法の計算です。"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Desmos傾き計算機の使い方",
+    "steps": [
+      {
+        "name": "方程式から",
+        "text": "Desmosでは、方程式を式リストに入力します。例: y = 2x + 3。直線がグラフに表示され、傾きはxの係数（2）です。方程式が2x + 3y = 6のような別の形の場合は、まず傾き切片形に変形するか、このページの方程式モードに任せてください。"
+      },
+      {
+        "name": "2点から",
+        "text": "2点をプロットし、座標を代入した傾きの公式(y₂ − y₁) / (x₂ − x₁)を入力するか、点を通る直線を描いてその方程式を読み取ります。このページでグラフ上の点をドラッグすると同じことができます。点が動くと傾きが更新されます。"
+      },
+      {
+        "name": "表から（回帰）",
+        "text": "データを表として入力し、y₁ ~ mx₁ + bと入力します。Desmosは最小二乗法の直線を当てはめ、最適な傾きmと切片bを報告します。これはこのウェブサイトの直線回帰計算機と同じ計算です。"
+      },
+      {
+        "name": "平行線と垂直線",
+        "text": "与えられた直線に平行な直線は同じ傾きを持ちます。垂直な直線は負の逆数の傾きを持つため、m₁ × m₂ = −1です。Desmosでは、自分の点を通る新しい方程式を入力します。このページでは、平行と垂直モードが代わりに求め、グラフに直角を示します。"
+      }
+    ]
+  },
+  "tryIt": "この例を試す",
+  "breadcrumbs": [
+    {
+      "label": "ホーム",
+      "href": "/"
+    },
+    {
+      "label": "Desmos傾き計算機"
+    }
+  ],
+  "authorNote": "<strong>著者: James Smith</strong><br />\nこのページの数学コンテンツは、CalculatorSlopeの\n<a href=\"/editorial-policy/\">編集基準</a>に従っています。公式は\n検証され、例は計算機自体から作成され、\n特殊なケースは明確に述べられています。"
+}

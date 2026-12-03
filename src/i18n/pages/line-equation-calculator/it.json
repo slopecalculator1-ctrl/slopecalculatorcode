@@ -1,0 +1,412 @@
+{
+  "slug": "line-equation-calculator",
+  "title": "Calcolatore dell’equazione di una retta – Tutte e quattro le forme 2027",
+  "description": "Trova l’equazione di una retta da due punti o da un punto e una pendenza nel 2027. Ottieni le forme pendenza-intercetta, punto-pendenza, standard e generale con passaggi.",
+  "h1": "Calcolatore dell’equazione di una retta",
+  "lead": "Il **Calcolatore dell'equazione di una linea** trova l'equazione della linea che passa attraverso due punti o attraverso un punto con una pendenza nota. Ottieni ogni forma della stessa linea: pendenza-intercetta, punto-pendenza, standard e generale - con passaggi e un grafico interattivo.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Equazione di un calcolatore di linea",
+      "modeLabel": "Modalità calcolatrice",
+      "modeTwoPoints": "Due punti",
+      "modePointSlope": "Punto e pendenza",
+      "dragTip": "Suggerimento: trascina i punti sul grafico o utilizza i tasti freccia quando è focalizzato un punto. Le coordinate sottostanti si aggiornano automaticamente.",
+      "pointALabel": "Punto A",
+      "pointBLabel": "Punto B",
+      "pointLabel": "Punto",
+      "slopeLabel": "Pendenza (m)",
+      "inputHint": "Inserisci un numero, un decimale o una frazione.",
+      "pointSlopeHint": "Immettere un punto sulla linea e la pendenza.",
+      "calculateButton": "Calcolare",
+      "resetButton": "Reset",
+      "tryExampleButton": "Prova un esempio",
+      "resultsHeading": "Risultato",
+      "resultEmptyInitial": "Immettere le coordinate di due punti per calcolare l'equazione della retta.",
+      "resultLabel": "Equazione della retta",
+      "copyButton": "Copia risultato",
+      "graphSummary": "Grafico",
+      "zoomInButton": "Ingrandisci",
+      "zoomOutButton": "Rimpicciolisci",
+      "graphResetButton": "Reimposta il grafico",
+      "detailsSummary": "Risultati dettagliati",
+      "detailSlope": "Pendenza (m)",
+      "detailSlopeIntercept": "Forma pendenza-intercetta",
+      "detailPointSlope": "Forma punto-pendenza",
+      "detailStandard": "Forma standard",
+      "detailGeneral": "Forma generale",
+      "detailYIntercept": "Intercetta Y (b)",
+      "detailXIntercept": "Intercetta X",
+      "detailClassification": "Classificazione",
+      "stepsHeading": "Soluzione passo dopo passo",
+      "stepsEmpty": "I passaggi del calcolo verranno visualizzati qui dopo aver calcolato l'equazione della linea.",
+      "graphTitle": "Grafico a linee",
+      "graphDescription": "Grafico interattivo che mostra la linea. Trascina un punto per modificarlo oppure utilizza i tasti freccia quando un punto è focalizzato.",
+      "graphAriaLabel": "Grafico delle coordinate interattivo",
+      "graphEmptyText": "Immettere i valori per tracciare la linea."
+    },
+    "templates": {
+      "errorDistinctPoints": "Inserisci due punti distinti per determinare una linea univoca.",
+      "errorEmpty": "Controlla gli input sopra: l'equazione della linea non può ancora essere calcolata.",
+      "graphDescEmpty": "Nessun grafico è ancora mostrato. Immettere valori validi per tracciare la linea.",
+      "graphDescVertical": "Grafico della linea verticale da {equation} a {pointA} e {pointB}. La pendenza non è definita.",
+      "graphDescLine": "Grafico della retta passante per {pointA} e {pointB}. La sua equazione è {equation}.",
+      "noteVertical": "Linea verticale: la pendenza non è definita, quindi non esiste una forma di intercettazione pendenza o pendenza punto.",
+      "noteHorizontal": "Linea orizzontale: la pendenza è 0.",
+      "noteNegative": "Pendenza negativa: la linea cade da sinistra a destra.",
+      "notePositive": "Pendenza positiva: la linea sale da sinistra a destra.",
+      "classificationVertical": "Linea verticale",
+      "classificationZero": "Pendenza nulla",
+      "classificationNegative": "Pendenza negativa",
+      "classificationPositive": "Pendenza positiva",
+      "statusVertical": "Linea verticale {equation}. La pendenza non è definita.",
+      "statusResult": "L'equazione della retta è {equation}.",
+      "statusReset": "Reimpostazione della calcolatrice. Immettere i valori per calcolare l'equazione della linea.",
+      "copyTitle": "Equazione di un calcolatore di linea — CalculatorSlope",
+      "copyPoints": "Punti: A {pointA}, B {pointB}",
+      "copySlope": "Pendenza: {slope}",
+      "copySlopeUndefined": "Pendenza: indefinita",
+      "copySlopeIntercept": "Forma dell'intercettazione della pendenza: {form}",
+      "copySlopeInterceptEmpty": "Forma pendenza-intercetta: —",
+      "copyPointSlope": "Forma punto-pendenza: {form}",
+      "copyPointSlopeEmpty": "Forma della pendenza puntuale: —",
+      "copyStandard": "Forma standard: {equation}",
+      "copyGeneral": "Forma generale: {equation}",
+      "copyYIntercept": "Intercetta Y: {value}",
+      "copyYInterceptEmpty": "Intercetta Y: —",
+      "copyXIntercept": "Intercetta X: {value}",
+      "copyXInterceptEmpty": "Intercetta X: —",
+      "copySuccess": "Copiato negli appunti.",
+      "copyFailed": "Copia non riuscita: seleziona i risultati manualmente.",
+      "detailSlopeUndefined": "Indefinito",
+      "detailSlopeApprox": "{slope} (≈ {decimal})",
+      "detailXInterceptEvery": "Ogni punto della linea",
+      "graphRunLabel": "Distanza: {run}",
+      "graphRiseLabel": "Dislivello: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphUndefinedSlope": "Pendenza non definita",
+      "graphYIntPrefix": "y-int",
+      "graphXIntPrefix": "x-int",
+      "graphPointAriaDraggable": "Puntare {name} in ({x}, {y}). Usa i tasti freccia per spostarlo.",
+      "graphPointAriaStatic": "Punto {name} in ({x}, {y})",
+      "stepTitleFindB": "Passaggio {n}: trova l'intercetta y",
+      "stepFindBFormula": "b = y₁ − mx₁",
+      "stepFindBSubstitution": "b = {y1} − {m} × {x1} = {y1} − {mx1} = {b}",
+      "stepFindBDetail": "Sostituisci il primo punto in y = mx + b e risolvi per b.",
+      "stepFindBResult": "b = {b}",
+      "stepTitleGeneralForm": "Passaggio {n}: scrivere la forma standard e quella generale",
+      "stepGeneralFormFormula": "(y₁ − y₂)x + (x₂ − x₁)y = x₂y₁ − x₁y₂",
+      "stepGeneralFormSubstitution": "({y1} − {y2})x + ({x2} − {x1})y = {x2} × {y1} − {x1} × {y2}",
+      "stepGeneralFormSubstitutionRaw": "({y1} − {y2})x + ({x2} − {x1})y = {x2} × {y1} − {x1} × {y2} — ovvero {raw}",
+      "stepGeneralFormDetail": "La forma generale deriva direttamente dai due punti. Semplificando si ottiene la forma standard Ax + By = C.",
+      "stepTitleStateResult": "Passaggio {n}: indicare il risultato",
+      "stepStateResultDetail": "Tutte queste forme descrivono la stessa linea: intercetta-pendenza {slopeIntercept}, pendenza-punto {pointSlope} e forma standard {standard}.",
+      "stepTitleIdentifyPS": "Passaggio {n}: identificare il punto e la pendenza",
+      "stepIdentifyPSDetail": "La retta passa per {point}, quindi x₁ = {x1} e y₁ = {y1}. La pendenza è m = {m}.",
+      "stepIdentifyPSResult": "Punto {point}, m = {m}",
+      "stepTitleWriteSI": "Passo {n}: Scrivi la forma pendenza-intercetta",
+      "stepWriteSIFormula": "y = mx + b",
+      "stepWriteSIDetail": "Sostituisci m con {m} e b con {b}.",
+      "stepTitleWritePS": "Passo {n}: Scrivi la forma punto-pendenza",
+      "stepWritePSFormula": "y − y₁ = m(x − x₁)",
+      "stepWritePSDetailTwoPoints": "Utilizza il punto A {point} come ancoraggio.",
+      "stepWritePSDetailPoint": "Utilizza {point} come punto di ancoraggio.",
+      "stepTitleWriteEquation": "Passaggio {n}: scrivere l'equazione della retta",
+      "stepIdenticalDetail": "Due punti identici non determinano un'unica retta, quindi non c'è alcuna equazione da scrivere.",
+      "stepIdenticalResult": "Nessuna linea unica",
+      "stepVerticalStateDetail": "Una linea verticale non ha pendenza, quindi non ha forma di pendenza-intercetta o di pendenza-punto. La sua equazione è {standard}."
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Equazione di un diagramma del calcolatore di linea: y = 2x + 1 attraverso (1, 3) e (4, 9)",
+          "caption": "Equazione di un calcolatore di linea — y = 2x + 1 fino a (1, 3) e (4, 9)",
+          "height": 300,
+          "src": "/images/line-equation-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "L'equazione di una retta è un'equazione le cui soluzioni sono esattamente i punti di quella retta. Un punto giace sulla retta quando le sue coordinate soddisfano l'equazione, e nessun altro punto lo fa. Due punti distinti determinano esattamente una retta, quindi bastano due punti per trovare la sua equazione.",
+          "type": "p"
+        },
+        {
+          "text": "Una riga può essere scritta in diverse forme. La forma pendenza-intercetta mostra la pendenza e l'intercetta y. La forma punto-pendenza mostra un punto e la pendenza. La forma standard e la forma generale utilizzano coefficienti interi. Sembrano diversi, ma descrivono la stessa linea: ogni punto che soddisfa una forma li soddisfa tutti.",
+          "type": "p"
+        }
+      ],
+      "h2": "Qual è l'equazione di una linea?",
+      "id": "what-is-the-equation-of-a-line"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Tutto inizia con la pendenza tra i due punti:",
+          "type": "p"
+        },
+        {
+          "tex": "m = \\frac{y_2 - y_1}{x_2 - x_1}",
+          "type": "formula"
+        },
+        {
+          "text": "Quindi l'intercetta y deriva dal primo punto:",
+          "type": "p"
+        },
+        {
+          "tex": "b = y_1 - mx_1",
+          "type": "formula"
+        },
+        {
+          "text": "Con m e b noti, la retta può essere scritta nella forma pendenza-intercetta e nella forma punto-pendenza:",
+          "type": "p"
+        },
+        {
+          "tex": "y = mx + b",
+          "type": "formula"
+        },
+        {
+          "tex": "y - y_1 = m(x - x_1)",
+          "type": "formula"
+        },
+        {
+          "text": "La forma standard utilizza coefficienti interi, Ax + By = C:",
+          "type": "p"
+        },
+        {
+          "tex": "Ax + By = C",
+          "type": "formula"
+        },
+        {
+          "text": "La forma generale è costruita direttamente dai due punti, e funziona anche per le linee verticali, perché non si divide mai per la variazione orizzontale:",
+          "type": "p"
+        },
+        {
+          "tex": "(y_1 - y_2)x + (x_2 - x_1)y = x_2y_1 - x_1y_2",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Simbolo",
+            "Senso"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Pendenza della linea"
+            ],
+            [
+              "<em>b</em>",
+              "Intercetta Y"
+            ],
+            [
+              "<em>x&#8321;, y&#8321;</em>",
+              "Coordinate del primo punto"
+            ],
+            [
+              "<em>x&#8322;, y&#8322;</em>",
+              "Coordinate del secondo punto"
+            ],
+            [
+              "<em>A, B, C</em>",
+              "Coefficienti interi della forma standard"
+            ]
+          ],
+          "type": "table"
+        }
+      ],
+      "h2": "Formule dell'equazione di una linea",
+      "id": "equation-of-a-line-formulas"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Da due punti",
+          "type": "h3"
+        },
+        {
+          "text": "Scegli la modalità Due Punti e inserisci entrambi i punti. La calcolatrice trova la pendenza, quindi l'intercetta y, quindi scrive la linea nella forma pendenza-intercetta, pendenza-punto, standard e generale. Trascina uno dei punti sul grafico per modificare la linea e osservare l'aggiornamento congiunto di tutti e quattro i moduli.",
+          "type": "p"
+        },
+        {
+          "text": "Da un punto e una pendenza",
+          "type": "h3"
+        },
+        {
+          "text": "Scegli la modalità Punto e pendenza e inserisci un punto e la pendenza. La calcolatrice trova l'intercetta y da b = y₁ − mx₁ e scrive le stesse quattro forme.",
+          "type": "p"
+        }
+      ],
+      "h2": "Come utilizzare il Calcolatore di equazione di retta",
+      "id": "how-to-use"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Ciascun esempio riportato di seguito mostra il calcolo completo. Seleziona &ldquo;Tprova questo esempio&rdquo; per caricarlo nella calcolatrice sopra.",
+          "type": "p"
+        },
+        {
+          "answer": "Risposta: y = 2x + 1, y − 3 = 2(x − 1) e 2x − y = −1 — tutta la stessa riga.",
+          "given": "Dati: (1, 3) e (4, 9).",
+          "mode": "two-points",
+          "steps": [
+            "Trova la pendenza: m = (9 − 3) / (4 − 1) = 6 / 3 = 2.",
+            "Trova l'intercetta y: b = 3 − 2 × 1 = 1.",
+            "Forma dell'intercettazione della pendenza: y = 2x + 1.",
+            "Forma punto-pendenza: y − 3 = 2(x − 1).",
+            "Forma standard e generale: 2x − y = −1."
+          ],
+          "title": "Esempio 1 — Due punti, tutte e quattro le forme",
+          "type": "example",
+          "values": {
+            "x1": "1",
+            "x2": "4",
+            "y1": "3",
+            "y2": "9"
+          }
+        },
+        {
+          "answer": "Risposta: x = 4. La pendenza non è definita.",
+          "given": "Dati: (4, 1) e (4, 7).",
+          "mode": "two-points",
+          "steps": [
+            "Le coordinate x sono uguali, quindi la distanza è 0 e la pendenza non è definita.",
+            "La linea è verticale, quindi non ha forma di pendenza-intercetta o di pendenza-punto.",
+            "La forma generale dà x = 4."
+          ],
+          "title": "Esempio 2 — Linea verticale",
+          "type": "example",
+          "values": {
+            "x1": "4",
+            "x2": "4",
+            "y1": "1",
+            "y2": "7"
+          }
+        },
+        {
+          "answer": "Risposta: y = 5. La pendenza è 0 e la linea è orizzontale.",
+          "given": "Dati: (0, 5) e (3, 5).",
+          "mode": "two-points",
+          "steps": [
+            "Trova la pendenza: m = (5 − 5) / (3 − 0) = 0 / 3 = 0.",
+            "Trova l'intercetta y: b = 5 − 0 × 0 = 5.",
+            "La forma pendenza-intercetta è y = 0x + 5, che si semplifica in y = 5."
+          ],
+          "title": "Esempio 3 — Linea orizzontale",
+          "type": "example",
+          "values": {
+            "x1": "0",
+            "x2": "3",
+            "y1": "5",
+            "y2": "5"
+          }
+        }
+      ],
+      "h2": "Esempi di calcolatrice di equazione di una linea",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Linee verticali.** Quando entrambi i punti condividono la stessa coordinata x, la pendenza non è definita e la linea è x = a. Non esiste una forma con intercetta di pendenza o con pendenza di punto, ma le forme standard e generale funzionano ancora.",
+          "type": "p"
+        },
+        {
+          "text": "**Linee orizzontali.** Quando entrambi i punti condividono la stessa coordinata y, la pendenza è 0 e la linea è y = b. Non ha una singola intercetta x a meno che b = 0, nel qual caso la linea è l'asse x stesso.",
+          "type": "p"
+        },
+        {
+          "text": "**Punti identici.** Due punti identici non determinano una linea unica, quindi non c'è alcuna equazione da trovare.",
+          "type": "p"
+        }
+      ],
+      "h2": "Casi particolari e limitazioni",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "trovare la pendenza di una linea da due punti, un'equazione o dislivello e distanza.",
+              "href": "/",
+              "name": "Calcolatore di pendenza"
+            },
+            {
+              "description": "scrivere una retta passante per un punto noto con pendenza nota.",
+              "href": "/point-slope-form-calculator/",
+              "name": "Calcolatore della forma punto-pendenza"
+            },
+            {
+              "description": "scrivi una riga come y = mx + b.",
+              "href": "/slope-intercept-form-calculator/",
+              "name": "Calcolatore della forma pendenza-intercetta"
+            },
+            {
+              "description": "trovare una retta parallela o perpendicolare ad una retta data passante per un punto.",
+              "href": "/parallel-perpendicular-line-calculator/",
+              "name": "Calcolatore di rette parallele e perpendicolari"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Calcolatori correlati",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Domande frequenti",
+    "items": [
+      {
+        "answer": "Per prima cosa trova la pendenza con m = (y₂ − y₁) / (x₂ − x₁). Quindi trova l'intercetta y con b = y₁ − mx₁. L'equazione è y = mx + b. Ad esempio, i punti (1, 3) e (4, 9) danno m = 2 e b = 1, quindi l'equazione è y = 2x + 1.",
+        "question": "Come si trova l'equazione di una retta che parte da due punti?"
+      },
+      {
+        "answer": "La stessa linea può essere scritta nella forma pendenza-intercetta (y = mx + b), forma punto-pendenza (y − y₁ = m(x − x₁)), forma standard (Ax + By = C) e forma generale ((y₁ − y₂)x + (x₂ − x₁)y = x₂y₁ − x₁y₂). Ogni forma mostra la stessa linea da un angolo diverso: la forma con intercetta di pendenza mostra la pendenza e l'intercetta, la forma di pendenza con punto mostra un punto e la pendenza e le forme standard e generali utilizzano coefficienti interi.",
+        "question": "Quali sono le diverse forme dell'equazione di una retta?"
+      },
+      {
+        "answer": "Una linea verticale ha l'equazione x = a, dove a è la coordinata x condivisa da ogni punto della linea. Ad esempio, i punti (4, 1) e (4, 7) danno la retta x = 4. Una linea verticale non ha pendenza, quindi non ha forma di pendenza-intercetta o di pendenza-punto.",
+        "question": "Come trovi l'equazione di una linea verticale?"
+      },
+      {
+        "answer": "La forma generale costruita da due punti (x₁, y₁) e (x₂, y₂) è (y₁ − y₂)x + (x₂ − x₁)y = x₂y₁ − x₁y₂. Funziona per ogni linea, comprese le linee verticali, perché non si divide mai in base al cambiamento orizzontale. Dopo la semplificazione, corrisponde alla forma standard Ax + By = C.",
+        "question": "Qual è la forma generale di una linea?"
+      },
+      {
+        "answer": "SÌ. Le forme sono riarrangiamenti l'una dell'altra, non linee diverse. Per i punti (1, 3) e (4, 9), y = 2x + 1, y − 3 = 2(x − 1), e 2x − y = −1 descrivono tutti la stessa retta: qualsiasi punto che ne soddisfi uno li soddisfa tutti.",
+        "question": "Tutti i moduli descrivono la stessa linea?"
+      },
+      {
+        "answer": "Due punti identici non determinano una linea unica – infinite linee passano per un singolo punto – quindi non c’è alcuna equazione da trovare. La calcolatrice riporta che i punti non determinano una linea univoca.",
+        "question": "E se i due punti fossero uguali?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Come utilizzare il Calcolatore di equazione di retta",
+    "steps": [
+      {
+        "name": "Da due punti",
+        "text": "Scegli la modalità Due Punti e inserisci entrambi i punti. La calcolatrice trova la pendenza, quindi l'intercetta y, quindi scrive la linea nella forma pendenza-intercetta, pendenza-punto, standard e generale. Trascina uno dei punti sul grafico per modificare la linea e osservare l'aggiornamento congiunto di tutti e quattro i moduli."
+      },
+      {
+        "name": "Da un punto e una pendenza",
+        "text": "Scegli la modalità Punto e pendenza e inserisci un punto e la pendenza. La calcolatrice trova l'intercetta y da b = y₁ − mx₁ e scrive le stesse quattro forme."
+      }
+    ]
+  },
+  "tryIt": "Prova questo esempio",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Home"
+    },
+    {
+      "label": "Calcolatore dell’equazione di una retta"
+    }
+  ],
+  "authorNote": "<strong>Autore: James Smith</strong><br />\nI contenuti matematici di questa pagina seguono gli standard editoriali di CalculatorSlope: le formule sono verificate, gli esempi sono ricavati dalla calcolatrice stessa e i casi particolari sono indicati chiaramente.\nConsulta la <a href=\"/editorial-policy/\">Politica editoriale</a> per sapere come vengono controllate formule ed esempi."
+}

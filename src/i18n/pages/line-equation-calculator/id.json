@@ -1,0 +1,412 @@
+{
+  "slug": "line-equation-calculator",
+  "title": "Kalkulator Persamaan Garis – Keempat Bentuk 2027",
+  "description": "Temukan persamaan garis dari dua titik atau dari titik dan kemiringan pada 2027. Dapatkan bentuk slope-intercept, titik-kemiringan, standar, dan umum beserta langkah.",
+  "h1": "Kalkulator Persamaan Garis",
+  "lead": "**Kalkulator Persamaan Garis** menemukan persamaan garis melalui dua titik, atau melalui titik dengan kemiringan yang diketahui. Dapatkan setiap bentuk garis yang sama — slope-intercept, titik-kemiringan, standar, dan umum — dengan langkah dan grafik interaktif.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Kalkulator persamaan garis",
+      "modeLabel": "Mode kalkulator",
+      "modeTwoPoints": "Dua Titik",
+      "modePointSlope": "Titik & Kemiringan",
+      "dragTip": "Tips: seret titik pada grafik, atau gunakan tombol panah saat titik difokuskan. Koordinat di bawah diperbarui secara otomatis.",
+      "pointALabel": "Titik A",
+      "pointBLabel": "Titik B",
+      "pointLabel": "Titik",
+      "slopeLabel": "Kemiringan (m)",
+      "inputHint": "Masukkan angka, desimal, atau pecahan.",
+      "pointSlopeHint": "Masukkan satu titik pada garis dan kemiringan.",
+      "calculateButton": "Hitung",
+      "resetButton": "Atur Ulang",
+      "tryExampleButton": "Coba Contoh",
+      "resultsHeading": "Hasil",
+      "resultEmptyInitial": "Masukkan koordinat dua titik untuk menghitung persamaan garis.",
+      "resultLabel": "Persamaan garis",
+      "copyButton": "Salin Hasil",
+      "graphSummary": "Grafik",
+      "zoomInButton": "Perbesar",
+      "zoomOutButton": "Perkecil",
+      "graphResetButton": "Atur Ulang Grafik",
+      "detailsSummary": "Hasil terperinci",
+      "detailSlope": "Kemiringan (m)",
+      "detailSlopeIntercept": "Bentuk slope-intercept",
+      "detailPointSlope": "Bentuk titik-kemiringan",
+      "detailStandard": "Bentuk standar",
+      "detailGeneral": "Bentuk umum",
+      "detailYIntercept": "Perpotongan-Y (b)",
+      "detailXIntercept": "Perpotongan-X",
+      "detailClassification": "Klasifikasi",
+      "stepsHeading": "Solusi langkah demi langkah",
+      "stepsEmpty": "Langkah perhitungan akan muncul di sini setelah Anda menghitung persamaan garis.",
+      "graphTitle": "Grafik garis",
+      "graphDescription": "Grafik interaktif yang menunjukkan garis. Seret titik untuk mengubahnya, atau gunakan tombol panah saat titik difokuskan.",
+      "graphAriaLabel": "Grafik koordinat interaktif",
+      "graphEmptyText": "Masukkan nilai untuk menggambar garis."
+    },
+    "templates": {
+      "errorDistinctPoints": "Masukkan dua titik berbeda untuk menentukan garis yang unik.",
+      "errorEmpty": "Periksa input di atas — persamaan garis belum dapat dihitung.",
+      "graphDescEmpty": "Belum ada grafik yang ditampilkan. Masukkan nilai yang valid untuk menggambar garis.",
+      "graphDescVertical": "Grafik garis vertikal {equation} melalui {pointA} dan {pointB}. Kemiringannya tidak terdefinisi.",
+      "graphDescLine": "Grafik garis melalui {pointA} dan {pointB}. Persamaannya adalah {equation}.",
+      "noteVertical": "Garis vertikal — kemiringan tidak terdefinisi, sehingga tidak ada bentuk slope-intercept atau titik-kemiringan.",
+      "noteHorizontal": "Garis horizontal — kemiringannya 0.",
+      "noteNegative": "Kemiringan negatif — garis turun dari kiri ke kanan.",
+      "notePositive": "Kemiringan positif — garis naik dari kiri ke kanan.",
+      "classificationVertical": "Garis vertikal",
+      "classificationZero": "Kemiringan nol",
+      "classificationNegative": "Kemiringan negatif",
+      "classificationPositive": "Kemiringan positif",
+      "statusVertical": "Garis vertikal {equation}. Kemiringannya tidak terdefinisi.",
+      "statusResult": "Persamaan garis adalah {equation}.",
+      "statusReset": "Kalkulator diatur ulang. Masukkan nilai untuk menghitung persamaan garis.",
+      "copyTitle": "Kalkulator Persamaan Garis — CalculatorSlope",
+      "copyPoints": "Titik: A {pointA}, B {pointB}",
+      "copySlope": "Kemiringan: {slope}",
+      "copySlopeUndefined": "Kemiringan: tidak terdefinisi",
+      "copySlopeIntercept": "Bentuk slope-intercept: {form}",
+      "copySlopeInterceptEmpty": "Bentuk slope-intercept: —",
+      "copyPointSlope": "Bentuk titik-kemiringan: {form}",
+      "copyPointSlopeEmpty": "Bentuk titik-kemiringan: —",
+      "copyStandard": "Bentuk standar: {equation}",
+      "copyGeneral": "Bentuk umum: {equation}",
+      "copyYIntercept": "Perpotongan-Y: {value}",
+      "copyYInterceptEmpty": "Perpotongan-Y: —",
+      "copyXIntercept": "Perpotongan-X: {value}",
+      "copyXInterceptEmpty": "Perpotongan-X: —",
+      "copySuccess": "Disalin ke papan klip.",
+      "copyFailed": "Penyalinan gagal — pilih hasilnya secara manual.",
+      "detailSlopeUndefined": "Tidak terdefinisi",
+      "detailSlopeApprox": "{slope} (≈ {decimal})",
+      "detailXInterceptEvery": "Setiap titik pada garis",
+      "graphRunLabel": "Jarak datar: {run}",
+      "graphRiseLabel": "Kenaikan: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphUndefinedSlope": "Kemiringan tidak terdefinisi",
+      "graphYIntPrefix": "perpotongan-y",
+      "graphXIntPrefix": "perpotongan-x",
+      "graphPointAriaDraggable": "Titik {name} di ({x}, {y}). Gunakan tombol panah untuk memindahkannya.",
+      "graphPointAriaStatic": "Titik {name} di ({x}, {y})",
+      "stepTitleFindB": "Langkah {n}: Temukan perpotongan-y",
+      "stepFindBFormula": "b = y₁ − mx₁",
+      "stepFindBSubstitution": "b = {y1} − {m} × {x1} = {y1} − {mx1} = {b}",
+      "stepFindBDetail": "Substitusikan titik pertama ke dalam y = mx + b dan selesaikan untuk b.",
+      "stepFindBResult": "b = {b}",
+      "stepTitleGeneralForm": "Langkah {n}: Tulis bentuk standar dan umum",
+      "stepGeneralFormFormula": "(y₁ − y₂)x + (x₂ − x₁)y = x₂y₁ − x₁y₂",
+      "stepGeneralFormSubstitution": "({y1} − {y2})x + ({x2} − {x1})y = {x2} × {y1} − {x1} × {y2}",
+      "stepGeneralFormSubstitutionRaw": "({y1} − {y2})x + ({x2} − {x1})y = {x2} × {y1} − {x1} × {y2} — yaitu, {raw}",
+      "stepGeneralFormDetail": "Bentuk umum berasal langsung dari kedua titik. Penyederhanaan menghasilkan bentuk standar Ax + By = C.",
+      "stepTitleStateResult": "Langkah {n}: Nyatakan hasil",
+      "stepStateResultDetail": "Semua bentuk ini menggambarkan garis yang sama: slope-intercept {slopeIntercept}, titik-kemiringan {pointSlope}, dan bentuk standar {standard}.",
+      "stepTitleIdentifyPS": "Langkah {n}: Kenali titik dan kemiringan",
+      "stepIdentifyPSDetail": "Garis melalui {point}, sehingga x₁ = {x1} dan y₁ = {y1}. Kemiringannya adalah m = {m}.",
+      "stepIdentifyPSResult": "Titik {point}, m = {m}",
+      "stepTitleWriteSI": "Langkah {n}: Tulis bentuk slope-intercept",
+      "stepWriteSIFormula": "y = mx + b",
+      "stepWriteSIDetail": "Ganti m dengan {m} dan b dengan {b}.",
+      "stepTitleWritePS": "Langkah {n}: Tulis bentuk titik-kemiringan",
+      "stepWritePSFormula": "y − y₁ = m(x − x₁)",
+      "stepWritePSDetailTwoPoints": "Gunakan titik A {point} sebagai jangkar.",
+      "stepWritePSDetailPoint": "Gunakan {point} sebagai titik jangkar.",
+      "stepTitleWriteEquation": "Langkah {n}: Tulis persamaan garis",
+      "stepIdenticalDetail": "Dua titik yang sama tidak menentukan garis yang unik, sehingga tidak ada persamaan untuk ditulis.",
+      "stepIdenticalResult": "Tidak ada garis unik",
+      "stepVerticalStateDetail": "Garis vertikal tidak memiliki kemiringan, sehingga tidak memiliki bentuk slope-intercept atau titik-kemiringan. Persamaannya adalah {standard}."
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Diagram Kalkulator Persamaan Garis: y = 2x + 1 melalui (1, 3) dan (4, 9)",
+          "caption": "Kalkulator Persamaan Garis — y = 2x + 1 melalui (1, 3) dan (4, 9)",
+          "height": 300,
+          "src": "/images/line-equation-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "Persamaan garis adalah persamaan yang solusinya tepat titik-titik pada garis itu. Suatu titik terletak pada garis ketika koordinatnya memenuhi persamaan, dan tidak ada titik lain yang demikian. Dua titik berbeda menentukan tepat satu garis, sehingga dua titik cukup untuk menemukan persamaannya.",
+          "type": "p"
+        },
+        {
+          "text": "Satu garis dapat ditulis dalam beberapa bentuk. Bentuk slope-intercept menunjukkan kemiringan dan perpotongan-y. Bentuk titik-kemiringan menunjukkan titik dan kemiringan. Bentuk standar dan bentuk umum menggunakan koefisien bilangan bulat. Bentuk-bentuk itu tampak berbeda, tetapi menggambarkan garis yang sama — titik mana pun yang memenuhi satu bentuk memenuhi semuanya.",
+          "type": "p"
+        }
+      ],
+      "h2": "Apa Itu Persamaan Garis?",
+      "id": "what-is-the-equation-of-a-line"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Semuanya dimulai dengan kemiringan antara kedua titik:",
+          "type": "p"
+        },
+        {
+          "tex": "m = \\frac{y_2 - y_1}{x_2 - x_1}",
+          "type": "formula"
+        },
+        {
+          "text": "Kemudian perpotongan-y berasal dari titik pertama:",
+          "type": "p"
+        },
+        {
+          "tex": "b = y_1 - mx_1",
+          "type": "formula"
+        },
+        {
+          "text": "Dengan m dan b diketahui, garis dapat ditulis dalam bentuk slope-intercept dan dalam bentuk titik-kemiringan:",
+          "type": "p"
+        },
+        {
+          "tex": "y = mx + b",
+          "type": "formula"
+        },
+        {
+          "tex": "y - y_1 = m(x - x_1)",
+          "type": "formula"
+        },
+        {
+          "text": "Bentuk standar menggunakan koefisien bilangan bulat, Ax + By = C:",
+          "type": "p"
+        },
+        {
+          "tex": "Ax + By = C",
+          "type": "formula"
+        },
+        {
+          "text": "Bentuk umum dibangun langsung dari kedua titik, dan bentuk ini juga berlaku untuk garis vertikal, karena bentuk ini tidak pernah membagi dengan perubahan horizontal:",
+          "type": "p"
+        },
+        {
+          "tex": "(y_1 - y_2)x + (x_2 - x_1)y = x_2y_1 - x_1y_2",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Simbol",
+            "Arti"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Kemiringan garis"
+            ],
+            [
+              "<em>b</em>",
+              "Perpotongan-Y"
+            ],
+            [
+              "<em>x&#8321;, y&#8321;</em>",
+              "Koordinat titik pertama"
+            ],
+            [
+              "<em>x&#8322;, y&#8322;</em>",
+              "Koordinat titik kedua"
+            ],
+            [
+              "<em>A, B, C</em>",
+              "Koefisien bilangan bulat bentuk standar"
+            ]
+          ],
+          "type": "table"
+        }
+      ],
+      "h2": "Rumus Persamaan Garis",
+      "id": "equation-of-a-line-formulas"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Dari Dua Titik",
+          "type": "h3"
+        },
+        {
+          "text": "Pilih mode Dua Titik dan masukkan kedua titik. Kalkulator menemukan kemiringan, lalu perpotongan-y, lalu menulis garis dalam bentuk slope-intercept, titik-kemiringan, standar, dan umum. Seret salah satu titik pada grafik untuk mengubah garis dan saksikan keempat bentuk diperbarui bersamaan.",
+          "type": "p"
+        },
+        {
+          "text": "Dari Titik dan Kemiringan",
+          "type": "h3"
+        },
+        {
+          "text": "Pilih mode Titik & Kemiringan dan masukkan satu titik dan kemiringan. Kalkulator menemukan perpotongan-y dari b = y₁ − mx₁ dan menulis keempat bentuk yang sama.",
+          "type": "p"
+        }
+      ],
+      "h2": "Cara Menggunakan Kalkulator Persamaan Garis",
+      "id": "how-to-use"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Setiap contoh di bawah menunjukkan perhitungan lengkap. Pilih &ldquo;Coba Contoh Ini&rdquo; untuk memuatnya ke kalkulator di atas.",
+          "type": "p"
+        },
+        {
+          "answer": "Jawaban: y = 2x + 1, y − 3 = 2(x − 1), dan 2x − y = −1 — semuanya garis yang sama.",
+          "given": "Diketahui: (1, 3) dan (4, 9).",
+          "mode": "two-points",
+          "steps": [
+            "Temukan kemiringan: m = (9 − 3) / (4 − 1) = 6 / 3 = 2.",
+            "Temukan perpotongan-y: b = 3 − 2 × 1 = 1.",
+            "Bentuk slope-intercept: y = 2x + 1.",
+            "Bentuk titik-kemiringan: y − 3 = 2(x − 1).",
+            "Bentuk standar dan umum: 2x − y = −1."
+          ],
+          "title": "Contoh 1 — Dua titik, keempat bentuk",
+          "type": "example",
+          "values": {
+            "x1": "1",
+            "x2": "4",
+            "y1": "3",
+            "y2": "9"
+          }
+        },
+        {
+          "answer": "Jawaban: x = 4. Kemiringannya tidak terdefinisi.",
+          "given": "Diketahui: (4, 1) dan (4, 7).",
+          "mode": "two-points",
+          "steps": [
+            "Koordinat-x sama, sehingga jarak datarnya adalah 0 dan kemiringan tidak terdefinisi.",
+            "Garisnya vertikal, sehingga tidak memiliki bentuk slope-intercept atau titik-kemiringan.",
+            "Bentuk umum menghasilkan x = 4."
+          ],
+          "title": "Contoh 2 — Garis vertikal",
+          "type": "example",
+          "values": {
+            "x1": "4",
+            "x2": "4",
+            "y1": "1",
+            "y2": "7"
+          }
+        },
+        {
+          "answer": "Jawaban: y = 5. Kemiringannya 0 dan garisnya horizontal.",
+          "given": "Diketahui: (0, 5) dan (3, 5).",
+          "mode": "two-points",
+          "steps": [
+            "Temukan kemiringan: m = (5 − 5) / (3 − 0) = 0 / 3 = 0.",
+            "Temukan perpotongan-y: b = 5 − 0 × 0 = 5.",
+            "Bentuk slope-intercept-nya adalah y = 0x + 5, yang disederhanakan menjadi y = 5."
+          ],
+          "title": "Contoh 3 — Garis horizontal",
+          "type": "example",
+          "values": {
+            "x1": "0",
+            "x2": "3",
+            "y1": "5",
+            "y2": "5"
+          }
+        }
+      ],
+      "h2": "Contoh Kalkulator Persamaan Garis",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Garis vertikal.** Ketika kedua titik memiliki koordinat-x yang sama, kemiringan tidak terdefinisi dan garisnya adalah x = a. Tidak ada bentuk slope-intercept atau titik-kemiringan, tetapi bentuk standar dan umum tetap berlaku.",
+          "type": "p"
+        },
+        {
+          "text": "**Garis horizontal.** Ketika kedua titik memiliki koordinat-y yang sama, kemiringannya adalah 0 dan garisnya adalah y = b. Garis tidak memiliki satu perpotongan-x kecuali b = 0, dalam hal ini garis itu adalah sumbu-x itu sendiri.",
+          "type": "p"
+        },
+        {
+          "text": "**Titik yang sama.** Dua titik yang sama tidak menentukan garis yang unik, sehingga tidak ada persamaan untuk dicari.",
+          "type": "p"
+        }
+      ],
+      "h2": "Kasus Khusus dan Batasan",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "temukan kemiringan garis dari dua titik, persamaan, atau kenaikan dan jarak datar.",
+              "href": "/",
+              "name": "Kalkulator Kemiringan"
+            },
+            {
+              "description": "tulis garis melalui titik yang diketahui dengan kemiringan yang diketahui.",
+              "href": "/point-slope-form-calculator/",
+              "name": "Kalkulator Bentuk Titik-Kemiringan"
+            },
+            {
+              "description": "tulis garis sebagai y = mx + b.",
+              "href": "/slope-intercept-form-calculator/",
+              "name": "Kalkulator Bentuk Slope-Intercept"
+            },
+            {
+              "description": "temukan garis yang sejajar atau tegak lurus dengan garis yang diberikan melalui satu titik.",
+              "href": "/parallel-perpendicular-line-calculator/",
+              "name": "Kalkulator Garis Sejajar dan Tegak Lurus"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Kalkulator Terkait",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Pertanyaan yang Sering Diajukan",
+    "items": [
+      {
+        "answer": "Pertama temukan kemiringan dengan m = (y₂ − y₁) / (x₂ − x₁). Kemudian temukan perpotongan-y dengan b = y₁ − mx₁. Persamaannya adalah y = mx + b. Misalnya, titik (1, 3) dan (4, 9) menghasilkan m = 2 dan b = 1, sehingga persamaannya adalah y = 2x + 1.",
+        "question": "Bagaimana cara mencari persamaan garis dari dua titik?"
+      },
+      {
+        "answer": "Garis yang sama dapat ditulis dalam bentuk slope-intercept (y = mx + b), bentuk titik-kemiringan (y − y₁ = m(x − x₁)), bentuk standar (Ax + By = C), dan bentuk umum ((y₁ − y₂)x + (x₂ − x₁)y = x₂y₁ − x₁y₂). Setiap bentuk menunjukkan garis yang sama dari sudut yang berbeda: bentuk slope-intercept menunjukkan kemiringan dan perpotongan, bentuk titik-kemiringan menunjukkan titik dan kemiringan, dan bentuk standar dan umum menggunakan koefisien bilangan bulat.",
+        "question": "Apa saja bentuk-bentuk persamaan garis yang berbeda?"
+      },
+      {
+        "answer": "Garis vertikal memiliki persamaan x = a, dengan a adalah koordinat-x yang dimiliki bersama oleh setiap titik pada garis. Misalnya, titik (4, 1) dan (4, 7) menghasilkan garis x = 4. Garis vertikal tidak memiliki kemiringan, sehingga tidak memiliki bentuk slope-intercept atau titik-kemiringan.",
+        "question": "Bagaimana cara mencari persamaan garis vertikal?"
+      },
+      {
+        "answer": "Bentuk umum yang dibangun dari dua titik (x₁, y₁) dan (x₂, y₂) adalah (y₁ − y₂)x + (x₂ − x₁)y = x₂y₁ − x₁y₂. Bentuk ini berlaku untuk setiap garis, termasuk garis vertikal, karena bentuk ini tidak pernah membagi dengan perubahan horizontal. Setelah disederhanakan, bentuk ini cocok dengan bentuk standar Ax + By = C.",
+        "question": "Apa bentuk umum dari sebuah garis?"
+      },
+      {
+        "answer": "Ya. Bentuk-bentuk itu adalah penataan ulang satu sama lain, bukan garis yang berbeda. Untuk titik (1, 3) dan (4, 9), y = 2x + 1, y − 3 = 2(x − 1), dan 2x − y = −1 semuanya menggambarkan garis yang sama: titik mana pun yang memenuhi satu bentuk memenuhi semuanya.",
+        "question": "Apakah semua bentuk menggambarkan garis yang sama?"
+      },
+      {
+        "answer": "Dua titik yang sama tidak menentukan garis yang unik — ada garis yang tak berhingga melalui satu titik — sehingga tidak ada persamaan untuk dicari. Kalkulator melaporkan bahwa titik-titik itu tidak menentukan garis yang unik.",
+        "question": "Bagaimana jika kedua titik sama?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Cara Menggunakan Kalkulator Persamaan Garis",
+    "steps": [
+      {
+        "name": "Dari Dua Titik",
+        "text": "Pilih mode Dua Titik dan masukkan kedua titik. Kalkulator menemukan kemiringan, lalu perpotongan-y, lalu menulis garis dalam bentuk slope-intercept, titik-kemiringan, standar, dan umum. Seret salah satu titik pada grafik untuk mengubah garis dan saksikan keempat bentuk diperbarui bersamaan."
+      },
+      {
+        "name": "Dari Titik dan Kemiringan",
+        "text": "Pilih mode Titik & Kemiringan dan masukkan satu titik dan kemiringan. Kalkulator menemukan perpotongan-y dari b = y₁ − mx₁ dan menulis keempat bentuk yang sama."
+      }
+    ]
+  },
+  "tryIt": "Coba Contoh Ini",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Beranda"
+    },
+    {
+      "label": "Kalkulator Persamaan Garis"
+    }
+  ],
+  "authorNote": "<strong>Penulis: James Smith</strong><br />\nKonten matematika di halaman ini mengikuti standar editorial CalculatorSlope: rumus diverifikasi, contoh dikerjakan\ndari kalkulator itu sendiri, dan kasus-kasus khusus dinyatakan dengan jelas.\nLihat <a href=\"/editorial-policy/\">Kebijakan Editorial</a> untuk mengetahui cara\nrumus dan contoh diperiksa."
+}

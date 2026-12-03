@@ -1,0 +1,655 @@
+{
+  "slug": "ada-ramp-calculator",
+  "title": "Kalkulator Tanjakan ADA – Cerun Maks 1:12 & Pelantar 2027",
+  "description": "Reka bentuk tanjakan kerusi roda mengikut Piawaian ADA 405 pada 2027: larian minimum pada cerun maksimum 1:12, pelantar, dan semakan pematuhan penuh bagi tanjakan sedia ada.",
+  "h1": "Kalkulator Tanjakan ADA — Cerun Maksimum 1:12",
+  "lead": "**Kalkulator Tanjakan ADA** mereka bentuk tanjakan kerusi roda mengikut Piawaian ADA untuk tanjakan (§405): larian minimum pada cerun maksimum 1:12, bilangan larian dan pelantar, dan semakan pematuhan bagi tanjakan sedia ada.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Kalkulator tanjakan ADA",
+      "modeRise": "Jumlah Kenaikan",
+      "modeAvailableRun": "Larian Tersedia",
+      "modeCheck": "Semak Tanjakan",
+      "totalRiseLabel": "Jumlah kenaikan (inci)",
+      "totalRiseHint": "Masukkan jumlah ketinggian yang mesti didaki tanjakan, dalam inci.",
+      "availableRunLabel": "Larian tersedia (kaki)",
+      "availableRunHint": "Masukkan ruang mengufuk yang tersedia untuk tanjakan, dalam kaki.",
+      "riseInchesLabel": "Kenaikan (inci)",
+      "checkRiseHint": "Masukkan kenaikan tanjakan dalam inci.",
+      "runInchesLabel": "Larian (inci)",
+      "checkRunHint": "Masukkan larian tanjakan dalam inci.",
+      "calculateButton": "Kira Tanjakan",
+      "modeLabel": "Mod kalkulator",
+      "resetButton": "Set Semula",
+      "tryExampleButton": "Cuba Contoh",
+      "resultsHeading": "Keputusan",
+      "copyButton": "Salin Keputusan",
+      "graphSummary": "Graf",
+      "zoomInButton": "Zum masuk",
+      "zoomOutButton": "Zum keluar",
+      "graphResetButton": "Set Semula Graf",
+      "detailsSummary": "Keputusan terperinci",
+      "stepsHeading": "Penyelesaian langkah demi langkah",
+      "copyTitle": "Kalkulator Tanjakan ADA — CalculatorSlope",
+      "resultEmptyInitial": "Masukkan jumlah kenaikan untuk mengira larian minimum tanjakan ADA.",
+      "stepsEmpty": "Langkah pengiraan akan muncul di sini selepas anda mengira keputusan.",
+      "graphTitle": "Graf cerun",
+      "graphDescription": "Graf interaktif yang menunjukkan garis melalui kedua-dua titik. Seret titik untuk mengubahnya, atau gunakan kekunci anak panah apabila titik difokuskan.",
+      "graphAriaLabel": "Graf koordinat interaktif",
+      "graphUndefinedSlopeLabel": "Cerun tidak tertakrif",
+      "graphEmptyText": "Masukkan dua titik untuk melukis garis."
+    },
+    "templates": {
+      "inFt": "{p0} in/kaki",
+      "uphill": "menaik",
+      "downhill": "menurun",
+      "level": "rata",
+      "noLine": "tiada garis",
+      "identifyTheRiseAndThe": "Kenal pasti kenaikan dan larian",
+      "riseRun": "Kenaikan = {p0}, larian = {p1} ({p2}).",
+      "noUniqueLine": "Tiada garis unik",
+      "riseAndRunAreBoth": "Kenaikan dan larian kedua-duanya sifar, jadi kedua-dua titik adalah sama dan tiada cerun tunggal.",
+      "divideRiseByRun": "Bahagi kenaikan dengan larian",
+      "mRiseRun": "m = kenaikan / larian",
+      "m0": "m = {p0} / 0",
+      "divisionByZeroIsNot": "Pembahagian dengan sifar tidak tertakrif, jadi cerun tidak tertakrif. Garis menegak.",
+      "slopeUndefined": "Cerun: tidak tertakrif",
+      "divideRiseByRunTo": "Bahagi kenaikan dengan larian untuk mendapatkan cerun",
+      "m": "m = {p0} / {p1} = {p2}",
+      "asADecimalM": "Sebagai perpuluhan, m ≈ {p0}.",
+      "asADecimalM2": "Sebagai perpuluhan, m = {p0}.",
+      "slopeM": "Cerun m = {p0}",
+      "convertTheSlopeToA": "Tukar cerun kepada gred peratus",
+      "gradeM100": "gred % = m × 100",
+      "grade100": "gred % = {p0} × 100 = {p1}",
+      "grade": "Gred: {p0}",
+      "convertTheSlopeToAn": "Tukar cerun kepada sudut",
+      "θArctanM": "θ = arctan(m)",
+      "θArctan": "θ = arctan({p0}) = {p1}",
+      "theSignedAngleIsThe": "Sudut bertanda ialah {p0}; kecondongan garis ialah {p1}.",
+      "angleSigned": "Sudut: {p0} (bertanda)",
+      "slopeM2": "Cerun (m)",
+      "decimalSlope": "Cerun perpuluhan",
+      "percentGrade": "Gred peratus",
+      "signedAngle": "Sudut bertanda",
+      "lineInclination": "Kecondongan garis",
+      "ratio1N": "Nisbah (1:N)",
+      "ratioHV": "Nisbah (H:V)",
+      "inchesPerFoot": "Inci per kaki",
+      "millimetresPerMetre": "Milimeter per meter",
+      "mmM": "{p0} mm/m",
+      "undefined": "Tidak tertakrif",
+      "noLineIsDrawnRise": "Tiada garis dilukis: kenaikan dan larian kedua-duanya sifar, jadi tiada garis unik.",
+      "graphOfTheVerticalRise": "Graf {p0} menegak: kenaikan {p1} dengan larian sifar. Cerun tidak tertakrif.",
+      "graphOfTheAsA": "Graf {p0} sebagai segi tiga tepat dengan kenaikan {p1} ",
+      "andRunTheSlopeIs": "dan larian {p0}. Cerun ialah {p1} ",
+      "gradeSignedAngle": "({p0} gred, sudut bertanda {p1}).",
+      "riseAndRunAreBoth2": "Kenaikan dan larian kedua-duanya sifar, jadi tiada cerun untuk dikira.",
+      "undefinedSlopeTheLineIs": "Cerun tidak tertakrif — garis itu menegak. Cerun tidak tertakrif kerana perubahan mengufuk adalah sifar.",
+      "zeroSlopeTheSurfaceIs": "Cerun sifar — permukaan rata.",
+      "gradeSignedAngleInclination": "{p0} gred, {p1} (sudut bertanda {p2}, kecondongan {p3}).",
+      "calculatorslope": "{p0} — CalculatorSlope",
+      "riseRun2": "Kenaikan: {p0}, Larian: {p1}",
+      "slope": "Cerun: {p0} ({p1})",
+      "slope2": "Cerun: {p0}",
+      "signedAngle2": "Sudut bertanda: {p0}",
+      "ratio": "Nisbah: {p0}",
+      "slopeRatio": "Nisbah cerun",
+      "slopeLength": "Panjang cerun",
+      "riseOverRun": "kenaikan atas larian",
+      "1Level": "1:∞ (rata)",
+      "theSurfaceIsLevelThere": "Permukaan rata: tiada kenaikan untuk mana-mana larian, jadi nisbah tiada N terhingga.",
+      "1UnitOfRiseFor": "1 unit kenaikan bagi setiap {p0} unit larian ({p1} gred, {p2}).",
+      "percentGradeConvertedToA": "gred peratus ditukar kepada cerun",
+      "convertThePercentGradeTo": "Tukar gred peratus kepada cerun perpuluhan",
+      "mPercent100": "m = peratus / 100",
+      "m100": "m = {p0} / 100 = {p1}",
+      "decimalSlopeM": "Cerun perpuluhan m = {p0}",
+      "expressTheSlopeAsA": "Nyatakan cerun sebagai nisbah",
+      "a0GradeIsLevel": "Gred 0% adalah rata: tiada kenaikan untuk mana-mana larian, jadi nisbah tiada N terhingga.",
+      "ratio1Level": "Nisbah: 1:∞ (rata)",
+      "1NWhereN1": "1:N, dengan N = 1 / m",
+      "n1": "N = 1 / {p0} = {p1}",
+      "ratioLevelNoRise": "Nisbah: rata (tiada kenaikan)",
+      "gradeRatio": "{p0} gred = nisbah {p1} ({p2}).",
+      "a0GradeIsLevel2": "Gred 0% adalah rata, jadi tiada kenaikan untuk mana-mana larian.",
+      "a90AngleIsA": "Sudut 90° ialah garis menegak, jadi ia tiada nisbah terhingga. Masukkan sudut di bawah 90°.",
+      "thatAngleHasNoDefined": "Sudut itu tiada cerun yang tertakrif. Masukkan sudut antara −90° dan 90°.",
+      "angleConvertedToASlope": "sudut ditukar kepada cerun",
+      "convertTheAngleToA": "Tukar sudut kepada cerun perpuluhan",
+      "mTanΘ": "m = tan(θ)",
+      "mTan": "m = tan({p0}°) = {p1}",
+      "a0AngleIsLevel": "Sudut 0° adalah rata: tiada kenaikan untuk mana-mana larian, jadi nisbah tiada N terhingga.",
+      "ratioGrade": "{p0} = nisbah {p1} ({p2} gred).",
+      "a0AngleIsLevel2": "Sudut 0° adalah rata, jadi tiada kenaikan untuk mana-mana larian.",
+      "degrees": "Darjah",
+      "decimalSlopeM2": "Cerun perpuluhan (m)",
+      "risePer100Ft": "Kenaikan per 100 kaki",
+      "ft": "{p0} kaki",
+      "signedAngleInclinationDecimalSlope": "sudut bertanda {p0} (kecondongan {p1}), cerun perpuluhan {p2}{p3}.",
+      "ratio2": ", nisbah {p0}",
+      "graphOfTheConvertedSlope": "Graf cerun yang ditukar sebagai segi tiga tepat dengan kenaikan {p0} ",
+      "overARunOf1": "atas larian 1. Cerun ialah {p0} ",
+      "grade2": "({p0} gred, {p1}).",
+      "slopeConversionCalculatorSlope": "Penukaran cerun — CalculatorSlope",
+      "source": "Sumber: {p0}",
+      "degrees2": "Darjah: {p0}",
+      "percentGrade2": "Gred peratus: {p0}",
+      "decimalSlope2": "Cerun perpuluhan: {p0}",
+      "inchesPerFoot2": "Inci per kaki: {p0}",
+      "aZeroSlopeIsLevel": "Cerun sifar adalah rata: tiada kenaikan untuk mana-mana larian, jadi nisbah tiada N terhingga.",
+      "levelNoRise": "rata (tiada kenaikan)",
+      "a90AngleIsA2": "Sudut 90° ialah garis menegak, jadi ia tiada cerun terhingga untuk ditukar. Masukkan sudut di bawah 90°.",
+      "convertDegreesToADecimal": "Tukar darjah kepada cerun perpuluhan",
+      "convertTheDecimalSlopeTo": "Tukar cerun perpuluhan kepada gred peratus",
+      "convertTheDecimalSlopeTo2": "Tukar cerun perpuluhan kepada sudut",
+      "angle": "Sudut: {p0}",
+      "aRatioOf10": "Nisbah 1:0 bermakna kenaikan menegak tanpa larian. Masukkan larian bukan sifar.",
+      "convertTheRatioToA": "Tukar nisbah kepada cerun perpuluhan",
+      "m1N": "m = 1 / N",
+      "m1": "m = 1 / {p0} = {p1}",
+      "m2": "m = {p0}",
+      "convertInchesPerFootTo": "Tukar inci per kaki kepada cerun perpuluhan",
+      "mInFt12": "m = (in/kaki) / 12",
+      "m12": "m = {p0} / 12 = {p1}",
+      "grade3": "Gred",
+      "slopeGrade": "Gred cerun",
+      "elevationChangeOverHorizontalDistance": "perubahan ketinggian atas jarak mengufuk",
+      "gradeSignedAngleInclinationFt": "{p0} gred = sudut bertanda {p1} (kecondongan {p2}){p3}, {p4} kaki kenaikan per 100 kaki larian.",
+      "readTheRisePer100": "Baca kenaikan per 100 unit larian",
+      "risePer100Percent": "kenaikan per 100 = peratus",
+      "meansUnitsOfRisePer": "{p0} bermakna {p1} unit kenaikan per 100 unit larian.",
+      "risePer100FtFt": "Kenaikan per 100 kaki: {p0} kaki",
+      "heightAndDistanceSlope": "Cerun ketinggian dan jarak",
+      "heightChangeOverHorizontalDistance": "perubahan ketinggian atas jarak mengufuk",
+      "findTheTrueSlopeLength": "Cari panjang cerun sebenar (hipotenus)",
+      "lRise²Run²": "L = √(kenaikan² + larian²)",
+      "l²²": "L = √({p0}² + {p1}²) = √{p2} = {p3}",
+      "slopeLength2": "Panjang cerun: {p0}",
+      "theHorizontalDistanceCannotBe": "Jarak mengufuk tidak boleh sifar. Masukkan jarak bukan sifar.",
+      "multiplyTheSlopeByThe": "Darabkan cerun dengan jarak mengufuk",
+      "heightMDistance": "ketinggian = m × jarak",
+      "height": "ketinggian = {p0} × {p1} = {p2}",
+      "heightChange": "Perubahan ketinggian: {p0}",
+      "roofPitch": "Cerun bumbung",
+      "angle2": "Sudut",
+      "rafterFactor": "Faktor kasau",
+      "pitchGradeDecimalSlopeRafter": "{p0} cerun bumbung = gred {p1}, cerun perpuluhan {p2}, faktor kasau {p3}.",
+      "convertThePitchToA": "Tukar cerun bumbung kepada cerun perpuluhan",
+      "mX12": "m = X / 12",
+      "findTheRafterFactor": "Cari faktor kasau",
+      "rafterFactor1M²": "faktor kasau = √(1 + m²)",
+      "rafterFactor1²": "faktor kasau = √(1 + {p0}²) = {p1}",
+      "multiplyTheHorizontalRunBy": "Darabkan larian mengufuk dengan faktor kasau untuk mendapatkan panjang kasau sepanjang cerun.",
+      "rafterFactor2": "Faktor kasau: {p0}",
+      "graphOfTheRoofSlope": "Graf cerun bumbung sebagai segi tiga tepat dengan kenaikan {p0} ",
+      "overA12InchRun": "atas larian 12 inci ({p0} cerun bumbung, {p1}).",
+      "roofPitchCalculatorSlope": "Cerun bumbung — CalculatorSlope",
+      "pitch": "Cerun bumbung: {p0}",
+      "theHorizontalRunCannotBe": "Larian mengufuk tidak boleh sifar. Masukkan larian bukan sifar dalam kaki.",
+      "rafterLength": "Panjang kasau",
+      "forAPitchOverA": "Bagi cerun bumbung {p0} atas larian mengufuk {p1} kaki: jumlah kenaikan {p2} kaki, sudut {p3}.",
+      "horizontalRun": "Larian mengufuk",
+      "totalRise": "Jumlah kenaikan",
+      "multiplyTheRunByThe": "Darabkan larian dengan faktor kasau",
+      "rafterLengthRunRafterFactor": "panjang kasau = larian × faktor kasau",
+      "rafterLengthFt": "panjang kasau = {p0} × {p1} = {p2} kaki",
+      "rafterLengthFt2": "Panjang kasau: {p0} kaki",
+      "findTheTotalRise": "Cari jumlah kenaikan",
+      "totalRiseRunM": "jumlah kenaikan = larian × m",
+      "totalRiseFt": "jumlah kenaikan = {p0} × {p1} = {p2} kaki",
+      "totalRiseFt2": "Jumlah kenaikan: {p0} kaki",
+      "rampSlope": "Cerun tanjakan",
+      "rampLength": "Panjang tanjakan",
+      "findTheRampLengthHypotenuse": "Cari panjang tanjakan (hipotenus)",
+      "l²²2": "L = √({p0}² + {p1}²) = {p2}",
+      "rampLength2": "Panjang tanjakan: {p0}",
+      "enterAPositiveTotalRise": "Masukkan jumlah kenaikan positif dalam inci.",
+      "minimumHorizontalRun": "Larian mengufuk minimum",
+      "atTheADAMaximumSlope": "Pada cerun maksimum ADA 1:12 (8.33%, 4.76°), kenaikan {p0} in memerlukan sekurang-kurangnya {p1} in ({p2} kaki) larian mengufuk.",
+      "in": "{p0} in",
+      "maximumSlope": "Cerun maksimum",
+      "inFt2": "{p0} in ({p1} kaki)",
+      "rampSurfaceLength": "Panjang permukaan tanjakan",
+      "runsNeeded": "Larian diperlukan",
+      "intermediateLandings": "Pelantar pertengahan",
+      "totalFootprintWithLandings": "Jumlah jejak dengan pelantar",
+      "minimumClearWidth": "Lebar bersih minimum",
+      "36In": "36 in",
+      "maximumCrossSlope": "Cerun melintang maksimum",
+      "handrails": "Susur tangan",
+      "requiredOnBothSidesRise": "Diperlukan pada kedua-dua belah (kenaikan melebihi 6 in)",
+      "notRequiredBy4058": "Tidak diperlukan oleh §405.8 (kenaikan 6 in atau kurang)",
+      "applyTheADAMaximumSlope": "Gunakan cerun maksimum ADA 1:12",
+      "minimumRunRise12": "larian minimum = kenaikan × 12",
+      "minimumRun12In": "larian minimum = {p0} × 12 = {p1} in",
+      "minimumRunInFt": "Larian minimum: {p0} in ({p1} kaki)",
+      "splitTheRiseIntoRuns": "Bahagikan kenaikan kepada larian maksimum 30 in",
+      "runsCeilRise30": "larian = ceil(kenaikan / 30)",
+      "runsCeil30": "larian = ceil({p0} / 30) = {p1}",
+      "ada4056LimitsThe": "ADA §405.6 mengehadkan kenaikan mana-mana satu larian kepada 30 inci. Setiap larian selepas yang pertama memerlukan pelantar rata.",
+      "runIntermediateLanding": "{p0} larian{p1}, {p2} pelantar pertengahan{p3}",
+      "findTheRampSurfaceLength": "Cari panjang permukaan tanjakan",
+      "l²²In": "L = √({p0}² + {p1}²) = {p2} in",
+      "surfaceLengthIn": "Panjang permukaan: {p0} in",
+      "addTheLandingsToGet": "Tambah pelantar untuk mendapatkan jumlah jejak",
+      "footprintRunIntermediateTopBottom": "jejak = larian + (pelantar pertengahan + atas + bawah) × 60 in",
+      "footprint60In": "jejak = {p0} + {p1} × 60 = {p2} in",
+      "landingsAreAtLeast60": "Pelantar sekurang-kurangnya 60 inci panjang (§405.7): satu di atas, satu di bawah, dan satu antara larian.",
+      "totalFootprintInFt": "Jumlah jejak: {p0} in ({p1} kaki)",
+      "graphOfTheADARamp": "Graf tanjakan ADA sebagai segi tiga tepat dengan kenaikan {p0} in ",
+      "overAMinimumRunOf": "atas larian minimum {p0} in (cerun 1:12, 8.33%, 4.76°).",
+      "adaRampCalculatorSlope": "Tanjakan ADA — CalculatorSlope",
+      "totalRiseIn": "Jumlah kenaikan: {p0} in",
+      "minimumRunAt112": "Larian minimum pada 1:12: {p0} in ({p1} kaki)",
+      "runsIntermediateLandings": "Larian: {p0}, pelantar pertengahan: {p1}",
+      "totalFootprintWithLandingsIn": "Jumlah jejak dengan pelantar: {p0} in",
+      "enterAPositiveAvailableRun": "Masukkan larian tersedia yang positif dalam kaki.",
+      "maximumRiseAt112": "Kenaikan maksimum pada 1:12",
+      "withFtOfRunAvailable": "Dengan {p0} kaki larian tersedia, kenaikan tertinggi yang kekal pada atau di bawah cerun maksimum ADA 1:12 ialah {p1} in ({p2} kaki).",
+      "availableRun": "Larian tersedia",
+      "ftIn": "{p0} kaki ({p1} in)",
+      "maximumRise": "Kenaikan maksimum",
+      "landingNeeded": "Pelantar diperlukan",
+      "yesRiseOver30In": "Ya — kenaikan melebihi 30 in memerlukan pelantar pertengahan",
+      "noRiseIs30In": "Tidak — kenaikan 30 in atau kurang",
+      "convertTheAvailableRunTo": "Tukar larian tersedia kepada inci",
+      "ft12In": "{p0} kaki × 12 = {p1} in",
+      "theRiseAndTheRun": "Kenaikan dan larian mesti dalam unit yang sama sebelum membahagi.",
+      "maximumRiseRun12": "kenaikan maksimum = larian / 12",
+      "maximumRise12In": "kenaikan maksimum = {p0} / 12 = {p1} in",
+      "maximumRiseIn": "Kenaikan maksimum: {p0} in",
+      "checkThe30InchLimit": "Semak had 30 inci setiap larian",
+      "oneRunAllowsAtMost": "satu larian membenarkan maksimum 30 in kenaikan (§405.6)",
+      "inIsOver30In": "{p0} in melebihi 30 in, jadi tanjakan memerlukan sekurang-kurangnya satu pelantar pertengahan.",
+      "inIsWithinThe30": "{p0} in berada dalam had 30 in, jadi satu larian sudah cukup.",
+      "graphOfTheSteepestADA": "Graf tanjakan ADA paling curam yang sesuai dengan larian tersedia: kenaikan {p0} in ",
+      "overInOfRun1": "atas {p0} in larian (cerun 1:12, 8.33%).",
+      "availableRunFt": "Larian tersedia: {p0} kaki",
+      "maximumRiseAt1122": "Kenaikan maksimum pada 1:12: {p0} in",
+      "enterAPositiveRiseIn": "Masukkan kenaikan positif dalam inci.",
+      "enterAPositiveRunIn": "Masukkan larian positif dalam inci.",
+      "complianceCheck": "Semakan pematuhan",
+      "compliant": "Memenuhi syarat",
+      "notCompliant": "Tidak memenuhi syarat",
+      "thisRampSSlopeIs": "Cerun tanjakan ini ialah {p0} ({p1}), yang berada pada atau di bawah maksimum ADA 1:12 (8.33%).",
+      "thisRampSSlopeIs2": "Cerun tanjakan ini ialah {p0} ({p1}), lebih curam daripada maksimum ADA 1:12 (8.33%). Lariannya kurang {p2} in.",
+      "rise": "Kenaikan",
+      "run": "Larian",
+      "actualSlope": "Cerun sebenar",
+      "actualAngle": "Sudut sebenar",
+      "adaMaximumSlope": "Cerun maksimum ADA",
+      "minimumRunRequired": "Larian minimum diperlukan",
+      "verdict": "Keputusan",
+      "compliantWith4052Slope": "Memenuhi syarat §405.2 (cerun sahaja)",
+      "notCompliantRunIsIn": "Tidak memenuhi syarat — larian kurang {p0} in",
+      "maximumRisePerRun": "Kenaikan maksimum setiap larian",
+      "30In4056": "30 in (§405.6)",
+      "36In4055": "36 in (§405.5)",
+      "calculateTheActualSlope": "Kira cerun sebenar",
+      "m3": "m = {p0} / {p1} = {p2} ({p3})",
+      "actualSlope2": "Cerun sebenar: {p0}",
+      "calculateTheMinimumRunThe": "Kira larian minimum yang dibenarkan ADA",
+      "minimumRunIn": "Larian minimum: {p0} in",
+      "compareTheActualRunWith": "Bandingkan larian sebenar dengan minimum",
+      "inInSoTheSlope": "{p0} in ≥ {p1} in, jadi cerun berada pada atau di bawah 1:12.",
+      "inInSoTheSlope2": "{p0} in < {p1} in, jadi cerun lebih curam daripada 1:12 sebanyak {p2} in larian.",
+      "thisCheckCoversTheRunning": "Semakan ini hanya merangkumi cerun larian. Lebar, cerun melintang, pelantar, susur tangan, dan perlindungan tepi juga mesti memenuhi ADA §405 — semak Piawaian ADA semasa.",
+      "verdictCompliantSlopeOnly": "Keputusan: memenuhi syarat (cerun sahaja)",
+      "verdictNotCompliant": "Keputusan: tidak memenuhi syarat",
+      "graphOfTheCheckedRamp": "Graf tanjakan yang disemak sebagai segi tiga tepat dengan kenaikan {p0} in ",
+      "overARunOfIn": "atas larian {p0} in (gred {p1}).",
+      "adaRampComplianceCheckCalculatorSlope": "Semakan pematuhan tanjakan ADA — CalculatorSlope",
+      "riseInRunIn": "Kenaikan: {p0} in, Larian: {p1} in",
+      "actualSlope3": "Cerun sebenar: {p0} ({p1})",
+      "verdict2": "Keputusan: {p0}",
+      "compliantSlopeOnly": "Memenuhi syarat (cerun sahaja)",
+      "roadGrade": "Gred jalan",
+      "risePerMile": "Kenaikan setiap batu",
+      "ftMi": "{p0} kaki/batu",
+      "findTheRisePerMile": "Cari kenaikan setiap batu",
+      "risePerMileGrade5": "kenaikan setiap batu = gred × 5,280 kaki",
+      "risePerMile5280": "kenaikan setiap batu = {p0} × 5,280 = {p1} kaki",
+      "risePerMileFtMi": "Kenaikan setiap batu: {p0} kaki/batu",
+      "graphOfTheRoadGrade": "Graf gred jalan sebagai segi tiga tepat dengan kenaikan {p0} ",
+      "overARunOf12": "atas larian 1 (gred {p0}, {p1}).",
+      "theDistanceCannotBeZero": "Jarak tidak boleh sifar. Masukkan jarak bukan sifar dalam kaki.",
+      "drainageGrade": "Gred saliran",
+      "dropOverDistance": "penurunan atas jarak",
+      "falling": "menurun",
+      "fallPerFoot": "Penurunan setiap kaki",
+      "fallPer10Ft": "Penurunan setiap 10 kaki",
+      "graphOfTheDrainageFall": "Graf penurunan saliran sebagai segi tiga tepat dengan penurunan {p0} in ",
+      "overFtGrade": "atas {p0} kaki (gred {p1}).",
+      "dropNeeded": "Penurunan diperlukan",
+      "aGradeOverFtNeeds": "Gred {p0} atas {p1} kaki memerlukan penurunan {p2} in ({p3} kaki).",
+      "multiplyTheSlopeByThe2": "Darabkan cerun dengan jarak dalam kaki",
+      "dropFtMDistanceFt": "penurunan (kaki) = m × jarak (kaki)",
+      "dropFt": "penurunan = {p0} × {p1} = {p2} kaki",
+      "dropIn": "Penurunan: {p0} in",
+      "thePipeLengthCannotBe": "Panjang paip tidak boleh sifar. Masukkan panjang bukan sifar dalam kaki.",
+      "pipeSlope": "Cerun paip",
+      "pipeLengthAlongTheSlope": "Panjang paip sepanjang cerun",
+      "dropOverPipeLength": "penurunan atas panjang paip",
+      "graphOfThePipeFall": "Graf penurunan paip sebagai segi tiga tepat dengan penurunan {p0} in ",
+      "enterAPositivePipeRun": "Masukkan larian paip positif dalam kaki.",
+      "totalDrop": "Jumlah penurunan",
+      "commonGuidanceForAInch": "Panduan umum bagi paip {p0} inci ialah {p1} in/kaki (gred {p2}). Atas {p3} kaki, jumlah penurunannya ialah {p4} in. Semak kod paip tempatan — ini panduan, bukan keperluan kod.",
+      "takeTheCommonGuidanceFor": "Ambil panduan umum bagi saiz paip ini",
+      "inchPipeInFtIs": "Paip {p0} inci: {p1} in/kaki ialah penurunan minimum yang biasa digunakan.",
+      "thisIsCommonGuidanceNot": "Ini panduan umum, bukan petikan kod. Kod paip berbeza mengikut bidang kuasa — semak kod tempatan.",
+      "multiplyTheFallPerFoot": "Darabkan penurunan setiap kaki dengan larian",
+      "totalDropInFtRun": "jumlah penurunan = (in/kaki) × larian (kaki)",
+      "totalDropIn": "jumlah penurunan = {p0} × {p1} = {p2} in",
+      "totalDropIn2": "Jumlah penurunan: {p0} in",
+      "convertTheFallToA": "Tukar penurunan kepada gred peratus",
+      "gradeInFt12100": "gred % = (in/kaki ÷ 12) × 100",
+      "grade12100": "gred % = ({p0} ÷ 12) × 100 = {p1}",
+      "landscapeGrade": "Gred landskap",
+      "feetAndInchesSlope": "Cerun kaki dan inci",
+      "riseOverRunInInches": "kenaikan atas larian dalam inci",
+      "riseTotal": "Kenaikan (jumlah)",
+      "in2": "{p0} ({p1} in)",
+      "runTotal": "Larian (jumlah)",
+      "metricSlope": "Cerun metrik",
+      "slopeLengthM": "Panjang cerun (m)",
+      "riseOverRunInMetres": "kenaikan atas larian dalam meter",
+      "risePer100M": "Kenaikan setiap 100 m",
+      "m4": "{p0} m",
+      "fallPer10M": "Penurunan setiap 10 m",
+      "mm": "{p0} mm",
+      "graphOfTheMetricSlope": "Graf cerun metrik sebagai segi tiga tepat dengan kenaikan {p0} m ",
+      "overARunOfM": "atas larian {p0} m (gred {p1}).",
+      "checkTheInputsAboveThe": "Semak input di atas — keputusan belum dapat dikira.",
+      "noGraphIsShownYet": "Tiada graf dipaparkan lagi. Masukkan nilai yang sah untuk melukis cerun.",
+      "enterValuesToCalculateThe": "Masukkan nilai untuk mengira keputusan.",
+      "calculatorResetEnterValuesTo": "Kalkulator ditetapkan semula. Masukkan nilai untuk mengira keputusan.",
+      "statusResult": "{label}: {value}.",
+      "copiedToClipboard": "Disalin ke papan klip.",
+      "copyFailedSelectTheResults": "Salinan gagal — pilih keputusan secara manual.",
+      "graphRunLabel": "Larian: {run}",
+      "graphRiseLabel": "Kenaikan: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphPointAriaDraggable": "Titik {point} pada ({x}, {y}). Gunakan kekunci anak panah untuk mengalihkannya.",
+      "graphPointAriaStatic": "Titik {point} pada ({x}, {y})",
+      "graphPointValueText": "({x}, {y})",
+      "graphPointLabel": "{point} ({x}, {y})"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is",
+      "h2": "Apakah Tanjakan ADA?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/ada-ramp-calculator-diagram.svg",
+          "alt": "Gambar rajah Kalkulator Tanjakan ADA: cerun maksimum 1:12 — kenaikan 30 in memerlukan larian 30 kaki",
+          "caption": "Kalkulator Tanjakan ADA — cerun maksimum 1:12 — kenaikan 30 in memerlukan larian 30 kaki",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Piawaian ADA untuk Reka Bentuk Mudah Diakses, seksyen 405, menetapkan keperluan bagi tanjakan di laluan mudah diakses. Larian tanjakan boleh mempunyai cerun larian tidak lebih curam daripada 1:12 — satu inci kenaikan bagi setiap 12 inci larian, iaitu gred 8.33% pada 4.76°. Kenaikan mana-mana satu larian dihadkan kepada 30 inci, jadi kenaikan yang lebih tinggi memerlukan pelantar rata antara larian."
+        },
+        {
+          "type": "p",
+          "text": "Seksyen yang sama mengehadkan cerun melintang kepada 1:48, memerlukan lebar bersih sekurang-kurangnya 36 inci, dan memerlukan susur tangan pada kedua-dua belah apabila kenaikan melebihi 6 inci. Kalkulator ini menggunakan had cerun dan kenaikan untuk mencari larian minimum, bilangan larian, dan pelantar, dan ia menyemak tanjakan sedia ada berbanding maksimum 1:12."
+        }
+      ]
+    },
+    {
+      "id": "formula",
+      "h2": "Formula Tanjakan ADA",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{larian minimum} = \\text{kenaikan} \\times 12 \\quad \\text{dan} \\quad \\text{larian} = \\left\\lceil \\frac{\\text{kenaikan}}{30} \\right\\rceil"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Simbol",
+            "Maksud"
+          ],
+          "rows": [
+            [
+              "<em>kenaikan</em>",
+              "Jumlah kenaikan menegak dalam inci"
+            ],
+            [
+              "<em>larian minimum</em>",
+              "Larian mengufuk terpendek yang dibenarkan pada cerun maksimum 1:12, dalam inci"
+            ],
+            [
+              "<em>larian</em>",
+              "Bilangan larian tanjakan — setiap larian membenarkan maksimum 30 inci kenaikan (§405.6)"
+            ],
+            [
+              "<em>1:12</em>",
+              "Cerun larian maksimum ADA (§405.2): gred 8.33%, 4.76°"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Jumlah jejak menambah pelantar: satu di atas, satu di bawah, dan satu antara larian, setiap satu sekurang-kurangnya 60 inci panjang (§405.7). Kenaikan 36 inci memerlukan 432 inci larian dan satu pelantar pertengahan, memberikan jumlah jejak 432 + 3 × 60 = 612 inci, atau 51 kaki."
+        }
+      ]
+    },
+    {
+      "id": "how-to",
+      "h2": "Cara Menggunakan Kalkulator Tanjakan ADA",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Daripada Jumlah Kenaikan"
+        },
+        {
+          "type": "p",
+          "text": "Pilih mod Jumlah Kenaikan dan masukkan jumlah ketinggian yang mesti didaki tanjakan, dalam inci. Kalkulator memberikan larian mengufuk minimum pada 1:12, panjang permukaan tanjakan, bilangan larian, pelantar pertengahan, dan jumlah jejak dengan pelantar."
+        },
+        {
+          "type": "h3",
+          "text": "Daripada Larian Tersedia"
+        },
+        {
+          "type": "p",
+          "text": "Pilih mod Larian Tersedia dan masukkan ruang mengufuk yang tersedia, dalam kaki. Kalkulator memberikan kenaikan tertinggi yang kekal pada atau di bawah 1:12, dan sama ada kenaikan itu memerlukan pelantar pertengahan."
+        },
+        {
+          "type": "h3",
+          "text": "Menyemak Tanjakan Sedia Ada"
+        },
+        {
+          "type": "p",
+          "text": "Pilih mod Semak Tanjakan dan masukkan kenaikan dan larian tanjakan dalam inci. Kalkulator memberikan cerun dan nisbah sebenar, larian minimum yang dibenarkan ADA, dan sama ada cerun mematuhi §405.2."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Contoh Kalkulator Tanjakan ADA",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Setiap contoh di bawah menunjukkan pengiraan penuh. Pilih &ldquo;Cuba Contoh Ini&rdquo; untuk memuatkannya ke dalam kalkulator di atas."
+        },
+        {
+          "type": "example",
+          "title": "Contoh 1 — Kenaikan 30 inci",
+          "given": "Diberi: jumlah kenaikan = 30 in.",
+          "steps": [
+            "Larian minimum = 30 × 12 = 360 in (30 kaki).",
+            "Larian = ceil(30 / 30) = 1, jadi tiada pelantar pertengahan diperlukan.",
+            "Panjang permukaan = √(30² + 360²) = 361.25 in.",
+            "Jejak dengan pelantar atas dan bawah = 360 + 2 × 60 = 480 in (40 kaki)."
+          ],
+          "answer": "Jawapan: larian minimum 30 kaki, satu larian, panjang permukaan 361.25 in.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "360",
+            "y2": "30"
+          },
+          "mode": "rise"
+        },
+        {
+          "type": "example",
+          "title": "Contoh 2 — Kenaikan 36 inci",
+          "given": "Diberi: jumlah kenaikan = 36 in.",
+          "steps": [
+            "Larian minimum = 36 × 12 = 432 in (36 kaki).",
+            "Larian = ceil(36 / 30) = 2, jadi satu pelantar pertengahan diperlukan.",
+            "Setiap larian mendaki 18 in atas 216 in larian.",
+            "Jejak dengan pelantar = 432 + 3 × 60 = 612 in (51 kaki)."
+          ],
+          "answer": "Jawapan: larian minimum 36 kaki, dua larian, satu pelantar pertengahan, jumlah 51 kaki.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "432",
+            "y2": "36"
+          },
+          "mode": "rise"
+        },
+        {
+          "type": "example",
+          "title": "Contoh 3 — Menyemak tanjakan sedia ada",
+          "given": "Diberi: kenaikan = 9 in, larian = 100 in.",
+          "steps": [
+            "Cerun sebenar = 9 / 100 = 0.09, iaitu gred 9%.",
+            "Nisbah: 1 / 0.09 = 11.1, jadi nisbahnya ialah 1:11.1.",
+            "Larian minimum pada 1:12 = 9 × 12 = 108 in.",
+            "Lariannya ialah 100 in, iaitu kurang 8 in — tanjakan tidak mematuhi."
+          ],
+          "answer": "Jawapan: cerun 9%, tidak mematuhi — larian kurang 8 in daripada 1:12.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "100",
+            "y2": "9"
+          },
+          "mode": "rise"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Kes Khas dan Batasan",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Halaman ini meringkaskan Piawaian ADA §405 untuk tujuan pengiraan. Ia bukan nasihat undang-undang, dan ia tidak meluluskan reka bentuk. Keperluan hendaklah disemak dengan Piawaian ADA semasa, dan kod tempatan mungkin menambah keperluan lanjut."
+        },
+        {
+          "type": "p",
+          "text": "Semakan pematuhan hanya merangkumi cerun larian. Lebar, cerun melintang, pelantar, susur tangan, perlindungan tepi, dan permukaan juga mesti memenuhi §405 — tanjakan yang lulus semakan cerun masih boleh gagal pada keperluan lain."
+        },
+        {
+          "type": "p",
+          "text": "Dalam bangunan sedia ada di mana 1:12 tidak mungkin kerana had ruang, ADA membenarkan cerun yang lebih curam bagi kenaikan pendek: 1:10 bagi kenaikan sehingga 6 inci, dan 1:8 bagi kenaikan sehingga 3 inci. Pembinaan baharu mesti sentiasa memenuhi 1:12."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Kalkulator Berkaitan",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Kalkulator Cerun",
+              "href": "/",
+              "description": "cari cerun garis daripada dua titik, persamaan, atau kenaikan dan larian."
+            },
+            {
+              "name": "Kalkulator Peratusan Cerun",
+              "href": "/slope-percentage-calculator/",
+              "description": "tukar cerun kepada peratusan, atau peratusan kembali kepada cerun perpuluhan."
+            },
+            {
+              "name": "Kalkulator Cerun ke Darjah",
+              "href": "/slope-to-degrees-calculator/",
+              "description": "tukar cerun kepada sudut dalam darjah, atau sudut kepada cerun."
+            },
+            {
+              "name": "Kalkulator Cerun Tanjakan",
+              "href": "/ramp-slope-calculator/",
+              "description": "mengira gred, sudut, dan panjang mana-mana tanjakan."
+            },
+            {
+              "name": "Kalkulator Gred Cerun",
+              "href": "/slope-grade-calculator/",
+              "description": "menggunakan gred peratus secara langsung."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Soalan Lazim",
+    "items": [
+      {
+        "question": "Apakah cerun maksimum ADA bagi tanjakan kerusi roda?",
+        "answer": "Cerun larian maksimum ialah 1:12 — 1 inci kenaikan bagi setiap 12 inci larian mengufuk, gred 8.33% pada 4.76° (ADA §405.2). Ini ialah cerun paling curam yang dibenarkan untuk pembinaan baharu."
+      },
+      {
+        "question": "Berapa panjang tanjakan untuk kenaikan 30 inci?",
+        "answer": "Pada 1:12, kenaikan 30 inci memerlukan 360 inci (30 kaki) larian mengufuk. Panjang permukaan tanjakan ialah √(30² + 360²) = 361.25 inci. Satu larian sudah cukup, kerana 30 inci ialah kenaikan maksimum setiap larian."
+      },
+      {
+        "question": "Bilakah pelantar diperlukan pada tanjakan ADA?",
+        "answer": "Pelantar rata diperlukan di atas dan bawah setiap tanjakan, setiap 30 inci kenaikan, dan pada setiap perubahan arah. Pelantar sekurang-kurangnya 60 inci panjang dan selebar tanjakan."
+      },
+      {
+        "question": "Adakah ADA memerlukan susur tangan pada tanjakan?",
+        "answer": "Ya, pada kedua-dua belah mana-mana larian tanjakan dengan kenaikan melebihi 6 inci (§405.8). Susur tangan setinggi 34 hingga 38 inci dan memanjang 12 inci melepasi atas dan bawah tanjakan."
+      },
+      {
+        "question": "Apakah cerun melintang maksimum bagi tanjakan ADA?",
+        "answer": "Cerun melintang — cerun merentasi lebar tanjakan — tidak boleh lebih curam daripada 1:48, iaitu gred 2.08% (§405.3)."
+      },
+      {
+        "question": "Apakah lebar bersih minimum tanjakan ADA?",
+        "answer": "Lebar bersih minimum ialah 36 inci, diukur antara susur tangan di tempat ia disediakan (§405.5)."
+      },
+      {
+        "question": "Adakah cerun yang lebih curam pernah dibenarkan di bawah ADA?",
+        "answer": "Hanya dalam bangunan sedia ada di mana cerun 1:12 tidak mungkin kerana had ruang: 1:10 bagi kenaikan sehingga 6 inci, dan 1:8 bagi kenaikan sehingga 3 inci. Pembinaan baharu mesti sentiasa memenuhi 1:12."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Cara Menggunakan Kalkulator Tanjakan ADA",
+    "steps": [
+      {
+        "name": "Daripada Jumlah Kenaikan",
+        "text": "Pilih mod Jumlah Kenaikan dan masukkan jumlah ketinggian yang mesti didaki tanjakan, dalam inci. Kalkulator memberikan larian mengufuk minimum pada 1:12, panjang permukaan tanjakan, bilangan larian, pelantar pertengahan, dan jumlah jejak dengan pelantar."
+      },
+      {
+        "name": "Daripada Larian Tersedia",
+        "text": "Pilih mod Larian Tersedia dan masukkan ruang mengufuk yang tersedia, dalam kaki. Kalkulator memberikan kenaikan tertinggi yang kekal pada atau di bawah 1:12, dan sama ada kenaikan itu memerlukan pelantar pertengahan."
+      },
+      {
+        "name": "Menyemak Tanjakan Sedia Ada",
+        "text": "Pilih mod Semak Tanjakan dan masukkan kenaikan dan larian tanjakan dalam inci. Kalkulator memberikan cerun dan nisbah sebenar, larian minimum yang dibenarkan ADA, dan sama ada cerun mematuhi §405.2."
+      }
+    ]
+  },
+  "tryIt": "Cuba Contoh Ini",
+  "breadcrumbs": [
+    {
+      "label": "Laman Utama",
+      "href": "/"
+    },
+    {
+      "label": "Kalkulator Tanjakan ADA"
+    }
+  ],
+  "authorNote": "<strong>Pengarang: James Smith</strong><br />\nKandungan matematik di halaman ini mengikut CalculatorSlope\n<a href=\"/editorial-policy/\">piawaian editorial</a>: formula\ndisahkan, contoh dikerjakan daripada kalkulator itu sendiri, dan\nkes-kes khas dinyatakan dengan jelas.",
+  "webAppName": "Kalkulator Tanjakan ADA"
+}

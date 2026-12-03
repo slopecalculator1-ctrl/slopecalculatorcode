@@ -1,0 +1,434 @@
+{
+  "slug": "parallel-perpendicular-line-calculator",
+  "title": "Parallel and Perpendicular Line Calculator – 2027 Guide",
+  "description": "Find the line parallel or perpendicular to a reference line through a given point in 2027. Enter a slope, an equation or two points — with steps and graph.",
+  "h1": "Parallel and Perpendicular Line Calculator",
+  "lead": "The **Parallel and Perpendicular Line Calculator** finds the line parallel or perpendicular to a reference line through a given point. Enter the reference line as a slope, an equation, or two points.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Parallel and perpendicular line calculator",
+      "modeLabel": "Calculator mode",
+      "modeParallel": "Parallel",
+      "modePerpendicular": "Perpendicular",
+      "refLabel": "Reference line input",
+      "refSlopePoint": "Slope & Point",
+      "refEquationPoint": "Equation & Point",
+      "refTwoPoints": "Two Points",
+      "refSlopeLabel": "Reference slope",
+      "refVerticalLabel": "Vertical reference line",
+      "inputHint": "Enter a number, decimal, or fraction. Tick the box instead when the reference line is vertical.",
+      "refPointLegend": "Point on the reference line",
+      "refEqLabel": "Reference equation",
+      "equationHint": "Enter an equation such as y = 2x + 1, 2x + 4y = 12, or x = 4.",
+      "refFirstLegend": "First point on the reference line",
+      "refSecondLegend": "Second point on the reference line",
+      "twoPointsHint": "Enter two distinct points on the reference line.",
+      "throughLegend": "Point the new line passes through",
+      "calculateButton": "Calculate Line",
+      "resetButton": "Reset",
+      "tryExampleButton": "Try an Example",
+      "resultsHeading": "Result",
+      "resultEmptyInitial": "Enter the reference line and a point to calculate the new line.",
+      "resultLabel": "New line",
+      "copyButton": "Copy Result",
+      "graphSummary": "Graph",
+      "detailsSummary": "Detailed results",
+      "detailRefSlope": "Reference slope",
+      "detailRefEquation": "Reference equation",
+      "detailNewSlope": "New slope",
+      "detailNewEquation": "New equation",
+      "detailRelationship": "Relationship",
+      "detailIntersection": "Intersection",
+      "stepsHeading": "Step-by-step solution",
+      "stepsEmpty": "Calculation steps will appear here after you calculate the line.",
+      "graphAriaLabel": "Interactive parallel and perpendicular lines graph",
+      "graphTitle": "Parallel and perpendicular lines graph",
+      "graphDescription": "Interactive graph showing the reference line and the calculated parallel or perpendicular line. Drag the through point to move the new line.",
+      "graphEmptyText": "Enter values to draw the lines."
+    },
+    "templates": {
+      "errorDegenerateAll": "This equation is satisfied by every point, so it does not determine a unique straight line.",
+      "errorDegenerateNone": "This equation has no solution, so it does not represent a straight line.",
+      "errorNotUniqueLine": "This equation does not represent a unique straight line.",
+      "errorDistinctPoints": "Enter two distinct points to determine a unique line.",
+      "errorEmpty": "Check the inputs above — the new line cannot be calculated yet.",
+      "graphDescEmpty": "No lines are shown yet. Enter valid values to draw the reference line and the new line.",
+      "graphDescCoincident": "Graph of the reference line {ref} and the {mode} line {new} through {point}. The lines coincide.",
+      "graphDescIntersection": "Graph of the reference line {ref} and the {mode} line {new} through {point}. They intersect at {intersection}.",
+      "graphDescParallel": "Graph of the reference line {ref} and the {mode} line {new} through {point}. The lines are parallel and never intersect.",
+      "graphModeParallel": "parallel",
+      "graphModePerpendicular": "perpendicular",
+      "primarySubVertical": "New slope: undefined (vertical line)",
+      "primarySub": "New slope: {slope} (decimal {decimal})",
+      "primaryNoteCoincident": "Coincident — the new line is the same line as the reference line.",
+      "primaryNoteParallel": "Parallel lines — the same slope, and the lines never intersect.",
+      "primaryNotePerp": "Perpendicular lines — they meet at right angles at {point}.",
+      "detailSlopeUndefined": "Undefined",
+      "relationshipCoincident": "Coincident",
+      "relationshipParallel": "Parallel",
+      "relationshipPerp": "Perpendicular",
+      "intersectionCoincident": "Infinitely many (same line)",
+      "intersectionNone": "None (parallel lines never meet)",
+      "statusResult": "New line: {equation}.",
+      "statusReset": "Calculator reset. Enter values to calculate the parallel or perpendicular line.",
+      "copyTitle": "Parallel and Perpendicular Line Calculator — CalculatorSlope",
+      "copyRef": "Reference line: {equation}",
+      "copyNewSlopeVertical": "New slope: Undefined (vertical line)",
+      "copyNewSlope": "New slope: {slope}",
+      "copyNewLine": "New line: {equation}",
+      "copyThrough": "Through point: {point}",
+      "copyRelationshipCoincident": "Relationship: Coincident",
+      "copyIntersection": "Intersection: {point}",
+      "copyRelationshipParallel": "Relationship: Parallel (no intersection)",
+      "copySuccess": "Copied to clipboard.",
+      "copyFailed": "Copy failed — select the results manually.",
+      "graphRefLabel": "Reference: {equation}",
+      "graphNewLabel": "New: {equation}",
+      "graphIntersectionLabel": "Intersection {point}",
+      "graphThroughAriaDraggable": "Through point at {point}. Use arrow keys to move it.",
+      "graphThroughAriaStatic": "Through point at {point}",
+      "graphPointLabel": "P {point}",
+      "slopeTextUndefined": "undefined (vertical)",
+      "stepTitleIdentifyRef": "Step 1: Identify the reference line",
+      "stepIdentifyRefDetail": "The reference line is {equation}, with slope {slope}.",
+      "stepIdentifyRefResult": "Reference: {equation}",
+      "stepTitleParallelSlope": "Step 2: Find the parallel slope",
+      "stepTitlePerpendicularSlope": "Step 2: Find the perpendicular slope",
+      "formulaParallel": "m₂ = m₁",
+      "formulaPerpendicular": "m₂ = −1 / m₁",
+      "stepParallelDetail": "Parallel lines have the same slope, so the new slope equals the reference slope.",
+      "stepPerpVerticalDetail": "The reference line is vertical, so the perpendicular line is horizontal with slope 0. The negative reciprocal is not applied to an undefined slope.",
+      "stepPerpZeroDetail": "The reference line is horizontal (slope 0), so the perpendicular line is vertical with an undefined slope. The negative reciprocal is not applied to a zero slope.",
+      "stepPerpDetail": "Perpendicular slopes are negative reciprocals: m₂ = −1 / {slope} = {newSlope}, and m₁ × m₂ = −1.",
+      "stepSlopeResult": "New slope = {slope}",
+      "stepTitlePointSlope": "Step 3: Use the point-slope form through the given point",
+      "formulaPointSlope": "y − y₁ = m₂(x − x₁)",
+      "stepPointSlopeVerticalSub": "The new line is vertical through {point}.",
+      "stepPointSlopeSub": "y − {y} = {slope}(x − {x})",
+      "stepPointSlopeDetail": "The new line passes through {point}.",
+      "stepPointSlopeResult": "New line: {equation}",
+      "stepTitleRelationship": "Step 4: State the relationship",
+      "stepRelationshipCoincidentDetail": "The through point lies on the reference line and the slopes are equal, so the new line coincides with the reference line — it is the same line, not a distinct parallel.",
+      "stepRelationshipParallelDetail": "The two lines have the same slope but are distinct, so they are parallel and never intersect.",
+      "stepRelationshipPerpDetail": "The two lines meet at right angles at {point}.",
+      "stepRelationshipCoincidentResult": "Coincident lines",
+      "stepRelationshipParallelResult": "Parallel lines — no intersection",
+      "stepRelationshipPerpResult": "Intersection: {point}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Parallel & Perpendicular Line Calculator diagram: parallel line y = 2x − 2, perpendicular slope −1/2",
+          "caption": "Parallel & Perpendicular Line Calculator — parallel line y = 2x − 2, perpendicular slope −1/2",
+          "height": 300,
+          "src": "/images/parallel-perpendicular-line-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "**Parallel lines** run in the same direction and never meet. They have the same slope: if one line has slope m, every line parallel to it also has slope m. Distinct parallel lines have different intercepts; when the intercepts are the same as well, the lines coincide — they are the same line, not two parallel lines.",
+          "type": "p"
+        },
+        {
+          "text": "**Perpendicular lines** meet at a right angle (90°). For lines with finite nonzero slopes, their slopes are negative reciprocals: if one line has slope m, a line perpendicular to it has slope −1/m, and the two slopes multiply to −1. Horizontal and vertical lines are the special cases: perpendicular to a horizontal line is vertical, and perpendicular to a vertical line is horizontal.",
+          "type": "p"
+        }
+      ],
+      "h2": "What Are Parallel and Perpendicular Lines?",
+      "id": "what-is-parallel-perpendicular"
+    },
+    {
+      "blocks": [
+        {
+          "text": "For a parallel line, the slope is unchanged:",
+          "type": "p"
+        },
+        {
+          "tex": "m_2 = m_1",
+          "type": "formula"
+        },
+        {
+          "text": "For a perpendicular line, with a finite nonzero reference slope:",
+          "type": "p"
+        },
+        {
+          "tex": "m_2 = -\\frac{1}{m_1} \\qquad m_1 m_2 = -1",
+          "type": "formula"
+        },
+        {
+          "text": "Once the new slope m₂ is known, the new line through the point (x₁, y₁) comes from the point-slope form:",
+          "type": "p"
+        },
+        {
+          "tex": "y - y_1 = m_2(x - x_1)",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Symbol",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "<em>m₁</em>",
+              "Slope of the reference line"
+            ],
+            [
+              "<em>m₂</em>",
+              "Slope of the new line"
+            ],
+            [
+              "<em>x₁, y₁</em>",
+              "Point the new line passes through"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "The negative reciprocal applies only to finite nonzero slopes. It is never applied to a zero slope or an undefined slope: perpendicular to horizontal is vertical, and perpendicular to vertical is horizontal.",
+          "type": "p"
+        }
+      ],
+      "h2": "Parallel and Perpendicular Line Formulas",
+      "id": "parallel-perpendicular-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Choose Parallel or Perpendicular",
+          "type": "h3"
+        },
+        {
+          "text": "Use the Parallel tab for a line with the same slope, or the Perpendicular tab for a line at a right angle to the reference line.",
+          "type": "p"
+        },
+        {
+          "text": "Describe the Reference Line",
+          "type": "h3"
+        },
+        {
+          "text": "Use Slope & Point when you know the reference slope and a point on the line; tick the vertical box instead when the reference line is vertical. Use Equation & Point when you have an equation such as y = 2x + 1. Use Two Points when you have two points on the reference line.",
+          "type": "p"
+        },
+        {
+          "text": "Enter the Point and Calculate",
+          "type": "h3"
+        },
+        {
+          "text": "Enter the point the new line passes through, then press Calculate Line. The calculator shows the new slope, the new line equation, the relationship, and the intersection point when the lines meet. Drag the point on the graph to move the new line.",
+          "type": "p"
+        }
+      ],
+      "h2": "How to Use the Parallel and Perpendicular Line Calculator",
+      "id": "how-to-calculate"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Each example below shows the full calculation. Select &ldquo;Try This Example&rdquo; to load it into the calculator above.",
+          "type": "p"
+        },
+        {
+          "type": "example",
+          "title": "Example 1 — Parallel line",
+          "given": "Given: reference line y = 2x + 1 and point (3, 4).",
+          "answer": "Answer: y = 2x − 2. The lines are parallel and never intersect.",
+          "steps": [
+            "The reference slope is 2, so the parallel slope is also 2.",
+            "Substitute into the point-slope form: y − 4 = 2(x − 3).",
+            "Simplify: y = 2x − 2."
+          ],
+          "mode": "parallel",
+          "values": {},
+          "attrs": {
+            "ref": "slope-point",
+            "slope": "2",
+            "refx": "0",
+            "refy": "1",
+            "px": "3",
+            "py": "4"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Example 2 — Perpendicular line",
+          "given": "Given: reference line y = 2x + 1 and point (3, 4).",
+          "answer": "Answer: y = −1/2x + 11/2 (shown by the calculator as y = −0.5x + 5.5). The lines meet at (9/5, 23/5).",
+          "steps": [
+            "The reference slope is 2, so the perpendicular slope is −1/2.",
+            "Substitute into the point-slope form: y − 4 = −1/2(x − 3).",
+            "Simplify: y = −1/2x + 11/2."
+          ],
+          "mode": "perpendicular",
+          "values": {},
+          "attrs": {
+            "ref": "slope-point",
+            "slope": "2",
+            "refx": "0",
+            "refy": "1",
+            "px": "3",
+            "py": "4"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Example 3 — Perpendicular to a horizontal line",
+          "given": "Given: reference line y = 3 and point (2, 5).",
+          "answer": "Answer: x = 2. The lines meet at right angles at (2, 3).",
+          "steps": [
+            "The reference slope is 0, so the line is horizontal.",
+            "The perpendicular line is vertical through x = 2."
+          ],
+          "mode": "perpendicular",
+          "values": {},
+          "attrs": {
+            "ref": "slope-point",
+            "slope": "0",
+            "refx": "0",
+            "refy": "3",
+            "px": "2",
+            "py": "5"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Example 4 — Parallel to a vertical line",
+          "given": "Given: reference line x = 4 and point (1, 2).",
+          "answer": "Answer: x = 1. The lines are parallel and never intersect.",
+          "steps": [
+            "The reference line is vertical, so its slope is undefined.",
+            "A parallel line is also vertical, through x = 1."
+          ],
+          "mode": "parallel",
+          "values": {},
+          "attrs": {
+            "ref": "slope-point",
+            "vertical": "true",
+            "refx": "4",
+            "refy": "0",
+            "px": "1",
+            "py": "2"
+          }
+        }
+      ],
+      "h2": "Parallel and Perpendicular Line Calculator Examples",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Distinct parallels never intersect.** Parallel lines with different intercepts stay apart forever. The calculator reports no intersection for them.",
+          "type": "p"
+        },
+        {
+          "text": "**Coincident lines.** When the through point lies on the reference line and the mode is Parallel, the new line is the same line as the reference — the calculator says so explicitly instead of calling it a distinct parallel.",
+          "type": "p"
+        },
+        {
+          "text": "**Horizontal and vertical lines.** Perpendicular to horizontal is vertical, and perpendicular to vertical is horizontal. The negative reciprocal is never applied to a zero or undefined slope.",
+          "type": "p"
+        },
+        {
+          "text": "**Right angles need equal scaling.** The graph uses equal scaling on both axes, so the right-angle marker for perpendicular lines is a true right angle — a stretched graph would make it look wrong.",
+          "type": "p"
+        }
+      ],
+      "h2": "Special Cases and Limitations",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "find the slope of a line from two points, an equation, or rise and run, with exact fractions and a graph.",
+              "href": "/",
+              "name": "Slope Calculator"
+            },
+            {
+              "description": "find every form of a line from two points.",
+              "href": "/line-equation-calculator/",
+              "name": "Equation of a Line Calculator"
+            },
+            {
+              "description": "write a line through a known point with a known slope.",
+              "href": "/point-slope-form-calculator/",
+              "name": "Point Slope Form Calculator"
+            },
+            {
+              "description": "write a line as y = mx + b.",
+              "href": "/slope-intercept-form-calculator/",
+              "name": "Slope Intercept Form Calculator"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Related Calculators",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Frequently Asked Questions",
+    "items": [
+      {
+        "answer": "Use the same slope. Parallel lines have equal slopes, so if the reference line has slope m, the parallel line through a point (x₁, y₁) is y − y₁ = m(x − x₁). For example, the line parallel to y = 2x + 1 through (3, 4) is y = 2x − 2.",
+        "question": "How do you find a line parallel to a given line?"
+      },
+      {
+        "answer": "Use the negative reciprocal of the slope. If the reference line has a finite nonzero slope m, the perpendicular slope is −1/m. The line perpendicular to y = 2x + 1 through (3, 4) has slope −1/2 and equation y = −0.5x + 5.5.",
+        "question": "How do you find a line perpendicular to a given line?"
+      },
+      {
+        "answer": "A vertical line. A horizontal line has slope 0, and the negative reciprocal is not applied to a zero slope — the perpendicular line is vertical, with an undefined slope. For example, the line perpendicular to y = 3 through (2, 5) is x = 2.",
+        "question": "What is perpendicular to a horizontal line?"
+      },
+      {
+        "answer": "A horizontal line. A vertical line has an undefined slope, so the negative reciprocal is not applied to it — the perpendicular line is horizontal, with slope 0. For example, the line perpendicular to x = 4 through (1, 2) is y = 2.",
+        "question": "What is perpendicular to a vertical line?"
+      },
+      {
+        "answer": "Another vertical line. A line parallel to x = 4 through (1, 2) is x = 1: the x-coordinate stays constant and the slope stays undefined.",
+        "question": "What is parallel to a vertical line?"
+      },
+      {
+        "answer": "Distinct parallel lines never intersect — they have the same slope but different intercepts, so they stay the same distance apart. The one exception is coincident lines: when the new line passes through a point on the reference line with the same slope, it is the same line, not a distinct parallel.",
+        "question": "Do parallel lines ever intersect?"
+      },
+      {
+        "answer": "Perpendicular lines always intersect at exactly one point, and they meet at a right angle (90°). The calculator shows the intersection point and marks the right angle on the graph.",
+        "question": "Where do perpendicular lines intersect?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "How to Use the Parallel and Perpendicular Line Calculator",
+    "steps": [
+      {
+        "name": "Choose Parallel or Perpendicular",
+        "text": "Use the Parallel tab for a line with the same slope, or the Perpendicular tab for a line at a right angle to the reference line."
+      },
+      {
+        "name": "Describe the Reference Line",
+        "text": "Use Slope & Point when you know the reference slope and a point on the line; tick the vertical box instead when the reference line is vertical. Use Equation & Point when you have an equation such as y = 2x + 1. Use Two Points when you have two points on the reference line."
+      },
+      {
+        "name": "Enter the Point and Calculate",
+        "text": "Enter the point the new line passes through, then press Calculate Line. The calculator shows the new slope, the new line equation, the relationship, and the intersection point when the lines meet. Drag the point on the graph to move the new line."
+      }
+    ]
+  },
+  "tryIt": "Try This Example",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Home"
+    },
+    {
+      "label": "Parallel and Perpendicular Line Calculator"
+    }
+  ],
+  "authorNote": "<strong>Author: James Smith</strong><br />\nMathematical content on this page follows the CalculatorSlope\n<a href=\"/editorial-policy/\">editorial standards</a>: formulas are\nverified, examples are worked from the calculator itself, and\nspecial cases are stated plainly."
+}

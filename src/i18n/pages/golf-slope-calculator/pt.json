@@ -1,0 +1,366 @@
+{
+  "slug": "golf-slope-calculator",
+  "title": "Calculadora de inclinação de golfe – Diferencial de handicap 2027",
+  "description": "Calcule seu diferencial de handicap de golfe e seu handicap de campo a partir da classificação de inclinação USGA em 2027. Insira sua pontuação, a classificação do campo e a classificação de inclinação 55–155.",
+  "h1": "Calculadora de inclinação de golfe",
+  "lead": "A **Calculadora de inclinação de golfe** calcula o diferencial de handicap de golfe e o handicap do campo a partir da classificação de inclinação USGA.",
+  "introBlocks": [
+    {
+      "type": "lead",
+      "text": "Primeiro, uma distinção importante: a **classificação de inclinação** do golfe é um **conceito diferente** da inclinação geométrica de uma linha. Uma classificação de inclinação (55 – 155) é uma classificação de dificuldade para um campo de golfe - quão mais difícil ele é para um jogador de golfe bogey do que para um jogador de golfe scratch. Não é uma elevação ao longo do percurso e não é medido em graus ou porcentagem."
+    }
+  ],
+  "calculator": {
+    "ui": {
+      "graphGaugeTitle": "Escala de classificação de inclinação",
+      "graphGaugeDescription": "Escala horizontal da classificação de inclinação 55 (muito fácil) a 155 (muito difícil). A classificação padrão 113 está marcada. Arraste o marcador ou use as teclas de seta para alterar a classificação da inclinação.",
+      "graphGaugeAriaLabel": "Escala de classificação de inclinação de 55 a 155",
+      "graphGaugeStandardLabel": "113 – padrão",
+      "graphGaugeBandEasier": "Mais fácil",
+      "graphGaugeBandAverage": "Média",
+      "graphGaugeBandHarder": "Mais difícil",
+      "graphGaugeEmptyText": "Insira uma classificação de inclinação de 55 a 155.",
+      "graphGaugeVeryEasy": "Muito fácil",
+      "graphGaugeBelowAverage": "Abaixo da média",
+      "graphGaugeAverage": "Média",
+      "graphGaugeAboveAverage": "Acima da média",
+      "graphGaugeVeryDifficult": "Muito difícil",
+      "calculatorHeading": "Calculadora de inclinação de golfe",
+      "modeLabel": "Modo da calculadora",
+      "modeDifferential": "Diferencial de Handicap",
+      "modeCourseHandicap": "Handicap do curso",
+      "hintDifferential": "Insira sua pontuação bruta ajustada para a rodada, a classificação do percurso e a classificação de inclinação do percurso (55–155).",
+      "scoreLabel": "Pontuação bruta ajustada",
+      "ratingLabel": "Classificação do campo",
+      "slopeLabel": "Classificação de inclinação (55 – 155)",
+      "inputHint": "Insira um número ou decimal. A classificação de inclinação deve estar entre 55 e 155.",
+      "hintCourseHandicap": "Insira o seu índice de handicap e a classificação de inclinação do curso, a classificação do curso e o par para encontrar o handicap do seu curso.",
+      "handicapIndexLabel": "Índice de handicap",
+      "parLabel": "Par",
+      "calculateButton": "Calcular",
+      "resetButton": "Redefinir",
+      "tryExampleButton": "Testar um exemplo",
+      "resultsHeading": "Resultado",
+      "resultEmptyInitial": "Insira sua pontuação, classificação do curso e classificação de inclinação.",
+      "resultLabel": "Diferencial de handicap",
+      "copyButton": "Copiar resultado",
+      "detailsSummary": "Resultados detalhados",
+      "stepsHeading": "Solução passo a passo",
+      "stepsEmpty": "As etapas de cálculo aparecerão aqui após você calcular."
+    },
+    "templates": {
+      "enterASlopeRatingFrom": "Insira uma classificação de inclinação de 55 a 155.",
+      "enterAnAdjustedGrossScore": "Insira uma pontuação bruta ajustada maior que zero.",
+      "step1SubtractTheCourse": "Etapa 1: subtraia a classificação do curso da pontuação",
+      "scoreCourseRating": "Pontuação Classificação do curso −",
+      "theCourseRatingIsThe": "A classificação do campo é a pontuação que se espera que um jogador de golfe acerte no campo. A diferença mostra o quão acima ou abaixo desse padrão a rodada estava.",
+      "scoreCourseRating2": "Pontuação − Classificação do curso = {p0}",
+      "step2MultiplyBy113": "Etapa 2: Multiplique por 113",
+      "scoreCourseRating113": "(Pontuação − Classificação do curso) × 113",
+      "113IsTheSlopeRating": "113 é a classificação de inclinação de um percurso de dificuldade padrão. Multiplicar por 113 normaliza a diferença para que rodadas em percursos de dificuldade diferente possam ser comparadas.",
+      "step3DivideByThe": "Etapa 3: Divida pela classificação de inclinação",
+      "differentialScoreCourseRating113": "Diferencial = (Pontuação − Classificação do curso) × 113 / Classificação de inclinação",
+      "dividingByTheCourseS": "A divisão pela classificação de inclinação do campo de {p0} ajusta o quão mais difícil o campo é para um jogador de golfe bogey do que para um jogador de golfe scratch.",
+      "differential": "Diferencial = {p0}",
+      "step4RoundToOne": "Etapa 4: arredondar para uma casa decimal",
+      "handicapDifferentialsAreRoundedTo": "Os diferenciais de handicap são arredondados para a décima mais próxima, tal como faz o USGA quando os regista.",
+      "handicapDifferential": "Diferencial de handicap = {p0}",
+      "unroundedValueFromAScore": "Valor não arredondado: {p0} — a partir de uma pontuação de {p1}, uma classificação de curso de {p2} e uma classificação de inclinação de {p3}.",
+      "adjustedGrossScore": "Pontuação bruta ajustada",
+      "courseRating": "Classificação do campo",
+      "slopeRating": "Classificação de inclinação",
+      "handicapDifferential2": "Diferencial de handicap",
+      "unroundedDifferential": "Diferencial não arredondado",
+      "step1ScaleTheHandicap": "Passo 1: Escale o índice de handicap pela classificação de inclinação",
+      "handicapIndexSlopeRating113": "Índice de handicap × (Slope rating / 113)",
+      "113IsTheSlopeRating2": "113 é a classificação de inclinação de um percurso de dificuldade padrão. Uma classificação de inclinação acima de 113 aumenta o handicap do percurso; abaixo de 113 o reduz.",
+      "step2AddTheDifference": "Etapa 2: adicione a diferença entre a classificação do curso e o par",
+      "courseHandicapHandicapIndexSlope": "Handicap do percurso = Índice de handicap × (Slope rating / 113) + (Classificação do percurso − Par)",
+      "theCourseRatingMinusPar": "A classificação do campo menos o par é ajustada para campos que são mais difíceis ou mais fáceis do que o par para um jogador de golfe scratch.",
+      "courseHandicap": "Handicap do curso = {p0}",
+      "step3RoundToThe": "Etapa 3: arredonde para o número inteiro mais próximo",
+      "courseHandicapsAreWholeNumbers": "Os handicaps do curso são números inteiros, portanto o resultado é arredondado para o número inteiro mais próximo.",
+      "unroundedValueFromAHandicap": "Valor não arredondado: {p0} — a partir de um índice de handicap de {p1}, uma classificação de inclinação de {p2}, uma classificação de campo de {p3} e um par de {p4}.",
+      "handicapIndex": "Índice de handicap",
+      "par": "Par",
+      "courseRatingPar": "Classificação do curso − Par",
+      "courseHandicapUnrounded": "Handicap do curso (não arredondado)",
+      "courseHandicap2": "Handicap do campo",
+      "checkTheInputsAboveThe": "Verifique os valores acima — o resultado ainda não pode ser calculado.",
+      "noGaugeIsShownYet": "Nenhum medidor é mostrado ainda. Insira uma classificação de inclinação válida de 55 a 155.",
+      "lowerIsBetterADifferential": "Quanto menor, melhor: um diferencial próximo de 0 significa que a rodada estava próxima da pontuação que se espera que um jogador de golfe acerte.",
+      "yourCourseHandicapIsThe": "O handicap do seu curso é o número de tacadas que você recebe neste curso.",
+      "slopeRatingScaleFrom55": "Escala de classificação de inclinação de 55 a 155. O marcador está em {p0} ({p1}). A classificação padrão 113 está marcada com uma linha tracejada. Arraste o marcador ou use as teclas de seta para alterar a classificação da inclinação.",
+      "handicapDifferentialIs": "O diferencial de handicap é {p0}.",
+      "courseHandicapIs": "O handicap do curso é {p0}.",
+      "enterYourScoreCourseRating": "Insira sua pontuação, classificação do curso e classificação de inclinação.",
+      "calculatorResetEnterValuesTo": "Reinicialização da calculadora. Insira valores para calcular.",
+      "golfSlopeCalculatorCalculatorSlope": "Calculadora de inclinação de golfe – CalculatorSlope",
+      "handicapDifferential3": "Diferencial de handicap: {p0}",
+      "courseHandicap3": "Handicap do curso: {p0}",
+      "copiedToClipboard": "Copiado para a área de transferência.",
+      "copyFailedSelectTheResults": "Falha ao copiar — selecione os resultados manualmente.",
+      "graphGaugeMarkerAria": "Classificação de inclinação {value}, {label}. Use as teclas de seta para alterá-lo.",
+      "graphGaugeMarkerValueText": "{value}, {label}"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-golf-slope",
+      "h2": "O que é uma classificação de inclinação de golfe?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/golf-slope-calculator-diagram.svg",
+          "alt": "Diagrama da calculadora de inclinação de golfe: diferencial de handicap 11.3 - (85 − 72) × 113 / 130",
+          "caption": "Calculadora de inclinação de golfe - diferencial de handicap 11.3 - (85 − 72) × 113 / 130",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Uma classificação de inclinação de golfe mede a dificuldade relativa de um campo para um golfista bogey (um jogador com handicap em torno de 20) em comparação com um golfista scratch (um jogador com handicap de 0). O USGA avalia todos os cursos de 55 (o mínimo) a 155, com 113 como padrão para um curso de dificuldade média. Uma classificação de inclinação mais alta significa que o campo pune mais os jogadores com handicap mais alto: os obstáculos, o comprimento e os perigos custam a um golfista bogey mais tacadas do que a um golfista scratch."
+        },
+        {
+          "type": "p",
+          "text": "A classificação de inclinação é usada em duas fórmulas do World Handicap System. O diferencial de handicap ajusta a pontuação de uma única rodada de acordo com a dificuldade do percurso em que foi arremessada, para que rodadas em percursos diferentes possam ser comparadas. O handicap do curso converte o seu Índice de Handicap no número de tacadas que você recebe em um curso específico."
+        }
+      ]
+    },
+    {
+      "id": "golf-slope-formula",
+      "h2": "Fórmulas de classificação de inclinação USGA",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "O diferencial de handicap para uma rodada é:"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Diferencial} = \\frac{(\\text{Pontuação bruta ajustada} - \\text{Classificação do campo}) \\times 113}{\\text{Classificação de inclinação}}"
+        },
+        {
+          "type": "p",
+          "text": "O handicap do curso para um curso é:"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Handicap do campo} = \\text{Índice de handicap} \\times \\frac{\\text{Classificação de inclinação}}{113} + (\\text{Classificação do campo} - \\text{Par})"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Símbolo",
+            "Significado"
+          ],
+          "rows": [
+            [
+              "<em>Apontuação bruta ajustada</em>",
+              "Sua pontuação para a rodada, após o ajuste equitativo do controle de tacada para buracos muito altos"
+            ],
+            [
+              "<em>Classificação do curso</em>",
+              "A pontuação que um jogador de golfe scratch deve atingir no campo (geralmente em torno de 68 – 74)"
+            ],
+            [
+              "<em>Classificação de inclinação</em>",
+              "Dificuldade do campo para um golfista bogey versus um golfista scratch, de 55 a 155 (113 padrão)"
+            ],
+            [
+              "<em>Índice de desvantagem</em>",
+              "Seu número de handicap portátil, baseado em seus melhores diferenciais"
+            ],
+            [
+              "<em>Par</em>",
+              "O par do curso (geralmente 70 – 72)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Os diferenciais são arredondados para uma casa decimal e os handicaps de curso são arredondados para o número inteiro mais próximo."
+        }
+      ]
+    },
+    {
+      "id": "slope-rating-table",
+      "h2": "Classificação de inclinação USGA explicada",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Classificação de inclinação",
+            "Dificuldade",
+            "Descrição"
+          ],
+          "rows": [
+            [
+              "55 (mínimo)",
+              "Muito fácil",
+              "Curso executivo plano, riscos mínimos"
+            ],
+            [
+              "90–100",
+              "Abaixo da média",
+              "Curso municipal perdoador"
+            ],
+            [
+              "113",
+              "Média",
+              "Padrão USGA (curso neutro)"
+            ],
+            [
+              "120–135",
+              "Acima da média",
+              "Curso de clube desafiador"
+            ],
+            [
+              "140–155",
+              "Muito difícil",
+              "Curso de campeonato/torneio"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "h2": "Como usar a calculadora de inclinação do golfe",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Diferencial de handicap"
+        },
+        {
+          "type": "p",
+          "text": "Insira sua pontuação bruta ajustada para a rodada, a classificação do percurso e a classificação da inclinação. A calculadora retorna o seu diferencial de handicap para essa rodada, arredondado para uma casa decimal. O seu Índice de Handicap é baseado no melhor 8 dos seus diferenciais 20 mais recentes."
+        },
+        {
+          "type": "h3",
+          "text": "Handicap do campo"
+        },
+        {
+          "type": "p",
+          "text": "Insira o seu índice de handicap e a classificação de inclinação, classificação e par do campo. A calculadora retorna o handicap do seu curso – o número de tacadas que você recebeu naquele curso, arredondado para o número inteiro mais próximo."
+        },
+        {
+          "type": "h3",
+          "text": "Escala de classificação de inclinação"
+        },
+        {
+          "type": "p",
+          "text": "O medidor mostra onde se situa a classificação de inclinação do percurso na escala 55 – 155, com o padrão 113 marcado. Arraste o marcador ou use as teclas de seta quando ele estiver focado para alterar a classificação da inclinação e observar a atualização do resultado."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Exemplos de calculadora de inclinação de golfe",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cada exemplo abaixo mostra o cálculo completo. Selecione &ldquo;Tente este exemplo&rdquo; para carregá-lo na calculadora acima."
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"example-list\">\n<article class=\"example-card\">\n<h3>Exemplo 1 — Diferencial de handicap</h3>\n<p class=\"example-given\">\nDado: pontuação bruta ajustada 85, classificação do curso 72.0,\nclassificação de inclinação 130.\n</p>\n<ol>\n<li>\nSubtraia a classificação do curso: 85 − 72.0 = 13.\n</li>\n<li>\nMultiplique por 113: 13 × 113 = 1469.\n</li>\n<li>\nDivida pela classificação da inclinação: 1469 / 130 = 11.3.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nResposta: diferencial de handicap 11.3. A rodada disputada\nsobre traços 11 acima do padrão scratch, ajustado\npela dificuldade do curso.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-golf\ndata-mode=\"differential\"\ndata-score=\"85\"\ndata-rating=\"72.0\"\ndata-slope=\"130\"\n>\nExperimente este exemplo\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Exemplo 2 — Handicap do curso</h3>\n<p class=\"example-given\">\nDado: índice de handicap 18.2, classificação de inclinação 130, curso\nclassificação 72.0, por 72.\n</p>\n<ol>\n<li>\nEscale o índice: 18.2 × (130 / 113) ≈ 20.94.\n</li>\n<li>\nAdicione a classificação do curso menos o par: 72.0 − 72 = 0.\n</li>\n<li>\nArredonde para o número inteiro mais próximo: 21.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nResposta: handicap de curso 21. Neste percurso, um jogador\ncom um índice 18.2 recebe traços 21.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-golf\ndata-mode=\"course-handicap\"\ndata-hi=\"18.2\"\ndata-slope=\"130\"\ndata-rating=\"72.0\"\ndata-par=\"72\"\n>\nExperimente este exemplo\n</button>\n</article>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Casos especiais e limitações",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Faixa de classificação de inclinação.** As classificações de inclinação vão de 55 a 155. Um valor fora desse intervalo não é uma classificação de inclinação USGA válida e a calculadora não o aceitará."
+        },
+        {
+          "type": "p",
+          "text": "**Pontuações abaixo da classificação do curso.** Uma pontuação abaixo da classificação do curso dá um diferencial negativo. Essa é uma boa rodada: o jogador superou o padrão zero."
+        },
+        {
+          "type": "p",
+          "text": "**Pontuação bruta ajustada.** A pontuação inserida deve ser a pontuação bruta ajustada, com o ajuste de controle de curso equitativo aplicado a buracos muito altos. Uma pontuação não ajustada dá um diferencial muito alto."
+        },
+        {
+          "type": "p",
+          "text": "**O Índice de Handicap não é calculado aqui.** O seu Índice de Handicap é baseado no melhor 8 dos seus diferenciais 20 mais recentes, com ajustes adicionais no âmbito do Sistema Mundial de Handicap. Esta calculadora calcula apenas diferenciais únicos e handicaps de curso."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Calculadoras relacionadas",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Calculadora de inclinação",
+              "href": "/",
+              "description": "a inclinação geométrica de uma linha: um conceito diferente da classificação da inclinação do golfe."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Perguntas frequentes",
+    "items": [
+      {
+        "question": "O que significa classificação de inclinação no golfe?",
+        "answer": "A classificação de inclinação (55 – 155) mede o quanto um campo é mais difícil para um jogador de golfe bogey em comparação com um jogador de golfe scratch. Uma inclinação mais alta significa que o campo pune desproporcionalmente os jogadores com handicap mais alto. O padrão é 113. É utilizado para converter o seu Índice de Handicap num Handicap de Curso para um curso específico. É uma classificação de dificuldade, não a inclinação geométrica do terreno."
+      },
+      {
+        "question": "Qual é a diferença entre classificação do curso e classificação de inclinação?",
+        "answer": "Course Rating é a pontuação que se espera que um jogador de golfe atinja (geralmente em torno de 68 – 74). Slope Rating (55 – 155) mede a dificuldade relativa para jogadores de golfe bogey versus jogadores de golfe scratch. Um campo com uma classificação 72.5 e uma inclinação 135 é mais difícil para jogadores com handicappers altos do que um campo com uma classificação 72.5 e uma inclinação 110, embora um jogador de golfe scratch tenha uma pontuação semelhante em ambos."
+      },
+      {
+        "question": "O que é um diferencial de handicap?",
+        "answer": "Um diferencial de handicap mede o quão bem você jogou em uma única rodada, ajustado à dificuldade do percurso. É (pontuação bruta ajustada classificação do curso −) × 113 / classificação de inclinação. O seu Índice de Handicap é baseado no melhor 8 dos seus diferenciais 20 mais recentes. Diferenciais mais baixos são melhores."
+      },
+      {
+        "question": "O que é uma boa classificação de inclinação?",
+        "answer": "Não existe uma classificação de inclinação boa ou ruim – ela descreve o percurso, não o jogador. Uma classificação próxima de 113 é média. Abaixo, 100 é indulgente, 120 – 135 é desafiador e 140 – 155 é muito difícil. O handicap do seu percurso aumenta em percursos com declives mais altos porque se espera que o percurso seja mais difícil para você."
+      },
+      {
+        "question": "Por que 113 é a classificação de inclinação padrão?",
+        "answer": "113 é a classificação de inclinação que o USGA atribui a um percurso de dificuldade padrão e é o ponto de referência nas fórmulas de handicap. Um campo classificado como 113 joga exatamente como sua classificação sugere para jogadores de golfe scratch e bogey, portanto, o 113 cancela a fórmula diferencial para tal campo."
+      },
+      {
+        "question": "Qual a diferença entre um handicap de curso e um índice de handicap?",
+        "answer": "O seu Índice de Handicap é um número portátil que o acompanha de um curso para outro. O Handicap do seu percurso é o número de tacadas que você recebe em um percurso específico, calculado a partir do seu índice e da classificação de inclinação, classificação do percurso e par desse percurso. O mesmo índice dá um handicap de curso diferente em cursos diferentes."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Como usar a calculadora de inclinação do golfe",
+    "steps": [
+      {
+        "name": "Diferencial de handicap",
+        "text": "Insira sua pontuação bruta ajustada para a rodada, a classificação do percurso e a classificação da inclinação. A calculadora retorna o seu diferencial de handicap para essa rodada, arredondado para uma casa decimal. O seu Índice de Handicap é baseado no melhor 8 dos seus diferenciais 20 mais recentes."
+      },
+      {
+        "name": "Handicap do campo",
+        "text": "Insira o seu índice de handicap e a classificação de inclinação, classificação e par do campo. A calculadora retorna o handicap do seu curso – o número de tacadas que você recebeu naquele curso, arredondado para o número inteiro mais próximo."
+      },
+      {
+        "name": "Escala de classificação de inclinação",
+        "text": "O medidor mostra onde se situa a classificação de inclinação do percurso na escala 55 – 155, com o padrão 113 marcado. Arraste o marcador ou use as teclas de seta quando ele estiver focado para alterar a classificação da inclinação e observar a atualização do resultado."
+      }
+    ]
+  },
+  "tryIt": "Teste este exemplo",
+  "breadcrumbs": [
+    {
+      "label": "Início",
+      "href": "/"
+    },
+    {
+      "label": "Calculadora de inclinação de golfe"
+    }
+  ],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nO conteúdo matemático desta página segue o CalculatorSlope\n<a href=\"/editorial-policy/\">padrões editoriais</a>: as fórmulas são\nverificados, exemplos são trabalhados na própria calculadora e\ncasos especiais são declarados claramente."
+}

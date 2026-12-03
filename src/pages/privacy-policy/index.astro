@@ -1,0 +1,232 @@
+---
+import CalculatorLayout from '../../layouts/CalculatorLayout.astro';
+import { SITE } from '../../config/site';
+
+const title = 'Privacy Policy – How CalculatorSlope Uses Data 2027';
+const description = 'How CalculatorSlope handles personal information in 2027: what the website collects, how calculator inputs are processed locally, cookies, and your rights.';
+
+const jsonLd = [
+	{
+		'@context': 'https://schema.org',
+		'@type': 'WebPage',
+		name: title,
+		url: `${SITE.origin}/privacy-policy/`,
+		description,
+		inLanguage: 'en-US',
+		isPartOf: { '@type': 'WebSite', name: SITE.name, url: `${SITE.origin}/` },
+	},
+	{
+		'@context': 'https://schema.org',
+		'@type': 'BreadcrumbList',
+		itemListElement: [
+			{
+				'@type': 'ListItem',
+				position: 1,
+				name: 'Home',
+				item: `${SITE.origin}/`,
+			},
+			{
+				'@type': 'ListItem',
+				position: 2,
+				name: 'Privacy Policy',
+				item: `${SITE.origin}/privacy-policy/`,
+			},
+		],
+	},
+];
+---
+
+<CalculatorLayout
+	title={title}
+	description={description}
+	canonicalPath="/privacy-policy/"
+	ogImage="/og-image.png"
+	jsonLd={jsonLd}
+	breadcrumbs={[
+		{ label: 'Home', href: '/' },
+		{ label: 'Privacy Policy' },
+	]}
+>
+	<div class="container">
+		<div class="reading">
+			<h1>CalculatorSlope Privacy Policy</h1>
+			<p class="lead">This <strong>Privacy Policy</strong> explains what information CalculatorSlope collects, how calculator inputs are handled, and what rights you have. It describes the website as it works today.</p>
+			<figure class="page-diagram">
+						<img src="/images/privacy-policy-diagram.svg" alt="Privacy Policy diagram: calculator inputs are processed locally in your browser" width="480" height="300" loading="lazy" />
+						<figcaption>Privacy Policy — calculator inputs are processed locally in your browser</figcaption>
+					</figure>
+			<p><strong>Last updated: 2 December 2026.</strong></p>
+
+			<section class="content-section">
+				<h2>Information We Collect</h2>
+				<p>
+					CalculatorSlope does not ask you to create an account, sign in,
+					or fill in a form to use its calculators. The website itself
+					does not collect your name, email address, or any other
+					personal information when you use a calculator.
+				</p>
+				<p>
+					The only personal information the website receives is
+					information you choose to send. If you email the support
+					address, we receive your email address and whatever you write
+					in the message. That information is used only to read and reply
+					to your message, and is not sold, shared, or used for
+					advertising.
+				</p>
+			</section>
+
+			<section class="content-section">
+				<h2>Calculator Input Processing</h2>
+				<p>
+					Everything you type into a calculator — coordinates, equations,
+					rise and run values, table entries — is processed locally in
+					your own browser. The numbers never leave your device: no
+					calculation input is sent to a server, stored in a database, or
+					shared with anyone. Closing the page discards the inputs;
+					reopening the calculator starts with empty fields.
+				</p>
+				<p>
+					Because calculations happen on your device, the website cannot
+					see, record, or recover the values you entered, and it cannot
+					link a calculation to you.
+				</p>
+			</section>
+
+			<section class="content-section">
+				<h2>Hosting and Server Logs</h2>
+				<p>
+					CalculatorSlope is hosted on Cloudflare Pages, and its pages
+					are delivered through Cloudflare's network. When your browser
+					requests a page, Cloudflare processes that request in order to
+					deliver the page to you. Like most hosting providers, Cloudflare
+					may keep standard server logs of those requests, which can
+					include technical information such as your IP address, the page
+					requested, and the time of the request.
+				</p>
+				<p>
+					CalculatorSlope does not access those logs to identify
+					individual visitors, does not combine them with any other data,
+					and does not use them for advertising. The logs are handled
+					under Cloudflare's own privacy practices, which are separate
+					from this policy.
+				</p>
+			</section>
+
+			<section class="content-section">
+				<h2>Cookies and Local Storage</h2>
+				<p>
+					CalculatorSlope sets no cookies. The website does not use
+					browser local storage or session storage, and it does not store
+					any identifier on your device. Your browser may keep cached
+					copies of the website's pages, stylesheets, and fonts so the
+					site loads faster on a repeat visit — that caching is managed
+					by your browser, not by this website, and it contains no
+					personal information.
+				</p>
+			</section>
+
+			<section class="content-section">
+				<h2>Analytics</h2>
+				<p>
+					No analytics service is used on this website today. There is
+					no Google Analytics, no other visitor-tracking service, and no
+					measurement of how individual visitors use the calculators. If
+					an analytics service is added in the future, this policy will
+					be updated before it starts collecting data, and the update
+					will name the service and describe what it records.
+				</p>
+			</section>
+
+			<section class="content-section">
+				<h2>Advertising</h2>
+				<p>
+					No advertising is displayed on this website today, and no
+					advertising network collects information from visitors. Display
+					advertising may be added after launch. If that happens, this
+					policy will be updated before any advertising service begins
+					operating on the site, and the update will name the service and
+					explain what data it collects and how you can control it.
+					Advertising, if introduced, will not change how the calculators
+					work: calculation inputs will still be processed locally in
+					your browser.
+				</p>
+			</section>
+
+			<section class="content-section">
+				<h2>Third-Party Services</h2>
+				<p>
+					Apart from the hosting described above, CalculatorSlope uses no
+					third-party services on its pages. No third-party scripts load
+					when you visit the website: there are no social media widgets,
+					no embedded videos, no comment systems, and no external
+					tracking code. The fonts used by the website are hosted on the
+					same domain as the pages, so loading them does not send a
+					request to a font provider.
+				</p>
+			</section>
+
+			<section class="content-section">
+				<h2>Data Retention</h2>
+				<p>
+					Calculator inputs are not retained at all — they exist only in
+					your browser while the page is open. Emails you send to the
+					support address are kept only as long as needed to read and
+					reply to them, and are then deleted in the normal course of
+					managing the mailbox. No other personal information is retained
+					because no other personal information is collected.
+				</p>
+			</section>
+
+			<section class="content-section">
+				<h2>Your Privacy Rights</h2>
+				<p>
+					If you have emailed CalculatorSlope, you can ask what
+					information from your messages is still held, ask for a copy
+					of it, or ask for it to be deleted, by writing to the same
+					support address. Depending on where you live, local privacy law
+					may give you additional rights over your personal information,
+					such as the right to object to its processing or to lodge a
+					complaint with your local data protection authority. This
+					website does not sell personal information, so there is no sale
+					of personal information to opt out of.
+				</p>
+			</section>
+
+			<section class="content-section">
+				<h2>Children's Privacy</h2>
+				<p>
+					CalculatorSlope is a general educational website and is not
+					directed at children. Because the website collects no personal
+					information from anyone using its calculators, it knowingly
+					collects no personal information from children either. If you
+					believe a child has sent personal information to the support
+					address by email, write to that address and the message will
+					be deleted.
+				</p>
+			</section>
+
+			<section class="content-section">
+				<h2>Policy Updates</h2>
+				<p>
+					This policy will be updated when the website's practices
+					change — for example, if analytics or advertising is added.
+					When that happens, the "Last updated" date at the top of this
+					page will change, and the new version will describe the new
+					practice before it takes effect. Continued use of the website
+					after an update means you accept the updated policy.
+				</p>
+			</section>
+
+			<section class="content-section">
+				<h2>Contact Information</h2>
+				<p>
+					Questions about this policy can be sent to <a
+						href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a
+					>. Please also use that address for requests about personal
+					information you have sent by email, as described under "Your
+					Privacy Rights" above.
+				</p>
+			</section>
+		</div>
+	</div>
+</CalculatorLayout>

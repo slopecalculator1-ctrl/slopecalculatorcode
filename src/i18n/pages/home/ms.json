@@ -1,0 +1,688 @@
+{
+  "slug": "",
+  "title": "Kalkulator Cerun dengan Langkah & Graf 2027 | CalculatorSlope",
+  "description": "Kira cerun garis daripada dua titik, persamaan, atau kenaikan dan larian. Dapatkan pecahan tepat, perpuluhan, graf dan penyelesaian langkah demi langkah pada 2027.",
+  "h1": "Kalkulator Cerun dengan Langkah & Graf",
+  "lead": "Cari cerun garis daripada dua titik, persamaan, graf, atau kenaikan dan larian. Dapatkan keputusan segera, graf interaktif, dan penyelesaian langkah demi langkah.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Kalkulator cerun",
+      "modeLabel": "Mod kalkulator",
+      "modeTwoPoints": "Dua Titik",
+      "modeEquation": "Persamaan",
+      "modeRiseRun": "Kenaikan & Larian",
+      "modeGraph": "Graf",
+      "modeTable": "Jadual",
+      "graphModeHint": "Petua: seret titik pada graf, atau klik graf untuk mengalihkan titik terdekat. Koordinat di bawah dikemas kini secara automatik.",
+      "pointALegend": "Titik A",
+      "pointBLegend": "Titik B",
+      "x1Label": "X₁",
+      "y1Label": "Y₁",
+      "x2Label": "X₂",
+      "y2Label": "Y₂",
+      "inputHintPoints": "Masukkan nombor, perpuluhan, atau pecahan.",
+      "equationLabel": "Persamaan linear",
+      "equationHint": "Masukkan persamaan seperti y = 2x + 1, y = −1/2x + 3, 2x + 4y = 12, atau x = 4.",
+      "riseLabel": "Kenaikan (perubahan menegak)",
+      "runLabel": "Larian (perubahan mengufuk)",
+      "tableHint": "Masukkan pasangan koordinat dalam jadual, kemudian pilih dua baris yang hendak digunakan sebagai Titik A dan Titik B.",
+      "tableHeaderA": "Titik A",
+      "tableHeaderB": "Titik B",
+      "tableHeaderX": "X",
+      "tableHeaderY": "Y",
+      "tableRemoveHeader": "Buang baris",
+      "addRowButton": "Tambah baris",
+      "calculateButton": "Kira Cerun",
+      "resetButton": "Set Semula",
+      "tryExampleButton": "Cuba Contoh",
+      "resultsHeading": "Keputusan",
+      "resultEmptyInitial": "Masukkan koordinat dua titik untuk mengira cerun.",
+      "resultLabel": "Cerun",
+      "primaryUndefined": "Tidak tertakrif",
+      "copyButton": "Salin Keputusan",
+      "graphSummary": "Graf",
+      "zoomInButton": "Zum masuk",
+      "zoomOutButton": "Zum keluar",
+      "graphResetButton": "Set Semula Graf",
+      "detailsSummary": "Keputusan terperinci",
+      "detailExactSlope": "Cerun tepat",
+      "detailDecimalSlope": "Cerun perpuluhan",
+      "detailClassification": "Pengelasan",
+      "detailRise": "Kenaikan",
+      "detailRun": "Larian",
+      "detailLineEquation": "Persamaan garis",
+      "detailYIntercept": "Pintasan-Y",
+      "detailXIntercept": "Pintasan-X",
+      "detailSlopePercentage": "Peratusan cerun",
+      "detailSignedAngle": "Sudut cerun bertanda",
+      "stepsHeading": "Penyelesaian langkah demi langkah",
+      "stepsEmpty": "Langkah pengiraan akan muncul di sini selepas anda mengira cerun.",
+      "classificationPositive": "Cerun positif",
+      "classificationNegative": "Cerun negatif",
+      "classificationZero": "Cerun sifar",
+      "classificationUndefined": "Cerun tidak tertakrif",
+      "classificationIdentical": "Tiada garis unik",
+      "graphTitle": "Graf cerun",
+      "graphDescription": "Graf interaktif yang menunjukkan garis melalui kedua-dua titik. Seret titik untuk mengubahnya, atau gunakan kekunci anak panah apabila titik difokuskan.",
+      "graphAriaLabel": "Graf koordinat interaktif",
+      "graphUndefinedSlopeLabel": "Cerun tidak tertakrif",
+      "graphEmptyText": "Masukkan dua titik untuk melukis garis."
+    },
+    "templates": {
+      "step1Title": "Langkah 1: Kenal pasti kedua-dua titik",
+      "step1Detail": "Kedua-dua titik ialah A {pointA} dan B {pointB}. Titik A memberikan x₁ = {x1} dan y₁ = {y1}; titik B memberikan x₂ = {x2} dan y₂ = {y2}.",
+      "step1Result": "A {pointA}, B {pointB}",
+      "stepIdenticalTitle": "Langkah 2: Semak sama ada titik-titik itu menentukan garis",
+      "stepIdenticalDetail": "Kedua-dua titik ialah {pointA}, jadi x₂ − x₁ = 0 dan y₂ − y₁ = 0. Dua titik yang sama tidak menentukan garis yang unik — terdapat garis yang tidak terhingga melalui satu titik, jadi tiada satu cerun untuk dikira.",
+      "stepIdenticalResult": "Tiada garis unik",
+      "step2Title": "Langkah 2: Tulis formula cerun",
+      "step2Formula": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "step2Detail": "Cerun m ialah perubahan dalam y (kenaikan) dibahagikan dengan perubahan dalam x (larian).",
+      "step2Result": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "step3Title": "Langkah 3: Gantikan koordinat",
+      "step3Substitution": "m = ({y2} − {y1}) / ({x2} − {x1})",
+      "step3Detail": "Gantikan y₂ dengan {y2}, y₁ dengan {y1}, x₂ dengan {x2} dan x₁ dengan {x1}.",
+      "step3Result": "m = ({y2} − {y1}) / ({x2} − {x1})",
+      "step4Title": "Langkah 4: Kira kenaikan dan larian",
+      "step4Detail": "Kenaikan = y₂ − y₁ = {y2} − {y1} = {rise}. Larian = x₂ − x₁ = {x2} − {x1} = {run}.",
+      "step4Result": "Kenaikan = {rise}, Larian = {run}",
+      "step5UndefinedTitle": "Langkah 5: Bahagikan kenaikan dengan larian",
+      "step5UndefinedDetail": "Lariannya ialah 0, jadi cerunnya ialah m = {rise} / 0. Pembahagian dengan sifar tidak tertakrif, jadi cerun ini tidak boleh dikira sebagai nombor.",
+      "step5UndefinedResult": "m = tidak tertakrif",
+      "step6UndefinedTitle": "Langkah 6: Nyatakan keputusan",
+      "step6UndefinedDetail": "Garis melalui kedua-dua titik itu menegak, dan garis menegak mempunyai cerun yang tidak tertakrif.",
+      "step6UndefinedResult": "Cerun tidak tertakrif",
+      "step5Title": "Langkah 5: Permudahkan pecahan",
+      "step5ZeroDetail": "Kenaikannya ialah 0, jadi m = 0 / {run} = 0. Pengangka sifar sentiasa memberikan cerun 0.",
+      "step5ZeroResult": "m = 0",
+      "step5GcdDetail": "Bahagikan pengangka dan penyebut dengan pembahagi sepunya terbesar mereka, {gcd}: {rise} / {run} = {slope}.",
+      "step5GcdResult": "m = {slope}",
+      "step5SimpleDetail": "Pecahan {rise} / {run} sudah dalam bentuk termudah.",
+      "step5SimpleResult": "m = {slope}",
+      "step5ExactDetail": "Cerun sudah dalam bentuk termudah sebagai pecahan tepat {slope}.",
+      "step5ExactResult": "m = {slope}",
+      "step6Title": "Langkah 6: Nyatakan keputusan",
+      "step6Detail": "Cerun garis melalui {pointA} dan {pointB} ialah {slope}.",
+      "step6Result": "m = {slope}",
+      "step6ApproxDetail": "Cerun garis melalui {pointA} dan {pointB} ialah {slope}, iaitu kira-kira {decimal} sebagai perpuluhan.",
+      "step6ApproxResult": "m = {slope} ≈ {decimal}",
+      "primaryDecimalExact": "Anggaran perpuluhan: {decimal}",
+      "primaryDecimalApprox": "Anggaran perpuluhan: ≈ {decimal}",
+      "primaryNotePositive": "Cerun positif — garis naik dari kiri ke kanan.",
+      "primaryNoteNegative": "Cerun negatif — garis jatuh dari kiri ke kanan.",
+      "primaryNoteZero": "Cerun sifar — garis mengufuk.",
+      "primaryNoteUndefined": "Cerun tidak tertakrif — garis itu menegak. Cerun tidak tertakrif kerana perubahan mengufuk adalah sifar.",
+      "primaryNoteIdentical": "Titik-titik itu sama, jadi ia tidak menentukan garis yang unik.",
+      "errorEmpty": "Semak input di atas — cerun belum dapat dikira.",
+      "errorDegenerateAll": "Persamaan ini dipenuhi oleh setiap titik, jadi ia tidak menentukan satu garis lurus yang unik.",
+      "errorDegenerateNone": "Persamaan ini tiada penyelesaian, jadi ia tidak mewakili garis lurus.",
+      "errorNoUniqueLine": "Persamaan ini tidak mewakili garis lurus yang unik.",
+      "errorChooseTwoRows": "Pilih dua baris jadual untuk mengira cerun.",
+      "graphDescEmpty": "Tiada graf dipaparkan lagi. Masukkan nilai yang sah untuk melukis garis.",
+      "graphDescIdentical": "Kedua-dua titik ialah {pointA}, jadi tiada garis unik dapat dilukis.",
+      "graphDescUndefined": "Graf garis menegak melalui {pointA} dan {pointB}. Cerun tidak tertakrif.",
+      "graphDescLine": "Graf garis melalui {pointA} dan {pointB}. Garis itu {direction} dengan cerun {slope}.",
+      "directionPositive": "naik dari kiri ke kanan",
+      "directionNegative": "jatuh dari kiri ke kanan",
+      "directionZero": "adalah mengufuk",
+      "graphRunLabel": "Larian: {run}",
+      "graphRiseLabel": "Kenaikan: {rise}",
+      "graphPointAriaDraggable": "Titik {point} pada ({x}, {y}). Gunakan kekunci anak panah untuk mengalihkannya.",
+      "graphPointAriaStatic": "Titik {point} pada ({x}, {y})",
+      "statusIdentical": "Tiada garis unik: titik-titik itu sama.",
+      "statusUndefined": "Cerun tidak tertakrif. Garis itu menegak.",
+      "statusResult": "Cerun ialah {slope}. {classification}.",
+      "statusReset": "Kalkulator ditetapkan semula. Masukkan nilai untuk mengira cerun.",
+      "copyTitle": "Kalkulator Cerun — CalculatorSlope",
+      "copyPoints": "Titik: A {pointA}, B {pointB}",
+      "copySlope": "Cerun: {slope} (tepat), perpuluhan {decimal}",
+      "copySlopeClassification": "Cerun: {classification}",
+      "copyClassification": "Pengelasan: {classification}",
+      "copyRiseRun": "Kenaikan: {rise}, Larian: {run}",
+      "copyEquation": "Persamaan: {equation}",
+      "copyEquationEmpty": "Persamaan: —",
+      "copyYIntercept": "Pintasan-Y: {value}",
+      "copyXIntercept": "Pintasan-X: {value}",
+      "copyPercent": "Peratusan cerun: {value}",
+      "copyAngle": "Sudut cerun bertanda: {value}",
+      "copySuccess": "Disalin ke papan klip.",
+      "copyFailed": "Salinan gagal — pilih keputusan secara manual.",
+      "tableRowAAria": "Gunakan baris {row} sebagai Titik A",
+      "tableRowBAria": "Gunakan baris {row} sebagai Titik B",
+      "tableRowXAria": "Nilai X baris {row}",
+      "tableRowYAria": "Nilai Y baris {row}",
+      "tableRemoveAria": "Buang baris {row}",
+      "tableRemoveButton": "Buang",
+      "intervalSlope": "Baris {a} → {b}: cerun {slope}",
+      "intervalSlopeEmpty": "Baris {a} → {b}: —",
+      "intervalSlopesPrefix": "Cerun selang — {intervals}"
+    }
+  },
+  "webAppName": "Kalkulator Cerun",
+  "includeWebSite": true,
+  "sections": [
+    {
+      "id": "what-is-a-slope-calculator",
+      "h2": "Apakah Kalkulator Cerun?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/slope-calculator-diagram.svg",
+          "alt": "Gambar rajah Kalkulator Cerun: m = 2 — garis y = 2x − 1 melalui (2, 3) dan (6, 11)",
+          "caption": "Kalkulator Cerun — m = 2 — garis y = 2x − 1 melalui (2, 3) dan (6, 11)",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Sebuah **Kalkulator Cerun** mencari cerun garis lurus — nombor yang menerangkan betapa curam garis itu dan sama ada ia naik atau jatuh apabila anda bergerak dari kiri ke kanan. Berikan kalkulator dua titik pada garis, dan ia mengembalikan cerun sebagai pecahan tepat dan perpuluhan, bersama persamaan garis dan graf interaktif."
+        },
+        {
+          "type": "p",
+          "text": "Cerun digunakan dalam algebra dan geometri apabila hubungan garis lurus penting: mencari persamaan garis, membandingkan kadar perubahan, atau membaca nilai daripada graf. Semakin curam garis, semakin besar cerunnya; garis rata mempunyai cerun sifar, dan garis menegak langsung tiada cerun."
+        }
+      ]
+    },
+    {
+      "id": "slope-formula",
+      "h2": "Formula Cerun",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "m = \\frac{y_2 - y_1}{x_2 - x_1}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Simbol",
+            "Maksud"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Cerun garis"
+            ],
+            [
+              "<em>x&#8321;, y&#8321;</em>",
+              "Koordinat titik pertama"
+            ],
+            [
+              "<em>x&#8322;, y&#8322;</em>",
+              "Koordinat titik kedua"
+            ],
+            [
+              "<em>&Delta;y = y&#8322; &minus; y&#8321;</em>",
+              "Perubahan menegak (kenaikan)"
+            ],
+            [
+              "<em>&Delta;x = x&#8322; &minus; x&#8321;</em>",
+              "Perubahan mengufuk (larian)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Cerun ialah nisbah perubahan menegak kepada perubahan mengufuk. Penyebut tidak boleh sifar: apabila x&#8322; = x&#8321;, kedua-dua titik berkongsi koordinat-x yang sama, garis itu menegak, dan cerun tidak tertakrif."
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "h2": "Cara Menggunakan Kalkulator Cerun",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Kira Cerun daripada Dua Titik"
+        },
+        {
+          "type": "p",
+          "text": "Pilih mod Dua Titik, masukkan koordinat Titik A dan Titik B, kemudian tekan Kira Cerun. Kalkulator menunjukkan pecahan tepat, nilai perpuluhan, persamaan garis, dan graf."
+        },
+        {
+          "type": "h3",
+          "text": "Kira Cerun daripada Persamaan"
+        },
+        {
+          "type": "p",
+          "text": "Pilih mod Persamaan dan masukkan persamaan linear, contohnya y = 2x + 1. Kalkulator membaca cerun daripada persamaan dan melukis garis yang sepadan."
+        },
+        {
+          "type": "h3",
+          "text": "Kira Cerun Menggunakan Kenaikan dan Larian"
+        },
+        {
+          "type": "p",
+          "text": "Pilih mod Kenaikan &amp; Larian dan masukkan kenaikan (perubahan menegak) dan larian (perubahan mengufuk). Cerun ialah kenaikan dibahagikan dengan larian."
+        },
+        {
+          "type": "h3",
+          "text": "Kira Cerun daripada Graf atau Jadual"
+        },
+        {
+          "type": "p",
+          "text": "Dalam mod Graf, seret kedua-dua titik pada graf atau klik graf untuk mengalihkan titik terdekat. Dalam mod Jadual, masukkan pasangan koordinat dalam jadual dan pilih dua baris untuk digunakan sebagai titik. Kedua-dua mod mengemas kini keputusan, langkah, dan graf bersama-sama."
+        }
+      ]
+    },
+    {
+      "id": "types-of-slope",
+      "h2": "Jenis Cerun",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Setiap garis lurus tergolong dalam salah satu daripada empat jenis, yang ditentukan oleh tanda cerunnya."
+        },
+        {
+          "type": "typeGrid",
+          "cards": [
+            {
+              "src": "/images/slope-calculator-positive-slope-graph.svg",
+              "alt": "Gambar rajah Kalkulator Cerun: graf garis dengan cerun positif, naik dari kiri ke kanan",
+              "width": 320,
+              "height": 200,
+              "heading": "Cerun Positif",
+              "text": "Garis dengan cerun positif naik dari kiri ke kanan. Apabila x bertambah, y bertambah. Garis melalui (2, 3) dan (6, 11) mempunyai cerun 2."
+            },
+            {
+              "src": "/images/slope-calculator-negative-slope-graph.svg",
+              "alt": "Gambar rajah Kalkulator Cerun: graf garis dengan cerun negatif, jatuh dari kiri ke kanan",
+              "width": 320,
+              "height": 200,
+              "heading": "Cerun Negatif",
+              "text": "Garis dengan cerun negatif jatuh dari kiri ke kanan. Apabila x bertambah, y berkurang. Garis melalui (1, 5) dan (4, &minus;1) mempunyai cerun &minus;2."
+            },
+            {
+              "src": "/images/slope-calculator-horizontal-line-zero-slope.svg",
+              "alt": "Gambar rajah Kalkulator Cerun: graf garis mengufuk dengan cerun sifar",
+              "width": 320,
+              "height": 200,
+              "heading": "Cerun Sifar",
+              "text": "Garis mengufuk mempunyai cerun sifar. Nilai y tidak pernah berubah, jadi kenaikannya ialah 0, dan 0 dibahagikan dengan sebarang larian bukan sifar ialah 0. Titik (2, 4) dan (7, 4) memberikan cerun 0."
+            },
+            {
+              "src": "/images/slope-calculator-vertical-line-undefined-slope.svg",
+              "alt": "Gambar rajah Kalkulator Cerun: graf garis menegak dengan cerun tidak tertakrif",
+              "width": 320,
+              "height": 200,
+              "heading": "Cerun Tidak Tertakrif",
+              "text": "Garis menegak mempunyai cerun yang tidak tertakrif. Nilai x tidak pernah berubah, jadi lariannya ialah 0, dan pembahagian dengan sifar tidak tertakrif. Titik (3, 1) dan (3, 8) membentuk garis menegak."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Contoh Kalkulator Cerun",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Setiap contoh di bawah menunjukkan pengiraan penuh. Pilih &ldquo;Cuba Contoh Ini&rdquo; untuk memuatkannya ke dalam kalkulator di atas."
+        },
+        {
+          "type": "example",
+          "title": "Contoh 1 — Cerun positif",
+          "given": "Diberi: A = (2, 3) dan B = (6, 11).",
+          "steps": [
+            "Gantikan ke dalam formula cerun: m = (11 − 3) / (6 − 2).",
+            "Kira kenaikan dan larian: kenaikan = 8, larian = 4.",
+            "Permudahkan: m = 8 / 4 = 2."
+          ],
+          "answer": "Jawapan: m = 2. Persamaan garis ialah y = 2x − 1.",
+          "mode": "two-points",
+          "values": {
+            "x1": "2",
+            "y1": "3",
+            "x2": "6",
+            "y2": "11"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Contoh 2 — Cerun negatif",
+          "given": "Diberi: A = (1, 5) dan B = (4, −1).",
+          "steps": [
+            "Gantikan ke dalam formula cerun: m = (−1 − 5) / (4 − 1).",
+            "Kira kenaikan dan larian: kenaikan = −6, larian = 3.",
+            "Permudahkan: m = −6 / 3 = −2."
+          ],
+          "answer": "Jawapan: m = −2. Garis jatuh dari kiri ke kanan.",
+          "mode": "two-points",
+          "values": {
+            "x1": "1",
+            "y1": "5",
+            "x2": "4",
+            "y2": "-1"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Contoh 3 — Cerun pecahan",
+          "given": "Diberi: A = (1, 2) dan B = (5, 5).",
+          "steps": [
+            "Gantikan ke dalam formula cerun: m = (5 − 2) / (5 − 1).",
+            "Kira kenaikan dan larian: kenaikan = 3, larian = 4.",
+            "Pecahan 3 / 4 sudah dalam bentuk termudah."
+          ],
+          "answer": "Jawapan: m = 3/4 = 0.75.",
+          "mode": "two-points",
+          "values": {
+            "x1": "1",
+            "y1": "2",
+            "x2": "5",
+            "y2": "5"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Contoh 4 — Garis mengufuk",
+          "given": "Diberi: A = (2, 4) dan B = (7, 4).",
+          "steps": [
+            "Gantikan ke dalam formula cerun: m = (4 − 4) / (7 − 2).",
+            "Kenaikannya ialah 0 dan lariannya ialah 5.",
+            "Permudahkan: m = 0 / 5 = 0."
+          ],
+          "answer": "Jawapan: m = 0. Garis itu mengufuk.",
+          "mode": "two-points",
+          "values": {
+            "x1": "2",
+            "y1": "4",
+            "x2": "7",
+            "y2": "4"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Contoh 5 — Garis menegak",
+          "given": "Diberi: A = (3, 1) dan B = (3, 8).",
+          "steps": [
+            "Gantikan ke dalam formula cerun: m = (8 − 1) / (3 − 3).",
+            "Kenaikannya ialah 7 dan lariannya ialah 0.",
+            "Pembahagian dengan sifar tidak tertakrif, jadi tiada cerun."
+          ],
+          "answer": "Jawapan: cerun tidak tertakrif. Garis itu menegak.",
+          "mode": "two-points",
+          "values": {
+            "x1": "3",
+            "y1": "1",
+            "x2": "3",
+            "y2": "8"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Contoh 6 — Titik yang sama",
+          "given": "Diberi: A = (2, 3) dan B = (2, 3).",
+          "steps": [
+            "Kenaikannya ialah 3 − 3 = 0 dan lariannya ialah 2 − 2 = 0.",
+            "Dua titik yang sama tidak menentukan garis yang unik."
+          ],
+          "answer": "Jawapan: tiada cerun untuk dikira. Titik-titik itu tidak menentukan garis yang unik.",
+          "mode": "two-points",
+          "values": {
+            "x1": "2",
+            "y1": "3",
+            "x2": "2",
+            "y2": "3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Kalkulator Berkaitan",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Setiap kalkulator di CalculatorSlope, dikumpulkan mengikut kegunaannya. Setiap alat adalah interaktif dan menunjukkan kerjanya langkah demi langkah."
+        },
+        {
+          "type": "search"
+        },
+        {
+          "type": "relatedGroups"
+        },
+        {
+          "type": "p",
+          "text": "<a href=\"/calculators/\">Lihat semua kalkulator cerun</a> dalam satu halaman."
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Soalan Lazim",
+    "items": [
+      {
+        "question": "Bagaimanakah anda mencari cerun antara dua titik?",
+        "answer": "Gunakan formula m = (y₂ − y₁) / (x₂ − x₁). Tolak koordinat-y, tolak koordinat-x, kemudian bahagikan. Contohnya, titik (2, 3) dan (6, 11) memberikan (11 − 3) / (6 − 2) = 8 / 4 = 2."
+      },
+      {
+        "question": "Apakah formula untuk cerun?",
+        "answer": "Formula cerun ialah m = (y₂ − y₁) / (x₂ − x₁), dengan (x₁, y₁) dan (x₂, y₂) ialah dua titik pada garis. Dengan kata lain, cerun ialah kenaikan per larian: perubahan menegak dibahagikan dengan perubahan mengufuk."
+      },
+      {
+        "question": "Bolehkah cerun menjadi negatif?",
+        "answer": "Ya. Cerun negatif bermakna garis jatuh apabila anda bergerak dari kiri ke kanan. Contohnya, garis melalui (1, 5) dan (4, −1) mempunyai cerun −2."
+      },
+      {
+        "question": "Berapakah cerun garis mengufuk?",
+        "answer": "Cerun garis mengufuk ialah 0. Nilai-y adalah sama, jadi kenaikannya ialah 0, dan 0 dibahagikan dengan sebarang larian bukan sifar ialah 0."
+      },
+      {
+        "question": "Mengapakah cerun garis menegak tidak tertakrif?",
+        "answer": "Garis menegak mempunyai koordinat-x yang sama pada setiap titik, jadi perubahan mengufuk (larian) ialah 0. Cerun ialah kenaikan dibahagikan dengan larian, dan pembahagian dengan sifar tidak tertakrif, jadi garis menegak tiada cerun."
+      },
+      {
+        "question": "Bolehkah saya mengira cerun menggunakan pecahan dan perpuluhan?",
+        "answer": "Ya. Masukkan pecahan seperti 1/2 atau perpuluhan seperti 0.75 dalam mana-mana medan koordinat. Kalkulator mengembalikan pecahan tepat yang telah dipermudahkan bersama nilai perpuluhan."
+      },
+      {
+        "question": "Bagaimanakah saya mencari cerun daripada persamaan linear?",
+        "answer": "Jika persamaan ditulis sebagai y = mx + b, cerunnya ialah m, nombor yang didarabkan dengan x. Contohnya, y = 2x + 1 mempunyai cerun 2. Anda juga boleh menukar kalkulator ini kepada mod Persamaan dan memasukkan persamaan secara langsung."
+      },
+      {
+        "question": "Apakah yang berlaku apabila kedua-dua titik koordinat adalah sama?",
+        "answer": "Dua titik yang sama tidak menentukan garis yang unik — terdapat garis yang tidak terhingga melalui satu titik — jadi tiada cerun untuk dikira. Kalkulator melaporkan \"Tiada garis unik\" dan bukannya cerun."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Cara Menggunakan Kalkulator Cerun",
+    "steps": [
+      {
+        "name": "Kira Cerun daripada Dua Titik",
+        "text": "Pilih mod Dua Titik, masukkan koordinat Titik A dan Titik B, kemudian tekan Kira Cerun. Kalkulator menunjukkan pecahan tepat, nilai perpuluhan, persamaan garis, dan graf."
+      },
+      {
+        "name": "Kira Cerun daripada Persamaan",
+        "text": "Pilih mod Persamaan dan masukkan persamaan linear, contohnya y = 2x + 1. Kalkulator membaca cerun daripada persamaan dan melukis garis yang sepadan."
+      },
+      {
+        "name": "Kira Cerun Menggunakan Kenaikan dan Larian",
+        "text": "Pilih mod Kenaikan & Larian dan masukkan kenaikan (perubahan menegak) dan larian (perubahan mengufuk). Cerun ialah kenaikan dibahagikan dengan larian."
+      },
+      {
+        "name": "Kira Cerun daripada Graf atau Jadual",
+        "text": "Dalam mod Graf, seret kedua-dua titik pada graf atau klik graf untuk mengalihkan titik terdekat. Dalam mod Jadual, masukkan pasangan koordinat dalam jadual dan pilih dua baris untuk digunakan sebagai titik. Kedua-dua mod mengemas kini keputusan, langkah, dan graf bersama-sama."
+      }
+    ]
+  },
+  "tryIt": "Cuba Contoh Ini",
+  "breadcrumbs": [],
+  "authorNote": "<strong>Pengarang: James Smith</strong><br />\nKandungan matematik di halaman ini mengikut piawaian editorial CalculatorSlope: formula disahkan,\ncontoh dikerjakan daripada kalkulator itu sendiri, dan\nkes-kes khas dinyatakan dengan jelas.",
+  "relatedGroups": [
+    {
+      "heading": "Matematik Teras",
+      "entries": [
+        {
+          "name": "Kalkulator Bentuk Pintasan Cerun",
+          "href": "/slope-intercept-form-calculator/",
+          "description": "Cari cerun dan pintasan-y garis dalam bentuk y = mx + b."
+        },
+        {
+          "name": "Kalkulator Bentuk Titik Cerun",
+          "href": "/point-slope-form-calculator/",
+          "description": "Tulis garis dalam bentuk titik-cerun daripada satu titik dan cerun."
+        },
+        {
+          "name": "Kalkulator Persamaan Garis",
+          "href": "/line-equation-calculator/",
+          "description": "Cari persamaan garis daripada dua titik, dalam bentuk pintasan-cerun, bentuk titik-cerun, dan bentuk piawai."
+        },
+        {
+          "name": "Kalkulator Garis Selari dan Serenjang",
+          "href": "/parallel-perpendicular-line-calculator/",
+          "description": "Cari garis selari atau serenjang dengan garis yang diberi melalui satu titik."
+        },
+        {
+          "name": "Kalkulator Cerun daripada Jadual",
+          "href": "/table-slope-calculator/",
+          "description": "Cari cerun daripada jadual nilai, dengan graf di sebelahnya."
+        },
+        {
+          "name": "Kalkulator Kenaikan per Larian",
+          "href": "/rise-over-run-calculator/",
+          "description": "Cari cerun, kenaikan, atau larian daripada dua nilai yang lain."
+        },
+        {
+          "name": "Kalkulator Kadar Perubahan",
+          "href": "/average-rate-change-calculator/",
+          "description": "Cari kadar perubahan purata fungsi dalam suatu selang."
+        }
+      ]
+    },
+    {
+      "heading": "Penukaran",
+      "entries": [
+        {
+          "name": "Kalkulator Peratusan Cerun",
+          "href": "/slope-percentage-calculator/",
+          "description": "Tukar cerun kepada gred peratus, dan gred peratus kembali kepada cerun."
+        },
+        {
+          "name": "Kalkulator Cerun ke Darjah",
+          "href": "/slope-to-degrees-calculator/",
+          "description": "Tukar cerun kepada sudut dalam darjah, dan darjah kembali kepada cerun."
+        },
+        {
+          "name": "Kalkulator Nisbah Cerun",
+          "href": "/slope-ratio-calculator/",
+          "description": "Ungkapkan cerun sebagai nisbah, seperti 1:12."
+        },
+        {
+          "name": "Kalkulator Penukaran Cerun",
+          "href": "/slope-conversion-calculator/",
+          "description": "Tukar cerun antara peratus, darjah, nisbah, dan perpuluhan."
+        },
+        {
+          "name": "Kalkulator Gred Cerun",
+          "href": "/slope-grade-calculator/",
+          "description": "Cari gred cerun sebagai peratus, daripada kenaikan dan larian."
+        }
+      ]
+    },
+    {
+      "heading": "Pembinaan & Bangunan",
+      "entries": [
+        {
+          "name": "Kalkulator Kecerunan Bumbung",
+          "href": "/roof-pitch-calculator/",
+          "description": "Cari kecerunan bumbung daripada kenaikan dan larian, sebagai nisbah atau sudut."
+        },
+        {
+          "name": "Kalkulator Cerun Tanjakan",
+          "href": "/ramp-slope-calculator/",
+          "description": "Semak cerun tanjakan daripada kenaikan dan lariannya."
+        },
+        {
+          "name": "Kalkulator Cerun Jalan",
+          "href": "/road-slope-calculator/",
+          "description": "Cari gred jalan daripada kenaikan dan lariannya."
+        },
+        {
+          "name": "Kalkulator Cerun Saliran",
+          "href": "/drainage-slope-calculator/",
+          "description": "Cari cerun yang diperlukan untuk air mengalir keluar, daripada penurunan dan jarak."
+        },
+        {
+          "name": "Kalkulator Cerun Paip",
+          "href": "/pipe-slope-calculator/",
+          "description": "Cari cerun laluan paip daripada penurunan dan jaraknya."
+        },
+        {
+          "name": "Kalkulator Cerun Landskap",
+          "href": "/landscape-slope-calculator/",
+          "description": "Cari cerun tanah untuk landskap dan penggredan."
+        }
+      ]
+    },
+    {
+      "heading": "Kebolehcapaian",
+      "entries": [
+        {
+          "name": "Kalkulator Tanjakan ADA",
+          "href": "/ada-ramp-calculator/",
+          "description": "Semak tanjakan dengan cerun maksimum ADA 1:12 (8.33%)."
+        }
+      ]
+    },
+    {
+      "heading": "Pengukuran & Unit",
+      "entries": [
+        {
+          "name": "Kalkulator Cerun Ketinggian & Jarak",
+          "href": "/height-distance-slope-calculator/",
+          "description": "Cari ketinggian, jarak, atau cerun daripada dua nilai yang lain."
+        },
+        {
+          "name": "Kalkulator Cerun Kaki & Inci",
+          "href": "/feet-inches-slope-calculator/",
+          "description": "Kira cerun dengan input kaki dan inci."
+        },
+        {
+          "name": "Kalkulator Cerun Metrik",
+          "href": "/metric-slope-calculator/",
+          "description": "Kira cerun dengan unit metrik."
+        }
+      ]
+    },
+    {
+      "heading": "Data & Khusus",
+      "entries": [
+        {
+          "name": "Kalkulator Regresi Linear",
+          "href": "/linear-regression-calculator/",
+          "description": "Padankan garis penyesuaian terbaik kuasa dua terkecil kepada set titik data, dengan R² dan baki."
+        },
+        {
+          "name": "Kalkulator Cerun NumPy",
+          "href": "/numpy-slope-calculator/",
+          "description": "Cari cerun cara NumPy, dengan kod np.polyfit yang boleh dijalankan untuk data anda."
+        },
+        {
+          "name": "Kalkulator Cerun QGIS",
+          "href": "/qgis-slope-calculator/",
+          "description": "Kira cerun muka bumi daripada data ketinggian, seperti QGIS."
+        },
+        {
+          "name": "Kalkulator Cerun Desmos",
+          "href": "/desmos-slope-calculator/",
+          "description": "Cari cerun daripada titik atau persamaan, cara Desmos, dengan graf yang boleh diseret."
+        },
+        {
+          "name": "Kalkulator Cerun Golf",
+          "href": "/golf-slope-calculator/",
+          "description": "Kira pembezaan handicap golf atau handicap padang daripada penarafan cerun."
+        }
+      ]
+    }
+  ],
+  "search": {
+    "label": "Cari kalkulator",
+    "placeholder": "Cari kalkulator…",
+    "clearLabel": "Kosongkan carian",
+    "countTemplate": "Menunjukkan {shown} daripada {total} kalkulator",
+    "noResultsTemplate": "Tiada kalkulator sepadan dengan “{query}”. Cuba carian lain.",
+    "targetId": "related-calculators"
+  }
+}

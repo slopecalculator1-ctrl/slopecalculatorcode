@@ -1,0 +1,477 @@
+{
+  "slug": "slope-intercept-form-calculator",
+  "title": "Kalkulator Bentuk Pintasan Cerun (y = mx + b) – Langkah 2027",
+  "description": "Cari bentuk pintasan cerun y = mx + b daripada cerun dan pintasan, cerun dan titik, dua titik, atau persamaan bentuk piawai pada 2027, dengan langkah.",
+  "h1": "Kalkulator Bentuk Pintasan Cerun",
+  "lead": "**Kalkulator Bentuk Pintasan Cerun** menulis sebarang garis lurus sebagai y = mx + b. Masukkan cerun dan pintasan-y, cerun dan titik, dua titik, atau persamaan bentuk piawai, dan dapatkan bentuk pintasan cerun dengan pintasan, langkah, dan graf.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Kalkulator bentuk pintasan cerun",
+      "modeLabel": "Mod kalkulator",
+      "modeSlopeIntercept": "Cerun & Pintasan",
+      "modeSlopePoint": "Cerun & Titik",
+      "modeTwoPoints": "Dua Titik",
+      "modeConvert": "Tukar Persamaan",
+      "modeYIntercept": "Cari Pintasan-Y",
+      "slopeLabel": "Cerun (m)",
+      "yInterceptLabel": "Pintasan-Y (b)",
+      "slopeSliderLabel": "Laraskan cerun (m)",
+      "yInterceptSliderLabel": "Laraskan pintasan-y (b)",
+      "inputHint": "Masukkan nombor, perpuluhan, atau pecahan.",
+      "slopePointHint": "Masukkan cerun dan satu titik pada garis.",
+      "twoPointsHint": "Masukkan koordinat dua titik pada garis.",
+      "pointALabel": "Titik A",
+      "pointBLabel": "Titik B",
+      "convertLabel": "Persamaan linear",
+      "convertHint": "Masukkan persamaan seperti y = 2x + 1, 2x + 4y = 12, atau x = 4.",
+      "yintHint": "Masukkan persamaan seperti y = 2x + 1 atau 2x + 4y = 12 untuk mencari pintasan-y.",
+      "calculateButton": "Kira",
+      "resetButton": "Set Semula",
+      "tryExampleButton": "Cuba Contoh",
+      "resultsHeading": "Keputusan",
+      "resultEmptyInitial": "Masukkan cerun dan pintasan-y untuk mengira bentuk pintasan cerun.",
+      "resultLabel": "Bentuk pintasan cerun",
+      "copyButton": "Salin Keputusan",
+      "graphSummary": "Graf",
+      "zoomInButton": "Zum masuk",
+      "zoomOutButton": "Zum keluar",
+      "graphResetButton": "Set Semula Graf",
+      "detailsSummary": "Keputusan terperinci",
+      "detailSlope": "Cerun (m)",
+      "detailYIntercept": "Pintasan-Y (b)",
+      "detailXIntercept": "Pintasan-X",
+      "detailStandard": "Bentuk piawai",
+      "detailPointSlope": "Bentuk titik-cerun",
+      "detailClassification": "Pengelasan",
+      "stepsHeading": "Penyelesaian langkah demi langkah",
+      "stepsEmpty": "Langkah pengiraan akan muncul di sini selepas anda mengira bentuk pintasan cerun.",
+      "graphTitle": "Graf garis",
+      "graphDescription": "Graf interaktif yang menunjukkan garis. Seret titik untuk mengubahnya, atau gunakan kekunci anak panah apabila titik difokuskan.",
+      "graphAriaLabel": "Graf koordinat interaktif",
+      "graphEmptyText": "Masukkan nilai untuk melukis garis."
+    },
+    "templates": {
+      "errorDistinctPoints": "Masukkan dua titik berbeza untuk menentukan garis yang unik.",
+      "errorDegenerateAll": "Persamaan ini dipenuhi oleh setiap titik, jadi ia tidak menentukan satu garis lurus yang unik.",
+      "errorDegenerateNone": "Persamaan ini tiada penyelesaian, jadi ia tidak mewakili garis lurus.",
+      "errorNoUniqueLine": "Persamaan ini tidak mewakili garis lurus yang unik.",
+      "errorEmpty": "Semak input di atas — bentuk pintasan cerun belum dapat dikira.",
+      "graphDescEmpty": "Tiada graf dipaparkan lagi. Masukkan nilai yang sah untuk melukis garis.",
+      "graphDescLine": "Graf garis {equation}. Ia melintasi paksi-y pada (0, {yInt}) dan paksi-x pada ({xInt}, 0).",
+      "graphDescLineNoXInt": "Graf garis {equation}. Ia melintasi paksi-y pada (0, {yInt}).",
+      "graphDescVertical": "Graf garis menegak {equation}. Ia tidak boleh ditulis sebagai y = mx + b.",
+      "noteNoYIntercept": "Garis menegak tidak pernah melintasi paksi-y, jadi ia tiada pintasan-y.",
+      "noteVertical": "Garis menegak tidak boleh ditulis dalam bentuk pintasan cerun, kerana cerunnya tidak tertakrif.",
+      "noteHorizontal": "Garis mengufuk — cerun ialah 0.",
+      "noteNegative": "Cerun negatif — garis jatuh dari kiri ke kanan.",
+      "notePositive": "Cerun positif — garis naik dari kiri ke kanan.",
+      "classificationVertical": "Garis menegak",
+      "classificationZero": "Cerun sifar",
+      "classificationNegative": "Cerun negatif",
+      "classificationPositive": "Cerun positif",
+      "primaryNoYIntercept": "Tiada pintasan-y",
+      "statusNoYIntercept": "Tiada pintasan-y: garis itu menegak.",
+      "statusVertical": "Garis menegak {equation}. Ia tiada bentuk pintasan cerun.",
+      "statusResult": "Bentuk pintasan cerun ialah {equation}.",
+      "statusReset": "Kalkulator ditetapkan semula. Masukkan nilai untuk mengira bentuk pintasan cerun.",
+      "copyTitle": "Kalkulator Bentuk Pintasan Cerun — CalculatorSlope",
+      "copySlopeIntercept": "Bentuk pintasan cerun: {equation}",
+      "copyLineNoForm": "Garis: {equation} (tiada bentuk pintasan cerun)",
+      "copySlope": "Cerun: {slope}",
+      "copySlopeUndefined": "Cerun: tidak tertakrif",
+      "copyYIntercept": "Pintasan-Y: {value}",
+      "copyYInterceptEmpty": "Pintasan-Y: —",
+      "copyXIntercept": "Pintasan-X: {value}",
+      "copyXInterceptEmpty": "Pintasan-X: —",
+      "copyStandard": "Bentuk piawai: {equation}",
+      "copyPointSlope": "Bentuk titik-cerun: {form}",
+      "copyPointSlopeEmpty": "Bentuk titik-cerun: —",
+      "copySuccess": "Disalin ke papan klip.",
+      "copyFailed": "Salinan gagal — pilih keputusan secara manual.",
+      "detailSlopeUndefined": "Tidak tertakrif",
+      "detailSlopeApprox": "{slope} (≈ {decimal})",
+      "detailXInterceptEvery": "Setiap titik pada garis",
+      "graphRunLabel": "Larian: {run}",
+      "graphRiseLabel": "Kenaikan: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphUndefinedSlope": "Cerun tidak tertakrif",
+      "graphYIntPrefix": "pintasan-y",
+      "graphXIntPrefix": "pintasan-x",
+      "graphPointAriaDraggable": "Titik {name} pada ({x}, {y}). Gunakan kekunci anak panah untuk mengalihkannya.",
+      "graphPointAriaStatic": "Titik {name} pada ({x}, {y})",
+      "stepTitleFindXInt": "Langkah {n}: Cari pintasan-x",
+      "stepXInterceptInfiniteDetail": "Garis ialah y = 0, paksi-x itu sendiri, jadi setiap titik pada garis ialah pintasan-x. Tiada satu nilai pintasan-x.",
+      "stepXInterceptInfiniteResult": "Pintasan-x yang tidak terhingga banyaknya",
+      "stepXInterceptNoneDetail": "Garis itu mengufuk dan tidak pernah melintasi paksi-x, jadi ia tiada pintasan-x.",
+      "stepXInterceptNoneResult": "Tiada pintasan-x",
+      "stepXInterceptFormula": "x = −b / m",
+      "stepXInterceptSubstitution": "x = {negB} / {m} = {xInt}",
+      "stepXInterceptDetail": "Pintasan-x ialah tempat y = 0. Tetapkan y = 0 dalam y = mx + b dan selesaikan untuk x.",
+      "stepXInterceptResult": "pintasan-x = {xInt}",
+      "stepTitleStateResult": "Langkah {n}: Nyatakan keputusan",
+      "stepStateResultDetail": "Bentuk pintasan cerun ialah {equation}. Cerun ialah {m}, jadi garis {classification}.",
+      "stepClassificationHorizontal": "mengufuk",
+      "stepClassificationFalls": "jatuh dari kiri ke kanan",
+      "stepClassificationRises": "naik dari kiri ke kanan",
+      "stepTitleIdentifySI": "Langkah 1: Kenal pasti cerun dan pintasan-y",
+      "stepIdentifySIDetail": "Cerun ialah m = {m} dan pintasan-y ialah b = {b}. Garis melintasi paksi-y pada (0, {b}).",
+      "stepIdentifySIResult": "m = {m}, b = {b}",
+      "stepTitleWriteForm": "Langkah {n}: Tulis bentuk pintasan cerun",
+      "stepWriteFormFormula": "y = mx + b",
+      "stepWriteFormDetail": "Dalam y = mx + b, m ialah cerun dan b ialah pintasan-y.",
+      "stepWriteFormResult": "y = mx + b",
+      "stepTitleSubstitute": "Langkah 3: Gantikan m dan b",
+      "stepSubstituteDetail": "Gantikan m dengan {m} dan b dengan {b}.",
+      "stepTitleIdentifySP": "Langkah 1: Kenal pasti cerun dan titik",
+      "stepIdentifySPDetail": "Cerun ialah m = {m} dan garis melalui {point}, jadi x₁ = {x1} dan y₁ = {y1}.",
+      "stepIdentifySPResult": "m = {m}, titik {point}",
+      "stepTitleFindB": "Langkah {n}: Cari pintasan-y",
+      "stepFindBFormula": "b = y₁ − mx₁",
+      "stepFindBSubstitution": "b = {y1} − {m} × {x1} = {y1} − {mx1} = {b}",
+      "stepFindBDetail": "Pintasan-y b ialah nilai y apabila x = 0. Gantikan titik yang diketahui ke dalam y = mx + b dan selesaikan untuk b.",
+      "stepFindBResult": "b = {b}",
+      "stepTwoPointsFindBDetail": "Gantikan titik pertama ke dalam y = mx + b dan selesaikan untuk b.",
+      "stepIdenticalDetail": "Dua titik yang sama tidak menentukan garis yang unik, jadi tiada bentuk pintasan cerun untuk ditulis.",
+      "stepIdenticalResult": "Tiada garis unik",
+      "stepVerticalDetail": "Garis menegak tidak boleh ditulis sebagai y = mx + b, kerana cerunnya tidak tertakrif. Garis itu ialah {standard}.",
+      "stepVerticalResult": "Tiada bentuk pintasan cerun",
+      "stepTitleCheck": "Langkah 1: Semak persamaan",
+      "stepCheckDetail": "Persamaan ini tidak mewakili garis lurus yang unik, jadi tiada bentuk pintasan cerun untuk dicari.",
+      "stepCheckResult": "Tiada garis unik",
+      "stepTitleIdentifyLine": "Langkah 1: Kenal pasti garis",
+      "stepIdentifyLineDetail": "Persamaan itu menerangkan garis menegak {standard}. Garis menegak mempunyai cerun yang tidak tertakrif.",
+      "stepIdentifyLineDetailYInt": "Persamaan itu menerangkan garis menegak {standard}.",
+      "stepWriteFormVerticalDetail": "Garis menegak tidak boleh ditulis sebagai y = mx + b, kerana bentuk itu memerlukan cerun yang tertakrif. Garis itu ialah {standard}.",
+      "stepWriteFormVerticalResult": "Tiada bentuk pintasan cerun",
+      "stepTitleRead": "Langkah 1: Baca cerun dan pintasan-y",
+      "stepReadDetail": "Persamaan sudah dalam bentuk pintasan cerun, jadi cerun ialah m = {m} dan pintasan-y ialah b = {b}.",
+      "stepReadDetailPlain": "Cerun ialah m = {m} dan pintasan-y ialah b = {b}.",
+      "stepTitleIdentifyABC": "Langkah 1: Kenal pasti A, B, dan C",
+      "stepIdentifyABCDetail": "Dalam bentuk piawai Ax + By = C, A = {a}, B = {b} dan C = {c}.",
+      "stepIdentifyABCResult": "A = {a}, B = {b}, C = {c}",
+      "stepTitleFindSlopeB": "Langkah 2: Cari cerun dan pintasan-y",
+      "stepFindSlopeBFormula": "m = −A / B,  b = C / B  (B ≠ 0)",
+      "stepFindSlopeBSubstitution": "m = −({a}) / {b} = {m}; b = {c} / {b} = {bVal}",
+      "stepFindSlopeBDetail": "Selesaikan Ax + By = C untuk y: By = −Ax + C, kemudian bahagikan dengan B.",
+      "stepFindSlopeBResult": "m = {m}, b = {bVal}",
+      "stepCheckYIntDetail": "Persamaan ini tidak mewakili garis lurus yang unik, jadi tiada pintasan-y untuk dicari.",
+      "stepFindYIntVerticalDetail": "Garis menegak tidak pernah melintasi paksi-y, jadi ia tiada pintasan-y. Pintasan-x ialah {xInt}.",
+      "stepFindYIntVerticalResult": "Tiada pintasan-y",
+      "stepTitleIdentifyBC": "Langkah 1: Kenal pasti B dan C",
+      "stepIdentifyBCDetail": "Dalam bentuk piawai Ax + By = C, B = {b} dan C = {c}.",
+      "stepIdentifyBCResult": "B = {b}, C = {c}",
+      "stepTitleSolveYInt": "Langkah 2: Selesaikan untuk pintasan-y",
+      "stepSolveYIntFormula": "b = C / B  (B ≠ 0)",
+      "stepSolveYIntSubstitution": "b = {c} / {b} = {bVal}",
+      "stepSolveYIntDetail": "Pintasan-y ialah nilai y apabila x = 0. Menetapkan x = 0 dalam Ax + By = C memberikan By = C, jadi b = C / B.",
+      "stepSolveYIntResult": "b = {bVal}",
+      "stepStateYIntDetail": "Garis melintasi paksi-y pada (0, {b}).",
+      "stepStateYIntResult": "pintasan-y = {b}",
+      "stepTitleReadYInt": "Langkah 1: Baca pintasan-y",
+      "stepReadYIntDetail": "Persamaan dalam bentuk pintasan cerun, jadi pintasan-y ialah sebutan tetap: b = {b}.",
+      "stepReadYIntResult": "b = {b}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Gambar rajah Kalkulator Bentuk Pintasan Cerun: y = 3x + 1 — cerun 3, pintasan-y 1",
+          "caption": "Kalkulator Bentuk Pintasan Cerun — y = 3x + 1 — cerun 3, pintasan-y 1",
+          "height": 300,
+          "src": "/images/slope-intercept-form-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "Bentuk pintasan cerun menulis persamaan garis lurus sebagai y = mx + b. Nombor m ialah cerun: ia memberitahu anda betapa curam garis itu dan sama ada ia naik atau jatuh dari kiri ke kanan. Nombor b ialah pintasan-y: garis melintasi paksi-y pada titik (0, b).",
+          "type": "p"
+        },
+        {
+          "text": "Ia ialah bentuk paling langsung untuk membaca garis daripada persamaannya. Apabila anda melihat y = 3x + 1, anda serta-merta tahu cerun ialah 3 dan garis melintasi paksi-y pada (0, 1) — tiada pengiraan diperlukan. Setiap garis lurus kecuali garis menegak boleh ditulis dalam bentuk pintasan cerun.",
+          "type": "p"
+        }
+      ],
+      "h2": "Apakah Bentuk Pintasan Cerun?",
+      "id": "what-is-slope-intercept-form"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "y = mx + b",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Simbol",
+            "Maksud"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Cerun garis"
+            ],
+            [
+              "<em>b</em>",
+              "Pintasan-Y — nilai-y tempat garis melintasi paksi-y"
+            ],
+            [
+              "<em>x</em>",
+              "Koordinat mengufuk titik pada garis"
+            ],
+            [
+              "<em>y</em>",
+              "Koordinat menegak titik pada garis"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "Apabila cerun dan titik diketahui, pintasan-y diperoleh daripada b = y₁ − mx₁. Apabila dua titik diketahui, cerun diperoleh dahulu daripada m = (y₂ − y₁) / (x₂ − x₁), kemudian b diperoleh daripada formula yang sama.",
+          "type": "p"
+        },
+        {
+          "tex": "b = y_1 - mx_1",
+          "type": "formula"
+        },
+        {
+          "text": "Daripada persamaan bentuk piawai Ax + By = C dengan B ≠ 0, cerun dan pintasan ialah m = −A / B dan b = C / B.",
+          "type": "p"
+        },
+        {
+          "tex": "m = -\\frac{A}{B}, \\quad b = \\frac{C}{B} \\quad (B \\neq 0)",
+          "type": "formula"
+        }
+      ],
+      "h2": "Formula Bentuk Pintasan Cerun",
+      "id": "slope-intercept-form-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Daripada Cerun dan Pintasan-Y",
+          "type": "h3"
+        },
+        {
+          "text": "Pilih mod Cerun &amp; Pintasan dan masukkan m dan b. Kalkulator menulis y = mx + b serta-merta. Seret peluncur untuk melihat garis berputar mengelilingi pintasan-y apabila m berubah, dan bergerak ke atas atau ke bawah apabila b berubah.",
+          "type": "p"
+        },
+        {
+          "text": "Daripada Cerun dan Titik",
+          "type": "h3"
+        },
+        {
+          "text": "Pilih mod Cerun &amp; Titik dan masukkan cerun dan satu titik pada garis. Kalkulator mencari b = y₁ − mx₁ kemudian menulis persamaan.",
+          "type": "p"
+        },
+        {
+          "text": "Daripada Dua Titik",
+          "type": "h3"
+        },
+        {
+          "text": "Pilih mod Dua Titik dan masukkan kedua-dua titik. Kalkulator mencari cerun daripada kedua-dua titik, kemudian pintasan-y, kemudian persamaan.",
+          "type": "p"
+        },
+        {
+          "text": "Tukar Persamaan",
+          "type": "h3"
+        },
+        {
+          "text": "Pilih mod Tukar Persamaan dan masukkan persamaan linear dalam sebarang bentuk yang diterima, contohnya 2x + 4y = 12. Kalkulator menulisnya semula sebagai y = mx + b dan menunjukkan cerun dan pintasan.",
+          "type": "p"
+        },
+        {
+          "text": "Cari Pintasan-Y",
+          "type": "h3"
+        },
+        {
+          "text": "Pilih mod Cari Pintasan-Y dan masukkan persamaan linear. Kalkulator mengembalikan b — nilai y tempat garis melintasi paksi-y — dengan kerja ditunjukkan.",
+          "type": "p"
+        }
+      ],
+      "h2": "Cara Menggunakan Kalkulator Bentuk Pintasan Cerun",
+      "id": "how-to-use"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Setiap contoh di bawah menunjukkan pengiraan penuh. Pilih &ldquo;Cuba Contoh Ini&rdquo; untuk memuatkannya ke dalam kalkulator di atas.",
+          "type": "p"
+        },
+        {
+          "answer": "Jawapan: y = 3x + 1. Pintasan-y ialah 1 dan pintasan-x ialah −1/3.",
+          "given": "Diberi: cerun m = 3 dan titik (2, 7).",
+          "mode": "two-points",
+          "steps": [
+            "Cari pintasan-y: b = y₁ − mx₁ = 7 − 3 × 2 = 7 − 6 = 1.",
+            "Gantikan m = 3 dan b = 1 ke dalam y = mx + b.",
+            "Pintasan-x ialah −b / m = −1 / 3."
+          ],
+          "title": "Contoh 1 — Cerun dan titik",
+          "type": "example",
+          "values": {
+            "x1": "2",
+            "x2": "0",
+            "y1": "7",
+            "y2": "1"
+          }
+        },
+        {
+          "answer": "Jawapan: y = −0.5x + 3. Cerun ialah −1/2 dan pintasan-y ialah 3.",
+          "given": "Diberi: 2x + 4y = 12.",
+          "mode": "two-points",
+          "steps": [
+            "Kenal pasti A = 2, B = 4, dan C = 12.",
+            "Cari cerun: m = −A / B = −2 / 4 = −1/2.",
+            "Cari pintasan-y: b = C / B = 12 / 4 = 3."
+          ],
+          "title": "Contoh 2 — Tukar persamaan bentuk piawai",
+          "type": "example",
+          "values": {
+            "x1": "0",
+            "x2": "6",
+            "y1": "3",
+            "y2": "0"
+          }
+        },
+        {
+          "answer": "Jawapan: y = −0.5x. Garis melalui asalan.",
+          "given": "Diberi: cerun m = −1/2 dan pintasan-y b = 0.",
+          "mode": "two-points",
+          "steps": [
+            "Gantikan m = −1/2 dan b = 0 ke dalam y = mx + b.",
+            "Persamaan ialah y = −0.5x.",
+            "Garis melalui asalan (0, 0)."
+          ],
+          "title": "Contoh 3 — Garis melalui asalan",
+          "type": "example",
+          "values": {
+            "x1": "0",
+            "x2": "2",
+            "y1": "0",
+            "y2": "-1"
+          }
+        }
+      ],
+      "h2": "Contoh Kalkulator Bentuk Pintasan Cerun",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Garis menegak.** Garis menegak mempunyai cerun yang tidak tertakrif, jadi ia tidak boleh ditulis sebagai y = mx + b. Persamaannya ialah x = a, dengan a ialah koordinat-x yang dikongsi. Kalkulator melaporkan perkara ini dan bukannya bentuk pintasan cerun.",
+          "type": "p"
+        },
+        {
+          "text": "**Garis mengufuk.** Garis mengufuk mempunyai cerun 0, jadi bentuk pintasan cerunnya ialah y = b. Ia tiada pintasan-x melainkan b = 0.",
+          "type": "p"
+        },
+        {
+          "text": "**Pintasan-x.** Apabila cerun bukan sifar, pintasan-x ialah −b / m. Garis y = 0 ialah paksi-x itu sendiri, jadi setiap titik padanya ialah pintasan-x; garis mengufuk bukan sifar langsung tiada pintasan-x.",
+          "type": "p"
+        },
+        {
+          "text": "**Persamaan degenerat.** Persamaan seperti 0x + 0y = 0 dipenuhi oleh setiap titik, dan 0x + 0y = 5 langsung tiada penyelesaian. Kedua-duanya tidak menentukan garis lurus yang unik, jadi kedua-duanya tiada bentuk pintasan cerun.",
+          "type": "p"
+        }
+      ],
+      "h2": "Kes Khas dan Batasan",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "cari cerun garis daripada dua titik, persamaan, atau kenaikan dan larian.",
+              "href": "/",
+              "name": "Kalkulator Cerun"
+            },
+            {
+              "description": "tulis garis melalui titik yang diketahui dengan cerun yang diketahui.",
+              "href": "/point-slope-form-calculator/",
+              "name": "Kalkulator Bentuk Titik Cerun"
+            },
+            {
+              "description": "cari setiap bentuk garis daripada dua titik.",
+              "href": "/line-equation-calculator/",
+              "name": "Kalkulator Persamaan Garis"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Kalkulator Berkaitan",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Soalan Lazim",
+    "items": [
+      {
+        "answer": "Bentuk pintasan cerun ialah y = mx + b, dengan m ialah cerun garis dan b ialah pintasan-y. Garis melintasi paksi-y pada (0, b). Ia ialah cara paling langsung untuk membaca cerun dan pintasan-y daripada persamaan.",
+        "question": "Apakah bentuk pintasan cerun garis?"
+      },
+      {
+        "answer": "Gunakan b = y₁ − mx₁. Gantikan cerun dan titik ke dalam y = mx + b dan selesaikan untuk b. Contohnya, dengan cerun 3 dan titik (2, 7): b = 7 − 3 × 2 = 7 − 6 = 1, jadi garis ialah y = 3x + 1.",
+        "question": "Bagaimanakah anda mencari b apabila anda tahu cerun dan titik?"
+      },
+      {
+        "answer": "Apabila B bukan sifar, cerun ialah m = −A / B dan pintasan-y ialah b = C / B. Contohnya, 2x + 4y = 12 memberikan m = −2 / 4 = −1/2 dan b = 12 / 4 = 3, jadi bentuk pintasan cerun ialah y = −0.5x + 3.",
+        "question": "Bagaimanakah anda menukar bentuk piawai Ax + By = C kepada bentuk pintasan cerun?"
+      },
+      {
+        "answer": "Garis menegak mempunyai cerun yang tidak tertakrif, kerana perubahan mengufuk antara mana-mana dua titiknya ialah sifar dan pembahagian dengan sifar tidak tertakrif. Bentuk pintasan cerun memerlukan cerun yang tertakrif, jadi garis menegak ditulis sebagai x = a, dengan a ialah koordinat-x yang dikongsi.",
+        "question": "Mengapakah garis menegak tidak boleh ditulis sebagai y = mx + b?"
+      },
+      {
+        "answer": "Apabila cerun bukan sifar, pintasan-x ialah x = −b / m. Bagi y = 3x + 1, pintasan-x ialah −1/3. Garis mengufuk selain y = 0 tiada pintasan-x, dan garis y = 0 mempunyai pintasan-x yang tidak terhingga banyaknya kerana ia ialah paksi-x itu sendiri.",
+        "question": "Apakah pintasan-x bagi y = mx + b?"
+      },
+      {
+        "answer": "Garis mengufuk mempunyai cerun 0, jadi bentuk pintasan cerunnya ialah y = b, dengan b ialah ketinggian garis. Contohnya, garis melalui (0, 5) dan (3, 5) ialah y = 5.",
+        "question": "Bagaimanakah rupa bentuk pintasan cerun garis mengufuk?"
+      },
+      {
+        "answer": "Jika persamaan sudah dalam bentuk y = mx + b, pintasan-y ialah sebutan tetap b. Jika ia dalam bentuk piawai Ax + By = C, pintasan-y ialah b = C / B. Anda juga boleh menggunakan mod Cari Pintasan-Y kalkulator ini dan memasukkan persamaan secara langsung.",
+        "question": "Bagaimanakah anda mencari pintasan-y daripada persamaan?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Cara Menggunakan Kalkulator Bentuk Pintasan Cerun",
+    "steps": [
+      {
+        "name": "Daripada Cerun dan Pintasan-Y",
+        "text": "Pilih mod Cerun & Pintasan dan masukkan m dan b. Kalkulator menulis y = mx + b serta-merta. Seret peluncur untuk melihat garis berputar mengelilingi pintasan-y apabila m berubah, dan bergerak ke atas atau ke bawah apabila b berubah."
+      },
+      {
+        "name": "Daripada Cerun dan Titik",
+        "text": "Pilih mod Cerun & Titik dan masukkan cerun dan satu titik pada garis. Kalkulator mencari b = y₁ − mx₁ kemudian menulis persamaan."
+      },
+      {
+        "name": "Daripada Dua Titik",
+        "text": "Pilih mod Dua Titik dan masukkan kedua-dua titik. Kalkulator mencari cerun daripada kedua-dua titik, kemudian pintasan-y, kemudian persamaan."
+      },
+      {
+        "name": "Tukar Persamaan",
+        "text": "Pilih mod Tukar Persamaan dan masukkan persamaan linear dalam sebarang bentuk yang diterima, contohnya 2x + 4y = 12. Kalkulator menulisnya semula sebagai y = mx + b dan menunjukkan cerun dan pintasan."
+      },
+      {
+        "name": "Cari Pintasan-Y",
+        "text": "Pilih mod Cari Pintasan-Y dan masukkan persamaan linear. Kalkulator mengembalikan b — nilai y tempat garis melintasi paksi-y — dengan kerja ditunjukkan."
+      }
+    ]
+  },
+  "tryIt": "Cuba Contoh Ini",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Laman Utama"
+    },
+    {
+      "label": "Kalkulator Bentuk Pintasan Cerun"
+    }
+  ],
+  "authorNote": "<strong>Pengarang: James Smith</strong><br />\nKandungan matematik di halaman ini mengikut piawaian editorial CalculatorSlope: formula disahkan, contoh dikerjakan\ndaripada kalkulator itu sendiri, dan kes-kes khas dinyatakan dengan jelas.\nLihat <a href=\"/editorial-policy/\">Dasar Editorial</a> untuk mengetahui cara\nformula dan contoh disemak."
+}

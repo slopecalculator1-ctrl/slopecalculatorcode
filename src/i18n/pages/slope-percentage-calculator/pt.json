@@ -1,0 +1,414 @@
+{
+  "slug": "slope-percentage-calculator",
+  "title": "Calculadora de porcentagem de inclinação – Converta inclinação em porcentagem 2027",
+  "description": "Converta uma inclinação em porcentagem a partir da elevação e do percurso, de um decimal ou de uma fração em 2027, ou converta uma porcentagem de inclinação de volta para decimal. Frações exatas.",
+  "h1": "Calculadora de porcentagem de inclinação",
+  "lead": "A **Calculadora de porcentagem de inclinação** converte uma inclinação em uma porcentagem de elevação e percurso, um decimal ou uma fração — ou converte uma porcentagem de inclinação de volta em uma inclinação decimal.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Calculadora de porcentagem de inclinação",
+      "modeLabel": "Modo da calculadora",
+      "modeRiseRun": "Elevação e percurso",
+      "modeDecimal": "Inclinação decimal",
+      "modeFractional": "Inclinação de fração",
+      "modePercentToDecimal": "Porcentagem para Decimal",
+      "riseLabel": "Elevação (variação vertical)",
+      "runLabel": "Percurso (variação horizontal)",
+      "decimalLabel": "Inclinação (decimal)",
+      "numeratorLabel": "Numerador",
+      "denominatorLabel": "Denominador",
+      "percentLabel": "Porcentagem de inclinação",
+      "inputHintRiseRun": "Insira um número, decimal ou fração. Use a mesma unidade para elevação e percurso.",
+      "inputHintDecimal": "Insira a inclinação como decimal, por exemplo 0.5 ou -0.4.",
+      "inputHintFractional": "Insira a inclinação como uma fração, por exemplo 3 sobre 2.",
+      "inputHintPercent": "Insira a porcentagem de inclinação como um número, por exemplo 25 para 25%.",
+      "calculateButton": "Calcular porcentagem",
+      "resetButton": "Redefinir",
+      "tryExampleButton": "Testar um exemplo",
+      "resultsHeading": "Resultado",
+      "resultLabel": "Porcentagem de inclinação",
+      "copyButton": "Copiar resultado",
+      "graphSummary": "Gráfico",
+      "detailsSummary": "Resultados detalhados",
+      "detailSlopeExact": "Inclinação (fração exata)",
+      "detailSlopeDecimal": "Inclinação (decimal)",
+      "detailSlopePercent": "Porcentagem de inclinação",
+      "detailRise": "Elevação",
+      "detailRun": "Percurso",
+      "stepsHeading": "Solução passo a passo",
+      "stepsEmpty": "As etapas de cálculo aparecerão aqui após você calcular a porcentagem de inclinação.",
+      "resultEmptyInitial": "Insira a elevação e o percurso para calcular a porcentagem de inclinação.",
+      "graphTitle": "Triângulo percentual de inclinação",
+      "graphDescription": "Triângulo de inclinação interativo. Arraste o ponto final para alterar a elevação e o percurso; a porcentagem de inclinação é atualizada com ele.",
+      "graphOriginLabel": "O (0, 0)",
+      "graphEmptyText": "Insira valores para desenhar o triângulo de inclinação."
+    },
+    "templates": {
+      "errorRunZero": "A inclinação é indefinida porque a mudança horizontal é zero.",
+      "errorDenominatorZero": "O denominador de uma fração não pode ser zero.",
+      "errorEmpty": "Verifique as informações acima — a porcentagem de inclinação ainda não pode ser calculada.",
+      "graphDescEmpty": "Nenhum triângulo é mostrado ainda. Insira valores válidos para desenhar o triângulo inclinado.",
+      "primarySubDecimal": "Inclinação decimal: {slope} ({decimal})",
+      "primarySubPercentToDecimal": "Inclinação decimal: {slope}",
+      "noteNegative": "Porcentagem de inclinação negativa — a linha cai da esquerda para a direita.",
+      "noteZero": "Porcentagem de inclinação zero — a linha é horizontal.",
+      "notePositive": "Porcentagem de inclinação positiva — a linha sobe da esquerda para a direita.",
+      "graphDescRiseRun": "Incline o triângulo com subida {rise} e execute {run}. A porcentagem de inclinação é {percent}.",
+      "graphDescSlope": "Triângulo de inclinação para uma inclinação de {slope}, desenhado com percurso 1 e subida {slope}. A porcentagem de inclinação é {percent}.",
+      "graphRunLabel": "Execute: {run}",
+      "graphRiseLabel": "Elevação: {rise}",
+      "graphEndpointAriaDraggable": "Ponto final do triângulo no percurso {run}, subida {rise}. Use as setas para movê-lo.",
+      "graphEndpointAriaStatic": "Ponto final do triângulo no percurso {run}, subida {rise}",
+      "graphEndpointValueText": "execute {run}, suba {rise}",
+      "statusResult": "A porcentagem de inclinação é {percent}.",
+      "statusReset": "Reinicialização da calculadora. Insira valores para calcular a porcentagem de inclinação.",
+      "copyTitle": "Calculadora de porcentagem de inclinação — CalculatorSlope",
+      "copyPercent": "Porcentagem de inclinação: {percent}",
+      "copySlope": "Inclinação: {slope} (exato), decimal {decimal}",
+      "copyRiseRun": "Elevação: {rise}, percurso: {run}",
+      "copyRiseRunEmpty": "Subir/Correr: -",
+      "copySuccess": "Copiado para a área de transferência.",
+      "copyFailed": "Falha ao copiar — selecione os resultados manualmente.",
+      "stepRiseRun1Title": "Etapa 1: Identifique a elevação e o percurso",
+      "stepRiseRun1Detail": "A subida é {rise} e o percurso é {run}. Ambos devem usar a mesma unidade de comprimento.",
+      "stepRiseRun1Result": "Subir = {rise}, Percurso = {run}",
+      "stepRiseRun2Title": "Etapa 2: Escreva a fórmula percentual de inclinação",
+      "stepRiseRun2Formula": "Inclinação% = (subida/percurso) × 100",
+      "stepRiseRun2Detail": "A porcentagem de inclinação é a inclinação (elevação dividida pelo percurso) multiplicada por 100.",
+      "stepRiseRun3Title": "Etapa 3: Substitua os valores",
+      "stepRiseRun3Substitution": "Inclinação% = ({rise} / {run}) × 100",
+      "stepRiseRun3Detail": "Substitua Rise por {rise} e Run por {run}.",
+      "stepRiseRun4Title": "Etapa 4: Divida a subida pelo percurso",
+      "stepRiseRun4Detail": "A inclinação é {rise} / {run} = {slope}.",
+      "stepRiseRun4Result": "Inclinação = {slope}",
+      "stepRiseRun5Title": "Etapa 5: multiplique por 100 e indique o resultado",
+      "stepRiseRun5Detail": "{slope} × 100 = {percent}, então a porcentagem de inclinação é {percentDisplay}.",
+      "stepRiseRun5Result": "Inclinação% = {percentDisplay}",
+      "stepSlope1Title": "Etapa 1: Identifique a inclinação",
+      "stepSlope1Detail": "A inclinação é {slope}.",
+      "stepSlope1Result": "Inclinação = {slope}",
+      "stepSlope2Title": "Etapa 2: Escreva a fórmula percentual de inclinação",
+      "stepSlope2Formula": "Inclinação % = m × 100",
+      "stepSlope2Detail": "A porcentagem de inclinação é a inclinação multiplicada por 100.",
+      "stepSlope3Title": "Passo 3: Substitua e apresente o resultado",
+      "stepSlope3Substitution": "Inclinação % = {slope} × 100",
+      "stepSlope3Detail": "{slope} × 100 = {percent}, então a porcentagem de inclinação é {percentDisplay}.",
+      "stepSlope3Result": "Inclinação% = {percentDisplay}",
+      "stepPercent1Title": "Etapa 1: Identifique a porcentagem de inclinação",
+      "stepPercent1Detail": "A porcentagem de inclinação é {percentDisplay}.",
+      "stepPercent1Result": "Inclinação% = {percentDisplay}",
+      "stepPercent2Title": "Etapa 2: Escreva a fórmula de conversão",
+      "stepPercent2Formula": "Inclinação (decimal) = Inclinação% / 100",
+      "stepPercent2Detail": "Para converter uma porcentagem de volta em uma inclinação decimal, divida por 100.",
+      "stepPercent2Result": "Inclinação = Inclinação % / 100",
+      "stepPercent3Title": "Passo 3: Substitua e apresente o resultado",
+      "stepPercent3Substitution": "Inclinação = {percent} / 100",
+      "stepPercent3Detail": "{percent} / 100 = {slope}, então a inclinação decimal é {slope}.",
+      "stepPercent3Result": "Inclinação = {slope}"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-slope-percentage",
+      "h2": "O que é uma porcentagem de inclinação?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/slope-percentage-calculator-diagram.svg",
+          "alt": "Diagrama da calculadora de porcentagem de inclinação: 25% - aumente 5, execute 20",
+          "caption": "Calculadora de porcentagem de inclinação - 25% - aumente 5, execute 20",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Uma porcentagem de inclinação expressa a inclinação de uma linha como uma porcentagem. É a inclinação – subida dividida pelo percurso – multiplicada por 100. Uma porcentagem de inclinação de 25% significa que a linha aumenta unidades 25 para cada unidade 100 que ela percorre horizontalmente."
+        },
+        {
+          "type": "p",
+          "text": "As porcentagens de inclinação são uma forma compacta de descrever a inclinação: 0% é plano, 100% sobe exatamente na mesma proporção em que corre e valores acima de 100% sobem mais do que correm. Uma porcentagem de inclinação negativa descreve uma linha que cai da esquerda para a direita. Uma porcentagem de inclinação não é um ângulo em graus – os dois medem a inclinação em escalas diferentes."
+        }
+      ]
+    },
+    {
+      "id": "slope-percentage-formula",
+      "h2": "Fórmula percentual de inclinação",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{Porcentagem de inclinação} = \\frac{\\text{Elevação}}{\\text{Percurso}} \\times 100"
+        },
+        {
+          "type": "p",
+          "text": "A partir de uma inclinação decimal <em>m</em>, a fórmula é mais simples:"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Porcentagem de inclinação} = m \\times 100"
+        },
+        {
+          "type": "p",
+          "text": "E para voltar de uma porcentagem para uma inclinação decimal:"
+        },
+        {
+          "type": "formula",
+          "tex": "m = \\frac{\\text{Porcentagem de inclinação}}{100}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Símbolo",
+            "Significado"
+          ],
+          "rows": [
+            [
+              "<em>Inclinação %</em>",
+              "Porcentagem de inclinação"
+            ],
+            [
+              "<em>Elevação</em>",
+              "Mudança vertical"
+            ],
+            [
+              "<em>Percurso</em>",
+              "Mudança horizontal (não pode ser zero)"
+            ],
+            [
+              "<em>m</em>",
+              "Inclinação como decimal (subida/percurso)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Elevação e percurso devem usar a mesma unidade de comprimento, porque a porcentagem é uma razão – as unidades são canceladas. O percurso não pode ser zero: uma linha vertical não tem percentagem de inclinação finita."
+        }
+      ]
+    },
+    {
+      "id": "how-to-calculate",
+      "h2": "Como usar a calculadora de porcentagem de inclinação",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "A partir da elevação e do percurso"
+        },
+        {
+          "type": "p",
+          "text": "Escolha o modo Elevação e percurso, insira a elevação e o percurso e pressione Calcular porcentagem. A calculadora divide a elevação pelo percurso e multiplica por 100."
+        },
+        {
+          "type": "h3",
+          "text": "De uma inclinação decimal"
+        },
+        {
+          "type": "p",
+          "text": "Escolha o modo Inclinação decimal e insira a inclinação, por exemplo 0.5 ou −0.4. A calculadora multiplica por 100."
+        },
+        {
+          "type": "h3",
+          "text": "De uma inclinação fracionária"
+        },
+        {
+          "type": "p",
+          "text": "Escolha o modo Fraction Slope e insira o numerador e o denominador, por exemplo 3 sobre 2. A calculadora converte a fração em uma inclinação e multiplica por 100."
+        },
+        {
+          "type": "h3",
+          "text": "De uma porcentagem a um decimal"
+        },
+        {
+          "type": "p",
+          "text": "Escolha o modo Porcentagem para Decimal e insira a porcentagem como um número, por exemplo 25 para 25%. A calculadora divide por 100 para fornecer a inclinação decimal."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Exemplos de calculadora de porcentagem de inclinação",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cada exemplo abaixo mostra o cálculo completo. Selecione &ldquo;Tente este exemplo&rdquo; para carregá-lo na calculadora acima."
+        },
+        {
+          "type": "example",
+          "title": "Exemplo 1 — Aumente 5, execute 20",
+          "given": "Dado: elevação = 5 e percurso = 20.",
+          "steps": [
+            "Substitua na fórmula: Inclinação% = (5 / 20) × 100.",
+            "Divisão: 5 / 20 = 1/4 = 0.25.",
+            "Multiplique por 100: 0.25 × 100 = 25."
+          ],
+          "answer": "Resposta: 25%. A inclinação decimal é 0.25.",
+          "mode": "rise-run",
+          "values": {
+            "rise": "5",
+            "run": "20"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Exemplo 2 — Inclinação negativa",
+          "given": "Dado: inclinação = −0.4.",
+          "steps": [
+            "Substitua na fórmula: Inclinação% = −0.4 × 100.",
+            "Multiplique: −0.4 × 100 = −40."
+          ],
+          "answer": "Resposta: −40%. A linha cai da esquerda para a direita.",
+          "mode": "decimal",
+          "values": {
+            "value": "-0.4"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Exemplo 3 — Mais de 100%",
+          "given": "Dado: inclinação = 3/2.",
+          "steps": [
+            "Substitua na fórmula: Inclinação% = (3/2) × 100.",
+            "Converter: 3/2 = 1.5.",
+            "Multiplique: 1.5 × 100 = 150."
+          ],
+          "answer": "Resposta: 150%. A elevação é maior que o percurso, então o percentual excede 100%.",
+          "mode": "fractional",
+          "values": {
+            "num": "3",
+            "den": "2"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Exemplo 4 — Porcentagem de volta para um decimal",
+          "given": "Dado: porcentagem de inclinação = 25%.",
+          "steps": [
+            "Substitua na fórmula: inclinação = 25 / 100.",
+            "Divisão: 25 / 100 = 1/4 = 0.25."
+          ],
+          "answer": "Resposta: a inclinação decimal é 0.25.",
+          "mode": "percent-to-decimal",
+          "values": {
+            "percent": "25"
+          }
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Casos especiais e limitações",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Elevação zero.** Uma elevação de 0 com umo percurso diferente de zero fornece uma porcentagem de inclinação de 0% — a linha é horizontal."
+        },
+        {
+          "type": "p",
+          "text": "**Percurso zero.** Umo percurso de 0 significa que a linha é vertical. A divisão por zero não está definida, portanto não existe uma porcentagem de inclinação finita; a calculadora informa isso em vez de mostrar um número."
+        },
+        {
+          "type": "p",
+          "text": "**Valores negativos.** Uma subida negativa ou um percurso negativo dá uma percentagem de inclinação negativa. O sinal informa se a linha sobe ou desce da esquerda para a direita."
+        },
+        {
+          "type": "p",
+          "text": "**Porcentagens acima de 100%.** Uma porcentagem de inclinação pode exceder 100% sempre que a subida for maior que o percurso. Isto é normal para linhas íngremes e não é um erro."
+        },
+        {
+          "type": "p",
+          "text": "**A porcentagem não é um ângulo.** Uma porcentagem de inclinação e um ângulo em graus são medidas diferentes de inclinação. A conversão entre eles precisa do arco tangente, não de uma troca direta de porcentagem para graus."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Calculadoras relacionadas",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Calculadora de inclinação",
+              "href": "/",
+              "description": "encontre a inclinação de uma reta a partir de dois pontos, uma equação, ou elevação e percurso, com frações exatas e um gráfico."
+            },
+            {
+              "name": "Calculadora de inclinação para graus",
+              "href": "/slope-to-degrees-calculator/",
+              "description": "converter uma inclinação em um ângulo em graus ou um ângulo em uma inclinação."
+            },
+            {
+              "name": "Calculadora de elevação sobre percurso",
+              "href": "/rise-over-run-calculator/",
+              "description": "encontre a inclinação, suba ou percurso de subida em percurso."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Perguntas frequentes",
+    "items": [
+      {
+        "question": "Como você converte uma inclinação em uma porcentagem?",
+        "answer": "Multiplique a inclinação por 100. A inclinação é a subida dividida pelo percurso, portanto a porcentagem de inclinação é (subida / percurso) × 100. Por exemplo, uma elevação de 5 e umo percurso de 20 fornecem uma inclinação de 5 / 20 = 1/4 = 0.25 e 0.25 × 100 = 25%."
+      },
+      {
+        "question": "Uma porcentagem de inclinação pode ser maior que 100%?",
+        "answer": "Sim. Uma porcentagem de inclinação acima de 100% significa simplesmente que a subida é maior que o percurso. Uma elevação de 3 e umo percurso de 2 fornecem uma inclinação de 3/2 = 1.5, que é uma porcentagem de inclinação de 150%."
+      },
+      {
+        "question": "Uma porcentagem de inclinação pode ser negativa?",
+        "answer": "Sim. Uma inclinação negativa fornece uma porcentagem de inclinação negativa. Uma inclinação de −0.4 é uma porcentagem de inclinação de −40% e descreve uma linha que cai da esquerda para a direita."
+      },
+      {
+        "question": "Qual é a porcentagem de inclinação quando a subida é zero?",
+        "answer": "É 0%, desde que o percurso não seja zero. Uma elevação de 0 significa que a linha é horizontal e 0 dividido por qualquer percurso diferente de zero é 0, portanto a porcentagem de inclinação é 0%."
+      },
+      {
+        "question": "O que acontece quando o percurso é zero?",
+        "answer": "Não há porcentagem de inclinação finita. Uma sequência de zero significa que a linha é vertical e a divisão por zero não está definida, portanto a inclinação – e, portanto, a porcentagem de inclinação – é indefinida."
+      },
+      {
+        "question": "Uma porcentagem de inclinação é igual a um ângulo em graus?",
+        "answer": "Não. Uma porcentagem de inclinação e um ângulo em graus medem a inclinação de maneiras diferentes. Uma inclinação 100% é um ângulo 45°, mas uma inclinação 50% é sobre 26.57°, não 50°. Use a Calculadora <a href=\"/slope-to-degrees-calculator/\">Slope para Graus</a> para converter entre inclinações e ângulos."
+      },
+      {
+        "question": "Como você converte uma porcentagem de inclinação de volta para um decimal?",
+        "answer": "Divida a porcentagem por 100. Uma porcentagem de inclinação de 25% é uma inclinação decimal de 25 / 100 = 0.25, e uma porcentagem de inclinação de 150% é uma inclinação decimal de 1.5."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Como usar a calculadora de porcentagem de inclinação",
+    "steps": [
+      {
+        "name": "A partir da elevação e do percurso",
+        "text": "Escolha o modo Elevação e percurso, insira a elevação e o percurso e pressione Calcular porcentagem. A calculadora divide a elevação pelo percurso e multiplica por 100."
+      },
+      {
+        "name": "De uma inclinação decimal",
+        "text": "Escolha o modo Inclinação decimal e insira a inclinação, por exemplo 0.5 ou −0.4. A calculadora multiplica por 100."
+      },
+      {
+        "name": "De uma inclinação fracionária",
+        "text": "Escolha o modo Fraction Slope e insira o numerador e o denominador, por exemplo 3 sobre 2. A calculadora converte a fração em uma inclinação e multiplica por 100."
+      },
+      {
+        "name": "De uma porcentagem a um decimal",
+        "text": "Escolha o modo Porcentagem para Decimal e insira a porcentagem como um número, por exemplo 25 para 25%. A calculadora divide por 100 para fornecer a inclinação decimal."
+      }
+    ]
+  },
+  "tryIt": "Teste este exemplo",
+  "breadcrumbs": [
+    {
+      "label": "Início",
+      "href": "/"
+    },
+    {
+      "label": "Calculadora de porcentagem de inclinação"
+    }
+  ],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nO conteúdo matemático desta página segue o CalculatorSlope\n<a href=\"/editorial-policy/\">padrões editoriais</a>: as fórmulas são\nverificados, exemplos são trabalhados na própria calculadora e\ncasos especiais são declarados claramente."
+}

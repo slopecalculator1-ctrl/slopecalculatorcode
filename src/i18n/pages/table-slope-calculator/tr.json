@@ -1,0 +1,374 @@
+{
+  "slug": "table-slope-calculator",
+  "title": "Tablodan ve Grafikten Eğim Hesaplayıcı – Adımlar ve Kontroller 2027",
+  "description": "2027 yılında değerler tablosundan veya grafikten eğimi bulun. Ardışık satırlar arasındaki eğimi görün, noktaların doğrusal olup olmadığını kontrol edin ve adımları alın.",
+  "h1": "Tablo ve Grafik Eğim Hesaplayıcı",
+  "lead": "**Tablodan ve Grafikten Eğim Hesaplayıcı**, x ve y değerleri tablosundan veya grafikteki noktalardan eğimi bulur. Her ardışık satır çifti arasındaki eğimi görün, noktaların doğrusal olup olmadığını kontrol edin ve adım adım çözümler alın.",
+  "calculator": {
+    "ui": {
+      "heading": "Tablodan eğim hesaplayıcı",
+      "modeTabsLabel": "Hesaplayıcı modu",
+      "tableTab": "Tablo girişi",
+      "graphTab": "Grafik girişi",
+      "tableHint": "Tabloya koordinat çiftleri girin, ardından A Noktası ve B Noktası olarak hangi iki satırı kullanacağınızı seçin. Hesaplayıcı her ardışık satır çifti arasındaki eğimi gösterir.",
+      "removeRowHidden": "Satırı kaldır",
+      "addRow": "Satır ekle",
+      "graphHint": "İpucu: grafikteki herhangi bir noktayı sürükleyin, seçmek için bir noktaya tıklayın veya nokta eklemek için boş alana tıklayın. Aşağıdaki koordinatlar seçilen iki noktadır ve tabloyla senkronize kalır.",
+      "pointALegend": "A Noktası (seçildi)",
+      "pointBLegend": "B Noktası (seçildi)",
+      "pointAHeader": "A Noktası",
+      "pointBHeader": "B Noktası",
+      "xLabel": "X",
+      "yLabel": "Y",
+      "inputFormatHint": "Bir sayı, ondalık veya kesir girin.",
+      "calculate": "Eğimi Hesapla",
+      "reset": "Sıfırla",
+      "tryExample": "Örnek Dene",
+      "resultEmpty": "Eğim bulmak için tabloya en az iki nokta girin.",
+      "resultLabel": "Eğim",
+      "primaryNoteConstant": "Sabit eğim — her aralık eğimi aynıdır, bu yüzden noktalar tek bir doğru üzerindedir.",
+      "resultsHeading": "Sonuç",
+      "copyButton": "Sonucu Kopyala",
+      "graphSummary": "Grafik",
+      "zoomIn": "Yakınlaştır",
+      "zoomOut": "Uzaklaştır",
+      "graphReset": "Grafiği sıfırla",
+      "detailsSummary": "Ayrıntılı sonuçlar",
+      "resClassificationLabel": "Sınıflandırma",
+      "resIntervalsLabel": "Aralık eğimleri",
+      "resSelectedLabel": "Seçilen noktalar arasındaki eğim",
+      "resEquationLabel": "Doğru denklemi",
+      "resYInterceptLabel": "Y-kesim noktası",
+      "stepsHeading": "Adım adım çözüm",
+      "stepsEmpty": "Hesaplama adımları, eğimi hesapladıktan sonra burada görünecek.",
+      "copySuccess": "Panoya kopyalandı.",
+      "copyFailed": "Kopyalama başarısız — sonuçları el ile seçin.",
+      "copyTitle": "Tablodan ve Grafikten Eğim Hesaplayıcı — CalculatorSlope",
+      "classificationConstant": "Sabit eğim (doğrusal)",
+      "classificationNonconstant": "Sabit olmayan eğimler (doğrusal değil)",
+      "classificationVertical": "Dikey aralık",
+      "classificationIdentical": "Özdeş noktalar",
+      "errorEmpty": "Yukarıdaki girdileri kontrol edin — eğim henüz hesaplanamaz.",
+      "graphDescEmpty": "Henüz grafik gösterilmiyor. Noktaları çizmek için geçerli değerler girin.",
+      "statusReset": "Hesaplayıcı sıfırlandı. Eğim bulmak için değerler girin.",
+      "removeButton": "Kaldır",
+      "graphAriaLabel": "Tablonun etkileşimli koordinat grafiği",
+      "graphTitle": "Tablo grafiği",
+      "graphDescription": "Tablodaki her noktayı gösteren etkileşimli grafik. Değiştirmek için bir noktayı sürükleyin, seçmek için bir noktaya tıklayın veya nokta eklemek için boş alana tıklayın. Bir nokta odaklanmışken ok tuşlarını kullanın.",
+      "graphRunLabel": "Mesafe: {run}",
+      "graphRiseLabel": "Yükselme: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphUndefinedSlope": "Tanımsız eğim",
+      "graphPointAriaDraggable": "Satır {n}, ({x}, {y}){selected}. Taşımak için ok tuşlarını, seçmek için Enter'ı kullanın.",
+      "graphPointAriaStatic": "Satır {n}, ({x}, {y})",
+      "graphPointSelectedSuffix": ", {tag} Noktası olarak seçildi",
+      "graphEmptyText": "Çizmek için tabloya noktalar girin."
+    },
+    "templates": {
+      "stepNumberedTitle": "Adım {n}: {title}",
+      "errorRowBoth": "Satır {n}: hem X hem de Y değeri girin.",
+      "errorRowX": "Satır {n} (X): {error}",
+      "errorRowY": "Satır {n} (Y): {error}",
+      "errorEmptyTable": "Tablo boş. En az iki nokta girin.",
+      "errorTooFewPoints": "Eğim bulmak için en az iki nokta girin.",
+      "stepTitleReadPoints": "Noktaları tablodan okuyun",
+      "stepReadDetail": "Tablo {points} noktalarını içerir.",
+      "intervalIdentical": "Satırlar {a} → {b}: {from} ve {to} aynı noktadır, bu yüzden eğim yoktur.",
+      "intervalVertical": "Satırlar {a} → {b}: m = ({y2} − {y1}) / ({x2} − {x1}) = {rise} / 0 — tanımsız.",
+      "intervalSlope": "Satırlar {a} → {b}: m = ({y2} − {y1}) / ({x2} − {x1}) = {rise} / {run} = {slope}.",
+      "stepTitleIntervals": "Her ardışık satır çifti arasındaki eğimi bulun",
+      "intervalsFormula": "mᵢ = (yᵢ₊₁ − yᵢ) / (xᵢ₊₁ − xᵢ)",
+      "stepTitleCompare": "Aralık eğimlerini karşılaştırın",
+      "stepCompareConstantDetail": "Her aralık eğimi {slope}, bu yüzden noktalar tek bir doğru üzerindedir.",
+      "stepCompareConstantResult": "Sabit eğim: m = {slope}.",
+      "stepTitleEquation": "Doğrunun denklemini bulun",
+      "equationFormula": "y = mx + b",
+      "equationSubstitution": "b = y₁ − m·x₁ = {y} − {slope} × {x} = {b}.",
+      "equationDetail": "y-kesim noktası, doğru üzerindeki herhangi bir noktadan gelir.",
+      "equationResultFallback": "y = {slope}x + {b}",
+      "stepCompareNonconstantDetail": "Aralık eğimleri {values}, bu yüzden noktalar tek bir doğru üzerinde değildir.",
+      "stepCompareNoSlopeResult": "Tek bir sabit eğim yok.",
+      "stepCompareVerticalDetail": "En az bir aralık dikeydir: iki satır farklı y değerleriyle aynı x değerini paylaşır, bu yüzden o aralığın eğimi yoktur.",
+      "stepCompareIdenticalDetail": "İki ardışık satır aynı noktayı içerir, bu yüzden o çiftin eğimi yoktur ve yön belirlemez.",
+      "stepTitleSelected": "Seçilen noktalar arasındaki eğim",
+      "stepSelectedIdenticalDetail": "Seçilen {a} ve {b} noktaları özdeştir, bu yüzden benzersiz bir doğru belirlemezler.",
+      "stepSelectedIdenticalResult": "Benzersiz doğru yok.",
+      "selectedFormula": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "stepSelectedUndefinedSub": "m = ({y2} − {y1}) / ({x2} − {x1}) = {rise} / 0.",
+      "stepSelectedUndefinedDetail": "Mesafe sıfırdır, bu yüzden sıfıra bölme tanımlı değildir ve eğim tanımsızdır.",
+      "stepSelectedUndefinedResult": "Seçilen noktalar arasındaki eğim: tanımsız.",
+      "stepSelectedSub": "m = ({y2} − {y1}) / ({x2} − {x1}) = {rise} / {run} = {slope}.",
+      "stepSelectedDetail": "Seçilen noktalar {a} ve {b}.",
+      "stepSelectedResult": "Seçilen noktalar arasındaki eğim: m = {slope}.",
+      "primaryDecimalExact": "Ondalık yaklaşım: {value}",
+      "primaryDecimalApprox": "Ondalık yaklaşım: ≈ {value}",
+      "primaryNoteNonconstant": "Sabit olmayan eğimler — aralık eğimleri farklıdır, bu yüzden noktalar tek bir doğru üzerinde değildir.",
+      "primaryNoteVertical": "Tanımsız eğim — en az bir aralık dikeydir. Eğim tanımsızdır, çünkü yatay değişim sıfırdır.",
+      "primaryNoteIdentical": "İki satır özdeş noktalar içerir, bu yüzden benzersiz bir doğru belirlemezler.",
+      "primaryNoSingleSlope": "Tek bir eğim yok",
+      "primaryUndefined": "Tanımsız",
+      "primaryNoUniqueLine": "Tek bir doğru yok",
+      "intervalNoSlope": "Satırlar {a} → {b}: eğim yok",
+      "intervalUndefined": "Satırlar {a} → {b}: tanımsız",
+      "intervalSlopeDetail": "Satırlar {a} → {b}: {slope}",
+      "resSelectedWithClassification": "{slope} ({classification})",
+      "radioAriaA": "Satır {n}'i A Noktası olarak kullanın",
+      "radioAriaB": "Satır {n}'i B Noktası olarak kullanın",
+      "inputAriaX": "Satır {n} X değeri",
+      "inputAriaY": "Satır {n} Y değeri",
+      "removeAria": "Satır {n}'i kaldırın",
+      "intervalSlopeWithLabel": "{a} → {b} satırları: eğim {slope}",
+      "intervalLabelPrefix": "Aralık eğimleri — ",
+      "statusConstant": "Sabit eğim {slope}. Noktalar doğrusaldır.",
+      "statusNonconstant": "Aralık eğimleri farklıdır. Tek bir sabit eğim yoktur.",
+      "statusVertical": "Eğim tanımsızdır. En az bir aralık dikeydir.",
+      "statusIdentical": "Benzersiz doğru yok: iki satır özdeş noktalar içerir.",
+      "copyPoints": "Noktalar: {points}",
+      "copyClassification": "Sınıflandırma: {classification}",
+      "copyIntervalSlope": "Aralık satırları {a} → {b}: {slope}",
+      "copyIntervalIdentical": "Aralık satırları {a} → {b}: eğim yok (özdeş noktalar)",
+      "copyIntervalUndefined": "Aralık satırları {a} → {b}: tanımsız (dikey)",
+      "copyConstantSlope": "Sabit eğim: {slope}",
+      "copyConstantSlopeNone": "Sabit eğim: yok",
+      "copySelectedSlope": "Seçilen noktalar arasındaki eğim: {slope}",
+      "copySelectedClassification": "Seçilen noktalar arasındaki eğim: {classification}",
+      "copyEquation": "Denklem: {equation}",
+      "copyEquationEmpty": "Denklem: —",
+      "graphDescConstant": "{points} tablo noktalarının grafiği. Noktalar {slope} sabit eğimle doğrusaldır.",
+      "graphDescNonconstant": "{points} tablo noktalarının grafiği. Noktalar doğrusal değildir, bu yüzden tek bir doğru onlara uymaz.",
+      "graphDescVertical": "{points} tablo noktalarının grafiği. En az bir aralık dikeydir, bu yüzden eğimi tanımsızdır.",
+      "graphDescIdentical": "{points} tablo noktalarının grafiği. İki satır özdeş noktalar içerir, bu yüzden benzersiz bir doğru belirlenmemiştir."
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Tablodan ve Grafikten Eğim Hesaplayıcı diyagramı: eğim 2 — tablodan doğrusal noktalar",
+          "caption": "Tablodan ve Grafikten Eğim Hesaplayıcı — eğim 2 — tablodan doğrusal noktalar",
+          "height": 300,
+          "src": "/images/table-slope-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "Bir değerler tablosu, genellikle x'e göre sıralanmış x ve y koordinat çiftlerini listeler. Tablodan eğim, ardışık satırları karşılaştırarak bulunur: her satır çifti için aralarındaki eğim, y'deki değişimin x'teki değişime bölümüdür. Her aralık eğimi aynı olduğunda, noktalar tek bir doğru üzerindedir ve o ortak değer doğrunun eğimidir.",
+          "type": "p"
+        },
+        {
+          "text": "Aralık eğimleri farklı olduğunda, noktalar düz bir doğru oluşturmaz. Bu durumda tüm tablo için tek bir eğim yoktur — ancak seçilen herhangi iki nokta arasındaki eğim hâlâ anlamlı bir sayıdır: o iki nokta arasındaki ortalama değişim hızıdır.",
+          "type": "p"
+        }
+      ],
+      "h2": "Tablodan Eğim Nedir?",
+      "id": "what-is-slope-from-a-table"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Ardışık i ve i + 1 satırları arasındaki eğim şudur:",
+          "type": "p"
+        },
+        {
+          "tex": "m_i = \\frac{y_{i+1} - y_i}{x_{i+1} - x_i}",
+          "type": "formula"
+        },
+        {
+          "text": "Seçilen herhangi iki nokta arasındaki eğim, olağan eğim formülüdür:",
+          "type": "p"
+        },
+        {
+          "tex": "m = \\frac{y_2 - y_1}{x_2 - x_1}",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Sembol",
+            "Anlamı"
+          ],
+          "rows": [
+            [
+              "<em>m&#8322;</em>",
+              "i ve i + 1 satırları arasındaki aralığın eğimi"
+            ],
+            [
+              "<em>x&#8322;, y&#8322;</em>",
+              "Tablonun i satırındaki koordinatlar"
+            ],
+            [
+              "<em>x<sub>i+1</sub>, y<sub>i+1</sub></em>",
+              "Sonraki satırdaki koordinatlar"
+            ],
+            [
+              "<em>y<sub>i+1</sub> &minus; y<sub>i</sub></em>",
+              "Aralık boyunca dikey değişim (yükselme)"
+            ],
+            [
+              "<em>x<sub>i+1</sub> &minus; x<sub>i</sub></em>",
+              "Aralık boyunca yatay değişim (mesafe)"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "Bir tablo, her aralık eğimi tanımlı ve eşit olduğunda doğrusaldır. O zaman ortak eğim m ve herhangi bir satır, b = y &minus; m&middot;x olmak üzere doğru denklemi y = mx + b'yi verir. Dikey aralıklı bir tablonun (aynı x, farklı y) o aralık için eğimi tanımsızdır ve özdeş satırların hiç eğimi yoktur.",
+          "type": "p"
+        }
+      ],
+      "h2": "Tablodan Eğim Formülü",
+      "id": "slope-from-a-table-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Noktalarınızı yukarıdaki tabloya sırayla, satır başına bir çift girin. Hesaplayıcı her ardışık satır çifti arasındaki eğimi hesaplar ve karşılaştırır:",
+          "type": "p"
+        },
+        {
+          "items": [
+            "**Satırları girin.** Her satıra bir x ve bir y değeri yazın. Daha fazla nokta için Satır ekle'yi, satır silmek için Kaldır'ı kullanın. Kesirler ve ondalık sayılar kabul edilir.",
+            "**Aralık eğimlerini okuyun.** Her ardışık çift, tablonun altında ve adım adım çözümde gösterilen bir aralık eğimi verir.",
+            "**Karşılaştırın.** Tüm aralık eğimleri eşitse tablo doğrusaldır ve o değer doğrunun eğimidir. Farklılarsa tek bir sabit eğim yoktur.",
+            "**İki nokta seçin.** Herhangi iki satırı seçmek için A Noktası ve B Noktası radyo düğmelerini kullanın. Hesaplayıcı tam olarak o iki nokta arasındaki eğimi, yükselmeyi ve mesafeyi gösterir ve grafik onları vurgular."
+          ],
+          "type": "steps"
+        }
+      ],
+      "h2": "Tablodan ve Grafikten Eğim Hesaplayıcı Nasıl Kullanılır",
+      "id": "how-to-find-slope-from-a-table"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Çizilen noktalarla doğrudan çalışmak için Grafik moduna geçin. Taşımak için herhangi bir noktayı sürükleyin — tablo buna göre güncellenir. A Noktası olarak seçmek için bir noktaya, B Noktası olarak seçmek için başka bir noktaya tıklayın; grafik aralarına yükselme ve mesafe üçgeniyle bir doğru parçası çizer ve hesaplayıcı eğimi gösterir. Tabloya yeni nokta eklemek için grafikte boş alana tıklayın.",
+          "type": "p"
+        },
+        {
+          "text": "Tablodaki her nokta çizilir. Noktalar, verilerin şeklini görebilmeniz için satır sırasına göre birleştirilir, ancak grafik seçilen noktalardan geçen tam bir doğruyu yalnızca tablo doğrusal olduğunda çizer. Doğrusal olmayan noktalar asla tek bir tam doğru olarak gösterilmez.",
+          "type": "p"
+        }
+      ],
+      "h2": "Grafikten Eğim Nasıl Bulunur",
+      "id": "how-to-find-slope-from-a-graph"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Aşağıdaki her örnek tam hesaplamayı gösterir. Yukarıdaki hesaplayıcıya yüklemek için “Örnek Dene”yi seçin.",
+          "type": "p"
+        },
+        {
+          "html": "<div class=\"example-list\"><article class=\"example-card\"><h3>Örnek 1 — Doğrusal tablo</h3><p class=\"example-given\">Verilen: (1, 3), (3, 7), (5, 11) tablosu.</p><ol><li>Aralık eğimleri: m&#8321; = (7 &minus; 3) / (3 &minus; 1) = 4 / 2 = 2; m&#8322; = (11 &minus; 7) / (5 &minus; 3) = 4 / 2 = 2.</li><li>Her iki aralık eğimi de 2'dir, bu yüzden noktalar doğrusaldır.</li><li>y-kesim noktası b = 3 &minus; 2 &times; 1 = 1, yani doğru y = 2x + 1.</li></ol><p><span class=\"example-answer\">Cevap: m = 2. Doğrunun denklemi y = 2x + 1'dir.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-table-example=\"collinear\">Örnek Dene</button></article><article class=\"example-card\"><h3>Örnek 2 — Doğrusal olmayan tablo</h3><p class=\"example-given\">Verilen: (1, 3), (3, 7), (5, 12) tablosu.</p><ol><li>Aralık eğimleri: m&#8321; = (7 &minus; 3) / (3 &minus; 1) = 4 / 2 = 2; m&#8322; = (12 &minus; 7) / (5 &minus; 3) = 5 / 2.</li><li>2 ve 5/2 aralık eğimleri eşit değildir, bu yüzden noktalar tek bir doğru üzerinde değildir.</li><li>İlk ve son nokta arasındaki eğim (12 &minus; 3) / (5 &minus; 1) = 9 / 4'tür, ancak bu yalnızca onları birleştiren parçanın eğimidir.</li></ol><p><span class=\"example-answer\">Cevap: tek bir sabit eğim yok. Aralık eğimleri 2 ve 5/2'dir.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-table-example=\"noncollinear\">Örnek Dene</button></article><article class=\"example-card\"><h3>Örnek 3 — Sabit tablo, sıfır eğim</h3><p class=\"example-given\">Verilen: (0, 5), (2, 5), (4, 5) tablosu.</p><ol><li>Aralık eğimleri: m&#8321; = (5 &minus; 5) / (2 &minus; 0) = 0 / 2 = 0; m&#8322; = (5 &minus; 5) / (4 &minus; 2) = 0 / 2 = 0.</li><li>Her iki aralık eğimi de 0'dır, bu yüzden noktalar yatay bir doğru üzerinde doğrusaldır.</li></ol><p><span class=\"example-answer\">Cevap: m = 0. Doğru y = 5'tir.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-table-example=\"constant-zero\">Örnek Dene</button></article></div>",
+          "type": "html"
+        }
+      ],
+      "h2": "Tablodan ve Grafikten Eğim Hesaplayıcı Örnekleri",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Doğrusal olmayan tablolar.** Aralık eğimleri farklı olduğunda, tablo tek bir doğruyu tanımlamaz ve tek bir eğim yoktur. Hesaplayıcı bunu açıkça bildirir ve yine de seçilen herhangi iki nokta arasındaki eğimi verir.",
+          "type": "p"
+        },
+        {
+          "text": "**Dikey aralıklar.** Aynı x değeri ve farklı y değerlerine sahip iki satır, eğimi tanımsız olan dikey bir aralık oluşturur. Böyle bir aralık içeren tablonun tek bir sabit eğimi yoktur.",
+          "type": "p"
+        },
+        {
+          "text": "**Özdeş satırlar.** Aynı x ve aynı y'ye sahip iki satır bir noktadır, yön değildir. Eğimleri yoktur ve kendi başlarına bir doğru belirlemezler.",
+          "type": "p"
+        },
+        {
+          "text": "**Regresyon doğrusu yok.** Bu hesaplayıcı, girdiğiniz noktalar arasındaki tam eğimleri bildirir. Dağınık noktalardan en iyi uyum (regresyon) doğrusu geçirmez, çünkü regresyon doğrusu bir yaklaşımdır, verilerin tam eğimi değildir.",
+          "type": "p"
+        },
+        {
+          "text": "**Satır sırası önemlidir.** Aralık eğimleri, gösterilen sırada ardışık satırlar arasında hesaplanır. Satırların sırasını değiştirmek hangi çiftlerin karşılaştırıldığını değiştirir, bu yüzden tabloyu değerlerin verildiği sırada tutun.",
+          "type": "p"
+        }
+      ],
+      "h2": "Özel Durumlar ve Sınırlamalar",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "iki noktadan, bir denklemden veya yükselme ve mesafeden eğimi, etkileşimli grafik ve adım adım çözümlerle bulun.",
+              "href": "/",
+              "name": "Eğim Hesaplayıcı"
+            },
+            {
+              "description": "iki noktadan bir doğrunun her biçimini bulun.",
+              "href": "/line-equation-calculator/",
+              "name": "Doğru Denklemi Hesaplayıcı"
+            },
+            {
+              "description": "bir fonksiyonun bir aralıkta veya iki nokta arasındaki ortalama değişim hızını bulun.",
+              "href": "/average-rate-change-calculator/",
+              "name": "Ortalama Değişim Hızı Hesaplayıcı"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "İlgili Hesaplayıcılar",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Sıkça Sorulan Sorular",
+    "items": [
+      {
+        "answer": "Her ardışık satır çifti arasındaki eğimi hesaplayın: 1 ve 2. satırlar için m = (y₂ − y₁) / (x₂ − x₁), ardından 2 ve 3. satırlar ve böyle devam eder. Her aralık eğimi aynıysa, o değer tablodan geçen doğrunun eğimidir. Aralık eğimleri farklıysa, noktalar tek bir doğru üzerinde değildir.",
+        "question": "Tablodan eğim nasıl bulunur?"
+      },
+      {
+        "answer": "Bu, noktaların doğrusal olmadığı — tek bir doğru üzerinde bulunmadıkları — anlamına gelir, bu yüzden tüm tablo için tek bir sabit eğim yoktur. Yine de seçilen herhangi iki nokta arasındaki eğimi bulabilirsiniz, ancak o eğim yalnızca o iki nokta arasındaki parçayı tanımlar.",
+        "question": "Aralık eğimleri farklıysa bu ne anlama gelir?"
+      },
+      {
+        "answer": "Evet, tablo doğrusal olduğunda. Sabit eğim m'yi öğrendikten sonra, b = y − m·x ile herhangi bir satırdan y-kesim noktasını bulun, ardından y = mx + b yazın. Örneğin, (1, 3), (3, 7), (5, 11) tablosunun eğimi 2 ve b = 3 − 2 × 1 = 1'dir, bu yüzden denklem y = 2x + 1'dir.",
+        "question": "Tablodan doğrunun denklemini bulabilir miyim?"
+      },
+      {
+        "answer": "O aralık dikeydir: mesafe sıfırdır, bu yüzden eğimi tanımsızdır. Dikey aralık içeren bir tablonun tek bir sabit eğimi yoktur, çünkü sıfıra bölme tanımlı değildir.",
+        "question": "İki satır aynı x değerine sahip olduğunda ne olur?"
+      },
+      {
+        "answer": "İki özdeş satır aynı noktadır, bu yüzden eğimleri yoktur ve yön belirlemezler. Hesaplayıcı, eğim göstermek yerine o çift için benzersiz bir doğru olmadığını bildirir.",
+        "question": "İki satır özdeş olduğunda ne olur?"
+      },
+      {
+        "answer": "Doğru üzerinde iki nokta seçin ve yükselme/mesafe kullanın: eğim = (y'deki değişim) / (x'teki değişim). Yukarıdaki Grafik modunda, grafikteki noktaları sürükleyin veya seçmek için bir noktaya tıklayın; hesaplayıcı seçilen iki nokta arasındaki yükselmeyi, mesafeyi ve eğimi gösterir.",
+        "question": "Grafikten eğimi nasıl bulurum?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Tablodan ve Grafikten Eğim Hesaplayıcı Nasıl Kullanılır",
+    "steps": [
+      {
+        "name": "Tablodan Eğim Nasıl Bulunur",
+        "text": "Noktalarınızı yukarıdaki tabloya sırayla, satır başına bir çift girin. Hesaplayıcı her ardışık satır çifti arasındaki eğimi hesaplar ve karşılaştırır:"
+      },
+      {
+        "name": "Grafikten Eğim Nasıl Bulunur",
+        "text": "Çizilen noktalarla doğrudan çalışmak için Grafik moduna geçin. Taşımak için herhangi bir noktayı sürükleyin — tablo buna göre güncellenir. A Noktası olarak seçmek için bir noktaya, B Noktası olarak seçmek için başka bir noktaya tıklayın; grafik aralarına yükselme ve mesafe üçgeniyle bir doğru parçası çizer ve hesaplayıcı eğimi gösterir. Tabloya yeni nokta eklemek için grafikte boş alana tıklayın."
+      }
+    ]
+  },
+  "tryIt": "Örnek Dene",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Ana Sayfa"
+    },
+    {
+      "label": "Tablo ve Grafik Eğim Hesaplayıcı"
+    }
+  ],
+  "authorNote": "<strong>Yazar: James Smith</strong><br />\nBu sayfadaki matematiksel içerik CalculatorSlope yayın standartlarına uyar: formüller\ndoğrulanmıştır, örnekler hesaplayıcının kendisinden çalışılmıştır ve\nözel durumlar açıkça belirtilmiştir."
+}

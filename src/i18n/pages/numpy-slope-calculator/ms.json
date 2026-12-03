@@ -1,0 +1,391 @@
+{
+  "slug": "numpy-slope-calculator",
+  "title": "Kalkulator Cerun NumPy – Cerun, Pintasan & R² polyfit 2027",
+  "description": "Kira cerun cara NumPy pada 2027: padanan kuasa dua terkecil daripada np.polyfit(x, y, 1). Masukkan titik data, dapatkan cerun, pintasan, R², dan salin kod yang boleh dijalankan.",
+  "h1": "Kalkulator Cerun NumPy",
+  "lead": "**Kalkulator Cerun NumPy** mengira cerun cara NumPy. Masukkan titik data anda dan kalkulator memadankan garis kuasa dua terkecil — tepat seperti yang dikira oleh <code>np.polyfit(x, y, 1)</code> — dan menunjukkan kod Python yang boleh dijalankan untuk nombor yang sama.",
+  "calculator": {
+    "ui": {
+      "graphBestFitLabel": "Garis padanan terbaik",
+      "graphEmptyText": "Masukkan sekurang-kurangnya dua titik untuk melukis plot serakan.",
+      "calculatorHeading": "Kalkulator cerun NumPy",
+      "modeLabel": "Mod kalkulator",
+      "modeData": "Titik Data",
+      "modeTwoPoints": "Dua Titik",
+      "pointsLabel": "Titik data (x, y)",
+      "pointsHint": "Masukkan satu titik setiap baris sebagai x, y — contohnya \"1, 1.9\". Nombor, perpuluhan dan pecahan diterima.",
+      "hintTwoPoints": "Masukkan dua titik untuk mengira cerun antaranya. Dengan tepat dua titik, np.polyfit mengembalikan garis tepat melaluinya.",
+      "pointALegend": "Titik A",
+      "pointBLegend": "Titik B",
+      "inputHint": "Masukkan nombor, perpuluhan, atau pecahan.",
+      "calculateButton": "Kira Cerun",
+      "resetButton": "Set Semula",
+      "tryExampleButton": "Cuba Contoh",
+      "codeTitle": "Kod Python bagi nombor ini",
+      "copyCodeButton": "Salin Kod",
+      "codeHint": "Jalankan kod ini dalam Python dengan NumPy dipasang dan ia mencetak cerun dan pintasan yang sama seperti yang ditunjukkan di atas.",
+      "resultsHeading": "Keputusan",
+      "resultEmptyInitial": "Masukkan titik data untuk mengira cerun.",
+      "resultLabel": "Cerun (np.polyfit)",
+      "copyButton": "Salin Keputusan",
+      "graphSummary": "Graf",
+      "detailsSummary": "Keputusan terperinci",
+      "detailSlope": "Cerun (tepat)",
+      "detailIntercept": "Pintasan-Y (tepat)",
+      "detailEquation": "Garis dipadankan",
+      "detailRSquared": "R²",
+      "detailCorrelation": "Korelasi (r)",
+      "detailPointsUsed": "Titik digunakan",
+      "stepsHeading": "Penyelesaian langkah demi langkah",
+      "stepsEmpty": "Langkah pengiraan akan muncul di sini selepas anda mengira cerun."
+    },
+    "templates": {
+      "lineEnterEachPointAs": "Baris {p0}: masukkan setiap titik sebagai x, y (contohnya \"1, 1.9\").",
+      "line": "Baris {p0}: {p1}",
+      "enterAtLeastTwoPoints": "Masukkan sekurang-kurangnya dua titik, satu setiap baris.",
+      "step1ReadTheData": "Langkah 1: Baca data ke dalam dua tatasusunan",
+      "thereArePointsInNumPy": "Terdapat {p0} titik. Dalam NumPy ia menjadi x = {p1} dan y = {p2}.",
+      "n": "N = {p0}",
+      "step2FitWithNp": "Langkah 2: Padankan dengan np.polyfit(x, y, 1)",
+      "mNΣxyΣxΣyNΣx²Σx": "m = (NΣxy − ΣxΣy) / (NΣx² − (Σx)²)",
+      "npPolyfitWithDegree1": "np.polyfit dengan darjah 1 memadankan y = mx + b dengan kuasa dua terkecil: ia memilih cerun dan pintasan yang meminimumkan jumlah baki kuasa dua. Formula di atas ialah apa yang dikiranya secara dalaman.",
+      "slopeInterceptNpPolyfitX": "slope, intercept = np.polyfit(x, y, 1)",
+      "step3StateTheSlope": "Langkah 3: Nyatakan cerun dan pintasan",
+      "theFittedSlopeIsAnd": "Cerun yang dipadankan ialah {p0} dan pintasannya ialah {p1}.",
+      "slopeIntercept": "Cerun = {p0}, Pintasan = {p1}",
+      "step4CheckTheFit": "Langkah 4: Semak padanan dengan R²",
+      "r²1SSresSStot": "R² = 1 − SSres / SStot",
+      "allYValuesAreEqual": "Semua nilai y sama, jadi tiada variasi dalam y untuk dijelaskan oleh garis. R² tidak tertakrif di sini, bukan 0 atau 1.",
+      "r²MeansAboutOfThe": "R² = {p0} bermaksud kira-kira {p1}% variasi dalam y dijelaskan oleh garis yang dipadankan.",
+      "r²IsUndefinedAllY": "R² tidak tertakrif (semua nilai y sama).",
+      "r²": "R² = {p0}",
+      "enterTwoDistinctPointsTo": "Masukkan dua titik berbeza untuk menentukan garis yang unik.",
+      "theSlopeIsUndefinedBecause": "Cerun tidak tertakrif kerana perubahan mengufuk adalah sifar.",
+      "step1ApplyTheSlope": "Langkah 1: Gunakan formula cerun",
+      "mY₂Y₁X₂X₁": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "m": "m = ({p0} − {p1}) / ({p2} − {p3})",
+      "theRiseIsAndThe": "Kenaikan ialah {p0} dan larian ialah {p1}.",
+      "m2": "m = {p0}",
+      "step2FindTheIntercept": "Langkah 2: Cari pintasan",
+      "bY₁MX₁": "b = y₁ − m·x₁",
+      "b": "b = {p0} − {p1} × {p2}",
+      "theInterceptIsTheY": "Pintasan ialah nilai y di mana garis melintasi paksi-y.",
+      "b2": "b = {p0}",
+      "step3CompareWithNp": "Langkah 3: Bandingkan dengan np.polyfit",
+      "withExactlyTwoPointsNp": "Dengan tepat dua titik, np.polyfit(x, y, 1) mengembalikan garis tepat melaluinya, jadi ia memberikan cerun dan pintasan yang sama. R² ialah 1 kerana kedua-dua titik terletak tepat pada garis.",
+      "r²1": "{p0}, R² = 1",
+      "scatterPlotWithBestFit": "Plot serakan dengan garis padanan terbaik",
+      "scatterPlotOfTheData": "Plot serakan titik data dengan garis padanan terbaik kuasa dua terkecil. Seret satu titik untuk mengubahnya, atau gunakan kekunci anak panah apabila satu titik difokuskan.",
+      "checkTheInputsAboveThe": "Semak input di atas — cerun belum dapat dikira.",
+      "noScatterPlotIsShown": "Tiada plot serakan ditunjukkan lagi. Masukkan nilai yang sah untuk melukis titik.",
+      "interceptTheFittedLineIs": "Pintasan: {p0} — garis yang dipadankan ialah {p1}.",
+      "nearPerfectFitThePoints": "Padanan hampir sempurna — titik terletak hampir tepat pada garis yang dipadankan, seperti yang dilaporkan oleh np.polyfit.",
+      "moderateFitTheLineCaptures": "Padanan sederhana — garis menangkap trend, dengan serakan di sekelilingnya.",
+      "weakFitAStraightLine": "Padanan lemah — garis lurus hanya menjelaskan sebahagian variasi.",
+      "theFittedLineIsHorizontal": "Garis yang dipadankan mengufuk kerana setiap nilai y sama.",
+      "undefined": "Tidak tertakrif",
+      "scatterPlotOfPointsWith": "Plot serakan {p0} titik dengan garis padanan terbaik {p1}.",
+      "r²IsUndefinedBecauseAll": "R² tidak tertakrif kerana semua nilai y sama.",
+      "r²2": "R² = {p0}.",
+      "slopeIs": "Cerun ialah {p0}.",
+      "enterDataPointsToCalculate": "Masukkan titik data untuk mengira cerun.",
+      "calculatorResetEnterValuesTo": "Kalkulator ditetapkan semula. Masukkan nilai untuk mengira cerun.",
+      "copiedToClipboard": "Disalin ke papan klip.",
+      "copyFailedSelectTheText": "Penyalinan gagal — pilih teks secara manual.",
+      "numpySlopeCalculatorCalculatorSlope": "Kalkulator Cerun NumPy — CalculatorSlope",
+      "points": "Titik: {p0}",
+      "slope": "Cerun: {p0}",
+      "intercept": "Pintasan: {p0}",
+      "equation": "Persamaan: {p0}",
+      "r²UndefinedAllYValues": "R²: tidak tertakrif (semua nilai y sama)",
+      "r²3": "R²: {p0}",
+      "methodLeastSquaresTheSame": "Kaedah: kuasa dua terkecil, sama seperti np.polyfit(x, y, 1).",
+      "graphPointAriaDraggable": "Titik {n} pada ({x}, {y}). Gunakan kekunci anak panah untuk menggerakkannya.",
+      "graphPointAriaStatic": "Titik {n} pada ({x}, {y})",
+      "graphPointValueText": "({x}, {y})",
+      "graphPointLabel": "P{n} ({x}, {y})"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-numpy-slope",
+      "h2": "Apakah Cerun NumPy?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/numpy-slope-calculator-diagram.svg",
+          "alt": "Gambar rajah Kalkulator Cerun NumPy: cerun np.polyfit 2.01, R² = 0.9974",
+          "caption": "Kalkulator Cerun NumPy — cerun np.polyfit 2.01, R² = 0.9974",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Dalam NumPy, cerun satu set data biasanya cerun garis padanan terbaik kuasa dua terkecil, yang dikembalikan oleh <code>np.polyfit(x, y, 1)</code>. <code>1</code> ialah darjah polinomial: garis lurus, y = mx + b. Fungsi mengembalikan dua pekali, cerun dahulu dan pintasan kedua. Tidak seperti cerun tepat antara dua titik, cerun polyfit ialah padanan terbaik ke atas seluruh set data — dengan tiga titik berserakan atau lebih, tiada satu garis pun melalui kesemuanya."
+        },
+        {
+          "type": "p",
+          "text": "Kalkulator ini melakukan aritmetik kuasa dua terkecil yang sama dalam pelayar anda, jadi cerun, pintasan dan R²-nya sepadan dengan apa yang dikembalikan oleh polyfit bagi data yang sama. Blok kod Python pada halaman sentiasa menggunakan nombor yang sedang ada dalam kalkulator, dan output yang dicetaknya sepadan dengan hasil di atas — jalankannya dalam Python untuk menyemak."
+        }
+      ]
+    },
+    {
+      "id": "numpy-slope-formula",
+      "h2": "Formula Kuasa Dua Terkecil (Apa yang Dikira oleh polyfit)",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "<code>np.polyfit(x, y, 1)</code> meminimumkan jumlah baki kuasa dua. Cerun yang dikembalikannya ialah:"
+        },
+        {
+          "type": "formula",
+          "tex": "m = \\frac{N\\sum xy - \\sum x \\sum y}{N\\sum x^2 - (\\sum x)^2}"
+        },
+        {
+          "type": "formula",
+          "tex": "b = \\bar{y} - m\\bar{x}"
+        },
+        {
+          "type": "formula",
+          "tex": "R^2 = 1 - \\frac{SS_{res}}{SS_{tot}}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Simbol",
+            "Maksud"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Cerun yang dikembalikan oleh np.polyfit(x, y, 1) sebagai pekali pertama"
+            ],
+            [
+              "<em>b</em>",
+              "Pintasan yang dikembalikan oleh np.polyfit(x, y, 1) sebagai pekali kedua"
+            ],
+            [
+              "<em>N</em>",
+              "Bilangan titik data"
+            ],
+            [
+              "<em>x&#772;, &#375;</em>",
+              "Min nilai x dan min nilai y"
+            ],
+            [
+              "<em>R&sup2;</em>",
+              "Pekali penentuan, dari 0 hingga 1 (tidak tertakrif apabila semua nilai y sama)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "numpy-methods",
+      "h2": "Kaedah NumPy untuk Cerun",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "NumPy dan SciPy menawarkan beberapa cara untuk mendapatkan cerun, dan ia menjawab soalan yang berbeza:"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Kaedah",
+            "Fungsi",
+            "Paling sesuai untuk"
+          ],
+          "rows": [
+            [
+              "np.polyfit",
+              "<code>polyfit(x, y, 1)</code>",
+              "Satu cerun padanan terbaik; mengembalikan [slope, intercept]"
+            ],
+            [
+              "np.gradient",
+              "<code>gradient(y, x)</code>",
+              "Cerun titik demi titik (terbitan berangka) menggunakan perbezaan tengah"
+            ],
+            [
+              "scipy linregress",
+              "<code>linregress(x, y)</code>",
+              "Statistik penuh: cerun, pintasan, r, nilai-p, ralat piawai"
+            ],
+            [
+              "np.linalg.lstsq",
+              "<code>lstsq(A, y)</code>",
+              "Kuasa dua terkecil am, termasuk berbilang pemboleh ubah"
+            ],
+            [
+              "np.diff",
+              "<code>diff(y) / diff(x)</code>",
+              "Cerun antara setiap pasangan titik berturutan"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "<code>np.polyfit</code> dan <code>linregress</code> memberikan cerun yang sama. <code>np.gradient</code> dan <code>np.diff</code> memberikan jawapan yang berbeza — cerun pada setiap titik, atau antara setiap pasangan — dan bukannya satu cerun padanan terbaik bagi seluruh set data."
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "h2": "Cara Menggunakan Kalkulator Cerun NumPy",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Padankan titik data"
+        },
+        {
+          "type": "p",
+          "text": "Dalam mod Titik Data, masukkan satu titik setiap baris sebagai x, y. Kalkulator memadankan garis kuasa dua terkecil dan mengemas kini blok kod Python untuk dipadankan. Seret satu titik pada plot serakan untuk mengubahnya, atau gunakan kekunci anak panah apabila satu titik difokuskan."
+        },
+        {
+          "type": "h3",
+          "text": "Dua titik"
+        },
+        {
+          "type": "p",
+          "text": "Dalam mod Dua Titik, masukkan dua titik. Dengan tepat dua titik, polyfit mengembalikan garis tepat melaluinya, jadi cerun sama seperti kenaikan atas larian dan R² ialah 1."
+        },
+        {
+          "type": "h3",
+          "text": "Salin kod"
+        },
+        {
+          "type": "p",
+          "text": "Gunakan Salin Kod untuk menyalin petikan Python bagi data semasa anda, kemudian jalankannya dalam Python dengan NumPy dipasang. Cerun dan pintasan yang dicetak akan sepadan dengan kalkulator."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Contoh Kalkulator Cerun NumPy",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Setiap contoh di bawah menunjukkan pengiraan penuh. Pilih &ldquo;Cuba Contoh Ini&rdquo; untuk memuatkannya ke dalam kalkulator di atas."
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"example-list\">\n<article class=\"example-card\">\n<h3>Contoh 1 — polyfit pada lima titik</h3>\n<p class=\"example-given\">\nDiketahui: x = [1, 2, 3, 4, 5], y = [1.9, 4.1, 5.8, 8.2, 9.9].\n</p>\n<ol>\n<li>\nHasil tambahnya ialah N = 5, &Sigma;x = 15, &Sigma;y = 29.9,\n&Sigma;xy = 109.8, &Sigma;x&sup2; = 55.\n</li>\n<li>\nCerun: m = (5 × 109.8 − 15 × 29.9) / (5 × 55 − 15&sup2;)\n= 100.5 / 50 = 2.01.\n</li>\n<li>\nPintasan: b = 5.98 − 2.01 × 3 = −0.05. R² ≈ 0.9974.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nJawapan: cerun 2.01, pintasan −0.05, R² ≈ 0.9974.\nMenjalankan np.polyfit pada tatasusunan yang sama mencetak Slope:\n2.0100 dan Intercept: −0.0500.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-numpy\ndata-mode=\"data\"\ndata-points=\"1, 1.9;2, 4.1;3, 5.8;4, 8.2;5, 9.9\"\n>\nCuba Contoh Ini\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Contoh 2 — Dua titik</h3>\n<p class=\"example-given\">\nDiketahui: (1, 2) dan (4, 8).\n</p>\n<ol>\n<li>\nCerun: m = (8 − 2) / (4 − 1) = 6 / 3 = 2.\n</li>\n<li>\nPintasan: b = 2 − 2 × 1 = 0, jadi garisnya ialah y = 2x.\n</li>\n<li>\nDengan dua titik, polyfit mengembalikan garis tepat dan\nR² = 1.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nJawapan: cerun 2, pintasan 0, y = 2x, R² = 1.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-numpy\ndata-mode=\"two-points\"\n>\nCuba Contoh Ini\n</button>\n</article>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Kes Khas dan Batasan",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Dua titik.** polyfit dengan dua titik mengembalikan garis tepat melaluinya, dan R² = 1. Regresi dan cerun tepat bersetuju."
+        },
+        {
+          "type": "p",
+          "text": "**Semua y sama.** Garis yang dipadankan mengufuk dengan cerun 0, dan R² tidak tertakrif — tiada variasi dalam y untuk dijelaskan."
+        },
+        {
+          "type": "p",
+          "text": "**Semua x sama.** Titik terletak pada garis menegak. polyfit tidak dapat memadankan garis yang unik, dan kalkulator menyatakan demikian dan bukannya menunjukkan cerun."
+        },
+        {
+          "type": "p",
+          "text": "**Data tidak linear.** Padanan darjah-1 ialah model yang salah bagi data melengkung. Gunakan polyfit dengan darjah yang lebih tinggi, atau np.gradient untuk cerun tempatan pada setiap titik."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Kalkulator Berkaitan",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Kalkulator Cerun",
+              "href": "/",
+              "description": "mencari cerun tepat antara dua titik, daripada persamaan, atau daripada kenaikan dan larian."
+            },
+            {
+              "name": "Kalkulator Cerun daripada Jadual & Graf",
+              "href": "/table-slope-calculator/",
+              "description": "cari cerun daripada jadual nilai, semak sama ada titik-titik itu kolinear, dan baca cerun selang."
+            },
+            {
+              "name": "Kalkulator Regresi Linear",
+              "href": "/linear-regression-calculator/",
+              "description": "garis padanan terbaik, R², korelasi dan baki bagi sebarang set data."
+            },
+            {
+              "name": "Semua Kalkulator Cerun",
+              "href": "/calculators/",
+              "description": "melihat setiap alat di laman web ini."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Soalan Lazim",
+    "items": [
+      {
+        "question": "Apakah yang sebenarnya dikira oleh np.polyfit(x, y, 1)?",
+        "answer": "Ia memadankan polinomial darjah 1 — garis lurus y = mx + b — kepada data dengan kuasa dua terkecil, dan mengembalikan pekali [slope, intercept]. Cerun ialah cerun kuasa dua terkecil: nilai yang meminimumkan jumlah jarak menegak kuasa dua dari titik ke garis. Kalkulator ini melakukan pengiraan yang sama tepat, jadi hasilnya sepadan dengan polyfit bagi data yang sama."
+      },
+      {
+        "question": "Apakah perbezaan antara polyfit dan linregress?",
+        "answer": "np.polyfit hanya mengembalikan pekali (cerun dan pintasan), manakala scipy.stats.linregress juga mengembalikan nilai-r, nilai-p dan ralat piawai. Kedua-duanya mengira cerun yang sama menggunakan kuasa dua terkecil. Gunakan polyfit untuk cerun yang cepat; gunakan linregress apabila anda juga memerlukan ukuran statistik."
+      },
+      {
+        "question": "Bagaimana saya mengira cerun bagi data tidak linear dengan NumPy?",
+        "answer": "Gunakan np.gradient() untuk cerun pada setiap titik, atau np.polyfit(x, y, n) dengan n lebih besar daripada 1 untuk padanan polinomial. np.gradient menggunakan perbezaan tengah untuk mengira dy/dx pada setiap titik data, memberikan cerun tempatan yang berbeza sepanjang lengkung. Untuk data eksponen, padankan log(y) dengan x untuk melinearkannya dahulu."
+      },
+      {
+        "question": "Apakah yang diberitahu oleh R² tentang cerun?",
+        "answer": "R² mengukur sejauh mana model linear dengan cerun itu sepadan dengan data. R² = 1.0 bermaksud semua titik terletak tepat pada garis. R² = 0 bermaksud cerun tiada nilai ramalan. R² melebihi 0.95 ialah hubungan linear yang kuat. R² yang rendah tidak bermaksud cerun salah — ia bermaksud data mungkin tidak linear."
+      },
+      {
+        "question": "Bagaimana saya menggunakan np.diff untuk mencari cerun?",
+        "answer": "Gunakan slopes = np.diff(y) / np.diff(x) untuk mengira cerun antara setiap pasangan titik berturutan. Ini memberikan (n − 1) nilai cerun bagi n titik data. Ia terbitan berangka yang paling mudah tetapi lebih sensitif kepada hingar berbanding np.gradient. Gunakan np.gradient untuk hasil yang lebih licin, atau polyfit untuk satu cerun padanan terbaik."
+      },
+      {
+        "question": "Adakah saya memerlukan NumPy dipasang untuk menggunakan kalkulator ini?",
+        "answer": "Tidak. Kalkulator ini berjalan sepenuhnya dalam pelayar anda dan melakukan aritmetik kuasa dua terkecil yang sama seperti polyfit. Blok kod Python pada halaman adalah untuk digunakan dalam persekitaran anda sendiri, di mana NumPy perlu dipasang (pip install numpy)."
+      },
+      {
+        "question": "Mengapa contoh kod berubah apabila saya mengedit data?",
+        "answer": "Blok kod sentiasa menunjukkan kod bagi nombor yang sedang ada dalam kalkulator, jadi output yang dicetak dalam komen sentiasa sepadan dengan hasil di atas. Salin dan jalankannya dalam Python untuk menyemak kalkulator dengan NumPy sebenar."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Cara Menggunakan Kalkulator Cerun NumPy",
+    "steps": [
+      {
+        "name": "Padankan titik data",
+        "text": "Dalam mod Titik Data, masukkan satu titik setiap baris sebagai x, y. Kalkulator memadankan garis kuasa dua terkecil dan mengemas kini blok kod Python untuk dipadankan. Seret satu titik pada plot serakan untuk mengubahnya, atau gunakan kekunci anak panah apabila satu titik difokuskan."
+      },
+      {
+        "name": "Dua titik",
+        "text": "Dalam mod Dua Titik, masukkan dua titik. Dengan tepat dua titik, polyfit mengembalikan garis tepat melaluinya, jadi cerun sama seperti kenaikan atas larian dan R² ialah 1."
+      },
+      {
+        "name": "Salin kod",
+        "text": "Gunakan Salin Kod untuk menyalin petikan Python bagi data semasa anda, kemudian jalankannya dalam Python dengan NumPy dipasang. Cerun dan pintasan yang dicetak akan sepadan dengan kalkulator."
+      }
+    ]
+  },
+  "tryIt": "Cuba Contoh Ini",
+  "breadcrumbs": [
+    {
+      "label": "Laman Utama",
+      "href": "/"
+    },
+    {
+      "label": "Kalkulator Cerun NumPy"
+    }
+  ],
+  "authorNote": "<strong>Pengarang: James Smith</strong><br />\nKandungan matematik di halaman ini mengikut CalculatorSlope\n<a href=\"/editorial-policy/\">piawaian editorial</a>: formula\ndisahkan, contoh dikerjakan daripada kalkulator itu sendiri, dan\nkes-kes khas dinyatakan dengan jelas."
+}

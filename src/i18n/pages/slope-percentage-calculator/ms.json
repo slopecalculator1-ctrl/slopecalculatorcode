@@ -1,0 +1,414 @@
+{
+  "slug": "slope-percentage-calculator",
+  "title": "Kalkulator Peratusan Cerun – Tukar Cerun kepada Peratus 2027",
+  "description": "Tukar cerun kepada peratusan daripada kenaikan dan larian, perpuluhan, atau pecahan pada 2027 — atau tukar peratusan cerun kembali kepada perpuluhan. Pecahan tepat.",
+  "h1": "Kalkulator Peratusan Cerun",
+  "lead": "**Kalkulator Peratusan Cerun** menukar cerun kepada peratusan daripada kenaikan dan larian, perpuluhan, atau pecahan — atau menukar peratusan cerun kembali kepada cerun perpuluhan.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Kalkulator peratusan cerun",
+      "modeLabel": "Mod kalkulator",
+      "modeRiseRun": "Kenaikan & Larian",
+      "modeDecimal": "Cerun Perpuluhan",
+      "modeFractional": "Cerun Pecahan",
+      "modePercentToDecimal": "Peratus kepada Perpuluhan",
+      "riseLabel": "Kenaikan (perubahan menegak)",
+      "runLabel": "Larian (perubahan mengufuk)",
+      "decimalLabel": "Cerun (perpuluhan)",
+      "numeratorLabel": "Pengangka",
+      "denominatorLabel": "Penyebut",
+      "percentLabel": "Peratusan cerun",
+      "inputHintRiseRun": "Masukkan nombor, perpuluhan, atau pecahan. Gunakan unit yang sama untuk kenaikan dan larian.",
+      "inputHintDecimal": "Masukkan cerun sebagai perpuluhan, contohnya 0.5 atau -0.4.",
+      "inputHintFractional": "Masukkan cerun sebagai pecahan, contohnya 3 per 2.",
+      "inputHintPercent": "Masukkan peratusan cerun sebagai nombor, contohnya 25 untuk 25%.",
+      "calculateButton": "Kira Peratusan",
+      "resetButton": "Set Semula",
+      "tryExampleButton": "Cuba Contoh",
+      "resultsHeading": "Keputusan",
+      "resultLabel": "Peratusan cerun",
+      "copyButton": "Salin Keputusan",
+      "graphSummary": "Graf",
+      "detailsSummary": "Keputusan terperinci",
+      "detailSlopeExact": "Cerun (pecahan tepat)",
+      "detailSlopeDecimal": "Cerun (perpuluhan)",
+      "detailSlopePercent": "Peratusan cerun",
+      "detailRise": "Kenaikan",
+      "detailRun": "Larian",
+      "stepsHeading": "Penyelesaian langkah demi langkah",
+      "stepsEmpty": "Langkah pengiraan akan muncul di sini selepas anda mengira peratusan cerun.",
+      "resultEmptyInitial": "Masukkan kenaikan dan larian untuk mengira peratusan cerun.",
+      "graphTitle": "Segi tiga peratusan cerun",
+      "graphDescription": "Segi tiga cerun interaktif. Seret hujung untuk mengubah kenaikan dan larian; peratusan cerun dikemas kini bersamanya.",
+      "graphOriginLabel": "O (0, 0)",
+      "graphEmptyText": "Masukkan nilai untuk melukis segi tiga cerun."
+    },
+    "templates": {
+      "errorRunZero": "Cerun tidak tertakrif kerana perubahan mengufuk adalah sifar.",
+      "errorDenominatorZero": "Penyebut pecahan tidak boleh sifar.",
+      "errorEmpty": "Semak input di atas — peratusan cerun belum dapat dikira.",
+      "graphDescEmpty": "Tiada segi tiga dipaparkan lagi. Masukkan nilai yang sah untuk melukis segi tiga cerun.",
+      "primarySubDecimal": "Cerun perpuluhan: {slope} ({decimal})",
+      "primarySubPercentToDecimal": "Cerun perpuluhan: {slope}",
+      "noteNegative": "Peratusan cerun negatif — garis jatuh dari kiri ke kanan.",
+      "noteZero": "Peratusan cerun sifar — garis mengufuk.",
+      "notePositive": "Peratusan cerun positif — garis naik dari kiri ke kanan.",
+      "graphDescRiseRun": "Segi tiga cerun dengan kenaikan {rise} dan larian {run}. Peratusan cerun ialah {percent}.",
+      "graphDescSlope": "Segi tiga cerun untuk cerun {slope}, dilukis dengan larian 1 dan kenaikan {slope}. Peratusan cerun ialah {percent}.",
+      "graphRunLabel": "Larian: {run}",
+      "graphRiseLabel": "Kenaikan: {rise}",
+      "graphEndpointAriaDraggable": "Hujung segi tiga pada larian {run}, kenaikan {rise}. Gunakan kekunci anak panah untuk mengalihkannya.",
+      "graphEndpointAriaStatic": "Hujung segi tiga pada larian {run}, kenaikan {rise}",
+      "graphEndpointValueText": "larian {run}, kenaikan {rise}",
+      "statusResult": "Peratusan cerun ialah {percent}.",
+      "statusReset": "Kalkulator ditetapkan semula. Masukkan nilai untuk mengira peratusan cerun.",
+      "copyTitle": "Kalkulator Peratusan Cerun — CalculatorSlope",
+      "copyPercent": "Peratusan cerun: {percent}",
+      "copySlope": "Cerun: {slope} (tepat), perpuluhan {decimal}",
+      "copyRiseRun": "Kenaikan: {rise}, Larian: {run}",
+      "copyRiseRunEmpty": "Kenaikan/Larian: —",
+      "copySuccess": "Disalin ke papan klip.",
+      "copyFailed": "Salinan gagal — pilih keputusan secara manual.",
+      "stepRiseRun1Title": "Langkah 1: Kenal pasti kenaikan dan larian",
+      "stepRiseRun1Detail": "Kenaikannya ialah {rise} dan lariannya ialah {run}. Kedua-duanya mesti menggunakan unit panjang yang sama.",
+      "stepRiseRun1Result": "Kenaikan = {rise}, Larian = {run}",
+      "stepRiseRun2Title": "Langkah 2: Tulis formula peratusan cerun",
+      "stepRiseRun2Formula": "Cerun % = (Kenaikan / Larian) × 100",
+      "stepRiseRun2Detail": "Peratusan cerun ialah cerun (kenaikan dibahagikan dengan larian) didarabkan dengan 100.",
+      "stepRiseRun3Title": "Langkah 3: Gantikan nilai",
+      "stepRiseRun3Substitution": "Cerun % = ({rise} / {run}) × 100",
+      "stepRiseRun3Detail": "Gantikan Kenaikan dengan {rise} dan Larian dengan {run}.",
+      "stepRiseRun4Title": "Langkah 4: Bahagikan kenaikan dengan larian",
+      "stepRiseRun4Detail": "Cerun ialah {rise} / {run} = {slope}.",
+      "stepRiseRun4Result": "Cerun = {slope}",
+      "stepRiseRun5Title": "Langkah 5: Darabkan dengan 100 dan nyatakan keputusan",
+      "stepRiseRun5Detail": "{slope} × 100 = {percent}, jadi peratusan cerun ialah {percentDisplay}.",
+      "stepRiseRun5Result": "Cerun % = {percentDisplay}",
+      "stepSlope1Title": "Langkah 1: Kenal pasti cerun",
+      "stepSlope1Detail": "Cerun ialah {slope}.",
+      "stepSlope1Result": "Cerun = {slope}",
+      "stepSlope2Title": "Langkah 2: Tulis formula peratusan cerun",
+      "stepSlope2Formula": "Cerun % = m × 100",
+      "stepSlope2Detail": "Peratusan cerun ialah cerun didarabkan dengan 100.",
+      "stepSlope3Title": "Langkah 3: Gantikan dan nyatakan keputusan",
+      "stepSlope3Substitution": "Cerun % = {slope} × 100",
+      "stepSlope3Detail": "{slope} × 100 = {percent}, jadi peratusan cerun ialah {percentDisplay}.",
+      "stepSlope3Result": "Cerun % = {percentDisplay}",
+      "stepPercent1Title": "Langkah 1: Kenal pasti peratusan cerun",
+      "stepPercent1Detail": "Peratusan cerun ialah {percentDisplay}.",
+      "stepPercent1Result": "Cerun % = {percentDisplay}",
+      "stepPercent2Title": "Langkah 2: Tulis formula penukaran",
+      "stepPercent2Formula": "Cerun (perpuluhan) = Cerun % / 100",
+      "stepPercent2Detail": "Untuk menukar peratusan kembali kepada cerun perpuluhan, bahagikan dengan 100.",
+      "stepPercent2Result": "Cerun = Cerun % / 100",
+      "stepPercent3Title": "Langkah 3: Gantikan dan nyatakan keputusan",
+      "stepPercent3Substitution": "Cerun = {percent} / 100",
+      "stepPercent3Detail": "{percent} / 100 = {slope}, jadi cerun perpuluhan ialah {slope}.",
+      "stepPercent3Result": "Cerun = {slope}"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-slope-percentage",
+      "h2": "Apakah Peratusan Cerun?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/slope-percentage-calculator-diagram.svg",
+          "alt": "Gambar rajah Kalkulator Peratusan Cerun: 25% — kenaikan 5, larian 20",
+          "caption": "Kalkulator Peratusan Cerun — 25% — kenaikan 5, larian 20",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Peratusan cerun menyatakan cerun garis sebagai peratusan. Ia ialah cerun — kenaikan dibahagikan dengan larian — didarabkan dengan 100. Peratusan cerun 25% bermakna garis naik 25 unit untuk setiap 100 unit ia bergerak secara mengufuk."
+        },
+        {
+          "type": "p",
+          "text": "Peratusan cerun ialah cara ringkas untuk menerangkan kecuraman: 0% adalah rata, 100% naik tepat sebanyak ia bergerak, dan nilai melebihi 100% naik lebih daripada ia bergerak. Peratusan cerun negatif menerangkan garis yang jatuh dari kiri ke kanan. Peratusan cerun bukan sudut dalam darjah — kedua-duanya mengukur kecuraman pada skala yang berbeza."
+        }
+      ]
+    },
+    {
+      "id": "slope-percentage-formula",
+      "h2": "Formula Peratusan Cerun",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{Peratusan Cerun \\%} = \\frac{\\text{Kenaikan}}{\\text{Larian}} \\times 100"
+        },
+        {
+          "type": "p",
+          "text": "Daripada cerun perpuluhan <em>m</em>, formulanya lebih mudah:"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Peratusan Cerun \\%} = m \\times 100"
+        },
+        {
+          "type": "p",
+          "text": "Dan untuk kembali daripada peratusan kepada cerun perpuluhan:"
+        },
+        {
+          "type": "formula",
+          "tex": "m = \\frac{\\text{Peratusan Cerun \\%}}{100}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Simbol",
+            "Maksud"
+          ],
+          "rows": [
+            [
+              "<em>Cerun %</em>",
+              "Peratusan cerun"
+            ],
+            [
+              "<em>Kenaikan</em>",
+              "Perubahan menegak"
+            ],
+            [
+              "<em>Larian</em>",
+              "Perubahan mengufuk (tidak boleh sifar)"
+            ],
+            [
+              "<em>m</em>",
+              "Cerun sebagai perpuluhan (kenaikan / larian)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Kenaikan dan larian mesti menggunakan unit panjang yang sama, kerana peratusan ialah nisbah — unitnya saling membatalkan. Larian tidak boleh sifar: garis menegak tiada peratusan cerun yang terhingga."
+        }
+      ]
+    },
+    {
+      "id": "how-to-calculate",
+      "h2": "Cara Menggunakan Kalkulator Peratusan Cerun",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Daripada Kenaikan dan Larian"
+        },
+        {
+          "type": "p",
+          "text": "Pilih mod Kenaikan &amp; Larian, masukkan kenaikan dan larian, kemudian tekan Kira Peratusan. Kalkulator membahagikan kenaikan dengan larian dan mendarabkannya dengan 100."
+        },
+        {
+          "type": "h3",
+          "text": "Daripada Cerun Perpuluhan"
+        },
+        {
+          "type": "p",
+          "text": "Pilih mod Cerun Perpuluhan dan masukkan cerun, contohnya 0.5 atau −0.4. Kalkulator mendarabkannya dengan 100."
+        },
+        {
+          "type": "h3",
+          "text": "Daripada Cerun Pecahan"
+        },
+        {
+          "type": "p",
+          "text": "Pilih mod Cerun Pecahan dan masukkan pengangka dan penyebut, contohnya 3 per 2. Kalkulator menukar pecahan kepada cerun dan mendarabkannya dengan 100."
+        },
+        {
+          "type": "h3",
+          "text": "Daripada Peratusan kepada Perpuluhan"
+        },
+        {
+          "type": "p",
+          "text": "Pilih mod Peratus kepada Perpuluhan dan masukkan peratusan sebagai nombor, contohnya 25 untuk 25%. Kalkulator membahagikan dengan 100 untuk memberikan cerun perpuluhan."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Contoh Kalkulator Peratusan Cerun",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Setiap contoh di bawah menunjukkan pengiraan penuh. Pilih &ldquo;Cuba Contoh Ini&rdquo; untuk memuatkannya ke dalam kalkulator di atas."
+        },
+        {
+          "type": "example",
+          "title": "Contoh 1 — Kenaikan 5, larian 20",
+          "given": "Diberi: kenaikan = 5 dan larian = 20.",
+          "steps": [
+            "Gantikan ke dalam formula: Cerun % = (5 / 20) × 100.",
+            "Bahagi: 5 / 20 = 1/4 = 0.25.",
+            "Darab dengan 100: 0.25 × 100 = 25."
+          ],
+          "answer": "Jawapan: 25%. Cerun perpuluhan ialah 0.25.",
+          "mode": "rise-run",
+          "values": {
+            "rise": "5",
+            "run": "20"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Contoh 2 — Cerun negatif",
+          "given": "Diberi: cerun = −0.4.",
+          "steps": [
+            "Gantikan ke dalam formula: Cerun % = −0.4 × 100.",
+            "Darab: −0.4 × 100 = −40."
+          ],
+          "answer": "Jawapan: −40%. Garis jatuh dari kiri ke kanan.",
+          "mode": "decimal",
+          "values": {
+            "value": "-0.4"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Contoh 3 — Lebih daripada 100%",
+          "given": "Diberi: cerun = 3/2.",
+          "steps": [
+            "Gantikan ke dalam formula: Cerun % = (3/2) × 100.",
+            "Tukar: 3/2 = 1.5.",
+            "Darab: 1.5 × 100 = 150."
+          ],
+          "answer": "Jawapan: 150%. Kenaikan lebih besar daripada larian, jadi peratusan melebihi 100%.",
+          "mode": "fractional",
+          "values": {
+            "num": "3",
+            "den": "2"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Contoh 4 — Peratusan kembali kepada perpuluhan",
+          "given": "Diberi: peratusan cerun = 25%.",
+          "steps": [
+            "Gantikan ke dalam formula: cerun = 25 / 100.",
+            "Bahagi: 25 / 100 = 1/4 = 0.25."
+          ],
+          "answer": "Jawapan: cerun perpuluhan ialah 0.25.",
+          "mode": "percent-to-decimal",
+          "values": {
+            "percent": "25"
+          }
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Kes Khas dan Batasan",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Kenaikan sifar.** Kenaikan 0 dengan larian bukan sifar memberikan peratusan cerun 0% — garis mengufuk."
+        },
+        {
+          "type": "p",
+          "text": "**Larian sifar.** Larian 0 bermakna garis menegak. Pembahagian dengan sifar tidak tertakrif, jadi tiada peratusan cerun yang terhingga; kalkulator melaporkan perkara ini dan bukannya menunjukkan nombor."
+        },
+        {
+          "type": "p",
+          "text": "**Nilai negatif.** Kenaikan negatif atau larian negatif memberikan peratusan cerun negatif. Tanda memberitahu anda sama ada garis naik atau jatuh dari kiri ke kanan."
+        },
+        {
+          "type": "p",
+          "text": "**Peratusan melebihi 100%.** Peratusan cerun boleh melebihi 100% apabila kenaikan lebih besar daripada larian. Ini normal bagi garis curam dan bukan ralat."
+        },
+        {
+          "type": "p",
+          "text": "**Peratusan bukan sudut.** Peratusan cerun dan sudut dalam darjah ialah ukuran kecuraman yang berbeza. Penukaran antara keduanya memerlukan arktangen, bukan pertukaran langsung peratusan kepada darjah."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Kalkulator Berkaitan",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Kalkulator Cerun",
+              "href": "/",
+              "description": "cari cerun garis daripada dua titik, persamaan, atau kenaikan dan larian, dengan pecahan tepat dan graf."
+            },
+            {
+              "name": "Kalkulator Cerun ke Darjah",
+              "href": "/slope-to-degrees-calculator/",
+              "description": "tukar cerun kepada sudut dalam darjah, atau sudut kepada cerun."
+            },
+            {
+              "name": "Kalkulator Kenaikan per Larian",
+              "href": "/rise-over-run-calculator/",
+              "description": "cari cerun, kenaikan, atau larian daripada kenaikan per larian."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Soalan Lazim",
+    "items": [
+      {
+        "question": "Bagaimanakah anda menukar cerun kepada peratusan?",
+        "answer": "Darabkan cerun dengan 100. Cerun ialah kenaikan dibahagikan dengan larian, jadi peratusan cerun ialah (kenaikan / larian) × 100. Contohnya, kenaikan 5 dan larian 20 memberikan cerun 5 / 20 = 1/4 = 0.25, dan 0.25 × 100 = 25%."
+      },
+      {
+        "question": "Bolehkah peratusan cerun melebihi 100%?",
+        "answer": "Ya. Peratusan cerun melebihi 100% hanya bermakna kenaikan lebih besar daripada larian. Kenaikan 3 dan larian 2 memberikan cerun 3/2 = 1.5, iaitu peratusan cerun 150%."
+      },
+      {
+        "question": "Bolehkah peratusan cerun menjadi negatif?",
+        "answer": "Ya. Cerun negatif memberikan peratusan cerun negatif. Cerun −0.4 ialah peratusan cerun −40%, dan ia menerangkan garis yang jatuh dari kiri ke kanan."
+      },
+      {
+        "question": "Berapakah peratusan cerun apabila kenaikan adalah sifar?",
+        "answer": "Ia adalah 0%, selagi larian bukan sifar. Kenaikan 0 bermakna garis mengufuk, dan 0 dibahagikan dengan sebarang larian bukan sifar ialah 0, jadi peratusan cerun ialah 0%."
+      },
+      {
+        "question": "Apakah yang berlaku apabila larian adalah sifar?",
+        "answer": "Tiada peratusan cerun yang terhingga. Larian sifar bermakna garis menegak, dan pembahagian dengan sifar tidak tertakrif, jadi cerun — dan dengan itu peratusan cerun — tidak tertakrif."
+      },
+      {
+        "question": "Adakah peratusan cerun sama dengan sudut dalam darjah?",
+        "answer": "Tidak. Peratusan cerun dan sudut dalam darjah mengukur kecuraman dengan cara yang berbeza. Cerun 100% ialah sudut 45°, tetapi cerun 50% ialah kira-kira 26.57°, bukan 50°. Gunakan <a href=\"/slope-to-degrees-calculator/\">Kalkulator Cerun ke Darjah</a> untuk menukar antara cerun dan sudut."
+      },
+      {
+        "question": "Bagaimanakah anda menukar peratusan cerun kembali kepada perpuluhan?",
+        "answer": "Bahagikan peratusan dengan 100. Peratusan cerun 25% ialah cerun perpuluhan 25 / 100 = 0.25, dan peratusan cerun 150% ialah cerun perpuluhan 1.5."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Cara Menggunakan Kalkulator Peratusan Cerun",
+    "steps": [
+      {
+        "name": "Daripada Kenaikan dan Larian",
+        "text": "Pilih mod Kenaikan & Larian, masukkan kenaikan dan larian, kemudian tekan Kira Peratusan. Kalkulator membahagikan kenaikan dengan larian dan mendarabkannya dengan 100."
+      },
+      {
+        "name": "Daripada Cerun Perpuluhan",
+        "text": "Pilih mod Cerun Perpuluhan dan masukkan cerun, contohnya 0.5 atau −0.4. Kalkulator mendarabkannya dengan 100."
+      },
+      {
+        "name": "Daripada Cerun Pecahan",
+        "text": "Pilih mod Cerun Pecahan dan masukkan pengangka dan penyebut, contohnya 3 per 2. Kalkulator menukar pecahan kepada cerun dan mendarabkannya dengan 100."
+      },
+      {
+        "name": "Daripada Peratusan kepada Perpuluhan",
+        "text": "Pilih mod Peratus kepada Perpuluhan dan masukkan peratusan sebagai nombor, contohnya 25 untuk 25%. Kalkulator membahagikan dengan 100 untuk memberikan cerun perpuluhan."
+      }
+    ]
+  },
+  "tryIt": "Cuba Contoh Ini",
+  "breadcrumbs": [
+    {
+      "label": "Laman Utama",
+      "href": "/"
+    },
+    {
+      "label": "Kalkulator Peratusan Cerun"
+    }
+  ],
+  "authorNote": "<strong>Pengarang: James Smith</strong><br />\nKandungan matematik di halaman ini mengikut CalculatorSlope\n<a href=\"/editorial-policy/\">piawaian editorial</a>: formula\ndisahkan, contoh dikerjakan daripada kalkulator itu sendiri, dan\nkes-kes khas dinyatakan dengan jelas."
+}

@@ -1,0 +1,321 @@
+{
+  "slug": "average-rate-change-calculator",
+  "title": "Calcolatore del tasso medio di variazione – Passaggi e grafico 2027",
+  "description": "Calcola il tasso medio di variazione di una funzione su un intervallo, o tra due punti, nel 2027. Vedi f(a), f(b), Δx, Δy, la retta secante e i passaggi.",
+  "h1": "Calcolatore del tasso medio di variazione",
+  "lead": "Il **Calcolatore del tasso medio di variazione** trova il tasso di variazione medio di una funzione su un intervallo o tra due punti. Visualizza i valori della funzione su entrambi gli endpoint, le modifiche in x e f(x), la linea secante e il funzionamento completo passo dopo passo.",
+  "calculator": {
+    "ui": {
+      "heading": "Calcolatore del tasso medio di variazione",
+      "modeTabsLabel": "Modalità calcolatrice",
+      "functionTab": "Funzione + Intervallo",
+      "twoPointsTab": "Due punti",
+      "functionLabel": "Funzione f(x)",
+      "functionHint": "Inserisci una funzione di x, ad esempio x^2, 2x + 3, sin(x) o sqrt(x). Supportati: + − × ÷ ^, parentesi, sin, cos, tan, sqrt, abs, log, ln, exp, pi, e.",
+      "aLabel": "a (inizio dell'intervallo)",
+      "bLabel": "b (fine dell'intervallo)",
+      "labelA": "UN",
+      "labelFa": "f(a)",
+      "labelB": "B",
+      "labelFb": "f(b)",
+      "inputFormatHint": "Inserisci un numero, un decimale o una frazione. Gli endpoint devono essere diversi e la funzione deve essere definita su entrambi.",
+      "twoPointsHint": "Immettere i valori x dei due punti finali e i valori della funzione in quei punti. Il tasso medio è la variazione del valore della funzione divisa per la variazione di x.",
+      "firstPointLegend": "Primo punto (a, f(a))",
+      "secondPointLegend": "Secondo punto (b, f(b))",
+      "calculate": "Calcola il tasso medio di variazione",
+      "reset": "Reset",
+      "tryExample": "Prova un esempio",
+      "resultsHeading": "Risultato",
+      "resultEmpty": "Immettere una funzione e un intervallo per calcolare il tasso di variazione medio.",
+      "resultLabel": "Tasso medio di variazione",
+      "primaryNote": "Tasso medio di variazione nell'intervallo: la pendenza della linea secante, non la velocità istantanea.",
+      "copyButton": "Copia risultato",
+      "graphSummary": "Grafico",
+      "zoomIn": "Ingrandisci",
+      "zoomOut": "Rimpicciolisci",
+      "graphReset": "Reimposta il grafico",
+      "detailsSummary": "Risultati dettagliati",
+      "resFunctionLabel": "Funzione",
+      "resFaLabel": "f(a)",
+      "resFbLabel": "f(b)",
+      "resDeltaXLabel": "Variazione in x (Δx)",
+      "resDeltaYLabel": "Variazione di f(x) (Δy)",
+      "resRateLabel": "Tasso medio di variazione",
+      "resRateDecimalLabel": "Tasso medio (decimale)",
+      "stepsHeading": "Soluzione passo dopo passo",
+      "stepsEmpty": "I passaggi di calcolo verranno visualizzati qui dopo aver calcolato il tasso di variazione medio.",
+      "copySuccess": "Copiato negli appunti.",
+      "copyFailed": "Copia non riuscita: seleziona i risultati manualmente.",
+      "copyTitle": "Calcolatore del tasso medio di variazione - CalculatorSlope",
+      "errorEmpty": "Controlla gli input sopra: la tariffa media non può ancora essere calcolata.",
+      "graphDescEmpty": "Nessun grafico è ancora mostrato. Immettere valori validi per disegnare la funzione.",
+      "statusReset": "Reimpostazione della calcolatrice. Immettere i valori per calcolare il tasso di variazione medio.",
+      "graphAriaLabel": "Grafico della funzione interattiva",
+      "graphTitle": "Grafico della funzione",
+      "graphDescription": "Grafico interattivo che mostra la funzione e la linea secante attraverso i due punti finali dell'intervallo. Trascina un punto finale lungo la curva per modificare l'intervallo oppure utilizza i tasti freccia quando viene messo a fuoco un punto.",
+      "graphRateLabel": "Tasso medio = {rate}",
+      "graphEndpointAriaDraggable": "Punto finale {tag} a ({x}, {y}). Usa i tasti freccia per spostarlo lungo la curva.",
+      "graphEndpointAriaStatic": "Punto finale {tag} a ({x}, {y})",
+      "graphEmptyText": "Inserisci una funzione e un intervallo per disegnare il grafico."
+    },
+    "templates": {
+      "errorEndpointsEqual": "Gli estremi dell’intervallo devono essere diversi.",
+      "errorFunctionUndefined": "La funzione non è definita a uno o entrambi gli estremi dell’intervallo.",
+      "errorEndpointA": "Punto finale a: {error}",
+      "errorEndpointB": "Punto finale b: {error}",
+      "stepNumberedTitle": "Passaggio {n}: {title}",
+      "stepTitleIdentifyPoints": "Identificare i due punti",
+      "stepIdentifyPointsDetail": "L'intervallo va da a = {a} a b = {b}, con f(a) = {fa} e f(b) = {fb}. I due punti sono ({a}, {fa}) e ({b}, {fb}).",
+      "stepTitleRateFormula": "Scrivi la formula del tasso di variazione medio",
+      "rateFormula": "Tasso di variazione medio = [f(b) − f(a)] / (b − a)",
+      "stepRateFormulaDetail": "Il tasso medio di variazione è la variazione del valore della funzione divisa per la variazione di x.",
+      "stepTitleSubstitute": "Sostituisci i valori",
+      "stepSubstituteSub": "[f(b) − f(a)] / (b − a) = ({fb} − {fa}) / ({b} − {a}).",
+      "stepSubstituteDetail": "Sostituisci f(a) e f(b) con i valori della funzione agli endpoint.",
+      "stepTitleChanges": "Calcola le modifiche",
+      "stepChangesSub": "Δy = f(b) − f(a) = {deltaY}; Δx = b − a = {deltaX}.",
+      "stepChangesDetail": "Δy è la variazione del valore della funzione; Δx è la lunghezza dell'intervallo.",
+      "stepTitleDivide": "Dividi e indica il risultato",
+      "stepDivideSub": "Tasso medio = Δy / Δx = {deltaY} / {deltaX} = {rate}.",
+      "stepDivideDetail": "Questo è il tasso medio di cambiamento nell'intervallo – la pendenza della linea secante – non il tasso di cambiamento istantaneo in un singolo punto.",
+      "stepDivideResult": "Tasso di variazione medio = {rate}.",
+      "stepTitleIdentifyFunction": "Identificare la funzione e l'intervallo",
+      "stepIdentifyFunctionDetail": "La funzione è f(x) = {fn} e l'intervallo è [{a}, {b}].",
+      "stepTitleEvaluate": "Valutare la funzione agli estremi",
+      "stepEvaluateSub": "f({a}) = {fa}; f({b}) = {fb}.",
+      "stepEvaluateDetail": "Entrambi gli endpoint devono trovarsi all'interno del dominio della funzione; in caso contrario non è possibile calcolare il tasso medio.",
+      "stepSubstituteFunctionDetail": "Sostituisci f(a) e f(b) con i valori trovati nel passaggio 2.",
+      "primaryDecimal": "Approssimazione decimale: {value}",
+      "graphDescFunction": "Grafico di f(x) = {fn} con la retta secante passante per ({ax}, {ay}) e ({bx}, {by}). Il tasso medio di variazione è {rate}.",
+      "graphDescTwoPoints": "Grafico dei punti ({ax}, {ay}) e ({bx}, {by}) con la linea secante tra loro. Il tasso medio di variazione è {rate}.",
+      "resFunction": "f(x) = {fn}",
+      "resFa": "f({a}) = {fa}",
+      "resFb": "f({b}) = {fb}",
+      "statusRate": "Il tasso medio di variazione è {rate}.",
+      "copyFunction": "Funzione: f(x) = {fn}",
+      "copyModeTwoPoints": "Modalità: due punti",
+      "copyInterval": "Intervallo: [{a}, {b}]",
+      "copyValues": "f(a) = {fa}, f(b) = {fb}",
+      "copyDeltas": "Δx = {dx}, Δy = {dy}",
+      "copyRate": "Tasso di variazione medio: {rate}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Diagramma del Calcolatore del tasso medio di variazione: tasso di variazione medio 4 su [1, 3] per f(x) = x²",
+          "caption": "Calcolatore del tasso medio di variazione: tasso di variazione medio 4 su [1, 3] per f(x) = x²",
+          "height": 300,
+          "src": "/images/average-rate-change-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "Il tasso medio di variazione di una funzione in un intervallo indica la velocità con cui cambia il valore della funzione, in media, mentre x si sposta da un'estremità all'altra dell'intervallo. È la variazione del valore della funzione divisa per la variazione di x: la stessa idea della pendenza, applicata a una funzione su un intervallo invece che su una linea retta tra due punti.",
+          "type": "p"
+        },
+        {
+          "text": "Nel grafico, il tasso di variazione medio è la pendenza della linea secante: la linea retta che unisce i due punti (a, f(a)) e (b, f(b)) sulla curva. Un tasso medio positivo significa che la funzione è aumentata nel complesso nell'intervallo; uno negativo significa che è caduto; zero significa che è terminato allo stesso valore da cui è iniziato.",
+          "type": "p"
+        }
+      ],
+      "h2": "Qual è il tasso medio di variazione?",
+      "id": "what-is-average-rate-of-change"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "\\text{Tasso medio di variazione} = \\frac{f(b) - f(a)}{b - a}",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Simbolo",
+            "Senso"
+          ],
+          "rows": [
+            [
+              "<em>f(x)</em>",
+              "La funzione di cui viene misurato il tasso di variazione"
+            ],
+            [
+              "<em>a</em>",
+              "Inizio dell'intervallo (primo valore x)"
+            ],
+            [
+              "<em>b</em>",
+              "Fine dell'intervallo (secondo valore x)"
+            ],
+            [
+              "<em>f(a), f(b)</em>",
+              "Valori delle funzioni agli estremi"
+            ],
+            [
+              "<em>&Delta;y = f(b) &minus; f(a)</em>",
+              "Modifica del valore della funzione"
+            ],
+            [
+              "<em>&Delta;x = b &minus; a</em>",
+              "Lunghezza dell'intervallo (non deve essere zero)"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "Gli estremi devono essere diversi (a &ne; b) e la funzione deve essere definita e finita su entrambi gli estremi. Il risultato è una media sull'intero intervallo: non dice nulla su come si è comportata la funzione nel mezzo.",
+          "type": "p"
+        }
+      ],
+      "h2": "Formula del tasso di variazione medio",
+      "id": "average-rate-of-change-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Da una funzione e da un intervallo",
+          "type": "h3"
+        },
+        {
+          "text": "Scegli la modalità Funzione + Intervallo, inserisci la funzione, ad esempio x^2 o 2x + 3, quindi inserisci gli estremi a e b e premi Calcola il tasso medio di variazione. La calcolatrice valuta f(a) e f(b), li sostituisce nella formula e mostra le variazioni &Delta;x e &Delta;y accanto alla linea secante sul grafico. Trascina uno degli estremi lungo la curva per modificare l’intervallo oppure modifica direttamente gli estremi.",
+          "type": "p"
+        },
+        {
+          "text": "Da due punti",
+          "type": "h3"
+        },
+        {
+          "text": "Scegli la modalità Due punti e inserisci a e f(a) per il primo punto, quindi b e f(b) per il secondo. Il tasso medio è (f(b) &minus; f(a)) / (b &minus; a) — la pendenza tra i due punti. Utilizzare questa modalità quando si conoscono già i valori della funzione e non è necessario immettere la funzione stessa.",
+          "type": "p"
+        }
+      ],
+      "h2": "Come utilizzare il Calcolatore del tasso medio di variazione",
+      "id": "how-to-calculate-average-rate-of-change"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Ciascun esempio riportato di seguito mostra il calcolo completo. Seleziona &ldquo;Tprova questo esempio&rdquo; per caricarlo nella calcolatrice sopra.",
+          "type": "p"
+        },
+        {
+          "html": "<div class=\"example-list\"><article class=\"example-card\"><h3>Esempio 1 — Funzione quadratica</h3><p class=\"example-given\">Dato: f(x) = x&sup2;, nell'intervallo [1, 3].</p><ol><li>Valutare agli endpoint: f(1) = 1&sup2; = 1; f(3) = 3&sup2; = 9.</li><li>Sostituisci nella formula: [f(3) &minus; f(1)] / (3 &minus; 1) = (9 &minus; 1) / (3 &minus; 1).</li><li>Calcolare le variazioni: &Delta;y = 8, &Delta;x = 2.</li><li>Dividi: 8 / 2 = 4.</li></ol><p><span class=\"example-answer\">Risposta: il tasso medio di variazione è 4.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-rate-example=\"quadratic\">Prova questo esempio</button></article><article class=\"example-card\"><h3>Esempio 2 — Funzione lineare, velocità costante</h3><p class=\"example-given\">Dato: f(x) = 2x + 3, nell'intervallo [0, 4].</p><ol><li>Valutare agli endpoint: f(0) = 3; f(4) = 2 &times; 4 + 3 = 11.</li><li>Sostituisci nella formula: [f(4) &minus; f(0)] / (4 &minus; 0) = (11 &minus; 3) / (4 &minus; 0).</li><li>Calcolare le variazioni: &Delta;y = 8, &Delta;x = 4.</li><li>Dividi: 8 / 4 = 2.</li></ol><p><span class=\"example-answer\">Risposta: il tasso medio di variazione è 2. Una funzione lineare ha la stessa velocità media in ogni intervallo.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-rate-example=\"linear\">Prova questo esempio</button></article><article class=\"example-card\"><h3>Esempio 3 — Due punti</h3><p class=\"example-given\">Dati: i punti (0, 3) e (4, 11).</p><ol><li>La modifica nel valore della funzione è &Delta;y = 11 &minus; 3 = 8.</li><li>La variazione di x è &Delta;x = 4 &minus; 0 = 4.</li><li>Dividere: tasso medio = &Delta;y / &Delta;x = 8 / 4 = 2.</li></ol><p><span class=\"example-answer\">Risposta: il tasso medio di variazione è 2.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-rate-example=\"two-points\">Prova questo esempio</button></article></div>",
+          "type": "html"
+        }
+      ],
+      "h2": "Esempi di calcolatore del tasso medio di variazione",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Il tasso medio di variazione viene misurato su un intervallo e il suo grafico è la linea secante che passa attraverso i due punti finali. Il tasso di variazione istantaneo – la derivata – viene misurato in un singolo punto e il suo grafico è la linea tangente in quel punto. I due concordano solo quando la funzione è lineare, o al limite quando l'intervallo si riduce a un punto. Questo calcolatore trova solo la tariffa media; non calcola le derivate.",
+          "type": "p"
+        }
+      ],
+      "h2": "Tasso medio vs tasso istantaneo",
+      "id": "average-vs-instantaneous"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Punti finali uguali.** Quando a = b, l'intervallo ha lunghezza zero e la formula si divide per zero. Gli endpoint devono essere diversi.",
+          "type": "p"
+        },
+        {
+          "text": "**Non definito in un punto finale.** Se f è indefinito o non finito in a o b, ad esempio 1/x in x = 0 o sqrt(x) in x negativo, il tasso medio non può essere calcolato su tale intervallo. Scegli gli endpoint all'interno del dominio della funzione.",
+          "type": "p"
+        },
+        {
+          "text": "**Discontinuità all'interno dell'intervallo.** Il tasso medio è ancora definito quando la funzione è definita su entrambi gli endpoint, anche se salta nel mezzo, ma il singolo numero dice molto poco sul comportamento all'interno dell'intervallo. Il grafico spezza la curva in corrispondenza degli intervalli invece di congiungersi attraverso di essi.",
+          "type": "p"
+        },
+        {
+          "text": "**Arrotondamento.** I valori delle funzioni vengono calcolati in aritmetica in virgola mobile. I risultati che non possono essere scritti esattamente in pochi decimali sono contrassegnati con &asymp; quindi un valore arrotondato non viene mai presentato come esatto.",
+          "type": "p"
+        }
+      ],
+      "h2": "Casi particolari e limitazioni",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "trova la pendenza da due punti, un'equazione, oppure dislivello e distanza, con un grafico interattivo e soluzioni passo passo.",
+              "href": "/",
+              "name": "Calcolatore di pendenza"
+            },
+            {
+              "description": "trova la pendenza da una tabella di valori, controlla se i punti sono collineari e leggi le pendenze dell'intervallo.",
+              "href": "/table-slope-calculator/",
+              "name": "Calcolatore di pendenza da tabella e grafico"
+            },
+            {
+              "description": "trovare ogni forma di retta partendo da due punti.",
+              "href": "/line-equation-calculator/",
+              "name": "Calcolatore dell’equazione di una retta"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Calcolatori correlati",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Domande frequenti",
+    "items": [
+      {
+        "answer": "Il tasso medio di variazione di una funzione f nell'intervallo [a, b] è [f(b) − f(a)] / (b − a): la variazione del valore della funzione divisa per la variazione di x. È la pendenza della retta secante che congiunge i punti (a, f(a)) e (b, f(b)) sul grafico della funzione.",
+        "question": "Qual è il tasso medio di variazione?"
+      },
+      {
+        "answer": "Il tasso medio di variazione descrive un intero intervallo: è la pendenza della linea secante tra i due punti finali. Il tasso di variazione istantaneo (la derivata) descrive un singolo punto: è la pendenza della linea tangente in quel punto. Man mano che l’intervallo si restringe verso un punto, il tasso medio si avvicina al tasso istantaneo, ma non sono la stessa cosa.",
+        "question": "In che modo il tasso di variazione medio è diverso dal tasso di variazione istantaneo?"
+      },
+      {
+        "answer": "Non è possibile calcolare il tasso medio perché f(a) o f(b) non esiste. Ad esempio, f(x) = 1/x non è definito in x = 0 e f(x) = sqrt(x) non è definito per x negativo. Scegli un intervallo i cui estremi siano entrambi all'interno del dominio della funzione.",
+        "question": "Cosa succede quando la funzione non è definita in un punto finale?"
+      },
+      {
+        "answer": "SÌ. Un tasso medio negativo significa che la funzione è diminuita nell'intervallo nel complesso; un tasso medio pari a zero significa f(b) = f(a), quindi la funzione è terminata da dove è iniziata, anche se nel frattempo è andata su e giù.",
+        "question": "Il tasso medio di variazione può essere negativo o pari a zero?"
+      },
+      {
+        "answer": "Per una funzione lineare come f(x) = 2x + 3, il grafico è una linea retta con pendenza 2, quindi la linea secante tra due punti qualsiasi è quella stessa linea. Il tasso medio è 2 su ogni intervallo, che è anche la pendenza della funzione.",
+        "question": "Perché la velocità media di una funzione lineare è sempre la stessa?"
+      },
+      {
+        "answer": "Quando a = b, la formula diventa [f(a) − f(a)] / (a ​​− a) = 0 / 0, che non è definito. I punti finali dell'intervallo devono essere diversi. La calcolatrice segnala questo come un errore invece di mostrare un numero.",
+        "question": "Cosa succede quando i due endpoint sono gli stessi?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Come utilizzare il Calcolatore del tasso medio di variazione",
+    "steps": [
+      {
+        "name": "Da una funzione e da un intervallo",
+        "text": "Scegli la modalità Funzione + Intervallo, inserisci la funzione, ad esempio x^2 o 2x + 3, quindi inserisci gli estremi a e b e premi Calcola il tasso medio di variazione. La calcolatrice valuta f(a) e f(b), li sostituisce nella formula e mostra le variazioni Δx e Δy accanto alla linea secante sul grafico. Trascina uno degli estremi lungo la curva per modificare l’intervallo oppure modifica direttamente gli estremi."
+      },
+      {
+        "name": "Da due punti",
+        "text": "Scegli la modalità Due punti e inserisci a e f(a) per il primo punto, quindi b e f(b) per il secondo. Il tasso medio è (f(b) − f(a)) / (b − a) — la pendenza tra i due punti. Utilizzare questa modalità quando si conoscono già i valori della funzione e non è necessario immettere la funzione stessa."
+      }
+    ]
+  },
+  "tryIt": "Prova questo esempio",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Home"
+    },
+    {
+      "label": "Calcolatore del tasso medio di variazione"
+    }
+  ],
+  "authorNote": "<strong>Autore: James Smith</strong><br />\nI contenuti matematici di questa pagina seguono gli standard editoriali di CalculatorSlope: le formule sono verificate, gli esempi sono ricavati dalla calcolatrice stessa e i casi particolari sono indicati chiaramente."
+}

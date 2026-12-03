@@ -1,0 +1,434 @@
+{
+  "slug": "parallel-perpendicular-line-calculator",
+  "title": "Calculateur de droites parallèles et perpendiculaires – Guide 2027",
+  "description": "Trouvez la droite parallèle ou perpendiculaire à une droite de référence passant par un point donné en 2027. Saisissez une pente, une équation ou deux points — avec étapes et graphique.",
+  "h1": "Calculateur de droites parallèles et perpendiculaires",
+  "lead": "Le **Calculateur de droites parallèles et perpendiculaires** trouve la ligne parallèle ou perpendiculaire à une ligne de référence passant par un point donné. Entrez la ligne de référence sous forme de pente, d'équation ou de deux points.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Calculateur de droites parallèles et perpendiculaires",
+      "modeLabel": "Mode calculatrice",
+      "modeParallel": "Parallèle",
+      "modePerpendicular": "Perpendiculaire",
+      "refLabel": "Entrée de ligne de référence",
+      "refSlopePoint": "Pente et point",
+      "refEquationPoint": "Équation et point",
+      "refTwoPoints": "Deux points",
+      "refSlopeLabel": "Pente de référence",
+      "refVerticalLabel": "Ligne de référence verticale",
+      "inputHint": "Entrez un nombre, un nombre décimal ou une fraction. Cochez plutôt la case lorsque la ligne de référence est verticale.",
+      "refPointLegend": "Point sur la ligne de référence",
+      "refEqLabel": "Équation de référence",
+      "equationHint": "Entrez une équation telle que y = 2x + 1, 2x + 4y = 12 ou x = 4.",
+      "refFirstLegend": "Premier point sur la ligne de référence",
+      "refSecondLegend": "Deuxième point sur la ligne de référence",
+      "twoPointsHint": "Entrez deux points distincts sur la ligne de référence.",
+      "throughLegend": "Point par lequel passe la nouvelle ligne",
+      "calculateButton": "Calculer la ligne",
+      "resetButton": "Réinitialiser",
+      "tryExampleButton": "Essayez un exemple",
+      "resultsHeading": "Résultat",
+      "resultEmptyInitial": "Entrez la ligne de référence et un point pour calculer la nouvelle ligne.",
+      "resultLabel": "Nouvelle ligne",
+      "copyButton": "Copier le résultat",
+      "graphSummary": "Graphique",
+      "detailsSummary": "Résultats détaillés",
+      "detailRefSlope": "Pente de référence",
+      "detailRefEquation": "Équation de référence",
+      "detailNewSlope": "Nouvelle pente",
+      "detailNewEquation": "Nouvelle équation",
+      "detailRelationship": "Relation",
+      "detailIntersection": "Intersection",
+      "stepsHeading": "Solution étape par étape",
+      "stepsEmpty": "Les étapes de calcul apparaîtront ici après avoir calculé la ligne.",
+      "graphAriaLabel": "Graphique interactif de lignes parallèles et perpendiculaires",
+      "graphTitle": "Graphique de lignes parallèles et perpendiculaires",
+      "graphDescription": "Graphique interactif montrant la ligne de référence et la ligne parallèle ou perpendiculaire calculée. Faites glisser le point de passage pour déplacer la nouvelle ligne.",
+      "graphEmptyText": "Entrez des valeurs pour tracer les lignes."
+    },
+    "templates": {
+      "errorDegenerateAll": "Cette équation est satisfaite par chaque point, elle ne détermine donc pas une ligne droite unique.",
+      "errorDegenerateNone": "Cette équation n’a pas de solution, elle ne représente donc pas une ligne droite.",
+      "errorNotUniqueLine": "Cette équation ne représente pas une ligne droite unique.",
+      "errorDistinctPoints": "Entrez deux points distincts pour déterminer une ligne unique.",
+      "errorEmpty": "Vérifiez les entrées ci-dessus - la nouvelle ligne ne peut pas encore être calculée.",
+      "graphDescEmpty": "Aucune ligne n'est encore affichée. Entrez des valeurs valides pour tracer la ligne de référence et la nouvelle ligne.",
+      "graphDescCoincident": "Graphique de la ligne de référence {ref} et de la ligne {mode} {new} à {point}. Les lignes coïncident.",
+      "graphDescIntersection": "Graphique de la ligne de référence {ref} et de la ligne {mode} {new} à {point}. Ils se croisent à {intersection}.",
+      "graphDescParallel": "Graphique de la ligne de référence {ref} et de la ligne {mode} {new} à {point}. Les lignes sont parallèles et ne se croisent jamais.",
+      "graphModeParallel": "parallèle",
+      "graphModePerpendicular": "perpendiculaire",
+      "primarySubVertical": "Nouvelle pente : non définie (ligne verticale)",
+      "primarySub": "Nouvelle pente : {slope} (décimal {decimal})",
+      "primaryNoteCoincident": "Coïncidente : la nouvelle ligne est la même que la ligne de référence.",
+      "primaryNoteParallel": "Lignes parallèles — la même pente et les lignes ne se coupent jamais.",
+      "primaryNotePerp": "Lignes perpendiculaires — elles se rencontrent à angle droit en {point}.",
+      "detailSlopeUndefined": "Indéfini",
+      "relationshipCoincident": "Coïncident",
+      "relationshipParallel": "Parallèle",
+      "relationshipPerp": "Perpendiculaire",
+      "intersectionCoincident": "Infiniment plusieurs (même ligne)",
+      "intersectionNone": "Aucun (les lignes parallèles ne se rencontrent jamais)",
+      "statusResult": "Nouvelle ligne : {equation}.",
+      "statusReset": "Réinitialisation de la calculatrice. Entrez des valeurs pour calculer la ligne parallèle ou perpendiculaire.",
+      "copyTitle": "Calculateur de droites parallèles et perpendiculaires — CalculatorSlope",
+      "copyRef": "Ligne de référence : {equation}",
+      "copyNewSlopeVertical": "Nouvelle pente : non définie (ligne verticale)",
+      "copyNewSlope": "Nouvelle pente : {slope}",
+      "copyNewLine": "Nouvelle ligne : {equation}",
+      "copyThrough": "Point de passage : {point}",
+      "copyRelationshipCoincident": "Relation : Coïncidente",
+      "copyIntersection": "Intersection : {point}",
+      "copyRelationshipParallel": "Relation : Parallèle (pas d'intersection)",
+      "copySuccess": "Copié dans le presse-papiers.",
+      "copyFailed": "Échec de la copie : sélectionnez les résultats manuellement.",
+      "graphRefLabel": "Référence : {equation}",
+      "graphNewLabel": "Nouveau : {equation}",
+      "graphIntersectionLabel": "Intersection {point}",
+      "graphThroughAriaDraggable": "Via le point {point}. Utilisez les touches fléchées pour le déplacer.",
+      "graphThroughAriaStatic": "Point de passage chez {point}",
+      "graphPointLabel": "P {point}",
+      "slopeTextUndefined": "indéfini (vertical)",
+      "stepTitleIdentifyRef": "Étape 1 : identifier la ligne de référence",
+      "stepIdentifyRefDetail": "La droite de référence est {equation}, de pente {slope}.",
+      "stepIdentifyRefResult": "Référence : {equation}",
+      "stepTitleParallelSlope": "Étape 2 : Trouver la pente parallèle",
+      "stepTitlePerpendicularSlope": "Étape 2 : Trouver la pente perpendiculaire",
+      "formulaParallel": "m₂ = m₁",
+      "formulaPerpendicular": "m₂ = −1 / m₁",
+      "stepParallelDetail": "Les lignes parallèles ont la même pente, la nouvelle pente est donc égale à la pente de référence.",
+      "stepPerpVerticalDetail": "La ligne de référence est verticale, donc la ligne perpendiculaire est horizontale de pente 0. L'inverse négatif ne s'applique pas à une pente indéfinie.",
+      "stepPerpZeroDetail": "La ligne de référence est horizontale (pente 0), donc la ligne perpendiculaire est verticale avec une pente indéfinie. L’inverse négatif ne s’applique pas à une pente nulle.",
+      "stepPerpDetail": "Les pentes perpendiculaires sont des réciproques négatives : m₂ = −1 / {slope} = {newSlope} et m₁ × m₂ = −1.",
+      "stepSlopeResult": "Nouvelle pente = {slope}",
+      "stepTitlePointSlope": "Étape 3 : utiliser la forme point-pente passant par le point donné",
+      "formulaPointSlope": "y − y₁ = m₂(x − x₁)",
+      "stepPointSlopeVerticalSub": "La nouvelle ligne est verticale passant par {point}.",
+      "stepPointSlopeSub": "y − {y} = {slope}(x − {x})",
+      "stepPointSlopeDetail": "La nouvelle ligne passe par {point}.",
+      "stepPointSlopeResult": "Nouvelle ligne : {equation}",
+      "stepTitleRelationship": "Étape 4 : énoncer la relation",
+      "stepRelationshipCoincidentDetail": "Le point de passage se trouve sur la ligne de référence et les pentes sont égales, donc la nouvelle ligne coïncide avec la ligne de référence — c'est la même ligne, pas un parallèle distinct.",
+      "stepRelationshipParallelDetail": "Les deux droites ont la même pente mais sont distinctes, elles sont donc parallèles et ne se coupent jamais.",
+      "stepRelationshipPerpDetail": "Les deux droites se rejoignent à angle droit en {point}.",
+      "stepRelationshipCoincidentResult": "Lignes coïncidentes",
+      "stepRelationshipParallelResult": "Lignes parallèles — pas d'intersection",
+      "stepRelationshipPerpResult": "Intersection : {point}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Diagramme du Calculateur de droites parallèles et perpendiculaires : ligne parallèle y = 2x − 2, pente perpendiculaire −1/2",
+          "caption": "Calculateur de droites parallèles et perpendiculaires — ligne parallèle y = 2x − 2, pente perpendiculaire −1/2",
+          "height": 300,
+          "src": "/images/parallel-perpendicular-line-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "**Les droites parallèles** vont dans la même direction et ne se rencontrent jamais. Elles ont la même pente : si une droite a une pente m, chaque droite qui lui est parallèle a aussi une pente m. Des droites parallèles distinctes ont des ordonnées à l’origine différentes ; lorsque les ordonnées à l’origine sont également les mêmes, les droites coïncident : il s’agit de la même droite, pas de deux droites parallèles.",
+          "type": "p"
+        },
+        {
+          "text": "**Les lignes perpendiculaires** se rencontrent à angle droit (90°). Pour les droites avec des pentes finies non nulles, leurs pentes sont des réciproques négatives : si une droite a une pente m, une droite qui lui est perpendiculaire a une pente −1/m, et les deux pentes se multiplient par −1. Les lignes horizontales et verticales sont des cas particuliers : la perpendiculaire à une ligne horizontale est verticale et la perpendiculaire à une ligne verticale est horizontale.",
+          "type": "p"
+        }
+      ],
+      "h2": "Que sont les lignes parallèles et perpendiculaires ?",
+      "id": "what-is-parallel-perpendicular"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Pour une droite parallèle, la pente est inchangée :",
+          "type": "p"
+        },
+        {
+          "tex": "m_2 = m_1",
+          "type": "formula"
+        },
+        {
+          "text": "Pour une droite perpendiculaire, avec une pente de référence finie non nulle :",
+          "type": "p"
+        },
+        {
+          "tex": "m_2 = -\\frac{1}{m_1} \\qquad m_1 m_2 = -1",
+          "type": "formula"
+        },
+        {
+          "text": "Une fois la nouvelle pente m₂ connue, la nouvelle droite passant par le point (x₁, y₁) provient de la forme point-pente :",
+          "type": "p"
+        },
+        {
+          "tex": "y - y_1 = m_2(x - x_1)",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Symbole",
+            "Signification"
+          ],
+          "rows": [
+            [
+              "<em>m₁</em>",
+              "Pente de la ligne de référence"
+            ],
+            [
+              "<em>m₂</em>",
+              "Pente de la nouvelle ligne"
+            ],
+            [
+              "<em>x₁, y₁</em>",
+              "Point par lequel passe la nouvelle ligne"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "L'inverse négatif s'applique uniquement aux pentes finies non nulles. Elle ne s'applique jamais à une pente nulle ou à une pente indéfinie : la perpendiculaire à l'horizontale est verticale, et la perpendiculaire à la verticale est horizontale.",
+          "type": "p"
+        }
+      ],
+      "h2": "Formules de lignes parallèles et perpendiculaires",
+      "id": "parallel-perpendicular-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Choisissez Parallèle ou Perpendiculaire",
+          "type": "h3"
+        },
+        {
+          "text": "Utilisez l'onglet Parallèle pour une ligne avec la même pente, ou l'onglet Perpendiculaire pour une ligne à angle droit par rapport à la ligne de référence.",
+          "type": "p"
+        },
+        {
+          "text": "Décrire la ligne de référence",
+          "type": "h3"
+        },
+        {
+          "text": "Utilisez Pente et Point lorsque vous connaissez la pente de référence et un point sur la ligne ; cochez plutôt la case verticale lorsque la ligne de référence est verticale. Utilisez Equation & Point lorsque vous avez une équation telle que y = 2x + 1. Utilisez Deux points lorsque vous avez deux points sur la ligne de référence.",
+          "type": "p"
+        },
+        {
+          "text": "Entrez le point et calculez",
+          "type": "h3"
+        },
+        {
+          "text": "Entrez le point par lequel passe la nouvelle ligne, puis appuyez sur Calculer la ligne. La calculatrice affiche la nouvelle pente, la nouvelle équation de la droite, la relation et le point d'intersection lorsque les droites se rencontrent. Faites glisser le point sur le graphique pour déplacer la nouvelle ligne.",
+          "type": "p"
+        }
+      ],
+      "h2": "Comment utiliser le Calculateur de droites parallèles et perpendiculaires",
+      "id": "how-to-calculate"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Chaque exemple ci-dessous montre le calcul complet. Sélectionnez &ldquo;Try This Sample&rdquo; pour le charger dans la calculatrice ci-dessus.",
+          "type": "p"
+        },
+        {
+          "type": "example",
+          "title": "Exemple 1 — Ligne parallèle",
+          "given": "Étant donné : ligne de référence y = 2x + 1 et point (3, 4).",
+          "answer": "Réponse : y = 2x − 2. Les lignes sont parallèles et ne se croisent jamais.",
+          "steps": [
+            "La pente de référence est 2, donc la pente parallèle est également 2.",
+            "Remplacez sous la forme point-pente : y − 4 = 2(x − 3).",
+            "Simplifiez : y = 2x − 2."
+          ],
+          "mode": "parallel",
+          "values": {},
+          "attrs": {
+            "ref": "slope-point",
+            "slope": "2",
+            "refx": "0",
+            "refy": "1",
+            "px": "3",
+            "py": "4"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Exemple 2 — Ligne perpendiculaire",
+          "given": "Étant donné : ligne de référence y = 2x + 1 et point (3, 4).",
+          "answer": "Réponse : y = −1/2x + 11/2 (affiché par la calculatrice sous la forme y = −0.5x + 5.5). Les lignes se rencontrent à (9/5, 23/5).",
+          "steps": [
+            "La pente de référence est 2, donc la pente perpendiculaire est −1/2.",
+            "Remplacez sous la forme point-pente : y − 4 = −1/2(x − 3).",
+            "Simplifiez : y = −1/2x + 11/2."
+          ],
+          "mode": "perpendicular",
+          "values": {},
+          "attrs": {
+            "ref": "slope-point",
+            "slope": "2",
+            "refx": "0",
+            "refy": "1",
+            "px": "3",
+            "py": "4"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Exemple 3 — Perpendiculaire à une ligne horizontale",
+          "given": "Étant donné : ligne de référence y = 3 et point (2, 5).",
+          "answer": "Réponse : x = 2. Les droites se rencontrent à angle droit en (2, 3).",
+          "steps": [
+            "La pente de référence est 0, la ligne est donc horizontale.",
+            "La ligne perpendiculaire est verticale passant par x = 2."
+          ],
+          "mode": "perpendicular",
+          "values": {},
+          "attrs": {
+            "ref": "slope-point",
+            "slope": "0",
+            "refx": "0",
+            "refy": "3",
+            "px": "2",
+            "py": "5"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Exemple 4 — Parallèle à une ligne verticale",
+          "given": "Étant donné : ligne de référence x = 4 et point (1, 2).",
+          "answer": "Réponse : x = 1. Les lignes sont parallèles et ne se croisent jamais.",
+          "steps": [
+            "La ligne de référence est verticale, sa pente n'est donc pas définie.",
+            "Une droite parallèle est également verticale, passant par x = 1."
+          ],
+          "mode": "parallel",
+          "values": {},
+          "attrs": {
+            "ref": "slope-point",
+            "vertical": "true",
+            "refx": "4",
+            "refy": "0",
+            "px": "1",
+            "py": "2"
+          }
+        }
+      ],
+      "h2": "Exemples de Calculateur de droites parallèles et perpendiculaires",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Les parallèles distinctes ne se croisent jamais.** Les droites parallèles avec des ordonnées à l’origine différentes restent séparées pour toujours. La calculatrice ne signale aucune intersection pour elles.",
+          "type": "p"
+        },
+        {
+          "text": "**Lignes coïncidentes.** Lorsque le point traversant se trouve sur la ligne de référence et que le mode est Parallèle, la nouvelle ligne est la même ligne que la référence — la calculatrice le dit explicitement au lieu de l'appeler parallèle distincte.",
+          "type": "p"
+        },
+        {
+          "text": "**Lignes horizontales et verticales.** La perpendiculaire à l'horizontale est verticale et la perpendiculaire à la verticale est horizontale. L'inverse négatif n'est jamais appliqué à une pente nulle ou indéfinie.",
+          "type": "p"
+        },
+        {
+          "text": "**Les angles droits nécessitent une mise à l'échelle égale.** Le graphique utilise une mise à l'échelle égale sur les deux axes, de sorte que le marqueur d'angle droit pour les lignes perpendiculaires est un véritable angle droit : un graphique étiré lui donnerait une fausse apparence.",
+          "type": "p"
+        }
+      ],
+      "h2": "Cas particuliers et limitations",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "trouver la pente d’une droite à partir de deux points, d’une équation, ou de la montée et de la course, avec des fractions exactes et un graphique.",
+              "href": "/",
+              "name": "Calculateur de pente"
+            },
+            {
+              "description": "trouver toutes les formes d'une ligne à partir de deux points.",
+              "href": "/line-equation-calculator/",
+              "name": "Calculateur d’équation de droite"
+            },
+            {
+              "description": "écrire une ligne passant par un point connu avec une pente connue.",
+              "href": "/point-slope-form-calculator/",
+              "name": "Calculateur de forme point-pente"
+            },
+            {
+              "description": "écrivez une ligne sous la forme y = mx + b.",
+              "href": "/slope-intercept-form-calculator/",
+              "name": "Calculateur de forme pente-ordonnée à l’origine"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Calculatrices associées",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Questions fréquentes",
+    "items": [
+      {
+        "answer": "Utilisez la même pente. Les lignes parallèles ont des pentes égales, donc si la ligne de référence a une pente m, la ligne parallèle passant par un point (x₁, y₁) est y − y₁ = m(x − x₁). Par exemple, la droite parallèle à y = 2x + 1 passant par (3, 4) est y = 2x − 2.",
+        "question": "Comment trouver une droite parallèle à une droite donnée ?"
+      },
+      {
+        "answer": "Utilisez l’inverse négatif de la pente. Si la ligne de référence a une pente finie non nulle m, la pente perpendiculaire est −1/m. La droite perpendiculaire à y = 2x + 1 passant par (3, 4) a une pente −1/2 et une équation y = −0.5x + 5.5.",
+        "question": "Comment trouver une droite perpendiculaire à une droite donnée ?"
+      },
+      {
+        "answer": "Une ligne verticale. Une ligne horizontale a une pente 0, et l'inverse négatif n'est pas appliqué à une pente nulle — la ligne perpendiculaire est verticale, avec une pente indéfinie. Par exemple, la droite perpendiculaire à y = 3 passant par (2, 5) est x = 2.",
+        "question": "Qu'est-ce qui est perpendiculaire à une ligne horizontale ?"
+      },
+      {
+        "answer": "Une ligne horizontale. Une ligne verticale a une pente indéfinie, donc l'inverse négatif ne lui est pas appliqué — la ligne perpendiculaire est horizontale, de pente 0. Par exemple, la droite perpendiculaire à x = 4 passant par (1, 2) est y = 2.",
+        "question": "Qu'est-ce qui est perpendiculaire à une ligne verticale ?"
+      },
+      {
+        "answer": "Une autre ligne verticale. Une droite parallèle à x = 4 passant par (1, 2) est x = 1 : la coordonnée x reste constante et la pente reste indéfinie.",
+        "question": "Qu'est-ce qui est parallèle à une ligne verticale ?"
+      },
+      {
+        "answer": "Des droites parallèles distinctes ne se coupent jamais — elles ont la même pente mais des ordonnées à l’origine différentes, elles restent donc à la même distance. La seule exception concerne les droites coïncidentes : lorsque la nouvelle droite passe par un point de la droite de référence ayant la même pente, il s’agit de la même droite, pas d’une parallèle distincte.",
+        "question": "Est-ce que des lignes parallèles se coupent parfois ?"
+      },
+      {
+        "answer": "Les lignes perpendiculaires se coupent toujours en exactement un point et se rencontrent à angle droit (90°). La calculatrice affiche le point d'intersection et marque l'angle droit sur le graphique.",
+        "question": "Où se croisent les lignes perpendiculaires ?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Comment utiliser le Calculateur de droites parallèles et perpendiculaires",
+    "steps": [
+      {
+        "name": "Choisissez Parallèle ou Perpendiculaire",
+        "text": "Utilisez l'onglet Parallèle pour une ligne avec la même pente, ou l'onglet Perpendiculaire pour une ligne à angle droit par rapport à la ligne de référence."
+      },
+      {
+        "name": "Décrire la ligne de référence",
+        "text": "Utilisez Pente et Point lorsque vous connaissez la pente de référence et un point sur la ligne ; cochez plutôt la case verticale lorsque la ligne de référence est verticale. Utilisez Equation & Point lorsque vous avez une équation telle que y = 2x + 1. Utilisez Deux points lorsque vous avez deux points sur la ligne de référence."
+      },
+      {
+        "name": "Entrez le point et calculez",
+        "text": "Entrez le point par lequel passe la nouvelle ligne, puis appuyez sur Calculer la ligne. La calculatrice affiche la nouvelle pente, la nouvelle équation de la droite, la relation et le point d'intersection lorsque les droites se rencontrent. Faites glisser le point sur le graphique pour déplacer la nouvelle ligne."
+      }
+    ]
+  },
+  "tryIt": "Essayer cet exemple",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Accueil"
+    },
+    {
+      "label": "Calculateur de droites parallèles et perpendiculaires"
+    }
+  ],
+  "authorNote": "<strong>Auteur : James Smith</strong><br />\nLe contenu mathématique de cette page suit les <a href=\"/editorial-policy/\">normes éditoriales</a> de CalculatorSlope : les formules sont vérifiées, les exemples sont tirés de la calculatrice elle-même et les cas particuliers sont indiqués clairement."
+}

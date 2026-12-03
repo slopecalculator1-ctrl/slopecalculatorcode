@@ -1,0 +1,400 @@
+{
+  "slug": "rise-over-run-calculator",
+  "title": "上昇と水平距離の計算機 – 傾き、上昇、水平距離を求める 2027",
+  "description": "2027年、上昇と水平距離から傾き、上昇、または水平距離を求めます。任意の2つの値を入力して3番目を求めます。正確な分数、ステップ、インタラクティブな三角形付きです。",
+  "h1": "上昇÷水平距離計算機",
+  "lead": "**上昇と水平距離の計算機**は、上昇と水平距離から傾き、上昇、または水平距離を求めます。任意の2つの値を入力して3番目を求めます。",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "上昇と水平距離の計算機",
+      "modeLabel": "計算機モード",
+      "modeFindSlope": "傾きを求める",
+      "modeFindRise": "上昇を求める",
+      "modeFindRun": "水平距離を求める",
+      "riseLabel": "上昇（垂直方向の変化）",
+      "runLabel": "水平距離（水平方向の変化）",
+      "slopeLabel": "傾き",
+      "inputHint": "数値、小数、または分数を入力してください。",
+      "findRiseHint": "傾きと水平距離を入力して上昇を求めてください。",
+      "findRunHint": "上昇と傾きを入力して水平距離を求めてください。",
+      "calculateButton": "計算",
+      "resetButton": "リセット",
+      "tryExampleButton": "例を試す",
+      "resultsHeading": "結果",
+      "resultEmptyInitial": "上昇と水平距離を入力して傾きを求めてください。",
+      "resultLabel": "傾き",
+      "copyButton": "結果をコピー",
+      "graphSummary": "グラフ",
+      "detailsSummary": "詳細な結果",
+      "detailSlopeExact": "傾き（正確な分数）",
+      "detailSlopeDecimal": "傾き（小数）",
+      "detailRise": "上昇",
+      "detailRun": "水平距離",
+      "stepsHeading": "ステップバイステップの解法",
+      "stepsEmpty": "計算ステップは、計算した後にここに表示されます。",
+      "graphTitle": "上昇と水平距離の三角形",
+      "graphDescription": "インタラクティブな直角三角形。端点をドラッグして上昇と水平距離を変更すると、傾きの比率も一緒に更新されます。",
+      "graphOriginLabel": "O (0, 0)"
+    },
+    "templates": {
+      "errorBothZero": "上昇と水平距離の両方がゼロであるため、一意の方向がなく、計算する傾きもありません。",
+      "errorRunZero": "水平方向の変化がゼロであるため、傾きは未定義です。",
+      "errorRunUndetermined": "傾きが0で上昇が0の場合、水平距離は未定です — ゼロでない水平距離はどれも傾き0を与えます。",
+      "errorRunNoValid": "傾きが0の場合、上昇は0でなければなりません。ゼロでない上昇に対する有効な有限の水平距離はありません。",
+      "errorRunRiseZero": "上昇が0で傾きがゼロでない場合、有効な有限の水平距離はありません — 水平距離が0の場合、方向は未定義のままです。",
+      "errorEmpty": "上の入力を確認してください — 計算はまだ完了できません。",
+      "graphDescEmpty": "三角形はまだ表示されていません。有効な値を入力して、上昇と水平距離の三角形を描いてください。",
+      "graphDesc": "上昇{rise}、水平距離{run}の直角三角形。傾きは{slope}です。",
+      "graphDescUndefined": "上昇{rise}、水平距離{run}の直角三角形。傾きは未定義です。",
+      "noteRunZeroRise": "水平距離が0の場合、上昇は0です — しかし、上昇0と水平距離0では一意の方向は決まりません。",
+      "primarySubDecimal": "小数: {decimal}",
+      "primaryNoteNegative": "負の傾き — 直線は左から右へ下降します。",
+      "primaryNoteZero": "傾きゼロ — 直線は水平です。",
+      "primaryNotePositive": "正の傾き — 直線は左から右へ上昇します。",
+      "primarySubSlopeRun": "傾き: {slope} · 水平距離: {run}",
+      "primaryNoteRise": "上昇 = 傾き × 水平距離 = {slope} × {run}。",
+      "primarySubSlopeRise": "傾き: {slope} · 上昇: {rise}",
+      "primaryNoteRun": "水平距離 = 上昇 / 傾き = {rise} / {slope}。",
+      "detailSlopeUndefined": "未定義",
+      "graphHypotenuse": "m = {slope}",
+      "graphHypotenuseUndefined": "未定義の傾き",
+      "statusSlope": "傾きは{slope}です。",
+      "statusRise": "上昇は{rise}です。",
+      "statusRun": "水平距離は{run}です。",
+      "statusReset": "計算機がリセットされました。値を入力して、上昇、水平距離、または傾きを計算してください。",
+      "copyTitle": "上昇と水平距離の計算機 — CalculatorSlope",
+      "copySlope": "傾き: {slope}（正確）、小数{decimal}",
+      "copySlopeUndefined": "傾き: 未定義",
+      "copyRise": "上昇: {rise}",
+      "copyRiseEmpty": "上昇: —",
+      "copyRun": "水平距離: {run}",
+      "copyRunEmpty": "水平距離: —",
+      "copySuccess": "クリップボードにコピーしました。",
+      "copyFailed": "コピーに失敗しました — 結果を手動で選択してください。",
+      "graphRunLabel": "水平距離: {run}",
+      "graphRiseLabel": "上昇: {rise}",
+      "graphEmptyText": "値を入力して傾きの三角形を描いてください。",
+      "graphEndpointAriaDraggable": "三角形の端点は水平距離{run}、上昇{rise}にあります。矢印キーを使って移動してください。",
+      "graphEndpointAriaStatic": "三角形の端点は水平距離{run}、上昇{rise}にあります",
+      "graphEndpointValueText": "水平距離{run}、上昇{rise}",
+      "stepTitleIdentifyRiseRun": "ステップ1: 上昇と水平距離を特定する",
+      "stepIdentifyRiseRunDetail": "上昇は{rise}、水平距離は{run}です。",
+      "stepIdentifyRiseRunResult": "上昇 = {rise}、水平距離 = {run}",
+      "stepTitleSlopeFormula": "ステップ2: 上昇と水平距離の公式を書く",
+      "slopeFormula": "m = 上昇 / 水平距離",
+      "stepSlopeFormulaDetail": "傾きは、垂直方向の変化を水平方向の変化で割ったものです。",
+      "stepTitleSubstituteSlope": "ステップ3: 値を代入する",
+      "stepSubstituteSlopeFormula": "m = {rise} / {run}",
+      "stepSubstituteSlopeDetail": "上昇を{rise}に、水平距離を{run}に置き換えます。",
+      "stepTitleSimplifySlope": "ステップ4: 簡約して結果を述べる",
+      "stepSimplifySlopeDetail": "{rise} / {run}は{slope}に簡約されるため、傾きは{slope}です。",
+      "stepSimplifySlopeResult": "傾き = {slope}",
+      "stepTitleIdentifySlopeRun": "ステップ1: 傾きと水平距離を特定する",
+      "stepIdentifySlopeRunDetail": "傾きは{slope}、水平距離は{run}です。",
+      "stepIdentifySlopeRunResult": "傾き = {slope}、水平距離 = {run}",
+      "stepTitleRiseFormula": "ステップ2: 上昇の公式を書く",
+      "riseFormula": "上昇 = m × 水平距離",
+      "stepRiseFormulaDetail": "上昇と水平距離によれば、m = 上昇 / 水平距離です。そのため、両辺に水平距離を掛けると、上昇 = m × 水平距離になります。",
+      "stepTitleSubstituteRise": "ステップ3: 代入して結果を述べる",
+      "stepSubstituteRiseFormula": "上昇 = {slope} × {run}",
+      "stepSubstituteRiseDetail": "{slope} × {run} = {rise}のため、上昇は{rise}です。",
+      "stepSubstituteRiseResult": "上昇 = {rise}",
+      "stepTitleIdentifyRiseSlope": "ステップ1: 上昇と傾きを特定する",
+      "stepIdentifyRiseSlopeDetail": "上昇は{rise}、傾きは{slope}です。",
+      "stepIdentifyRiseSlopeResult": "上昇 = {rise}、傾き = {slope}",
+      "stepTitleRunFormula": "ステップ2: 水平距離の公式を書く",
+      "runFormula": "水平距離 = 上昇 / m",
+      "stepRunFormulaDetail": "上昇と水平距離によれば、m = 上昇 / 水平距離です。そのため、変形すると水平距離 = 上昇 / mになります。",
+      "stepTitleSubstituteRun": "ステップ3: 代入して結果を述べる",
+      "stepSubstituteRunFormula": "水平距離 = {rise} / {slope}",
+      "stepSubstituteRunDetail": "{rise} / {slope} = {run}のため、水平距離は{run}です。",
+      "stepSubstituteRunResult": "水平距離 = {run}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "上昇と水平距離の計算機の図: 傾き3/4 — 上昇3、水平距離4",
+          "caption": "上昇と水平距離の計算機 — 傾き3/4 — 上昇3、水平距離4",
+          "height": 300,
+          "src": "/images/rise-over-run-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "上昇と水平距離は、直線の傾きを2つの変化の比率として表したものです。**上昇**は垂直方向の変化 — 直線がどれだけ上または下に行くか — で、**水平距離**は水平方向の変化 — どれだけ横に行くか — です。傾きは上昇を水平距離で割ったものです。",
+          "type": "p"
+        },
+        {
+          "text": "同じ比率は逆にも使えます。傾きと水平距離が分かれば、上昇は傾き×水平距離です。上昇と傾きが分かれば、水平距離は上昇÷傾きです。この計算機は3つの方向すべてを解き、有効な答えがない組み合わせは、誤解を招く数値を示す代わりに拒否します。",
+          "type": "p"
+        }
+      ],
+      "h2": "上昇と水平距離とは何ですか？",
+      "id": "what-is-rise-over-run"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "m = \\frac{\\text{上昇}}{\\text{水平距離}}",
+          "type": "formula"
+        },
+        {
+          "text": "上昇または水平距離を求めるために変形すると:",
+          "type": "p"
+        },
+        {
+          "tex": "\\text{上昇} = m \\times \\text{水平距離}",
+          "type": "formula"
+        },
+        {
+          "tex": "\\text{水平距離} = \\frac{\\text{上昇}}{m}",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "記号",
+            "意味"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "直線の傾き"
+            ],
+            [
+              "<em>上昇</em>",
+              "垂直方向の変化"
+            ],
+            [
+              "<em>水平距離</em>",
+              "水平方向の変化（傾きを求める際はゼロにはなりません）"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "傾きを求める際、水平距離はゼロにはなりません。垂直な直線には有限の傾きがありません。上昇と水平距離は同じ単位を使わなければなりません。傾きは比率であり、単位は相殺されるためです。",
+          "type": "p"
+        }
+      ],
+      "h2": "上昇と水平距離の公式",
+      "id": "rise-over-run-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "傾きを求める",
+          "type": "h3"
+        },
+        {
+          "text": "傾きを求めるモードを選択し、上昇と水平距離を入力してから、計算を押します。計算機は上昇を水平距離で割り、分数を簡約します。",
+          "type": "p"
+        },
+        {
+          "text": "上昇を求める",
+          "type": "h3"
+        },
+        {
+          "text": "上昇を求めるモードを選択し、傾きと水平距離を入力します。計算機はそれらを掛けて上昇を与えます。",
+          "type": "p"
+        },
+        {
+          "text": "水平距離を求める",
+          "type": "h3"
+        },
+        {
+          "text": "水平距離を求めるモードを選択し、上昇と傾きを入力します。計算機は上昇を傾きで割って水平距離を与えます — ただし、有効な水平距離が存在する場合に限ります。",
+          "type": "p"
+        }
+      ],
+      "h2": "上昇と水平距離の計算機の使い方",
+      "id": "how-to-calculate"
+    },
+    {
+      "blocks": [
+        {
+          "text": "以下の各例は、完全な計算を示しています。上の計算機に読み込むには&ldquo;この例を試す&rdquo;を選択してください。",
+          "type": "p"
+        },
+        {
+          "type": "example",
+          "title": "例1 — 傾きを求める",
+          "given": "与えられた条件: 上昇 = 6、水平距離 = 8。",
+          "answer": "答え: m = 3/4 = 0.75。",
+          "steps": [
+            "公式に代入する: m = 6 / 8。",
+            "簡約する: 分子と分母を2で割ります。"
+          ],
+          "mode": "find-slope",
+          "values": {
+            "rise": "6",
+            "run": "8"
+          }
+        },
+        {
+          "type": "example",
+          "title": "例2 — 上昇を求める",
+          "given": "与えられた条件: 傾きm = 2、水平距離 = 5。",
+          "answer": "答え: 上昇 = 10。",
+          "steps": [
+            "公式に代入する: 上昇 = 2 × 5。",
+            "掛ける: 2 × 5 = 10。"
+          ],
+          "mode": "find-rise",
+          "values": {},
+          "attrs": {
+            "slope-rise": "2",
+            "run-rise": "5"
+          }
+        },
+        {
+          "type": "example",
+          "title": "例3 — 水平距離を求める",
+          "given": "与えられた条件: 上昇 = 12、傾きm = 3。",
+          "answer": "答え: 水平距離 = 4。",
+          "steps": [
+            "公式に代入する: 水平距離 = 12 / 3。",
+            "割る: 12 / 3 = 4。"
+          ],
+          "mode": "find-run",
+          "values": {},
+          "attrs": {
+            "rise-run": "12",
+            "slope-run": "3"
+          }
+        },
+        {
+          "type": "example",
+          "title": "例4 — 水平距離ゼロには傾きがない",
+          "given": "与えられた条件: 上昇 = 7、水平距離 = 0。",
+          "answer": "答え: 傾きは未定義です。直線は垂直です。",
+          "steps": [
+            "公式に代入する: m = 7 / 0。",
+            "ゼロによる除算は定義されていません。"
+          ],
+          "mode": "find-slope",
+          "values": {
+            "rise": "7",
+            "run": "0"
+          }
+        }
+      ],
+      "h2": "上昇と水平距離の計算機の例",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**水平距離ゼロ。** 水平距離が0の場合、有限の傾きはありません。直線は垂直で、傾きは未定義です。",
+          "type": "p"
+        },
+        {
+          "text": "**上昇と水平距離の両方がゼロ。** 上昇と水平距離の両方が0の場合、一意の方向がなく、計算する傾きもありません。",
+          "type": "p"
+        },
+        {
+          "text": "**傾きゼロで水平距離を求める。** 傾きが0で上昇が0の場合、水平距離は未定です — ゼロでない水平距離はどれも傾き0を与えます。傾きが0で上昇がゼロでない場合、有効な有限の水平距離はありません。",
+          "type": "p"
+        },
+        {
+          "text": "**上昇ゼロで水平距離を求める。** 上昇が0で傾きがゼロでない場合、有効な有限の水平距離はありません。水平距離が0の場合、方向は未定義のままで、他の水平距離では傾きが0になり、入力した傾きにはなりません。",
+          "type": "p"
+        },
+        {
+          "text": "**負の値。** 負の上昇または負の水平距離は、負の傾きを与えます。三角形は符号付きの方向を描くため、下がる直線は下向きの辺を示します。",
+          "type": "p"
+        }
+      ],
+      "h2": "特殊なケースと制限",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "2点、方程式、または上昇と水平距離から直線の傾きを求めます。正確な分数とグラフ付きです。",
+              "href": "/",
+              "name": "傾き計算機"
+            },
+            {
+              "description": "傾きをパーセントに変換するか、パーセントを小数の傾きに戻します。",
+              "href": "/slope-percentage-calculator/",
+              "name": "傾きパーセント計算機"
+            },
+            {
+              "description": "傾きを度単位の角度に変換するか、角度を傾きに変換します。",
+              "href": "/slope-to-degrees-calculator/",
+              "name": "傾き角度計算機"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "関連する計算機",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "よくある質問",
+    "items": [
+      {
+        "answer": "上昇と水平距離は、直線の傾きを比率として書いたものです。垂直方向の変化（上昇）を水平方向の変化（水平距離）で割ったものです。上昇6と水平距離8は、傾き6 / 8 = 3/4を与えます。",
+        "question": "上昇と水平距離とは何ですか？"
+      },
+      {
+        "answer": "上昇を水平距離で割ります。m = 上昇 / 水平距離。例えば、上昇6と水平距離8はm = 6 / 8 = 3/4 = 0.75を与えます。",
+        "question": "上昇と水平距離から傾きをどう求めますか？"
+      },
+      {
+        "answer": "傾きに水平距離を掛けます。上昇 = m × 水平距離。例えば、傾き2と水平距離5は、上昇2 × 5 = 10を与えます。",
+        "question": "傾きと水平距離が分かっている場合、上昇をどう求めますか？"
+      },
+      {
+        "answer": "上昇を傾きで割ります。水平距離 = 上昇 / m。例えば、上昇12と傾き3は、水平距離12 / 3 = 4を与えます。",
+        "question": "上昇と傾きが分かっている場合、水平距離をどう求めますか？"
+      },
+      {
+        "answer": "有限の傾きはありません。水平距離がゼロの場合、直線は垂直であり、ゼロによる除算は定義されていないため、傾きは未定義です。",
+        "question": "水平距離がゼロの場合、どうなりますか？"
+      },
+      {
+        "answer": "場合によります。傾きが0で上昇が0の場合、水平距離は未定です — ゼロでない水平距離はどれも傾き0を与えます。傾きが0で上昇がゼロでない場合、有効な有限の水平距離はまったくありません。",
+        "question": "傾きがゼロの場合、水平距離を求めることはできますか？"
+      },
+      {
+        "answer": "負の上昇は、xが増加するにつれて直線が下がることを意味します。負の水平距離は、水平方向の変化が反対方向に測られることを意味します。どちらか一方が傾きを負にし、このページの三角形は符号付きの方向を描きます。",
+        "question": "負の上昇または水平距離はどういう意味ですか？"
+      }
+    ]
+  },
+  "howto": {
+    "name": "上昇と水平距離の計算機の使い方",
+    "steps": [
+      {
+        "name": "傾きを求める",
+        "text": "傾きを求めるモードを選択し、上昇と水平距離を入力してから、計算を押します。計算機は上昇を水平距離で割り、分数を簡約します。"
+      },
+      {
+        "name": "上昇を求める",
+        "text": "上昇を求めるモードを選択し、傾きと水平距離を入力します。計算機はそれらを掛けて上昇を与えます。"
+      },
+      {
+        "name": "水平距離を求める",
+        "text": "水平距離を求めるモードを選択し、上昇と傾きを入力します。計算機は上昇を傾きで割って水平距離を与えます — ただし、有効な水平距離が存在する場合に限ります。"
+      }
+    ]
+  },
+  "tryIt": "この例を試す",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "ホーム"
+    },
+    {
+      "label": "上昇÷水平距離計算機"
+    }
+  ],
+  "authorNote": "<strong>著者: James Smith</strong><br />\nこのページの数学コンテンツは、CalculatorSlopeの\n<a href=\"/editorial-policy/\">編集基準</a>に従っています。公式は\n検証され、例は計算機自体から作成され、\n特殊なケースは明確に述べられています。"
+}

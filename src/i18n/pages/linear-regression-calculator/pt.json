@@ -1,0 +1,375 @@
+{
+  "slug": "linear-regression-calculator",
+  "title": "Calculadora de regressão linear – Reta de melhor ajuste e R² 2027",
+  "description": "Calcule a reta de melhor ajuste por mínimos quadrados através dos seus pontos de dados em 2027. Obtenha a inclinação, o intercepto, R², a correlação, o erro padrão, os resíduos e o gráfico.",
+  "h1": "Calculadora de regressão linear",
+  "lead": "A **Calculadora de regressão linear** encontra a linha de melhor ajuste de mínimos quadrados por meio de um conjunto de pontos de dados. Insira seus pontos na tabela para obter a inclinação, a interceptação, R², a correlação, o erro padrão e um gráfico de dispersão interativo com os resíduos mostrados.",
+  "introBlocks": [
+    {
+      "type": "lead",
+      "text": "Uma linha de regressão é o **melhor ajuste**, não uma linha exata que passa por dois pontos. Quando seus pontos não estão todos em uma linha reta, nenhuma linha passa por todos os pontos - a linha de regressão é a linha que mais se aproxima de todos eles de uma vez."
+    }
+  ],
+  "calculator": {
+    "ui": {
+      "graphBestFitLabel": "Linha de melhor ajuste",
+      "graphEmptyText": "Insira pelo menos dois pontos para desenhar o gráfico de dispersão.",
+      "calculatorHeading": "Calculadora de regressão linear",
+      "tableHint": "Insira pares de coordenadas na tabela. A calculadora ajusta a linha de melhor ajuste de mínimos quadrados em todos eles.",
+      "tablePointHeader": "Apontar",
+      "tableXHeader": "X",
+      "tableYHeader": "S",
+      "tableRemoveHeader": "Remover linha",
+      "addRowButton": "Adicionar linha",
+      "inputHint": "Insira um número, decimal ou fração. São necessários pelo menos dois pontos e os valores de x não podem ser todos iguais.",
+      "calculateButton": "Calcular regressão",
+      "resetButton": "Redefinir",
+      "tryExampleButton": "Testar um exemplo",
+      "resultsHeading": "Resultado",
+      "resultEmptyInitial": "Insira pelo menos dois pontos para calcular a linha de regressão.",
+      "copyButton": "Copiar resultado",
+      "graphSummary": "Gráfico",
+      "detailsSummary": "Resultados detalhados",
+      "detailSlope": "Inclinação (exata)",
+      "detailIntercept": "Interceptação Y (exata)",
+      "detailEquation": "Equação de regressão",
+      "detailRSquared": "R²",
+      "detailCorrelation": "Correlação (r)",
+      "detailStdError": "Erro padrão",
+      "detailPointsUsed": "Pontos usados",
+      "residualsHeading": "Valores previstos e resíduos",
+      "residualsPredictedHeader": "Previsto ŷ",
+      "residualsResidualHeader": "Residual (y − ŷ)",
+      "stepsHeading": "Solução passo a passo",
+      "stepsEmpty": "As etapas de cálculo aparecerão aqui após você calcular a linha de regressão."
+    },
+    "templates": {
+      "theRegressionCannotBeCalculated": "A regressão não pode ser calculada.",
+      "step1CountThePoints": "Etapa 1: conte os pontos e some as somas",
+      "thereArePointsTheSums": "Existem pontos {p0}. As somas necessárias para mínimos quadrados são Σx = {p1}, Σy = {p2}, Σxy = {p3} e Σx² = {p4}.",
+      "nΣxΣyΣxyΣx²": "N = {p0}, Σx = {p1}, Σy = {p2}, Σxy = {p3}, Σx² = {p4}",
+      "step2WriteTheLeast": "Etapa 2: Escreva a fórmula da inclinação dos mínimos quadrados",
+      "mNΣxyΣxΣyNΣx²Σx": "m = (NΣxy − ΣxΣy) / (NΣx² − (Σx)²)",
+      "theLeastSquaresSlopeIs": "A inclinação dos mínimos quadrados é o valor que torna a soma das distâncias verticais quadradas dos pontos até a linha a menor possível.",
+      "step3SubstituteTheSums": "Etapa 3: Substitua as somas",
+      "m²": "m = ({p0} × {p1} − {p2} × {p3}) / ({p4} × {p5} − ({p6})²)",
+      "replaceNΣxΣyΣxy": "Substitua N, Σx, Σy, Σxy e Σx² por seus valores.",
+      "m": "m = {p0}",
+      "step4FindTheIntercept": "Etapa 4: Encontre a interceptação através do ponto médio",
+      "bȲMX": "b = ȳ − m·x̄",
+      "b": "b = {p0} − {p1} × {p2}",
+      "theBestFitLineAlways": "A reta de melhor ajuste sempre passa pelo ponto médio (x̄, ȳ) = ({p0}, {p1}).",
+      "b2": "b = {p0}",
+      "step5WriteTheRegression": "Etapa 5: Escreva a equação de regressão",
+      "substituteTheSlopeAndIntercept": "Substitua a inclinação e intercepte em y = mx + b.",
+      "step6MeasureTheFit": "Etapa 6: Meça o ajuste com R²",
+      "r²1SSresSStot": "R² = 1 − SSres / SStot",
+      "allYValuesAreEqual": "Todos os valores de y são iguais, portanto não há variação em y para a linha explicar. R² é indefinido aqui, não 0 ou 1.",
+      "r²MeansAboutOfThe": "R² = {p0} significa que cerca de {p1}% da variação em y é explicada pela linha. A variação restante está nos resíduos.",
+      "r²IsUndefinedAllY": "R² é indefinido (todos os valores de y são iguais).",
+      "r²": "R² = {p0}",
+      "scatterPlotWithBestFit": "Gráfico de dispersão com linha de melhor ajuste",
+      "scatterPlotOfTheData": "Gráfico de dispersão dos pontos de dados com a linha de melhor ajuste de mínimos quadrados e segmentos residuais tracejados. Arraste um ponto para alterá-lo ou use as teclas de seta quando um ponto estiver em foco.",
+      "row": "Linha {p0}: {p1}",
+      "checkTheInputsAboveThe": "Verifique as entradas acima — a regressão ainda não pode ser calculada.",
+      "noScatterPlotIsShown": "Nenhum gráfico de dispersão é mostrado ainda. Insira valores válidos para desenhar os pontos.",
+      "r²IsUndefinedHereAll": "R² é indefinido aqui (todos os valores de y são iguais).",
+      "r²AboutOfTheVariation": "R² = {p0} — cerca de {p1}% da variação em y é explicada pela reta.",
+      "strongLinearFitThePoints": "Ajuste linear forte — os pontos ficam próximos à linha de melhor ajuste.",
+      "moderateLinearFitThePoints": "Ajuste linear moderado — os pontos seguem uma linha, com dispersão perceptível.",
+      "weakLinearFitAStraight": "Ajuste linear fraco – uma linha reta explica apenas parte da variação.",
+      "theBestFitLineIs": "A linha de melhor ajuste é horizontal porque todos os valores de y são iguais.",
+      "undefined": "Indefinida",
+      "undefinedNeedsMoreThan2": "Indefinido (precisa de mais do que pontos 2)",
+      "p": "P{p0} {p1}",
+      "scatterPlotOfPointsWith": "Gráfico de dispersão de pontos {p0} com a linha de melhor ajuste {p1}. ",
+      "r²IsUndefinedBecauseAll": "R² é indefinido porque todos os valores de y são iguais.",
+      "r²2": "R² = {p0}.",
+      "dashedRedSegmentsShowEach": " Segmentos tracejados em vermelho mostram o resíduo de cada ponto, a distância vertical do ponto à linha.",
+      "bestFitLineSlopeIntercept": "Linha de melhor ajuste: inclinação {p0}, interceptação {p1}",
+      "r²IsUndefined": ". R² é indefinido.",
+      "r²3": ", R² {p0}.",
+      "p2": "P{p0}",
+      "pointXValue": "Valor do ponto {p0} X",
+      "pointYValue": "Valor do ponto {p0} Y",
+      "remove": "Remover",
+      "removePoint": "Remover ponto {p0}",
+      "enterAtLeastTwoPoints": "Insira pelo menos dois pontos para calcular a linha de regressão.",
+      "calculatorResetEnterValuesTo": "Reinicialização da calculadora. Insira valores para calcular a linha de regressão.",
+      "linearRegressionCalculatorCalculatorSlope": "Calculadora de regressão linear - CalculatorSlope",
+      "points": "Pontos: {p0}",
+      "bestFitLine": "Linha de melhor ajuste: {p0}",
+      "slope": "Inclinação: {p0}",
+      "intercept": "Interceptação: {p0}",
+      "r²UndefinedAllYValues": "R²: indefinido (todos os valores de y são iguais)",
+      "r²4": "R²: {p0}",
+      "correlationRUndefined": "Correlação r: indefinido",
+      "correlationR": "Correlação r: {p0}",
+      "standardErrorUndefined": "Erro padrão: indefinido",
+      "standardError": "Erro padrão: {p0}",
+      "copiedToClipboard": "Copiado para a área de transferência.",
+      "copyFailedSelectTheResults": "Falha ao copiar — selecione os resultados manualmente.",
+      "graphPointAriaDraggable": "Aponte {n} para ({x}, {y}). Use as setas para movê-lo.",
+      "graphPointAriaStatic": "Aponte {n} em ({x}, {y})",
+      "graphPointValueText": "({x}, {y})",
+      "graphPointLabel": "P{n} ({x}, {y})"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-linear-regression",
+      "h2": "O que é regressão linear?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/linear-regression-calculator-diagram.svg",
+          "alt": "Diagrama da calculadora de regressão linear: y = 2x + 1, R² = 1 - pontos em uma linha reta",
+          "caption": "Calculadora de regressão linear — y = 2x + 1, R² = 1 — aponta em uma linha reta",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "A regressão linear ajusta uma linha reta, y = mx + b, a um conjunto de pontos de dados (x, y). A reta é escolhida pelo método dos mínimos quadrados: minimiza a soma das distâncias verticais quadradas — os resíduos — entre os pontos e a reta. O resultado é a única linha reta que melhor resume como y muda com x em todo o conjunto de dados."
+        },
+        {
+          "type": "p",
+          "text": "A inclinação m informa quanto y muda para cada elevação de uma unidade em x. A interceptação b é o valor y onde a linha cruza o eixo y. R², o coeficiente de determinação, informa quanto da variação em y a linha explica: R² = 1 é um ajuste perfeito e valores mais baixos significam mais dispersão ao redor da linha."
+        },
+        {
+          "type": "p",
+          "text": "A regressão linear é usada sempre que uma relação linear é um resumo útil: análise de tendências, calibração de instrumentos e previsão simples. Descreve o padrão nos dados; isso não prova por si só que x causa y."
+        }
+      ]
+    },
+    {
+      "id": "linear-regression-formula",
+      "h2": "Fórmula de regressão linear",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A inclinação e a interceptação dos mínimos quadrados são calculadas a partir de quatro somas dos dados:"
+        },
+        {
+          "type": "formula",
+          "tex": "m = \\frac{N\\sum xy - \\sum x \\sum y}{N\\sum x^2 - (\\sum x)^2}"
+        },
+        {
+          "type": "formula",
+          "tex": "b = \\bar{y} - m\\bar{x}"
+        },
+        {
+          "type": "formula",
+          "tex": "R^2 = 1 - \\frac{SS_{res}}{SS_{tot}}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Símbolo",
+            "Significado"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Inclinação de regressão (inclinação de melhor ajuste)"
+            ],
+            [
+              "<em>b</em>",
+              "Interceptação Y da linha de melhor ajuste"
+            ],
+            [
+              "<em>N</em>",
+              "Número de pontos de dados"
+            ],
+            [
+              "<em>&Sigma;x, &Sigma;y, &Sigma;xy, &Sigma;x&sup2;</em>",
+              "Somas de todos os pontos"
+            ],
+            [
+              "<em>x&#772;, &#375;</em>",
+              "Média dos valores de x e média dos valores de y"
+            ],
+            [
+              "<em>SS<sub>res</sub></em>",
+              "Soma dos resíduos quadrados (y real menos y previsto)"
+            ],
+            [
+              "<em>SS<sub>tot</sub></em>",
+              "Soma das diferenças quadradas da média de y"
+            ],
+            [
+              "<em>R&sup2;</em>",
+              "Coeficiente de determinação, de 0 a 1 (indefinido quando todos os valores de y são iguais)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A linha de melhor ajuste sempre passa pelo ponto médio (x&#772;, &#375;). O coeficiente de correlação r é a raiz quadrada com sinal de R²: tem o mesmo sinal da inclinação e varia de −1 a +1."
+        }
+      ]
+    },
+    {
+      "id": "how-to-calculate",
+      "h2": "Como usar a calculadora de regressão linear",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Insira os pontos de dados"
+        },
+        {
+          "type": "p",
+          "text": "Adicione uma linha para cada ponto e insira seus valores xey. Você precisa de pelo menos dois pontos e os valores de x não podem ser todos iguais. Use Adicionar linha para mais pontos e Remover para eliminar uma linha."
+        },
+        {
+          "type": "h3",
+          "text": "Leia a linha mais adequada"
+        },
+        {
+          "type": "p",
+          "text": "Pressione Calcular regressão. A calculadora mostra a inclinação e a interceptação como frações exatas sempre que possível, a equação de regressão, R², a correlação e o erro padrão da estimativa."
+        },
+        {
+          "type": "h3",
+          "text": "Verifique o gráfico de dispersão e os resíduos"
+        },
+        {
+          "type": "p",
+          "text": "O gráfico de dispersão desenha os pontos, a linha de melhor ajuste e um segmento vermelho tracejado para cada resíduo – a distância vertical de um ponto até a linha. Arraste um ponto no gráfico para ver como a linha e R² respondem. A tabela de resíduos lista o valor previsto e o resíduo para cada ponto."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Exemplos de calculadora de regressão linear",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cada exemplo abaixo mostra o cálculo completo. Selecione &ldquo;Tente este exemplo&rdquo; para carregá-lo na calculadora acima."
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"example-list\">\n<article class=\"example-card\">\n<h3>Exemplo 1 — Pontos em linha reta</h3>\n<p class=\"example-given\">\nDado: (1, 3), (3, 7), (5, 11).\n</p>\n<ol>\n<li>\nAs somas são N = 3, &Sigma;x = 9, &Sigma;y = 21,\n&Sigma;xy = 79, &Sigma;x&sup2; = 35.\n</li>\n<li>\nSubstitua na fórmula de inclinação: m = (3 × 79 − 9 ×\n21) / (3 × 35 − 9&sup2;) = 48 / 24 = 2.\n</li>\n<li>\nA interceptação é b = 7 − 2 × 3 = 1. Cada ponto mente\nexatamente na linha, então R² = 1.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nResposta: y = 2x + 1, inclinação 2, interceptação 1, R² = 1. O\na linha de regressão é a linha exata que passa pelos pontos.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-regression\ndata-points=\"1,3;3,7;5,11\"\n>\nExperimente este exemplo\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Exemplo 2 — pontos dispersos</h3>\n<p class=\"example-given\">\nDado: (1, 2), (2, 4), (3, 5), (4, 4), (5, 5).\n</p>\n<ol>\n<li>\nAs somas são N = 5, &Sigma;x = 15, &Sigma;y = 20,\n&Sigma;xy = 66, &Sigma;x&sup2; = 55.\n</li>\n<li>\nSubstitua na fórmula de inclinação: m = (5 × 66 − 15 ×\n20) / (5 × 55 − 15&sup2;) = 30 / 50 = 3/5.\n</li>\n<li>\nA interceptação é b = 4 − (3/5) × 3 = 11/5 = 2.2, então\na linha é y = (3/5)x + 11/5.\n</li>\n<li>\nOs resíduos são −4/5, 3/5, 1, −3/5, −1/5, dando\nR² = 3/5 = 0.6.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nResposta: y = (3/5)x + 11/5, inclinação 0.6, interceptação 2.2,\nR² = 0.6, r ≈ 0.7746. Nenhuma linha passa\ntodos os cinco pontos — este é o melhor ajuste.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-regression\ndata-points=\"1,2;2,4;3,5;4,4;5,5\"\n>\nExperimente este exemplo\n</button>\n</article>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Casos especiais e limitações",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Dois pontos.** Com exatamente dois pontos, a linha de regressão é a linha exata que passa por eles e R² = 1. O erro padrão é indefinido com dois pontos, porque não restam graus de liberdade após o ajuste de uma linha."
+        },
+        {
+          "type": "p",
+          "text": "**Todos y iguais.** A linha de melhor ajuste é horizontal com uma inclinação de 0. R² é indefinido, não 0 ou 1, porque não há variação em y para explicar."
+        },
+        {
+          "type": "p",
+          "text": "**Todos x iguais.** Os pontos estão em uma linha vertical. Não existe nenhuma linha única de mínimos quadrados, e a calculadora diz isso em vez de mostrar uma inclinação."
+        },
+        {
+          "type": "p",
+          "text": "**Dados não lineares.** Uma linha reta é o modelo errado para dados curvos e R² será baixo. A regressão assume que a relação é aproximadamente linear; um R² baixo é um sinal para observar o gráfico de dispersão antes de confiar na linha."
+        },
+        {
+          "type": "p",
+          "text": "**Outliers.** Um único ponto distante do resto pode puxar a linha em sua direção, porque os mínimos quadrados penalizam fortemente os resíduos grandes. Verifique a tabela de resíduos para pontos com resíduos excepcionalmente grandes."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Calculadoras relacionadas",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Calculadora de inclinação",
+              "href": "/",
+              "description": "encontre a inclinação exata entre dois pontos, a partir de uma equação ou de elevação e percurso."
+            },
+            {
+              "name": "Calculadora de inclinação a partir de tabela e gráfico",
+              "href": "/table-slope-calculator/",
+              "description": "encontre a inclinação em uma tabela de valores, verifique se os pontos são colineares e leia as inclinações do intervalo."
+            },
+            {
+              "name": "Calculadora de inclinação NumPy",
+              "href": "/numpy-slope-calculator/",
+              "description": "os mesmos mínimos quadrados se ajustam a np.polyfit, com código Python executável."
+            },
+            {
+              "name": "Todas as calculadoras de inclinação",
+              "href": "/calculators/",
+              "description": "navegue em todas as ferramentas deste site."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Perguntas frequentes",
+    "items": [
+      {
+        "question": "Qual é a diferença entre inclinação e inclinação de regressão linear?",
+        "answer": "A inclinação de dois pontos fornece a inclinação exata entre dois pontos específicos. A inclinação da regressão fornece a melhor inclinação geral para um conjunto de dados inteiro. Com exatamente dois pontos, ambos os métodos dão o mesmo resultado. Com três ou mais pontos que não estão todos na mesma linha, a regressão encontra a inclinação que minimiza o erro quadrático total em todos os pontos."
+      },
+      {
+        "question": "O que o R² me diz sobre o ajuste?",
+        "answer": "R² é a proporção da variação em y que a linha ajustada explica. R² = 1 significa que cada ponto está exatamente na linha. R² = 0.6 significa que a linha explica sobre 60% da variação. Um R² baixo não significa que a inclinação esteja errada – significa que uma linha reta descreve apenas parcialmente os dados e outras variáveis ​​ou uma relação curva podem estar envolvidas."
+      },
+      {
+        "question": "Qual é a diferença entre r e R²?",
+        "answer": "r (o coeficiente de correlação) varia de −1 a +1 e mostra a direção e a força do relacionamento linear. R² varia de 0 a 1 e mostra apenas a proporção da variação explicada. R² = r². Uma correlação de r = −0.9 (forte negativo) dá R² = 0.81, então R² perde a informação de direção."
+      },
+      {
+        "question": "Por que R² é indefinido quando todos os valores de y são iguais?",
+        "answer": "Quando cada valor de y é igual, não há variação em y para a reta explicar – a soma total dos quadrados é zero e R² exigiria a divisão por zero. A calculadora relata R² como indefinido nesse caso, em vez de inventar um valor de 0 ou 1. A linha de melhor ajuste é horizontal, com inclinação de 0."
+      },
+      {
+        "question": "Posso prever valores futuros com regressão linear?",
+        "answer": "Sim, com cautela. Substitua um valor futuro de x na equação y = mx + b para obter um y previsto. As previsões dentro do intervalo dos seus dados (interpolação) são mais confiáveis ​​do que as previsões fora dele (extrapolação). O erro padrão dá uma ideia de até que ponto as previsões normalmente se afastam dos valores reais."
+      },
+      {
+        "question": "O que acontece quando todos os valores de x são iguais?",
+        "answer": "Os pontos estão em uma linha vertical e não existe uma linha única de mínimos quadrados que os atravessa - a inclinação exigiria a divisão por zero. A calculadora informa que nenhuma linha única se ajusta aos pontos, em vez de mostrar uma inclinação enganosa."
+      },
+      {
+        "question": "Qual é o erro padrão da estimativa?",
+        "answer": "O erro padrão é a distância típica dos pontos de dados da linha de regressão, nas mesmas unidades que y. Um erro padrão de 0.89 significa que as previsões normalmente estão erradas em cerca de unidades y 0.89. É calculado como a raiz quadrada da soma dos resíduos quadrados dividida por (N − 2), portanto, precisa de mais de dois pontos."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Como usar a calculadora de regressão linear",
+    "steps": [
+      {
+        "name": "Insira os pontos de dados",
+        "text": "Adicione uma linha para cada ponto e insira seus valores xey. Você precisa de pelo menos dois pontos e os valores de x não podem ser todos iguais. Use Adicionar linha para mais pontos e Remover para eliminar uma linha."
+      },
+      {
+        "name": "Leia a linha mais adequada",
+        "text": "Pressione Calcular regressão. A calculadora mostra a inclinação e a interceptação como frações exatas sempre que possível, a equação de regressão, R², a correlação e o erro padrão da estimativa."
+      },
+      {
+        "name": "Verifique o gráfico de dispersão e os resíduos",
+        "text": "O gráfico de dispersão desenha os pontos, a linha de melhor ajuste e um segmento vermelho tracejado para cada resíduo – a distância vertical de um ponto até a linha. Arraste um ponto no gráfico para ver como a linha e R² respondem. A tabela de resíduos lista o valor previsto e o resíduo para cada ponto."
+      }
+    ]
+  },
+  "tryIt": "Teste este exemplo",
+  "breadcrumbs": [
+    {
+      "label": "Início",
+      "href": "/"
+    },
+    {
+      "label": "Calculadora de regressão linear"
+    }
+  ],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nO conteúdo matemático desta página segue o CalculatorSlope\n<a href=\"/editorial-policy/\">padrões editoriais</a>: as fórmulas são\nverificados, exemplos são trabalhados na própria calculadora e\ncasos especiais são declarados claramente."
+}

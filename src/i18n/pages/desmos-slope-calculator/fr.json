@@ -1,0 +1,443 @@
+{
+  "slug": "desmos-slope-calculator",
+  "title": "Calculateur de pente Desmos – Points, équations et graphiques 2027",
+  "description": "Trouvez la pente à la façon Desmos en 2027 : à partir de deux points, d’une équation linéaire ou pour des droites parallèles et perpendiculaires. Faites glisser les points sur le graphique interactif.",
+  "h1": "Calculateur de pente Desmos",
+  "lead": "Le **Calculateur de pente Desmos** détermine la pente selon la méthode Desmos (à partir de deux points, à partir d'une équation linéaire ou de lignes parallèles et perpendiculaires) avec un graphique déplaçable qui se met à jour au fur et à mesure que vous travaillez.",
+  "introBlocks": [
+    {
+      "type": "lead",
+      "text": "Cette page n'est **pas affiliée à Desmos** et n'exécute pas la calculatrice graphique Desmos. Il enseigne la même méthode et effectue ici les mêmes calculs, vous pouvez donc vérifier un résultat sans quitter la page."
+    }
+  ],
+  "calculator": {
+    "ui": {
+      "graphTitle": "Graphique de pente",
+      "graphDescription": "Graphique interactif montrant la ligne passant par les deux points. Faites glisser un point pour le modifier ou utilisez les touches fléchées lorsqu'un point est mis au point.",
+      "graphAriaLabel": "Graphique de coordonnées interactif",
+      "graphUndefinedSlopeLabel": "Pente indéfinie",
+      "graphEmptyText": "Entrez deux points pour tracer la ligne.",
+      "graphDualGivenLabel": "Ligne donnée (en pointillés)",
+      "graphDualResultLabel": "Nouvelle ligne (solide)",
+      "graphDualEmptyText": "Entrez une pente et un point pour tracer les lignes.",
+      "calculatorHeading": "Calculateur de pente Desmos",
+      "modeLabel": "Mode calculatrice",
+      "modeTwoPoints": "Deux points",
+      "modeEquation": "Équation",
+      "modeParallelPerp": "Parallèle et perpendiculaire",
+      "graphModeHint": "Astuce : faites glisser les points sur le graphique ou cliquez sur le graphique pour déplacer le point le plus proche. Les coordonnées ci-dessous se mettent à jour automatiquement.",
+      "pointALegend": "Point A",
+      "pointBLegend": "Point B",
+      "inputHint": "Entrez un nombre, un nombre décimal ou une fraction.",
+      "equationLabel": "Équation linéaire",
+      "equationHint": "Entrez une équation telle que y = 2x + 1, y = −1/2x + 3, 2x + 4y = 12 ou x = 4.",
+      "ppHint": "Trouver une ligne parallèle ou perpendiculaire à une ligne donnée qui passe par un point.",
+      "ppEquationLabel": "Ligne donnée",
+      "ppEquationHint": "Entrez une équation linéaire telle que y = 3x + 1 ou x = 4.",
+      "ppLegend": "La nouvelle ligne est",
+      "ppParallelLabel": "Parallèle à la ligne donnée",
+      "ppPerpendicularLabel": "Perpendiculaire à la ligne donnée",
+      "throughXLabel": "Par X",
+      "throughYLabel": "Par Y",
+      "calculateButton": "Calculer la pente",
+      "resetButton": "Réinitialiser",
+      "tryExampleButton": "Essayez un exemple",
+      "resultsHeading": "Résultat",
+      "resultEmptyInitial": "Entrez les coordonnées de deux points pour calculer la pente.",
+      "resultLabel": "Pente",
+      "copyButton": "Copier le résultat",
+      "graphSummary": "Graphique",
+      "detailsSummary": "Résultats détaillés",
+      "stepsHeading": "Solution étape par étape",
+      "stepsEmpty": "Les étapes de calcul apparaîtront ici après avoir calculé la pente."
+    },
+    "templates": {
+      "noUniqueLine": "Pas de ligne unique",
+      "pointA": "Point A",
+      "pointB": "Point B",
+      "slope": "Pente",
+      "lineEquation": "Équation de droite",
+      "step1CompareTheTwo": "Étape 1 : Comparez les deux points",
+      "bothPointsAreTwoIdentical": "Les deux points sont {p0}. Deux points identiques ne déterminent pas une ligne unique : une infinité de lignes passent par un seul point.",
+      "noUniqueLineSoThere": "Pas de ligne unique, donc pas de pente à calculer.",
+      "step1ApplyTheSlope": "Étape 1 : Appliquer la formule de pente",
+      "mY₂Y₁X₂X₁": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "m": "m = ({p0} − {p1}) / ({p2} − {p3})",
+      "theRiseIsAndThe": "La montée est {p0} et la course est {p1}.",
+      "mIsUndefined": "m n'est pas défini",
+      "m2": "m = {p0}",
+      "step2WriteTheEquation": "Étape 2 : Écrire l'équation de la droite",
+      "theRunIs0So": "La course est 0, donc la ligne est verticale : chaque point a x = {p0}.",
+      "withSlopeAndYIntercept": "Avec la pente {p0} et l'ordonnée à l'origine {p1}, la droite est {p2}.",
+      "step3ReadTheSlope": "Étape 3 : Lire la pente à la manière Desmos",
+      "inDesmosTypingX": "Dans Desmos, en tapant x = ",
+      "drawsThisVerticalLineIt": " trace cette ligne verticale. Il n'a pas de pente, car le coefficient de x dans y = mx + b n'existe pas pour une droite verticale.",
+      "inDesmosTypingTheEquation": "Dans Desmos, taper l'équation dans la liste d'expressions trace la ligne et la pente est le coefficient de x : ",
+      "plottingTheTwoPointsAnd": ". Tracer les deux points et lire l'montée au cours de la course donne le même nombre.",
+      "slopeUndefinedVerticalLine": "Pente : non définie (ligne verticale).",
+      "slope2": "Pente : {p0}",
+      "undefined": "Indéfini",
+      "classification": "Classification",
+      "rise": "Montée",
+      "run": "Course",
+      "yIntercept": "Interception Y",
+      "xIntercept": "Interception X",
+      "slopePercentage": "Pourcentage de pente",
+      "signedSlopeAngle": "Angle de pente signé",
+      "degenerateAll": "degenerate-all",
+      "thisEquationIsSatisfiedBy": "Cette équation est satisfaite par chaque point, elle ne détermine donc pas une ligne droite unique.",
+      "degenerateNone": "degenerate-none",
+      "thisEquationHasNoSolution": "Cette équation n’a pas de solution, elle ne représente donc pas une ligne droite.",
+      "thisEquationDoesNotRepresent": "Cette équation ne représente pas une ligne droite unique.",
+      "equation": "Équation",
+      "undefinedSlope": "Pente indéfinie",
+      "step1RecognizeTheVertical": "Étape 1 : Reconnaître la ligne verticale",
+      "theEquationHasNoY": "L'équation {p0} n'a ​​pas de terme y, donc x est {p1} en chaque point de la droite.",
+      "verticalLineX": "Ligne verticale x = {p0}",
+      "step2ReadTheSlope": "Étape 2 : Lire la pente",
+      "aVerticalLineCannotBe": "Une ligne verticale ne peut pas s’écrire sous la forme y = mx + b, il n’y a donc pas de coefficient de x à lire. L'course est 0 et la division par zéro n'est pas définie.",
+      "slopeUndefined": "Pente : indéfinie.",
+      "step1WriteTheEquation": "Étape 1 : écrire l’équation sous la forme pente-ordonnée à l’origine",
+      "yMxB": "y = mx + b",
+      "theEquationRearrangesTo": "L'équation se réorganise en {p0}.",
+      "step2ReadTheCoefficient": "Étape 2 : lire le coefficient de x",
+      "inYMxBThe": "Dans y = mx + b, la pente est m, le nombre multiplié par x. C'est le nombre que Desmos montre comme pente de la ligne graphique.",
+      "step3ReadTheIntercepts": "Étape 3 : lire les ordonnées à l’origine",
+      "theYInterceptIsThe": "L'ordonnée à l'origine est {p0} (la ligne croise l'axe y en (0, {p1})).{p2}",
+      "theXInterceptIs": " L'ordonnée à l'origine est {p0}.",
+      "yIntercept2": "Interception Y : {p0}",
+      "equationEntered": "Équation entrée",
+      "slopeInterceptForm": "Forme pente-ordonnée à l’origine",
+      "standardForm": "Forme standard",
+      "undefinedVerticalLine": "Indéfini (ligne verticale)",
+      "parallelLinesHaveTheSame": "Les droites parallèles ont la même pente.",
+      "perpendicularLinesMeetAt90": "Les droites perpendiculaires se rencontrent en 90°, leurs pentes sont donc réciproques négatives (leur produit est −1).",
+      "step1ReadTheSlope": "Étape 1 : lire la pente de la ligne donnée",
+      "theGivenLineIsVertical": "La ligne donnée {p0} est verticale, donc sa pente n'est pas définie.",
+      "theGivenLineIsSo": "La droite donnée est {p0}, donc sa pente est {p1}.",
+      "givenSlopeUndefinedVerticalLine": "Pente donnée : non définie (ligne verticale).",
+      "givenSlope": "Pente donnée : {p0}",
+      "step2TheNewSlope": "Étape 2 : La nouvelle pente est égale à la pente donnée",
+      "step2TakeTheNegative": "Étape 2 : prendre l'inverse négatif de la pente donnée",
+      "m₂M₁": "m₂ = m₁",
+      "m₂1M₁": "m₂ = −1 / m₁",
+      "aLineParallelToA": " Une ligne parallèle à une ligne verticale est également verticale.",
+      "aLinePerpendicularToA": " Une droite perpendiculaire à une droite verticale est horizontale.",
+      "aLinePerpendicularToA2": " Une droite perpendiculaire à une droite horizontale est verticale.",
+      "newSlope": "Nouvelle pente : {p0}",
+      "step3PutTheNew": "Étape 3 : passer la nouvelle ligne par le point",
+      "yY₁M₂XX₁": "y − y₁ = m₂(x − x₁)",
+      "theNewLineIsVertical": "La nouvelle droite est verticale passant par {p0}, donc son équation est x = {p1}.",
+      "yX": "y − {p0} = {p1}(x − {p2})",
+      "theNewLinePassesThrough": "La nouvelle ligne passe par {p0}.",
+      "givenLine": "Ligne donnée",
+      "givenSlope2": "Compte tenu de la pente",
+      "throughPoint": "Par le point",
+      "parallelSlope": "Pente parallèle",
+      "perpendicularSlope": "Pente perpendiculaire",
+      "parallelLine": "Ligne parallèle",
+      "perpendicularLine": "Ligne perpendiculaire",
+      "parallelAndPerpendicularLinesGraph": "Graphique de lignes parallèles et perpendiculaires",
+      "graphShowingTheGivenLine": "Graphique montrant la ligne donnée sous forme de ligne pointillée et la nouvelle ligne parallèle ou perpendiculaire sous forme de ligne continue passant par le point. Faites glisser le point pour déplacer la nouvelle ligne ou utilisez les touches fléchées lorsque le point est mis au point.",
+      "checkTheInputsAboveThe": "Vérifiez les entrées ci-dessus – la pente ne peut pas encore être calculée.",
+      "noGraphIsShownYet": "Aucun graphique n'est encore affiché. Entrez des valeurs valides pour tracer la ligne.",
+      "perpendicularLinesMeetAt902": "Les lignes perpendiculaires se rencontrent à 90° — le graphique marque l'angle droit à l'intersection.",
+      "parallelLinesHaveTheSame2": "Les lignes parallèles ont la même pente et ne se rencontrent jamais.",
+      "undefinedSlopeTheLineIs": "Pente non définie — la ligne est verticale. La pente n'est pas définie car le changement horizontal est nul.",
+      "thePointsAreIdenticalSo": "Les points sont identiques, ils ne déterminent donc pas une ligne unique.",
+      "theSlopeIsTheCoefficient": "La pente est le coefficient de x dans l’équation de la droite.",
+      "graphOfTheGivenLine": "Graphique de la ligne donnée (en pointillés) et de la ligne {p0} (pleine) jusqu'à {p1}. Faites glisser le point pour déplacer la nouvelle ligne.",
+      "thePoint": "le point",
+      "bothPointsAreIdenticalSo": "Les deux points sont identiques, aucune ligne unique ne peut donc être tracée.",
+      "graphOfTheLineThrough": "Graphique de la ligne passant par {p0} et {p1}.",
+      "theSlopeIs": " La pente est {p0}.",
+      "theSlopeIsUndefined": " La pente n'est pas définie.",
+      "slopeIsUndefinedTheLine": "La pente n'est pas définie. La ligne est verticale.",
+      "noUniqueLineThePoints": "Pas de ligne unique : les points sont identiques.",
+      "slopeIs": "La pente est {p0}.",
+      "enterTheCoordinatesOfTwo": "Entrez les coordonnées de deux points pour calculer la pente.",
+      "calculatorResetEnterValuesTo": "Réinitialisation de la calculatrice. Entrez des valeurs pour calculer la pente.",
+      "y2x1": "y = 2x + 1",
+      "y3x1": "y = 3x + 1",
+      "desmosSlopeCalculatorCalculatorSlope": "Calculateur de pente Desmos — CalculatorSlope",
+      "copiedToClipboard": "Copié dans le presse-papiers.",
+      "copyFailedSelectTheResults": "Échec de la copie : sélectionnez les résultats manuellement.",
+      "graphRunLabel": "Course : {run}",
+      "graphRiseLabel": "Montée : {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphPointAriaDraggable": "Pointez {point} sur ({x}, {y}). Utilisez les touches fléchées pour le déplacer.",
+      "graphPointAriaStatic": "Pointez {point} sur ({x}, {y})",
+      "graphPointValueText": "({x}, {y})",
+      "graphPointLabel": "{point} ({x}, {y})",
+      "graphDualPointAriaDraggable": "Pointez sur ({x}, {y}). Utilisez les touches fléchées pour le déplacer.",
+      "graphDualPointAriaStatic": "Pointez sur ({x}, {y})",
+      "graphDualPointValueText": "({x}, {y})",
+      "graphDualPointLabel": "P ({x}, {y})"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-desmos-slope",
+      "h2": "Qu'est-ce que la méthode de pente Desmos ?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/desmos-slope-calculator-diagram.svg",
+          "alt": "Diagramme du calculateur de pente Desmos : pente 2 à partir de deux points, lue à partir de l'équation",
+          "caption": "Calculateur de pente Desmos — pente 2 à partir de deux points, lue à partir de l'équation",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Desmos est une calculatrice graphique en ligne gratuite. Pour trouver une pente dans Desmos, vous tapez ce que vous connaissez dans la liste d'expressions (une équation, deux points ou un tableau de données) et Desmos la dessine. La pente se lit alors sur le graphique ou sur l'équation elle-même : en y = mx + b, la pente est m, le coefficient de x."
+        },
+        {
+          "type": "p",
+          "text": "Les trois méthodes présentées sur cette page reflètent ce flux de travail. Two Points trace les points et trace la ligne qui les traverse. L'équation prend une équation linéaire et en lit la pente. Parallèle &amp; Perpendiculaire recherche une nouvelle ligne passant par un point avec la pente droite par rapport à une ligne donnée. Dans chaque cas, le graphique et les nombres proviennent du même calcul, ils concordent donc toujours."
+        }
+      ]
+    },
+    {
+      "id": "slope-formula",
+      "h2": "Concepts clés de la pente en algèbre",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Forme pente-ordonnée à l’origine"
+        },
+        {
+          "type": "formula",
+          "tex": "y = mx + b"
+        },
+        {
+          "type": "p",
+          "text": "m = pente, b = ordonnée à l'origine."
+        },
+        {
+          "type": "h3",
+          "text": "Forme point-pente"
+        },
+        {
+          "type": "formula",
+          "tex": "y - y_1 = m(x - x_1)"
+        },
+        {
+          "type": "p",
+          "text": "Étant donné la pente m passant par le point (x₁, y₁)."
+        },
+        {
+          "type": "h3",
+          "text": "Formule de pente"
+        },
+        {
+          "type": "formula",
+          "tex": "m = \\frac{y_2 - y_1}{x_2 - x_1}"
+        },
+        {
+          "type": "p",
+          "text": "Montée sur course entre deux points."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Symbole",
+            "Signification"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Pente de la ligne"
+            ],
+            [
+              "<em>b</em>",
+              "Interception Y – là où la ligne croise l'axe y"
+            ],
+            [
+              "<em>x&#8321;, y&#8321;</em>",
+              "Coordonnées d'un point connu sur la ligne"
+            ],
+            [
+              "<em>x&#8322;, y&#8322;</em>",
+              "Coordonnées d'un deuxième point sur la ligne"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "h2": "Comment utiliser le Calculateur de pente Desmos",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "À partir d'une équation"
+        },
+        {
+          "type": "p",
+          "text": "Dans Desmos, tapez l'équation dans la liste d'expressions — par exemple, y = 2x + 3. La ligne apparaît sur le graphique et la pente est le coefficient de x : 2. Si l'équation se présente sous une autre forme, telle que 2x + 3y = 6, réorganisez-la d'abord sous la forme d'une pente-ordonnée à l’origine, ou laissez le mode Équation sur cette page le faire."
+        },
+        {
+          "type": "h3",
+          "text": "De deux points"
+        },
+        {
+          "type": "p",
+          "text": "Tracez les deux points, puis tapez la formule de pente (y₂ − y₁) / (x₂ − x₁) en remplaçant les coordonnées, ou tracez la ligne passant par les points et lisez son équation. Faire glisser les points sur le graphique de cette page a le même effet : la pente se met à jour à mesure que les points se déplacent."
+        },
+        {
+          "type": "h3",
+          "text": "À partir d'un tableau (régression)"
+        },
+        {
+          "type": "p",
+          "text": "Saisissez les données sous forme de tableau, puis tapez y₁ ~ mx₁ + b. Desmos ajuste la ligne des moindres carrés et indique la pente m et l'ordonnée à l'origine b les mieux adaptées. Il s'agit du même calcul que le calculateur de régression linéaire <a href=\"/linear-regression-calculator/\">Le </a> sur ce site Web."
+        },
+        {
+          "type": "h3",
+          "text": "Lignes parallèles et perpendiculaires"
+        },
+        {
+          "type": "p",
+          "text": "Une droite parallèle à une droite donnée a la même pente. Une droite qui lui est perpendiculaire a une pente réciproque négative, donc m₁ × m₂ = −1. Dans Desmos, tapez la nouvelle équation via votre point ; sur cette page, le mode Parallèle &amp; Perpendiculaire le trouve pour vous et marque l'angle droit sur le graphique."
+        },
+        {
+          "type": "p",
+          "text": "Pour essayer ces étapes dans l'outil réel, ouvrez la calculatrice graphique <a href=\"https://www.desmos.com/calculator\" target=\"_blank\" rel=\"noopener\">Desmos</a>."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Exemples de calculateur de pente Desmos",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Chaque exemple ci-dessous montre le calcul complet. Sélectionnez &ldquo;Try This Sample&rdquo; pour le charger dans la calculatrice ci-dessus."
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"example-list\">\n<article class=\"example-card\">\n<h3>Exemple 1 — Deux points</h3>\n<p class=\"example-given\">\nÉtant donné : (1, 2) et (4, 8).\n</p>\n<ol>\n<li>\nPente : m = (8 − 2) / (4 − 1) = 6 / 3 = 2.\n</li>\n<li>\nInterception : b = 2 − 2 × 1 = 0, donc la ligne est y = 2x.\n</li>\n<li>\nDans Desmos, taper y = 2x trace la même ligne et\nle coefficient de x est 2.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nRéponse : pente 2, droite y = 2x.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-desmos\ndata-mode=\"two-points\"\ndata-x1=\"1\"\ndata-y1=\"2\"\ndata-x2=\"4\"\ndata-y2=\"8\"\n>\nEssayez cet exemple\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Exemple 2 — À partir d'une équation</h3>\n<p class=\"example-given\">\nÉtant donné : 2x + 4y = 12.\n</p>\n<ol>\n<li>\nRéorganiser sous la forme d'pente-ordonnée à l’origine : 4y = −2x + 12,\ndonc y = −(1/2)x + 3.\n</li>\n<li>\nLe coefficient de x est −1/2.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nRéponse : pente −1/2, ordonnée à l'origine 3, ligne y = −(1/2)x + 3.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-desmos\ndata-mode=\"equation\"\ndata-equation=\"2x + 4y = 12\"\n>\nEssayez cet exemple\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Exemple 3 — Lignes parallèles et perpendiculaires</h3>\n<p class=\"example-given\">\nÉtant donné : trouver les lignes parallèles et perpendiculaires à y = 3x + 1\nqui transitent (2, 5).\n</p>\n<ol>\n<li>\nÉtant donné la pente m = 3.\n</li>\n<li>\nPente parallèle = 3 (même pente). Parallèle : y − 5 =\n3(x − 2), donc y = 3x − 1.\n</li>\n<li>\nPente perpendiculaire = −1/3 (réciproque négative).\nPerpendiculaire : y − 5 = −(1/3)(x − 2), donc\ny = −(1/3)x + 17/3.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nRéponse : droite parallèle y = 3x − 1 ; ligne perpendiculaire\ny = −(1/3)x + 17/3.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-desmos\ndata-mode=\"parallel-perp\"\ndata-equation=\"y = 3x + 1\"\ndata-px=\"2\"\ndata-py=\"5\"\ndata-kind=\"parallel\"\n>\nEssayez cet exemple\n</button>\n</article>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Cas particuliers et limitations",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Lignes verticales.** Une ligne verticale, x = 4, ne peut pas être écrite sous la forme y = mx + b, il n'y a donc pas de coefficient de x à lire. Sa pente n'est pas définie."
+        },
+        {
+          "type": "p",
+          "text": "**Lignes horizontales.** Une ligne horizontale, y = 5, a une pente de 0. Dans Desmos, il apparaît comme une ligne plate et son équation n'a pas de terme x."
+        },
+        {
+          "type": "p",
+          "text": "**Points identiques.** Deux points identiques ne déterminent pas une ligne unique, il n'y a donc pas de pente à calculer — dans Desmos ou ailleurs."
+        },
+        {
+          "type": "p",
+          "text": "**Perpendiculaire à une ligne horizontale ou verticale.** La règle réciproque négative s'applique uniquement aux pentes finies et non nulles. La perpendiculaire à une ligne horizontale est verticale et la perpendiculaire à une ligne verticale est horizontale."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Calculatrices associées",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Calculateur de pente",
+              "href": "/",
+              "description": "trouver la pente exacte entre deux points, à partir d'une équation ou à partir de la montée et de la course."
+            },
+            {
+              "name": "Calculateur de pente à partir d’un tableau et d’un graphique",
+              "href": "/table-slope-calculator/",
+              "description": "trouvez la pente à partir d'un tableau de valeurs, vérifiez si les points sont colinéaires et lisez les pentes des intervalles."
+            },
+            {
+              "name": "Calculateur de pente QGIS",
+              "href": "/qgis-slope-calculator/",
+              "description": "calculez la pente du terrain à partir des données d'élévation, comme le fait QGIS."
+            },
+            {
+              "name": "Toutes les calculatrices de pente",
+              "href": "/calculators/",
+              "description": "parcourez tous les outils de ce site Web."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Questions fréquentes",
+    "items": [
+      {
+        "question": "Comment trouver la pente sur Desmos ?",
+        "answer": "Dans Desmos, entrez votre équation (comme y = 2x + 3) dans la liste d'expressions. Le coefficient de x est la pente. Pour deux points, tapez la formule de pente (y₂ − y₁) / (x₂ − x₁). Vous pouvez également utiliser la régression Desmos : saisissez un tableau de données, puis tapez y₁ ~ mx₁ + b pour obtenir automatiquement la pente la mieux adaptée."
+      },
+      {
+        "question": "Qu'est-ce qu'une pente négative ?",
+        "answer": "Une pente négative signifie que la ligne descend de gauche à droite. À mesure que x augmente, y diminue. Par exemple, y = −2x + 5 a une pente de −2, ce qui signifie que y diminue de 2 pour chaque augmentation d’unité 1 de x. Graphiquement, les pentes négatives s’inclinent du coin supérieur gauche vers le coin inférieur droit."
+      },
+      {
+        "question": "Qu'est-ce qu'une pente indéfinie ?",
+        "answer": "Une ligne verticale a une pente indéfinie car la course (x₂ − x₁) est nulle, provoquant une division par zéro. L'équation d'une ligne verticale est x = constante (par exemple, x = 3). Tous les points de la ligne ont la même valeur x. En revanche, une ligne horizontale a une pente exactement de 0 (y = constante)."
+      },
+      {
+        "question": "Pourquoi la pente perpendiculaire est-elle l’inverse négatif ?",
+        "answer": "Deux droites sont perpendiculaires (elles se rejoignent en 90°) lorsque le produit de leurs pentes est égal à −1 : m₁ × m₂ = −1. Cela signifie m₂ = −1/m₁ (retournez la fraction et changez le signe). Par exemple, si une ligne a une pente 3 (= 3/1), la pente perpendiculaire est −1/3. Cette relation vient de la géométrie des angles droits sur le plan de coordonnées."
+      },
+      {
+        "question": "Cette calculatrice est-elle affiliée à Desmos ?",
+        "answer": "Non. Cette page n'est pas affiliée à Desmos et n'exécute pas la calculatrice graphique Desmos. Il enseigne la même méthode – tapez une équation ou deux points et lisez la pente – et effectue les calculs ici, avec un graphique déplaçable, afin que vous puissiez vérifier le résultat sans quitter la page."
+      },
+      {
+        "question": "Comment tracer une ligne à partir de sa pente et de son ordonnée à l'origine dans Desmos ?",
+        "answer": "Tapez l'équation sous la forme d'une pente à l'origine, y = mx + b, dans la liste d'expressions. Par exemple, y = 2x + 1 trace une ligne avec une pente 2 qui coupe l'axe y en 1. Vous pouvez également saisir un point tel que (2, 5) et une ligne le traversant, ou utiliser un curseur pour m et b pour regarder la ligne se déplacer à mesure que les valeurs changent."
+      },
+      {
+        "question": "Quelle est la syntaxe de régression Desmos pour une pente la mieux adaptée ?",
+        "answer": "Saisissez vos données sous forme de tableau, puis tapez y₁ ~ mx₁ + b dans la liste d'expressions. Desmos ajuste la ligne des moindres carrés et rapporte la pente m et l'ordonnée à l'origine b. Il s'agit du même calcul des moindres carrés que le calculateur de régression linéaire de ce site Web."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Comment utiliser le Calculateur de pente Desmos",
+    "steps": [
+      {
+        "name": "À partir d'une équation",
+        "text": "Dans Desmos, tapez l'équation dans la liste d'expressions — par exemple, y = 2x + 3. La ligne apparaît sur le graphique et la pente est le coefficient de x : 2. Si l'équation se présente sous une autre forme, telle que 2x + 3y = 6, réorganisez-la d'abord sous la forme d'une pente-ordonnée à l’origine, ou laissez le mode Équation sur cette page le faire."
+      },
+      {
+        "name": "De deux points",
+        "text": "Tracez les deux points, puis tapez la formule de pente (y₂ − y₁) / (x₂ − x₁) en remplaçant les coordonnées, ou tracez la ligne passant par les points et lisez son équation. Faire glisser les points sur le graphique de cette page a le même effet : la pente se met à jour à mesure que les points se déplacent."
+      },
+      {
+        "name": "À partir d'un tableau (régression)",
+        "text": "Saisissez les données sous forme de tableau, puis tapez y₁ ~ mx₁ + b. Desmos ajuste la ligne des moindres carrés et indique la pente m et l'ordonnée à l'origine b les mieux adaptées. C'est le même calcul que le calculateur de régression linéaire sur ce site Web."
+      },
+      {
+        "name": "Lignes parallèles et perpendiculaires",
+        "text": "Une droite parallèle à une droite donnée a la même pente. Une droite qui lui est perpendiculaire a une pente réciproque négative, donc m₁ × m₂ = −1. Dans Desmos, tapez la nouvelle équation via votre point ; sur cette page, le mode Parallèle et Perpendiculaire le trouve pour vous et marque l'angle droit sur le graphique."
+      }
+    ]
+  },
+  "tryIt": "Essayer cet exemple",
+  "breadcrumbs": [
+    {
+      "label": "Accueil",
+      "href": "/"
+    },
+    {
+      "label": "Calculateur de pente Desmos"
+    }
+  ],
+  "authorNote": "<strong>Auteur : James Smith</strong><br />\nLe contenu mathématique de cette page suit les <a href=\"/editorial-policy/\">normes éditoriales</a> de CalculatorSlope : les formules sont vérifiées, les exemples sont tirés de la calculatrice elle-même et les cas particuliers sont indiqués clairement."
+}

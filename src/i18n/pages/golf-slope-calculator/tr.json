@@ -1,0 +1,366 @@
+{
+  "slug": "golf-slope-calculator",
+  "title": "Golf Eğim Hesaplayıcı – Handikap Farkı 2027",
+  "description": "2027'de golf handikap farkınızı ve saha handikapınızı USGA eğim derecesinden hesaplayın. Skorunuzu, saha derecesini ve 55–155 eğim derecesini girin.",
+  "h1": "Golf Eğim Hesaplayıcı",
+  "lead": "**Golf Eğim Hesaplayıcı**, golf handikap farkınızı ve saha handikapınızı USGA eğim derecesinden hesaplar.",
+  "introBlocks": [
+    {
+      "type": "lead",
+      "text": "Öncelikle önemli bir ayrım: golfün **eğim derecesi** bir doğrunun geometrik eğiminden **farklı bir kavramdır**. Eğim derecesi (55–155), bir golf sahasının zorluk derecesidir — bir bogey golfçüsü için scratch golfçüsüne göre ne kadar daha zor oynandığıdır. Yükselmenin mesafeye oranı değildir ve derece veya yüzdeyle ölçülmez."
+    }
+  ],
+  "calculator": {
+    "ui": {
+      "graphGaugeTitle": "Eğim derecesi ölçeği",
+      "graphGaugeDescription": "Eğim derecesi 55'ten (çok kolay) 155'e (çok zor) yatay ölçek. Standart derece 113 işaretlenmiştir. İşaretçiyi sürükleyin veya eğim derecesini değiştirmek için ok tuşlarını kullanın.",
+      "graphGaugeAriaLabel": "55'ten 155'e eğim derecesi ölçeği",
+      "graphGaugeStandardLabel": "113 — standart",
+      "graphGaugeBandEasier": "Daha Kolay",
+      "graphGaugeBandAverage": "Ortalama",
+      "graphGaugeBandHarder": "Daha Zor",
+      "graphGaugeEmptyText": "55 ile 155 arasında bir eğim derecesi girin.",
+      "graphGaugeVeryEasy": "Çok Kolay",
+      "graphGaugeBelowAverage": "Ortalamanın Altında",
+      "graphGaugeAverage": "Ortalama",
+      "graphGaugeAboveAverage": "Ortalamanın Üstünde",
+      "graphGaugeVeryDifficult": "Çok Zor",
+      "calculatorHeading": "Golf eğim hesaplayıcı",
+      "modeLabel": "Hesaplayıcı modu",
+      "modeDifferential": "Handikap Farkı",
+      "modeCourseHandicap": "Saha Handikapı",
+      "hintDifferential": "Tur için düzeltilmiş brüt skorunuzu, saha derecesini ve sahanın eğim derecesini (55–155) girin.",
+      "scoreLabel": "Düzeltilmiş brüt skor",
+      "ratingLabel": "Saha derecesi",
+      "slopeLabel": "Eğim derecesi (55–155)",
+      "inputHint": "Bir sayı veya ondalık girin. Eğim derecesi 55 ile 155 arasında olmalıdır.",
+      "hintCourseHandicap": "Saha handikapınızı bulmak için handikap endeksinizi ve sahanın eğim derecesini, saha derecesini ve par değerini girin.",
+      "handicapIndexLabel": "Handikap endeksi",
+      "parLabel": "Par",
+      "calculateButton": "Hesapla",
+      "resetButton": "Sıfırla",
+      "tryExampleButton": "Örnek Dene",
+      "resultsHeading": "Sonuç",
+      "resultEmptyInitial": "Skorunuzu, saha derecenizi ve eğim derecenizi girin.",
+      "resultLabel": "Handikap farkı",
+      "copyButton": "Sonucu Kopyala",
+      "detailsSummary": "Ayrıntılı sonuçlar",
+      "stepsHeading": "Adım adım çözüm",
+      "stepsEmpty": "Hesaplama adımları, hesapladıktan sonra burada görünecek."
+    },
+    "templates": {
+      "enterASlopeRatingFrom": "55 ile 155 arasında bir eğim derecesi girin.",
+      "enterAnAdjustedGrossScore": "Sıfırdan büyük bir düzeltilmiş brüt skor girin.",
+      "step1SubtractTheCourse": "Adım 1: Skordan saha derecesini çıkarın",
+      "scoreCourseRating": "Skor − Saha derecesi",
+      "theCourseRatingIsThe": "Saha derecesi, bir scratch golfçüsünün sahada yapması beklenen skordur. Fark, turun bu standardın ne kadar üstünde veya altında olduğunu gösterir.",
+      "scoreCourseRating2": "Skor − Saha derecesi = {p0}",
+      "step2MultiplyBy113": "Adım 2: 113 ile çarpın",
+      "scoreCourseRating113": "(Skor − Saha derecesi) × 113",
+      "113IsTheSlopeRating": "113, standart zorluktaki bir sahanın eğim derecesidir. 113 ile çarpmak farkı normalleştirir, böylece farklı zorluktaki sahalardaki turlar karşılaştırılabilir.",
+      "step3DivideByThe": "Adım 3: Eğim derecesine bölün",
+      "differentialScoreCourseRating113": "Fark = (Skor − Saha derecesi) × 113 / Eğim derecesi",
+      "dividingByTheCourseS": "Sahanın {p0} eğim derecesine bölmek, sahanın bir bogey golfçüsü için scratch golfçüsüne göre ne kadar daha zor oynadığını düzeltir.",
+      "differential": "Fark = {p0}",
+      "step4RoundToOne": "Adım 4: Bir ondalık basamağa yuvarlayın",
+      "handicapDifferentialsAreRoundedTo": "Handikap farkları, USGA'nın bunları kaydederken yaptığı gibi en yakın onda birliğe yuvarlanır.",
+      "handicapDifferential": "Handikap farkı = {p0}",
+      "unroundedValueFromAScore": "Yuvarlanmamış değer: {p0} — {p1} skorundan, {p2} saha derecesinden ve {p3} eğim derecesinden.",
+      "adjustedGrossScore": "Düzeltilmiş brüt skor",
+      "courseRating": "Saha derecesi",
+      "slopeRating": "Eğim derecesi",
+      "handicapDifferential2": "Handikap farkı",
+      "unroundedDifferential": "Yuvarlanmamış fark",
+      "step1ScaleTheHandicap": "Adım 1: Handikap endeksini eğim derecesiyle ölçekleyin",
+      "handicapIndexSlopeRating113": "Handikap endeksi × (Eğim derecesi / 113)",
+      "113IsTheSlopeRating2": "113, standart zorluktaki bir sahanın eğim derecesidir. 113'ün üzerindeki eğim derecesi saha handikapını yükseltir; 113'ün altındaki düşürür.",
+      "step2AddTheDifference": "Adım 2: Saha derecesi ile par arasındaki farkı ekleyin",
+      "courseHandicapHandicapIndexSlope": "Saha handikapı = Handikap endeksi × (Eğim derecesi / 113) + (Saha derecesi − Par)",
+      "theCourseRatingMinusPar": "Saha derecesi eksi par, bir scratch golfçüsü için par'dan daha zor veya daha kolay oynanan sahaları düzeltir.",
+      "courseHandicap": "Saha handikapı = {p0}",
+      "step3RoundToThe": "Adım 3: En yakın tam sayıya yuvarlayın",
+      "courseHandicapsAreWholeNumbers": "Saha handikapları tam sayılardır, bu nedenle sonuç en yakın tam sayıya yuvarlanır.",
+      "unroundedValueFromAHandicap": "Yuvarlanmamış değer: {p0} — {p1} handikap endeksinden, {p2} eğim derecesinden, {p3} saha derecesinden ve {p4} par değerinden.",
+      "handicapIndex": "Handikap endeksi",
+      "par": "Par",
+      "courseRatingPar": "Saha derecesi − Par",
+      "courseHandicapUnrounded": "Saha handikapı (yuvarlanmamış)",
+      "courseHandicap2": "Saha handikapı",
+      "checkTheInputsAboveThe": "Yukarıdaki girdileri kontrol edin — sonuç henüz hesaplanamaz.",
+      "noGaugeIsShownYet": "Henüz gösterge gösterilmiyor. 55 ile 155 arasında geçerli bir eğim derecesi girin.",
+      "lowerIsBetterADifferential": "Düşük daha iyidir: 0'a yakın bir fark, turun bir scratch golfçüsünün yapması beklenen skora yakın olduğu anlamına gelir.",
+      "yourCourseHandicapIsThe": "Saha handikapınız, bu sahada aldığınız vuruş sayısıdır.",
+      "slopeRatingScaleFrom55": "55'ten 155'e eğim derecesi ölçeği. İşaretçi {p0} ({p1}) konumunda. Standart derece 113 kesikli çizgiyle işaretlenmiştir. İşaretçiyi sürükleyin veya eğim derecesini değiştirmek için ok tuşlarını kullanın.",
+      "handicapDifferentialIs": "Handikap farkı {p0}.",
+      "courseHandicapIs": "Saha handikapı {p0}.",
+      "enterYourScoreCourseRating": "Skorunuzu, saha derecenizi ve eğim derecenizi girin.",
+      "calculatorResetEnterValuesTo": "Hesaplayıcı sıfırlandı. Hesaplamak için değerler girin.",
+      "golfSlopeCalculatorCalculatorSlope": "Golf Eğim Hesaplayıcı — CalculatorSlope",
+      "handicapDifferential3": "Handikap farkı: {p0}",
+      "courseHandicap3": "Saha handikapı: {p0}",
+      "copiedToClipboard": "Panoya kopyalandı.",
+      "copyFailedSelectTheResults": "Kopyalama başarısız — sonuçları el ile seçin.",
+      "graphGaugeMarkerAria": "Eğim derecesi {value}, {label}. Değiştirmek için ok tuşlarını kullanın.",
+      "graphGaugeMarkerValueText": "{value}, {label}"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-golf-slope",
+      "h2": "Golf Eğim Derecesi Nedir?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/golf-slope-calculator-diagram.svg",
+          "alt": "Golf Eğim Hesaplayıcı şeması: handikap farkı 11.3 — (85 − 72) × 113 / 130",
+          "caption": "Golf Eğim Hesaplayıcı — handikap farkı 11.3 — (85 − 72) × 113 / 130",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Bir golf eğim derecesi, bir sahanın bir bogey golfçüsü (handikapı 20 civarında olan bir oyuncu) için bir scratch golfçüsüne (handikapı 0 olan bir oyuncu) göre göreceli zorluğunu ölçer. USGA her sahayı 55 (minimum) ile 155 arasında derecelendirir; ortalama zorluktaki bir saha için standart 113'tür. Daha yüksek eğim derecesi, sahanın yüksek handikaplı oyuncuları daha fazla cezalandırdığı anlamına gelir: engeller, uzunluk ve tehlikeler bir bogey golfçüsüne scratch golfçüsünden daha fazla vuruşa mal olur."
+        },
+        {
+          "type": "p",
+          "text": "Eğim derecesi, Dünya Handikap Sistemi'nin iki formülünde kullanılır. Handikap farkı, tek bir turun skorunu oynandığı sahanın zorluğuna göre ayarlar, böylece farklı sahalardaki turlar karşılaştırılabilir. Saha handikapı, Handikap Endeksinizi belirli bir sahada aldığınız vuruş sayısına dönüştürür."
+        }
+      ]
+    },
+    {
+      "id": "golf-slope-formula",
+      "h2": "USGA Eğim Derecesi Formülleri",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bir tur için handikap farkı şudur:"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Handikap farkı} = \\frac{(\\text{Düzeltilmiş brüt skor} - \\text{Saha derecesi}) \\times 113}{\\text{Eğim derecesi}}"
+        },
+        {
+          "type": "p",
+          "text": "Bir saha için saha handikapı şudur:"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Saha handikapı} = \\text{Handikap endeksi} \\times \\frac{\\text{Eğim derecesi}}{113} + (\\text{Saha derecesi} - \\text{Par})"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Sembol",
+            "Anlamı"
+          ],
+          "rows": [
+            [
+              "<em>Düzeltilmiş brüt skor</em>",
+              "Çok yüksek delikler için adil vuruş kontrolü düzeltmesinden sonra tur için skorunuz"
+            ],
+            [
+              "<em>Saha derecesi</em>",
+              "Bir scratch golfçüsünün sahada yapması beklenen skor (genellikle 68–74 civarında)"
+            ],
+            [
+              "<em>Eğim derecesi</em>",
+              "Bir bogey golfçüsü için scratch golfçüsüne göre saha zorluğu, 55 ile 155 arasında (standart 113)"
+            ],
+            [
+              "<em>Handikap endeksi</em>",
+              "En iyi farklarınıza dayanan taşınabilir handikap numaranız"
+            ],
+            [
+              "<em>Par</em>",
+              "Sahanın par değeri (genellikle 70–72)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Farklar bir ondalık basamağa yuvarlanır ve saha handikapları en yakın tam sayıya yuvarlanır."
+        }
+      ]
+    },
+    {
+      "id": "slope-rating-table",
+      "h2": "USGA Eğim Derecesi Açıklaması",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Eğim derecesi",
+            "Zorluk",
+            "Açıklama"
+          ],
+          "rows": [
+            [
+              "55 (minimum)",
+              "Çok Kolay",
+              "Düz executive saha, minimum tehlike"
+            ],
+            [
+              "90–100",
+              "Ortalamanın Altında",
+              "Hoşgörülü belediye sahası"
+            ],
+            [
+              "113",
+              "Ortalama",
+              "USGA standardı (nötr saha)"
+            ],
+            [
+              "120–135",
+              "Ortalamanın Üstünde",
+              "Zorlu kulüp sahası"
+            ],
+            [
+              "140–155",
+              "Çok Zor",
+              "Şampiyona / turnuva sahası"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "h2": "Golf Eğim Hesaplayıcı Nasıl Kullanılır?",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Handikap farkı"
+        },
+        {
+          "type": "p",
+          "text": "Tur için düzeltilmiş brüt skorunuzu, saha derecesini ve eğim derecesini girin. Hesaplayıcı, o tur için handikap farkınızı bir ondalık basamağa yuvarlanmış olarak döndürür. Handikap Endeksiniz, en son 20 farkınızın en iyi 8'ine dayanır."
+        },
+        {
+          "type": "h3",
+          "text": "Saha handikapı"
+        },
+        {
+          "type": "p",
+          "text": "Handikap endeksinizi ve sahanın eğim derecesini, saha derecesini ve par değerini girin. Hesaplayıcı, saha handikapınızı — o sahada aldığınız vuruş sayısını, en yakın tam sayıya yuvarlanmış olarak — döndürür."
+        },
+        {
+          "type": "h3",
+          "text": "Eğim derecesi ölçeği"
+        },
+        {
+          "type": "p",
+          "text": "Gösterge, sahanın eğim derecesinin 55–155 ölçeğinde nerede olduğunu, 113 standardı işaretlenmiş olarak gösterir. İşaretçiyi sürükleyin veya odaktayken ok tuşlarını kullanarak eğim derecesini değiştirin ve sonucun güncellendiğini izleyin."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Golf Eğim Hesaplayıcı Örnekleri",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Aşağıdaki her örnek tam hesaplamayı gösterir. Yukarıdaki hesaplayıcıya yüklemek için “Örnek Dene”yi seçin."
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"example-list\">\n<article class=\"example-card\">\n<h3>Örnek 1 — Handikap farkı</h3>\n<p class=\"example-given\">\nVerilen: düzeltilmiş brüt skor 85, saha derecesi 72.0,\neğim derecesi 130.\n</p>\n<ol>\n<li>\nSaha derecesini çıkarın: 85 − 72.0 = 13.\n</li>\n<li>\n113 ile çarpın: 13 × 113 = 1469.\n</li>\n<li>\nEğim derecesine bölün: 1469 / 130 = 11.3.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nCevap: handikap farkı 11.3. Tur, sahanın zorluğuna göre\nayarlanmış olarak scratch standardının yaklaşık 11 vuruş\nüzerinde oynandı.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-golf\ndata-mode=\"differential\"\ndata-score=\"85\"\ndata-rating=\"72.0\"\ndata-slope=\"130\"\n>\nÖrnek Dene\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Örnek 2 — Saha handikapı</h3>\n<p class=\"example-given\">\nVerilen: handikap endeksi 18.2, eğim derecesi 130, saha\nderecesi 72.0, par 72.\n</p>\n<ol>\n<li>\nEndeksi ölçekleyin: 18.2 × (130 / 113) ≈ 20.94.\n</li>\n<li>\nSaha derecesi eksi par ekleyin: 72.0 − 72 = 0.\n</li>\n<li>\nEn yakın tam sayıya yuvarlayın: 21.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nCevap: saha handikapı 21. Bu sahada, 18.2 endeksli bir oyuncu\n21 vuruş alır.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-golf\ndata-mode=\"course-handicap\"\ndata-hi=\"18.2\"\ndata-slope=\"130\"\ndata-rating=\"72.0\"\ndata-par=\"72\"\n>\nÖrnek Dene\n</button>\n</article>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Özel Durumlar ve Sınırlamalar",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Eğim derecesi aralığı.** Eğim dereceleri 55 ile 155 arasında değişir. Bu aralığın dışındaki bir değer geçerli bir USGA eğim derecesi değildir ve hesaplayıcı bunu kabul etmez."
+        },
+        {
+          "type": "p",
+          "text": "**Saha derecesinin altındaki skorlar.** Saha derecesinin altındaki bir skor negatif bir fark verir. Bu iyi bir turdur: oyuncu scratch standardını geçti."
+        },
+        {
+          "type": "p",
+          "text": "**Düzeltilmiş brüt skor.** Girilen skor, çok yüksek deliklere adil vuruş kontrolü düzeltmesi uygulanmış düzeltilmiş brüt skor olmalıdır. Düzeltilmemiş bir skor çok yüksek bir fark verir."
+        },
+        {
+          "type": "p",
+          "text": "**Handikap Endeksi burada hesaplanmaz.** Handikap Endeksiniz, Dünya Handikap Sistemi kapsamında daha fazla düzeltmeyle birlikte en son 20 farkınızın en iyi 8'ine dayanır. Bu hesaplayıcı yalnızca tek farkları ve saha handikaplarını hesaplar."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "İlgili Hesaplayıcılar",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Eğim Hesaplayıcı",
+              "href": "/",
+              "description": "bir doğrunun geometrik eğimi: golf eğim derecesinden farklı bir kavram."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Sıkça Sorulan Sorular",
+    "items": [
+      {
+        "question": "Golfte eğim derecesi ne anlama gelir?",
+        "answer": "Eğim derecesi (55–155), bir sahanın bir bogey golfçüsü için bir scratch golfçüsüne göre ne kadar daha zor olduğunu ölçer. Daha yüksek eğim, sahanın yüksek handikaplı oyuncuları orantısız şekilde cezalandırdığı anlamına gelir. Standart 113'tür. Handikap Endeksinizi belirli bir saha için Saha Handikapına dönüştürmek için kullanılır. Bu bir zorluk derecesidir, zeminin geometrik eğimi değildir."
+      },
+      {
+        "question": "Saha derecesi ile eğim derecesi arasındaki fark nedir?",
+        "answer": "Saha Derecesi, bir scratch golfçüsünün yapması beklenen skordur (genellikle 68–74 civarında). Eğim Derecesi (55–155), bogey golfçüleri için scratch golfçülerine göre göreceli zorluğu ölçer. 72.5 dereceli ve 135 eğimli bir saha, yüksek handikaplılar için 72.5 dereceli ve 110 eğimli bir sahadan daha zordur, ancak bir scratch golfçüsü her ikisinde de benzer skor yapar."
+      },
+      {
+        "question": "Handikap farkı nedir?",
+        "answer": "Handikap farkı, tek bir turda ne kadar iyi oynadığınızı, sahanın zorluğuna göre ayarlanmış olarak ölçer. (Düzeltilmiş brüt skor − saha derecesi) × 113 / eğim derecesidir. Handikap Endeksiniz, en son 20 farkınızın en iyi 8'ine dayanır. Daha düşük farklar daha iyidir."
+      },
+      {
+        "question": "İyi bir eğim derecesi nedir?",
+        "answer": "İyi veya kötü bir eğim derecesi yoktur — bu sahayı tanımlar, oyuncuyu değil. 113'e yakın bir derece ortalamadır. 100'ün altı hoşgörülüdür, 120–135 zorludur ve 140–155 çok zordur. Saha handikapınız yüksek eğimli sahalarda artar, çünkü sahanın sizin için daha zor oynaması beklenir."
+      },
+      {
+        "question": "113 neden standart eğim derecesidir?",
+        "answer": "113, USGA'nın standart zorluktaki bir sahaya atadığı eğim derecesidir ve handikap formüllerindeki referans noktasıdır. 113 dereceli bir saha, hem scratch hem de bogey golfçüleri için saha derecesinin önerdiği gibi oynar, bu nedenle 113 böyle bir saha için fark formülünden çıkar."
+      },
+      {
+        "question": "Saha handikapı handikap endeksinden nasıl farklıdır?",
+        "answer": "Handikap Endeksiniz, sahadan sahaya sizinle birlikte giden taşınabilir bir sayıdır. Saha Handikapınız, endeksinizden ve o sahanın eğim derecesinden, saha derecesinden ve par değerinden hesaplanan, belirli bir sahada aldığınız vuruş sayısıdır. Aynı endeks farklı sahalarda farklı saha handikapı verir."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Golf Eğim Hesaplayıcı Nasıl Kullanılır?",
+    "steps": [
+      {
+        "name": "Handikap farkı",
+        "text": "Tur için düzeltilmiş brüt skorunuzu, saha derecesini ve eğim derecesini girin. Hesaplayıcı, o tur için handikap farkınızı bir ondalık basamağa yuvarlanmış olarak döndürür. Handikap Endeksiniz, en son 20 farkınızın en iyi 8'ine dayanır."
+      },
+      {
+        "name": "Saha handikapı",
+        "text": "Handikap endeksinizi ve sahanın eğim derecesini, saha derecesini ve par değerini girin. Hesaplayıcı, saha handikapınızı — o sahada aldığınız vuruş sayısını, en yakın tam sayıya yuvarlanmış olarak — döndürür."
+      },
+      {
+        "name": "Eğim derecesi ölçeği",
+        "text": "Gösterge, sahanın eğim derecesinin 55–155 ölçeğinde nerede olduğunu, 113 standardı işaretlenmiş olarak gösterir. İşaretçiyi sürükleyin veya odaktayken ok tuşlarını kullanarak eğim derecesini değiştirin ve sonucun güncellendiğini izleyin."
+      }
+    ]
+  },
+  "tryIt": "Örnek Dene",
+  "breadcrumbs": [
+    {
+      "label": "Ana Sayfa",
+      "href": "/"
+    },
+    {
+      "label": "Golf Eğim Hesaplayıcı"
+    }
+  ],
+  "authorNote": "<strong>Yazar: James Smith</strong><br />\nBu sayfadaki matematiksel içerik CalculatorSlope\n<a href=\"/editorial-policy/\">yayın standartlarına</a> uyar: formüller\ndoğrulanmıştır, örnekler hesaplayıcının kendisinden çalışılmıştır ve\nözel durumlar açıkça belirtilmiştir."
+}

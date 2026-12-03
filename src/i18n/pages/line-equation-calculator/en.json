@@ -1,0 +1,412 @@
+{
+  "slug": "line-equation-calculator",
+  "title": "Equation of a Line Calculator – All Four Forms 2027",
+  "description": "Find the equation of a line from two points or from a point and a slope in 2027. Get slope-intercept, point-slope, standard, and general forms with steps.",
+  "h1": "Equation of a Line Calculator",
+  "lead": "The **Equation of a Line Calculator** finds the equation of the line through two points, or through a point with a known slope. Get every form of the same line — slope-intercept, point-slope, standard, and general — with steps and an interactive graph.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Equation of a line calculator",
+      "modeLabel": "Calculator mode",
+      "modeTwoPoints": "Two Points",
+      "modePointSlope": "Point & Slope",
+      "dragTip": "Tip: drag the points on the graph, or use the arrow keys when a point is focused. The coordinates below update automatically.",
+      "pointALabel": "Point A",
+      "pointBLabel": "Point B",
+      "pointLabel": "Point",
+      "slopeLabel": "Slope (m)",
+      "inputHint": "Enter a number, decimal, or fraction.",
+      "pointSlopeHint": "Enter one point on the line and the slope.",
+      "calculateButton": "Calculate",
+      "resetButton": "Reset",
+      "tryExampleButton": "Try an Example",
+      "resultsHeading": "Result",
+      "resultEmptyInitial": "Enter the coordinates of two points to calculate the equation of the line.",
+      "resultLabel": "Equation of the line",
+      "copyButton": "Copy Result",
+      "graphSummary": "Graph",
+      "zoomInButton": "Zoom in",
+      "zoomOutButton": "Zoom out",
+      "graphResetButton": "Reset graph",
+      "detailsSummary": "Detailed results",
+      "detailSlope": "Slope (m)",
+      "detailSlopeIntercept": "Slope-intercept form",
+      "detailPointSlope": "Point-slope form",
+      "detailStandard": "Standard form",
+      "detailGeneral": "General form",
+      "detailYIntercept": "Y-intercept (b)",
+      "detailXIntercept": "X-intercept",
+      "detailClassification": "Classification",
+      "stepsHeading": "Step-by-step solution",
+      "stepsEmpty": "Calculation steps will appear here after you calculate the equation of the line.",
+      "graphTitle": "Line graph",
+      "graphDescription": "Interactive graph showing the line. Drag a point to change it, or use the arrow keys when a point is focused.",
+      "graphAriaLabel": "Interactive coordinate graph",
+      "graphEmptyText": "Enter values to draw the line."
+    },
+    "templates": {
+      "errorDistinctPoints": "Enter two distinct points to determine a unique line.",
+      "errorEmpty": "Check the inputs above — the equation of the line cannot be calculated yet.",
+      "graphDescEmpty": "No graph is shown yet. Enter valid values to draw the line.",
+      "graphDescVertical": "Graph of the vertical line {equation} through {pointA} and {pointB}. The slope is undefined.",
+      "graphDescLine": "Graph of the line through {pointA} and {pointB}. Its equation is {equation}.",
+      "noteVertical": "Vertical line — the slope is undefined, so there is no slope-intercept or point-slope form.",
+      "noteHorizontal": "Horizontal line — the slope is 0.",
+      "noteNegative": "Negative slope — the line falls from left to right.",
+      "notePositive": "Positive slope — the line rises from left to right.",
+      "classificationVertical": "Vertical line",
+      "classificationZero": "Zero slope",
+      "classificationNegative": "Negative slope",
+      "classificationPositive": "Positive slope",
+      "statusVertical": "Vertical line {equation}. The slope is undefined.",
+      "statusResult": "Equation of the line is {equation}.",
+      "statusReset": "Calculator reset. Enter values to calculate the equation of the line.",
+      "copyTitle": "Equation of a Line Calculator — CalculatorSlope",
+      "copyPoints": "Points: A {pointA}, B {pointB}",
+      "copySlope": "Slope: {slope}",
+      "copySlopeUndefined": "Slope: undefined",
+      "copySlopeIntercept": "Slope-intercept form: {form}",
+      "copySlopeInterceptEmpty": "Slope-intercept form: —",
+      "copyPointSlope": "Point-slope form: {form}",
+      "copyPointSlopeEmpty": "Point-slope form: —",
+      "copyStandard": "Standard form: {equation}",
+      "copyGeneral": "General form: {equation}",
+      "copyYIntercept": "Y-intercept: {value}",
+      "copyYInterceptEmpty": "Y-intercept: —",
+      "copyXIntercept": "X-intercept: {value}",
+      "copyXInterceptEmpty": "X-intercept: —",
+      "copySuccess": "Copied to clipboard.",
+      "copyFailed": "Copy failed — select the results manually.",
+      "detailSlopeUndefined": "Undefined",
+      "detailSlopeApprox": "{slope} (≈ {decimal})",
+      "detailXInterceptEvery": "Every point on the line",
+      "graphRunLabel": "Run: {run}",
+      "graphRiseLabel": "Rise: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphUndefinedSlope": "Undefined slope",
+      "graphYIntPrefix": "y-int",
+      "graphXIntPrefix": "x-int",
+      "graphPointAriaDraggable": "Point {name} at ({x}, {y}). Use arrow keys to move it.",
+      "graphPointAriaStatic": "Point {name} at ({x}, {y})",
+      "stepTitleFindB": "Step {n}: Find the y-intercept",
+      "stepFindBFormula": "b = y₁ − mx₁",
+      "stepFindBSubstitution": "b = {y1} − {m} × {x1} = {y1} − {mx1} = {b}",
+      "stepFindBDetail": "Substitute the first point into y = mx + b and solve for b.",
+      "stepFindBResult": "b = {b}",
+      "stepTitleGeneralForm": "Step {n}: Write the standard and general forms",
+      "stepGeneralFormFormula": "(y₁ − y₂)x + (x₂ − x₁)y = x₂y₁ − x₁y₂",
+      "stepGeneralFormSubstitution": "({y1} − {y2})x + ({x2} − {x1})y = {x2} × {y1} − {x1} × {y2}",
+      "stepGeneralFormSubstitutionRaw": "({y1} − {y2})x + ({x2} − {x1})y = {x2} × {y1} − {x1} × {y2} — that is, {raw}",
+      "stepGeneralFormDetail": "The general form comes straight from the two points. Simplifying gives the standard form Ax + By = C.",
+      "stepTitleStateResult": "Step {n}: State the result",
+      "stepStateResultDetail": "All of these forms describe the same line: slope-intercept {slopeIntercept}, point-slope {pointSlope}, and standard form {standard}.",
+      "stepTitleIdentifyPS": "Step {n}: Identify the point and the slope",
+      "stepIdentifyPSDetail": "The line passes through {point}, so x₁ = {x1} and y₁ = {y1}. The slope is m = {m}.",
+      "stepIdentifyPSResult": "Point {point}, m = {m}",
+      "stepTitleWriteSI": "Step {n}: Write the slope-intercept form",
+      "stepWriteSIFormula": "y = mx + b",
+      "stepWriteSIDetail": "Replace m with {m} and b with {b}.",
+      "stepTitleWritePS": "Step {n}: Write the point-slope form",
+      "stepWritePSFormula": "y − y₁ = m(x − x₁)",
+      "stepWritePSDetailTwoPoints": "Use point A {point} as the anchor.",
+      "stepWritePSDetailPoint": "Use {point} as the anchor point.",
+      "stepTitleWriteEquation": "Step {n}: Write the equation of the line",
+      "stepIdenticalDetail": "Two identical points do not determine a unique line, so there is no equation to write.",
+      "stepIdenticalResult": "No unique line",
+      "stepVerticalStateDetail": "A vertical line has no slope, so it has no slope-intercept or point-slope form. Its equation is {standard}."
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Equation of a Line Calculator diagram: y = 2x + 1 through (1, 3) and (4, 9)",
+          "caption": "Equation of a Line Calculator — y = 2x + 1 through (1, 3) and (4, 9)",
+          "height": 300,
+          "src": "/images/line-equation-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "The equation of a line is an equation whose solutions are exactly the points on that line. A point lies on the line when its coordinates satisfy the equation, and no other point does. Two distinct points determine exactly one line, so two points are enough to find its equation.",
+          "type": "p"
+        },
+        {
+          "text": "One line can be written in several forms. Slope-intercept form shows the slope and the y-intercept. Point-slope form shows a point and the slope. Standard form and general form use integer coefficients. They look different, but they describe the same line — any point that satisfies one form satisfies them all.",
+          "type": "p"
+        }
+      ],
+      "h2": "What Is the Equation of a Line?",
+      "id": "what-is-the-equation-of-a-line"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Everything starts with the slope between the two points:",
+          "type": "p"
+        },
+        {
+          "tex": "m = \\frac{y_2 - y_1}{x_2 - x_1}",
+          "type": "formula"
+        },
+        {
+          "text": "Then the y-intercept comes from the first point:",
+          "type": "p"
+        },
+        {
+          "tex": "b = y_1 - mx_1",
+          "type": "formula"
+        },
+        {
+          "text": "With m and b known, the line can be written in slope-intercept form and in point-slope form:",
+          "type": "p"
+        },
+        {
+          "tex": "y = mx + b",
+          "type": "formula"
+        },
+        {
+          "tex": "y - y_1 = m(x - x_1)",
+          "type": "formula"
+        },
+        {
+          "text": "The standard form uses integer coefficients, Ax + By = C:",
+          "type": "p"
+        },
+        {
+          "tex": "Ax + By = C",
+          "type": "formula"
+        },
+        {
+          "text": "The general form is built directly from the two points, and it works for vertical lines too, because it never divides by the horizontal change:",
+          "type": "p"
+        },
+        {
+          "tex": "(y_1 - y_2)x + (x_2 - x_1)y = x_2y_1 - x_1y_2",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Symbol",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Slope of the line"
+            ],
+            [
+              "<em>b</em>",
+              "Y-intercept"
+            ],
+            [
+              "<em>x&#8321;, y&#8321;</em>",
+              "Coordinates of the first point"
+            ],
+            [
+              "<em>x&#8322;, y&#8322;</em>",
+              "Coordinates of the second point"
+            ],
+            [
+              "<em>A, B, C</em>",
+              "Integer coefficients of the standard form"
+            ]
+          ],
+          "type": "table"
+        }
+      ],
+      "h2": "Equation of a Line Formulas",
+      "id": "equation-of-a-line-formulas"
+    },
+    {
+      "blocks": [
+        {
+          "text": "From Two Points",
+          "type": "h3"
+        },
+        {
+          "text": "Choose the Two Points mode and enter both points. The calculator finds the slope, then the y-intercept, then writes the line in slope-intercept, point-slope, standard, and general form. Drag either point on the graph to change the line and watch all four forms update together.",
+          "type": "p"
+        },
+        {
+          "text": "From a Point and a Slope",
+          "type": "h3"
+        },
+        {
+          "text": "Choose the Point & Slope mode and enter one point and the slope. The calculator finds the y-intercept from b = y₁ − mx₁ and writes the same four forms.",
+          "type": "p"
+        }
+      ],
+      "h2": "How to Use the Equation of a Line Calculator",
+      "id": "how-to-use"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Each example below shows the full calculation. Select &ldquo;Try This Example&rdquo; to load it into the calculator above.",
+          "type": "p"
+        },
+        {
+          "answer": "Answer: y = 2x + 1, y − 3 = 2(x − 1), and 2x − y = −1 — all the same line.",
+          "given": "Given: (1, 3) and (4, 9).",
+          "mode": "two-points",
+          "steps": [
+            "Find the slope: m = (9 − 3) / (4 − 1) = 6 / 3 = 2.",
+            "Find the y-intercept: b = 3 − 2 × 1 = 1.",
+            "Slope-intercept form: y = 2x + 1.",
+            "Point-slope form: y − 3 = 2(x − 1).",
+            "Standard and general form: 2x − y = −1."
+          ],
+          "title": "Example 1 — Two points, all four forms",
+          "type": "example",
+          "values": {
+            "x1": "1",
+            "x2": "4",
+            "y1": "3",
+            "y2": "9"
+          }
+        },
+        {
+          "answer": "Answer: x = 4. The slope is undefined.",
+          "given": "Given: (4, 1) and (4, 7).",
+          "mode": "two-points",
+          "steps": [
+            "The x-coordinates are equal, so the run is 0 and the slope is undefined.",
+            "The line is vertical, so it has no slope-intercept or point-slope form.",
+            "The general form gives x = 4."
+          ],
+          "title": "Example 2 — Vertical line",
+          "type": "example",
+          "values": {
+            "x1": "4",
+            "x2": "4",
+            "y1": "1",
+            "y2": "7"
+          }
+        },
+        {
+          "answer": "Answer: y = 5. The slope is 0 and the line is horizontal.",
+          "given": "Given: (0, 5) and (3, 5).",
+          "mode": "two-points",
+          "steps": [
+            "Find the slope: m = (5 − 5) / (3 − 0) = 0 / 3 = 0.",
+            "Find the y-intercept: b = 5 − 0 × 0 = 5.",
+            "The slope-intercept form is y = 0x + 5, which simplifies to y = 5."
+          ],
+          "title": "Example 3 — Horizontal line",
+          "type": "example",
+          "values": {
+            "x1": "0",
+            "x2": "3",
+            "y1": "5",
+            "y2": "5"
+          }
+        }
+      ],
+      "h2": "Equation of a Line Calculator Examples",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Vertical lines.** When both points share the same x-coordinate, the slope is undefined and the line is x = a. There is no slope-intercept or point-slope form, but the standard and general forms still work.",
+          "type": "p"
+        },
+        {
+          "text": "**Horizontal lines.** When both points share the same y-coordinate, the slope is 0 and the line is y = b. It has no single x-intercept unless b = 0, in which case the line is the x-axis itself.",
+          "type": "p"
+        },
+        {
+          "text": "**Identical points.** Two identical points do not determine a unique line, so there is no equation to find.",
+          "type": "p"
+        }
+      ],
+      "h2": "Special Cases and Limitations",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "find the slope of a line from two points, an equation, or rise and run.",
+              "href": "/",
+              "name": "Slope Calculator"
+            },
+            {
+              "description": "write a line through a known point with a known slope.",
+              "href": "/point-slope-form-calculator/",
+              "name": "Point Slope Form Calculator"
+            },
+            {
+              "description": "write a line as y = mx + b.",
+              "href": "/slope-intercept-form-calculator/",
+              "name": "Slope Intercept Form Calculator"
+            },
+            {
+              "description": "find a line parallel or perpendicular to a given line through a point.",
+              "href": "/parallel-perpendicular-line-calculator/",
+              "name": "Parallel and Perpendicular Line Calculator"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Related Calculators",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Frequently Asked Questions",
+    "items": [
+      {
+        "answer": "First find the slope with m = (y₂ − y₁) / (x₂ − x₁). Then find the y-intercept with b = y₁ − mx₁. The equation is y = mx + b. For example, the points (1, 3) and (4, 9) give m = 2 and b = 1, so the equation is y = 2x + 1.",
+        "question": "How do you find the equation of a line from two points?"
+      },
+      {
+        "answer": "The same line can be written in slope-intercept form (y = mx + b), point-slope form (y − y₁ = m(x − x₁)), standard form (Ax + By = C), and general form ((y₁ − y₂)x + (x₂ − x₁)y = x₂y₁ − x₁y₂). Each form shows the same line from a different angle: slope-intercept form shows the slope and intercept, point-slope form shows a point and the slope, and standard and general forms use integer coefficients.",
+        "question": "What are the different forms of the equation of a line?"
+      },
+      {
+        "answer": "A vertical line has the equation x = a, where a is the x-coordinate shared by every point on the line. For example, the points (4, 1) and (4, 7) give the line x = 4. A vertical line has no slope, so it has no slope-intercept or point-slope form.",
+        "question": "How do you find the equation of a vertical line?"
+      },
+      {
+        "answer": "The general form built from two points (x₁, y₁) and (x₂, y₂) is (y₁ − y₂)x + (x₂ − x₁)y = x₂y₁ − x₁y₂. It works for every line, including vertical lines, because it never divides by the horizontal change. After simplifying, it matches the standard form Ax + By = C.",
+        "question": "What is the general form of a line?"
+      },
+      {
+        "answer": "Yes. The forms are rearrangements of one another, not different lines. For the points (1, 3) and (4, 9), y = 2x + 1, y − 3 = 2(x − 1), and 2x − y = −1 all describe the same line: any point that satisfies one satisfies all of them.",
+        "question": "Do all the forms describe the same line?"
+      },
+      {
+        "answer": "Two identical points do not determine a unique line — infinitely many lines pass through a single point — so there is no equation to find. The calculator reports that the points do not determine a unique line.",
+        "question": "What if the two points are the same?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "How to Use the Equation of a Line Calculator",
+    "steps": [
+      {
+        "name": "From Two Points",
+        "text": "Choose the Two Points mode and enter both points. The calculator finds the slope, then the y-intercept, then writes the line in slope-intercept, point-slope, standard, and general form. Drag either point on the graph to change the line and watch all four forms update together."
+      },
+      {
+        "name": "From a Point and a Slope",
+        "text": "Choose the Point & Slope mode and enter one point and the slope. The calculator finds the y-intercept from b = y₁ − mx₁ and writes the same four forms."
+      }
+    ]
+  },
+  "tryIt": "Try This Example",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Home"
+    },
+    {
+      "label": "Equation of a Line Calculator"
+    }
+  ],
+  "authorNote": "<strong>Author: James Smith</strong><br />\nMathematical content on this page follows the CalculatorSlope\neditorial standards: formulas are verified, examples are worked\nfrom the calculator itself, and special cases are stated plainly.\nSee the <a href=\"/editorial-policy/\">Editorial Policy</a> for how\nformulas and examples are checked."
+}

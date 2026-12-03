@@ -1,0 +1,412 @@
+{
+  "slug": "line-equation-calculator",
+  "title": "Doğru Denklemi Hesaplayıcı – Dört Biçimin Tümü 2027",
+  "description": "2027'de iki noktadan veya bir nokta ve bir eğimden bir doğrunun denklemini bulun. Eğim-kesim, nokta-eğim, standart ve genel biçimleri adımlarla alın.",
+  "h1": "Doğru Denklemi Hesaplayıcı",
+  "lead": "**Doğru Denklemi Hesaplayıcı**, iki noktadan geçen doğrunun veya bilinen eğimli bir noktadan geçen doğrunun denklemini bulur. Aynı doğrunun her biçimini — eğim-kesim, nokta-eğim, standart ve genel — adımlarla ve etkileşimli bir grafikle alın.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Doğru denklemi hesaplayıcı",
+      "modeLabel": "Hesaplayıcı modu",
+      "modeTwoPoints": "İki Nokta",
+      "modePointSlope": "Nokta ve Eğim",
+      "dragTip": "İpucu: grafikteki noktaları sürükleyin veya bir nokta odaklandığında ok tuşlarını kullanın. Aşağıdaki koordinatlar otomatik olarak güncellenir.",
+      "pointALabel": "A Noktası",
+      "pointBLabel": "B Noktası",
+      "pointLabel": "Nokta",
+      "slopeLabel": "Eğim (m)",
+      "inputHint": "Bir sayı, ondalık veya kesir girin.",
+      "pointSlopeHint": "Doğru üzerinde bir nokta ve eğimi girin.",
+      "calculateButton": "Hesapla",
+      "resetButton": "Sıfırla",
+      "tryExampleButton": "Örnek Dene",
+      "resultsHeading": "Sonuç",
+      "resultEmptyInitial": "Doğrunun denklemini hesaplamak için iki noktanın koordinatlarını girin.",
+      "resultLabel": "Doğrunun denklemi",
+      "copyButton": "Sonucu Kopyala",
+      "graphSummary": "Grafik",
+      "zoomInButton": "Yakınlaştır",
+      "zoomOutButton": "Uzaklaştır",
+      "graphResetButton": "Grafiği sıfırla",
+      "detailsSummary": "Ayrıntılı sonuçlar",
+      "detailSlope": "Eğim (m)",
+      "detailSlopeIntercept": "Eğim-kesim biçimi",
+      "detailPointSlope": "Nokta-eğim biçimi",
+      "detailStandard": "Standart biçim",
+      "detailGeneral": "Genel biçim",
+      "detailYIntercept": "Y-kesim noktası (b)",
+      "detailXIntercept": "X-kesim noktası",
+      "detailClassification": "Sınıflandırma",
+      "stepsHeading": "Adım adım çözüm",
+      "stepsEmpty": "Hesaplama adımları, doğrunun denklemini hesapladıktan sonra burada görünür.",
+      "graphTitle": "Doğru grafiği",
+      "graphDescription": "Doğruyu gösteren etkileşimli grafik. Değiştirmek için bir noktayı sürükleyin veya bir nokta odaklandığında ok tuşlarını kullanın.",
+      "graphAriaLabel": "Etkileşimli koordinat grafiği",
+      "graphEmptyText": "Doğruyu çizmek için değerler girin."
+    },
+    "templates": {
+      "errorDistinctPoints": "Tek bir doğru belirlemek için iki farklı nokta girin.",
+      "errorEmpty": "Yukarıdaki girdileri kontrol edin — doğrunun denklemi henüz hesaplanamıyor.",
+      "graphDescEmpty": "Henüz grafik gösterilmiyor. Doğruyu çizmek için geçerli değerler girin.",
+      "graphDescVertical": "{pointA} ve {pointB} noktalarından geçen dik doğrunun {equation} grafiği. Eğim tanımsızdır.",
+      "graphDescLine": "{pointA} ve {pointB} noktalarından geçen doğrunun grafiği. Denklemi {equation}'dir.",
+      "noteVertical": "Dik doğru — eğim tanımsızdır; bu nedenle eğim-kesim veya nokta-eğim biçimi yoktur.",
+      "noteHorizontal": "Yatay doğru — eğim 0'dır.",
+      "noteNegative": "Negatif eğim — doğru soldan sağa alçalır.",
+      "notePositive": "Pozitif eğim — doğru soldan sağa yükselir.",
+      "classificationVertical": "Dik doğru",
+      "classificationZero": "Sıfır eğim",
+      "classificationNegative": "Negatif eğim",
+      "classificationPositive": "Pozitif eğim",
+      "statusVertical": "Dik doğru {equation}. Eğim tanımsızdır.",
+      "statusResult": "Doğrunun denklemi {equation}'dir.",
+      "statusReset": "Hesaplayıcı sıfırlandı. Doğrunun denklemini hesaplamak için değerler girin.",
+      "copyTitle": "Doğru Denklemi Hesaplayıcı — CalculatorSlope",
+      "copyPoints": "Noktalar: A {pointA}, B {pointB}",
+      "copySlope": "Eğim: {slope}",
+      "copySlopeUndefined": "Eğim: tanımsız",
+      "copySlopeIntercept": "Eğim-kesim biçimi: {form}",
+      "copySlopeInterceptEmpty": "Eğim-kesim biçimi: —",
+      "copyPointSlope": "Nokta-eğim biçimi: {form}",
+      "copyPointSlopeEmpty": "Nokta-eğim biçimi: —",
+      "copyStandard": "Standart biçim: {equation}",
+      "copyGeneral": "Genel biçim: {equation}",
+      "copyYIntercept": "Y-kesim noktası: {value}",
+      "copyYInterceptEmpty": "Y-kesim noktası: —",
+      "copyXIntercept": "X-kesim noktası: {value}",
+      "copyXInterceptEmpty": "X-kesim noktası: —",
+      "copySuccess": "Panoya kopyalandı.",
+      "copyFailed": "Kopyalama başarısız — sonuçları el ile seçin.",
+      "detailSlopeUndefined": "Tanımsız",
+      "detailSlopeApprox": "{slope} (≈ {decimal})",
+      "detailXInterceptEvery": "Doğru üzerindeki her nokta",
+      "graphRunLabel": "Mesafe: {run}",
+      "graphRiseLabel": "Yükselme: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphUndefinedSlope": "Tanımsız eğim",
+      "graphYIntPrefix": "y-kes",
+      "graphXIntPrefix": "x-kes",
+      "graphPointAriaDraggable": "{name} noktası ({x}, {y}) konumunda. Taşımak için ok tuşlarını kullanın.",
+      "graphPointAriaStatic": "{name} noktası ({x}, {y}) konumunda",
+      "stepTitleFindB": "Adım {n}: Y-kesim noktasını bulun",
+      "stepFindBFormula": "b = y₁ − mx₁",
+      "stepFindBSubstitution": "b = {y1} − {m} × {x1} = {y1} − {mx1} = {b}",
+      "stepFindBDetail": "İlk noktayı y = mx + b denkleminde yerine koyun ve b'yi çözün.",
+      "stepFindBResult": "b = {b}",
+      "stepTitleGeneralForm": "Adım {n}: Standart ve genel biçimleri yazın",
+      "stepGeneralFormFormula": "(y₁ − y₂)x + (x₂ − x₁)y = x₂y₁ − x₁y₂",
+      "stepGeneralFormSubstitution": "({y1} − {y2})x + ({x2} − {x1})y = {x2} × {y1} − {x1} × {y2}",
+      "stepGeneralFormSubstitutionRaw": "({y1} − {y2})x + ({x2} − {x1})y = {x2} × {y1} − {x1} × {y2} — yani {raw}",
+      "stepGeneralFormDetail": "Genel biçim doğrudan iki noktadan gelir. Sadeleştirme, Ax + By = C standart biçimini verir.",
+      "stepTitleStateResult": "Adım {n}: Sonucu belirtin",
+      "stepStateResultDetail": "Bu biçimlerin tümü aynı doğruyu tanımlar: eğim-kesim {slopeIntercept}, nokta-eğim {pointSlope} ve standart biçim {standard}.",
+      "stepTitleIdentifyPS": "Adım {n}: Noktayı ve eğimi belirleyin",
+      "stepIdentifyPSDetail": "Doğru {point} noktasından geçer; bu nedenle x₁ = {x1} ve y₁ = {y1}. Eğim m = {m}'dir.",
+      "stepIdentifyPSResult": "{point} noktası, m = {m}",
+      "stepTitleWriteSI": "Adım {n}: Eğim-kesim biçimini yazın",
+      "stepWriteSIFormula": "y = mx + b",
+      "stepWriteSIDetail": "m yerine {m}, b yerine {b} koyun.",
+      "stepTitleWritePS": "Adım {n}: Nokta-eğim biçimini yazın",
+      "stepWritePSFormula": "y − y₁ = m(x − x₁)",
+      "stepWritePSDetailTwoPoints": "A {point} noktasını dayanak olarak kullanın.",
+      "stepWritePSDetailPoint": "{point} noktasını dayanak noktası olarak kullanın.",
+      "stepTitleWriteEquation": "Adım {n}: Doğrunun denklemini yazın",
+      "stepIdenticalDetail": "İki özdeş nokta tek bir doğru belirlemez; bu nedenle yazılacak denklem yoktur.",
+      "stepIdenticalResult": "Tek bir doğru yok",
+      "stepVerticalStateDetail": "Dik bir doğrunun eğimi yoktur; bu nedenle eğim-kesim veya nokta-eğim biçimi yoktur. Denklemi {standard}'dir."
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Doğru Denklemi Hesaplayıcı şeması: (1, 3) ve (4, 9) noktalarından geçen y = 2x + 1",
+          "caption": "Doğru Denklemi Hesaplayıcı — (1, 3) ve (4, 9) noktalarından geçen y = 2x + 1",
+          "height": 300,
+          "src": "/images/line-equation-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "Bir doğrunun denklemi, çözümleri tam olarak o doğru üzerindeki noktalar olan bir denklemdir. Bir nokta, koordinatları denklemi sağladığında doğru üzerinde yer alır; başka hiçbir nokta yer almaz. İki farklı nokta tam olarak bir doğru belirler; bu nedenle iki nokta denklemini bulmak için yeterlidir.",
+          "type": "p"
+        },
+        {
+          "text": "Bir doğru birkaç biçimde yazılabilir. Eğim-kesim biçimi eğimi ve y-kesim noktasını gösterir. Nokta-eğim biçimi bir noktayı ve eğimi gösterir. Standart biçim ve genel biçim tam sayı katsayılar kullanır. Farklı görünürler ama aynı doğruyu tanımlarlar — bir biçimi sağlayan her nokta hepsini sağlar.",
+          "type": "p"
+        }
+      ],
+      "h2": "Doğrunun Denklemi Nedir?",
+      "id": "what-is-the-equation-of-a-line"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Her şey iki nokta arasındaki eğimle başlar:",
+          "type": "p"
+        },
+        {
+          "tex": "m = \\frac{y_2 - y_1}{x_2 - x_1}",
+          "type": "formula"
+        },
+        {
+          "text": "Ardından y-kesim noktası ilk noktadan gelir:",
+          "type": "p"
+        },
+        {
+          "tex": "b = y_1 - mx_1",
+          "type": "formula"
+        },
+        {
+          "text": "m ve b bilindiğinde doğru, eğim-kesim biçiminde ve nokta-eğim biçiminde yazılabilir:",
+          "type": "p"
+        },
+        {
+          "tex": "y = mx + b",
+          "type": "formula"
+        },
+        {
+          "tex": "y - y_1 = m(x - x_1)",
+          "type": "formula"
+        },
+        {
+          "text": "Standart biçim tam sayı katsayılar kullanır, Ax + By = C:",
+          "type": "p"
+        },
+        {
+          "tex": "Ax + By = C",
+          "type": "formula"
+        },
+        {
+          "text": "Genel biçim doğrudan iki noktadan oluşturulur ve dik doğrular için de çalışır; çünkü hiçbir zaman yatay değişime bölmez:",
+          "type": "p"
+        },
+        {
+          "tex": "(y_1 - y_2)x + (x_2 - x_1)y = x_2y_1 - x_1y_2",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Sembol",
+            "Anlamı"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Doğrunun eğimi"
+            ],
+            [
+              "<em>b</em>",
+              "Y-kesim noktası"
+            ],
+            [
+              "<em>x&#8321;, y&#8321;</em>",
+              "İlk noktanın koordinatları"
+            ],
+            [
+              "<em>x&#8322;, y&#8322;</em>",
+              "İkinci noktanın koordinatları"
+            ],
+            [
+              "<em>A, B, C</em>",
+              "Standart biçimin tam sayı katsayıları"
+            ]
+          ],
+          "type": "table"
+        }
+      ],
+      "h2": "Doğru Denklemi Formülleri",
+      "id": "equation-of-a-line-formulas"
+    },
+    {
+      "blocks": [
+        {
+          "text": "İki Noktadan",
+          "type": "h3"
+        },
+        {
+          "text": "İki Nokta modunu seçin ve her iki noktayı girin. Hesaplayıcı eğimi, ardından y-kesim noktasını bulur, sonra doğruyu eğim-kesim, nokta-eğim, standart ve genel biçimde yazar. Doğruyu değiştirmek için grafikteki noktalardan birini sürükleyin ve dört biçimin birlikte güncellendiğini izleyin.",
+          "type": "p"
+        },
+        {
+          "text": "Bir Nokta ve Bir Eğimden",
+          "type": "h3"
+        },
+        {
+          "text": "Nokta ve Eğim modunu seçin ve bir nokta ile eğimi girin. Hesaplayıcı y-kesim noktasını b = y₁ − mx₁ formülünden bulur ve aynı dört biçimi yazar.",
+          "type": "p"
+        }
+      ],
+      "h2": "Doğru Denklemi Hesaplayıcı Nasıl Kullanılır",
+      "id": "how-to-use"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Aşağıdaki her örnek tam hesaplamayı gösterir. Yukarıdaki hesaplayıcıya yüklemek için “Örnek Dene”yi seçin.",
+          "type": "p"
+        },
+        {
+          "answer": "Cevap: y = 2x + 1, y − 3 = 2(x − 1) ve 2x − y = −1 — hepsi aynı doğru.",
+          "given": "Verilen: (1, 3) ve (4, 9).",
+          "mode": "two-points",
+          "steps": [
+            "Eğimi bulun: m = (9 − 3) / (4 − 1) = 6 / 3 = 2.",
+            "Y-kesim noktasını bulun: b = 3 − 2 × 1 = 1.",
+            "Eğim-kesim biçimi: y = 2x + 1.",
+            "Nokta-eğim biçimi: y − 3 = 2(x − 1).",
+            "Standart ve genel biçim: 2x − y = −1."
+          ],
+          "title": "Örnek 1 — İki nokta, dört biçimin tümü",
+          "type": "example",
+          "values": {
+            "x1": "1",
+            "x2": "4",
+            "y1": "3",
+            "y2": "9"
+          }
+        },
+        {
+          "answer": "Cevap: x = 4. Eğim tanımsızdır.",
+          "given": "Verilen: (4, 1) ve (4, 7).",
+          "mode": "two-points",
+          "steps": [
+            "x koordinatları eşittir; bu nedenle mesafe 0'dır ve eğim tanımsızdır.",
+            "Doğru diktir; bu nedenle eğim-kesim veya nokta-eğim biçimi yoktur.",
+            "Genel biçim x = 4 verir."
+          ],
+          "title": "Örnek 2 — Dik doğru",
+          "type": "example",
+          "values": {
+            "x1": "4",
+            "x2": "4",
+            "y1": "1",
+            "y2": "7"
+          }
+        },
+        {
+          "answer": "Cevap: y = 5. Eğim 0'dır ve doğru yataydır.",
+          "given": "Verilen: (0, 5) ve (3, 5).",
+          "mode": "two-points",
+          "steps": [
+            "Eğimi bulun: m = (5 − 5) / (3 − 0) = 0 / 3 = 0.",
+            "Y-kesim noktasını bulun: b = 5 − 0 × 0 = 5.",
+            "Eğim-kesim biçimi y = 0x + 5'tir; bu y = 5 olarak sadeleşir."
+          ],
+          "title": "Örnek 3 — Yatay doğru",
+          "type": "example",
+          "values": {
+            "x1": "0",
+            "x2": "3",
+            "y1": "5",
+            "y2": "5"
+          }
+        }
+      ],
+      "h2": "Doğru Denklemi Hesaplayıcı Örnekleri",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Dik doğrular.** Her iki nokta da aynı x koordinatını paylaştığında eğim tanımsızdır ve doğru x = a'dır. Eğim-kesim veya nokta-eğim biçimi yoktur ama standart ve genel biçimler hâlâ çalışır.",
+          "type": "p"
+        },
+        {
+          "text": "**Yatay doğrular.** Her iki nokta da aynı y koordinatını paylaştığında eğim 0'dır ve doğru y = b'dir. b = 0 olmadıkça tek bir x-kesim noktası yoktur; bu durumda doğru x ekseninin kendisidir.",
+          "type": "p"
+        },
+        {
+          "text": "**Özdeş noktalar.** İki özdeş nokta tek bir doğru belirlemez; bu nedenle bulunacak denklem yoktur.",
+          "type": "p"
+        }
+      ],
+      "h2": "Özel Durumlar ve Sınırlamalar",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "iki noktadan, bir denklemden veya yükselme ve mesafeden bir doğrunun eğimini bulun.",
+              "href": "/",
+              "name": "Eğim Hesaplayıcı"
+            },
+            {
+              "description": "bilinen eğimli, bilinen bir noktadan geçen bir doğru yazın.",
+              "href": "/point-slope-form-calculator/",
+              "name": "Nokta-Eğim Formu Hesaplayıcı"
+            },
+            {
+              "description": "bir doğruyu y = mx + b olarak yazın.",
+              "href": "/slope-intercept-form-calculator/",
+              "name": "Eğim-Kesim Formu Hesaplayıcı"
+            },
+            {
+              "description": "bir noktadan geçen, verilen bir doğruya paralel veya dik bir doğru bulun.",
+              "href": "/parallel-perpendicular-line-calculator/",
+              "name": "Paralel ve Dik Doğru Hesaplayıcı"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "İlgili Hesaplayıcılar",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Sıkça Sorulan Sorular",
+    "items": [
+      {
+        "answer": "Önce eğimi m = (y₂ − y₁) / (x₂ − x₁) ile bulun. Ardından y-kesim noktasını b = y₁ − mx₁ ile bulun. Denklem y = mx + b'dir. Örneğin, (1, 3) ve (4, 9) noktaları m = 2 ve b = 1 verir; bu nedenle denklem y = 2x + 1'dir.",
+        "question": "İki noktadan bir doğrunun denklemi nasıl bulunur?"
+      },
+      {
+        "answer": "Aynı doğru eğim-kesim biçiminde (y = mx + b), nokta-eğim biçiminde (y − y₁ = m(x − x₁)), standart biçimde (Ax + By = C) ve genel biçimde ((y₁ − y₂)x + (x₂ − x₁)y = x₂y₁ − x₁y₂) yazılabilir. Her biçim aynı doğruyu farklı bir açıdan gösterir: eğim-kesim biçimi eğimi ve kesim noktasını gösterir, nokta-eğim biçimi bir noktayı ve eğimi gösterir, standart ve genel biçimler ise tam sayı katsayılar kullanır.",
+        "question": "Bir doğrunun denkleminin farklı biçimleri nelerdir?"
+      },
+      {
+        "answer": "Dik bir doğrunun denklemi x = a'dır; burada a, doğru üzerindeki her noktanın paylaştığı x koordinatıdır. Örneğin, (4, 1) ve (4, 7) noktaları x = 4 doğrusunu verir. Dik bir doğrunun eğimi yoktur; bu nedenle eğim-kesim veya nokta-eğim biçimi yoktur.",
+        "question": "Dik bir doğrunun denklemi nasıl bulunur?"
+      },
+      {
+        "answer": "İki noktadan (x₁, y₁) ve (x₂, y₂) oluşturulan genel biçim (y₁ − y₂)x + (x₂ − x₁)y = x₂y₁ − x₁y₂'dir. Dik doğrular dahil her doğru için çalışır; çünkü hiçbir zaman yatay değişime bölmez. Sadeleştirmeden sonra Ax + By = C standart biçimiyle eşleşir.",
+        "question": "Bir doğrunun genel biçimi nedir?"
+      },
+      {
+        "answer": "Evet. Biçimler birbirinin yeniden düzenlenmesidir, farklı doğrular değildir. (1, 3) ve (4, 9) noktaları için y = 2x + 1, y − 3 = 2(x − 1) ve 2x − y = −1 aynı doğruyu tanımlar: birini sağlayan her nokta hepsini sağlar.",
+        "question": "Tüm biçimler aynı doğruyu mu tanımlar?"
+      },
+      {
+        "answer": "İki özdeş nokta tek bir doğru belirlemez — bir noktadan sonsuz sayıda doğru geçer — bu nedenle bulunacak denklem yoktur. Hesaplayıcı, noktaların tek bir doğru belirlemediğini bildirir.",
+        "question": "İki nokta aynıysa ne olur?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Doğru Denklemi Hesaplayıcı Nasıl Kullanılır",
+    "steps": [
+      {
+        "name": "İki Noktadan",
+        "text": "İki Nokta modunu seçin ve her iki noktayı girin. Hesaplayıcı eğimi, ardından y-kesim noktasını bulur, sonra doğruyu eğim-kesim, nokta-eğim, standart ve genel biçimde yazar. Doğruyu değiştirmek için grafikteki noktalardan birini sürükleyin ve dört biçimin birlikte güncellendiğini izleyin."
+      },
+      {
+        "name": "Bir Nokta ve Bir Eğimden",
+        "text": "Nokta ve Eğim modunu seçin ve bir nokta ile eğimi girin. Hesaplayıcı y-kesim noktasını b = y₁ − mx₁ formülünden bulur ve aynı dört biçimi yazar."
+      }
+    ]
+  },
+  "tryIt": "Örnek Dene",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Ana Sayfa"
+    },
+    {
+      "label": "Doğru Denklemi Hesaplayıcı"
+    }
+  ],
+  "authorNote": "<strong>Yazar: James Smith</strong><br />\nBu sayfadaki matematiksel içerik CalculatorSlope yayın standartlarına uyar:\nformüller doğrulanmıştır, örnekler hesaplayıcının kendisinden çalışılmıştır ve\nözel durumlar açıkça belirtilmiştir.\nFormüllerin ve örneklerin nasıl denetlendiğini öğrenmek için <a href=\"/editorial-policy/\">Yayın Politikası</a> sayfasına bakın."
+}

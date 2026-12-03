@@ -1,0 +1,477 @@
+{
+  "slug": "slope-intercept-form-calculator",
+  "title": "傾き切片形計算機 (y = mx + b) – ステップ 2027",
+  "description": "2027年、傾きと切片、傾きと点、2点、または標準形の方程式から、傾き切片形y = mx + bをステップ付きで求めます。",
+  "h1": "傾き切片形計算機",
+  "lead": "**傾き切片形計算機**は、任意の直線をy = mx + bと書きます。傾きとy切片、傾きと点、2点、または標準形の方程式を入力すると、切片、ステップ、グラフとともに傾き切片形が得られます。",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "傾き切片形計算機",
+      "modeLabel": "計算機モード",
+      "modeSlopeIntercept": "傾きと切片",
+      "modeSlopePoint": "傾きと点",
+      "modeTwoPoints": "2点",
+      "modeConvert": "方程式を変換",
+      "modeYIntercept": "Y切片を求める",
+      "slopeLabel": "傾き (m)",
+      "yInterceptLabel": "y切片 (b)",
+      "slopeSliderLabel": "傾き (m) を調整する",
+      "yInterceptSliderLabel": "y切片（b）を調整する",
+      "inputHint": "数値、小数、または分数を入力してください。",
+      "slopePointHint": "傾きと直線上の1点を入力してください。",
+      "twoPointsHint": "直線上の2点の座標を入力してください。",
+      "pointALabel": "点A",
+      "pointBLabel": "点B",
+      "convertLabel": "一次方程式",
+      "convertHint": "y = 2x + 1、2x + 4y = 12、x = 4のような方程式を入力してください。",
+      "yintHint": "y = 2x + 1や2x + 4y = 12のような方程式を入力して、y切片を求めます。",
+      "calculateButton": "計算",
+      "resetButton": "リセット",
+      "tryExampleButton": "例を試す",
+      "resultsHeading": "結果",
+      "resultEmptyInitial": "傾きとy切片を入力して、傾き切片形を計算します。",
+      "resultLabel": "傾き切片形",
+      "copyButton": "結果をコピー",
+      "graphSummary": "グラフ",
+      "zoomInButton": "拡大",
+      "zoomOutButton": "縮小",
+      "graphResetButton": "グラフをリセット",
+      "detailsSummary": "詳細な結果",
+      "detailSlope": "傾き (m)",
+      "detailYIntercept": "y切片 (b)",
+      "detailXIntercept": "x切片",
+      "detailStandard": "標準形",
+      "detailPointSlope": "点斜式",
+      "detailClassification": "分類",
+      "stepsHeading": "ステップバイステップの解法",
+      "stepsEmpty": "傾き切片形を計算すると、計算ステップがここに表示されます。",
+      "graphTitle": "直線グラフ",
+      "graphDescription": "直線を示すインタラクティブなグラフ。点をドラッグして変更するか、点にフォーカスした状態で矢印キーを使ってください。",
+      "graphAriaLabel": "インタラクティブな座標グラフ",
+      "graphEmptyText": "値を入力して直線を描いてください。"
+    },
+    "templates": {
+      "errorDistinctPoints": "一意の直線を決定するには、2つの異なる点を入力してください。",
+      "errorDegenerateAll": "この方程式はすべての点で満たされるため、一意の直線は決まりません。",
+      "errorDegenerateNone": "この方程式には解がないため、直線を表しません。",
+      "errorNoUniqueLine": "この方程式は一意の直線を表しません。",
+      "errorEmpty": "上の入力を確認してください — 傾き切片形はまだ計算できません。",
+      "graphDescEmpty": "グラフはまだ表示されていません。有効な値を入力して直線を描きます。",
+      "graphDescLine": "直線{equation}のグラフ。y軸と(0, {yInt})で、x軸と({xInt}, 0)で交わります。",
+      "graphDescLineNoXInt": "直線{equation}のグラフ。y軸と(0, {yInt})で交わります。",
+      "graphDescVertical": "垂直な直線{equation}のグラフ。y = mx + bとは書けません。",
+      "noteNoYIntercept": "垂直な直線はy軸と決して交わらないため、y切片がありません。",
+      "noteVertical": "垂直な直線は、傾きが未定義のため、y = mx + bとは書けません。",
+      "noteHorizontal": "水平な直線 — 傾きは0です。",
+      "noteNegative": "負の傾き — 直線は左から右へ下降します。",
+      "notePositive": "正の傾き — 直線は左から右へ上昇します。",
+      "classificationVertical": "垂直な直線",
+      "classificationZero": "傾きゼロ",
+      "classificationNegative": "負の傾き",
+      "classificationPositive": "正の傾き",
+      "primaryNoYIntercept": "y切片なし",
+      "statusNoYIntercept": "y切片なし: 直線は垂直です。",
+      "statusVertical": "垂直な直線{equation}。傾き切片形がありません。",
+      "statusResult": "傾き切片形は{equation}です。",
+      "statusReset": "計算機がリセットされました。値を入力して、傾き切片形を計算してください。",
+      "copyTitle": "傾き切片形計算機 — CalculatorSlope",
+      "copySlopeIntercept": "傾き切片形: {equation}",
+      "copyLineNoForm": "直線: {equation}（傾き切片形なし）",
+      "copySlope": "傾き: {slope}",
+      "copySlopeUndefined": "傾き: 未定義",
+      "copyYIntercept": "y切片: {value}",
+      "copyYInterceptEmpty": "y切片: —",
+      "copyXIntercept": "x切片: {value}",
+      "copyXInterceptEmpty": "x切片: —",
+      "copyStandard": "標準形: {equation}",
+      "copyPointSlope": "点斜式: {form}",
+      "copyPointSlopeEmpty": "点斜式: —",
+      "copySuccess": "クリップボードにコピーしました。",
+      "copyFailed": "コピーに失敗しました — 結果を手動で選択してください。",
+      "detailSlopeUndefined": "未定義",
+      "detailSlopeApprox": "{slope} (≈ {decimal})",
+      "detailXInterceptEvery": "直線上のすべての点",
+      "graphRunLabel": "水平距離: {run}",
+      "graphRiseLabel": "上昇: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphUndefinedSlope": "未定義の傾き",
+      "graphYIntPrefix": "y切片",
+      "graphXIntPrefix": "x切片",
+      "graphPointAriaDraggable": "点{name}（{x}, {y}）。矢印キーを使って移動してください。",
+      "graphPointAriaStatic": "点{name}（{x}, {y}）",
+      "stepTitleFindXInt": "ステップ{n}: x切片を求める",
+      "stepXInterceptInfiniteDetail": "直線はy = 0、つまりx軸そのものであるため、直線上のすべての点がx切片です。単一のx切片の値はありません。",
+      "stepXInterceptInfiniteResult": "x切片は無限に多い",
+      "stepXInterceptNoneDetail": "直線は水平で、x軸と決して交わらないため、x切片がありません。",
+      "stepXInterceptNoneResult": "x切片なし",
+      "stepXInterceptFormula": "x = −b / m",
+      "stepXInterceptSubstitution": "x = {negB} / {m} = {xInt}",
+      "stepXInterceptDetail": "x切片はy = 0の場所です。y = mx + bでy = 0と置き、xについて解きます。",
+      "stepXInterceptResult": "x切片 = {xInt}",
+      "stepTitleStateResult": "ステップ{n}: 結果を述べる",
+      "stepStateResultDetail": "傾き切片形は{equation}です。傾きは{m}のため、直線は{classification}です。",
+      "stepClassificationHorizontal": "水平",
+      "stepClassificationFalls": "左から右へ下降します",
+      "stepClassificationRises": "左から右へ上昇します",
+      "stepTitleIdentifySI": "ステップ1: 傾きとy切片を特定する",
+      "stepIdentifySIDetail": "傾きはm = {m}、y切片はb = {b}です。直線はy軸と(0, {b})で交わります。",
+      "stepIdentifySIResult": "m = {m}, b = {b}",
+      "stepTitleWriteForm": "ステップ{n}: 傾き切片形を書く",
+      "stepWriteFormFormula": "y = mx + b",
+      "stepWriteFormDetail": "y = mx + bにおいて、mは傾き、bはy切片です。",
+      "stepWriteFormResult": "y = mx + b",
+      "stepTitleSubstitute": "ステップ3: mとbを代入する",
+      "stepSubstituteDetail": "mを{m}に、bを{b}に置き換えます。",
+      "stepTitleIdentifySP": "ステップ1: 傾きと点を特定する",
+      "stepIdentifySPDetail": "傾きはm = {m}、直線は{point}を通るため、x₁ = {x1}、y₁ = {y1}です。",
+      "stepIdentifySPResult": "m = {m}、点{point}",
+      "stepTitleFindB": "ステップ{n}: y切片を求める",
+      "stepFindBFormula": "b = y₁ − mx₁",
+      "stepFindBSubstitution": "b = {y1} − {m} × {x1} = {y1} − {mx1} = {b}",
+      "stepFindBDetail": "y切片bは、x = 0のときのyの値です。既知の点をy = mx + bに代入し、bについて解きます。",
+      "stepFindBResult": "b = {b}",
+      "stepTwoPointsFindBDetail": "最初の点をy = mx + bに代入し、bについて解きます。",
+      "stepIdenticalDetail": "2つの同一の点では一意の直線が決まらないため、書くべき傾き切片形がありません。",
+      "stepIdenticalResult": "一意の直線なし",
+      "stepVerticalDetail": "垂直な直線は、傾きが未定義のため、y = mx + bとは書けません。直線は{standard}です。",
+      "stepVerticalResult": "傾き切片形なし",
+      "stepTitleCheck": "ステップ1: 方程式を確認する",
+      "stepCheckDetail": "この方程式は一意の直線を表していないため、求めるべき傾き切片形がありません。",
+      "stepCheckResult": "一意の直線なし",
+      "stepTitleIdentifyLine": "ステップ1: 直線を特定する",
+      "stepIdentifyLineDetail": "方程式は垂直な直線{standard}を表します。垂直な直線の傾きは未定義です。",
+      "stepIdentifyLineDetailYInt": "方程式は垂直な直線{standard}を表します。",
+      "stepWriteFormVerticalDetail": "垂直な直線は、定義された傾きを必要とするため、y = mx + bとは書けません。直線は{standard}です。",
+      "stepWriteFormVerticalResult": "傾き切片形なし",
+      "stepTitleRead": "ステップ1: 傾きとy切片を読み取る",
+      "stepReadDetail": "方程式はすでに傾き切片形であるため、傾きはm = {m}、y切片はb = {b}です。",
+      "stepReadDetailPlain": "傾きはm = {m}、y切片はb = {b}です。",
+      "stepTitleIdentifyABC": "ステップ1: A、B、Cを特定する",
+      "stepIdentifyABCDetail": "標準形Ax + By = Cにおいて、A = {a}、B = {b}、C = {c}です。",
+      "stepIdentifyABCResult": "A = {a}, B = {b}, C = {c}",
+      "stepTitleFindSlopeB": "ステップ2: 傾きとy切片を求める",
+      "stepFindSlopeBFormula": "m = −A / B,  b = C / B  (B ≠ 0)",
+      "stepFindSlopeBSubstitution": "m = −({a}) / {b} = {m}; b = {c} / {b} = {bVal}",
+      "stepFindSlopeBDetail": "Ax + By = Cをyについて解く: By = −Ax + C、次にBで割ります。",
+      "stepFindSlopeBResult": "m = {m}, b = {bVal}",
+      "stepCheckYIntDetail": "この方程式は一意の直線を表していないため、求めるべきy切片がありません。",
+      "stepFindYIntVerticalDetail": "垂直な直線はy軸と決して交わらないため、y切片がありません。x切片は{xInt}です。",
+      "stepFindYIntVerticalResult": "y切片なし",
+      "stepTitleIdentifyBC": "ステップ1: BとCを特定する",
+      "stepIdentifyBCDetail": "標準形Ax + By = Cにおいて、B = {b}、C = {c}です。",
+      "stepIdentifyBCResult": "B = {b}, C = {c}",
+      "stepTitleSolveYInt": "ステップ2: y切片について解く",
+      "stepSolveYIntFormula": "b = C / B  (B ≠ 0)",
+      "stepSolveYIntSubstitution": "b = {c} / {b} = {bVal}",
+      "stepSolveYIntDetail": "y切片は、x = 0のときのyの値です。Ax + By = Cでx = 0と置くとBy = Cになるため、b = C / Bです。",
+      "stepSolveYIntResult": "b = {bVal}",
+      "stepStateYIntDetail": "直線はy軸と(0, {b})で交わります。",
+      "stepStateYIntResult": "y切片 = {b}",
+      "stepTitleReadYInt": "ステップ1: y切片を読み取る",
+      "stepReadYIntDetail": "方程式は傾き切片形であるため、y切片は定数項です: b = {b}。",
+      "stepReadYIntResult": "b = {b}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "傾き切片形計算機の図: y = 3x + 1 — 傾き3、y切片1",
+          "caption": "傾き切片形計算機 — y = 3x + 1 — 傾き3、y切片1",
+          "height": 300,
+          "src": "/images/slope-intercept-form-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "傾き切片形は、直線の方程式をy = mx + bと書きます。数mは傾きです: 直線の急峻さと、左から右へ上がるか下がるかを示します。数bはy切片です: 直線はy軸と点(0, b)で交わります。",
+          "type": "p"
+        },
+        {
+          "text": "これは、方程式から直線を読み取る最も直接的な形です。y = 3x + 1を見ると、計算不要で、傾きが3で、直線がy軸と(0, 1)で交わることがすぐに分かります。垂直な直線を除くすべての直線は、傾き切片形で書くことができます。",
+          "type": "p"
+        }
+      ],
+      "h2": "傾き切片形とは何ですか？",
+      "id": "what-is-slope-intercept-form"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "y = mx + b",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "記号",
+            "意味"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "直線の傾き"
+            ],
+            [
+              "<em>b</em>",
+              "Y切片 — 直線がy軸と交わる場所のy値"
+            ],
+            [
+              "<em>x</em>",
+              "直線上の点の水平座標"
+            ],
+            [
+              "<em>y</em>",
+              "直線上の点の垂直座標"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "傾きと点が分かっている場合、y切片はb = y₁ − mx₁から得られます。2点が分かっている場合、まずm = (y₂ − y₁) / (x₂ − x₁)から傾きを求め、次に同じ公式からbが得られます。",
+          "type": "p"
+        },
+        {
+          "tex": "b = y_1 - mx_1",
+          "type": "formula"
+        },
+        {
+          "text": "B ≠ 0の標準形の方程式Ax + By = Cから、傾きと切片はm = −A / Bおよびb = C / Bです。",
+          "type": "p"
+        },
+        {
+          "tex": "m = -\\frac{A}{B}, \\quad b = \\frac{C}{B} \\quad (B \\neq 0)",
+          "type": "formula"
+        }
+      ],
+      "h2": "傾き切片形の公式",
+      "id": "slope-intercept-form-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "傾きとY切片から",
+          "type": "h3"
+        },
+        {
+          "text": "傾きと切片モードを選択し、mとbを入力します。計算機はすぐにy = mx + bと書きます。スライダーをドラッグすると、mが変わるにつれて直線がy切片の周りを回転し、bが変わるにつれて上下に移動するのが分かります。",
+          "type": "p"
+        },
+        {
+          "text": "傾きと点から",
+          "type": "h3"
+        },
+        {
+          "text": "傾きと点モードを選択し、傾きと直線上の1点を入力します。計算機はb = y₁ − mx₁を求め、次に方程式を書きます。",
+          "type": "p"
+        },
+        {
+          "text": "2点から",
+          "type": "h3"
+        },
+        {
+          "text": "2点モードを選択し、両方の点を入力します。計算機は2点から傾きを求め、次にy切片を求め、次に方程式を求めます。",
+          "type": "p"
+        },
+        {
+          "text": "方程式を変換",
+          "type": "h3"
+        },
+        {
+          "text": "方程式を変換モードを選択し、例えば2x + 4y = 12のような許容される形式の一次方程式を入力します。計算機はそれをy = mx + bと書き直し、傾きと切片を示します。",
+          "type": "p"
+        },
+        {
+          "text": "Y切片を求める",
+          "type": "h3"
+        },
+        {
+          "text": "Y切片を求めるモードを選択し、一次方程式を入力します。計算機はb — 直線がy軸と交わる場所のyの値 — を計算過程とともに返します。",
+          "type": "p"
+        }
+      ],
+      "h2": "傾き切片形計算機の使い方",
+      "id": "how-to-use"
+    },
+    {
+      "blocks": [
+        {
+          "text": "以下の各例は、完全な計算を示しています。上の計算機に読み込むには&ldquo;この例を試す&rdquo;を選択してください。",
+          "type": "p"
+        },
+        {
+          "answer": "答え: y = 3x + 1。y切片は1、x切片は−1/3です。",
+          "given": "与えられた条件: 傾きm = 3、点(2, 7)。",
+          "mode": "two-points",
+          "steps": [
+            "y切片を求める: b = y₁ − mx₁ = 7 − 3 × 2 = 7 − 6 = 1。",
+            "m = 3とb = 1をy = mx + bに代入します。",
+            "x切片は−b / m = −1 / 3です。"
+          ],
+          "title": "例1 — 傾きと点",
+          "type": "example",
+          "values": {
+            "x1": "2",
+            "x2": "0",
+            "y1": "7",
+            "y2": "1"
+          }
+        },
+        {
+          "answer": "答え: y = −0.5x + 3。傾きは−1/2、y切片は3です。",
+          "given": "与えられた条件: 2x + 4y = 12。",
+          "mode": "two-points",
+          "steps": [
+            "A = 2、B = 4、C = 12を特定します。",
+            "傾きを求める: m = −A / B = −2 / 4 = −1/2。",
+            "y切片を求める: b = C / B = 12 / 4 = 3。"
+          ],
+          "title": "例2 — 標準形の方程式を変換する",
+          "type": "example",
+          "values": {
+            "x1": "0",
+            "x2": "6",
+            "y1": "3",
+            "y2": "0"
+          }
+        },
+        {
+          "answer": "答え: y = −0.5x。直線は原点を通ります。",
+          "given": "与えられた条件: 傾きm = −1/2、y切片b = 0。",
+          "mode": "two-points",
+          "steps": [
+            "m = −1/2とb = 0をy = mx + bに代入します。",
+            "方程式はy = −0.5xです。",
+            "直線は原点(0, 0)を通ります。"
+          ],
+          "title": "例3 — 原点を通る直線",
+          "type": "example",
+          "values": {
+            "x1": "0",
+            "x2": "2",
+            "y1": "0",
+            "y2": "-1"
+          }
+        }
+      ],
+      "h2": "傾き切片形計算機の例",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**垂直な直線。** 垂直な直線は傾きが未定義のため、y = mx + bとは書けません。方程式はx = aです。ここで、aは共有のx座標です。計算機は、傾き切片形の代わりにこれを報告します。",
+          "type": "p"
+        },
+        {
+          "text": "**水平な直線。** 水平な直線の傾きは0のため、傾き切片形はy = bです。b = 0でない限り、x切片はありません。",
+          "type": "p"
+        },
+        {
+          "text": "**X切片。** 傾きがゼロでない場合、x切片は−b / mです。直線y = 0はx軸そのものであるため、その上のすべての点がx切片です。ゼロでない水平な直線にはx切片がまったくありません。",
+          "type": "p"
+        },
+        {
+          "text": "**退化した方程式。** 0x + 0y = 0のような方程式はすべての点で満たされ、0x + 0y = 5には解がまったくありません。どちらも一意の直線を決定しないため、どちらにも傾き切片形がありません。",
+          "type": "p"
+        }
+      ],
+      "h2": "特殊なケースと制限",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "2点、方程式、または上昇と水平距離から直線の傾きを求めます。",
+              "href": "/",
+              "name": "傾き計算機"
+            },
+            {
+              "description": "既知の傾きを持つ既知の点を通る直線を書きます。",
+              "href": "/point-slope-form-calculator/",
+              "name": "点斜式計算機"
+            },
+            {
+              "description": "2点から直線のあらゆる形を求めます。",
+              "href": "/line-equation-calculator/",
+              "name": "直線の方程式計算機"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "関連する計算機",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "よくある質問",
+    "items": [
+      {
+        "answer": "傾き切片形はy = mx + bです。ここで、mは直線の傾き、bはy切片です。直線はy軸と(0, b)で交わります。これは、方程式から傾きとy切片を読み取る最も直接的な方法です。",
+        "question": "直線の傾き切片形とは何ですか？"
+      },
+      {
+        "answer": "b = y₁ − mx₁を使います。傾きと点をy = mx + bに代入し、bについて解きます。例えば、傾き3と点(2, 7)の場合: b = 7 − 3 × 2 = 7 − 6 = 1のため、直線はy = 3x + 1です。",
+        "question": "傾きと点が分かっている場合、bをどう求めますか？"
+      },
+      {
+        "answer": "Bがゼロでない場合、傾きはm = −A / B、y切片はb = C / Bです。例えば、2x + 4y = 12はm = −2 / 4 = −1/2およびb = 12 / 4 = 3を与えるため、傾き切片形はy = −0.5x + 3です。",
+        "question": "標準形Ax + By = Cを傾き切片形にどう変換しますか？"
+      },
+      {
+        "answer": "垂直な直線の傾きは未定義です。なぜなら、その上の任意の2点間の水平方向の変化がゼロであり、ゼロによる除算が定義されていないためです。傾き切片形には定義された傾きが必要なため、垂直な直線は代わりにx = aと書きます。ここで、aは共有のx座標です。",
+        "question": "なぜ垂直な直線をy = mx + bとは書けないのですか？"
+      },
+      {
+        "answer": "傾きがゼロでない場合、x切片はx = −b / mです。y = 3x + 1の場合、x切片は−1/3です。y = 0以外の水平な直線にはx切片がなく、直線y = 0には、x軸そのものであるため、x切片が無限に多くあります。",
+        "question": "y = mx + bのx切片は何ですか？"
+      },
+      {
+        "answer": "水平な直線の傾きは0のため、傾き切片形はy = bです。ここで、bは直線の高さです。例えば、(0, 5)と(3, 5)を通る直線はy = 5です。",
+        "question": "水平な直線の傾き切片形はどのようになりますか？"
+      },
+      {
+        "answer": "方程式がすでにy = mx + bの形である場合、y切片は定数項bです。標準形Ax + By = Cである場合、y切片はb = C / Bです。この計算機のY切片を求めるモードを使って、方程式を直接入力することもできます。",
+        "question": "方程式からy切片をどう求めますか？"
+      }
+    ]
+  },
+  "howto": {
+    "name": "傾き切片形計算機の使い方",
+    "steps": [
+      {
+        "name": "傾きとY切片から",
+        "text": "傾きと切片モードを選択し、mとbを入力します。計算機はすぐにy = mx + bと書きます。スライダーをドラッグすると、mが変わるにつれて直線がy切片の周りを回転し、bが変わるにつれて上下に移動するのが分かります。"
+      },
+      {
+        "name": "傾きと点から",
+        "text": "傾きと点モードを選択し、傾きと直線上の1点を入力します。計算機はb = y₁ − mx₁を求め、次に方程式を書きます。"
+      },
+      {
+        "name": "2点から",
+        "text": "2点モードを選択し、両方の点を入力します。計算機は2点から傾きを求め、次にy切片を求め、次に方程式を求めます。"
+      },
+      {
+        "name": "方程式を変換",
+        "text": "方程式を変換モードを選択し、例えば2x + 4y = 12のような許容される形式の一次方程式を入力します。計算機はそれをy = mx + bと書き直し、傾きと切片を示します。"
+      },
+      {
+        "name": "Y切片を求める",
+        "text": "Y切片を求めるモードを選択し、一次方程式を入力します。計算機はb — 直線がy軸と交わる場所のyの値 — を計算過程とともに返します。"
+      }
+    ]
+  },
+  "tryIt": "この例を試す",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "ホーム"
+    },
+    {
+      "label": "傾き切片形計算機"
+    }
+  ],
+  "authorNote": "<strong>著者: James Smith</strong><br />\nこのページの数学コンテンツは、CalculatorSlopeの\n編集基準に従っています。公式は検証され、例は計算機自体から作成され、\n特殊なケースは明確に述べられています。\n<a href=\"/editorial-policy/\">編集ポリシー</a>で、\n公式と例がどのようにチェックされるかをご覧ください。"
+}

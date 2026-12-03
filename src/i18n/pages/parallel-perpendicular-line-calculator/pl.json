@@ -1,0 +1,434 @@
+{
+  "slug": "parallel-perpendicular-line-calculator",
+  "title": "Kalkulator prostych równoległych i prostopadłych – przewodnik 2027",
+  "description": "Znajdź prostą równoległą lub prostopadłą do prostej odniesienia przechodzącą przez dany punkt w 2027 roku. Wpisz nachylenie, równanie albo dwa punkty — wraz z krokami i wykresem.",
+  "h1": "Kalkulator prostych równoległych i prostopadłych",
+  "lead": "**Kalkulator prostych równoległych i prostopadłych** znajduje prostą równoległą lub prostopadłą do prostej odniesienia przechodzącą przez dany punkt. Wpisz prostą odniesienia jako nachylenie, równanie albo dwa punkty.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Kalkulator prostych równoległych i prostopadłych",
+      "modeLabel": "Tryb kalkulatora",
+      "modeParallel": "Równoległa",
+      "modePerpendicular": "Prostopadła",
+      "refLabel": "Dane prostej odniesienia",
+      "refSlopePoint": "Nachylenie i punkt",
+      "refEquationPoint": "Równanie i punkt",
+      "refTwoPoints": "Dwa punkty",
+      "refSlopeLabel": "Nachylenie odniesienia",
+      "refVerticalLabel": "Pionowa prosta odniesienia",
+      "inputHint": "Wpisz liczbę, liczbę dziesiętną lub ułamek. Zaznacz pole, gdy prosta odniesienia jest pionowa.",
+      "refPointLegend": "Punkt na prostej odniesienia",
+      "refEqLabel": "Równanie odniesienia",
+      "equationHint": "Wpisz równanie, na przykład y = 2x + 1, 2x + 4y = 12 albo x = 4.",
+      "refFirstLegend": "Pierwszy punkt na prostej odniesienia",
+      "refSecondLegend": "Drugi punkt na prostej odniesienia",
+      "twoPointsHint": "Wpisz dwa różne punkty na prostej odniesienia.",
+      "throughLegend": "Punkt, przez który przechodzi nowa prosta",
+      "calculateButton": "Oblicz prostą",
+      "resetButton": "Resetuj",
+      "tryExampleButton": "Wypróbuj przykład",
+      "resultsHeading": "Wynik",
+      "resultEmptyInitial": "Wpisz prostą odniesienia i punkt, aby obliczyć nową prostą.",
+      "resultLabel": "Nowa prosta",
+      "copyButton": "Kopiuj wynik",
+      "graphSummary": "Wykres",
+      "detailsSummary": "Szczegółowe wyniki",
+      "detailRefSlope": "Nachylenie odniesienia",
+      "detailRefEquation": "Równanie odniesienia",
+      "detailNewSlope": "Nowe nachylenie",
+      "detailNewEquation": "Nowe równanie",
+      "detailRelationship": "Zależność",
+      "detailIntersection": "Przecięcie",
+      "stepsHeading": "Rozwiązanie krok po kroku",
+      "stepsEmpty": "Kroki obliczeń pojawią się tutaj po obliczeniu prostej.",
+      "graphAriaLabel": "Interaktywny wykres prostych równoległych i prostopadłych",
+      "graphTitle": "Wykres prostych równoległych i prostopadłych",
+      "graphDescription": "Interaktywny wykres przedstawiający prostą odniesienia oraz obliczoną prostą równoległą lub prostopadłą. Przeciągnij punkt, aby przesunąć nową prostą.",
+      "graphEmptyText": "Wpisz wartości, aby narysować proste."
+    },
+    "templates": {
+      "errorDegenerateAll": "To równanie spełnia każdy punkt, więc nie wyznacza jednoznacznej prostej.",
+      "errorDegenerateNone": "To równanie nie ma rozwiązania, więc nie przedstawia prostej.",
+      "errorNotUniqueLine": "To równanie nie przedstawia jednoznacznej prostej.",
+      "errorDistinctPoints": "Wpisz dwa różne punkty, aby wyznaczyć jednoznaczną prostą.",
+      "errorEmpty": "Sprawdź dane powyżej — nowej prostej nie można jeszcze obliczyć.",
+      "graphDescEmpty": "Nie pokazano jeszcze żadnych prostych. Wpisz poprawne wartości, aby narysować prostą odniesienia i nową prostą.",
+      "graphDescCoincident": "Wykres prostej odniesienia {ref} i prostej {mode} {new} przechodzącej przez {point}. Proste pokrywają się.",
+      "graphDescIntersection": "Wykres prostej odniesienia {ref} i prostej {mode} {new} przechodzącej przez {point}. Przecinają się w punkcie {intersection}.",
+      "graphDescParallel": "Wykres prostej odniesienia {ref} i prostej {mode} {new} przechodzącej przez {point}. Proste są równoległe i nigdy się nie przecinają.",
+      "graphModeParallel": "równoległej",
+      "graphModePerpendicular": "prostopadłej",
+      "primarySubVertical": "Nowe nachylenie: nieokreślone (prosta pionowa)",
+      "primarySub": "Nowe nachylenie: {slope} (dziesiętne {decimal})",
+      "primaryNoteCoincident": "Pokrywające się — nowa prosta jest tą samą prostą co prosta odniesienia.",
+      "primaryNoteParallel": "Proste równoległe — to samo nachylenie, a proste nigdy się nie przecinają.",
+      "primaryNotePerp": "Proste prostopadłe — spotykają się pod kątem prostym w punkcie {point}.",
+      "detailSlopeUndefined": "Nieokreślone",
+      "relationshipCoincident": "Pokrywające się",
+      "relationshipParallel": "Równoległa",
+      "relationshipPerp": "Prostopadła",
+      "intersectionCoincident": "Nieskończenie wiele (ta sama prosta)",
+      "intersectionNone": "Brak (proste równoległe nigdy się nie spotykają)",
+      "statusResult": "Nowa prosta: {equation}.",
+      "statusReset": "Kalkulator zresetowany. Wpisz wartości, aby obliczyć prostą równoległą lub prostopadłą.",
+      "copyTitle": "Kalkulator prostych równoległych i prostopadłych — CalculatorSlope",
+      "copyRef": "Prosta odniesienia: {equation}",
+      "copyNewSlopeVertical": "Nowe nachylenie: nieokreślone (prosta pionowa)",
+      "copyNewSlope": "Nowe nachylenie: {slope}",
+      "copyNewLine": "Nowa prosta: {equation}",
+      "copyThrough": "Punkt przelotowy: {point}",
+      "copyRelationshipCoincident": "Zależność: pokrywające się",
+      "copyIntersection": "Przecięcie: {point}",
+      "copyRelationshipParallel": "Zależność: równoległe (brak przecięcia)",
+      "copySuccess": "Skopiowano do schowka.",
+      "copyFailed": "Kopiowanie nie powiodło się — zaznacz wyniki ręcznie.",
+      "graphRefLabel": "Odniesienie: {equation}",
+      "graphNewLabel": "Nowa: {equation}",
+      "graphIntersectionLabel": "Przecięcie {point}",
+      "graphThroughAriaDraggable": "Punkt przelotowy w {point}. Użyj klawiszy strzałek, aby go przesunąć.",
+      "graphThroughAriaStatic": "Punkt przelotowy w {point}",
+      "graphPointLabel": "P {point}",
+      "slopeTextUndefined": "nieokreślone (pionowa)",
+      "stepTitleIdentifyRef": "Krok 1: Określ prostą odniesienia",
+      "stepIdentifyRefDetail": "Prosta odniesienia to {equation}, o nachyleniu {slope}.",
+      "stepIdentifyRefResult": "Odniesienie: {equation}",
+      "stepTitleParallelSlope": "Krok 2: Znajdź nachylenie równoległe",
+      "stepTitlePerpendicularSlope": "Krok 2: Znajdź nachylenie prostopadłe",
+      "formulaParallel": "m₂ = m₁",
+      "formulaPerpendicular": "m₂ = −1 / m₁",
+      "stepParallelDetail": "Proste równoległe mają to samo nachylenie, więc nowe nachylenie jest równe nachyleniu odniesienia.",
+      "stepPerpVerticalDetail": "Prosta odniesienia jest pionowa, więc prosta prostopadła jest pozioma, o nachyleniu 0. Odwrotności ze znakiem minus nie stosuje się do nieokreślonego nachylenia.",
+      "stepPerpZeroDetail": "Prosta odniesienia jest pozioma (nachylenie 0), więc prosta prostopadła jest pionowa, o nieokreślonym nachyleniu. Odwrotności ze znakiem minus nie stosuje się do zerowego nachylenia.",
+      "stepPerpDetail": "Nachylenia prostopadłe są odwrotnościami ze znakiem minus: m₂ = −1 / {slope} = {newSlope}, a m₁ × m₂ = −1.",
+      "stepSlopeResult": "Nowe nachylenie = {slope}",
+      "stepTitlePointSlope": "Krok 3: Użyj postaci punktowo-kierunkowej przechodzącej przez dany punkt",
+      "formulaPointSlope": "y − y₁ = m₂(x − x₁)",
+      "stepPointSlopeVerticalSub": "Nowa prosta jest pionowa i przechodzi przez {point}.",
+      "stepPointSlopeSub": "y − {y} = {slope}(x − {x})",
+      "stepPointSlopeDetail": "Nowa prosta przechodzi przez {point}.",
+      "stepPointSlopeResult": "Nowa prosta: {equation}",
+      "stepTitleRelationship": "Krok 4: Określ zależność",
+      "stepRelationshipCoincidentDetail": "Punkt przelotowy leży na prostej odniesienia, a nachylenia są równe, więc nowa prosta pokrywa się z prostą odniesienia — jest tą samą prostą, a nie odrębną równoległą.",
+      "stepRelationshipParallelDetail": "Dwie proste mają to samo nachylenie, ale są odrębne, więc są równoległe i nigdy się nie przecinają.",
+      "stepRelationshipPerpDetail": "Dwie proste spotykają się pod kątem prostym w punkcie {point}.",
+      "stepRelationshipCoincidentResult": "Proste pokrywające się",
+      "stepRelationshipParallelResult": "Proste równoległe — brak przecięcia",
+      "stepRelationshipPerpResult": "Przecięcie: {point}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Schemat kalkulatora prostych równoległych i prostopadłych: prosta równoległa y = 2x − 2, nachylenie prostopadłe −1/2",
+          "caption": "Kalkulator prostych równoległych i prostopadłych — prosta równoległa y = 2x − 2, nachylenie prostopadłe −1/2",
+          "height": 300,
+          "src": "/images/parallel-perpendicular-line-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "**Proste równoległe** biegną w tym samym kierunku i nigdy się nie spotykają. Mają to samo nachylenie: jeśli jedna prosta ma nachylenie m, każda prosta do niej równoległa również ma nachylenie m. Odrębne proste równoległe mają różne przecięcia; gdy przecięcia również są takie same, proste pokrywają się — są tą samą prostą, a nie dwiema równoległymi prostymi.",
+          "type": "p"
+        },
+        {
+          "text": "**Proste prostopadłe** spotykają się pod kątem prostym (90°). Dla prostych o skończonych niezerowych nachyleniach ich nachylenia są odwrotnościami ze znakiem minus: jeśli jedna prosta ma nachylenie m, prosta do niej prostopadła ma nachylenie −1/m, a oba nachylenia mnożą się do −1. Proste poziome i pionowe to przypadki szczególne: prostopadła do prostej poziomej jest pionowa, a prostopadła do prostej pionowej jest pozioma.",
+          "type": "p"
+        }
+      ],
+      "h2": "Czym są proste równoległe i prostopadłe?",
+      "id": "what-is-parallel-perpendicular"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Dla prostej równoległej nachylenie się nie zmienia:",
+          "type": "p"
+        },
+        {
+          "tex": "m_2 = m_1",
+          "type": "formula"
+        },
+        {
+          "text": "Dla prostej prostopadłej, przy skończonym niezerowym nachyleniu odniesienia:",
+          "type": "p"
+        },
+        {
+          "tex": "m_2 = -\\frac{1}{m_1} \\qquad m_1 m_2 = -1",
+          "type": "formula"
+        },
+        {
+          "text": "Gdy znane jest nowe nachylenie m₂, nowa prosta przechodząca przez punkt (x₁, y₁) wynika z postaci punktowo-kierunkowej:",
+          "type": "p"
+        },
+        {
+          "tex": "y - y_1 = m_2(x - x_1)",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Symbol",
+            "Znaczenie"
+          ],
+          "rows": [
+            [
+              "<em>m₁</em>",
+              "Nachylenie prostej odniesienia"
+            ],
+            [
+              "<em>m₂</em>",
+              "Nachylenie nowej prostej"
+            ],
+            [
+              "<em>x₁, y₁</em>",
+              "Punkt, przez który przechodzi nowa prosta"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "Odwrotność ze znakiem minus stosuje się tylko do skończonych niezerowych nachyleń. Nigdy nie stosuje się jej do zerowego nachylenia ani nieokreślonego nachylenia: prostopadła do poziomej jest pionowa, a prostopadła do pionowej jest pozioma.",
+          "type": "p"
+        }
+      ],
+      "h2": "Wzory na proste równoległe i prostopadłe",
+      "id": "parallel-perpendicular-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Wybierz Równoległa lub Prostopadła",
+          "type": "h3"
+        },
+        {
+          "text": "Użyj zakładki Równoległa dla prostej o tym samym nachyleniu albo zakładki Prostopadła dla prostej pod kątem prostym do prostej odniesienia.",
+          "type": "p"
+        },
+        {
+          "text": "Opisz prostą odniesienia",
+          "type": "h3"
+        },
+        {
+          "text": "Użyj opcji Nachylenie i punkt, gdy znasz nachylenie odniesienia i punkt na prostej; zaznacz pole pionowe, gdy prosta odniesienia jest pionowa. Użyj opcji Równanie i punkt, gdy masz równanie, na przykład y = 2x + 1. Użyj opcji Dwa punkty, gdy masz dwa punkty na prostej odniesienia.",
+          "type": "p"
+        },
+        {
+          "text": "Wpisz punkt i oblicz",
+          "type": "h3"
+        },
+        {
+          "text": "Wpisz punkt, przez który przechodzi nowa prosta, a następnie naciśnij Oblicz prostą. Kalkulator pokazuje nowe nachylenie, równanie nowej prostej, zależność oraz punkt przecięcia, gdy proste się spotykają. Przeciągnij punkt na wykresie, aby przesunąć nową prostą.",
+          "type": "p"
+        }
+      ],
+      "h2": "Jak korzystać z kalkulatora prostych równoległych i prostopadłych",
+      "id": "how-to-calculate"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Każdy przykład poniżej pokazuje pełne obliczenie. Wybierz „Wypróbuj przykład”, aby wczytać go do kalkulatora powyżej.",
+          "type": "p"
+        },
+        {
+          "type": "example",
+          "title": "Przykład 1 — Prosta równoległa",
+          "given": "Dane: prosta odniesienia y = 2x + 1 i punkt (3, 4).",
+          "answer": "Odpowiedź: y = 2x − 2. Proste są równoległe i nigdy się nie przecinają.",
+          "steps": [
+            "Nachylenie odniesienia wynosi 2, więc nachylenie równoległe również wynosi 2.",
+            "Podstaw do postaci punktowo-kierunkowej: y − 4 = 2(x − 3).",
+            "Uprość: y = 2x − 2."
+          ],
+          "mode": "parallel",
+          "values": {},
+          "attrs": {
+            "ref": "slope-point",
+            "slope": "2",
+            "refx": "0",
+            "refy": "1",
+            "px": "3",
+            "py": "4"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Przykład 2 — Prosta prostopadła",
+          "given": "Dane: prosta odniesienia y = 2x + 1 i punkt (3, 4).",
+          "answer": "Odpowiedź: y = −1/2x + 11/2 (kalkulator pokazuje jako y = −0.5x + 5.5). Proste spotykają się w punkcie (9/5, 23/5).",
+          "steps": [
+            "Nachylenie odniesienia wynosi 2, więc nachylenie prostopadłe wynosi −1/2.",
+            "Podstaw do postaci punktowo-kierunkowej: y − 4 = −1/2(x − 3).",
+            "Uprość: y = −1/2x + 11/2."
+          ],
+          "mode": "perpendicular",
+          "values": {},
+          "attrs": {
+            "ref": "slope-point",
+            "slope": "2",
+            "refx": "0",
+            "refy": "1",
+            "px": "3",
+            "py": "4"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Przykład 3 — Prostopadła do prostej poziomej",
+          "given": "Dane: prosta odniesienia y = 3 i punkt (2, 5).",
+          "answer": "Odpowiedź: x = 2. Proste spotykają się pod kątem prostym w punkcie (2, 3).",
+          "steps": [
+            "Nachylenie odniesienia wynosi 0, więc prosta jest pozioma.",
+            "Prosta prostopadła jest pionowa i przechodzi przez x = 2."
+          ],
+          "mode": "perpendicular",
+          "values": {},
+          "attrs": {
+            "ref": "slope-point",
+            "slope": "0",
+            "refx": "0",
+            "refy": "3",
+            "px": "2",
+            "py": "5"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Przykład 4 — Równoległa do prostej pionowej",
+          "given": "Dane: prosta odniesienia x = 4 i punkt (1, 2).",
+          "answer": "Odpowiedź: x = 1. Proste są równoległe i nigdy się nie przecinają.",
+          "steps": [
+            "Prosta odniesienia jest pionowa, więc jej nachylenie jest nieokreślone.",
+            "Prosta równoległa również jest pionowa i przechodzi przez x = 1."
+          ],
+          "mode": "parallel",
+          "values": {},
+          "attrs": {
+            "ref": "slope-point",
+            "vertical": "true",
+            "refx": "4",
+            "refy": "0",
+            "px": "1",
+            "py": "2"
+          }
+        }
+      ],
+      "h2": "Przykłady kalkulatora prostych równoległych i prostopadłych",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Odrębne równoległe nigdy się nie przecinają.** Proste równoległe o różnych przecięciach pozostają zawsze oddzielone. Kalkulator zgłasza dla nich brak przecięcia.",
+          "type": "p"
+        },
+        {
+          "text": "**Proste pokrywające się.** Gdy punkt przelotowy leży na prostej odniesienia, a tryb to Równoległa, nowa prosta jest tą samą prostą co prosta odniesienia — kalkulator mówi to wprost, zamiast nazywać ją odrębną równoległą.",
+          "type": "p"
+        },
+        {
+          "text": "**Proste poziome i pionowe.** Prostopadła do poziomej jest pionowa, a prostopadła do pionowej jest pozioma. Odwrotności ze znakiem minus nigdy nie stosuje się do zerowego ani nieokreślonego nachylenia.",
+          "type": "p"
+        },
+        {
+          "text": "**Kąty proste wymagają równej skali.** Wykres używa równej skali na obu osiach, więc znacznik kąta prostego dla prostych prostopadłych jest prawdziwym kątem prostym — rozciągnięty wykres sprawiłby, że wyglądałby błędnie.",
+          "type": "p"
+        }
+      ],
+      "h2": "Przypadki szczególne i ograniczenia",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "znajdź nachylenie prostej na podstawie dwóch punktów, równania albo wzrostu i biegu, z dokładnymi ułamkami i wykresem.",
+              "href": "/",
+              "name": "Kalkulator nachylenia"
+            },
+            {
+              "description": "znajdź każdą postać prostej na podstawie dwóch punktów.",
+              "href": "/line-equation-calculator/",
+              "name": "Kalkulator równania prostej"
+            },
+            {
+              "description": "zapisz prostą przechodzącą przez znany punkt o znanym nachyleniu.",
+              "href": "/point-slope-form-calculator/",
+              "name": "Kalkulator postaci punktowo-kierunkowej prostej"
+            },
+            {
+              "description": "zapisz prostą jako y = mx + b.",
+              "href": "/slope-intercept-form-calculator/",
+              "name": "Kalkulator postaci kierunkowej prostej"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Powiązane kalkulatory",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Często zadawane pytania",
+    "items": [
+      {
+        "answer": "Użyj tego samego nachylenia. Proste równoległe mają równe nachylenia, więc jeśli prosta odniesienia ma nachylenie m, prosta równoległa przechodząca przez punkt (x₁, y₁) to y − y₁ = m(x − x₁). Na przykład prosta równoległa do y = 2x + 1 przechodząca przez (3, 4) to y = 2x − 2.",
+        "question": "Jak znaleźć prostą równoległą do danej prostej?"
+      },
+      {
+        "answer": "Użyj odwrotności ze znakiem minus nachylenia. Jeśli prosta odniesienia ma skończone niezerowe nachylenie m, nachylenie prostopadłe wynosi −1/m. Prosta prostopadła do y = 2x + 1 przechodząca przez (3, 4) ma nachylenie −1/2 i równanie y = −0.5x + 5.5.",
+        "question": "Jak znaleźć prostą prostopadłą do danej prostej?"
+      },
+      {
+        "answer": "Prosta pionowa. Prosta pozioma ma nachylenie 0, a odwrotności ze znakiem minus nie stosuje się do zerowego nachylenia — prosta prostopadła jest pionowa, o nieokreślonym nachyleniu. Na przykład prosta prostopadła do y = 3 przechodząca przez (2, 5) to x = 2.",
+        "question": "Co jest prostopadłe do prostej poziomej?"
+      },
+      {
+        "answer": "Prosta pozioma. Prosta pionowa ma nieokreślone nachylenie, więc odwrotności ze znakiem minus nie stosuje się do niej — prosta prostopadła jest pozioma, o nachyleniu 0. Na przykład prosta prostopadła do x = 4 przechodząca przez (1, 2) to y = 2.",
+        "question": "Co jest prostopadłe do prostej pionowej?"
+      },
+      {
+        "answer": "Inna prosta pionowa. Prosta równoległa do x = 4 przechodząca przez (1, 2) to x = 1: współrzędna x pozostaje stała, a nachylenie pozostaje nieokreślone.",
+        "question": "Co jest równoległe do prostej pionowej?"
+      },
+      {
+        "answer": "Odrębne proste równoległe nigdy się nie przecinają — mają to samo nachylenie, ale różne przecięcia, więc pozostają w tej samej odległości od siebie. Jedynym wyjątkiem są proste pokrywające się: gdy nowa prosta przechodzi przez punkt na prostej odniesienia o tym samym nachyleniu, jest tą samą prostą, a nie odrębną równoległą.",
+        "question": "Czy proste równoległe kiedykolwiek się przecinają?"
+      },
+      {
+        "answer": "Proste prostopadłe zawsze przecinają się w dokładnie jednym punkcie i spotykają się pod kątem prostym (90°). Kalkulator pokazuje punkt przecięcia i oznacza kąt prosty na wykresie.",
+        "question": "Gdzie przecinają się proste prostopadłe?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Jak korzystać z kalkulatora prostych równoległych i prostopadłych",
+    "steps": [
+      {
+        "name": "Wybierz Równoległa lub Prostopadła",
+        "text": "Użyj zakładki Równoległa dla prostej o tym samym nachyleniu albo zakładki Prostopadła dla prostej pod kątem prostym do prostej odniesienia."
+      },
+      {
+        "name": "Opisz prostą odniesienia",
+        "text": "Użyj opcji Nachylenie i punkt, gdy znasz nachylenie odniesienia i punkt na prostej; zaznacz pole pionowe, gdy prosta odniesienia jest pionowa. Użyj opcji Równanie i punkt, gdy masz równanie, na przykład y = 2x + 1. Użyj opcji Dwa punkty, gdy masz dwa punkty na prostej odniesienia."
+      },
+      {
+        "name": "Wpisz punkt i oblicz",
+        "text": "Wpisz punkt, przez który przechodzi nowa prosta, a następnie naciśnij Oblicz prostą. Kalkulator pokazuje nowe nachylenie, równanie nowej prostej, zależność oraz punkt przecięcia, gdy proste się spotykają. Przeciągnij punkt na wykresie, aby przesunąć nową prostą."
+      }
+    ]
+  },
+  "tryIt": "Wypróbuj przykład",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Strona główna"
+    },
+    {
+      "label": "Kalkulator prostych równoległych i prostopadłych"
+    }
+  ],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nTreść matematyczna na tej stronie jest zgodna ze\n<a href=\"/editorial-policy/\">standardami redakcyjnymi CalculatorSlope</a>: wzory są\nzweryfikowane, przykłady są opracowane na podstawie samego kalkulatora, a\nprzypadki szczególne są podane wprost."
+}

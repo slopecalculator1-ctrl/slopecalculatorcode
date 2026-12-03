@@ -1,0 +1,355 @@
+{
+  "slug": "point-slope-form-calculator",
+  "title": "Calcolatore della forma punto-pendenza – Passaggi, forme e grafico 2027",
+  "description": "Trova la forma punto-pendenza y − y₁ = m(x − x₁) da un punto e una pendenza o da due punti nel 2027. Ottieni la forma pendenza-intercetta, la forma standard e i passaggi.",
+  "h1": "Calcolatore della forma punto-pendenza",
+  "lead": "Il **Calcolatore della forma punto-pendenza** scrive l’equazione di una retta che passa per un punto noto con una pendenza nota. Inserisci un punto e una pendenza, o due punti, e ottieni la forma punto-pendenza con le forme pendenza-intercetta e standard equivalenti, i passaggi e un grafico.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Calcolatore della forma punto-pendenza",
+      "modeLabel": "Modalità calcolatrice",
+      "modePointSlope": "Punto e pendenza",
+      "modeTwoPoints": "Due punti",
+      "dragTip": "Suggerimento: trascina il punto di ancoraggio sul grafico o utilizza i tasti freccia quando è focalizzato. Le coordinate sottostanti si aggiornano automaticamente.",
+      "pointLabel": "Punto",
+      "pointALabel": "Punto A",
+      "pointBLabel": "Punto B",
+      "slopeLabel": "Pendenza (m)",
+      "slopeSliderLabel": "Regola pendenza (m)",
+      "inputHint": "Inserisci un numero, un decimale o una frazione.",
+      "twoPointsHint": "Immettere le coordinate di due punti sulla linea.",
+      "calculateButton": "Calcolare",
+      "resetButton": "Reset",
+      "tryExampleButton": "Prova un esempio",
+      "resultsHeading": "Risultato",
+      "resultEmptyInitial": "Immettere un punto e una pendenza per calcolare la forma punto-pendenza.",
+      "resultLabel": "Forma punto-pendenza",
+      "copyButton": "Copia risultato",
+      "graphSummary": "Grafico",
+      "zoomInButton": "Ingrandisci",
+      "zoomOutButton": "Rimpicciolisci",
+      "graphResetButton": "Reimposta il grafico",
+      "detailsSummary": "Risultati dettagliati",
+      "detailSlope": "Pendenza (m)",
+      "detailSlopeIntercept": "Forma pendenza-intercetta",
+      "detailStandard": "Forma standard",
+      "detailYIntercept": "Intercetta Y (b)",
+      "detailXIntercept": "Intercetta X",
+      "detailClassification": "Classificazione",
+      "stepsHeading": "Soluzione passo dopo passo",
+      "stepsEmpty": "I passaggi del calcolo verranno visualizzati qui dopo aver calcolato il forma punto-pendenza.",
+      "graphTitle": "Grafico a linee",
+      "graphDescription": "Grafico interattivo che mostra la linea. Trascina un punto per modificarlo oppure utilizza i tasti freccia quando un punto è focalizzato.",
+      "graphAriaLabel": "Grafico delle coordinate interattivo",
+      "graphEmptyText": "Immettere i valori per tracciare la linea."
+    },
+    "templates": {
+      "errorDistinctPoints": "Inserisci due punti distinti per determinare una linea univoca.",
+      "errorEmpty": "Controlla gli input sopra: la forma punto-pendenza non può ancora essere calcolata.",
+      "graphDescEmpty": "Nessun grafico è ancora mostrato. Immettere valori validi per tracciare la linea.",
+      "graphDescVertical": "Grafico della linea verticale {equation} passante per il punto di ancoraggio {anchor}. Non ha forma di pendenza puntuale.",
+      "graphDescLine": "Grafico della retta passante per il punto di ancoraggio {anchor} con pendenza {slope}. La sua forma di pendenza puntuale è {equation}.",
+      "noteVertical": "Una linea verticale non ha pendenza finita, quindi non ha forma di pendenza puntuale. La linea è x = coordinata x del punto di ancoraggio.",
+      "noteHorizontal": "Linea orizzontale: la pendenza è 0.",
+      "noteNegative": "Pendenza negativa: la linea cade da sinistra a destra.",
+      "notePositive": "Pendenza positiva: la linea sale da sinistra a destra.",
+      "classificationVertical": "Linea verticale",
+      "classificationZero": "Pendenza nulla",
+      "classificationNegative": "Pendenza negativa",
+      "classificationPositive": "Pendenza positiva",
+      "statusVertical": "Linea verticale {equation}. Non ha forma di pendenza puntuale.",
+      "statusResult": "La forma della pendenza puntuale è {equation}.",
+      "statusReset": "Reimpostazione della calcolatrice. Immettere i valori per calcolare la forma punto-pendenza.",
+      "copyTitle": "Calcolatore della forma punto-pendenza - CalculatorSlope",
+      "copyAnchor": "Punto di ancoraggio: {point}",
+      "copyPointSlope": "Forma punto-pendenza: {equation}",
+      "copyLineNoForm": "Linea: {equation} (nessuna forma di pendenza puntuale)",
+      "copySlope": "Pendenza: {slope}",
+      "copySlopeUndefined": "Pendenza: indefinita",
+      "copySlopeIntercept": "Forma dell'intercettazione della pendenza: {form}",
+      "copySlopeInterceptEmpty": "Forma pendenza-intercetta: —",
+      "copyStandard": "Forma standard: {equation}",
+      "copyYIntercept": "Intercetta Y: {value}",
+      "copyYInterceptEmpty": "Intercetta Y: —",
+      "copyXIntercept": "Intercetta X: {value}",
+      "copyXInterceptEmpty": "Intercetta X: —",
+      "copySuccess": "Copiato negli appunti.",
+      "copyFailed": "Copia non riuscita: seleziona i risultati manualmente.",
+      "detailSlopeUndefined": "Indefinito",
+      "detailSlopeApprox": "{slope} (≈ {decimal})",
+      "detailXInterceptEvery": "Ogni punto della linea",
+      "graphRunLabel": "Distanza: {run}",
+      "graphRiseLabel": "Dislivello: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphUndefinedSlope": "Pendenza non definita",
+      "graphYIntPrefix": "y-int",
+      "graphXIntPrefix": "x-int",
+      "graphPointAriaDraggable": "Puntare {name} in ({x}, {y}). Usa i tasti freccia per spostarlo.",
+      "graphPointAriaStatic": "Punto {name} in ({x}, {y})",
+      "stepTitleIdentifyPS": "Passaggio {n}: identificare il punto e la pendenza",
+      "stepIdentifyPSDetail": "La retta passa per {point}, quindi x₁ = {x1} e y₁ = {y1}. La pendenza è m = {m}.",
+      "stepIdentifyPSResult": "Punto {point}, m = {m}",
+      "stepTitleWritePS": "Passo {n}: Scrivi la forma punto-pendenza",
+      "stepWritePSFormula": "y − y₁ = m(x − x₁)",
+      "stepWritePSDetail": "La forma punto-pendenza è costruita attorno a un punto noto (x₁, y₁) e alla pendenza m.",
+      "stepWritePSResult": "y − y₁ = m(x − x₁)",
+      "stepTitleSubstitutePS": "Passaggio {n}: sostituisci il punto e la pendenza",
+      "stepSubstitutePSDetail": "Sostituisci x₁ con {x1}, y₁ con {y1} e m con {m}.",
+      "stepTitleConvert": "Passaggio {n}: convertire nella forma pendenza-intercetta",
+      "stepConvertDetail": "Aggiungi y₁ a entrambi i membri per risolvere y, quindi combina i termini costanti.",
+      "stepTitleStateResult": "Passaggio {n}: indicare il risultato",
+      "stepStateResultDetail": "La forma della pendenza puntuale è {pointSlope}. La stessa linea nella forma con intercetta di pendenza è {slopeIntercept} e nella forma standard è {standard}.",
+      "stepIdenticalDetail": "Due punti identici non determinano una linea unica, quindi non esiste una forma di pendenza da scrivere.",
+      "stepIdenticalResult": "Nessuna linea unica",
+      "stepVerticalDetail": "Una linea verticale non ha pendenza finita, quindi non ha forma di pendenza puntuale. La linea è {standard}.",
+      "stepVerticalResult": "Nessuna forma di pendenza puntuale",
+      "stepWritePSAnchorDetail": "Utilizza uno dei due punti come ancoraggio. Con il punto A {pointA}: sostituire x₁ con {x1}, y₁ con {y1} e m con {m}."
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Diagramma del Calcolatore della forma punto-pendenza: y − 5 = 3(x − 2) attraverso l'ancoraggio (2, 5)",
+          "caption": "Calcolatore della forma punto-pendenza — y − 5 = 3(x − 2) attraverso l'ancoraggio (2, 5)",
+          "height": 300,
+          "src": "/images/point-slope-form-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "La forma punto-pendenza scrive l'equazione di una retta attorno a un punto che giace su di essa. Se la retta passa per il punto (x₁, y₁) e ha pendenza m, la sua forma punto-pendenza è y − y₁ = m(x − x₁). Il punto è sulla retta per costruzione: sostituisci x = x₁ e il membro destro diventa zero, lasciando y = y₁.",
+          "type": "p"
+        },
+        {
+          "text": "È la forma naturale quando conosci un punto e una pendenza ma non l'intercetta y. Trovare prima l'intercetta sarebbe un passo in più; la forma punto-pendenza lo salta. Una volta ottenuto, un singolo riarrangiamento dà la forma pendenza-intercetta e lo spostamento dei termini dà la forma standard.",
+          "type": "p"
+        }
+      ],
+      "h2": "Che cos'è la forma della pendenza puntuale?",
+      "id": "what-is-point-slope-form"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "y - y_1 = m(x - x_1)",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Simbolo",
+            "Senso"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Pendenza della linea"
+            ],
+            [
+              "<em>x&#8321;, y&#8321;</em>",
+              "Coordinate di un punto noto sulla linea (l'ancora)"
+            ],
+            [
+              "<em>x, y</em>",
+              "Coordinate di qualsiasi altro punto sulla linea"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "La pendenza m deve essere un numero finito. Una linea verticale non ha pendenza finita, quindi non ha forma di pendenza puntuale. Quando il punto di ancoraggio ha coordinate negative, la sottrazione diventa addizione: per il punto (−2, 4), la forma si scrive y − 4 = m(x + 2), mai con doppia negazione.",
+          "type": "p"
+        }
+      ],
+      "h2": "Formula della forma punto-pendenza",
+      "id": "point-slope-form-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Da un punto e una pendenza",
+          "type": "h3"
+        },
+        {
+          "text": "Scegliere la modalità Pendenza Punto &amp; e inserire il punto di ancoraggio e la pendenza. La calcolatrice scrive la forma punto-pendenza, quindi l'intercetta pendenza e la forma standard. Trascina il punto di ancoraggio sul grafico per riposizionare la linea oppure utilizza il cursore della pendenza per ruotarlo attorno all'ancora.",
+          "type": "p"
+        },
+        {
+          "text": "Da due punti",
+          "type": "h3"
+        },
+        {
+          "text": "Scegli la modalità Due punti e inserisci entrambi i punti. La calcolatrice trova la pendenza dai due punti e scrive la forma punto-pendenza usando il primo punto come ancoraggio. Andrebbe bene uno qualsiasi dei due punti — entrambi danno la stessa retta.",
+          "type": "p"
+        }
+      ],
+      "h2": "Come utilizzare il Calcolatore della forma punto-pendenza",
+      "id": "how-to-use"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Ciascun esempio riportato di seguito mostra il calcolo completo. Seleziona &ldquo;Tprova questo esempio&rdquo; per caricarlo nella calcolatrice sopra.",
+          "type": "p"
+        },
+        {
+          "answer": "Risposta: y − 5 = 3(x − 2). Nella forma pendenza-intercetta, y = 3x − 1.",
+          "given": "Dati: punto (2, 5) e pendenza m = 3.",
+          "mode": "two-points",
+          "steps": [
+            "Sostituisci in y − y₁ = m(x − x₁): y − 5 = 3(x − 2).",
+            "Risolvi per y: y = 3(x − 2) + 5 = 3x − 6 + 5 = 3x − 1.",
+            "La forma standard è 3x − y = 1."
+          ],
+          "title": "Esempio 1 — Punto e pendenza",
+          "type": "example",
+          "values": {
+            "x1": "2",
+            "x2": "3",
+            "y1": "5",
+            "y2": "8"
+          }
+        },
+        {
+          "answer": "Risposta: y − 4 = −0.5(x + 2). Nella forma pendenza-intercetta, y = −0.5x + 3.",
+          "given": "Dati: punto (−2, 4) e pendenza m = −1/2.",
+          "mode": "two-points",
+          "steps": [
+            "Sostituisci in y − y₁ = m(x − x₁): y − 4 = −1/2(x − (−2)).",
+            "Sottrarre −2 equivale ad aggiungere 2: y − 4 = −0.5(x + 2).",
+            "Risolvi per y: y = −0.5(x + 2) + 4 = −0.5x − 1 + 4 = −0.5x + 3."
+          ],
+          "title": "Esempio 2 — Coordinate negative e pendenza",
+          "type": "example",
+          "values": {
+            "x1": "-2",
+            "x2": "0",
+            "y1": "4",
+            "y2": "3"
+          }
+        },
+        {
+          "answer": "Risposta: y − 4 = 2(x − 0). Nella forma pendenza-intercetta, y = 2x + 4.",
+          "given": "Dati: punto (0, 4) e pendenza m = 2.",
+          "mode": "two-points",
+          "steps": [
+            "Sostituisci in y − y₁ = m(x − x₁): y − 4 = 2(x − 0).",
+            "Il punto (0, 4) è l'intercetta y, quindi b = 4.",
+            "Risolvi per y: y = 2x + 4."
+          ],
+          "title": "Esempio 3 — Ancoraggio sull'asse y",
+          "type": "example",
+          "values": {
+            "x1": "0",
+            "x2": "1",
+            "y1": "4",
+            "y2": "6"
+          }
+        }
+      ],
+      "h2": "Esempi di calcolatori della forma punto-pendenza",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**È richiesta una pendenza finita.** La forma con pendenza puntuale richiede una pendenza finita m. Una linea verticale non ha pendenza finita, quindi non ha forma di pendenza puntuale; la sua equazione è x = x₁.",
+          "type": "p"
+        },
+        {
+          "text": "**Punti identici.** Due punti identici non determinano una linea unica, quindi non c'è pendenza né forma punto-pendenza da scrivere.",
+          "type": "p"
+        },
+        {
+          "text": "**Linee orizzontali.** Una linea orizzontale ha una pendenza di 0, quindi la sua forma di pendenza puntuale è y − y₁ = 0, che si semplifica in y = y₁.",
+          "type": "p"
+        },
+        {
+          "text": "**Coordinate negative.** La sottrazione di una coordinata negativa viene scritta come addizione — y + 2, non y − −2 — quindi il formato rimane leggibile.",
+          "type": "p"
+        }
+      ],
+      "h2": "Casi particolari e limitazioni",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "trovare la pendenza di una linea da due punti, un'equazione o dislivello e distanza.",
+              "href": "/",
+              "name": "Calcolatore di pendenza"
+            },
+            {
+              "description": "scrivi una riga come y = mx + b.",
+              "href": "/slope-intercept-form-calculator/",
+              "name": "Calcolatore della forma pendenza-intercetta"
+            },
+            {
+              "description": "trovare ogni forma di retta partendo da due punti.",
+              "href": "/line-equation-calculator/",
+              "name": "Calcolatore dell’equazione di una retta"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Calcolatori correlati",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Domande frequenti",
+    "items": [
+      {
+        "answer": "La forma punto-pendenza viene utilizzata quando si conosce un punto su una linea e la pendenza, ma non l'intercetta y. Ti consente di scrivere l'equazione della retta in una sola volta, senza trovare prima l'intercetta.",
+        "question": "A cosa serve la forma punto-pendenza?"
+      },
+      {
+        "answer": "Risolvi per y: aggiungi y₁ a entrambi i lati ed espandi. Ad esempio, y − 5 = 3(x − 2) diventa y = 3(x − 2) + 5 = 3x − 6 + 5 = 3x − 1. La forma pendenza-intercetta è y = 3x − 1.",
+        "question": "Come si converte la forma punto-pendenza nella forma pendenza-intercetta?"
+      },
+      {
+        "answer": "La sottrazione di un numero negativo diventa un'addizione: y − (−2) è scritto come y + 2 e (x − (−3)) è scritto come (x + 3). La calcolatrice scrive la forma in questo modo, quindi non vedrai mai una doppia negazione confusa.",
+        "question": "Cosa succede se il punto ha coordinate negative?"
+      },
+      {
+        "answer": "No. Una linea verticale non ha una pendenza finita e la forma con pendenza puntuale ne richiede una. Una linea verticale che passa per il punto (x₁, y₁) si scrive invece come x = x₁.",
+        "question": "Puoi usare la forma punto-pendenza per una linea verticale?"
+      },
+      {
+        "answer": "Entrambi i punti funzionano come ancoraggio. Le due equazioni punto-pendenza sembrano diverse, ad esempio y − 3 = 2(x − 1) e y − 9 = 2(x − 4) - ma entrambe si semplificano nella stessa forma di intercetta di pendenza, y = 2x + 1, perché descrivono la stessa linea.",
+        "question": "Quale punto usi quando hai due punti?"
+      },
+      {
+        "answer": "La forma punto-pendenza è costruita attorno a un punto noto e a una pendenza: y − y₁ = m(x − x₁). La forma pendenza-intercetta è costruita attorno al pendio e all'intercetta y: y = mx + b. La forma puntuale della pendenza è la scelta naturale quando l'intercetta è sconosciuta; la forma dell'intercettazione della pendenza è la scelta naturale quando si desidera leggere la pendenza e intercettarla direttamente.",
+        "question": "In che modo la forma della pendenza puntuale è diversa dalla forma pendenza-intercetta?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Come utilizzare il Calcolatore della forma punto-pendenza",
+    "steps": [
+      {
+        "name": "Da un punto e una pendenza",
+        "text": "Scegli la modalità Punto e Pendenza e inserisci il punto di ancoraggio e la pendenza. La calcolatrice scrive la forma punto-pendenza, quindi l'intercetta pendenza e la forma standard. Trascina il punto di ancoraggio sul grafico per riposizionare la linea oppure utilizza il cursore della pendenza per ruotarlo attorno all'ancora."
+      },
+      {
+        "name": "Da due punti",
+        "text": "Scegli la modalità Due punti e inserisci entrambi i punti. La calcolatrice trova la pendenza dai due punti e scrive la forma punto-pendenza usando il primo punto come ancoraggio. Andrebbe bene uno qualsiasi dei due punti — entrambi danno la stessa retta."
+      }
+    ]
+  },
+  "tryIt": "Prova questo esempio",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Home"
+    },
+    {
+      "label": "Calcolatore della forma punto-pendenza"
+    }
+  ],
+  "authorNote": "<strong>Autore: James Smith</strong><br />\nI contenuti matematici di questa pagina seguono gli standard editoriali di CalculatorSlope: le formule sono verificate, gli esempi sono ricavati dalla calcolatrice stessa e i casi particolari sono indicati chiaramente.\nConsulta la <a href=\"/editorial-policy/\">Politica editoriale</a> per sapere come vengono controllate formule ed esempi."
+}

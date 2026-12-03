@@ -1,0 +1,321 @@
+{
+  "slug": "average-rate-change-calculator",
+  "title": "Ortalama Değişim Hızı Hesaplayıcı – Adımlar ve Grafik 2027",
+  "description": "2027'de bir fonksiyonun ortalama değişim hızını bir aralıkta veya iki nokta arasında hesaplayın. f(a), f(b), Δx, Δy, kesen doğru ve adımları görün.",
+  "h1": "Ortalama Değişim Hızı Hesaplayıcı",
+  "lead": "**Ortalama Değişim Hızı Hesaplayıcı**, bir fonksiyonun ortalama değişim hızını bir aralıkta veya iki nokta arasında bulur. Her iki uçtaki fonksiyon değerlerini, x ve f(x) değişimlerini, kesen doğruyu ve tam adım adım çalışmayı görün.",
+  "calculator": {
+    "ui": {
+      "heading": "Ortalama değişim hızı hesaplayıcı",
+      "modeTabsLabel": "Hesaplayıcı modu",
+      "functionTab": "Fonksiyon + Aralık",
+      "twoPointsTab": "İki Nokta",
+      "functionLabel": "Fonksiyon f(x)",
+      "functionHint": "x'in bir fonksiyonunu girin, örneğin x^2, 2x + 3, sin(x) veya sqrt(x). Desteklenen: + − × ÷ ^, parantezler, sin, cos, tan, sqrt, abs, log, ln, exp, pi, e.",
+      "aLabel": "a (aralığın başı)",
+      "bLabel": "b (aralığın sonu)",
+      "labelA": "a",
+      "labelFa": "f(a)",
+      "labelB": "b",
+      "labelFb": "f(b)",
+      "inputFormatHint": "Bir sayı, ondalık veya kesir girin. Uç noktalar farklı olmalı ve fonksiyon her ikisinde de tanımlı olmalıdır.",
+      "twoPointsHint": "İki uç noktanın x değerlerini ve bu noktalardaki fonksiyon değerlerini girin. Ortalama hız, fonksiyon değerindeki değişimin x'teki değişime bölümüdür.",
+      "firstPointLegend": "İlk nokta (a, f(a))",
+      "secondPointLegend": "İkinci nokta (b, f(b))",
+      "calculate": "Değişim Hızını Hesapla",
+      "reset": "Sıfırla",
+      "tryExample": "Örnek Dene",
+      "resultsHeading": "Sonuç",
+      "resultEmpty": "Ortalama değişim hızını hesaplamak için bir fonksiyon ve aralık girin.",
+      "resultLabel": "Ortalama değişim hızı",
+      "primaryNote": "Aralık boyunca ortalama değişim hızı — kesen doğrunun eğimi, anlık hız değil.",
+      "copyButton": "Sonucu Kopyala",
+      "graphSummary": "Grafik",
+      "zoomIn": "Yakınlaştır",
+      "zoomOut": "Uzaklaştır",
+      "graphReset": "Grafiği sıfırla",
+      "detailsSummary": "Ayrıntılı sonuçlar",
+      "resFunctionLabel": "Fonksiyon",
+      "resFaLabel": "f(a)",
+      "resFbLabel": "f(b)",
+      "resDeltaXLabel": "x'teki değişim (Δx)",
+      "resDeltaYLabel": "f(x)'teki değişim (Δy)",
+      "resRateLabel": "Ortalama değişim hızı",
+      "resRateDecimalLabel": "Ortalama hız (ondalık)",
+      "stepsHeading": "Adım adım çözüm",
+      "stepsEmpty": "Hesaplama adımları, ortalama değişim hızını hesapladıktan sonra burada görünecek.",
+      "copySuccess": "Panoya kopyalandı.",
+      "copyFailed": "Kopyalama başarısız — sonuçları el ile seçin.",
+      "copyTitle": "Ortalama Değişim Hızı Hesaplayıcı — CalculatorSlope",
+      "errorEmpty": "Yukarıdaki girdileri kontrol edin — ortalama hız henüz hesaplanamaz.",
+      "graphDescEmpty": "Henüz grafik gösterilmiyor. Fonksiyonu çizmek için geçerli değerler girin.",
+      "statusReset": "Hesaplayıcı sıfırlandı. Ortalama değişim hızını hesaplamak için değerler girin.",
+      "graphAriaLabel": "Etkileşimli fonksiyon grafiği",
+      "graphTitle": "Fonksiyon grafiği",
+      "graphDescription": "Fonksiyonu ve iki aralık ucu boyunca kesen doğruyu gösteren etkileşimli grafik. Aralığı değiştirmek için bir ucu eğri boyunca sürükleyin veya nokta odaktayken ok tuşlarını kullanın.",
+      "graphRateLabel": "Ortalama hız = {rate}",
+      "graphEndpointAriaDraggable": "{tag} ucu ({x}, {y}) konumunda. Eğri boyunca taşımak için ok tuşlarını kullanın.",
+      "graphEndpointAriaStatic": "{tag} ucu ({x}, {y}) konumunda",
+      "graphEmptyText": "Grafiği çizmek için bir fonksiyon ve aralık girin."
+    },
+    "templates": {
+      "errorEndpointsEqual": "Aralık uçları farklı olmalıdır.",
+      "errorFunctionUndefined": "Fonksiyon, bir veya her iki aralık ucunda tanımsızdır.",
+      "errorEndpointA": "a ucu: {error}",
+      "errorEndpointB": "b ucu: {error}",
+      "stepNumberedTitle": "Adım {n}: {title}",
+      "stepTitleIdentifyPoints": "İki noktayı belirleyin",
+      "stepIdentifyPointsDetail": "Aralık a = {a} ile b = {b} arasında ilerler; f(a) = {fa} ve f(b) = {fb}. İki nokta ({a}, {fa}) ve ({b}, {fb}).",
+      "stepTitleRateFormula": "Ortalama değişim hızı formülünü yazın",
+      "rateFormula": "Ortalama değişim hızı = [f(b) − f(a)] / (b − a)",
+      "stepRateFormulaDetail": "Ortalama değişim hızı, fonksiyon değerindeki değişimin x'teki değişime bölümüdür.",
+      "stepTitleSubstitute": "Değerleri yerine koyun",
+      "stepSubstituteSub": "[f(b) − f(a)] / (b − a) = ({fb} − {fa}) / ({b} − {a}).",
+      "stepSubstituteDetail": "f(a) ve f(b) yerine uçlardaki fonksiyon değerlerini koyun.",
+      "stepTitleChanges": "Değişimleri hesaplayın",
+      "stepChangesSub": "Δy = f(b) − f(a) = {deltaY}; Δx = b − a = {deltaX}.",
+      "stepChangesDetail": "Δy, fonksiyon değerindeki değişimdir; Δx, aralığın uzunluğudur.",
+      "stepTitleDivide": "Bölün ve sonucu belirtin",
+      "stepDivideSub": "Ortalama hız = Δy / Δx = {deltaY} / {deltaX} = {rate}.",
+      "stepDivideDetail": "Bu, aralık boyunca ortalama değişim hızıdır — kesen doğrunun eğimi — tek bir noktadaki anlık değişim hızı değil.",
+      "stepDivideResult": "Ortalama değişim hızı = {rate}.",
+      "stepTitleIdentifyFunction": "Fonksiyonu ve aralığı belirleyin",
+      "stepIdentifyFunctionDetail": "Fonksiyon f(x) = {fn} ve aralık [{a}, {b}].",
+      "stepTitleEvaluate": "Fonksiyonu uçlarda değerlendirin",
+      "stepEvaluateSub": "f({a}) = {fa}; f({b}) = {fb}.",
+      "stepEvaluateDetail": "Her iki uç da fonksiyonun tanım kümesi içinde olmalıdır; aksi takdirde ortalama hız hesaplanamaz.",
+      "stepSubstituteFunctionDetail": "f(a) ve f(b) yerine Adım 2'de bulunan değerleri koyun.",
+      "primaryDecimal": "Ondalık yaklaşım: {value}",
+      "graphDescFunction": "f(x) = {fn} grafiği, ({ax}, {ay}) ve ({bx}, {by}) noktalarından geçen kesen doğruyla. Ortalama değişim hızı {rate}.",
+      "graphDescTwoPoints": "({ax}, {ay}) ve ({bx}, {by}) noktalarının grafiği, aralarındaki kesen doğruyla. Ortalama değişim hızı {rate}.",
+      "resFunction": "f(x) = {fn}",
+      "resFa": "f({a}) = {fa}",
+      "resFb": "f({b}) = {fb}",
+      "statusRate": "Ortalama değişim hızı {rate}.",
+      "copyFunction": "Fonksiyon: f(x) = {fn}",
+      "copyModeTwoPoints": "Mod: İki Nokta",
+      "copyInterval": "Aralık: [{a}, {b}]",
+      "copyValues": "f(a) = {fa}, f(b) = {fb}",
+      "copyDeltas": "Δx = {dx}, Δy = {dy}",
+      "copyRate": "Ortalama değişim hızı: {rate}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Ortalama Değişim Hızı Hesaplayıcı şeması: f(x) = x² için [1, 3] aralığında ortalama değişim hızı 4",
+          "caption": "Ortalama Değişim Hızı Hesaplayıcı — f(x) = x² için [1, 3] aralığında ortalama değişim hızı 4",
+          "height": 300,
+          "src": "/images/average-rate-change-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "Bir fonksiyonun bir aralıktaki ortalama değişim hızı, x aralığın bir ucundan diğerine ilerlerken fonksiyon değerinin ortalama olarak ne kadar hızlı değiştiğini söyler. Fonksiyon değerindeki değişimin x'teki değişime bölümüdür — düz bir çizgi arasındaki iki nokta yerine bir aralıktaki fonksiyona uygulanan eğimle aynı fikirdir.",
+          "type": "p"
+        },
+        {
+          "text": "Grafikte ortalama değişim hızı, kesen doğrunun eğimidir: eğri üzerindeki iki nokta (a, f(a)) ve (b, f(b)) birleştiren düz çizgi. Pozitif ortalama hız, fonksiyonun aralık boyunca dengede yükseldiği anlamına gelir; negatif olan düştüğü anlamına gelir; sıfır, başladığı değerle aynı değerde bittiği anlamına gelir.",
+          "type": "p"
+        }
+      ],
+      "h2": "Ortalama Değişim Hızı Nedir?",
+      "id": "what-is-average-rate-of-change"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "\\text{Ortalama değişim hızı} = \\frac{f(b) - f(a)}{b - a}",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Sembol",
+            "Anlamı"
+          ],
+          "rows": [
+            [
+              "<em>f(x)</em>",
+              "Değişim hızı ölçülen fonksiyon"
+            ],
+            [
+              "<em>a</em>",
+              "Aralığın başı (ilk x değeri)"
+            ],
+            [
+              "<em>b</em>",
+              "Aralığın sonu (ikinci x değeri)"
+            ],
+            [
+              "<em>f(a), f(b)</em>",
+              "Uçlardaki fonksiyon değerleri"
+            ],
+            [
+              "<em>&Delta;y = f(b) &minus; f(a)</em>",
+              "Fonksiyon değerindeki değişim"
+            ],
+            [
+              "<em>&Delta;x = b &minus; a</em>",
+              "Aralığın uzunluğu (sıfır olmamalıdır)"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "Uç noktalar farklı olmalıdır (a &ne; b) ve fonksiyon her iki uçta da tanımlı ve sonlu olmalıdır. Sonuç tüm aralık boyunca bir ortalamadır: fonksiyonun ortada nasıl davrandığı hakkında hiçbir şey söylemez.",
+          "type": "p"
+        }
+      ],
+      "h2": "Ortalama Değişim Hızı Formülü",
+      "id": "average-rate-of-change-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Bir Fonksiyondan ve Aralıktan",
+          "type": "h3"
+        },
+        {
+          "text": "Fonksiyon + Aralık modunu seçin, fonksiyonu girin — örneğin x^2 veya 2x + 3 — ardından a ve b uçlarını girin ve Değişim Hızını Hesapla'ya basın. Hesaplayıcı f(a) ve f(b)'yi değerlendirir, formülde yerine koyar ve &Delta;x ve &Delta;y değişimlerini grafikteki kesen doğruyla birlikte gösterir. Aralığı değiştirmek için bir ucu eğri boyunca sürükleyin veya uçları doğrudan düzenleyin.",
+          "type": "p"
+        },
+        {
+          "text": "İki Noktadan",
+          "type": "h3"
+        },
+        {
+          "text": "İki Nokta modunu seçin ve ilk nokta için a ve f(a), ardından ikinci nokta için b ve f(b) girin. Ortalama hız (f(b) &minus; f(a)) / (b &minus; a) — iki nokta arasındaki eğimdir. Fonksiyon değerlerini zaten biliyorsanız ve fonksiyonun kendisini girmeniz gerekmiyorsa bu modu kullanın.",
+          "type": "p"
+        }
+      ],
+      "h2": "Ortalama Değişim Hızı Hesaplayıcı Nasıl Kullanılır?",
+      "id": "how-to-calculate-average-rate-of-change"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Aşağıdaki her örnek tam hesaplamayı gösterir. Yukarıdaki hesaplayıcıya yüklemek için “Örnek Dene”yi seçin.",
+          "type": "p"
+        },
+        {
+          "html": "<div class=\"example-list\"><article class=\"example-card\"><h3>Örnek 1 — İkinci dereceden fonksiyon</h3><p class=\"example-given\">Verilen: f(x) = x&sup2;, [1, 3] aralığında.</p><ol><li>Uç noktalarda hesaplayın: f(1) = 1&sup2; = 1; f(3) = 3&sup2; = 9.</li><li>Formüle koyun: [f(3) &minus; f(1)] / (3 &minus; 1) = (9 &minus; 1) / (3 &minus; 1).</li><li>Değişimleri hesaplayın: &Delta;y = 8, &Delta;x = 2.</li><li>Bölün: 8 / 2 = 4.</li></ol><p><span class=\"example-answer\">Cevap: ortalama değişim hızı 4'tür.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-rate-example=\"quadratic\">Örnek Dene</button></article><article class=\"example-card\"><h3>Örnek 2 — Doğrusal fonksiyon, sabit hız</h3><p class=\"example-given\">Verilen: f(x) = 2x + 3, [0, 4] aralığında.</p><ol><li>Uç noktalarda hesaplayın: f(0) = 3; f(4) = 2 &times; 4 + 3 = 11.</li><li>Formüle koyun: [f(4) &minus; f(0)] / (4 &minus; 0) = (11 &minus; 3) / (4 &minus; 0).</li><li>Değişimleri hesaplayın: &Delta;y = 8, &Delta;x = 4.</li><li>Bölün: 8 / 4 = 2.</li></ol><p><span class=\"example-answer\">Cevap: ortalama değişim hızı 2'dir. Doğrusal bir fonksiyonun her aralıktaki ortalama hızı aynıdır.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-rate-example=\"linear\">Örnek Dene</button></article><article class=\"example-card\"><h3>Örnek 3 — İki nokta</h3><p class=\"example-given\">Verilen: (0, 3) ve (4, 11) noktaları.</p><ol><li>Fonksiyon değerindeki değişim &Delta;y = 11 &minus; 3 = 8'dir.</li><li>x'teki değişim &Delta;x = 4 &minus; 0 = 4'tür.</li><li>Bölün: ortalama hız = &Delta;y / &Delta;x = 8 / 4 = 2.</li></ol><p><span class=\"example-answer\">Cevap: ortalama değişim hızı 2'dir.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-rate-example=\"two-points\">Örnek Dene</button></article></div>",
+          "type": "html"
+        }
+      ],
+      "h2": "Ortalama Değişim Hızı Hesaplayıcı Örnekleri",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Ortalama değişim hızı bir aralıkta ölçülür ve grafiği iki uçtan geçen kesen doğrudur. Anlık değişim hızı — türev — tek bir noktada ölçülür ve grafiği o noktadaki teğet doğrudur. İkisi ancak fonksiyon doğrusal olduğunda veya aralık bir noktaya küçüldüğünde sınırda aynı olur. Bu hesaplayıcı yalnızca ortalama hızı bulur; türev hesaplamaz.",
+          "type": "p"
+        }
+      ],
+      "h2": "Ortalama Hız ve Anlık Hız",
+      "id": "average-vs-instantaneous"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Eşit uç noktalar.** a = b olduğunda aralığın uzunluğu sıfırdır ve formül sıfıra böler. Uç noktalar farklı olmalıdır.",
+          "type": "p"
+        },
+        {
+          "text": "**Bir uçta tanımsız.** f, a veya b'de tanımsız veya sonlu değilse — örneğin x = 0'da 1/x veya negatif x'te sqrt(x) — ortalama hız bu aralıkta hesaplanamaz. Fonksiyonun tanım kümesi içindeki uçları seçin.",
+          "type": "p"
+        },
+        {
+          "text": "**Aralık içindeki süreksizlikler.** Fonksiyon her iki uçta da tanımlıysa, arada sıçrasa bile ortalama hız hâlâ tanımlıdır — ancak tek sayı o zaman aralık içindeki davranış hakkında çok az şey söyler. Grafik, eğriyi boşluklarda kırar, boşlukların üzerinden birleştirmez.",
+          "type": "p"
+        },
+        {
+          "text": "**Yuvarlama.** Fonksiyon değerleri kayan nokta aritmetiğiyle hesaplanır. Birkaç ondalık basamakla tam olarak yazılamayan sonuçlar &asymp; ile işaretlenir, böylece yuvarlanmış bir değer asla tam olarak sunulmaz.",
+          "type": "p"
+        }
+      ],
+      "h2": "Özel Durumlar ve Sınırlamalar",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "iki noktadan, bir denklemden veya yükselme ve mesafeden eğimi, etkileşimli grafik ve adım adım çözümlerle bulun.",
+              "href": "/",
+              "name": "Eğim Hesaplayıcı"
+            },
+            {
+              "description": "bir değer tablosundan eğimi bulun, noktaların doğrusal olup olmadığını kontrol edin ve aralık eğimlerini okuyun.",
+              "href": "/table-slope-calculator/",
+              "name": "Tablo ve Grafik Eğim Hesaplayıcı"
+            },
+            {
+              "description": "iki noktadan bir doğrunun her biçimini bulun.",
+              "href": "/line-equation-calculator/",
+              "name": "Doğru Denklemi Hesaplayıcı"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "İlgili Hesaplayıcılar",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Sıkça Sorulan Sorular",
+    "items": [
+      {
+        "answer": "Bir f fonksiyonunun [a, b] aralığındaki ortalama değişim hızı [f(b) − f(a)] / (b − a): fonksiyon değerindeki değişimin x'teki değişime bölümüdür. Fonksiyonun grafiğindeki (a, f(a)) ve (b, f(b)) noktalarını birleştiren kesen doğrunun eğimidir.",
+        "question": "Ortalama değişim hızı nedir?"
+      },
+      {
+        "answer": "Ortalama değişim hızı bütün bir aralığı tanımlar: iki uç arasındaki kesen doğrunun eğimidir. Anlık değişim hızı (türev) tek bir noktayı tanımlar: o noktadaki teğet doğrunun eğimidir. Aralık bir noktaya doğru küçüldükçe ortalama hız anlık hıza yaklaşır, ancak aynı şey değildir.",
+        "question": "Ortalama değişim hızı anlık değişim hızından nasıl farklıdır?"
+      },
+      {
+        "answer": "Ortalama hız hesaplanamaz, çünkü f(a) veya f(b) yoktur. Örneğin f(x) = 1/x, x = 0'da tanımsızdır ve f(x) = sqrt(x) negatif x için tanımsızdır. Her iki ucu da fonksiyonun tanım kümesi içinde olan bir aralık seçin.",
+        "question": "Fonksiyon bir uçta tanımsız olduğunda ne olur?"
+      },
+      {
+        "answer": "Evet. Negatif ortalama hız, fonksiyonun aralık boyunca dengede azaldığı anlamına gelir; sıfır ortalama hız f(b) = f(a) anlamına gelir, yani fonksiyon başladığı yerde bitti — arada yükselip alçalsa bile.",
+        "question": "Ortalama değişim hızı negatif veya sıfır olabilir mi?"
+      },
+      {
+        "answer": "f(x) = 2x + 3 gibi doğrusal bir fonksiyon için grafik eğimi 2 olan düz bir çizgidir, bu nedenle herhangi iki nokta arasındaki kesen doğru aynı doğrudur. Ortalama hız her aralıkta 2'dir ve bu aynı zamanda fonksiyonun eğimidir.",
+        "question": "Doğrusal bir fonksiyonun ortalama hızı neden her zaman aynıdır?"
+      },
+      {
+        "answer": "a = b olduğunda formül [f(a) − f(a)] / (a − a) = 0 / 0 olur ve bu tanımsızdır. Aralık uçları farklı olmalıdır. Hesaplayıcı bunu sayı göstermek yerine hata olarak bildirir.",
+        "question": "İki uç nokta aynı olduğunda ne olur?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Ortalama Değişim Hızı Hesaplayıcı Nasıl Kullanılır?",
+    "steps": [
+      {
+        "name": "Bir Fonksiyondan ve Aralıktan",
+        "text": "Fonksiyon + Aralık modunu seçin, fonksiyonu girin — örneğin x^2 veya 2x + 3 — ardından a ve b uç noktalarını girin ve Değişim Hızını Hesapla'ya basın. Hesaplayıcı f(a) ve f(b)'yi hesaplar, formüle koyar ve Δx ile Δy değişimlerini grafikteki kesen doğruyla birlikte gösterir. Aralığı değiştirmek için uç noktalardan birini eğri boyunca sürükleyin veya uç noktaları doğrudan düzenleyin."
+      },
+      {
+        "name": "İki Noktadan",
+        "text": "İki Nokta modunu seçin ve ilk nokta için a ile f(a)'yı, ardından ikinci nokta için b ile f(b)'yi girin. Ortalama değişim hızı (f(b) − f(a)) / (b − a)'dır — iki nokta arasındaki eğim. Fonksiyon değerlerini zaten biliyorsanız ve fonksiyonun kendisini girmeniz gerekmiyorsa bu modu kullanın."
+      }
+    ]
+  },
+  "tryIt": "Örnek Dene",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Ana Sayfa"
+    },
+    {
+      "label": "Ortalama Değişim Hızı Hesaplayıcı"
+    }
+  ],
+  "authorNote": "<strong>Yazar: James Smith</strong><br />\nBu sayfadaki matematiksel içerik CalculatorSlope yayın standartlarına uyar: formüller\ndoğrulanmıştır, örnekler hesaplayıcının kendisinden çalışılmıştır ve\nözel durumlar açıkça belirtilmiştir."
+}

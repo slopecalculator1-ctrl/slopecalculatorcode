@@ -1,0 +1,375 @@
+{
+  "slug": "linear-regression-calculator",
+  "title": "선형 회귀 계산기 – 최적 적합 직선 및 R² 2027",
+  "description": "2027년 데이터 점을 지나는 최소제곱법 최적 적합 직선을 계산하세요. 기울기, 절편, R², 상관, 표준 오차, 잔차, 플롯을 얻으세요.",
+  "h1": "선형 회귀 계산기",
+  "lead": "이 **선형 회귀 계산기**는 데이터 점 집합을 지나는 최소제곱법 최적 적합 직선을 구합니다. 표에 점을 입력하면 기울기, 절편, R², 상관, 표준 오차, 잔차를 보여주는 인터랙티브 산점도를 얻을 수 있습니다.",
+  "introBlocks": [
+    {
+      "type": "lead",
+      "text": "회귀선은 **최적 적합**이지 두 점을 지나는 정확한 직선이 아닙니다. 점이 모두 하나의 직선 위에 있지 않을 때 모든 점을 지나는 직선은 존재하지 않습니다 — 회귀선은 모든 점에 한 번에 가장 가깝게 다가가는 직선입니다."
+    }
+  ],
+  "calculator": {
+    "ui": {
+      "graphBestFitLabel": "최적 적합 직선",
+      "graphEmptyText": "산점도를 그리려면 최소 두 점을 입력하세요.",
+      "calculatorHeading": "선형 회귀 계산기",
+      "tableHint": "표에 좌표 쌍을 입력하세요. 계산기는 모든 점을 지나는 최소제곱법 최적 적합 직선을 맞춥니다.",
+      "tablePointHeader": "점",
+      "tableXHeader": "X",
+      "tableYHeader": "Y",
+      "tableRemoveHeader": "행 삭제",
+      "addRowButton": "행 추가",
+      "inputHint": "숫자, 소수 또는 분수를 입력하세요. 최소 두 점이 필요하고 x값은 모두 같을 수 없습니다.",
+      "calculateButton": "회귀 계산",
+      "resetButton": "초기화",
+      "tryExampleButton": "예제 시도",
+      "resultsHeading": "결과",
+      "resultEmptyInitial": "회귀선을 계산하려면 최소 두 점을 입력하세요.",
+      "copyButton": "결과 복사",
+      "graphSummary": "그래프",
+      "detailsSummary": "자세한 결과",
+      "detailSlope": "기울기(정확)",
+      "detailIntercept": "y절편(정확)",
+      "detailEquation": "회귀 방정식",
+      "detailRSquared": "R²",
+      "detailCorrelation": "상관 (r)",
+      "detailStdError": "표준 오차",
+      "detailPointsUsed": "사용된 점",
+      "residualsHeading": "예측값과 잔차",
+      "residualsPredictedHeader": "예측값 ŷ",
+      "residualsResidualHeader": "잔차 (y − ŷ)",
+      "stepsHeading": "단계별 풀이",
+      "stepsEmpty": "계산 단계는 회귀선을 계산한 뒤 여기에 표시됩니다."
+    },
+    "templates": {
+      "theRegressionCannotBeCalculated": "회귀를 계산할 수 없습니다.",
+      "step1CountThePoints": "1단계: 점 개수 세기와 합 구하기",
+      "thereArePointsTheSums": "{p0}개의 점이 있습니다. 최소제곱법에 필요한 합은 Σx = {p1}, Σy = {p2}, Σxy = {p3}, Σx² = {p4}입니다.",
+      "nΣxΣyΣxyΣx²": "N = {p0}, Σx = {p1}, Σy = {p2}, Σxy = {p3}, Σx² = {p4}",
+      "step2WriteTheLeast": "2단계: 최소제곱법 기울기 공식 쓰기",
+      "mNΣxyΣxΣyNΣx²Σx": "m = (NΣxy − ΣxΣy) / (NΣx² − (Σx)²)",
+      "theLeastSquaresSlopeIs": "최소제곱법 기울기는 점에서 직선까지의 수직 거리의 제곱합을 가능한 한 작게 만드는 값입니다.",
+      "step3SubstituteTheSums": "3단계: 합 대입하기",
+      "m²": "m = ({p0} × {p1} − {p2} × {p3}) / ({p4} × {p5} − ({p6})²)",
+      "replaceNΣxΣyΣxy": "N, Σx, Σy, Σxy, Σx²를 해당 값으로 바꿉니다.",
+      "m": "m = {p0}",
+      "step4FindTheIntercept": "4단계: 평균점을 통해 절편 구하기",
+      "bȲMX": "b = ȳ − m·x̄",
+      "b": "b = {p0} − {p1} × {p2}",
+      "theBestFitLineAlways": "최적 적합 직선은 항상 평균점 (x̄, ȳ) = ({p0}, {p1})을 지납니다.",
+      "b2": "b = {p0}",
+      "step5WriteTheRegression": "5단계: 회귀 방정식 쓰기",
+      "substituteTheSlopeAndIntercept": "기울기와 절편을 y = mx + b에 대입하세요.",
+      "step6MeasureTheFit": "6단계: R²로 적합도 측정하기",
+      "r²1SSresSStot": "R² = 1 − SSres / SStot",
+      "allYValuesAreEqual": "모든 y값이 같으므로 직선이 설명할 y의 변동이 없습니다. R²은 여기서 정의되지 않으며 0도 1도 아닙니다.",
+      "r²MeansAboutOfThe": "R² = {p0}는 y의 변동 중 약 {p1}%가 직선으로 설명됨을 의미합니다. 나머지 변동은 잔차에 있습니다.",
+      "r²IsUndefinedAllY": "R²은 정의되지 않습니다(모든 y값이 같음).",
+      "r²": "R² = {p0}",
+      "scatterPlotWithBestFit": "최적 적합 직선이 있는 산점도",
+      "scatterPlotOfTheData": "데이터 점과 최소제곱법 최적 적합 직선, 점선 잔차 구간을 보여주는 산점도. 점을 드래그하여 변경하거나 점에 포커스가 있을 때 방향키를 사용하세요.",
+      "row": "{p0}행: {p1}",
+      "checkTheInputsAboveThe": "위의 입력을 확인하세요 — 회귀는 아직 계산할 수 없습니다.",
+      "noScatterPlotIsShown": "산점도가 아직 표시되지 않았습니다. 유효한 값을 입력하여 점을 그리세요.",
+      "r²IsUndefinedHereAll": "R²은 여기서 정의되지 않습니다(모든 y값이 같음).",
+      "r²AboutOfTheVariation": "R² = {p0} — y의 변동 중 약 {p1}%가 직선으로 설명됩니다.",
+      "strongLinearFitThePoints": "강한 선형 적합 — 점이 최적 적합 직선 가까이에 있습니다.",
+      "moderateLinearFitThePoints": "보통의 선형 적합 — 점이 직선을 따르지만 산포가 눈에 띕니다.",
+      "weakLinearFitAStraight": "약한 선형 적합 — 직선은 변동의 일부만 설명합니다.",
+      "theBestFitLineIs": "모든 y값이 같으므로 최적 적합 직선은 수평입니다.",
+      "undefined": "정의되지 않음",
+      "undefinedNeedsMoreThan2": "정의되지 않음(2점보다 많이 필요)",
+      "p": "P{p0} {p1}",
+      "scatterPlotOfPointsWith": "{p0}개 점의 산점도와 최적 적합 직선 {p1}. ",
+      "r²IsUndefinedBecauseAll": "R²은 정의되지 않습니다. 모든 y값이 같기 때문입니다.",
+      "r²2": "R² = {p0}.",
+      "dashedRedSegmentsShowEach": "빨간색 점선 구간은 각 점의 잔차, 점에서 직선까지의 수직 거리를 보여줍니다.",
+      "bestFitLineSlopeIntercept": "최적 적합 직선: 기울기 {p0}, 절편 {p1}",
+      "r²IsUndefined": ". R²은 정의되지 않습니다.",
+      "r²3": ", R² {p0}.",
+      "p2": "P{p0}",
+      "pointXValue": "{p0}번 점 X 값",
+      "pointYValue": "{p0}번 점 Y 값",
+      "remove": "삭제",
+      "removePoint": "{p0}번 점 삭제",
+      "enterAtLeastTwoPoints": "회귀선을 계산하려면 최소 두 점을 입력하세요.",
+      "calculatorResetEnterValuesTo": "계산기가 초기화되었습니다. 값을 입력하여 회귀선을 계산하세요.",
+      "linearRegressionCalculatorCalculatorSlope": "선형 회귀 계산기 — CalculatorSlope",
+      "points": "점: {p0}",
+      "bestFitLine": "최적 적합 직선: {p0}",
+      "slope": "기울기: {p0}",
+      "intercept": "절편: {p0}",
+      "r²UndefinedAllYValues": "R²: 정의되지 않음(모든 y값이 같음)",
+      "r²4": "R²: {p0}",
+      "correlationRUndefined": "상관계수 r: 정의되지 않음",
+      "correlationR": "상관계수 r: {p0}",
+      "standardErrorUndefined": "표준 오차: 정의되지 않음",
+      "standardError": "표준 오차: {p0}",
+      "copiedToClipboard": "클립보드에 복사했습니다.",
+      "copyFailedSelectTheResults": "복사에 실패했습니다 — 결과를 수동으로 선택하세요.",
+      "graphPointAriaDraggable": "점 {n} ({x}, {y}). 방향키를 사용해 이동하세요.",
+      "graphPointAriaStatic": "점 {n} ({x}, {y})",
+      "graphPointValueText": "({x}, {y})",
+      "graphPointLabel": "P{n} ({x}, {y})"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-linear-regression",
+      "h2": "선형 회귀란 무엇인가요?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/linear-regression-calculator-diagram.svg",
+          "alt": "선형 회귀 계산기 다이어그램: y = 2x + 1, R² = 1 — 직선 위의 점",
+          "caption": "선형 회귀 계산기 — y = 2x + 1, R² = 1 — 직선 위의 점",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "선형 회귀는 데이터 점 (x, y) 집합에 직선 y = mx + b를 맞춥니다. 직선은 최소제곱법으로 선택됩니다. 점과 직선 사이의 수직 거리의 제곱합 — 잔차 — 을 최소화합니다. 그 결과는 데이터셋 전체에 걸쳐 y가 x와 함께 어떻게 변하는지를 가장 잘 요약하는 하나의 직선입니다."
+        },
+        {
+          "type": "p",
+          "text": "기울기 m은 x가 한 단위 증가할 때마다 y가 얼마나 변하는지를 알려줍니다. 절편 b는 직선이 y축과 교차하는 y값입니다. R², 결정계수는 직선이 y의 변동을 얼마나 설명하는지를 알려줍니다. R² = 1은 완벽한 적합이며, 값이 낮을수록 직선 주변의 산포가 크다는 의미입니다."
+        },
+        {
+          "type": "p",
+          "text": "선형 회귀는 직선 관계가 유용한 요약이 되는 모든 곳에서 사용됩니다. 추세 분석, 기기 교정, 간단한 예측입니다. 데이터의 패턴을 설명하지만 그 자체로 x가 y를 유발한다는 것을 증명하지는 않습니다."
+        }
+      ]
+    },
+    {
+      "id": "linear-regression-formula",
+      "h2": "선형 회귀 공식",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "최소제곱법 기울기와 절편은 데이터에 대한 네 가지 합에서 계산됩니다:"
+        },
+        {
+          "type": "formula",
+          "tex": "m = \\frac{N\\sum xy - \\sum x \\sum y}{N\\sum x^2 - (\\sum x)^2}"
+        },
+        {
+          "type": "formula",
+          "tex": "b = \\bar{y} - m\\bar{x}"
+        },
+        {
+          "type": "formula",
+          "tex": "R^2 = 1 - \\frac{SS_{res}}{SS_{tot}}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "기호",
+            "의미"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "회귀 기울기(최적 적합 기울기)"
+            ],
+            [
+              "<em>b</em>",
+              "최적 적합 직선의 y절편"
+            ],
+            [
+              "<em>N</em>",
+              "데이터 점의 수"
+            ],
+            [
+              "<em>&Sigma;x, &Sigma;y, &Sigma;xy, &Sigma;x&sup2;</em>",
+              "모든 점에 대한 합"
+            ],
+            [
+              "<em>x&#772;, &#375;</em>",
+              "x값의 평균과 y값의 평균"
+            ],
+            [
+              "<em>SS<sub>res</sub></em>",
+              "잔차의 제곱합(실제 y − 예측 y)"
+            ],
+            [
+              "<em>SS<sub>tot</sub></em>",
+              "y의 평균과의 차이의 제곱합"
+            ],
+            [
+              "<em>R&sup2;</em>",
+              "결정계수, 0에서 1까지(모든 y값이 같으면 정의되지 않음)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "최적 적합 직선은 항상 평균점 (x&#772;, &#375;)을 지납니다. 상관계수 r은 R²의 부호 있는 제곱근입니다. 기울기와 같은 부호를 가지며 −1에서 +1까지의 범위입니다."
+        }
+      ]
+    },
+    {
+      "id": "how-to-calculate",
+      "h2": "선형 회귀 계산기 사용 방법",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "데이터 점 입력하기"
+        },
+        {
+          "type": "p",
+          "text": "각 점마다 행을 추가하고 x값과 y값을 입력하세요. 최소 두 점이 필요하고 x값은 모두 같을 수 없습니다. 더 많은 점에는 행 추가를 사용하고 행을 삭제하려면 삭제를 사용하세요."
+        },
+        {
+          "type": "h3",
+          "text": "최적 적합 직선 읽기"
+        },
+        {
+          "type": "p",
+          "text": "회귀 계산을 누르세요. 계산기는 가능한 경우 정확한 분수로 기울기와 절편, 회귀 방정식, R², 상관, 추정치의 표준 오차를 보여줍니다."
+        },
+        {
+          "type": "h3",
+          "text": "산점도와 잔차 확인하기"
+        },
+        {
+          "type": "p",
+          "text": "산점도는 점, 최적 적합 직선, 각 잔차(점에서 직선까지의 수직 거리)에 대한 빨간색 점선 구간을 그립니다. 그래프의 점을 드래그하면 직선과 R²이 어떻게 반응하는지 볼 수 있습니다. 잔차 표에는 모든 점의 예측값과 잔차가 나열되어 있습니다."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "선형 회귀 계산기 예제",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "아래의 각 예제는 전체 계산을 보여줍니다. 위 계산기에 불러오려면 &ldquo;이 예제 시도하기&rdquo;를 선택하세요."
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"example-list\">\n<article class=\"example-card\">\n<h3>예제 1 — 직선 위의 점</h3>\n<p class=\"example-given\">\n주어진 조건: (1, 3), (3, 7), (5, 11).\n</p>\n<ol>\n<li>\n합은 N = 3, Σx = 9, Σy = 21,\nΣxy = 79, Σx² = 35입니다.\n</li>\n<li>\n기울기 공식에 대입: m = (3 × 79 − 9 ×\n21) / (3 × 35 − 9²) = 48 / 24 = 2.\n</li>\n<li>\n절편은 b = 7 − 2 × 3 = 1입니다. 모든 점이\n정확히 직선 위에 있으므로 R² = 1입니다.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\n답: y = 2x + 1, 기울기 2, 절편 1, R² = 1.\n회귀선은 점을 지나는 정확한 직선입니다.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-regression\ndata-points=\"1,3;3,7;5,11\"\n>\n이 예제 시도하기\n</button>\n</article>\n<article class=\"example-card\">\n<h3>예제 2 — 흩어진 점</h3>\n<p class=\"example-given\">\n주어진 조건: (1, 2), (2, 4), (3, 5), (4, 4), (5, 5).\n</p>\n<ol>\n<li>\n합은 N = 5, Σx = 15, Σy = 20,\nΣxy = 66, Σx² = 55입니다.\n</li>\n<li>\n기울기 공식에 대입: m = (5 × 66 − 15 ×\n20) / (5 × 55 − 15²) = 30 / 50 = 3/5.\n</li>\n<li>\n절편은 b = 4 − (3/5) × 3 = 11/5 = 2.2이므로\n직선은 y = (3/5)x + 11/5입니다.\n</li>\n<li>\n잔차는 −4/5, 3/5, 1, −3/5, −1/5이며\nR² = 3/5 = 0.6이 됩니다.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\n답: y = (3/5)x + 11/5, 기울기 0.6, 절편 2.2,\nR² = 0.6, r ≈ 0.7746. 하나의 직선도 다섯 점을 모두\n지나지 않습니다 — 이것이 최적 적합입니다.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-regression\ndata-points=\"1,2;2,4;3,5;4,4;5,5\"\n>\n이 예제 시도하기\n</button>\n</article>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "특수한 경우와 제한 사항",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**두 점.** 정확히 두 점인 경우 회귀선은 두 점을 지나는 정확한 직선이며 R² = 1입니다. 직선을 맞춘 뒤 남는 자유도가 없으므로 표준 오차는 두 점에서는 정의되지 않습니다."
+        },
+        {
+          "type": "p",
+          "text": "**모든 y가 같음.** 최적 적합 직선은 기울기가 0인 수평선입니다. R²은 정의되지 않으며 0도 1도 아닙니다. 설명할 y의 변동이 없기 때문입니다."
+        },
+        {
+          "type": "p",
+          "text": "**모든 x가 같음.** 점은 수직선 위에 있습니다. 유일한 최소제곱 직선은 존재하지 않으며 계산기는 기울기를 보여주는 대신 그렇게 말합니다."
+        },
+        {
+          "type": "p",
+          "text": "**비선형 데이터.** 직선은 곡선 데이터에 잘못된 모델이며 R²은 낮아집니다. 회귀는 관계가 대략 선형이라고 가정합니다. 낮은 R²은 직선을 신뢰하기 전에 산점도를 봐야 한다는 신호입니다."
+        },
+        {
+          "type": "p",
+          "text": "**이상치.** 다른 점에서 멀리 떨어진 하나의 점은 직선을 자신 쪽으로 끌어당길 수 있습니다. 최소제곱법은 큰 잔차를 크게 처벌하기 때문입니다. 잔차 표에서 비정상적으로 큰 잔차를 가진 점을 확인하세요."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "관련 계산기",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "기울기 계산기",
+              "href": "/",
+              "description": "두 점 사이, 방정식 또는 상승과 수평 거리로부터 정확한 기울기를 구합니다."
+            },
+            {
+              "name": "표와 그래프 기울기 계산기",
+              "href": "/table-slope-calculator/",
+              "description": "값 표에서 기울기를 구하고, 점들이 한 직선 위에 있는지 확인하며, 구간 기울기를 읽습니다."
+            },
+            {
+              "name": "NumPy 기울기 계산기",
+              "href": "/numpy-slope-calculator/",
+              "description": "np.polyfit과 같은 최소제곱 적합, 실행 가능한 Python 코드 포함."
+            },
+            {
+              "name": "모든 기울기 계산기",
+              "href": "/calculators/",
+              "description": "이 웹사이트의 모든 도구를 둘러봅니다."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "자주 묻는 질문",
+    "items": [
+      {
+        "question": "기울기와 선형 회귀 기울기의 차이는 무엇인가요?",
+        "answer": "두 점 기울기는 두 특정 점 사이의 정확한 기울기를 제공합니다. 회귀 기울기는 전체 데이터셋에 대한 최적의 전체 기울기를 제공합니다. 정확히 두 점인 경우 두 방법 모두 같은 결과를 제공합니다. 모두 하나의 직선 위에 있지 않은 세 점 이상인 경우 회귀는 모든 점에 걸쳐 총 제곱 오차를 최소화하는 기울기를 찾습니다."
+      },
+      {
+        "question": "R²은 적합도에 대해 무엇을 알려주나요?",
+        "answer": "R²은 적합된 직선이 설명하는 y의 변동 비율입니다. R² = 1은 모든 점이 정확히 직선 위에 있음을 의미합니다. R² = 0.6은 직선이 변동의 약 60%를 설명함을 의미합니다. 낮은 R²은 기울기가 틀렸다는 의미가 아닙니다 — 직선이 데이터의 일부만 설명하고 다른 변수나 곡선 관계가 관련되어 있을 수 있다는 의미입니다."
+      },
+      {
+        "question": "r과 R²의 차이는 무엇인가요?",
+        "answer": "r(상관계수)은 −1에서 +1까지의 범위이며 선형 관계의 방향과 강도를 보여줍니다. R²은 0에서 1까지의 범위이며 설명된 분산의 비율만 보여줍니다. R² = r²입니다. r = −0.9(강한 음의 상관)의 상관은 R² = 0.81을 제공하므로 R²은 방향 정보를 잃습니다."
+      },
+      {
+        "question": "모든 y값이 같을 때 R²이 정의되지 않는 이유는 무엇인가요?",
+        "answer": "모든 y값이 같으면 직선이 설명할 y의 변동이 없습니다 — 총 제곱합은 0이고 R²은 0으로 나누는 것이 필요합니다. 계산기는 그 경우 0이나 1의 값을 지어내는 대신 R²을 정의되지 않음으로 보고합니다. 최적 적합 직선은 기울기가 0인 수평선입니다."
+      },
+      {
+        "question": "선형 회귀로 미래 값을 예측할 수 있나요?",
+        "answer": "예, 주의해서. 미래 x값을 방정식 y = mx + b에 대입하여 예측 y를 얻으세요. 데이터 범위 안에서의 예측(보간)은 범위 밖에서의 예측(외삽)보다 더 신뢰할 수 있습니다. 표준 오차는 예측이 보통 실제 값에서 얼마나 벗어나는지에 대한 아이디어를 제공합니다."
+      },
+      {
+        "question": "모든 x값이 같으면 어떻게 되나요?",
+        "answer": "점은 수직선 위에 있으며, 이를 지나는 유일한 최소제곱 직선은 없습니다 — 기울기는 0으로 나누는 것이 필요합니다. 계산기는 오해의 소지가 있는 기울기를 보여주는 대신 점에 맞는 유일한 직선이 없다고 보고합니다."
+      },
+      {
+        "question": "추정치의 표준 오차란 무엇인가요?",
+        "answer": "표준 오차는 데이터 점에서 회귀선까지의 일반적인 거리로, y와 같은 단위입니다. 표준 오차 0.89는 예측이 보통 약 0.89 y단위만큼 벗어남을 의미합니다. 잔차의 제곱합을 (N − 2)로 나눈 값의 제곱근으로 계산되므로 두 점보다 많이 필요합니다."
+      }
+    ]
+  },
+  "howto": {
+    "name": "선형 회귀 계산기 사용 방법",
+    "steps": [
+      {
+        "name": "데이터 점 입력하기",
+        "text": "각 점마다 행을 추가하고 x값과 y값을 입력하세요. 최소 두 점이 필요하고 x값은 모두 같을 수 없습니다. 더 많은 점에는 행 추가를 사용하고 행을 삭제하려면 삭제를 사용하세요."
+      },
+      {
+        "name": "최적 적합 직선 읽기",
+        "text": "회귀 계산을 누르세요. 계산기는 가능한 경우 정확한 분수로 기울기와 절편, 회귀 방정식, R², 상관, 추정치의 표준 오차를 보여줍니다."
+      },
+      {
+        "name": "산점도와 잔차 확인하기",
+        "text": "산점도는 점, 최적 적합 직선, 각 잔차(점에서 직선까지의 수직 거리)에 대한 빨간색 점선 구간을 그립니다. 그래프의 점을 드래그하면 직선과 R²이 어떻게 반응하는지 볼 수 있습니다. 잔차 표에는 모든 점의 예측값과 잔차가 나열되어 있습니다."
+      }
+    ]
+  },
+  "tryIt": "이 예제 시도하기",
+  "breadcrumbs": [
+    {
+      "label": "홈",
+      "href": "/"
+    },
+    {
+      "label": "선형 회귀 계산기"
+    }
+  ],
+  "authorNote": "<strong>저자: James Smith</strong><br />\n이 페이지의 수학 콘텐츠는 CalculatorSlope의\n<a href=\"/editorial-policy/\">편집 기준</a>을 따릅니다. 공식은\n검증되었고, 예제는 계산기 자체에서 도출되었으며,\n특수한 경우는 명확하게 설명되어 있습니다."
+}

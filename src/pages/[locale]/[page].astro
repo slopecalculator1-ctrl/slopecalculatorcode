@@ -1,0 +1,30 @@
+---
+/**
+ * Non-English calculator + directory pages: /<locale>/<slug>/.
+ * getStaticPaths emits ONLY (locale, page) pairs where that locale's
+ * JSON exists (src/i18n/pages/<slug>/<locale>.json). No non-EN locale
+ * exists yet, so this route builds zero pages for now — that is
+ * correct and expected. Do NOT add an English fallback here.
+ */
+import PageRenderer from '../../components/i18n/PageRenderer.astro';
+import { PAGE_SLUGS, getPageContent, pageHasLocale } from '../../i18n/pages.ts';
+import { getChrome } from '../../i18n/chrome.ts';
+import { LOCALE_CODES } from '../../i18n/locales.ts';
+
+export function getStaticPaths() {
+	const paths: { params: { locale: string; page: string } }[] = [];
+	for (const locale of LOCALE_CODES.filter((code) => code !== 'en')) {
+		for (const slug of PAGE_SLUGS) {
+			if (slug === '') continue; // homepage lives in [locale]/index.astro
+			if (pageHasLocale(slug, locale)) paths.push({ params: { locale, page: slug } });
+		}
+	}
+	return paths;
+}
+
+const { locale, page: slug } = Astro.params as { locale: string; page: string };
+const content = getPageContent(slug, locale)!;
+const chrome = getChrome(locale);
+---
+
+<PageRenderer content={content} chrome={chrome} locale={locale} slug={slug} />

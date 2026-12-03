@@ -1,0 +1,391 @@
+{
+  "slug": "numpy-slope-calculator",
+  "title": "Kalkulator nachylenia NumPy – nachylenie, przecięcie i R² z polyfit 2027",
+  "description": "Oblicz nachylenie metodą NumPy w 2027 roku: dopasowanie metodą najmniejszych kwadratów z np.polyfit(x, y, 1). Wpisz punkty danych, uzyskaj nachylenie, przecięcie, R² i skopiuj uruchamialny kod.",
+  "h1": "Kalkulator nachylenia NumPy",
+  "lead": "**Kalkulator nachylenia NumPy** oblicza nachylenie metodą NumPy. Wpisz swoje punkty danych, a kalkulator dopasowuje linię metodą najmniejszych kwadratów — dokładnie to, co oblicza <code>np.polyfit(x, y, 1)</code> — i pokazuje uruchamialny kod w Pythonie dla tych samych liczb.",
+  "calculator": {
+    "ui": {
+      "graphBestFitLabel": "Linia najlepszego dopasowania",
+      "graphEmptyText": "Wpisz co najmniej dwa punkty, aby narysować wykres rozrzutu.",
+      "calculatorHeading": "Kalkulator nachylenia NumPy",
+      "modeLabel": "Tryb kalkulatora",
+      "modeData": "Punkty danych",
+      "modeTwoPoints": "Dwa punkty",
+      "pointsLabel": "Punkty danych (x, y)",
+      "pointsHint": "Wpisz jeden punkt w wierszu jako x, y — na przykład „1, 1.9”. Akceptowane są liczby, liczby dziesiętne i ułamki.",
+      "hintTwoPoints": "Wpisz dwa punkty, aby obliczyć nachylenie między nimi. Przy dokładnie dwóch punktach np.polyfit zwraca dokładną prostą przechodzącą przez nie.",
+      "pointALegend": "Punkt A",
+      "pointBLegend": "Punkt B",
+      "inputHint": "Wpisz liczbę, ułamek dziesiętny lub zwykły.",
+      "calculateButton": "Oblicz nachylenie",
+      "resetButton": "Resetuj",
+      "tryExampleButton": "Wypróbuj przykład",
+      "codeTitle": "Kod w Pythonie dla tych liczb",
+      "copyCodeButton": "Kopiuj kod",
+      "codeHint": "Uruchom ten kod w Pythonie z zainstalowanym NumPy, a wypisze to samo nachylenie i przecięcie, które pokazano powyżej.",
+      "resultsHeading": "Wynik",
+      "resultEmptyInitial": "Wpisz punkty danych, aby obliczyć nachylenie.",
+      "resultLabel": "Nachylenie (np.polyfit)",
+      "copyButton": "Kopiuj wynik",
+      "graphSummary": "Wykres",
+      "detailsSummary": "Szczegółowe wyniki",
+      "detailSlope": "Nachylenie (dokładne)",
+      "detailIntercept": "Przecięcie z osią y (dokładne)",
+      "detailEquation": "Dopasowana prosta",
+      "detailRSquared": "R²",
+      "detailCorrelation": "Korelacja (r)",
+      "detailPointsUsed": "Użyte punkty",
+      "stepsHeading": "Rozwiązanie krok po kroku",
+      "stepsEmpty": "Kroki obliczeń pojawią się tutaj po obliczeniu nachylenia."
+    },
+    "templates": {
+      "lineEnterEachPointAs": "Wiersz {p0}: wpisz każdy punkt jako x, y (na przykład „1, 1.9”).",
+      "line": "Wiersz {p0}: {p1}",
+      "enterAtLeastTwoPoints": "Wpisz co najmniej dwa punkty, po jednym w wierszu.",
+      "step1ReadTheData": "Krok 1: Wczytaj dane do dwóch tablic",
+      "thereArePointsInNumPy": "Jest {p0} punktów. W NumPy stają się one x = {p1} i y = {p2}.",
+      "n": "N = {p0}",
+      "step2FitWithNp": "Krok 2: Dopasuj za pomocą np.polyfit(x, y, 1)",
+      "mNΣxyΣxΣyNΣx²Σx": "m = (NΣxy − ΣxΣy) / (NΣx² − (Σx)²)",
+      "npPolyfitWithDegree1": "np.polyfit stopnia 1 dopasowuje y = mx + b metodą najmniejszych kwadratów: wybiera nachylenie i przecięcie, które minimalizują sumę kwadratów reszt. Powyższy wzór to to, co oblicza wewnętrznie.",
+      "slopeInterceptNpPolyfitX": "slope, intercept = np.polyfit(x, y, 1)",
+      "step3StateTheSlope": "Krok 3: Podaj nachylenie i przecięcie",
+      "theFittedSlopeIsAnd": "Dopasowane nachylenie wynosi {p0}, a przecięcie {p1}.",
+      "slopeIntercept": "Nachylenie = {p0}, przecięcie = {p1}",
+      "step4CheckTheFit": "Krok 4: Sprawdź dopasowanie za pomocą R²",
+      "r²1SSresSStot": "R² = 1 − SSres / SStot",
+      "allYValuesAreEqual": "Wszystkie wartości y są równe, więc nie ma zmienności y, którą prosta mogłaby wyjaśnić. R² jest tutaj nieokreślone, a nie 0 ani 1.",
+      "r²MeansAboutOfThe": "R² = {p0} oznacza, że dopasowana prosta wyjaśnia około {p1}% zmienności y.",
+      "r²IsUndefinedAllY": "R² jest nieokreślone (wszystkie wartości y są równe).",
+      "r²": "R² = {p0}",
+      "enterTwoDistinctPointsTo": "Wpisz dwa różne punkty, aby wyznaczyć jednoznaczną prostą.",
+      "theSlopeIsUndefinedBecause": "Nachylenie jest nieokreślone, ponieważ zmiana pozioma wynosi zero.",
+      "step1ApplyTheSlope": "Krok 1: Zastosuj wzór na nachylenie",
+      "mY₂Y₁X₂X₁": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "m": "m = ({p0} − {p1}) / ({p2} − {p3})",
+      "theRiseIsAndThe": "Wzrost wynosi {p0}, a bieg {p1}.",
+      "m2": "m = {p0}",
+      "step2FindTheIntercept": "Krok 2: Znajdź przecięcie",
+      "bY₁MX₁": "b = y₁ − m·x₁",
+      "b": "b = {p0} − {p1} × {p2}",
+      "theInterceptIsTheY": "Przecięcie to wartość y, w której prosta przecina oś y.",
+      "b2": "b = {p0}",
+      "step3CompareWithNp": "Krok 3: Porównaj z np.polyfit",
+      "withExactlyTwoPointsNp": "Przy dokładnie dwóch punktach np.polyfit(x, y, 1) zwraca dokładną prostą przechodzącą przez nie, więc daje to samo nachylenie i przecięcie. R² wynosi 1, ponieważ oba punkty leżą dokładnie na prostej.",
+      "r²1": "{p0}, R² = 1",
+      "scatterPlotWithBestFit": "Wykres rozrzutu z linią najlepszego dopasowania",
+      "scatterPlotOfTheData": "Wykres rozrzutu punktów danych z linią najlepszego dopasowania metodą najmniejszych kwadratów. Przeciągnij punkt, aby go zmienić, albo użyj klawiszy strzałek, gdy punkt jest zaznaczony.",
+      "checkTheInputsAboveThe": "Sprawdź dane powyżej — nachylenia nie można jeszcze obliczyć.",
+      "noScatterPlotIsShown": "Nie pokazano jeszcze wykresu rozrzutu. Wpisz poprawne wartości, aby narysować punkty.",
+      "interceptTheFittedLineIs": "Przecięcie: {p0} — dopasowana prosta to {p1}.",
+      "nearPerfectFitThePoints": "Dopasowanie niemal idealne — punkty leżą niemal dokładnie na dopasowanej prostej, jak podaje np.polyfit.",
+      "moderateFitTheLineCaptures": "Umiarkowane dopasowanie — prosta oddaje trend, z rozrzutem wokół niej.",
+      "weakFitAStraightLine": "Słabe dopasowanie — prosta wyjaśnia tylko część zmienności.",
+      "theFittedLineIsHorizontal": "Dopasowana prosta jest pozioma, ponieważ każda wartość y jest taka sama.",
+      "undefined": "Nieokreślone",
+      "scatterPlotOfPointsWith": "Wykres rozrzutu {p0} punktów z linią najlepszego dopasowania {p1}. ",
+      "r²IsUndefinedBecauseAll": "R² jest nieokreślone, ponieważ wszystkie wartości y są równe.",
+      "r²2": "R² = {p0}.",
+      "slopeIs": "Nachylenie wynosi {p0}.",
+      "enterDataPointsToCalculate": "Wpisz punkty danych, aby obliczyć nachylenie.",
+      "calculatorResetEnterValuesTo": "Kalkulator zresetowany. Wpisz wartości, aby obliczyć nachylenie.",
+      "copiedToClipboard": "Skopiowano do schowka.",
+      "copyFailedSelectTheText": "Kopiowanie nie powiodło się — zaznacz tekst ręcznie.",
+      "numpySlopeCalculatorCalculatorSlope": "Kalkulator nachylenia NumPy — CalculatorSlope",
+      "points": "Punkty: {p0}",
+      "slope": "Nachylenie: {p0}",
+      "intercept": "Przecięcie: {p0}",
+      "equation": "Równanie: {p0}",
+      "r²UndefinedAllYValues": "R²: nieokreślone (wszystkie wartości y są równe)",
+      "r²3": "R²: {p0}",
+      "methodLeastSquaresTheSame": "Metoda: najmniejsze kwadraty, tak samo jak np.polyfit(x, y, 1).",
+      "graphPointAriaDraggable": "Punkt {n} w ({x}, {y}). Użyj klawiszy strzałek, aby go przesunąć.",
+      "graphPointAriaStatic": "Punkt {n} w ({x}, {y})",
+      "graphPointValueText": "({x}, {y})",
+      "graphPointLabel": "P{n} ({x}, {y})"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-numpy-slope",
+      "h2": "Czym jest nachylenie NumPy?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/numpy-slope-calculator-diagram.svg",
+          "alt": "Schemat kalkulatora nachylenia NumPy: nachylenie np.polyfit 2.01, R² = 0.9974",
+          "caption": "Kalkulator nachylenia NumPy — nachylenie np.polyfit 2.01, R² = 0.9974",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "W NumPy nachylenie zestawu danych to zwykle nachylenie linii najlepszego dopasowania metodą najmniejszych kwadratów, zwracane przez <code>np.polyfit(x, y, 1)</code>. <code>1</code> to stopień wielomianu: prosta, y = mx + b. Funkcja zwraca dwa współczynniki, najpierw nachylenie, potem przecięcie. W przeciwieństwie do dokładnego nachylenia między dwoma punktami, nachylenie polyfit to najlepsze dopasowanie w całym zbiorze danych — przy trzech lub więcej rozproszonych punktach żadna pojedyncza prosta nie przechodzi przez wszystkie."
+        },
+        {
+          "type": "p",
+          "text": "Ten kalkulator wykonuje te same obliczenia metodą najmniejszych kwadratów w twojej przeglądarce, więc jego nachylenie, przecięcie i R² zgadzają się z tym, co polyfit zwraca dla tych samych danych. Blok kodu w Pythonie na stronie zawsze używa liczb aktualnie znajdujących się w kalkulatorze, a jego wypisane wyjście zgadza się z wynikiem powyżej — uruchom go w Pythonie, aby sprawdzić."
+        }
+      ]
+    },
+    {
+      "id": "numpy-slope-formula",
+      "h2": "Wzór na najmniejsze kwadraty (co oblicza polyfit)",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "<code>np.polyfit(x, y, 1)</code> minimalizuje sumę kwadratów reszt. Zwracane przez nią nachylenie to:"
+        },
+        {
+          "type": "formula",
+          "tex": "m = \\frac{N\\sum xy - \\sum x \\sum y}{N\\sum x^2 - (\\sum x)^2}"
+        },
+        {
+          "type": "formula",
+          "tex": "b = \\bar{y} - m\\bar{x}"
+        },
+        {
+          "type": "formula",
+          "tex": "R^2 = 1 - \\frac{SS_{res}}{SS_{tot}}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Symbol",
+            "Znaczenie"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Nachylenie zwracane przez np.polyfit(x, y, 1) jako pierwszy współczynnik"
+            ],
+            [
+              "<em>b</em>",
+              "Przecięcie zwracane przez np.polyfit(x, y, 1) jako drugi współczynnik"
+            ],
+            [
+              "<em>N</em>",
+              "Liczba punktów danych"
+            ],
+            [
+              "<em>x&#772;, &#375;</em>",
+              "Średnia wartości x i średnia wartości y"
+            ],
+            [
+              "<em>R&sup2;</em>",
+              "Współczynnik determinacji, od 0 do 1 (nieokreślony, gdy wszystkie wartości y są równe)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "numpy-methods",
+      "h2": "Metody NumPy na nachylenie",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "NumPy i SciPy oferują kilka sposobów uzyskania nachylenia i odpowiadają na różne pytania:"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Metoda",
+            "Funkcja",
+            "Najlepsza do"
+          ],
+          "rows": [
+            [
+              "np.polyfit",
+              "<code>polyfit(x, y, 1)</code>",
+              "Jedno nachylenie najlepszego dopasowania; zwraca [slope, intercept]"
+            ],
+            [
+              "np.gradient",
+              "<code>gradient(y, x)</code>",
+              "Nachylenie punkt po punkcie (pochodna numeryczna) przy użyciu różnic centralnych"
+            ],
+            [
+              "scipy linregress",
+              "<code>linregress(x, y)</code>",
+              "Pełna statystyka: nachylenie, przecięcie, r, wartość p, błąd standardowy"
+            ],
+            [
+              "np.linalg.lstsq",
+              "<code>lstsq(A, y)</code>",
+              "Ogólne najmniejsze kwadraty, w tym wiele zmiennych"
+            ],
+            [
+              "np.diff",
+              "<code>diff(y) / diff(x)</code>",
+              "Nachylenie między każdą parą kolejnych punktów"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "<code>np.polyfit</code> i <code>linregress</code> dają to samo nachylenie. <code>np.gradient</code> i <code>np.diff</code> dają inny rodzaj odpowiedzi — nachylenie w każdym punkcie albo między każdą parą — zamiast jednego nachylenia najlepszego dopasowania dla całego zbioru danych."
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "h2": "Jak korzystać z kalkulatora nachylenia NumPy",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Dopasuj punkty danych"
+        },
+        {
+          "type": "p",
+          "text": "W trybie Punkty danych wpisz jeden punkt w wierszu jako x, y. Kalkulator dopasowuje linię metodą najmniejszych kwadratów i aktualizuje blok kodu w Pythonie, aby się zgadzał. Przeciągnij punkt na wykresie rozrzutu, aby go zmienić, albo użyj klawiszy strzałek, gdy punkt jest zaznaczony."
+        },
+        {
+          "type": "h3",
+          "text": "Dwa punkty"
+        },
+        {
+          "type": "p",
+          "text": "W trybie Dwa punkty wpisz dwa punkty. Przy dokładnie dwóch punktach polyfit zwraca dokładną prostą przechodzącą przez nie, więc nachylenie jest takie samo jak wzrost na bieg, a R² wynosi 1."
+        },
+        {
+          "type": "h3",
+          "text": "Skopiuj kod"
+        },
+        {
+          "type": "p",
+          "text": "Użyj opcji Kopiuj kod, aby skopiować fragment Pythona dla bieżących danych, a następnie uruchom go w Pythonie z zainstalowanym NumPy. Wypisane nachylenie i przecięcie będą zgodne z kalkulatorem."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Przykłady kalkulatora nachylenia NumPy",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Każdy przykład poniżej pokazuje pełne obliczenie. Wybierz „Wypróbuj przykład”, aby wczytać go do kalkulatora powyżej."
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"example-list\">\n<article class=\"example-card\">\n<h3>Przykład 1 — polyfit na pięciu punktach</h3>\n<p class=\"example-given\">\nDane: x = [1, 2, 3, 4, 5], y = [1.9, 4.1, 5.8, 8.2, 9.9].\n</p>\n<ol>\n<li>\nSumy wynoszą N = 5, &Sigma;x = 15, &Sigma;y = 29.9,\n&Sigma;xy = 109.8, &Sigma;x&sup2; = 55.\n</li>\n<li>\nNachylenie: m = (5 × 109.8 − 15 × 29.9) / (5 × 55 − 15&sup2;)\n= 100.5 / 50 = 2.01.\n</li>\n<li>\nPrzecięcie: b = 5.98 − 2.01 × 3 = −0.05. R² ≈ 0.9974.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nOdpowiedź: nachylenie 2.01, przecięcie −0.05, R² ≈ 0.9974.\nUruchomienie np.polyfit na tych samych tablicach wypisuje Slope:\n2.0100 i Intercept: −0.0500.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-numpy\ndata-mode=\"data\"\ndata-points=\"1, 1.9;2, 4.1;3, 5.8;4, 8.2;5, 9.9\"\n>\nWypróbuj przykład\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Przykład 2 — Dwa punkty</h3>\n<p class=\"example-given\">\nDane: (1, 2) i (4, 8).\n</p>\n<ol>\n<li>\nNachylenie: m = (8 − 2) / (4 − 1) = 6 / 3 = 2.\n</li>\n<li>\nPrzecięcie: b = 2 − 2 × 1 = 0, więc prosta to y = 2x.\n</li>\n<li>\nPrzy dwóch punktach polyfit zwraca dokładną prostą i\nR² = 1.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nOdpowiedź: nachylenie 2, przecięcie 0, y = 2x, R² = 1.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-numpy\ndata-mode=\"two-points\"\n>\nWypróbuj przykład\n</button>\n</article>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Przypadki szczególne i ograniczenia",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Dwa punkty.** polyfit przy dwóch punktach zwraca dokładną prostą przechodzącą przez nie, a R² = 1. Regresja i dokładne nachylenie są zgodne."
+        },
+        {
+          "type": "p",
+          "text": "**Wszystkie y równe.** Dopasowana prosta jest pozioma, o nachyleniu 0, a R² jest nieokreślone — nie ma zmienności y do wyjaśnienia."
+        },
+        {
+          "type": "p",
+          "text": "**Wszystkie x równe.** Punkty leżą na prostej pionowej. polyfit nie może dopasować jednoznacznej prostej, a kalkulator tak właśnie zgłasza zamiast pokazywać nachylenie."
+        },
+        {
+          "type": "p",
+          "text": "**Dane nieliniowe.** Dopasowanie stopnia 1 to zły model dla danych krzywoliniowych. Użyj polyfit o wyższym stopniu albo np.gradient dla lokalnego nachylenia w każdym punkcie."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Powiązane kalkulatory",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Kalkulator nachylenia",
+              "href": "/",
+              "description": "znajdź dokładne nachylenie między dwoma punktami, na podstawie równania albo wzrostu i biegu."
+            },
+            {
+              "name": "Kalkulator nachylenia z tabeli i wykresu",
+              "href": "/table-slope-calculator/",
+              "description": "znajdź nachylenie na podstawie tabeli wartości, sprawdź, czy punkty są współliniowe, i odczytaj nachylenia na przedziałach."
+            },
+            {
+              "name": "Kalkulator regresji liniowej",
+              "href": "/linear-regression-calculator/",
+              "description": "linię najlepszego dopasowania, R², korelację i reszty dla dowolnego zestawu danych."
+            },
+            {
+              "name": "Wszystkie kalkulatory nachylenia",
+              "href": "/calculators/",
+              "description": "przeglądaj wszystkie narzędzia na tej stronie."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Często zadawane pytania",
+    "items": [
+      {
+        "question": "Co właściwie oblicza np.polyfit(x, y, 1)?",
+        "answer": "Dopasowuje wielomian stopnia 1 — prostą y = mx + b — do danych metodą najmniejszych kwadratów i zwraca współczynniki [slope, intercept]. Nachylenie to nachylenie metodą najmniejszych kwadratów: wartość minimalizująca sumę kwadratów pionowych odległości punktów od prostej. Ten kalkulator wykonuje dokładnie te same obliczenia, więc jego wynik zgadza się z polyfit dla tych samych danych."
+      },
+      {
+        "question": "Czym różni się polyfit od linregress?",
+        "answer": "np.polyfit zwraca tylko współczynniki (nachylenie i przecięcie), natomiast scipy.stats.linregress zwraca też wartość r, wartość p i błąd standardowy. Obie funkcje obliczają to samo nachylenie metodą najmniejszych kwadratów. Użyj polyfit, aby szybko uzyskać nachylenie; użyj linregress, gdy potrzebujesz też miar statystycznych."
+      },
+      {
+        "question": "Jak obliczyć nachylenie dla danych nieliniowych za pomocą NumPy?",
+        "answer": "Użyj np.gradient() dla nachylenia w każdym punkcie albo np.polyfit(x, y, n) przy n większym niż 1 dla dopasowania wielomianowego. np.gradient używa różnic centralnych do obliczenia dy/dx w każdym punkcie danych, dając lokalne nachylenie zmieniające się wzdłuż krzywej. W przypadku danych wykładniczych najpierw dopasuj log(y) względem x, aby je zlinearyzować."
+      },
+      {
+        "question": "Co R² mówi o nachyleniu?",
+        "answer": "R² mierzy, jak dobrze model liniowy o tym nachyleniu pasuje do danych. R² = 1.0 oznacza, że wszystkie punkty leżą dokładnie na prostej. R² = 0 oznacza, że nachylenie nie ma wartości predykcyjnej. R² powyżej 0.95 to silna zależność liniowa. Niskie R² nie oznacza, że nachylenie jest błędne — oznacza, że dane mogą nie być liniowe."
+      },
+      {
+        "question": "Jak użyć np.diff, aby znaleźć nachylenie?",
+        "answer": "Użyj slopes = np.diff(y) / np.diff(x), aby obliczyć nachylenie między każdą parą kolejnych punktów. Daje to (n − 1) wartości nachylenia dla n punktów danych. To najprostsza pochodna numeryczna, ale jest bardziej wrażliwa na szum niż np.gradient. Użyj np.gradient, aby uzyskać gładsze wyniki, albo polyfit dla jednego nachylenia najlepszego dopasowania."
+      },
+      {
+        "question": "Czy potrzebuję zainstalowanego NumPy, aby korzystać z tego kalkulatora?",
+        "answer": "Nie. Ten kalkulator działa w całości w twojej przeglądarce i wykonuje te same obliczenia metodą najmniejszych kwadratów co polyfit. Blok kodu w Pythonie na stronie jest przeznaczony do użycia we własnym środowisku, w którym NumPy musi być zainstalowany (pip install numpy)."
+      },
+      {
+        "question": "Dlaczego przykład kodu zmienia się, gdy edytuję dane?",
+        "answer": "Blok kodu zawsze pokazuje kod dla liczb aktualnie znajdujących się w kalkulatorze, więc wypisane wyjście w komentarzach zawsze zgadza się z wynikiem powyżej. Skopiuj go i uruchom w Pythonie, aby sprawdzić kalkulator względem prawdziwego NumPy."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Jak korzystać z kalkulatora nachylenia NumPy",
+    "steps": [
+      {
+        "name": "Dopasuj punkty danych",
+        "text": "W trybie Punkty danych wpisz jeden punkt w wierszu jako x, y. Kalkulator dopasowuje linię metodą najmniejszych kwadratów i aktualizuje blok kodu w Pythonie, aby się zgadzał. Przeciągnij punkt na wykresie rozrzutu, aby go zmienić, albo użyj klawiszy strzałek, gdy punkt jest zaznaczony."
+      },
+      {
+        "name": "Dwa punkty",
+        "text": "W trybie Dwa punkty wpisz dwa punkty. Przy dokładnie dwóch punktach polyfit zwraca dokładną prostą przechodzącą przez nie, więc nachylenie jest takie samo jak wzrost na bieg, a R² wynosi 1."
+      },
+      {
+        "name": "Skopiuj kod",
+        "text": "Użyj opcji Kopiuj kod, aby skopiować fragment Pythona dla bieżących danych, a następnie uruchom go w Pythonie z zainstalowanym NumPy. Wypisane nachylenie i przecięcie będą zgodne z kalkulatorem."
+      }
+    ]
+  },
+  "tryIt": "Wypróbuj przykład",
+  "breadcrumbs": [
+    {
+      "label": "Strona główna",
+      "href": "/"
+    },
+    {
+      "label": "Kalkulator nachylenia NumPy"
+    }
+  ],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nTreść matematyczna na tej stronie jest zgodna ze\n<a href=\"/editorial-policy/\">standardami redakcyjnymi CalculatorSlope</a>: wzory są\nzweryfikowane, przykłady są opracowane na podstawie samego kalkulatora, a\nprzypadki szczególne są podane wprost."
+}

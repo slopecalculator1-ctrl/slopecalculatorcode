@@ -1,0 +1,688 @@
+{
+  "slug": "",
+  "title": "Calculadora de inclinação com passos e gráfico 2027 | CalculatorSlope",
+  "description": "Calcule a inclinação de uma reta a partir de dois pontos, uma equação ou elevação e percurso. Obtenha frações exatas, decimais, gráficos e soluções passo a passo em 2027.",
+  "h1": "Calculadora de inclinação com passos e gráfico",
+  "lead": "Encontre a inclinação de uma reta a partir de dois pontos, uma equação, um gráfico ou elevação e percurso. Obtenha resultados instantâneos, gráficos interativos e soluções passo a passo.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Calculadora de inclinação",
+      "modeLabel": "Modo da calculadora",
+      "modeTwoPoints": "Dois pontos",
+      "modeEquation": "Equação",
+      "modeRiseRun": "Elevação e percurso",
+      "modeGraph": "Gráfico",
+      "modeTable": "Mesa",
+      "graphModeHint": "Dica: arraste os pontos no gráfico ou clique no gráfico para mover o ponto mais próximo. As coordenadas abaixo são atualizadas automaticamente.",
+      "pointALegend": "Ponto A",
+      "pointBLegend": "Ponto B",
+      "x1Label": "X₁",
+      "y1Label": "S₁",
+      "x2Label": "X₂",
+      "y2Label": "Y₂",
+      "inputHintPoints": "Insira um número, um decimal ou uma fração.",
+      "equationLabel": "Equação linear",
+      "equationHint": "Insira uma equação como y = 2x + 1, y = −1/2x + 3, 2x + 4y = 12 ou x = 4.",
+      "riseLabel": "Elevação (variação vertical)",
+      "runLabel": "Percurso (variação horizontal)",
+      "tableHint": "Insira pares de coordenadas na tabela e escolha quais duas linhas usar como Ponto A e Ponto B.",
+      "tableHeaderA": "Ponto A",
+      "tableHeaderB": "Ponto B",
+      "tableHeaderX": "X",
+      "tableHeaderY": "S",
+      "tableRemoveHeader": "Remover linha",
+      "addRowButton": "Adicionar linha",
+      "calculateButton": "Calcular inclinação",
+      "resetButton": "Redefinir",
+      "tryExampleButton": "Testar um exemplo",
+      "resultsHeading": "Resultado",
+      "resultEmptyInitial": "Insira as coordenadas de dois pontos para calcular a inclinação.",
+      "resultLabel": "Inclinação",
+      "primaryUndefined": "Indefinida",
+      "copyButton": "Copiar resultado",
+      "graphSummary": "Gráfico",
+      "zoomInButton": "Aproximar",
+      "zoomOutButton": "Afastar",
+      "graphResetButton": "Redefinir gráfico",
+      "detailsSummary": "Resultados detalhados",
+      "detailExactSlope": "Inclinação exata",
+      "detailDecimalSlope": "Inclinação decimal",
+      "detailClassification": "Classificação",
+      "detailRise": "Elevação",
+      "detailRun": "Percurso",
+      "detailLineEquation": "Equação de linha",
+      "detailYIntercept": "Intercepto y",
+      "detailXIntercept": "Intercepto x",
+      "detailSlopePercentage": "Porcentagem de inclinação",
+      "detailSignedAngle": "Ângulo de inclinação assinado",
+      "stepsHeading": "Solução passo a passo",
+      "stepsEmpty": "As etapas do cálculo aparecerão aqui depois que você calcular a inclinação.",
+      "classificationPositive": "Inclinação positiva",
+      "classificationNegative": "Inclinação negativa",
+      "classificationZero": "Inclinação zero",
+      "classificationUndefined": "Inclinação indefinida",
+      "classificationIdentical": "Nenhuma linha única",
+      "graphTitle": "Gráfico de inclinação",
+      "graphDescription": "Gráfico interativo mostrando a linha que passa pelos dois pontos. Arraste um ponto para alterá-lo ou use as teclas de seta quando um ponto estiver em foco.",
+      "graphAriaLabel": "Gráfico de coordenadas interativo",
+      "graphUndefinedSlopeLabel": "Inclinação indefinida",
+      "graphEmptyText": "Insira dois pontos para desenhar a reta."
+    },
+    "templates": {
+      "step1Title": "Etapa 1: Identifique os dois pontos",
+      "step1Detail": "Os dois pontos são A {pointA} e B {pointB}. O ponto A fornece x₁ = {x1} e y₁ = {y1}; o ponto B fornece x₂ = {x2} e y₂ = {y2}.",
+      "step1Result": "A {pointA}, B {pointB}",
+      "stepIdenticalTitle": "Etapa 2: Verifique se os pontos determinam uma linha",
+      "stepIdenticalDetail": "Ambos os pontos são {pointA}, então x₂ − x₁ = 0 e y₂ − y₁ = 0. Dois pontos idênticos não determinam uma linha única – um número infinito de linhas passa por um único ponto, portanto não há uma inclinação única para calcular.",
+      "stepIdenticalResult": "Nenhuma linha única",
+      "step2Title": "Etapa 2: Escreva a fórmula da inclinação",
+      "step2Formula": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "step2Detail": "A inclinação m é a mudança em y (a subida) dividida pela mudança em x (o percurso).",
+      "step2Result": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "step3Title": "Etapa 3: Substitua as coordenadas",
+      "step3Substitution": "m = ({y2} − {y1}) / ({x2} − {x1})",
+      "step3Detail": "Substitua y₂ por {y2}, y₁ por {y1}, x₂ por {x2} e x₁ por {x1}.",
+      "step3Result": "m = ({y2} − {y1}) / ({x2} − {x1})",
+      "step4Title": "Etapa 4: Calcule a elevação e o percurso",
+      "step4Detail": "Elevação = y₂ − y₁ = {y2} − {y1} = {rise}. Percurso = x₂ − x₁ = {x2} − {x1} = {run}.",
+      "step4Result": "Subir = {rise}, Percurso = {run}",
+      "step5UndefinedTitle": "Etapa 5: Divida a subida pelo percurso",
+      "step5UndefinedDetail": "O percurso é 0, então a inclinação seria m = {rise}/0. A divisão por zero é indefinida, portanto esta inclinação não pode ser calculada como um número.",
+      "step5UndefinedResult": "m = indefinido",
+      "step6UndefinedTitle": "Etapa 6: indique o resultado",
+      "step6UndefinedDetail": "A linha que passa pelos dois pontos é vertical e uma linha vertical tem uma inclinação indefinida.",
+      "step6UndefinedResult": "A inclinação é indefinida",
+      "step5Title": "Etapa 5: Simplifique a fração",
+      "step5ZeroDetail": "A elevação é 0, então m = 0 / {run} = 0. Um numerador zero sempre fornece uma inclinação de 0.",
+      "step5ZeroResult": "m = 0",
+      "step5GcdDetail": "Divida o numerador e o denominador pelo seu máximo divisor comum, {gcd}: {rise} / {run} = {slope}.",
+      "step5GcdResult": "m = {slope}",
+      "step5SimpleDetail": "A fração {rise}/{run} já está em sua forma mais simples.",
+      "step5SimpleResult": "m = {slope}",
+      "step5ExactDetail": "A inclinação já está na sua forma mais simples como a fração exata {slope}.",
+      "step5ExactResult": "m = {slope}",
+      "step6Title": "Etapa 6: indique o resultado",
+      "step6Detail": "A inclinação da linha que passa por {pointA} e {pointB} é {slope}.",
+      "step6Result": "m = {slope}",
+      "step6ApproxDetail": "A inclinação da linha que passa por {pointA} e {pointB} é {slope}, que é aproximadamente {decimal} como decimal.",
+      "step6ApproxResult": "m = {slope} ≈ {decimal}",
+      "primaryDecimalExact": "Aproximação decimal: {decimal}",
+      "primaryDecimalApprox": "Aproximação decimal: ≈ {decimal}",
+      "primaryNotePositive": "Inclinação positiva — a reta sobe da esquerda para a direita.",
+      "primaryNoteNegative": "Inclinação negativa — a reta desce da esquerda para a direita.",
+      "primaryNoteZero": "Inclinação zero — a linha é horizontal.",
+      "primaryNoteUndefined": "Inclinação indefinida — a linha é vertical. A inclinação é indefinida porque a mudança horizontal é zero.",
+      "primaryNoteIdentical": "Os pontos são idênticos, portanto não determinam uma linha única.",
+      "errorEmpty": "Verifique as informações acima — a inclinação ainda não pode ser calculada.",
+      "errorDegenerateAll": "Esta equação é satisfeita por todos os pontos, portanto não determina uma linha reta única.",
+      "errorDegenerateNone": "Esta equação não tem solução, portanto não representa uma linha reta.",
+      "errorNoUniqueLine": "Esta equação não representa uma única reta.",
+      "errorChooseTwoRows": "Escolha duas linhas da tabela para calcular a inclinação.",
+      "graphDescEmpty": "Nenhum gráfico é exibido ainda. Insira valores válidos para desenhar a reta.",
+      "graphDescIdentical": "Ambos os pontos são {pointA}, portanto nenhuma linha única pode ser desenhada.",
+      "graphDescUndefined": "Gráfico da reta vertical passando por {pointA} e {pointB}. A inclinação é indefinida.",
+      "graphDescLine": "Gráfico da reta através de {pointA} e {pointB}. A linha {direction} com inclinação de {slope}.",
+      "directionPositive": "sobe da esquerda para a direita",
+      "directionNegative": "cai da esquerda para a direita",
+      "directionZero": "é horizontal",
+      "graphRunLabel": "Execute: {run}",
+      "graphRiseLabel": "Elevação: {rise}",
+      "graphPointAriaDraggable": "Aponte {point} para ({x}, {y}). Use as setas para movê-lo.",
+      "graphPointAriaStatic": "Aponte {point} em ({x}, {y})",
+      "statusIdentical": "Nenhuma linha única: os pontos são idênticos.",
+      "statusUndefined": "A inclinação é indefinida. A linha é vertical.",
+      "statusResult": "A inclinação é {slope}. {classification}.",
+      "statusReset": "Calculadora redefinida. Insira valores para calcular a inclinação.",
+      "copyTitle": "Calculadora de Inclinação — CalculatorSlope",
+      "copyPoints": "Pontos: A {pointA}, B {pointB}",
+      "copySlope": "Inclinação: {slope} (exato), decimal {decimal}",
+      "copySlopeClassification": "Inclinação: {classification}",
+      "copyClassification": "Classificação: {classification}",
+      "copyRiseRun": "Elevação: {rise}, percurso: {run}",
+      "copyEquation": "Equação: {equation}",
+      "copyEquationEmpty": "Equação: -",
+      "copyYIntercept": "Interceptação Y: {value}",
+      "copyXIntercept": "Interceptação X: {value}",
+      "copyPercent": "Porcentagem de inclinação: {value}",
+      "copyAngle": "Ângulo de inclinação assinado: {value}",
+      "copySuccess": "Copiado para a área de transferência.",
+      "copyFailed": "Falha ao copiar — selecione os resultados manualmente.",
+      "tableRowAAria": "Use a linha {row} como ponto A",
+      "tableRowBAria": "Use a linha {row} como ponto B",
+      "tableRowXAria": "Valor {row} da linha X",
+      "tableRowYAria": "Valor da linha {row} Y",
+      "tableRemoveAria": "Remover linha {row}",
+      "tableRemoveButton": "Remover",
+      "intervalSlope": "Linhas {a} → {b}: inclinação {slope}",
+      "intervalSlopeEmpty": "Linhas {a} → {b}: —",
+      "intervalSlopesPrefix": "Inclinações de intervalo - {intervals}"
+    }
+  },
+  "webAppName": "Calculadora de inclinação",
+  "includeWebSite": true,
+  "sections": [
+    {
+      "id": "what-is-a-slope-calculator",
+      "h2": "O que é uma calculadora de inclinação?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/slope-calculator-diagram.svg",
+          "alt": "Diagrama da calculadora de inclinação: m = 2 - a linha y = 2x − 1 através de (2, 3) e (6, 11)",
+          "caption": "Calculadora de inclinação - m = 2 - a linha y = 2x − 1 através de (2, 3) e (6, 11)",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Uma **Calculadora de Inclinação** encontra a inclinação de uma linha reta — um número que descreve a inclinação da linha e se ela sobe ou desce conforme você se move da esquerda para a direita. Dê à calculadora dois pontos na reta e ela retornará a inclinação como uma fração exata e um decimal, junto com a equação da reta&rsquo; e um gráfico interativo."
+        },
+        {
+          "type": "p",
+          "text": "A inclinação é usada em álgebra e geometria sempre que uma relação linear é importante: encontrar a equação de uma reta, comparar taxas de variação ou ler valores de um gráfico. Quanto mais íngreme for a linha, maior será a inclinação; uma linha plana tem inclinação zero e uma linha vertical não tem inclinação alguma."
+        }
+      ]
+    },
+    {
+      "id": "slope-formula",
+      "h2": "Fórmula de Inclinação",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "m = \\frac{y_2 - y_1}{x_2 - x_1}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Símbolo",
+            "Significado"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Inclinação da reta"
+            ],
+            [
+              "<em>x&#8321;, y&#8321;</em>",
+              "Coordenadas do primeiro ponto"
+            ],
+            [
+              "<em>x&#8322;, y&#8322;</em>",
+              "Coordenadas do segundo ponto"
+            ],
+            [
+              "<em>&Delta;y = y&#8322; &minus; y&#8321;</em>",
+              "Mudança vertical (elevação)"
+            ],
+            [
+              "<em>&Delta;x = x&#8322; &minus; x&#8321;</em>",
+              "Mudança horizontal (percurso)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A inclinação é a razão entre a mudança vertical e a mudança horizontal. O denominador não pode ser zero: quando x&#8322; = x&#8321;, os dois pontos compartilham a mesma coordenada x, a linha é vertical e a inclinação é indefinida."
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "h2": "Como usar a calculadora de inclinação",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Calcular inclinação de dois pontos"
+        },
+        {
+          "type": "p",
+          "text": "Escolha o modo Dois pontos, insira as coordenadas do ponto A e do ponto B e pressione Calcular inclinação. A calculadora mostra a fração exata, o valor decimal, a equação da linha e o gráfico."
+        },
+        {
+          "type": "h3",
+          "text": "Calcular inclinação a partir de uma equação"
+        },
+        {
+          "type": "p",
+          "text": "Escolha o modo Equação e insira uma equação linear, por exemplo y = 2x + 1. A calculadora lê a inclinação da equação e desenha a linha correspondente."
+        },
+        {
+          "type": "h3",
+          "text": "Calcular a inclinação com Elevação e percurso"
+        },
+        {
+          "type": "p",
+          "text": "Escolha o modo Elevação e percurso e entre na subida (mudança vertical) e no percurso (mudança horizontal). A inclinação é a subida dividida pelo percurso."
+        },
+        {
+          "type": "h3",
+          "text": "Calcular inclinação a partir de um gráfico ou tabela"
+        },
+        {
+          "type": "p",
+          "text": "No modo Gráfico, arraste os dois pontos no gráfico ou clique no gráfico para mover o ponto mais próximo. No modo Tabela, insira pares de coordenadas na tabela e escolha duas linhas para usar como pontos. Ambos os modos atualizam o resultado, as etapas e o gráfico juntos."
+        }
+      ]
+    },
+    {
+      "id": "types-of-slope",
+      "h2": "Tipos de inclinação",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cada linha reta se enquadra em um dos quatro tipos, determinados pelo sinal de sua inclinação."
+        },
+        {
+          "type": "typeGrid",
+          "cards": [
+            {
+              "src": "/images/slope-calculator-positive-slope-graph.svg",
+              "alt": "Diagrama da calculadora de inclinação: gráfico de uma linha com inclinação positiva, subindo da esquerda para a direita",
+              "width": 320,
+              "height": 200,
+              "heading": "Inclinação Positiva",
+              "text": "Uma linha com inclinação positiva sobe da esquerda para a direita. À medida que x aumenta, y aumenta. A linha que passa por (2, 3) e (6, 11) tem uma inclinação de 2."
+            },
+            {
+              "src": "/images/slope-calculator-negative-slope-graph.svg",
+              "alt": "Diagrama da calculadora de inclinação: gráfico de uma linha com inclinação negativa, caindo da esquerda para a direita",
+              "width": 320,
+              "height": 200,
+              "heading": "Inclinação negativa",
+              "text": "Uma linha com inclinação negativa cai da esquerda para a direita. À medida que x aumenta, y diminui. A linha que passa por (1, 5) e (4, &minus;1) tem uma inclinação de &minus;2."
+            },
+            {
+              "src": "/images/slope-calculator-horizontal-line-zero-slope.svg",
+              "alt": "Diagrama da calculadora de inclinação: gráfico de uma linha horizontal com inclinação zero",
+              "width": 320,
+              "height": 200,
+              "heading": "Inclinação zero",
+              "text": "Uma linha horizontal tem inclinação zero. O valor y nunca muda, então a elevação é 0 e 0 dividido por qualquer percurso diferente de zero é 0. Os pontos (2, 4) e (7, 4) fornecem uma inclinação de 0."
+            },
+            {
+              "src": "/images/slope-calculator-vertical-line-undefined-slope.svg",
+              "alt": "Diagrama da calculadora de inclinação: gráfico de uma linha vertical com inclinação indefinida",
+              "width": 320,
+              "height": 200,
+              "heading": "Inclinação indefinida",
+              "text": "Uma linha vertical tem uma inclinação indefinida. O valor x nunca muda, portanto o percurso é 0 e a divisão por zero não é definida. Os pontos (3, 1) e (3, 8) formam uma linha vertical."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Exemplos de calculadora de inclinação",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cada exemplo abaixo mostra o cálculo completo. Selecione &ldquo;Tente este exemplo&rdquo; para carregá-lo na calculadora acima."
+        },
+        {
+          "type": "example",
+          "title": "Exemplo 1 — Inclinação positiva",
+          "given": "Dado: A = (2, 3) e B = (6, 11).",
+          "steps": [
+            "Substitua na fórmula da inclinação: m = (11 − 3) / (6 − 2).",
+            "Calcule a elevação e o percurso: subida = 8, percurso = 4.",
+            "Simplifique: m = 8 / 4 = 2."
+          ],
+          "answer": "Resposta: m = 2. A equação da reta é y = 2x − 1.",
+          "mode": "two-points",
+          "values": {
+            "x1": "2",
+            "y1": "3",
+            "x2": "6",
+            "y2": "11"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Exemplo 2 — Inclinação negativa",
+          "given": "Dado: A = (1, 5) e B = (4, −1).",
+          "steps": [
+            "Substitua na fórmula da inclinação: m = (−1 − 5) / (4 − 1).",
+            "Calcule a elevação e o percurso: subida = −6, percurso = 3.",
+            "Simplifique: m = −6 / 3 = −2."
+          ],
+          "answer": "Resposta: m = −2. A linha cai da esquerda para a direita.",
+          "mode": "two-points",
+          "values": {
+            "x1": "1",
+            "y1": "5",
+            "x2": "4",
+            "y2": "-1"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Exemplo 3 — Inclinação fracionária",
+          "given": "Dado: A = (1, 2) e B = (5, 5).",
+          "steps": [
+            "Substitua na fórmula da inclinação: m = (5 − 2) / (5 − 1).",
+            "Calcule a elevação e o percurso: subida = 3, percurso = 4.",
+            "A fração 3/4 já está na forma mais simples."
+          ],
+          "answer": "Resposta: m = 3/4 = 0.75.",
+          "mode": "two-points",
+          "values": {
+            "x1": "1",
+            "y1": "2",
+            "x2": "5",
+            "y2": "5"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Exemplo 4 — linha horizontal",
+          "given": "Dado: A = (2, 4) e B = (7, 4).",
+          "steps": [
+            "Substitua na fórmula da inclinação: m = (4 − 4) / (7 − 2).",
+            "A subida é 0 e o percurso é 5.",
+            "Simplifique: m = 0 / 5 = 0."
+          ],
+          "answer": "Resposta: m = 0. A linha é horizontal.",
+          "mode": "two-points",
+          "values": {
+            "x1": "2",
+            "y1": "4",
+            "x2": "7",
+            "y2": "4"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Exemplo 5 — linha vertical",
+          "given": "Dado: A = (3, 1) e B = (3, 8).",
+          "steps": [
+            "Substitua na fórmula da inclinação: m = (8 − 1) / (3 − 3).",
+            "A subida é 7 e o percurso é 0.",
+            "A divisão por zero não está definida, portanto não há inclinação."
+          ],
+          "answer": "Resposta: a inclinação é indefinida. A linha é vertical.",
+          "mode": "two-points",
+          "values": {
+            "x1": "3",
+            "y1": "1",
+            "x2": "3",
+            "y2": "8"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Exemplo 6 — Pontos idênticos",
+          "given": "Dado: A = (2, 3) e B = (2, 3).",
+          "steps": [
+            "A elevação é 3 − 3 = 0 e o percurso é 2 − 2 = 0.",
+            "Dois pontos idênticos não determinam uma linha única."
+          ],
+          "answer": "Resposta: não há inclinação para calcular. Os pontos não determinam uma linha única.",
+          "mode": "two-points",
+          "values": {
+            "x1": "2",
+            "y1": "3",
+            "x2": "2",
+            "y2": "3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Calculadoras relacionadas",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cada calculadora no CalculatorSlope, agrupada por sua finalidade. Cada ferramenta é interativa e mostra seu funcionamento passo a passo."
+        },
+        {
+          "type": "search"
+        },
+        {
+          "type": "relatedGroups"
+        },
+        {
+          "type": "p",
+          "text": "<a href=\"/calculators/\">Navegue por todas as calculadoras de inclinação</a> em uma página."
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Perguntas frequentes",
+    "items": [
+      {
+        "question": "Como você encontra a inclinação entre dois pontos?",
+        "answer": "Use a fórmula m = (y₂ − y₁) / (x₂ − x₁). Subtraia as coordenadas y, subtraia as coordenadas x e depois divida. Por exemplo, os pontos (2, 3) e (6, 11) fornecem (11 − 3) / (6 − 2) = 8 / 4 = 2."
+      },
+      {
+        "question": "Qual é a fórmula da inclinação?",
+        "answer": "A fórmula de inclinação é m = (y₂ − y₁) / (x₂ − x₁), onde (x₁, y₁) e (x₂, y₂) são dois pontos na linha. Em palavras, a inclinação é a subida ao longo do percurso: a mudança vertical dividida pela mudança horizontal."
+      },
+      {
+        "question": "Uma inclinação pode ser negativa?",
+        "answer": "Sim. Uma inclinação negativa significa que a linha cai conforme você se move da esquerda para a direita. Por exemplo, a linha que passa por (1, 5) e (4, −1) tem uma inclinação de −2."
+      },
+      {
+        "question": "Qual é a inclinação de uma linha horizontal?",
+        "answer": "A inclinação de uma linha horizontal é 0. Os valores de y são iguais, então a elevação é 0 e 0 dividido por qualquer percurso diferente de zero é 0."
+      },
+      {
+        "question": "Por que a inclinação de uma linha vertical é indefinida?",
+        "answer": "Uma linha vertical tem a mesma coordenada x em todos os pontos, então a mudança horizontal (percurso) é 0. A inclinação é a subida dividida pelo percurso e a divisão por zero não é definida, portanto, uma linha vertical não tem inclinação."
+      },
+      {
+        "question": "Posso calcular a inclinação usando frações e decimais?",
+        "answer": "Sim. Insira frações como 1/2 ou decimais como 0.75 em qualquer campo de coordenadas. A calculadora retorna a fração simplificada exata junto com o valor decimal."
+      },
+      {
+        "question": "Como encontro a inclinação de uma equação linear?",
+        "answer": "Se a equação for escrita como y = mx + b, a inclinação é m, o número multiplicado por x. Por exemplo, y = 2x + 1 tem uma inclinação de 2. Você também pode mudar esta calculadora para o modo Equação e inserir a equação diretamente."
+      },
+      {
+        "question": "O que acontece quando ambos os pontos de coordenadas são idênticos?",
+        "answer": "Dois pontos idênticos não determinam uma reta única — um número infinito de retas passa por um único ponto — portanto não há inclinação a ser calculada. A calculadora informa \"Nenhuma linha única\" em vez de uma inclinação."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Como usar a calculadora de inclinação",
+    "steps": [
+      {
+        "name": "Calcular inclinação de dois pontos",
+        "text": "Escolha o modo Dois pontos, insira as coordenadas do ponto A e do ponto B e pressione Calcular inclinação. A calculadora mostra a fração exata, o valor decimal, a equação da linha e o gráfico."
+      },
+      {
+        "name": "Calcular inclinação a partir de uma equação",
+        "text": "Escolha o modo Equação e insira uma equação linear, por exemplo y = 2x + 1. A calculadora lê a inclinação da equação e desenha a linha correspondente."
+      },
+      {
+        "name": "Calcular a inclinação com Elevação e percurso",
+        "text": "Escolha o modo Elevação e percurso e entre na subida (mudança vertical) e no percurso (mudança horizontal). A inclinação é a subida dividida pelo percurso."
+      },
+      {
+        "name": "Calcular inclinação a partir de um gráfico ou tabela",
+        "text": "No modo Gráfico, arraste os dois pontos no gráfico ou clique no gráfico para mover o ponto mais próximo. No modo Tabela, insira pares de coordenadas na tabela e escolha duas linhas para usar como pontos. Ambos os modos atualizam o resultado, as etapas e o gráfico juntos."
+      }
+    ]
+  },
+  "tryIt": "Teste este exemplo",
+  "breadcrumbs": [],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nO conteúdo matemático desta página segue os padrões editoriais CalculatorSlope: as fórmulas são\nverificados, exemplos são trabalhados na própria calculadora e\ncasos especiais são declarados claramente.",
+  "relatedGroups": [
+    {
+      "heading": "Matemática básica",
+      "entries": [
+        {
+          "name": "Calculadora da forma inclinação-intercepto",
+          "href": "/slope-intercept-form-calculator/",
+          "description": "Encontre a inclinação e a interceptação y de uma linha na forma y = mx + b."
+        },
+        {
+          "name": "Calculadora da forma ponto-inclinação",
+          "href": "/point-slope-form-calculator/",
+          "description": "Escreva uma reta na forma ponto-inclinação a partir de um ponto e de uma inclinação."
+        },
+        {
+          "name": "Calculadora de equação da reta",
+          "href": "/line-equation-calculator/",
+          "description": "Encontre a equação de uma reta de dois pontos, em inclinação-interseção, inclinação de ponto e forma padrão."
+        },
+        {
+          "name": "Calculadora de retas paralelas e perpendiculares",
+          "href": "/parallel-perpendicular-line-calculator/",
+          "description": "Encontre uma linha paralela ou perpendicular a uma determinada linha que passa por um ponto."
+        },
+        {
+          "name": "Calculadora de inclinação a partir de tabela",
+          "href": "/table-slope-calculator/",
+          "description": "Encontre a inclinação em uma tabela de valores, com o gráfico ao lado."
+        },
+        {
+          "name": "Calculadora de elevação sobre percurso",
+          "href": "/rise-over-run-calculator/",
+          "description": "Encontre inclinação, subida ou percurso a partir dos outros dois valores."
+        },
+        {
+          "name": "Calculadora de taxa de variação",
+          "href": "/average-rate-change-calculator/",
+          "description": "Encontre a taxa média de variação de uma função em um intervalo."
+        }
+      ]
+    },
+    {
+      "heading": "Conversões",
+      "entries": [
+        {
+          "name": "Calculadora de porcentagem de inclinação",
+          "href": "/slope-percentage-calculator/",
+          "description": "Converta uma inclinação em umo grau percentual e umo grau percentual novamente em uma inclinação."
+        },
+        {
+          "name": "Calculadora de inclinação para graus",
+          "href": "/slope-to-degrees-calculator/",
+          "description": "Converta uma inclinação em um ângulo em graus e os graus em uma inclinação."
+        },
+        {
+          "name": "Calculadora de razão de inclinação",
+          "href": "/slope-ratio-calculator/",
+          "description": "Expresse uma inclinação como uma razão, como 1:12."
+        },
+        {
+          "name": "Calculadora de conversão de inclinação",
+          "href": "/slope-conversion-calculator/",
+          "description": "Converta uma inclinação entre porcentagem, graus, razão e decimal."
+        },
+        {
+          "name": "Calculadora de grau de inclinação",
+          "href": "/slope-grade-calculator/",
+          "description": "Encontre o grau de uma inclinação como porcentagem, a partir da elevação e do percurso."
+        }
+      ]
+    },
+    {
+      "heading": "Construção e edificação",
+      "entries": [
+        {
+          "name": "Calculadora de inclinação de telhado",
+          "href": "/roof-pitch-calculator/",
+          "description": "Encontre a inclinação do telhado desde a elevação e percurso, como uma razão ou um ângulo."
+        },
+        {
+          "name": "Calculadora de inclinação de rampa",
+          "href": "/ramp-slope-calculator/",
+          "description": "Verifique a inclinação de uma rampa desde sua elevação e percurso."
+        },
+        {
+          "name": "Calculadora de inclinação de estrada",
+          "href": "/road-slope-calculator/",
+          "description": "Encontre a inclinação de uma estrada desde sua elevação e percurso."
+        },
+        {
+          "name": "Calculadora de inclinação de drenagem",
+          "href": "/drainage-slope-calculator/",
+          "description": "Encontre a inclinação necessária para a drenagem da água, a partir da queda e da distância."
+        },
+        {
+          "name": "Calculadora de inclinação de tubo",
+          "href": "/pipe-slope-calculator/",
+          "description": "Encontre a inclinação de um tubo a partir de sua queda e distância."
+        },
+        {
+          "name": "Calculadora de inclinação para paisagismo",
+          "href": "/landscape-slope-calculator/",
+          "description": "Encontre a inclinação do terreno para paisagismo e nivelamento."
+        }
+      ]
+    },
+    {
+      "heading": "Acessibilidade",
+      "entries": [
+        {
+          "name": "Calculadora de rampa ADA",
+          "href": "/ada-ramp-calculator/",
+          "description": "Verifique uma rampa em relação à inclinação máxima do ADA de 1:12 (8.33%)."
+        }
+      ]
+    },
+    {
+      "heading": "Medição e unidades",
+      "entries": [
+        {
+          "name": "Calculadora de inclinação por altura e distância",
+          "href": "/height-distance-slope-calculator/",
+          "description": "Encontre a altura, distância ou inclinação dos outros dois valores."
+        },
+        {
+          "name": "Calculadora de inclinação em pés e polegadas",
+          "href": "/feet-inches-slope-calculator/",
+          "description": "Calcule a inclinação com entradas em pés e polegadas."
+        },
+        {
+          "name": "Calculadora de inclinação métrica",
+          "href": "/metric-slope-calculator/",
+          "description": "Calcule a inclinação com unidades métricas."
+        }
+      ]
+    },
+    {
+      "heading": "Dados e especializadas",
+      "entries": [
+        {
+          "name": "Calculadora de regressão linear",
+          "href": "/linear-regression-calculator/",
+          "description": "Ajuste a linha de melhor ajuste de mínimos quadrados a um conjunto de pontos de dados, com R² e resíduos."
+        },
+        {
+          "name": "Calculadora de inclinação NumPy",
+          "href": "/numpy-slope-calculator/",
+          "description": "Encontre a inclinação do jeito NumPy, com código np.polyfit executável para seus dados."
+        },
+        {
+          "name": "Calculadora de inclinação QGIS",
+          "href": "/qgis-slope-calculator/",
+          "description": "Calcule a inclinação do terreno a partir de dados de elevação, como faz o QGIS."
+        },
+        {
+          "name": "Calculadora de inclinação Desmos",
+          "href": "/desmos-slope-calculator/",
+          "description": "Encontre a inclinação a partir de pontos ou equações, do modo Desmos, com um gráfico arrastável."
+        },
+        {
+          "name": "Calculadora de inclinação de golfe",
+          "href": "/golf-slope-calculator/",
+          "description": "Calcule um diferencial de handicap de golfe ou handicap de campo a partir da classificação de inclinação."
+        }
+      ]
+    }
+  ],
+  "search": {
+    "label": "Pesquisar calculadoras",
+    "placeholder": "Pesquisar calculadoras…",
+    "clearLabel": "Limpar pesquisa",
+    "countTemplate": "Mostrando {shown} de {total} calculadoras",
+    "noResultsTemplate": "Nenhuma calculadora corresponde a “{query}”. Tente outra pesquisa.",
+    "targetId": "related-calculators"
+  }
+}

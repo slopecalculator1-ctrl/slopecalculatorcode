@@ -1,0 +1,410 @@
+{
+  "slug": "slope-to-degrees-calculator",
+  "title": "Kalkulator nachylenia w stopniach – przelicz kąt i nachylenie 2027",
+  "description": "Przelicz nachylenie na stopnie, stopnie na nachylenie lub procent nachylenia na stopnie w 2027 roku. Kąt ze znakiem i inklinacja są pokazane osobno, z krokami.",
+  "h1": "Kalkulator nachylenia w stopniach",
+  "lead": "**Kalkulator nachylenia w stopniach** przelicza nachylenie na stopnie, stopnie na nachylenie lub procent nachylenia na stopnie — przy czym kąt ze znakiem i inklinacja są pokazane osobno.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Kalkulator nachylenia w stopniach",
+      "modeLabel": "Tryb kalkulatora",
+      "modeSlopeToDegrees": "Nachylenie na stopnie",
+      "modeDegreesToSlope": "Stopnie na nachylenie",
+      "modePercentToDegrees": "Procent na stopnie",
+      "slopeLabel": "Nachylenie",
+      "inputHint": "Wpisz liczbę, ułamek dziesiętny lub zwykły.",
+      "angleLabel": "Kąt (stopnie)",
+      "angleHint": "Wprowadź kąt w stopniach. Przy 90° (i 90° + k · 180°) tangens jest nieokreślony, a prosta jest pionowa.",
+      "sliderLabel": "Dostosuj kąt",
+      "percentLabel": "Procent nachylenia",
+      "percentHint": "Wprowadź procent nachylenia jako liczbę, na przykład 100 dla 100%.",
+      "calculateButton": "Przelicz na stopnie",
+      "resetButton": "Resetuj",
+      "tryExampleButton": "Wypróbuj przykład",
+      "resultsHeading": "Wynik",
+      "resultEmptyInitial": "Wprowadź nachylenie, aby przeliczyć je na stopnie.",
+      "resultLabel": "Kąt ze znakiem",
+      "copyButton": "Kopiuj wynik",
+      "graphSummary": "Wykres",
+      "detailsSummary": "Szczegółowe wyniki",
+      "detailSlopeExact": "Nachylenie (dokładny ułamek)",
+      "detailSlopeDecimal": "Nachylenie (dziesiętne)",
+      "detailSigned": "Kąt ze znakiem",
+      "detailInclination": "Inklinacja",
+      "detailPercent": "Procent nachylenia",
+      "stepsHeading": "Rozwiązanie krok po kroku",
+      "stepsEmpty": "Kroki obliczeń pojawią się tutaj po przeliczeniu nachylenia.",
+      "graphAriaLabel": "Interaktywny wykres kąta nachylenia",
+      "graphTitle": "Wykres kąta nachylenia",
+      "graphDescription": "Interaktywny wykres pokazujący prostą nachylenia i jej kąt względem poziomu. Przeciągnij końcowy punkt, aby zmienić kąt, lub użyj klawiszy strzałek, gdy jest zaznaczony.",
+      "graphVerticalTheta": "θ = 90°",
+      "graphUndefinedSlope": "Nachylenie nieokreślone",
+      "graphOriginLabel": "O (0, 0)"
+    },
+    "templates": {
+      "errorSingular": "Tangens jest nieokreślony przy 90° (i przy 90° + k · 180°), więc ten kąt nie ma skończonego nachylenia — prosta jest pionowa.",
+      "errorTangentUndefined": "Tangens jest nieokreślony przy tym kącie, więc prosta jest pionowa i nie ma skończonego nachylenia.",
+      "errorEmpty": "Sprawdź powyższe dane — kąta nie można jeszcze obliczyć.",
+      "graphDescEmpty": "Nie pokazano jeszcze żadnego kąta. Wprowadź prawidłowe wartości, aby narysować prostą nachylenia i jej kąt.",
+      "graphDescVertical": "Wykres prostej pionowej. Inklinacja wynosi 90°, a nachylenie jest nieokreślone.",
+      "graphDescLine": "Wykres prostej o nachyleniu {slope}. Kąt ze znakiem wynosi {signed}, a inklinacja {inclination}.",
+      "primaryVertical": "Nachylenie nieokreślone",
+      "primarySubVertical": "Inklinacja: 90° — prosta jest pionowa.",
+      "primaryNoteVertical": "Prosta pionowa nie ma skończonego nachylenia, więc nie ma kąta nachylenia do przeliczenia.",
+      "primarySub": "Inklinacja: {inclination} · Nachylenie: {slope}",
+      "primaryNoteNegative": "Ujemne nachylenie — kąt ze znakiem jest ujemny, a inklinacja to kąt ze znakiem plus 180°.",
+      "primaryNoteZero": "Prosta pozioma — nachylenie wynosi 0, a kąt 0°.",
+      "primaryNotePositive": "Nachylenie dodatnie — prosta wznosi się od lewej do prawej.",
+      "detailSlopeUndefined": "Nieokreślone",
+      "statusVertical": "Prosta jest pionowa: inklinacja 90°, nachylenie nieokreślone.",
+      "statusResult": "Kąt ze znakiem wynosi {signed}, inklinacja {inclination}.",
+      "statusReset": "Kalkulator zresetowany. Wprowadź wartości, aby przeliczać nachylenie i stopnie.",
+      "copyTitle": "Kalkulator nachylenia w stopniach — CalculatorSlope",
+      "copySlope": "Nachylenie: {slope} (dokładne), dziesiętne {decimal}",
+      "copySlopeUndefined": "Nachylenie: nieokreślone (prosta pionowa)",
+      "copySigned": "Kąt ze znakiem: {angle}",
+      "copySignedEmpty": "Kąt ze znakiem: —",
+      "copyInclination": "Inklinacja: {angle}",
+      "copyInclinationEmpty": "Inklinacja: —",
+      "copySuccess": "Skopiowano do schowka.",
+      "copyFailed": "Kopiowanie nie powiodło się — zaznacz wyniki ręcznie.",
+      "graphThetaLabel": "θ = {angle}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphEndpointAriaDraggable": "Koniec prostej przy kącie ze znakiem {angle}. Użyj klawiszy strzałek, aby zmienić kąt.",
+      "graphEndpointAriaStatic": "Koniec prostej przy kącie ze znakiem {angle}",
+      "stepTitleIdentifySlope": "Krok 1: Zidentyfikuj nachylenie",
+      "stepIdentifySlopePercentDetail": "Procent nachylenia wynosi {percent}%, więc najpierw przelicz go na nachylenie dziesiętne: {slope}.",
+      "stepIdentifySlopeDetail": "Nachylenie wynosi {slope}.",
+      "stepIdentifySlopeResult": "Nachylenie = {slope}",
+      "stepTitleAngleFormula": "Krok 2: Zapisz wzór na kąt",
+      "angleFormula": "θ = arctan(m) × 180 / π",
+      "stepAngleFormulaDetail": "Kąt ze znakiem θ to arcus tangens nachylenia, przeliczony z radianów na stopnie.",
+      "stepTitleSubstituteSigned": "Krok 3: Podstaw i oblicz kąt ze znakiem",
+      "stepSubstituteSignedFormula": "θ = arctan({slope}) × 180 / π",
+      "stepSubstituteSignedDetail": "Dla {source}, arctan({slope}) daje kąt ze znakiem {angle}. Kąt ze znakiem jest ujemny, gdy nachylenie jest ujemne.",
+      "stepSubstituteSignedResult": "Kąt ze znakiem = {angle}",
+      "stepTitleInclination": "Krok 4: Znajdź inklinację",
+      "stepInclinationNegativeDetail": "Inklinacja jest mierzona od dodatniej osi x w przedziale [0°, 180°), więc dodaj 180° do ujemnego kąta ze znakiem: {signed} + 180° = {inclination}.",
+      "stepInclinationPositiveDetail": "Kąt ze znakiem jest już w przedziale [0°, 90°], więc inklinacja jest taka sama: {inclination}.",
+      "stepInclinationResult": "Inklinacja = {inclination}",
+      "sourcePercent": "procent nachylenia {percent}% (nachylenie {slope})",
+      "sourceSlope": "nachylenie {slope}",
+      "stepTitleIdentifyAngle": "Krok 1: Zidentyfikuj kąt",
+      "stepIdentifyAngleDetail": "Kąt wynosi {angle}. Tangens jest tu określony, ponieważ kąt nie jest równy 90° + k · 180°.",
+      "stepIdentifyAngleResult": "Kąt = {angle}",
+      "stepTitleSlopeFormula": "Krok 2: Zapisz wzór na nachylenie",
+      "slopeFormula": "m = tan(θ × π / 180)",
+      "stepSlopeFormulaDetail": "Nachylenie to tangens kąta, przy czym kąt jest najpierw przeliczany ze stopni na radiany.",
+      "stepTitleSubstituteSlope": "Krok 3: Podstaw i podaj wynik",
+      "stepSubstituteSlopeFormula": "m = tan({angle})",
+      "stepSubstituteSlopeDetail": "tan({angle}) = {slope} (w przybliżeniu {decimal}), więc nachylenie wynosi {slope}.",
+      "stepSubstituteSlopeResult": "Nachylenie = {slope}",
+      "stepTitleCheckConventions": "Krok 4: Sprawdź dwie konwencje kątów",
+      "stepCheckDetail": "Ta sama prosta ma kąt ze znakiem {signed} i inklinację {inclination}.",
+      "stepCheckResult": "Kąt ze znakiem = {signed}, Inklinacja = {inclination}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Diagram kalkulatora nachylenia w stopniach: nachylenie 1 to 45° — kąt ze znakiem i inklinacja",
+          "caption": "Kalkulator nachylenia w stopniach — nachylenie 1 to 45° — kąt ze znakiem i inklinacja",
+          "height": 300,
+          "src": "/images/slope-to-degrees-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "Przeliczenie nachylenia na stopnie zamienia nachylenie prostej — stosunek zmiany pionowej do poziomej — na kąt, jaki prosta tworzy z poziomem. Przeliczenie używa arcus tangensa dla nachylenia na stopnie i tangensa dla stopni na nachylenie.",
+          "type": "p"
+        },
+        {
+          "text": "Ta strona pokazuje dwa kąty dla każdej prostej i trzyma je osobno. **Kąt ze znakiem** to arctan(m) i mieści się w przedziale od −90° do 90°; jest ujemny, gdy prosta opada od lewej do prawej. **Inklinacja** to ta sama prosta mierzona od dodatniej osi x w przedziale [0°, 180°); dla opadającej prostej jest to kąt ze znakiem plus 180°. Nachylenie −1 ma więc kąt ze znakiem −45° i inklinację 135° — dwa opisy tej samej prostej, a nie dwie różne odpowiedzi.",
+          "type": "p"
+        }
+      ],
+      "h2": "Czym jest przeliczenie nachylenia na stopnie?",
+      "id": "what-is-slope-to-degrees"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "\\theta = \\arctan(m) \\times \\frac{180}{\\pi}",
+          "type": "formula"
+        },
+        {
+          "text": "Aby przejść od kąta z powrotem do nachylenia:",
+          "type": "p"
+        },
+        {
+          "tex": "m = \\tan\\left(\\theta \\times \\frac{\\pi}{180}\\right)",
+          "type": "formula"
+        },
+        {
+          "text": "Na podstawie procentu nachylenia <em>p</em> najpierw przelicz na nachylenie dziesiętne:",
+          "type": "p"
+        },
+        {
+          "tex": "\\theta = \\arctan\\left(\\frac{p}{100}\\right) \\times \\frac{180}{\\pi}",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Symbol",
+            "Znaczenie"
+          ],
+          "rows": [
+            [
+              "<em>θ</em>",
+              "Kąt w stopniach (kąt ze znakiem, chyba że podano inaczej)"
+            ],
+            [
+              "<em>m</em>",
+              "Nachylenie prostej"
+            ],
+            [
+              "<em>p</em>",
+              "Procent nachylenia"
+            ],
+            [
+              "<em>Inklinacja</em>",
+              "Kąt od dodatniej osi x, w przedziale [0°, 180°)"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "Tangens jest nieokreślony przy 90° + k · 180°, więc te kąty nie mają skończonego nachylenia: prosta jest pionowa, z inklinacją 90° i nieokreślonym nachyleniem.",
+          "type": "p"
+        }
+      ],
+      "h2": "Wzór na nachylenie w stopniach",
+      "id": "slope-to-degrees-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Nachylenie na stopnie",
+          "type": "h3"
+        },
+        {
+          "text": "Wybierz tryb Nachylenie na stopnie, wprowadź nachylenie, a następnie naciśnij Przelicz na stopnie. Kalkulator pokazuje kąt ze znakiem i inklinację.",
+          "type": "p"
+        },
+        {
+          "text": "Stopnie na nachylenie",
+          "type": "h3"
+        },
+        {
+          "text": "Wybierz tryb Stopnie na nachylenie i wprowadź kąt w stopniach lub przesuń suwak kąta. Kalkulator pokazuje nachylenie jako dokładny ułamek, gdy to możliwe, wraz z jego wartością dziesiętną. Kąty 90° + k · 180° są zgłaszane jako proste pionowe bez skończonego nachylenia.",
+          "type": "p"
+        },
+        {
+          "text": "Procent na stopnie",
+          "type": "h3"
+        },
+        {
+          "text": "Wybierz tryb Procent na stopnie i wprowadź procent nachylenia jako liczbę, na przykład 100 dla 100%. Kalkulator dzieli przez 100, aby uzyskać nachylenie dziesiętne, a następnie oblicza arcus tangens.",
+          "type": "p"
+        }
+      ],
+      "h2": "Jak korzystać z kalkulatora nachylenia w stopniach",
+      "id": "how-to-calculate"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Każdy przykład poniżej pokazuje pełne obliczenie. Wybierz „Wypróbuj przykład”, aby wczytać go do kalkulatora powyżej.",
+          "type": "p"
+        },
+        {
+          "type": "example",
+          "title": "Przykład 1 — Nachylenie 1 to 45°",
+          "given": "Dane: nachylenie m = 1.",
+          "answer": "Odpowiedź: kąt ze znakiem 45°, inklinacja 45°.",
+          "steps": [
+            "Podstaw do wzoru: θ = arctan(1) × 180 / π.",
+            "arctan(1) = 45°."
+          ],
+          "mode": "slope-to-degrees",
+          "values": {},
+          "attrs": {
+            "slope": "1"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Przykład 2 — Nachylenie 0.5",
+          "given": "Dane: nachylenie m = 0.5.",
+          "answer": "Odpowiedź: kąt ze znakiem ≈ 26.57°, inklinacja ≈ 26.57°.",
+          "steps": [
+            "Podstaw do wzoru: θ = arctan(0.5) × 180 / π.",
+            "arctan(0.5) ≈ 26.565°."
+          ],
+          "mode": "slope-to-degrees",
+          "values": {},
+          "attrs": {
+            "slope": "0.5"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Przykład 3 — Nachylenie 100% to 45°",
+          "given": "Dane: procent nachylenia = 100%.",
+          "answer": "Odpowiedź: kąt ze znakiem 45°, inklinacja 45°.",
+          "steps": [
+            "Przelicz na nachylenie dziesiętne: 100 / 100 = 1.",
+            "Podstaw: θ = arctan(1) × 180 / π = 45°."
+          ],
+          "mode": "percent-to-degrees",
+          "values": {
+            "percent": "100"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Przykład 4 — 30° na nachylenie",
+          "given": "Dane: kąt θ = 30°.",
+          "answer": "Odpowiedź: nachylenie ≈ 0.57735.",
+          "steps": [
+            "Podstaw do wzoru: m = tan(30°).",
+            "tan(30°) = 1/√3 ≈ 0.57735."
+          ],
+          "mode": "degrees-to-slope",
+          "values": {},
+          "attrs": {
+            "angle": "30"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Przykład 5 — Ujemne nachylenie, dwa kąty",
+          "given": "Dane: nachylenie m = −1.",
+          "answer": "Odpowiedź: kąt ze znakiem −45°, inklinacja 135°. Oba opisują tę samą opadającą prostą.",
+          "steps": [
+            "Podstaw do wzoru: θ = arctan(−1) × 180 / π.",
+            "arctan(−1) = −45°, więc kąt ze znakiem wynosi −45°.",
+            "Inklinacja to kąt ze znakiem plus 180°: −45° + 180° = 135°."
+          ],
+          "mode": "slope-to-degrees",
+          "values": {},
+          "attrs": {
+            "slope": "-1"
+          }
+        }
+      ],
+      "h2": "Przykłady kalkulatora nachylenia w stopniach",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Prosta pozioma.** Nachylenie 0 daje kąt ze znakiem 0° i inklinację 0°.",
+          "type": "p"
+        },
+        {
+          "text": "**Prosta pionowa.** Prosta pionowa ma inklinację 90° i nieokreślone nachylenie. Nie ma skończonego nachylenia do przeliczenia, a wprowadzenie 90° (lub 270°, lub dowolnego 90° + k · 180°) jako kąta zgłasza prostą jako pionową zamiast pokazywać wprowadzającą w błąd dużą liczbę.",
+          "type": "p"
+        },
+        {
+          "text": "**Ujemne nachylenia.** Ujemne nachylenie daje ujemny kąt ze znakiem. Inklinacja to kąt ze znakiem plus 180°, więc pozostaje w przedziale [0°, 180°). Przed porównywaniem kątów zawsze sprawdź, której konwencji używa wynik.",
+          "type": "p"
+        },
+        {
+          "text": "**Zaokrąglanie.** Większość nachyleń daje kąty, które nie są liczbami całkowitymi. Wyniki są zaokrąglane do dwóch miejsc po przecinku i oznaczane ≈ tam, gdzie wartość jest przybliżona.",
+          "type": "p"
+        }
+      ],
+      "h2": "Przypadki szczególne i ograniczenia",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "znajdź nachylenie prostej na podstawie dwóch punktów, równania albo wzrostu i biegu, z dokładnymi ułamkami i wykresem.",
+              "href": "/",
+              "name": "Kalkulator nachylenia"
+            },
+            {
+              "description": "przelicz nachylenie na procent albo procent z powrotem na nachylenie dziesiętne.",
+              "href": "/slope-percentage-calculator/",
+              "name": "Kalkulator procentu nachylenia"
+            },
+            {
+              "description": "znajdź nachylenie, wzrost lub bieg na podstawie wzrostu na bieg.",
+              "href": "/rise-over-run-calculator/",
+              "name": "Kalkulator wzrostu na bieg"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Powiązane kalkulatory",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Często zadawane pytania",
+    "items": [
+      {
+        "answer": "Użyj arcus tangensa: θ = arctan(m) × 180 / π, gdzie m to nachylenie. Na przykład nachylenie 1 daje arctan(1) = 45°, a nachylenie 0.5 daje około 26.57°.",
+        "question": "Jak przeliczyć nachylenie na stopnie?"
+      },
+      {
+        "answer": "Kąt ze znakiem to arctan(m) i mieści się w przedziale od −90° do 90°: jest ujemny, gdy nachylenie jest ujemne. Inklinacja to ta sama prosta mierzona od dodatniej osi x w przedziale [0°, 180°). Dla ujemnego nachylenia inklinacja to kąt ze znakiem plus 180° — na przykład nachylenie −1 ma kąt ze znakiem −45° i inklinację 135°. Oba opisują tę samą prostą.",
+        "question": "Jaka jest różnica między kątem ze znakiem a inklinacją?"
+      },
+      {
+        "answer": "Użyj tangensa: m = tan(θ × π / 180), gdzie θ to kąt w stopniach. Na przykład 30° daje tan(30°) = 1/√3 ≈ 0.57735, a 45° daje tan(45°) = 1.",
+        "question": "Jak przeliczyć stopnie na nachylenie?"
+      },
+      {
+        "answer": "Nachylenie 100% to nachylenie dziesiętne 1, a arctan(1) = 45°. Ogólnie najpierw przelicz procent na nachylenie dziesiętne (podziel przez 100), a następnie oblicz arcus tangens.",
+        "question": "Jaki kąt ma nachylenie 100%?"
+      },
+      {
+        "answer": "Przy 90° (i przy 90° + k · 180°) tangens jest nieokreślony, więc nie ma skończonego nachylenia — prosta jest pionowa. Kalkulator zgłasza to wyraźnie zamiast pokazywać wprowadzającą w błąd dużą liczbę. Prosta pionowa ma inklinację 90° i nieokreślone nachylenie.",
+        "question": "Co dzieje się przy 90 stopniach?"
+      },
+      {
+        "answer": "Prosta pozioma ma nachylenie 0, więc jej kąt ze znakiem to arctan(0) = 0°, a inklinacja 0°.",
+        "question": "Jaki kąt ma prosta pozioma?"
+      },
+      {
+        "answer": "Nie. Procent nachylenia i kąt w stopniach mierzą stromość w różny sposób. Nachylenie 100% to 45°, ale nachylenie 50% to około 26.57°, a nie 50°. Najpierw przelicz procent na nachylenie dziesiętne, a następnie użyj arcus tangensa.",
+        "question": "Czy procent nachylenia to to samo co kąt w stopniach?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Jak korzystać z kalkulatora nachylenia w stopniach",
+    "steps": [
+      {
+        "name": "Nachylenie na stopnie",
+        "text": "Wybierz tryb Nachylenie na stopnie, wprowadź nachylenie, a następnie naciśnij Przelicz na stopnie. Kalkulator pokazuje kąt ze znakiem i inklinację."
+      },
+      {
+        "name": "Stopnie na nachylenie",
+        "text": "Wybierz tryb Stopnie na nachylenie i wprowadź kąt w stopniach lub przesuń suwak kąta. Kalkulator pokazuje nachylenie jako dokładny ułamek, gdy to możliwe, wraz z jego wartością dziesiętną. Kąty 90° + k · 180° są zgłaszane jako proste pionowe bez skończonego nachylenia."
+      },
+      {
+        "name": "Procent na stopnie",
+        "text": "Wybierz tryb Procent na stopnie i wprowadź procent nachylenia jako liczbę, na przykład 100 dla 100%. Kalkulator dzieli przez 100, aby uzyskać nachylenie dziesiętne, a następnie oblicza arcus tangens."
+      }
+    ]
+  },
+  "tryIt": "Wypróbuj przykład",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Strona główna"
+    },
+    {
+      "label": "Kalkulator nachylenia w stopniach"
+    }
+  ],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nTreść matematyczna na tej stronie jest zgodna ze\n<a href=\"/editorial-policy/\">standardami redakcyjnymi CalculatorSlope</a>: wzory są\nzweryfikowane, przykłady są opracowane na podstawie samego kalkulatora, a\nprzypadki szczególne są podane wprost."
+}

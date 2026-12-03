@@ -1,0 +1,266 @@
+{
+  "slug": "calculators",
+  "title": "Tutti i calcolatori di pendenza – 28 strumenti, passaggi e grafici 2027",
+  "description": "Sfoglia tutti i calcolatori di pendenza di CalculatorSlope nel 2027: matematica di base, conversioni, costruzione, accessibilità, misure e strumenti per dati, ognuno con passaggi.",
+  "h1": "Tutti i calcolatori di pendenza",
+  "lead": "Tutti i calcolatori di pendenza <strong></strong> su CalculatorSlope, raggruppati in base allo scopo a cui ciascuno serve. Ogni strumento è interattivo, mostra il suo funzionamento passo dopo passo ed è gratuito.",
+  "leadInReading": true,
+  "introBlocks": [
+    {
+      "type": "visual",
+      "src": "/images/slope-calculators-diagram.svg",
+      "alt": "Diagramma dei calcolatori di pendenza: calcolatori 28: matematica di base, conversioni, costruzione e altro ancora",
+      "caption": "Calcolatori di pendenza - Calcolatori 28 - matematica di base, conversioni, costruzioni e altro ancora",
+      "width": 480,
+      "height": 300
+    },
+    {
+      "type": "p",
+      "text": "Alcune voci seguenti puntano alla stessa calcolatrice perché richiedono la stessa cosa. Uno strumento soddisfa ogni intento: non ci sono pagine duplicate per pendenza a due punti, pendenza da coordinate o pendenza con un grafico; vivono tutti nel calcolatore di pendenza principale."
+    },
+    {
+      "type": "search"
+    }
+  ],
+  "sections": [],
+  "tryIt": "Prova questo esempio",
+  "breadcrumbs": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Calcolatori di pendenza"
+    }
+  ],
+  "authorNote": "<strong>Autore: James Smith</strong><br />\nI contenuti matematici di questo sito web seguono gli <a href=\"/editorial-policy/\">standard editoriali</a> di CalculatorSlope: le formule sono verificate, gli esempi sono ricavati dalla calcolatrice stessa e i casi particolari sono indicati chiaramente.",
+  "relatedGroups": [
+    {
+      "heading": "Matematica di base",
+      "entries": [
+        {
+          "name": "Calcolatore di pendenza",
+          "href": "/",
+          "description": "Trova la pendenza di una linea da due punti, un'equazione, un grafico o sali e distanza, con frazioni esatte, passaggi e un grafico interattivo."
+        },
+        {
+          "name": "Calcolatore di pendenza da due punti",
+          "href": "/",
+          "description": "Trova la pendenza tra due punti. Servito dal principale calcolatore di pendenza.",
+          "sameIntent": "Slope Calculator"
+        },
+        {
+          "name": "Calcolatore di pendenza da coordinate",
+          "href": "/",
+          "description": "Trova la pendenza dalle coordinate di due punti. Servito dal principale calcolatore di pendenza.",
+          "sameIntent": "Slope Calculator"
+        },
+        {
+          "name": "Calcolatore di pendenza con grafico",
+          "href": "/",
+          "description": "Trova la pendenza su un grafico interattivo con punti trascinabili. Servito dalla modalità Grafico del calcolatore di pendenza principale.",
+          "sameIntent": "Slope Calculator"
+        },
+        {
+          "name": "Calcolatore di pendenza lineare",
+          "href": "/",
+          "description": "Trova la pendenza di una linea retta. Servito dal principale calcolatore di pendenza.",
+          "sameIntent": "Slope Calculator"
+        },
+        {
+          "name": "Calcolatore di pendenza geometrica",
+          "href": "/",
+          "description": "Trova la pendenza di una linea nel piano delle coordinate. Servito dal principale calcolatore di pendenza.",
+          "sameIntent": "Slope Calculator"
+        },
+        {
+          "name": "Calcolatore di pendenza negativa",
+          "href": "/",
+          "description": "Trova e comprendi le pendenze negative: linee che vanno da sinistra a destra. Servito dalla sezione Tipi di pendenza del calcolatore di pendenza principale.",
+          "sameIntent": "Slope Calculator"
+        },
+        {
+          "name": "Calcolatore della forma pendenza-intercetta",
+          "href": "/slope-intercept-form-calculator/",
+          "description": "Trova la pendenza e l'intercetta y di una retta nella forma y = mx + b."
+        },
+        {
+          "name": "Calcolatore della forma punto-pendenza",
+          "href": "/point-slope-form-calculator/",
+          "description": "Scrivi una linea in forma punto-pendenza da un punto e una pendenza."
+        },
+        {
+          "name": "Calcolatore dell’equazione di una retta",
+          "href": "/line-equation-calculator/",
+          "description": "Trova l'equazione di una retta che parte da due punti, in forma intercetta-pendenza, pendenza-punto e forma standard."
+        },
+        {
+          "name": "Calcolatore di rette parallele e perpendicolari",
+          "href": "/parallel-perpendicular-line-calculator/",
+          "description": "Trovare una retta parallela o perpendicolare ad una retta data passante per un punto."
+        },
+        {
+          "name": "Calcolatore di pendenza da tabella",
+          "href": "/table-slope-calculator/",
+          "description": "Trova la pendenza da una tabella di valori, con il grafico a fianco."
+        },
+        {
+          "name": "Calcolatore di pendenza (dislivello su distanza)",
+          "href": "/rise-over-run-calculator/",
+          "description": "Trova la pendenza, il dislivello o la distanza dagli altri due valori."
+        },
+        {
+          "name": "Calcolatore del tasso medio di variazione",
+          "href": "/average-rate-change-calculator/",
+          "description": "Trovare il tasso medio di variazione di una funzione in un intervallo."
+        }
+      ]
+    },
+    {
+      "heading": "Conversioni",
+      "entries": [
+        {
+          "name": "Calcolatore di pendenza percentuale",
+          "href": "/slope-percentage-calculator/",
+          "description": "Convertire una pendenza in una pendenza percentuale e una pendenza percentuale nuovamente in una pendenza."
+        },
+        {
+          "name": "Calcolatore di conversione da pendenza a gradi",
+          "href": "/slope-to-degrees-calculator/",
+          "description": "Convertire una pendenza in un angolo in gradi e i gradi nuovamente in una pendenza."
+        },
+        {
+          "name": "Calcolatore di rapporto di pendenza",
+          "href": "/slope-ratio-calculator/",
+          "description": "Esprimere una pendenza come rapporto, ad esempio 1:12."
+        },
+        {
+          "name": "Calcolatore di conversione di pendenza",
+          "href": "/slope-conversion-calculator/",
+          "description": "Convertire una pendenza tra percentuale, gradi, rapporto e decimale."
+        },
+        {
+          "name": "Calcolatore di grado di pendenza",
+          "href": "/slope-grade-calculator/",
+          "description": "Trova il grado di una pendenza in percentuale, dal dislivello e dalla distanza."
+        },
+        {
+          "name": "Calcolatore di pendenza per ingegneri",
+          "href": "/slope-percentage-calculator/",
+          "description": "Trova una pendenza come percentuale per lavori di ingegneria. Servito dal calcolatore della percentuale di pendenza.",
+          "sameIntent": "Slope Percentage Calculator"
+        },
+        {
+          "name": "Calcolatore di pendenza per costruzioni",
+          "href": "/slope-percentage-calculator/",
+          "description": "Trova una pendenza come percentuale per i lavori di costruzione. Servito dal calcolatore della percentuale di pendenza.",
+          "sameIntent": "Slope Percentage Calculator"
+        }
+      ]
+    },
+    {
+      "heading": "Costruzione ed edilizia",
+      "entries": [
+        {
+          "name": "Calcolatore di pendenza del tetto",
+          "href": "/roof-pitch-calculator/",
+          "description": "Trova l’inclinazione del tetto dal dislivello e dalla distanza, come rapporto o angolo."
+        },
+        {
+          "name": "Calcolatore di pendenza di rampa",
+          "href": "/ramp-slope-calculator/",
+          "description": "Controlla la pendenza di una rampa dal suo dislivello e dalla sua distanza."
+        },
+        {
+          "name": "Calcolatore di pendenza stradale",
+          "href": "/road-slope-calculator/",
+          "description": "Trova il grado di una strada dal suo dislivello e dalla sua distanza."
+        },
+        {
+          "name": "Calcolatore di pendenza di drenaggio",
+          "href": "/drainage-slope-calculator/",
+          "description": "Trovare la pendenza necessaria per il deflusso dell'acqua, in base al dislivello e alla distanza."
+        },
+        {
+          "name": "Calcolatore di pendenza di tubazioni",
+          "href": "/pipe-slope-calculator/",
+          "description": "Trovare la pendenza di una tubazione in base al dislivello e alla distanza."
+        },
+        {
+          "name": "Calcolatore di pendenza per paesaggistica",
+          "href": "/landscape-slope-calculator/",
+          "description": "Trova la pendenza del terreno per l'abbellimento e la classificazione."
+        }
+      ]
+    },
+    {
+      "heading": "Accessibilità",
+      "entries": [
+        {
+          "name": "Calcolatore di rampa ADA",
+          "href": "/ada-ramp-calculator/",
+          "description": "Confrontare una rampa con la pendenza massima ADA di 1:12 (8.33%)."
+        }
+      ]
+    },
+    {
+      "heading": "Misure e unità",
+      "entries": [
+        {
+          "name": "Calcolatore della pendenza della distanza in altezza",
+          "href": "/height-distance-slope-calculator/",
+          "description": "Trova altezza, distanza o pendenza dagli altri due valori."
+        },
+        {
+          "name": "Calcolatore della pendenza in piedi e pollici",
+          "href": "/feet-inches-slope-calculator/",
+          "description": "Calcola la pendenza con input in piedi e pollici."
+        },
+        {
+          "name": "Calcolatore di pendenza metrico",
+          "href": "/metric-slope-calculator/",
+          "description": "Calcolare la pendenza con unità metriche."
+        }
+      ]
+    },
+    {
+      "heading": "Dati e strumenti specializzati",
+      "entries": [
+        {
+          "name": "Calcolatore di regressione lineare",
+          "href": "/linear-regression-calculator/",
+          "description": "Adatta la linea di adattamento dei minimi quadrati a un insieme di punti dati, con R² e residui."
+        },
+        {
+          "name": "Calcolatore di pendenza NumPy",
+          "href": "/numpy-slope-calculator/",
+          "description": "Trova la pendenza nel modo NumPy, con il codice np.polyfit eseguibile per i tuoi dati."
+        },
+        {
+          "name": "Calcolatore di pendenza QGIS",
+          "href": "/qgis-slope-calculator/",
+          "description": "Calcola la pendenza del terreno dai dati di elevazione, come fa QGIS."
+        },
+        {
+          "name": "Calcolatore di pendenza Desmos",
+          "href": "/desmos-slope-calculator/",
+          "description": "Trova la pendenza da punti o equazioni, nel modo Desmos, con un grafico trascinabile."
+        },
+        {
+          "name": "Calcolatore di pendenza da golf",
+          "href": "/golf-slope-calculator/",
+          "description": "Calcolare un differenziale di handicap di golf o un handicap di campo dallo slope rating."
+        }
+      ]
+    }
+  ],
+  "relatedGroupsStyle": "list",
+  "search": {
+    "label": "Cerca calcolatori",
+    "placeholder": "Cerca calcolatori…",
+    "clearLabel": "Cancella ricerca",
+    "countTemplate": "Visualizzazione di {shown} calcolatori su {total}",
+    "noResultsTemplate": "Nessun calcolatore corrisponde a “{query}”. Prova un’altra ricerca.",
+    "targetId": "directory-groups"
+  }
+}

@@ -1,0 +1,331 @@
+---
+/**
+ * PointSlopeCalculator.astro — point-slope form calculator shell.
+ * Static HTML rendered by Astro; interactivity is wired by
+ * src/lib/calculators/pointSlope.ts (single shared state, math engine as
+ * the source of truth). Modes: point + slope (default), two points.
+ * Initial values are the worked example (2, 5) with m = 3 — calculated
+ * on load. The anchor point is draggable on the graph; the slope is
+ * adjustable with the slider or the input.
+ *
+ * i18n: all static labels/buttons/hints come from the `strings` prop
+ * (defaults to EN_STRINGS). The prop is serialised into a
+ * <script type="application/json"> block and read by the module script,
+ * which passes it to initPointSlopeCalculator() — so the
+ * client-side strings match the server-rendered ones. (Do NOT use
+ * define:vars here: Astro inlines those scripts verbatim inside an
+ * IIFE, which breaks the `import` and leaves the calculator dead.)
+ * Initial result text is rendered from the same templates with the
+ * worked-example values, so the first paint is localised too — not
+ * English behind a JS run.
+ */
+import { EN_STRINGS, fillTemplate, type PointSlopeStrings } from '../../lib/calculators/pointSlope.js';
+import { EN_ERRORS, type SharedErrors } from '../../i18n/errors.js';
+
+export interface Props {
+	strings?: PointSlopeStrings;
+	errors?: SharedErrors;
+}
+
+const { strings = EN_STRINGS, errors = EN_ERRORS } = Astro.props;
+const ui = (key: string): string => strings.ui[key] ?? EN_STRINGS.ui[key] ?? key;
+const tpl = (key: string, vars: Record<string, string> = {}): string =>
+	fillTemplate(strings.templates[key] ?? EN_STRINGS.templates[key] ?? key, vars);
+
+// Initial (worked-example) result text, rendered from the templates.
+const initialNote = tpl('notePositive');
+const initialGraphDesc = tpl('graphDescLine', { anchor: '(2, 5)', slope: '3', equation: 'y − 5 = 3(x − 2)' });
+const initialClassification = tpl('classificationPositive');
+---
+
+<section class="calc-section" id="point-slope-calculator" aria-labelledby="calculator-heading">
+	<h2 id="calculator-heading" class="visually-hidden">{ui('calculatorHeading')}</h2>
+
+	<div
+		class="mode-tabs"
+		role="tablist"
+		aria-label={ui('modeLabel')}
+		id="mode-tabs"
+	>
+		<button
+			type="button"
+			role="tab"
+			id="ps-tab-point-slope"
+			aria-selected="true"
+			aria-controls="ps-panel-point-slope"
+			data-mode-tab="point-slope"
+		>
+			{ui('modePointSlope')}
+		</button>
+		<button
+			type="button"
+			role="tab"
+			id="ps-tab-two-points"
+			aria-selected="false"
+			aria-controls="ps-panel-two-points"
+			data-mode-tab="two-points"
+			tabindex="-1"
+		>
+			{ui('modeTwoPoints')}
+		</button>
+	</div>
+
+	<div class="calc-workspace">
+		<div class="calc-card" id="input-panel">
+			<!-- Point + slope -->
+			<div data-mode-panel="point-slope" id="ps-panel-point-slope">
+				<p class="field-hint">
+					{ui('dragTip')}
+				</p>
+				<div class="coord-grid">
+					<fieldset class="point-group">
+						<legend>{ui('pointLabel')}</legend>
+						<div class="coord-grid">
+							<div class="field">
+								<label for="ps-x1">X₁</label>
+								<input
+									id="ps-x1"
+									name="x1"
+									inputmode="decimal"
+									autocomplete="off"
+									value="2"
+									aria-describedby="input-format-hint"
+								/>
+							</div>
+							<div class="field">
+								<label for="ps-y1">Y₁</label>
+								<input
+									id="ps-y1"
+									name="y1"
+									inputmode="decimal"
+									autocomplete="off"
+									value="5"
+									aria-describedby="input-format-hint"
+								/>
+							</div>
+						</div>
+					</fieldset>
+					<div class="field">
+						<label for="ps-m">{ui('slopeLabel')}</label>
+						<input
+							id="ps-m"
+							name="m"
+							inputmode="decimal"
+							autocomplete="off"
+							value="3"
+							aria-describedby="input-format-hint"
+						/>
+					</div>
+				</div>
+				<div class="field">
+					<label for="ps-m-slider">{ui('slopeSliderLabel')}</label>
+					<input
+						type="range"
+						id="ps-m-slider"
+						min="-5"
+						max="5"
+						step="0.25"
+						value="3"
+					/>
+				</div>
+				<p class="field-hint" id="input-format-hint">
+					{ui('inputHint')}
+				</p>
+			</div>
+
+			<!-- Two points -->
+			<div data-mode-panel="two-points" id="ps-panel-two-points" hidden>
+				<div class="coord-grid">
+					<fieldset class="point-group">
+						<legend>{ui('pointALabel')}</legend>
+						<div class="coord-grid">
+							<div class="field">
+								<label for="ps-tp-x1">X₁</label>
+								<input
+									id="ps-tp-x1"
+									name="tp-x1"
+									inputmode="decimal"
+									autocomplete="off"
+									value="2"
+									aria-describedby="input-format-hint"
+								/>
+							</div>
+							<div class="field">
+								<label for="ps-tp-y1">Y₁</label>
+								<input
+									id="ps-tp-y1"
+									name="tp-y1"
+									inputmode="decimal"
+									autocomplete="off"
+									value="5"
+									aria-describedby="input-format-hint"
+								/>
+							</div>
+						</div>
+					</fieldset>
+					<fieldset class="point-group">
+						<legend>{ui('pointBLabel')}</legend>
+						<div class="coord-grid">
+							<div class="field">
+								<label for="ps-tp-x2">X₂</label>
+								<input
+									id="ps-tp-x2"
+									name="tp-x2"
+									inputmode="decimal"
+									autocomplete="off"
+									value="3"
+									aria-describedby="input-format-hint"
+								/>
+							</div>
+							<div class="field">
+								<label for="ps-tp-y2">Y₂</label>
+								<input
+									id="ps-tp-y2"
+									name="tp-y2"
+									inputmode="decimal"
+									autocomplete="off"
+									value="8"
+									aria-describedby="input-format-hint"
+								/>
+							</div>
+						</div>
+					</fieldset>
+				</div>
+				<p class="field-hint">
+					{ui('twoPointsHint')}
+				</p>
+			</div>
+
+			<div class="calc-actions">
+				<button type="button" class="btn btn-primary" id="ps-calculate-btn">
+					{ui('calculateButton')}
+				</button>
+				<button type="button" class="btn btn-secondary" id="ps-reset-btn">
+					{ui('resetButton')}
+				</button>
+				<button type="button" class="btn btn-ghost" id="ps-try-example-btn">
+					{ui('tryExampleButton')}
+				</button>
+			</div>
+
+			<div
+				id="ps-calc-error"
+				class="validation-message"
+				role="alert"
+				hidden
+			></div>
+			<p id="ps-result-status" class="visually-hidden" aria-live="polite"></p>
+		</div>
+
+		<div class="calc-card" id="results-panel" aria-labelledby="results-heading">
+			<h3 id="results-heading" class="visually-hidden">{ui('resultsHeading')}</h3>
+			<div id="ps-result-empty" class="result-empty" hidden>
+				{ui('resultEmptyInitial')}
+			</div>
+			<div id="ps-result-content">
+				<p class="result-label">{ui('resultLabel')}</p>
+				<p class="result-primary" id="ps-primary">y − 5 = 3(x − 2)</p>
+				<p class="result-note" id="ps-primary-note">
+					{initialNote}
+				</p>
+				<div class="calc-actions">
+					<button type="button" class="btn btn-secondary" id="ps-copy-btn">
+						{ui('copyButton')}
+					</button>
+					<span
+						id="ps-copy-feedback"
+						class="text-small text-muted"
+						role="status"
+						aria-live="polite"
+					></span>
+				</div>
+			</div>
+
+			<details id="ps-graph-details" open>
+				<summary>{ui('graphSummary')}</summary>
+				<div class="graph-wrap">
+					<div id="ps-graph-container"></div>
+				</div>
+				<div class="graph-controls">
+					<button type="button" class="btn btn-secondary" id="ps-zoom-in">
+						{ui('zoomInButton')}
+					</button>
+					<button type="button" class="btn btn-secondary" id="ps-zoom-out">
+						{ui('zoomOutButton')}
+					</button>
+					<button type="button" class="btn btn-secondary" id="ps-graph-reset">
+						{ui('graphResetButton')}
+					</button>
+				</div>
+				<p class="graph-desc" id="ps-graph-desc">
+					{initialGraphDesc}
+				</p>
+			</details>
+
+			<details id="ps-details-details" open>
+				<summary>{ui('detailsSummary')}</summary>
+				<dl class="result-grid" id="result-grid">
+					<div class="result-item">
+						<dt>{ui('detailSlope')}</dt>
+						<dd id="ps-res-slope">3</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('detailSlopeIntercept')}</dt>
+						<dd id="ps-res-slope-intercept">y = 3x − 1</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('detailStandard')}</dt>
+						<dd id="ps-res-standard">3x − y = 1</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('detailYIntercept')}</dt>
+						<dd id="ps-res-y-intercept">−1</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('detailXIntercept')}</dt>
+						<dd id="ps-res-x-intercept">1/3</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('detailClassification')}</dt>
+						<dd id="ps-res-classification">{initialClassification}</dd>
+					</div>
+				</dl>
+			</details>
+		</div>
+	</div>
+
+	<section aria-labelledby="steps-heading" class="calc-card" id="steps-section">
+		<h2 id="steps-heading" class="visually-hidden">{ui('stepsHeading')}</h2>
+		<div id="ps-steps-empty" class="result-empty" hidden>
+			{ui('stepsEmpty')}
+		</div>
+		<ol class="steps" id="ps-steps-list"></ol>
+	</section>
+</section>
+
+<!-- Calculator strings for the client script (same object as the `strings`
+	prop). Read by the module script below. NOT define:vars: Astro inlines
+	define:vars scripts verbatim inside an IIFE, so the `import` inside
+	one is a syntax error and the calculator never initialises. A plain
+	module script is bundled normally and its import is rewritten to the
+	/_astro/ asset. -->
+<script type="application/json" id="point-slope-strings" set:html={JSON.stringify(strings)} />
+<script type="application/json" id="point-slope-errors" set:html={JSON.stringify(errors)} />
+
+<script>
+	import { initPointSlopeCalculator } from '../../lib/calculators/pointSlope.js';
+
+	const stringsEl = document.getElementById('point-slope-strings');
+	const strings = stringsEl?.textContent
+		? JSON.parse(stringsEl.textContent)
+		: undefined;
+	const errorsEl = document.getElementById('point-slope-errors');
+	const errors = errorsEl?.textContent
+		? JSON.parse(errorsEl.textContent)
+		: undefined;
+	initPointSlopeCalculator(
+		document.getElementById('point-slope-calculator'),
+		strings,
+		errors,
+	);
+</script>

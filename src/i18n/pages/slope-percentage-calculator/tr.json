@@ -1,0 +1,414 @@
+{
+  "slug": "slope-percentage-calculator",
+  "title": "Eğim Yüzdesi Hesaplayıcı – Eğimi Yüzdeye Dönüştür 2027",
+  "description": "2027 yılında eğimi yükselme ve mesafeden, ondalık sayıdan veya kesirden yüzdeye dönüştürün — veya eğim yüzdesini tekrar ondalığa dönüştürün. Tam kesirler.",
+  "h1": "Eğim Yüzdesi Hesaplayıcı",
+  "lead": "**Eğim Yüzdesi Hesaplayıcı**, bir eğimi yükselme ve mesafeden, ondalık sayıdan veya kesirden yüzdeye dönüştürür — veya eğim yüzdesini tekrar ondalık eğime dönüştürür.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Eğim yüzdesi hesaplayıcı",
+      "modeLabel": "Hesaplayıcı modu",
+      "modeRiseRun": "Yükselme ve Mesafe",
+      "modeDecimal": "Ondalık Eğim",
+      "modeFractional": "Kesirli Eğim",
+      "modePercentToDecimal": "Yüzdeyi Ondalığa",
+      "riseLabel": "Yükselme (dikey değişim)",
+      "runLabel": "Mesafe (yatay değişim)",
+      "decimalLabel": "Eğim (ondalık)",
+      "numeratorLabel": "Pay",
+      "denominatorLabel": "Payda",
+      "percentLabel": "Eğim yüzdesi",
+      "inputHintRiseRun": "Bir sayı, ondalık sayı veya kesir girin. Yükselme ve mesafe için aynı birimi kullanın.",
+      "inputHintDecimal": "Eğimi ondalık sayı olarak girin, örneğin 0.5 veya -0.4.",
+      "inputHintFractional": "Eğimi kesir olarak girin, örneğin 2'de 3.",
+      "inputHintPercent": "Eğim yüzdesini sayı olarak girin, örneğin %25 için 25.",
+      "calculateButton": "Yüzdeyi Hesapla",
+      "resetButton": "Sıfırla",
+      "tryExampleButton": "Örnek Dene",
+      "resultsHeading": "Sonuç",
+      "resultLabel": "Eğim yüzdesi",
+      "copyButton": "Sonucu Kopyala",
+      "graphSummary": "Grafik",
+      "detailsSummary": "Ayrıntılı sonuçlar",
+      "detailSlopeExact": "Eğim (tam kesir)",
+      "detailSlopeDecimal": "Eğim (ondalık)",
+      "detailSlopePercent": "Eğim yüzdesi",
+      "detailRise": "Yükselme",
+      "detailRun": "Mesafe",
+      "stepsHeading": "Adım adım çözüm",
+      "stepsEmpty": "Hesaplama adımları, eğim yüzdesini hesapladıktan sonra burada görünür.",
+      "resultEmptyInitial": "Eğim yüzdesini hesaplamak için yükselme ve mesafeyi girin.",
+      "graphTitle": "Eğim yüzdesi üçgeni",
+      "graphDescription": "Etkileşimli eğim üçgeni. Yükselmeyi ve mesafeyi değiştirmek için uç noktayı sürükleyin; eğim yüzdesi onunla birlikte güncellenir.",
+      "graphOriginLabel": "O (0, 0)",
+      "graphEmptyText": "Eğim üçgenini çizmek için değerler girin."
+    },
+    "templates": {
+      "errorRunZero": "Eğim tanımsızdır; çünkü yatay değişim sıfırdır.",
+      "errorDenominatorZero": "Bir kesrin paydası sıfır olamaz.",
+      "errorEmpty": "Yukarıdaki girdileri kontrol edin — eğim yüzdesi henüz hesaplanamıyor.",
+      "graphDescEmpty": "Henüz üçgen gösterilmiyor. Eğim üçgenini çizmek için geçerli değerler girin.",
+      "primarySubDecimal": "Ondalık eğim: {slope} ({decimal})",
+      "primarySubPercentToDecimal": "Ondalık eğim: {slope}",
+      "noteNegative": "Negatif eğim yüzdesi — doğru soldan sağa alçalır.",
+      "noteZero": "Sıfır eğim yüzdesi — doğru yataydır.",
+      "notePositive": "Pozitif eğim yüzdesi — doğru soldan sağa yükselir.",
+      "graphDescRiseRun": "Yükselmesi {rise} ve mesafesi {run} olan eğim üçgeni. Eğim yüzdesi {percent}.",
+      "graphDescSlope": "Eğimi {slope} olan eğim üçgeni, mesafe 1 ve yükselme {slope} ile çizilmiştir. Eğim yüzdesi {percent}.",
+      "graphRunLabel": "Mesafe: {run}",
+      "graphRiseLabel": "Yükselme: {rise}",
+      "graphEndpointAriaDraggable": "Üçgen uç noktası, mesafe {run}, yükselme {rise} konumunda. Taşımak için ok tuşlarını kullanın.",
+      "graphEndpointAriaStatic": "Üçgen uç noktası, mesafe {run}, yükselme {rise} konumunda",
+      "graphEndpointValueText": "mesafe {run}, yükselme {rise}",
+      "statusResult": "Eğim yüzdesi {percent}.",
+      "statusReset": "Hesaplayıcı sıfırlandı. Eğim yüzdesini hesaplamak için değerler girin.",
+      "copyTitle": "Eğim Yüzdesi Hesaplayıcı — CalculatorSlope",
+      "copyPercent": "Eğim yüzdesi: {percent}",
+      "copySlope": "Eğim: {slope} (tam), ondalık {decimal}",
+      "copyRiseRun": "Yükselme: {rise}, Mesafe: {run}",
+      "copyRiseRunEmpty": "Yükselme/Mesafe: —",
+      "copySuccess": "Panoya kopyalandı.",
+      "copyFailed": "Kopyalama başarısız — sonuçları el ile seçin.",
+      "stepRiseRun1Title": "Adım 1: Yükselmeyi ve mesafeyi belirleyin",
+      "stepRiseRun1Detail": "Yükselme {rise} ve mesafe {run}. İkisi de aynı uzunluk birimini kullanmalıdır.",
+      "stepRiseRun1Result": "Yükselme = {rise}, Mesafe = {run}",
+      "stepRiseRun2Title": "Adım 2: Eğim yüzdesi formülünü yazın",
+      "stepRiseRun2Formula": "Eğim % = (Yükselme / Mesafe) × 100",
+      "stepRiseRun2Detail": "Eğim yüzdesi, eğimin (yükselme bölü mesafe) 100 ile çarpımıdır.",
+      "stepRiseRun3Title": "Adım 3: Değerleri yerine koyun",
+      "stepRiseRun3Substitution": "Eğim % = ({rise} / {run}) × 100",
+      "stepRiseRun3Detail": "Yükselme yerine {rise}, Mesafe yerine {run} koyun.",
+      "stepRiseRun4Title": "Adım 4: Yükselmeyi mesafeye bölün",
+      "stepRiseRun4Detail": "Eğim {rise} / {run} = {slope}.",
+      "stepRiseRun4Result": "Eğim = {slope}",
+      "stepRiseRun5Title": "Adım 5: 100 ile çarpın ve sonucu belirtin",
+      "stepRiseRun5Detail": "{slope} × 100 = {percent}, yani eğim yüzdesi {percentDisplay}.",
+      "stepRiseRun5Result": "Eğim % = {percentDisplay}",
+      "stepSlope1Title": "Adım 1: Eğimi belirleyin",
+      "stepSlope1Detail": "Eğim {slope}.",
+      "stepSlope1Result": "Eğim = {slope}",
+      "stepSlope2Title": "Adım 2: Eğim yüzdesi formülünü yazın",
+      "stepSlope2Formula": "Eğim % = m × 100",
+      "stepSlope2Detail": "Eğim yüzdesi, eğimin 100 ile çarpımıdır.",
+      "stepSlope3Title": "Adım 3: Yerine koyun ve sonucu belirtin",
+      "stepSlope3Substitution": "Eğim % = {slope} × 100",
+      "stepSlope3Detail": "{slope} × 100 = {percent}, yani eğim yüzdesi {percentDisplay}.",
+      "stepSlope3Result": "Eğim % = {percentDisplay}",
+      "stepPercent1Title": "Adım 1: Eğim yüzdesini belirleyin",
+      "stepPercent1Detail": "Eğim yüzdesi {percentDisplay}.",
+      "stepPercent1Result": "Eğim % = {percentDisplay}",
+      "stepPercent2Title": "Adım 2: Dönüştürme formülünü yazın",
+      "stepPercent2Formula": "Eğim (ondalık) = Eğim % / 100",
+      "stepPercent2Detail": "Yüzdeyi tekrar ondalık eğime dönüştürmek için 100'e bölün.",
+      "stepPercent2Result": "Eğim = Eğim % / 100",
+      "stepPercent3Title": "Adım 3: Yerine koyun ve sonucu belirtin",
+      "stepPercent3Substitution": "Eğim = {percent} / 100",
+      "stepPercent3Detail": "{percent} / 100 = {slope}, yani ondalık eğim {slope}.",
+      "stepPercent3Result": "Eğim = {slope}"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-slope-percentage",
+      "h2": "Eğim Yüzdesi Nedir?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/slope-percentage-calculator-diagram.svg",
+          "alt": "Eğim Yüzdesi Hesaplayıcı diyagramı: %25 — yükselme 5, mesafe 20",
+          "caption": "Eğim Yüzdesi Hesaplayıcı — %25 — yükselme 5, mesafe 20",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Eğim yüzdesi, bir doğrunun eğimini yüzde olarak ifade eder. Eğimin — yükselme bölü mesafe — 100 ile çarpımıdır. %25 eğim yüzdesi, doğrunun yatay olarak ilerlediği her 100 birim için 25 birim yükseldiği anlamına gelir."
+        },
+        {
+          "type": "p",
+          "text": "Eğim yüzdeleri dikliği tanımlamanın özlü bir yoludur: %0 düzdür, %100 tam ilerlediği kadar yükselir ve %100'ün üzerindeki değerler ilerlediğinden daha fazla yükselir. Negatif eğim yüzdesi, soldan sağa alçalan bir doğruyu tanımlar. Eğim yüzdesi derece cinsinden açı değildir — ikisi dikliği farklı ölçeklerde ölçer."
+        }
+      ]
+    },
+    {
+      "id": "slope-percentage-formula",
+      "h2": "Eğim Yüzdesi Formülü",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{Eğim \\%} = \\frac{\\text{Yükselme}}{\\text{Mesafe}} \\times 100"
+        },
+        {
+          "type": "p",
+          "text": "Ondalık eğim <em>m</em> için formül daha basittir:"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Eğim \\%} = m \\times 100"
+        },
+        {
+          "type": "p",
+          "text": "Yüzde den ondalık eğime geri dönmek için:"
+        },
+        {
+          "type": "formula",
+          "tex": "m = \\frac{\\text{Eğim \\%}}{100}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Sembol",
+            "Anlamı"
+          ],
+          "rows": [
+            [
+              "<em>Eğim %</em>",
+              "Eğim yüzdesi"
+            ],
+            [
+              "<em>Yükselme</em>",
+              "Dikey değişim"
+            ],
+            [
+              "<em>Mesafe</em>",
+              "Yatay değişim (sıfır olamaz)"
+            ],
+            [
+              "<em>m</em>",
+              "Ondalık eğim (yükselme / mesafe)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Yükselme ve mesafe aynı uzunluk birimini kullanmalıdır, çünkü yüzde bir orandır — birimler sadeleşir. Mesafe sıfır olamaz: dikey bir doğrunun sonlu eğim yüzdesi yoktur."
+        }
+      ]
+    },
+    {
+      "id": "how-to-calculate",
+      "h2": "Eğim Yüzdesi Hesaplayıcı Nasıl Kullanılır",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Yükselme ve Mesafeden"
+        },
+        {
+          "type": "p",
+          "text": "Yükselme &amp; Mesafe modunu seçin, yükselme ve mesafeyi girin, ardından Yüzdeyi Hesapla'ya basın. Hesaplayıcı yükselmeyi mesafeye böler ve 100 ile çarpar."
+        },
+        {
+          "type": "h3",
+          "text": "Ondalık Eğimden"
+        },
+        {
+          "type": "p",
+          "text": "Ondalık Eğim modunu seçin ve eğimi girin, örneğin 0.5 veya −0.4. Hesaplayıcı bunu 100 ile çarpar."
+        },
+        {
+          "type": "h3",
+          "text": "Kesirli Eğimden"
+        },
+        {
+          "type": "p",
+          "text": "Kesirli Eğim modunu seçin ve pay ile paydayı girin, örneğin 2'de 3. Hesaplayıcı kesri eğime dönüştürür ve 100 ile çarpar."
+        },
+        {
+          "type": "h3",
+          "text": "Yüzde den Ondalığa"
+        },
+        {
+          "type": "p",
+          "text": "Yüzdeyi Ondalığa modunu seçin ve yüzdeyi sayı olarak girin, örneğin %25 için 25. Hesaplayıcı ondalık eğimi vermek için 100'e böler."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Eğim Yüzdesi Hesaplayıcı Örnekleri",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Aşağıdaki her örnek tam hesaplamayı gösterir. Yukarıdaki hesaplayıcıya yüklemek için “Örnek Dene”yi seçin."
+        },
+        {
+          "type": "example",
+          "title": "Örnek 1 — Yükselme 5, mesafe 20",
+          "given": "Verilen: yükselme = 5 ve mesafe = 20.",
+          "steps": [
+            "Formüle koyun: Eğim % = (5 / 20) × 100.",
+            "Bölün: 5 / 20 = 1/4 = 0.25.",
+            "100 ile çarpın: 0.25 × 100 = 25."
+          ],
+          "answer": "Cevap: %25. Ondalık eğim 0.25'tir.",
+          "mode": "rise-run",
+          "values": {
+            "rise": "5",
+            "run": "20"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Örnek 2 — Negatif eğim",
+          "given": "Verilen: eğim = −0.4.",
+          "steps": [
+            "Formüle koyun: Eğim % = −0.4 × 100.",
+            "Çarpın: −0.4 × 100 = −40."
+          ],
+          "answer": "Cevap: −%40. Doğru soldan sağa alçalır.",
+          "mode": "decimal",
+          "values": {
+            "value": "-0.4"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Örnek 3 — %100'den fazla",
+          "given": "Verilen: eğim = 3/2.",
+          "steps": [
+            "Formüle koyun: Eğim % = (3/2) × 100.",
+            "Dönüştürün: 3/2 = 1.5.",
+            "Çarpın: 1.5 × 100 = 150."
+          ],
+          "answer": "Cevap: %150. Yükselme mesafeden büyüktür, bu yüzden yüzde %100'ü aşar.",
+          "mode": "fractional",
+          "values": {
+            "num": "3",
+            "den": "2"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Örnek 4 — Yüzdeyi tekrar ondalığa",
+          "given": "Verilen: eğim yüzdesi = %25.",
+          "steps": [
+            "Formüle koyun: eğim = 25 / 100.",
+            "Bölün: 25 / 100 = 1/4 = 0.25."
+          ],
+          "answer": "Cevap: ondalık eğim 0.25'tir.",
+          "mode": "percent-to-decimal",
+          "values": {
+            "percent": "25"
+          }
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Özel Durumlar ve Sınırlamalar",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Sıfır yükselme.** Sıfırdan farklı mesafeyle 0 yükselme %0 eğim yüzdesi verir — doğru yataydır."
+        },
+        {
+          "type": "p",
+          "text": "**Sıfır mesafe.** 0 mesafe, doğrunun dikey olduğu anlamına gelir. Sıfıra bölme tanımlı değildir, bu yüzden sonlu eğim yüzdesi yoktur; hesaplayıcı sayı göstermek yerine bunu bildirir."
+        },
+        {
+          "type": "p",
+          "text": "**Negatif değerler.** Negatif yükselme veya negatif mesafe negatif eğim yüzdesi verir. İşaret, doğrunun soldan sağa yükselip alçaldığını söyler."
+        },
+        {
+          "type": "p",
+          "text": "**%100'ün üzerindeki yüzdeler.** Eğim yüzdesi, yükselme mesafeden büyük olduğunda %100'ü aşabilir. Bu dik doğrular için normaldir ve hata değildir."
+        },
+        {
+          "type": "p",
+          "text": "**Yüzde açı değildir.** Eğim yüzdesi ve derece cinsinden açı, dikliğin farklı ölçüleridir. Aralarında dönüştürmek doğrudan yüzde-derece değişimi değil, arktanjant gerektirir."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "İlgili Hesaplayıcılar",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Eğim Hesaplayıcı",
+              "href": "/",
+              "description": "iki noktadan, bir denklemden veya yükselme ve mesafeden, tam kesirler ve bir grafikle bir doğrunun eğimini bulun."
+            },
+            {
+              "name": "Eğim Derece Hesaplayıcı",
+              "href": "/slope-to-degrees-calculator/",
+              "description": "bir eğimi derece cinsinden açıya dönüştürün veya bir açıyı eğime dönüştürün."
+            },
+            {
+              "name": "Yükselme/Mesafe Hesaplayıcı",
+              "href": "/rise-over-run-calculator/",
+              "description": "yükselme/mesafeden eğimi, yükselmeyi veya mesafeyi bulun."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Sıkça Sorulan Sorular",
+    "items": [
+      {
+        "question": "Eğim yüzdeye nasıl dönüştürülür?",
+        "answer": "Eğimi 100 ile çarpın. Eğim yükselme bölü mesafedir, bu yüzden eğim yüzdesi (yükselme / mesafe) × 100'dür. Örneğin, 5 yükselme ve 20 mesafe 5 / 20 = 1/4 = 0.25 eğim verir ve 0.25 × 100 = %25'tir."
+      },
+      {
+        "question": "Eğim yüzdesi %100'den fazla olabilir mi?",
+        "answer": "Evet. %100'ün üzerindeki eğim yüzdesi, yükselmenin mesafeden büyük olduğu anlamına gelir. 3 yükselme ve 2 mesafe 3/2 = 1.5 eğim verir; bu %150 eğim yüzdesidir."
+      },
+      {
+        "question": "Eğim yüzdesi negatif olabilir mi?",
+        "answer": "Evet. Negatif eğim negatif eğim yüzdesi verir. −0.4 eğim −%40 eğim yüzdesidir ve soldan sağa alçalan bir doğruyu tanımlar."
+      },
+      {
+        "question": "Yükselme sıfırken eğim yüzdesi nedir?",
+        "answer": "Mesafe sıfır olmadığı sürece %0'dır. 0 yükselme, doğrunun yatay olduğu anlamına gelir ve 0'ın sıfırdan farklı herhangi bir mesafeye bölümü 0'dır, bu yüzden eğim yüzdesi %0'dır."
+      },
+      {
+        "question": "Mesafe sıfır olduğunda ne olur?",
+        "answer": "Sonlu eğim yüzdesi yoktur. Sıfır mesafe, doğrunun dikey olduğu anlamına gelir ve sıfıra bölme tanımlı değildir, bu yüzden eğim — ve dolayısıyla eğim yüzdesi — tanımsızdır."
+      },
+      {
+        "question": "Eğim yüzdesi derece cinsinden açıyla aynı mıdır?",
+        "answer": "Hayır. Eğim yüzdesi ve derece cinsinden açı dikliği farklı şekillerde ölçer. %100 eğim 45° açıdır, ancak %50 eğim yaklaşık 26.57°'dir, %50 değil. Eğimler ile açılar arasında dönüştürmek için <a href=\"/slope-to-degrees-calculator/\">Eğim Derece Hesaplayıcı</a>'yı kullanın."
+      },
+      {
+        "question": "Eğim yüzdesi tekrar ondalığa nasıl dönüştürülür?",
+        "answer": "Yüzdeyi 100'e bölün. %25 eğim yüzdesi 25 / 100 = 0.25 ondalık eğimdir ve %150 eğim yüzdesi 1.5 ondalık eğimdir."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Eğim Yüzdesi Hesaplayıcı Nasıl Kullanılır",
+    "steps": [
+      {
+        "name": "Yükselme ve Mesafeden",
+        "text": "Yükselme & Mesafe modunu seçin, yükselme ve mesafeyi girin, ardından Yüzdeyi Hesapla'ya basın. Hesaplayıcı yükselmeyi mesafeye böler ve 100 ile çarpar."
+      },
+      {
+        "name": "Ondalık Eğimden",
+        "text": "Ondalık Eğim modunu seçin ve eğimi girin, örneğin 0.5 veya −0.4. Hesaplayıcı bunu 100 ile çarpar."
+      },
+      {
+        "name": "Kesirli Eğimden",
+        "text": "Kesirli Eğim modunu seçin ve pay ile paydayı girin, örneğin 2'de 3. Hesaplayıcı kesri eğime dönüştürür ve 100 ile çarpar."
+      },
+      {
+        "name": "Yüzde den Ondalığa",
+        "text": "Yüzdeyi Ondalığa modunu seçin ve yüzdeyi sayı olarak girin, örneğin %25 için 25. Hesaplayıcı ondalık eğimi vermek için 100'e böler."
+      }
+    ]
+  },
+  "tryIt": "Örnek Dene",
+  "breadcrumbs": [
+    {
+      "label": "Ana Sayfa",
+      "href": "/"
+    },
+    {
+      "label": "Eğim Yüzdesi Hesaplayıcı"
+    }
+  ],
+  "authorNote": "<strong>Yazar: James Smith</strong><br />\nBu sayfadaki matematiksel içerik CalculatorSlope\n<a href=\"/editorial-policy/\">yayın standartlarına</a> uyar: formüller\ndoğrulanmıştır, örnekler hesaplayıcının kendisinden çalışılmıştır ve\nözel durumlar açıkça belirtilmiştir."
+}

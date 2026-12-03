@@ -1,0 +1,412 @@
+{
+  "slug": "line-equation-calculator",
+  "title": "Kalkulator równania prostej – wszystkie cztery postacie 2027",
+  "description": "Znajdź równanie prostej na podstawie dwóch punktów albo punktu i nachylenia w 2027 roku. Uzyskaj postać kierunkową, punktowo-kierunkową, ogólną i standardową wraz z krokami.",
+  "h1": "Kalkulator równania prostej",
+  "lead": "**Kalkulator równania prostej** znajduje równanie prostej przechodzącej przez dwa punkty albo przez punkt o znanym nachyleniu. Uzyskaj każdą postać tej samej prostej — kierunkową, punktowo-kierunkową, standardową i ogólną — wraz z krokami i interaktywnym wykresem.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Kalkulator równania prostej",
+      "modeLabel": "Tryb kalkulatora",
+      "modeTwoPoints": "Dwa punkty",
+      "modePointSlope": "Punkt i nachylenie",
+      "dragTip": "Wskazówka: przeciągnij punkty na wykresie albo użyj klawiszy strzałek, gdy punkt jest zaznaczony. Współrzędne poniżej aktualizują się automatycznie.",
+      "pointALabel": "Punkt A",
+      "pointBLabel": "Punkt B",
+      "pointLabel": "Punkt",
+      "slopeLabel": "Nachylenie (m)",
+      "inputHint": "Wpisz liczbę, ułamek dziesiętny lub zwykły.",
+      "pointSlopeHint": "Wpisz jeden punkt na prostej i nachylenie.",
+      "calculateButton": "Oblicz",
+      "resetButton": "Resetuj",
+      "tryExampleButton": "Wypróbuj przykład",
+      "resultsHeading": "Wynik",
+      "resultEmptyInitial": "Wpisz współrzędne dwóch punktów, aby obliczyć równanie prostej.",
+      "resultLabel": "Równanie prostej",
+      "copyButton": "Kopiuj wynik",
+      "graphSummary": "Wykres",
+      "zoomInButton": "Przybliż",
+      "zoomOutButton": "Oddal",
+      "graphResetButton": "Resetuj wykres",
+      "detailsSummary": "Szczegółowe wyniki",
+      "detailSlope": "Nachylenie (m)",
+      "detailSlopeIntercept": "Postać kierunkowa",
+      "detailPointSlope": "Postać punktowo-kierunkowa",
+      "detailStandard": "Postać ogólna",
+      "detailGeneral": "Postać ogólna",
+      "detailYIntercept": "Przecięcie z osią y (b)",
+      "detailXIntercept": "Przecięcie z osią x",
+      "detailClassification": "Klasyfikacja",
+      "stepsHeading": "Rozwiązanie krok po kroku",
+      "stepsEmpty": "Kroki obliczeń pojawią się tutaj po obliczeniu równania prostej.",
+      "graphTitle": "Wykres prostej",
+      "graphDescription": "Interaktywny wykres przedstawiający prostą. Przeciągnij punkt, aby go zmienić, albo użyj klawiszy strzałek, gdy punkt jest zaznaczony.",
+      "graphAriaLabel": "Interaktywny wykres współrzędnych",
+      "graphEmptyText": "Wpisz wartości, aby narysować prostą."
+    },
+    "templates": {
+      "errorDistinctPoints": "Wpisz dwa różne punkty, aby wyznaczyć jednoznaczną prostą.",
+      "errorEmpty": "Sprawdź dane powyżej — równania prostej nie można jeszcze obliczyć.",
+      "graphDescEmpty": "Nie pokazano jeszcze wykresu. Wpisz prawidłowe wartości, aby narysować prostą.",
+      "graphDescVertical": "Wykres prostej pionowej {equation} przechodzącej przez {pointA} i {pointB}. Nachylenie jest nieokreślone.",
+      "graphDescLine": "Wykres prostej przechodzącej przez {pointA} i {pointB}. Jej równanie to {equation}.",
+      "noteVertical": "Prosta pionowa — nachylenie jest nieokreślone, więc nie ma postaci kierunkowej ani punktowo-kierunkowej.",
+      "noteHorizontal": "Prosta pozioma — nachylenie wynosi 0.",
+      "noteNegative": "Nachylenie ujemne — prosta opada od lewej do prawej.",
+      "notePositive": "Nachylenie dodatnie — prosta wznosi się od lewej do prawej.",
+      "classificationVertical": "Prosta pionowa",
+      "classificationZero": "Nachylenie zerowe",
+      "classificationNegative": "Nachylenie ujemne",
+      "classificationPositive": "Nachylenie dodatnie",
+      "statusVertical": "Prosta pionowa {equation}. Nachylenie jest nieokreślone.",
+      "statusResult": "Równanie prostej to {equation}.",
+      "statusReset": "Kalkulator zresetowany. Wpisz wartości, aby obliczyć równanie prostej.",
+      "copyTitle": "Kalkulator równania prostej — CalculatorSlope",
+      "copyPoints": "Punkty: A {pointA}, B {pointB}",
+      "copySlope": "Nachylenie: {slope}",
+      "copySlopeUndefined": "Nachylenie: nieokreślone",
+      "copySlopeIntercept": "Postać kierunkowa: {form}",
+      "copySlopeInterceptEmpty": "Postać kierunkowa: —",
+      "copyPointSlope": "Postać punktowo-kierunkowa: {form}",
+      "copyPointSlopeEmpty": "Postać punktowo-kierunkowa: —",
+      "copyStandard": "Postać standardowa: {equation}",
+      "copyGeneral": "Postać ogólna: {equation}",
+      "copyYIntercept": "Przecięcie z osią y: {value}",
+      "copyYInterceptEmpty": "Przecięcie z osią y: —",
+      "copyXIntercept": "Przecięcie z osią x: {value}",
+      "copyXInterceptEmpty": "Przecięcie z osią x: —",
+      "copySuccess": "Skopiowano do schowka.",
+      "copyFailed": "Kopiowanie nie powiodło się — zaznacz wyniki ręcznie.",
+      "detailSlopeUndefined": "Nieokreślone",
+      "detailSlopeApprox": "{slope} (≈ {decimal})",
+      "detailXInterceptEvery": "Każdy punkt na prostej",
+      "graphRunLabel": "Bieg: {run}",
+      "graphRiseLabel": "Wzrost: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphUndefinedSlope": "Nachylenie nieokreślone",
+      "graphYIntPrefix": "y-int",
+      "graphXIntPrefix": "x-int",
+      "graphPointAriaDraggable": "Punkt {name} w ({x}, {y}). Użyj klawiszy strzałek, aby go przesunąć.",
+      "graphPointAriaStatic": "Punkt {name} w ({x}, {y})",
+      "stepTitleFindB": "Krok {n}: Znajdź przecięcie z osią y",
+      "stepFindBFormula": "b = y₁ − mx₁",
+      "stepFindBSubstitution": "b = {y1} − {m} × {x1} = {y1} − {mx1} = {b}",
+      "stepFindBDetail": "Podstaw pierwszy punkt do y = mx + b i rozwiąż względem b.",
+      "stepFindBResult": "b = {b}",
+      "stepTitleGeneralForm": "Krok {n}: Zapisz postać standardową i ogólną",
+      "stepGeneralFormFormula": "(y₁ − y₂)x + (x₂ − x₁)y = x₂y₁ − x₁y₂",
+      "stepGeneralFormSubstitution": "({y1} − {y2})x + ({x2} − {x1})y = {x2} × {y1} − {x1} × {y2}",
+      "stepGeneralFormSubstitutionRaw": "({y1} − {y2})x + ({x2} − {x1})y = {x2} × {y1} − {x1} × {y2} — czyli {raw}",
+      "stepGeneralFormDetail": "Postać ogólna wynika bezpośrednio z dwóch punktów. Uproszczenie daje postać standardową Ax + By = C.",
+      "stepTitleStateResult": "Krok {n}: Podaj wynik",
+      "stepStateResultDetail": "Wszystkie te postacie opisują tę samą prostą: kierunkowa {slopeIntercept}, punktowo-kierunkowa {pointSlope} i standardowa {standard}.",
+      "stepTitleIdentifyPS": "Krok {n}: Określ punkt i nachylenie",
+      "stepIdentifyPSDetail": "Prosta przechodzi przez {point}, więc x₁ = {x1} i y₁ = {y1}. Nachylenie wynosi m = {m}.",
+      "stepIdentifyPSResult": "Punkt {point}, m = {m}",
+      "stepTitleWriteSI": "Krok {n}: Zapisz postać kierunkową",
+      "stepWriteSIFormula": "y = mx + b",
+      "stepWriteSIDetail": "Zastąp m przez {m}, a b przez {b}.",
+      "stepTitleWritePS": "Krok {n}: Zapisz postać punktowo-kierunkową",
+      "stepWritePSFormula": "y − y₁ = m(x − x₁)",
+      "stepWritePSDetailTwoPoints": "Użyj punktu A {point} jako punktu kotwicznego.",
+      "stepWritePSDetailPoint": "Użyj {point} jako punktu kotwicznego.",
+      "stepTitleWriteEquation": "Krok {n}: Zapisz równanie prostej",
+      "stepIdenticalDetail": "Dwa identyczne punkty nie wyznaczają jednoznacznej prostej, więc nie ma równania do zapisania.",
+      "stepIdenticalResult": "Brak jednoznacznej prostej",
+      "stepVerticalStateDetail": "Prosta pionowa nie ma nachylenia, więc nie ma postaci kierunkowej ani punktowo-kierunkowej. Jej równanie to {standard}."
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Schemat kalkulatora równania prostej: y = 2x + 1 przechodząca przez (1, 3) i (4, 9)",
+          "caption": "Kalkulator równania prostej — y = 2x + 1 przechodząca przez (1, 3) i (4, 9)",
+          "height": 300,
+          "src": "/images/line-equation-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "Równanie prostej to równanie, którego rozwiązaniami są dokładnie punkty na tej prostej. Punkt leży na prostej, gdy jego współrzędne spełniają równanie, i żaden inny punkt nie leży. Dwa różne punkty wyznaczają dokładnie jedną prostą, więc dwa punkty wystarczą, aby znaleźć jej równanie.",
+          "type": "p"
+        },
+        {
+          "text": "Jedną prostą można zapisać w kilku postaciach. Postać kierunkowa pokazuje nachylenie i przecięcie z osią y. Postać punktowo-kierunkowa pokazuje punkt i nachylenie. Postać standardowa i ogólna używają współczynników całkowitych. Wyglądają inaczej, ale opisują tę samą prostą — każdy punkt spełniający jedną postać spełnia je wszystkie.",
+          "type": "p"
+        }
+      ],
+      "h2": "Czym jest równanie prostej?",
+      "id": "what-is-the-equation-of-a-line"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Wszystko zaczyna się od nachylenia między dwoma punktami:",
+          "type": "p"
+        },
+        {
+          "tex": "m = \\frac{y_2 - y_1}{x_2 - x_1}",
+          "type": "formula"
+        },
+        {
+          "text": "Następnie przecięcie z osią y wynika z pierwszego punktu:",
+          "type": "p"
+        },
+        {
+          "tex": "b = y_1 - mx_1",
+          "type": "formula"
+        },
+        {
+          "text": "Gdy znane są m i b, prostą można zapisać w postaci kierunkowej i punktowo-kierunkowej:",
+          "type": "p"
+        },
+        {
+          "tex": "y = mx + b",
+          "type": "formula"
+        },
+        {
+          "tex": "y - y_1 = m(x - x_1)",
+          "type": "formula"
+        },
+        {
+          "text": "Postać standardowa używa współczynników całkowitych, Ax + By = C:",
+          "type": "p"
+        },
+        {
+          "tex": "Ax + By = C",
+          "type": "formula"
+        },
+        {
+          "text": "Postać ogólna jest budowana bezpośrednio z dwóch punktów i działa również dla prostych pionowych, ponieważ nigdy nie dzieli przez zmianę poziomą:",
+          "type": "p"
+        },
+        {
+          "tex": "(y_1 - y_2)x + (x_2 - x_1)y = x_2y_1 - x_1y_2",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Symbol",
+            "Znaczenie"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Nachylenie prostej"
+            ],
+            [
+              "<em>b</em>",
+              "Przecięcie z osią y"
+            ],
+            [
+              "<em>x&#8321;, y&#8321;</em>",
+              "Współrzędne pierwszego punktu"
+            ],
+            [
+              "<em>x&#8322;, y&#8322;</em>",
+              "Współrzędne drugiego punktu"
+            ],
+            [
+              "<em>A, B, C</em>",
+              "Współczynniki całkowite postaci standardowej"
+            ]
+          ],
+          "type": "table"
+        }
+      ],
+      "h2": "Wzory na równanie prostej",
+      "id": "equation-of-a-line-formulas"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Na podstawie dwóch punktów",
+          "type": "h3"
+        },
+        {
+          "text": "Wybierz tryb Dwa punkty i wpisz oba punkty. Kalkulator znajduje nachylenie, następnie przecięcie z osią y, a potem zapisuje prostą w postaci kierunkowej, punktowo-kierunkowej, standardowej i ogólnej. Przeciągnij dowolny punkt na wykresie, aby zmienić prostą i zobaczyć, jak wszystkie cztery postacie aktualizują się razem.",
+          "type": "p"
+        },
+        {
+          "text": "Na podstawie punktu i nachylenia",
+          "type": "h3"
+        },
+        {
+          "text": "Wybierz tryb Punkt i nachylenie i wpisz jeden punkt oraz nachylenie. Kalkulator znajduje przecięcie z osią y ze wzoru b = y₁ − mx₁ i zapisuje te same cztery postacie.",
+          "type": "p"
+        }
+      ],
+      "h2": "Jak korzystać z kalkulatora równania prostej",
+      "id": "how-to-use"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Każdy przykład poniżej pokazuje pełne obliczenie. Wybierz „Wypróbuj przykład”, aby wczytać go do kalkulatora powyżej.",
+          "type": "p"
+        },
+        {
+          "answer": "Odpowiedź: y = 2x + 1, y − 3 = 2(x − 1) i 2x − y = −1 — wszystko ta sama prosta.",
+          "given": "Dane: (1, 3) i (4, 9).",
+          "mode": "two-points",
+          "steps": [
+            "Znajdź nachylenie: m = (9 − 3) / (4 − 1) = 6 / 3 = 2.",
+            "Znajdź przecięcie z osią y: b = 3 − 2 × 1 = 1.",
+            "Postać kierunkowa: y = 2x + 1.",
+            "Postać punktowo-kierunkowa: y − 3 = 2(x − 1).",
+            "Postać standardowa i ogólna: 2x − y = −1."
+          ],
+          "title": "Przykład 1 — Dwa punkty, wszystkie cztery postacie",
+          "type": "example",
+          "values": {
+            "x1": "1",
+            "x2": "4",
+            "y1": "3",
+            "y2": "9"
+          }
+        },
+        {
+          "answer": "Odpowiedź: x = 4. Nachylenie jest nieokreślone.",
+          "given": "Dane: (4, 1) i (4, 7).",
+          "mode": "two-points",
+          "steps": [
+            "Współrzędne x są równe, więc bieg wynosi 0, a nachylenie jest nieokreślone.",
+            "Prosta jest pionowa, więc nie ma postaci kierunkowej ani punktowo-kierunkowej.",
+            "Postać ogólna daje x = 4."
+          ],
+          "title": "Przykład 2 — Prosta pionowa",
+          "type": "example",
+          "values": {
+            "x1": "4",
+            "x2": "4",
+            "y1": "1",
+            "y2": "7"
+          }
+        },
+        {
+          "answer": "Odpowiedź: y = 5. Nachylenie wynosi 0, a prosta jest pozioma.",
+          "given": "Dane: (0, 5) i (3, 5).",
+          "mode": "two-points",
+          "steps": [
+            "Znajdź nachylenie: m = (5 − 5) / (3 − 0) = 0 / 3 = 0.",
+            "Znajdź przecięcie z osią y: b = 5 − 0 × 0 = 5.",
+            "Postać kierunkowa to y = 0x + 5, co upraszcza się do y = 5."
+          ],
+          "title": "Przykład 3 — Prosta pozioma",
+          "type": "example",
+          "values": {
+            "x1": "0",
+            "x2": "3",
+            "y1": "5",
+            "y2": "5"
+          }
+        }
+      ],
+      "h2": "Przykłady kalkulatora równania prostej",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Proste pionowe.** Gdy oba punkty mają tę samą współrzędną x, nachylenie jest nieokreślone, a prosta to x = a. Nie ma postaci kierunkowej ani punktowo-kierunkowej, ale postać standardowa i ogólna nadal działają.",
+          "type": "p"
+        },
+        {
+          "text": "**Proste poziome.** Gdy oba punkty mają tę samą współrzędną y, nachylenie wynosi 0, a prosta to y = b. Nie ma jednego przecięcia z osią x, chyba że b = 0 — wtedy prosta jest samą osią x.",
+          "type": "p"
+        },
+        {
+          "text": "**Identyczne punkty.** Dwa identyczne punkty nie wyznaczają jednoznacznej prostej, więc nie ma równania do znalezienia.",
+          "type": "p"
+        }
+      ],
+      "h2": "Przypadki szczególne i ograniczenia",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "znajdź nachylenie prostej na podstawie dwóch punktów, równania albo wzrostu i biegu.",
+              "href": "/",
+              "name": "Kalkulator nachylenia"
+            },
+            {
+              "description": "zapisz prostą przechodzącą przez znany punkt o znanym nachyleniu.",
+              "href": "/point-slope-form-calculator/",
+              "name": "Kalkulator postaci punktowo-kierunkowej prostej"
+            },
+            {
+              "description": "zapisz prostą jako y = mx + b.",
+              "href": "/slope-intercept-form-calculator/",
+              "name": "Kalkulator postaci kierunkowej prostej"
+            },
+            {
+              "description": "znajdź prostą równoległą lub prostopadłą do danej prostej przechodzącą przez punkt.",
+              "href": "/parallel-perpendicular-line-calculator/",
+              "name": "Kalkulator prostych równoległych i prostopadłych"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Powiązane kalkulatory",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Często zadawane pytania",
+    "items": [
+      {
+        "answer": "Najpierw znajdź nachylenie ze wzoru m = (y₂ − y₁) / (x₂ − x₁). Następnie znajdź przecięcie z osią y ze wzoru b = y₁ − mx₁. Równanie to y = mx + b. Na przykład punkty (1, 3) i (4, 9) dają m = 2 i b = 1, więc równanie to y = 2x + 1.",
+        "question": "Jak znaleźć równanie prostej na podstawie dwóch punktów?"
+      },
+      {
+        "answer": "Tę samą prostą można zapisać w postaci kierunkowej (y = mx + b), punktowo-kierunkowej (y − y₁ = m(x − x₁)), standardowej (Ax + By = C) i ogólnej ((y₁ − y₂)x + (x₂ − x₁)y = x₂y₁ − x₁y₂). Każda postać pokazuje tę samą prostą z innej strony: postać kierunkowa pokazuje nachylenie i przecięcie, postać punktowo-kierunkowa pokazuje punkt i nachylenie, a postać standardowa i ogólna używają współczynników całkowitych.",
+        "question": "Jakie są różne postacie równania prostej?"
+      },
+      {
+        "answer": "Prosta pionowa ma równanie x = a, gdzie a to współrzędna x wspólna dla każdego punktu na prostej. Na przykład punkty (4, 1) i (4, 7) dają prostą x = 4. Prosta pionowa nie ma nachylenia, więc nie ma postaci kierunkowej ani punktowo-kierunkowej.",
+        "question": "Jak znaleźć równanie prostej pionowej?"
+      },
+      {
+        "answer": "Postać ogólna zbudowana z dwóch punktów (x₁, y₁) i (x₂, y₂) to (y₁ − y₂)x + (x₂ − x₁)y = x₂y₁ − x₁y₂. Działa dla każdej prostej, w tym pionowych, ponieważ nigdy nie dzieli przez zmianę poziomą. Po uproszczeniu zgadza się z postacią standardową Ax + By = C.",
+        "question": "Czym jest postać ogólna prostej?"
+      },
+      {
+        "answer": "Tak. Postacie są przekształceniami siebie nawzajem, a nie różnymi prostymi. Dla punktów (1, 3) i (4, 9) równania y = 2x + 1, y − 3 = 2(x − 1) i 2x − y = −1 opisują tę samą prostą: każdy punkt spełniający jedno spełnia je wszystkie.",
+        "question": "Czy wszystkie postacie opisują tę samą prostą?"
+      },
+      {
+        "answer": "Dwa identyczne punkty nie wyznaczają jednoznacznej prostej — przez jeden punkt przechodzi nieskończenie wiele prostych — więc nie ma równania do znalezienia. Kalkulator zgłasza, że punkty nie wyznaczają jednoznacznej prostej.",
+        "question": "Co się stanie, gdy oba punkty są takie same?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Jak korzystać z kalkulatora równania prostej",
+    "steps": [
+      {
+        "name": "Na podstawie dwóch punktów",
+        "text": "Wybierz tryb Dwa punkty i wpisz oba punkty. Kalkulator znajduje nachylenie, następnie przecięcie z osią y, a potem zapisuje prostą w postaci kierunkowej, punktowo-kierunkowej, standardowej i ogólnej. Przeciągnij dowolny punkt na wykresie, aby zmienić prostą i zobaczyć, jak wszystkie cztery postacie aktualizują się razem."
+      },
+      {
+        "name": "Na podstawie punktu i nachylenia",
+        "text": "Wybierz tryb Punkt i nachylenie i wpisz jeden punkt oraz nachylenie. Kalkulator znajduje przecięcie z osią y ze wzoru b = y₁ − mx₁ i zapisuje te same cztery postacie."
+      }
+    ]
+  },
+  "tryIt": "Wypróbuj przykład",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Strona główna"
+    },
+    {
+      "label": "Kalkulator równania prostej"
+    }
+  ],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nTreść matematyczna na tej stronie jest zgodna ze standardami redakcyjnymi CalculatorSlope:\nwzory są zweryfikowane, przykłady są opracowane na podstawie samego kalkulatora, a\nprzypadki szczególne są podane wprost.\nZobacz <a href=\"/editorial-policy/\">Politykę redakcyjną</a>, aby dowiedzieć się, jak\nwzory i przykłady są sprawdzane."
+}

@@ -1,0 +1,665 @@
+{
+  "slug": "slope-conversion-calculator",
+  "title": "Slope Conversion Calculator – Degrees & Percent 2027",
+  "description": "Convert slope between degrees, percent grade, ratio (1:N and H:V), decimal slope, and inches per foot in 2027. Enter any one value to get all the others.",
+  "h1": "Slope Conversion Calculator",
+  "lead": "The **Slope Conversion Calculator** converts a slope between degrees, percent grade, ratio, decimal slope, and inches per foot. Enter any one value and the calculator gives you all the others, with the steps shown.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Slope conversion calculator",
+      "modeDegrees": "Degrees",
+      "modePercent": "Percent",
+      "modeRatio": "Ratio",
+      "modeDecimal": "Decimal Slope",
+      "modeInPerFoot": "Inches per Foot",
+      "degreesLabel": "Slope in degrees (°)",
+      "angleHint": "Enter the signed angle in degrees, between −90° and 90°.",
+      "percentLabel": "Percent grade (%)",
+      "percentExampleHint": "Enter the percent grade, for example 8.33 for an 8.33% slope.",
+      "ratioNLabel": "Run per 1 rise (N)",
+      "ratioNHint": "Enter N in a 1:N ratio — for example 12 for a 1:12 slope.",
+      "decimalLabel": "Decimal slope (m)",
+      "decimalHint": "Enter the decimal slope, rise divided by run.",
+      "inPerFootLabel": "Inches per foot (in/ft)",
+      "inPerFootHint": "Enter the rise in inches for every foot of run.",
+      "calculateButton": "Convert Slope",
+      "modeLabel": "Calculator mode",
+      "resetButton": "Reset",
+      "tryExampleButton": "Try an Example",
+      "resultsHeading": "Result",
+      "copyButton": "Copy Result",
+      "graphSummary": "Graph",
+      "zoomInButton": "Zoom in",
+      "zoomOutButton": "Zoom out",
+      "graphResetButton": "Reset graph",
+      "detailsSummary": "Detailed results",
+      "stepsHeading": "Step-by-step solution",
+      "copyTitle": "Slope Conversion Calculator — CalculatorSlope",
+      "resultEmptyInitial": "Enter a value in any format to convert the slope.",
+      "stepsEmpty": "Calculation steps will appear here after you calculate the result.",
+      "graphTitle": "Slope graph",
+      "graphDescription": "Interactive graph showing the line through the two points. Drag a point to change it, or use the arrow keys when a point is focused.",
+      "graphAriaLabel": "Interactive coordinate graph",
+      "graphUndefinedSlopeLabel": "Undefined slope",
+      "graphEmptyText": "Enter two points to draw the line."
+    },
+    "templates": {
+      "inFt": "{p0} in/ft",
+      "uphill": "uphill",
+      "downhill": "downhill",
+      "level": "level",
+      "noLine": "no line",
+      "identifyTheRiseAndThe": "Identify the rise and the run",
+      "riseRun": "Rise = {p0}, run = {p1} ({p2}).",
+      "noUniqueLine": "No unique line",
+      "riseAndRunAreBoth": "Rise and run are both zero, so the two points are the same and no single slope exists.",
+      "divideRiseByRun": "Divide rise by run",
+      "mRiseRun": "m = rise / run",
+      "m0": "m = {p0} / 0",
+      "divisionByZeroIsNot": "Division by zero is not defined, so the slope is undefined. The line is vertical.",
+      "slopeUndefined": "Slope: undefined",
+      "divideRiseByRunTo": "Divide rise by run to get the slope",
+      "m": "m = {p0} / {p1} = {p2}",
+      "asADecimalM": "As a decimal, m ≈ {p0}.",
+      "asADecimalM2": "As a decimal, m = {p0}.",
+      "slopeM": "Slope m = {p0}",
+      "convertTheSlopeToA": "Convert the slope to a percent grade",
+      "gradeM100": "grade % = m × 100",
+      "grade100": "grade % = {p0} × 100 = {p1}",
+      "grade": "Grade: {p0}",
+      "convertTheSlopeToAn": "Convert the slope to an angle",
+      "θArctanM": "θ = arctan(m)",
+      "θArctan": "θ = arctan({p0}) = {p1}",
+      "theSignedAngleIsThe": "The signed angle is {p0}; the line inclination is {p1}.",
+      "angleSigned": "Angle: {p0} (signed)",
+      "slopeM2": "Slope (m)",
+      "decimalSlope": "Decimal slope",
+      "percentGrade": "Percent grade",
+      "signedAngle": "Signed angle",
+      "lineInclination": "Line inclination",
+      "ratio1N": "Ratio (1:N)",
+      "ratioHV": "Ratio (H:V)",
+      "inchesPerFoot": "Inches per foot",
+      "millimetresPerMetre": "Millimetres per metre",
+      "mmM": "{p0} mm/m",
+      "undefined": "Undefined",
+      "noLineIsDrawnRise": "No line is drawn: rise and run are both zero, so no unique line exists.",
+      "graphOfTheVerticalRise": "Graph of the vertical {p0}: rise {p1} with zero run. The slope is undefined.",
+      "graphOfTheAsA": "Graph of the {p0} as a right triangle with rise {p1} ",
+      "andRunTheSlopeIs": "and run {p0}. The slope is {p1} ",
+      "gradeSignedAngle": "({p0} grade, {p1} signed angle).",
+      "riseAndRunAreBoth2": "Rise and run are both zero, so there is no slope to calculate.",
+      "undefinedSlopeTheLineIs": "Undefined slope — the line is vertical. The slope is undefined because the horizontal change is zero.",
+      "zeroSlopeTheSurfaceIs": "Zero slope — the surface is level.",
+      "gradeSignedAngleInclination": "{p0} grade, {p1} ({p2} signed angle, {p3} inclination).",
+      "calculatorslope": "{p0} — CalculatorSlope",
+      "riseRun2": "Rise: {p0}, Run: {p1}",
+      "slope": "Slope: {p0} ({p1})",
+      "slope2": "Slope: {p0}",
+      "signedAngle2": "Signed angle: {p0}",
+      "ratio": "Ratio: {p0}",
+      "slopeRatio": "Slope ratio",
+      "slopeLength": "Slope length",
+      "riseOverRun": "rise over run",
+      "1Level": "1:∞ (level)",
+      "theSurfaceIsLevelThere": "The surface is level: there is no rise for any run, so the ratio has no finite N.",
+      "1UnitOfRiseFor": "1 unit of rise for every {p0} units of run ({p1} grade, {p2}).",
+      "percentGradeConvertedToA": "percent grade converted to a slope",
+      "convertThePercentGradeTo": "Convert the percent grade to a decimal slope",
+      "mPercent100": "m = percent / 100",
+      "m100": "m = {p0} / 100 = {p1}",
+      "decimalSlopeM": "Decimal slope m = {p0}",
+      "expressTheSlopeAsA": "Express the slope as a ratio",
+      "a0GradeIsLevel": "A 0% grade is level: there is no rise for any run, so the ratio has no finite N.",
+      "ratio1Level": "Ratio: 1:∞ (level)",
+      "1NWhereN1": "1:N, where N = 1 / m",
+      "n1": "N = 1 / {p0} = {p1}",
+      "ratioLevelNoRise": "Ratio: level (no rise)",
+      "gradeRatio": "{p0} grade = {p1} ratio ({p2}).",
+      "a0GradeIsLevel2": "A 0% grade is level, so there is no rise for any run.",
+      "a90AngleIsA": "A 90° angle is a vertical line, so it has no finite ratio. Enter an angle below 90°.",
+      "thatAngleHasNoDefined": "That angle has no defined slope. Enter an angle between −90° and 90°.",
+      "angleConvertedToASlope": "angle converted to a slope",
+      "convertTheAngleToA": "Convert the angle to a decimal slope",
+      "mTanΘ": "m = tan(θ)",
+      "mTan": "m = tan({p0}°) = {p1}",
+      "a0AngleIsLevel": "A 0° angle is level: there is no rise for any run, so the ratio has no finite N.",
+      "ratioGrade": "{p0} = {p1} ratio ({p2} grade).",
+      "a0AngleIsLevel2": "A 0° angle is level, so there is no rise for any run.",
+      "degrees": "Degrees",
+      "decimalSlopeM2": "Decimal slope (m)",
+      "risePer100Ft": "Rise per 100 ft",
+      "ft": "{p0} ft",
+      "signedAngleInclinationDecimalSlope": "{p0} signed angle ({p1} inclination), decimal slope {p2}{p3}.",
+      "ratio2": ", ratio {p0}",
+      "graphOfTheConvertedSlope": "Graph of the converted slope as a right triangle with rise {p0} ",
+      "overARunOf1": "over a run of 1. The slope is {p0} ",
+      "grade2": "({p0} grade, {p1}).",
+      "slopeConversionCalculatorSlope": "Slope conversion — CalculatorSlope",
+      "source": "Source: {p0}",
+      "degrees2": "Degrees: {p0}",
+      "percentGrade2": "Percent grade: {p0}",
+      "decimalSlope2": "Decimal slope: {p0}",
+      "inchesPerFoot2": "Inches per foot: {p0}",
+      "aZeroSlopeIsLevel": "A zero slope is level: there is no rise for any run, so the ratio has no finite N.",
+      "levelNoRise": "level (no rise)",
+      "a90AngleIsA2": "A 90° angle is a vertical line, so it has no finite slope to convert. Enter an angle below 90°.",
+      "convertDegreesToADecimal": "Convert degrees to a decimal slope",
+      "convertTheDecimalSlopeTo": "Convert the decimal slope to a percent grade",
+      "convertTheDecimalSlopeTo2": "Convert the decimal slope to an angle",
+      "angle": "Angle: {p0}",
+      "aRatioOf10": "A ratio of 1:0 would mean a vertical rise with no run. Enter a nonzero run.",
+      "convertTheRatioToA": "Convert the ratio to a decimal slope",
+      "m1N": "m = 1 / N",
+      "m1": "m = 1 / {p0} = {p1}",
+      "m2": "m = {p0}",
+      "convertInchesPerFootTo": "Convert inches per foot to a decimal slope",
+      "mInFt12": "m = (in/ft) / 12",
+      "m12": "m = {p0} / 12 = {p1}",
+      "grade3": "Grade",
+      "slopeGrade": "Slope grade",
+      "elevationChangeOverHorizontalDistance": "elevation change over horizontal distance",
+      "gradeSignedAngleInclinationFt": "{p0} grade = {p1} signed angle ({p2} inclination){p3}, {p4} ft of rise per 100 ft of run.",
+      "readTheRisePer100": "Read the rise per 100 units of run",
+      "risePer100Percent": "rise per 100 = percent",
+      "meansUnitsOfRisePer": "{p0} means {p1} units of rise per 100 units of run.",
+      "risePer100FtFt": "Rise per 100 ft: {p0} ft",
+      "heightAndDistanceSlope": "Height and distance slope",
+      "heightChangeOverHorizontalDistance": "height change over horizontal distance",
+      "findTheTrueSlopeLength": "Find the true slope length (hypotenuse)",
+      "lRise²Run²": "L = √(rise² + run²)",
+      "l²²": "L = √({p0}² + {p1}²) = √{p2} = {p3}",
+      "slopeLength2": "Slope length: {p0}",
+      "theHorizontalDistanceCannotBe": "The horizontal distance cannot be zero. Enter a nonzero distance.",
+      "multiplyTheSlopeByThe": "Multiply the slope by the horizontal distance",
+      "heightMDistance": "height = m × distance",
+      "height": "height = {p0} × {p1} = {p2}",
+      "heightChange": "Height change: {p0}",
+      "roofPitch": "Roof pitch",
+      "angle2": "Angle",
+      "rafterFactor": "Rafter factor",
+      "pitchGradeDecimalSlopeRafter": "{p0} pitch = {p1} grade, decimal slope {p2}, rafter factor {p3}.",
+      "convertThePitchToA": "Convert the pitch to a decimal slope",
+      "mX12": "m = X / 12",
+      "findTheRafterFactor": "Find the rafter factor",
+      "rafterFactor1M²": "rafter factor = √(1 + m²)",
+      "rafterFactor1²": "rafter factor = √(1 + {p0}²) = {p1}",
+      "multiplyTheHorizontalRunBy": "Multiply the horizontal run by the rafter factor to get the rafter length along the slope.",
+      "rafterFactor2": "Rafter factor: {p0}",
+      "graphOfTheRoofSlope": "Graph of the roof slope as a right triangle with rise {p0} ",
+      "overA12InchRun": "over a 12-inch run ({p0} pitch, {p1}).",
+      "roofPitchCalculatorSlope": "Roof pitch — CalculatorSlope",
+      "pitch": "Pitch: {p0}",
+      "theHorizontalRunCannotBe": "The horizontal run cannot be zero. Enter a nonzero run in feet.",
+      "rafterLength": "Rafter length",
+      "forAPitchOverA": "For a {p0} pitch over a {p1} ft horizontal run: total rise {p2} ft, angle {p3}.",
+      "horizontalRun": "Horizontal run",
+      "totalRise": "Total rise",
+      "multiplyTheRunByThe": "Multiply the run by the rafter factor",
+      "rafterLengthRunRafterFactor": "rafter length = run × rafter factor",
+      "rafterLengthFt": "rafter length = {p0} × {p1} = {p2} ft",
+      "rafterLengthFt2": "Rafter length: {p0} ft",
+      "findTheTotalRise": "Find the total rise",
+      "totalRiseRunM": "total rise = run × m",
+      "totalRiseFt": "total rise = {p0} × {p1} = {p2} ft",
+      "totalRiseFt2": "Total rise: {p0} ft",
+      "rampSlope": "Ramp slope",
+      "rampLength": "Ramp length",
+      "findTheRampLengthHypotenuse": "Find the ramp length (hypotenuse)",
+      "l²²2": "L = √({p0}² + {p1}²) = {p2}",
+      "rampLength2": "Ramp length: {p0}",
+      "enterAPositiveTotalRise": "Enter a positive total rise in inches.",
+      "minimumHorizontalRun": "Minimum horizontal run",
+      "atTheADAMaximumSlope": "At the ADA maximum slope of 1:12 (8.33%, 4.76°), a {p0} in rise needs at least {p1} in ({p2} ft) of horizontal run.",
+      "in": "{p0} in",
+      "maximumSlope": "Maximum slope",
+      "inFt2": "{p0} in ({p1} ft)",
+      "rampSurfaceLength": "Ramp surface length",
+      "runsNeeded": "Runs needed",
+      "intermediateLandings": "Intermediate landings",
+      "totalFootprintWithLandings": "Total footprint with landings",
+      "minimumClearWidth": "Minimum clear width",
+      "36In": "36 in",
+      "maximumCrossSlope": "Maximum cross slope",
+      "handrails": "Handrails",
+      "requiredOnBothSidesRise": "Required on both sides (rise over 6 in)",
+      "notRequiredBy4058": "Not required by §405.8 (rise 6 in or less)",
+      "applyTheADAMaximumSlope": "Apply the ADA maximum slope of 1:12",
+      "minimumRunRise12": "minimum run = rise × 12",
+      "minimumRun12In": "minimum run = {p0} × 12 = {p1} in",
+      "minimumRunInFt": "Minimum run: {p0} in ({p1} ft)",
+      "splitTheRiseIntoRuns": "Split the rise into runs of at most 30 in",
+      "runsCeilRise30": "runs = ceil(rise / 30)",
+      "runsCeil30": "runs = ceil({p0} / 30) = {p1}",
+      "ada4056LimitsThe": "ADA §405.6 limits the rise of any single run to 30 inches. Each run after the first needs a level landing.",
+      "runIntermediateLanding": "{p0} run{p1}, {p2} intermediate landing{p3}",
+      "findTheRampSurfaceLength": "Find the ramp surface length",
+      "l²²In": "L = √({p0}² + {p1}²) = {p2} in",
+      "surfaceLengthIn": "Surface length: {p0} in",
+      "addTheLandingsToGet": "Add the landings to get the total footprint",
+      "footprintRunIntermediateTopBottom": "footprint = run + (intermediate + top + bottom landings) × 60 in",
+      "footprint60In": "footprint = {p0} + {p1} × 60 = {p2} in",
+      "landingsAreAtLeast60": "Landings are at least 60 inches long (§405.7): one at the top, one at the bottom, and one between runs.",
+      "totalFootprintInFt": "Total footprint: {p0} in ({p1} ft)",
+      "graphOfTheADARamp": "Graph of the ADA ramp as a right triangle with rise {p0} in ",
+      "overAMinimumRunOf": "over a minimum run of {p0} in (1:12 slope, 8.33%, 4.76°).",
+      "adaRampCalculatorSlope": "ADA ramp — CalculatorSlope",
+      "totalRiseIn": "Total rise: {p0} in",
+      "minimumRunAt112": "Minimum run at 1:12: {p0} in ({p1} ft)",
+      "runsIntermediateLandings": "Runs: {p0}, intermediate landings: {p1}",
+      "totalFootprintWithLandingsIn": "Total footprint with landings: {p0} in",
+      "enterAPositiveAvailableRun": "Enter a positive available run in feet.",
+      "maximumRiseAt112": "Maximum rise at 1:12",
+      "withFtOfRunAvailable": "With {p0} ft of run available, the highest rise that stays at or below the ADA maximum slope of 1:12 is {p1} in ({p2} ft).",
+      "availableRun": "Available run",
+      "ftIn": "{p0} ft ({p1} in)",
+      "maximumRise": "Maximum rise",
+      "landingNeeded": "Landing needed",
+      "yesRiseOver30In": "Yes — rise over 30 in needs an intermediate landing",
+      "noRiseIs30In": "No — rise is 30 in or less",
+      "convertTheAvailableRunTo": "Convert the available run to inches",
+      "ft12In": "{p0} ft × 12 = {p1} in",
+      "theRiseAndTheRun": "The rise and the run must be in the same unit before dividing.",
+      "maximumRiseRun12": "maximum rise = run / 12",
+      "maximumRise12In": "maximum rise = {p0} / 12 = {p1} in",
+      "maximumRiseIn": "Maximum rise: {p0} in",
+      "checkThe30InchLimit": "Check the 30-inch limit per run",
+      "oneRunAllowsAtMost": "one run allows at most 30 in of rise (§405.6)",
+      "inIsOver30In": "{p0} in is over 30 in, so the ramp needs at least one intermediate landing.",
+      "inIsWithinThe30": "{p0} in is within the 30 in limit, so a single run is enough.",
+      "graphOfTheSteepestADA": "Graph of the steepest ADA ramp that fits the available run: rise {p0} in ",
+      "overInOfRun1": "over {p0} in of run (1:12 slope, 8.33%).",
+      "availableRunFt": "Available run: {p0} ft",
+      "maximumRiseAt1122": "Maximum rise at 1:12: {p0} in",
+      "enterAPositiveRiseIn": "Enter a positive rise in inches.",
+      "enterAPositiveRunIn": "Enter a positive run in inches.",
+      "complianceCheck": "Compliance check",
+      "compliant": "Compliant",
+      "notCompliant": "Not compliant",
+      "thisRampSSlopeIs": "This ramp's slope is {p0} ({p1}), which is at or below the ADA maximum of 1:12 (8.33%).",
+      "thisRampSSlopeIs2": "This ramp's slope is {p0} ({p1}), steeper than the ADA maximum of 1:12 (8.33%). The run is {p2} in short.",
+      "rise": "Rise",
+      "run": "Run",
+      "actualSlope": "Actual slope",
+      "actualAngle": "Actual angle",
+      "adaMaximumSlope": "ADA maximum slope",
+      "minimumRunRequired": "Minimum run required",
+      "verdict": "Verdict",
+      "compliantWith4052Slope": "Compliant with §405.2 (slope only)",
+      "notCompliantRunIsIn": "Not compliant — run is {p0} in short",
+      "maximumRisePerRun": "Maximum rise per run",
+      "30In4056": "30 in (§405.6)",
+      "36In4055": "36 in (§405.5)",
+      "calculateTheActualSlope": "Calculate the actual slope",
+      "m3": "m = {p0} / {p1} = {p2} ({p3})",
+      "actualSlope2": "Actual slope: {p0}",
+      "calculateTheMinimumRunThe": "Calculate the minimum run the ADA allows",
+      "minimumRunIn": "Minimum run: {p0} in",
+      "compareTheActualRunWith": "Compare the actual run with the minimum",
+      "inInSoTheSlope": "{p0} in ≥ {p1} in, so the slope is at or below 1:12.",
+      "inInSoTheSlope2": "{p0} in < {p1} in, so the slope is steeper than 1:12 by {p2} in of run.",
+      "thisCheckCoversTheRunning": "This check covers the running slope only. Width, cross slope, landings, handrails, and edge protection must also meet ADA §405 — check the current ADA Standards.",
+      "verdictCompliantSlopeOnly": "Verdict: compliant (slope only)",
+      "verdictNotCompliant": "Verdict: not compliant",
+      "graphOfTheCheckedRamp": "Graph of the checked ramp as a right triangle with rise {p0} in ",
+      "overARunOfIn": "over a run of {p0} in ({p1} grade).",
+      "adaRampComplianceCheckCalculatorSlope": "ADA ramp compliance check — CalculatorSlope",
+      "riseInRunIn": "Rise: {p0} in, Run: {p1} in",
+      "actualSlope3": "Actual slope: {p0} ({p1})",
+      "verdict2": "Verdict: {p0}",
+      "compliantSlopeOnly": "Compliant (slope only)",
+      "roadGrade": "Road grade",
+      "risePerMile": "Rise per mile",
+      "ftMi": "{p0} ft/mi",
+      "findTheRisePerMile": "Find the rise per mile",
+      "risePerMileGrade5": "rise per mile = grade × 5,280 ft",
+      "risePerMile5280": "rise per mile = {p0} × 5,280 = {p1} ft",
+      "risePerMileFtMi": "Rise per mile: {p0} ft/mi",
+      "graphOfTheRoadGrade": "Graph of the road grade as a right triangle with rise {p0} ",
+      "overARunOf12": "over a run of 1 ({p0} grade, {p1}).",
+      "theDistanceCannotBeZero": "The distance cannot be zero. Enter a nonzero distance in feet.",
+      "drainageGrade": "Drainage grade",
+      "dropOverDistance": "drop over distance",
+      "falling": "falling",
+      "fallPerFoot": "Fall per foot",
+      "fallPer10Ft": "Fall per 10 ft",
+      "graphOfTheDrainageFall": "Graph of the drainage fall as a right triangle with a drop of {p0} in ",
+      "overFtGrade": "over {p0} ft ({p1} grade).",
+      "dropNeeded": "Drop needed",
+      "aGradeOverFtNeeds": "A {p0} grade over {p1} ft needs a drop of {p2} in ({p3} ft).",
+      "multiplyTheSlopeByThe2": "Multiply the slope by the distance in feet",
+      "dropFtMDistanceFt": "drop (ft) = m × distance (ft)",
+      "dropFt": "drop = {p0} × {p1} = {p2} ft",
+      "dropIn": "Drop: {p0} in",
+      "thePipeLengthCannotBe": "The pipe length cannot be zero. Enter a nonzero length in feet.",
+      "pipeSlope": "Pipe slope",
+      "pipeLengthAlongTheSlope": "Pipe length along the slope",
+      "dropOverPipeLength": "drop over pipe length",
+      "graphOfThePipeFall": "Graph of the pipe fall as a right triangle with a drop of {p0} in ",
+      "enterAPositivePipeRun": "Enter a positive pipe run in feet.",
+      "totalDrop": "Total drop",
+      "commonGuidanceForAInch": "Common guidance for a {p0}-inch pipe is {p1} in/ft ({p2} grade). Over {p3} ft that is a total drop of {p4} in. Check the local plumbing code — this is guidance, not a code requirement.",
+      "takeTheCommonGuidanceFor": "Take the common guidance for this pipe size",
+      "inchPipeInFtIs": "{p0}-inch pipe: {p1} in/ft is the commonly used minimum fall.",
+      "thisIsCommonGuidanceNot": "This is common guidance, not a code citation. Plumbing codes vary by jurisdiction — check the local code.",
+      "multiplyTheFallPerFoot": "Multiply the fall per foot by the run",
+      "totalDropInFtRun": "total drop = (in/ft) × run (ft)",
+      "totalDropIn": "total drop = {p0} × {p1} = {p2} in",
+      "totalDropIn2": "Total drop: {p0} in",
+      "convertTheFallToA": "Convert the fall to a percent grade",
+      "gradeInFt12100": "grade % = (in/ft ÷ 12) × 100",
+      "grade12100": "grade % = ({p0} ÷ 12) × 100 = {p1}",
+      "landscapeGrade": "Landscape grade",
+      "feetAndInchesSlope": "Feet and inches slope",
+      "riseOverRunInInches": "rise over run in inches",
+      "riseTotal": "Rise (total)",
+      "in2": "{p0} ({p1} in)",
+      "runTotal": "Run (total)",
+      "metricSlope": "Metric slope",
+      "slopeLengthM": "Slope length (m)",
+      "riseOverRunInMetres": "rise over run in metres",
+      "risePer100M": "Rise per 100 m",
+      "m4": "{p0} m",
+      "fallPer10M": "Fall per 10 m",
+      "mm": "{p0} mm",
+      "graphOfTheMetricSlope": "Graph of the metric slope as a right triangle with rise {p0} m ",
+      "overARunOfM": "over a run of {p0} m ({p1} grade).",
+      "checkTheInputsAboveThe": "Check the inputs above — the result cannot be calculated yet.",
+      "noGraphIsShownYet": "No graph is shown yet. Enter valid values to draw the slope.",
+      "enterValuesToCalculateThe": "Enter values to calculate the result.",
+      "calculatorResetEnterValuesTo": "Calculator reset. Enter values to calculate the result.",
+      "statusResult": "{label}: {value}.",
+      "copiedToClipboard": "Copied to clipboard.",
+      "copyFailedSelectTheResults": "Copy failed — select the results manually.",
+      "graphRunLabel": "Run: {run}",
+      "graphRiseLabel": "Rise: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphPointAriaDraggable": "Point {point} at ({x}, {y}). Use arrow keys to move it.",
+      "graphPointAriaStatic": "Point {point} at ({x}, {y})",
+      "graphPointValueText": "({x}, {y})",
+      "graphPointLabel": "{point} ({x}, {y})"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is",
+      "h2": "What Is Slope Conversion?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/slope-conversion-calculator-diagram.svg",
+          "alt": "Slope Conversion Calculator diagram: 5° = 8.75% — one slope, every format",
+          "caption": "Slope Conversion Calculator — 5° = 8.75% — one slope, every format",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "A slope can be written in several formats, and each one suits a different job. Degrees describe the angle of the surface, percent grade describes the rise per 100 units of run, a ratio describes rise against run, a decimal slope is the number used in equations, and inches per foot is the format read off a tape measure on a job site. They all describe the same slope — converting between them is a matter of applying the right formula."
+        },
+        {
+          "type": "p",
+          "text": "Different trades prefer different formats. Construction uses inches per foot and roof pitch, civil engineering uses percent grade, surveying uses degrees, and mathematics uses the decimal slope. Knowing how to move between them avoids mistakes when a plan, a code, and a level all describe the same slope in different units."
+        }
+      ]
+    },
+    {
+      "id": "formula",
+      "h2": "Slope Conversion Formulas",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\theta = \\arctan\\left(\\frac{\\text{percent}}{100}\\right) \\quad \\text{and} \\quad \\text{percent} = \\tan(\\theta) \\times 100"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Symbol",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "<em>θ</em>",
+              "Slope angle in degrees (signed, from −90° to 90°)"
+            ],
+            [
+              "<em>percent</em>",
+              "Percent grade — rise per 100 units of run"
+            ],
+            [
+              "<em>m</em>",
+              "Decimal slope, m = rise / run = tan(θ)"
+            ],
+            [
+              "<em>1:N</em>",
+              "Slope ratio — 1 unit of rise for every N units of run"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The conversion between percent and degrees is not linear: doubling the percent does not double the angle. A 100% grade equals 45°, not 90°, because the angle is the arctangent of the decimal slope. A vertical surface would need an infinite percent grade."
+        }
+      ]
+    },
+    {
+      "id": "how-to",
+      "h2": "How to Use the Slope Conversion Calculator",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "From Degrees"
+        },
+        {
+          "type": "p",
+          "text": "Choose the Degrees mode and enter the angle. The calculator takes the tangent of the angle to get the decimal slope, multiplies by 100 for the percent grade, and takes 1 divided by the slope for the ratio."
+        },
+        {
+          "type": "h3",
+          "text": "From a Percent Grade"
+        },
+        {
+          "type": "p",
+          "text": "Choose the Percent mode and enter the percent. The calculator divides by 100 to get the decimal slope, takes the arctangent for the angle, and takes 1 divided by the slope for the ratio."
+        },
+        {
+          "type": "h3",
+          "text": "From a Ratio"
+        },
+        {
+          "type": "p",
+          "text": "Choose the Ratio mode and enter N in a 1:N ratio. The decimal slope is 1 / N, the percent grade is the slope times 100, and the angle is arctan(1 / N)."
+        },
+        {
+          "type": "h3",
+          "text": "From Inches per Foot"
+        },
+        {
+          "type": "p",
+          "text": "Choose the Inches per Foot mode and enter the rise in inches for every foot of run. Dividing by 12 gives the decimal slope, since 12 inches make a foot."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Slope Conversion Calculator Examples",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Each example below shows the full calculation. Select &ldquo;Try This Example&rdquo; to load it into the calculator above."
+        },
+        {
+          "type": "example",
+          "title": "Example 1 — The ADA maximum, 8.33%",
+          "given": "Given: percent grade = 8.33%.",
+          "steps": [
+            "Convert the percent to a decimal slope: m = 8.33 / 100 = 0.0833.",
+            "Convert to an angle: θ = arctan(0.0833) = 4.76°.",
+            "Convert to a ratio: N = 1 / 0.0833 = 12, so the ratio is 1:12.",
+            "Convert to inches per foot: 0.0833 × 12 = 1 in/ft."
+          ],
+          "answer": "Answer: 8.33% = 4.76° = 1:12 = 1 in/ft.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "12",
+            "y2": "1"
+          },
+          "mode": "degrees"
+        },
+        {
+          "type": "example",
+          "title": "Example 2 — A 25% grade",
+          "given": "Given: percent grade = 25%.",
+          "steps": [
+            "Convert the percent to a decimal slope: m = 25 / 100 = 0.25.",
+            "Convert to an angle: θ = arctan(0.25) = 14.04°.",
+            "Convert to a ratio: N = 1 / 0.25 = 4, so the ratio is 1:4.",
+            "Convert to inches per foot: 0.25 × 12 = 3 in/ft."
+          ],
+          "answer": "Answer: 25% = 14.04° = 1:4 = 3 in/ft.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "4",
+            "y2": "1"
+          },
+          "mode": "degrees"
+        },
+        {
+          "type": "example",
+          "title": "Example 3 — A 30° angle",
+          "given": "Given: angle = 30°.",
+          "steps": [
+            "Convert the angle to a decimal slope: m = tan(30°) = 0.5774.",
+            "Convert to a percent grade: 0.5774 × 100 = 57.74%.",
+            "Convert to a ratio: N = 1 / 0.5774 = 1.73, so the ratio is 1:1.73."
+          ],
+          "answer": "Answer: 30° = 57.74% = 1:1.73.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "1.73",
+            "y2": "1"
+          },
+          "mode": "degrees"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Special Cases and Limitations",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "An angle of 90° is a vertical line: it has no finite slope, percent grade, or ratio, so it cannot be converted. The calculator reports an error instead of a misleading number."
+        },
+        {
+          "type": "p",
+          "text": "A percent grade can exceed 100%: a 150% grade means the rise is 1.5 times the run, which is an angle of 56.31°. Percent grade is a ratio times 100, not a fraction of 90°."
+        },
+        {
+          "type": "p",
+          "text": "A negative slope has a negative signed angle. For a slope of −1, the signed angle is −45° and the line inclination is 135°. The calculator shows both so the two conventions are never mixed."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Related Calculators",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Slope Calculator",
+              "href": "/",
+              "description": "find the slope of a line from two points, an equation, or rise and run."
+            },
+            {
+              "name": "Slope Percentage Calculator",
+              "href": "/slope-percentage-calculator/",
+              "description": "convert a slope to a percentage, or a percentage back to a decimal slope."
+            },
+            {
+              "name": "Slope to Degrees Calculator",
+              "href": "/slope-to-degrees-calculator/",
+              "description": "convert a slope to an angle in degrees, or an angle to a slope."
+            },
+            {
+              "name": "Slope Ratio Calculator",
+              "href": "/slope-ratio-calculator/",
+              "description": "work with 1:N and H:V ratios directly."
+            },
+            {
+              "name": "Slope Grade Calculator",
+              "href": "/slope-grade-calculator/",
+              "description": "work with percent grade directly."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Frequently Asked Questions",
+    "items": [
+      {
+        "question": "How do you convert percent slope to degrees?",
+        "answer": "Divide the percent by 100 to get the decimal slope, then take the arctangent: θ = arctan(percent/100). For example, 25% gives arctan(0.25) = 14.04°. The conversion is not linear — 100% slope equals 45°, not 90°."
+      },
+      {
+        "question": "Is 100% slope the same as vertical?",
+        "answer": "No. A 100% slope equals 45°: the rise equals the run. A vertical surface would be an infinite percent grade. Even a 200% slope is only about 63.43°."
+      },
+      {
+        "question": "What does a 1:12 slope ratio mean?",
+        "answer": "A 1:12 ratio means 1 unit of rise for every 12 units of horizontal run. It equals an 8.33% grade, a 4.76° angle, and 1 inch per foot. It is the maximum slope allowed for a new ADA wheelchair ramp."
+      },
+      {
+        "question": "How do you convert inches per foot to percent?",
+        "answer": "Divide the inches per foot by 12 and multiply by 100: percent = (in/ft ÷ 12) × 100. For example, ¼ inch per foot: (0.25/12) × 100 = 2.08%."
+      },
+      {
+        "question": "Why is a percent grade not the same as an angle in degrees?",
+        "answer": "Percent grade is rise over run times 100, while the angle is the arctangent of rise over run. A 50% grade is 26.57°, not 50°. The two only agree at zero."
+      },
+      {
+        "question": "What is the steepest slope in degrees?",
+        "answer": "A slope approaches 90° as it gets steeper, but 90° itself is a vertical line with no finite slope, percent, or ratio."
+      }
+    ]
+  },
+  "howto": {
+    "name": "How to Use the Slope Conversion Calculator",
+    "steps": [
+      {
+        "name": "From Degrees",
+        "text": "Choose the Degrees mode and enter the angle. The calculator takes the tangent of the angle to get the decimal slope, multiplies by 100 for the percent grade, and takes 1 divided by the slope for the ratio."
+      },
+      {
+        "name": "From a Percent Grade",
+        "text": "Choose the Percent mode and enter the percent. The calculator divides by 100 to get the decimal slope, takes the arctangent for the angle, and takes 1 divided by the slope for the ratio."
+      },
+      {
+        "name": "From a Ratio",
+        "text": "Choose the Ratio mode and enter N in a 1:N ratio. The decimal slope is 1 / N, the percent grade is the slope times 100, and the angle is arctan(1 / N)."
+      },
+      {
+        "name": "From Inches per Foot",
+        "text": "Choose the Inches per Foot mode and enter the rise in inches for every foot of run. Dividing by 12 gives the decimal slope, since 12 inches make a foot."
+      }
+    ]
+  },
+  "tryIt": "Try This Example",
+  "breadcrumbs": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Slope Conversion Calculator"
+    }
+  ],
+  "authorNote": "<strong>Author: James Smith</strong><br />\nMathematical content on this page follows the CalculatorSlope\n<a href=\"/editorial-policy/\">editorial standards</a>: formulas are\nverified, examples are worked from the calculator itself, and\nspecial cases are stated plainly."
+}

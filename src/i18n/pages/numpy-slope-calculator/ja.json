@@ -1,0 +1,391 @@
+{
+  "slug": "numpy-slope-calculator",
+  "title": "NumPy傾き計算機 – polyfitの傾き、切片、R² 2027",
+  "description": "2027年、NumPy方式で傾きを計算します。np.polyfit(x, y, 1)による最小二乗適合です。データ点を入力し、傾き、切片、R²を取得して、実行可能なコードをコピーします。",
+  "h1": "NumPy傾き計算機",
+  "lead": "**NumPy傾き計算機**は、NumPy方式で傾きを計算します。データ点を入力すると、計算機は最小二乗直線を当てはめます — まさに<code>np.polyfit(x, y, 1)</code>が計算するものです — そして同じ数値に対する実行可能なPythonコードを示します。",
+  "calculator": {
+    "ui": {
+      "graphBestFitLabel": "最適適合直線",
+      "graphEmptyText": "散布図を描くには、少なくとも2点を入力してください。",
+      "calculatorHeading": "NumPy傾き計算機",
+      "modeLabel": "計算機モード",
+      "modeData": "データ点",
+      "modeTwoPoints": "2点",
+      "pointsLabel": "データ点 (x, y)",
+      "pointsHint": "1行に1点ずつ、x, yとして入力してください — 例: \"1, 1.9\"。数値、小数、分数が使えます。",
+      "hintTwoPoints": "2点を入力して、その間の傾きを計算してください。ちょうど2点の場合、np.polyfitはそれらを通る正確な直線を返します。",
+      "pointALegend": "点A",
+      "pointBLegend": "点B",
+      "inputHint": "数値、小数、または分数を入力してください。",
+      "calculateButton": "傾きを計算",
+      "resetButton": "リセット",
+      "tryExampleButton": "例を試す",
+      "codeTitle": "これらの数値に対するPythonコード",
+      "copyCodeButton": "コードをコピー",
+      "codeHint": "NumPyがインストールされたPythonでこのコードを実行すると、上に示したものと同じ傾きと切片が出力されます。",
+      "resultsHeading": "結果",
+      "resultEmptyInitial": "データ点を入力して傾きを計算してください。",
+      "resultLabel": "傾き (np.polyfit)",
+      "copyButton": "結果をコピー",
+      "graphSummary": "グラフ",
+      "detailsSummary": "詳細な結果",
+      "detailSlope": "傾き（正確）",
+      "detailIntercept": "y切片（正確）",
+      "detailEquation": "当てはめた直線",
+      "detailRSquared": "R²",
+      "detailCorrelation": "相関 (r)",
+      "detailPointsUsed": "使用した点",
+      "stepsHeading": "ステップバイステップの解法",
+      "stepsEmpty": "計算ステップは、傾きを計算した後にここに表示されます。"
+    },
+    "templates": {
+      "lineEnterEachPointAs": "行{p0}: 各点をx, yとして入力してください（例: \"1, 1.9\"）。",
+      "line": "行{p0}: {p1}",
+      "enterAtLeastTwoPoints": "少なくとも2点を、1行に1点ずつ入力してください。",
+      "step1ReadTheData": "ステップ1: データを2つの配列に読み込む",
+      "thereArePointsInNumPy": "{p0}点あります。NumPyではx = {p1}、y = {p2}となります。",
+      "n": "N = {p0}",
+      "step2FitWithNp": "ステップ2: np.polyfit(x, y, 1)で当てはめる",
+      "mNΣxyΣxΣyNΣx²Σx": "m = (NΣxy − ΣxΣy) / (NΣx² − (Σx)²)",
+      "npPolyfitWithDegree1": "次数1のnp.polyfitは、最小二乗法によりy = mx + bを当てはめます。残差の二乗和を最小化する傾きと切片を選びます。上の公式は、内部で計算するものです。",
+      "slopeInterceptNpPolyfitX": "slope, intercept = np.polyfit(x, y, 1)",
+      "step3StateTheSlope": "ステップ3: 傾きと切片を述べる",
+      "theFittedSlopeIsAnd": "当てはめた傾きは{p0}、切片は{p1}です。",
+      "slopeIntercept": "傾き = {p0}、切片 = {p1}",
+      "step4CheckTheFit": "ステップ4: R²で適合度を確認する",
+      "r²1SSresSStot": "R² = 1 − SSres / SStot",
+      "allYValuesAreEqual": "すべてのy値が等しいため、直線が説明するyの変動はありません。R²はここでは未定義であり、0でも1でもありません。",
+      "r²MeansAboutOfThe": "R² = {p0}は、yの変動の約{p1}%が当てはめた直線によって説明されることを意味します。",
+      "r²IsUndefinedAllY": "R²は未定義です（すべてのy値が等しい）。",
+      "r²": "R² = {p0}",
+      "enterTwoDistinctPointsTo": "一意の直線を決定するには、2つの異なる点を入力してください。",
+      "theSlopeIsUndefinedBecause": "水平方向の変化がゼロであるため、傾きは未定義です。",
+      "step1ApplyTheSlope": "ステップ1: 傾きの公式を適用する",
+      "mY₂Y₁X₂X₁": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "m": "m = ({p0} − {p1}) / ({p2} − {p3})",
+      "theRiseIsAndThe": "上昇は{p0}、水平距離は{p1}です。",
+      "m2": "m = {p0}",
+      "step2FindTheIntercept": "ステップ2: 切片を求める",
+      "bY₁MX₁": "b = y₁ − m·x₁",
+      "b": "b = {p0} − {p1} × {p2}",
+      "theInterceptIsTheY": "切片は、直線がy軸と交わるy値です。",
+      "b2": "b = {p0}",
+      "step3CompareWithNp": "ステップ3: np.polyfitと比較する",
+      "withExactlyTwoPointsNp": "ちょうど2点の場合、np.polyfit(x, y, 1)はそれらを通る正確な直線を返すため、同じ傾きと切片を与えます。両方の点がちょうど直線上にあるため、R²は1です。",
+      "r²1": "{p0}、R² = 1",
+      "scatterPlotWithBestFit": "最適適合直線付き散布図",
+      "scatterPlotOfTheData": "データ点と最小二乗法の最適適合直線の散布図。点をドラッグして変更するか、点にフォーカスした状態で矢印キーを使ってください。",
+      "checkTheInputsAboveThe": "上の入力を確認してください — 傾きはまだ計算できません。",
+      "noScatterPlotIsShown": "散布図はまだ表示されていません。有効な値を入力して点を描いてください。",
+      "interceptTheFittedLineIs": "切片: {p0} — 当てはめた直線は{p1}です。",
+      "nearPerfectFitThePoints": "ほぼ完全な適合 — 点はほぼ正確に当てはめた直線上にあり、np.polyfitが報告するとおりです。",
+      "moderateFitTheLineCaptures": "中程度の適合 — 直線は傾向を捉えていますが、その周りにばらつきがあります。",
+      "weakFitAStraightLine": "弱い適合 — 直線は変動の一部しか説明しません。",
+      "theFittedLineIsHorizontal": "すべてのy値が同じであるため、当てはめた直線は水平です。",
+      "undefined": "未定義",
+      "scatterPlotOfPointsWith": "{p0}点の散布図と最適適合直線{p1}。",
+      "r²IsUndefinedBecauseAll": "R²は未定義です。すべてのy値が等しいためです。",
+      "r²2": "R² = {p0}。",
+      "slopeIs": "傾きは{p0}です。",
+      "enterDataPointsToCalculate": "データ点を入力して傾きを計算してください。",
+      "calculatorResetEnterValuesTo": "計算機がリセットされました。値を入力して傾きを計算してください。",
+      "copiedToClipboard": "クリップボードにコピーしました。",
+      "copyFailedSelectTheText": "コピーに失敗しました — テキストを手動で選択してください。",
+      "numpySlopeCalculatorCalculatorSlope": "NumPy傾き計算機 — CalculatorSlope",
+      "points": "点: {p0}",
+      "slope": "傾き: {p0}",
+      "intercept": "切片: {p0}",
+      "equation": "方程式: {p0}",
+      "r²UndefinedAllYValues": "R²: 未定義（すべてのy値が等しい）",
+      "r²3": "R²: {p0}",
+      "methodLeastSquaresTheSame": "方法: 最小二乗法、np.polyfit(x, y, 1)と同じ。",
+      "graphPointAriaDraggable": "点{n}（{x}, {y}）。矢印キーを使って移動してください。",
+      "graphPointAriaStatic": "点{n}（{x}, {y}）",
+      "graphPointValueText": "({x}, {y})",
+      "graphPointLabel": "P{n} ({x}, {y})"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-numpy-slope",
+      "h2": "NumPyの傾きとは何ですか？",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/numpy-slope-calculator-diagram.svg",
+          "alt": "NumPy傾き計算機の図: np.polyfitの傾き2.01、R² = 0.9974",
+          "caption": "NumPy傾き計算機 — np.polyfitの傾き2.01、R² = 0.9974",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "NumPyでは、データセットの傾きは通常、<code>np.polyfit(x, y, 1)</code>が返す最小二乗法の最適適合直線の傾きです。<code>1</code>は多項式の次数です。直線y = mx + bです。この関数は2つの係数を返します。傾きが先で、切片が次です。2点間の正確な傾きとは異なり、polyfitの傾きはデータセット全体に対する最適適合です — 散らばった3点以上の場合、1本の直線がそれらすべてを通ることはありません。"
+        },
+        {
+          "type": "p",
+          "text": "この計算機は、ブラウザで同じ最小二乗法の計算を実行するため、その傾き、切片、R²は、同じデータに対するpolyfitの返り値と一致します。ページ上のPythonコードブロックは、常に計算機に現在ある数値を使い、その出力は上の結果と一致します — Pythonで実行して確認してください。"
+        }
+      ]
+    },
+    {
+      "id": "numpy-slope-formula",
+      "h2": "最小二乗法の公式（polyfitが計算するもの）",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "<code>np.polyfit(x, y, 1)</code>は残差の二乗和を最小化します。返される傾きは次のとおりです:"
+        },
+        {
+          "type": "formula",
+          "tex": "m = \\frac{N\\sum xy - \\sum x \\sum y}{N\\sum x^2 - (\\sum x)^2}"
+        },
+        {
+          "type": "formula",
+          "tex": "b = \\bar{y} - m\\bar{x}"
+        },
+        {
+          "type": "formula",
+          "tex": "R^2 = 1 - \\frac{SS_{res}}{SS_{tot}}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "記号",
+            "意味"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "np.polyfit(x, y, 1)が最初の係数として返す傾き"
+            ],
+            [
+              "<em>b</em>",
+              "np.polyfit(x, y, 1)が2番目の係数として返す切片"
+            ],
+            [
+              "<em>N</em>",
+              "データ点の数"
+            ],
+            [
+              "<em>x&#772;, &#375;</em>",
+              "x値の平均とy値の平均"
+            ],
+            [
+              "<em>R&sup2;</em>",
+              "決定係数、0から1まで（すべてのy値が等しい場合は未定義）"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "numpy-methods",
+      "h2": "NumPyによる傾きの方法",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "NumPyとSciPyは、傾きを求めるいくつかの方法を提供しており、それぞれ異なる問いに答えます:"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "方法",
+            "関数",
+            "最適な用途"
+          ],
+          "rows": [
+            [
+              "np.polyfit",
+              "<code>polyfit(x, y, 1)</code>",
+              "1つの最適適合傾き。[傾き, 切片]を返します"
+            ],
+            [
+              "np.gradient",
+              "<code>gradient(y, x)</code>",
+              "中心差分を使った点ごとの傾き（数値微分）"
+            ],
+            [
+              "scipy linregress",
+              "<code>linregress(x, y)</code>",
+              "完全な統計: 傾き、切片、r、p値、標準誤差"
+            ],
+            [
+              "np.linalg.lstsq",
+              "<code>lstsq(A, y)</code>",
+              "複数の変数を含む一般的な最小二乗法"
+            ],
+            [
+              "np.diff",
+              "<code>diff(y) / diff(x)</code>",
+              "連続する点の各ペア間の傾き"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "<code>np.polyfit</code>と<code>linregress</code>は同じ傾きを与えます。<code>np.gradient</code>と<code>np.diff</code>は異なる種類の答えを与えます — 各点での傾き、または各ペア間の傾き — データセット全体に対する1つの最適適合傾きではなく。"
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "h2": "NumPy傾き計算機の使い方",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "データ点を当てはめる"
+        },
+        {
+          "type": "p",
+          "text": "データ点モードでは、1行に1点ずつx, yとして入力します。計算機は最小二乗直線を当てはめ、Pythonコードブロックを一致するように更新します。散布図上の点をドラッグして変更するか、点にフォーカスした状態で矢印キーを使ってください。"
+        },
+        {
+          "type": "h3",
+          "text": "2点"
+        },
+        {
+          "type": "p",
+          "text": "2点モードでは、2点を入力します。ちょうど2点の場合、polyfitはそれらを通る正確な直線を返すため、傾きは上昇÷水平距離と同じで、R²は1です。"
+        },
+        {
+          "type": "h3",
+          "text": "コードをコピーする"
+        },
+        {
+          "type": "p",
+          "text": "コードをコピーを使って、現在のデータに対するPythonスニペットをコピーし、NumPyがインストールされたPythonで実行します。出力される傾きと切片は計算機と一致します。"
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "NumPy傾き計算機の例",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "以下の各例は、完全な計算を示しています。上の計算機に読み込むには&ldquo;この例を試す&rdquo;を選択してください。"
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"example-list\">\n<article class=\"example-card\">\n<h3>例1 — 5点でのpolyfit</h3>\n<p class=\"example-given\">\n与えられた条件: x = [1, 2, 3, 4, 5]、y = [1.9, 4.1, 5.8, 8.2, 9.9]。\n</p>\n<ol>\n<li>\n合計はN = 5、Σx = 15、Σy = 29.9、\nΣxy = 109.8、Σx² = 55です。\n</li>\n<li>\n傾き: m = (5 × 109.8 − 15 × 29.9) / (5 × 55 − 15²)\n= 100.5 / 50 = 2.01。\n</li>\n<li>\n切片: b = 5.98 − 2.01 × 3 = −0.05。R² ≈ 0.9974。\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\n答え: 傾き2.01、切片−0.05、R² ≈ 0.9974。\n同じ配列でnp.polyfitを実行すると、Slope:\n2.0100とIntercept: −0.0500が出力されます。\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-numpy\ndata-mode=\"data\"\ndata-points=\"1, 1.9;2, 4.1;3, 5.8;4, 8.2;5, 9.9\"\n>\nこの例を試す\n</button>\n</article>\n<article class=\"example-card\">\n<h3>例2 — 2点</h3>\n<p class=\"example-given\">\n与えられた条件: (1, 2)と(4, 8)。\n</p>\n<ol>\n<li>\n傾き: m = (8 − 2) / (4 − 1) = 6 / 3 = 2。\n</li>\n<li>\n切片: b = 2 − 2 × 1 = 0なので、直線はy = 2xです。\n</li>\n<li>\n2点の場合、polyfitは正確な直線を返し、\nR² = 1です。\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\n答え: 傾き2、切片0、y = 2x、R² = 1。\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-numpy\ndata-mode=\"two-points\"\n>\nこの例を試す\n</button>\n</article>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "特殊なケースと制限",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**2点。** 2点でのpolyfitはそれらを通る正確な直線を返し、R² = 1です。回帰と正確な傾きは一致します。"
+        },
+        {
+          "type": "p",
+          "text": "**すべてのyが等しい。** 当てはめた直線は傾き0の水平な直線で、R²は未定義です — 説明するyの変動がありません。"
+        },
+        {
+          "type": "p",
+          "text": "**すべてのxが等しい。** 点は垂直な直線上にあります。polyfitは一意の直線を当てはめることができず、計算機は傾きを示す代わりにそのことを述べます。"
+        },
+        {
+          "type": "p",
+          "text": "**非線形データ。** 次数1の当てはめは、曲がったデータには間違ったモデルです。より高い次数でpolyfitを使うか、各点での局所的な傾きにはnp.gradientを使ってください。"
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "関連する計算機",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "傾き計算機",
+              "href": "/",
+              "description": "2点間、方程式、または上昇と水平距離から正確な傾きを求めます。"
+            },
+            {
+              "name": "表とグラフによる傾き計算機",
+              "href": "/table-slope-calculator/",
+              "description": "値の表から傾きを求め、点が同一直線上にあるかを確認し、区間の傾きを読み取ります。"
+            },
+            {
+              "name": "直線回帰計算機",
+              "href": "/linear-regression-calculator/",
+              "description": "任意のデータセットに対する最適適合直線、R²、相関、残差。"
+            },
+            {
+              "name": "すべての傾き計算機",
+              "href": "/calculators/",
+              "description": "このウェブサイトのすべてのツールを閲覧します。"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "よくある質問",
+    "items": [
+      {
+        "question": "np.polyfit(x, y, 1)は実際に何を計算しますか？",
+        "answer": "次数1の多項式 — 直線y = mx + b — を最小二乗法でデータに当てはめ、係数[傾き, 切片]を返します。傾きは最小二乗法の傾きです。点から直線までの垂直距離の二乗和を最小化する値です。この計算機はまさに同じ計算を実行するため、その結果は同じデータに対するpolyfitと一致します。"
+      },
+      {
+        "question": "polyfitとlinregressの違いは何ですか？",
+        "answer": "np.polyfitは係数（傾きと切片）のみを返しますが、scipy.stats.linregressはr値、p値、標準誤差も返します。両方とも最小二乗法を使って同じ傾きを計算します。素早い傾きにはpolyfitを使い、統計的な尺度も必要な場合はlinregressを使ってください。"
+      },
+      {
+        "question": "NumPyで非線形データの傾きをどう計算しますか？",
+        "answer": "各点での傾きにはnp.gradient()を使い、多項式当てはめには1より大きいnでnp.polyfit(x, y, n)を使ってください。np.gradientは中心差分を使ってすべてのデータ点でのdy/dxを計算し、曲線に沿って変化する局所的な傾きを与えます。指数データの場合は、まずlog(y)をxに対して当てはめて線形化してください。"
+      },
+      {
+        "question": "R²は傾きについて何を教えてくれますか？",
+        "answer": "R²は、その傾きを持つ線形モデルがデータにどれだけ適合するかを測ります。R² = 1.0は、すべての点がちょうど直線上にあることを意味します。R² = 0は、傾きに予測価値がないことを意味します。0.95を超えるR²は強い線形関係です。R²が低いことは、傾きが間違っていることを意味しません — データが線形でない可能性があることを意味します。"
+      },
+      {
+        "question": "np.diffを使って傾きをどう求めますか？",
+        "answer": "slopes = np.diff(y) / np.diff(x)を使って、連続する点の各ペア間の傾きを計算します。これにより、n個のデータ点に対して(n − 1)個の傾き値が得られます。これは最も単純な数値微分ですが、np.gradientよりもノイズに敏感です。より滑らかな結果にはnp.gradientを使い、1つの最適適合傾きにはpolyfitを使ってください。"
+      },
+      {
+        "question": "この計算機を使うにはNumPyのインストールが必要ですか？",
+        "answer": "いいえ。この計算機は完全にブラウザで動作し、polyfitと同じ最小二乗法の計算を実行します。ページ上のPythonコードブロックは、NumPyをインストールする必要がある自分の環境で使うためのものです（pip install numpy）。"
+      },
+      {
+        "question": "なぜデータを編集するとコード例が変わるのですか？",
+        "answer": "コードブロックは常に、計算機に現在ある数値に対するコードを示すため、コメント内の出力は常に上の結果と一致します。コピーしてPythonで実行し、計算機と実際のNumPyを照合してください。"
+      }
+    ]
+  },
+  "howto": {
+    "name": "NumPy傾き計算機の使い方",
+    "steps": [
+      {
+        "name": "データ点を当てはめる",
+        "text": "データ点モードでは、1行に1点ずつx, yとして入力します。計算機は最小二乗直線を当てはめ、Pythonコードブロックを一致するように更新します。散布図上の点をドラッグして変更するか、点にフォーカスした状態で矢印キーを使ってください。"
+      },
+      {
+        "name": "2点",
+        "text": "2点モードでは、2点を入力します。ちょうど2点の場合、polyfitはそれらを通る正確な直線を返すため、傾きは上昇÷水平距離と同じで、R²は1です。"
+      },
+      {
+        "name": "コードをコピーする",
+        "text": "コードをコピーを使って、現在のデータに対するPythonスニペットをコピーし、NumPyがインストールされたPythonで実行します。出力される傾きと切片は計算機と一致します。"
+      }
+    ]
+  },
+  "tryIt": "この例を試す",
+  "breadcrumbs": [
+    {
+      "label": "ホーム",
+      "href": "/"
+    },
+    {
+      "label": "NumPy傾き計算機"
+    }
+  ],
+  "authorNote": "<strong>著者: James Smith</strong><br />\nこのページの数学コンテンツは、CalculatorSlopeの\n<a href=\"/editorial-policy/\">編集基準</a>に従っています。公式は\n検証され、例は計算機自体から作成され、\n特殊なケースは明確に述べられています。"
+}

@@ -1,0 +1,655 @@
+{
+  "slug": "ada-ramp-calculator",
+  "title": "ADA Rampa Hesaplayıcı – Maksimum Eğim 1:12 ve Sahanlıklar 2027",
+  "description": "2027'de ADA Standartları 405'e uygun bir tekerlekli sandalye rampası tasarlayın: 1:12 maksimum eğimde minimum mesafe, sahanlıklar ve mevcut bir rampa için tam uygunluk kontrolü.",
+  "h1": "ADA Rampa Hesaplayıcı — Maksimum Eğim 1:12",
+  "lead": "**ADA Rampa Hesaplayıcı**, ADA rampa standartlarına (§405) uygun bir tekerlekli sandalye rampası tasarlar: 1:12 maksimum eğimde minimum mesafe, koşu ve sahanlık sayısı ile mevcut bir rampa için uygunluk kontrolü.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "ADA rampa hesaplayıcı",
+      "modeRise": "Toplam Yükselme",
+      "modeAvailableRun": "Mevcut Mesafe",
+      "modeCheck": "Rampayı Kontrol Et",
+      "totalRiseLabel": "Toplam yükselme (inç)",
+      "totalRiseHint": "Rampanın çıkması gereken toplam yüksekliği inç cinsinden girin.",
+      "availableRunLabel": "Mevcut mesafe (fit)",
+      "availableRunHint": "Rampa için mevcut yatay alanı fit cinsinden girin.",
+      "riseInchesLabel": "Yükselme (inç)",
+      "checkRiseHint": "Rampa yükselmesini inç cinsinden girin.",
+      "runInchesLabel": "Mesafe (inç)",
+      "checkRunHint": "Rampa mesafesini inç cinsinden girin.",
+      "calculateButton": "Rampayı Hesapla",
+      "modeLabel": "Hesaplayıcı modu",
+      "resetButton": "Sıfırla",
+      "tryExampleButton": "Örnek Dene",
+      "resultsHeading": "Sonuç",
+      "copyButton": "Sonucu Kopyala",
+      "graphSummary": "Grafik",
+      "zoomInButton": "Yakınlaştır",
+      "zoomOutButton": "Uzaklaştır",
+      "graphResetButton": "Grafiği sıfırla",
+      "detailsSummary": "Ayrıntılı sonuçlar",
+      "stepsHeading": "Adım adım çözüm",
+      "copyTitle": "ADA Rampa Hesaplayıcı — CalculatorSlope",
+      "resultEmptyInitial": "Minimum ADA rampa mesafesini hesaplamak için toplam yükselmeyi girin.",
+      "stepsEmpty": "Hesaplama adımları, sonucu hesapladıktan sonra burada görünecek.",
+      "graphTitle": "Eğim grafiği",
+      "graphDescription": "İki noktadan geçen doğruyu gösteren etkileşimli grafik. Bir noktayı değiştirmek için sürükleyin veya nokta odaktayken ok tuşlarını kullanın.",
+      "graphAriaLabel": "Etkileşimli koordinat grafiği",
+      "graphUndefinedSlopeLabel": "Tanımsız eğim",
+      "graphEmptyText": "Doğruyu çizmek için iki nokta girin."
+    },
+    "templates": {
+      "inFt": "{p0} in/ft",
+      "uphill": "yokuş yukarı",
+      "downhill": "yokuş aşağı",
+      "level": "düz",
+      "noLine": "doğru yok",
+      "identifyTheRiseAndThe": "Yükselmeyi ve mesafeyi belirleyin",
+      "riseRun": "Yükselme = {p0}, mesafe = {p1} ({p2}).",
+      "noUniqueLine": "Tek bir doğru yok",
+      "riseAndRunAreBoth": "Yükselme ve mesafe ikisi de sıfır olduğundan iki nokta aynıdır ve tek bir eğim yoktur.",
+      "divideRiseByRun": "Yükselmeyi mesafeye bölün",
+      "mRiseRun": "m = yükselme / mesafe",
+      "m0": "m = {p0} / 0",
+      "divisionByZeroIsNot": "Sıfıra bölme tanımsızdır, bu nedenle eğim tanımsızdır. Doğru diktir.",
+      "slopeUndefined": "Eğim: tanımsız",
+      "divideRiseByRunTo": "Eğimi bulmak için yükselmeyi mesafeye bölün",
+      "m": "m = {p0} / {p1} = {p2}",
+      "asADecimalM": "Ondalık olarak m ≈ {p0}.",
+      "asADecimalM2": "Ondalık olarak m = {p0}.",
+      "slopeM": "Eğim m = {p0}",
+      "convertTheSlopeToA": "Eğimi yüzde eğime dönüştürün",
+      "gradeM100": "eğim % = m × 100",
+      "grade100": "eğim % = {p0} × 100 = {p1}",
+      "grade": "Eğim: {p0}",
+      "convertTheSlopeToAn": "Eğimi açıya dönüştürün",
+      "θArctanM": "θ = arctan(m)",
+      "θArctan": "θ = arctan({p0}) = {p1}",
+      "theSignedAngleIsThe": "İşaretli açı {p0}; doğrunun eğim açısı {p1}.",
+      "angleSigned": "Açı: {p0} (işaretli)",
+      "slopeM2": "Eğim (m)",
+      "decimalSlope": "Ondalık eğim",
+      "percentGrade": "Yüzde eğim",
+      "signedAngle": "İşaretli açı",
+      "lineInclination": "Doğru eğimi",
+      "ratio1N": "Oran (1:N)",
+      "ratioHV": "Oran (Y:D)",
+      "inchesPerFoot": "Fit başına inç",
+      "millimetresPerMetre": "Metre başına milimetre",
+      "mmM": "{p0} mm/m",
+      "undefined": "Tanımsız",
+      "noLineIsDrawnRise": "Doğru çizilmedi: yükselme ve mesafe ikisi de sıfır olduğundan tek bir doğru yoktur.",
+      "graphOfTheVerticalRise": "{p0} dikey grafiği: yükselme {p1}, mesafe sıfır. Eğim tanımsızdır.",
+      "graphOfTheAsA": "{p0} grafiği, yükselmesi {p1} olan bir dik üçgen olarak ",
+      "andRunTheSlopeIs": "ve mesafesi {p0}. Eğim {p1} ",
+      "gradeSignedAngle": "({p0} eğim, {p1} işaretli açı).",
+      "riseAndRunAreBoth2": "Yükselme ve mesafe ikisi de sıfır olduğundan hesaplanacak eğim yok.",
+      "undefinedSlopeTheLineIs": "Tanımsız eğim — doğru diktir. Eğim tanımsızdır çünkü yatay değişim sıfırdır.",
+      "zeroSlopeTheSurfaceIs": "Sıfır eğim — yüzey düzdür.",
+      "gradeSignedAngleInclination": "{p0} eğim, {p1} ({p2} işaretli açı, {p3} eğim).",
+      "calculatorslope": "{p0} — CalculatorSlope",
+      "riseRun2": "Yükselme: {p0}, Mesafe: {p1}",
+      "slope": "Eğim: {p0} ({p1})",
+      "slope2": "Eğim: {p0}",
+      "signedAngle2": "İşaretli açı: {p0}",
+      "ratio": "Oran: {p0}",
+      "slopeRatio": "Eğim oranı",
+      "slopeLength": "Eğim uzunluğu",
+      "riseOverRun": "yükselmenin mesafeye oranı",
+      "1Level": "1:∞ (düz)",
+      "theSurfaceIsLevelThere": "Yüzey düzdür: hiçbir mesafede yükselme yoktur, bu nedenle oranın sonlu bir N değeri yoktur.",
+      "1UnitOfRiseFor": "Her {p0} birim mesafe için 1 birim yükselme ({p1} eğim, {p2}).",
+      "percentGradeConvertedToA": "yüzde eğimin eğime dönüştürülmesi",
+      "convertThePercentGradeTo": "Yüzde eğimi ondalık eğime dönüştürün",
+      "mPercent100": "m = yüzde / 100",
+      "m100": "m = {p0} / 100 = {p1}",
+      "decimalSlopeM": "Ondalık eğim m = {p0}",
+      "expressTheSlopeAsA": "Eğimi oran olarak ifade edin",
+      "a0GradeIsLevel": "%0 eğim düzdür: hiçbir mesafede yükselme yoktur, bu nedenle oranın sonlu bir N değeri yoktur.",
+      "ratio1Level": "Oran: 1:∞ (düz)",
+      "1NWhereN1": "1:N, burada N = 1 / m",
+      "n1": "N = 1 / {p0} = {p1}",
+      "ratioLevelNoRise": "Oran: düz (yükselme yok)",
+      "gradeRatio": "{p0} eğim = {p1} oranı ({p2}).",
+      "a0GradeIsLevel2": "%0 eğim düzdür, bu nedenle hiçbir mesafede yükselme yoktur.",
+      "a90AngleIsA": "90° açı dikey bir doğrudur, bu nedenle sonlu bir oranı yoktur. 90° altında bir açı girin.",
+      "thatAngleHasNoDefined": "Bu açının tanımlı bir eğimi yoktur. −90° ile 90° arasında bir açı girin.",
+      "angleConvertedToASlope": "açının eğime dönüştürülmesi",
+      "convertTheAngleToA": "Açıyı ondalık eğime dönüştürün",
+      "mTanΘ": "m = tan(θ)",
+      "mTan": "m = tan({p0}°) = {p1}",
+      "a0AngleIsLevel": "0° açı düzdür: hiçbir mesafede yükselme yoktur, bu nedenle oranın sonlu bir N değeri yoktur.",
+      "ratioGrade": "{p0} = {p1} oranı ({p2} eğim).",
+      "a0AngleIsLevel2": "0° açı düzdür, bu nedenle hiçbir mesafede yükselme yoktur.",
+      "degrees": "Derece",
+      "decimalSlopeM2": "Ondalık eğim (m)",
+      "risePer100Ft": "100 fit başına yükselme",
+      "ft": "{p0} ft",
+      "signedAngleInclinationDecimalSlope": "{p0} işaretli açı ({p1} eğim), ondalık eğim {p2}{p3}.",
+      "ratio2": ", oran {p0}",
+      "graphOfTheConvertedSlope": "Dönüştürülen eğimin grafiği, yükselmesi {p0} olan bir dik üçgen olarak ",
+      "overARunOf1": "1 mesafe üzerinde. Eğim {p0} ",
+      "grade2": "({p0} eğim, {p1}).",
+      "slopeConversionCalculatorSlope": "Eğim dönüştürme — CalculatorSlope",
+      "source": "Kaynak: {p0}",
+      "degrees2": "Derece: {p0}",
+      "percentGrade2": "Yüzde eğim: {p0}",
+      "decimalSlope2": "Ondalık eğim: {p0}",
+      "inchesPerFoot2": "Fit başına inç: {p0}",
+      "aZeroSlopeIsLevel": "Sıfır eğim düzdür: hiçbir mesafede yükselme yoktur, bu nedenle oranın sonlu bir N değeri yoktur.",
+      "levelNoRise": "düz (yükselme yok)",
+      "a90AngleIsA2": "90° açı dikey bir doğrudur, bu nedenle dönüştürülecek sonlu bir eğimi yoktur. 90° altında bir açı girin.",
+      "convertDegreesToADecimal": "Dereceyi ondalık eğime dönüştürün",
+      "convertTheDecimalSlopeTo": "Ondalık eğimi yüzde eğime dönüştürün",
+      "convertTheDecimalSlopeTo2": "Ondalık eğimi açıya dönüştürün",
+      "angle": "Açı: {p0}",
+      "aRatioOf10": "1:0 oranı, mesafesiz dikey bir yükselme anlamına gelir. Sıfırdan farklı bir mesafe girin.",
+      "convertTheRatioToA": "Oranı ondalık eğime dönüştürün",
+      "m1N": "m = 1 / N",
+      "m1": "m = 1 / {p0} = {p1}",
+      "m2": "m = {p0}",
+      "convertInchesPerFootTo": "Fit başına inçi ondalık eğime dönüştürün",
+      "mInFt12": "m = (in/ft) / 12",
+      "m12": "m = {p0} / 12 = {p1}",
+      "grade3": "Eğim",
+      "slopeGrade": "Eğim yüzdesi",
+      "elevationChangeOverHorizontalDistance": "yatay mesafe başına yükseklik değişimi",
+      "gradeSignedAngleInclinationFt": "{p0} eğim = {p1} işaretli açı ({p2} eğim){p3}, 100 fit mesafe başına {p4} fit yükselme.",
+      "readTheRisePer100": "100 birim mesafe başına yükselmeyi okuyun",
+      "risePer100Percent": "100 başına yükselme = yüzde",
+      "meansUnitsOfRisePer": "{p0}, 100 birim mesafe başına {p1} birim yükselme anlamına gelir.",
+      "risePer100FtFt": "100 fit başına yükselme: {p0} fit",
+      "heightAndDistanceSlope": "Yükseklik ve mesafe eğimi",
+      "heightChangeOverHorizontalDistance": "yatay mesafe başına yükseklik değişimi",
+      "findTheTrueSlopeLength": "Gerçek eğim uzunluğunu (hipotenüs) bulun",
+      "lRise²Run²": "L = √(yükselme² + mesafe²)",
+      "l²²": "L = √({p0}² + {p1}²) = √{p2} = {p3}",
+      "slopeLength2": "Eğim uzunluğu: {p0}",
+      "theHorizontalDistanceCannotBe": "Yatay mesafe sıfır olamaz. Sıfırdan farklı bir mesafe girin.",
+      "multiplyTheSlopeByThe": "Eğimi yatay mesafeyle çarpın",
+      "heightMDistance": "yükseklik = m × mesafe",
+      "height": "yükseklik = {p0} × {p1} = {p2}",
+      "heightChange": "Yükseklik değişimi: {p0}",
+      "roofPitch": "Çatı eğimi",
+      "angle2": "Açı",
+      "rafterFactor": "Kiriş katsayısı",
+      "pitchGradeDecimalSlopeRafter": "{p0} çatı eğimi = {p1} eğim, ondalık eğim {p2}, kiriş katsayısı {p3}.",
+      "convertThePitchToA": "Çatı eğimini ondalık eğime dönüştürün",
+      "mX12": "m = X / 12",
+      "findTheRafterFactor": "Kiriş katsayısını bulun",
+      "rafterFactor1M²": "kiriş katsayısı = √(1 + m²)",
+      "rafterFactor1²": "kiriş katsayısı = √(1 + {p0}²) = {p1}",
+      "multiplyTheHorizontalRunBy": "Eğim boyunca kiriş uzunluğunu bulmak için yatay mesafeyi kiriş katsayısıyla çarpın.",
+      "rafterFactor2": "Kiriş katsayısı: {p0}",
+      "graphOfTheRoofSlope": "Çatı eğiminin grafiği, yükselmesi {p0} olan bir dik üçgen olarak ",
+      "overA12InchRun": "12 inçlik bir mesafe üzerinde ({p0} çatı eğimi, {p1}).",
+      "roofPitchCalculatorSlope": "Çatı eğimi — CalculatorSlope",
+      "pitch": "Eğim: {p0}",
+      "theHorizontalRunCannotBe": "Yatay mesafe sıfır olamaz. Fit cinsinden sıfırdan farklı bir mesafe girin.",
+      "rafterLength": "Kiriş uzunluğu",
+      "forAPitchOverA": "{p0} çatı eğimi ve {p1} fit yatay mesafe için: toplam yükselme {p2} fit, açı {p3}.",
+      "horizontalRun": "Yatay mesafe",
+      "totalRise": "Toplam yükselme",
+      "multiplyTheRunByThe": "Mesafeyi kiriş katsayısıyla çarpın",
+      "rafterLengthRunRafterFactor": "kiriş uzunluğu = mesafe × kiriş katsayısı",
+      "rafterLengthFt": "kiriş uzunluğu = {p0} × {p1} = {p2} fit",
+      "rafterLengthFt2": "Kiriş uzunluğu: {p0} fit",
+      "findTheTotalRise": "Toplam yükselmeyi bulun",
+      "totalRiseRunM": "toplam yükselme = mesafe × m",
+      "totalRiseFt": "toplam yükselme = {p0} × {p1} = {p2} fit",
+      "totalRiseFt2": "Toplam yükselme: {p0} fit",
+      "rampSlope": "Rampa eğimi",
+      "rampLength": "Rampa uzunluğu",
+      "findTheRampLengthHypotenuse": "Rampa uzunluğunu (hipotenüs) bulun",
+      "l²²2": "L = √({p0}² + {p1}²) = {p2}",
+      "rampLength2": "Rampa uzunluğu: {p0}",
+      "enterAPositiveTotalRise": "İnç cinsinden pozitif bir toplam yükselme girin.",
+      "minimumHorizontalRun": "Minimum yatay mesafe",
+      "atTheADAMaximumSlope": "1:12 (%8.33, 4.76°) ADA maksimum eğiminde, {p0} inç yükselme için en az {p1} inç ({p2} fit) yatay mesafe gerekir.",
+      "in": "{p0} in",
+      "maximumSlope": "Maksimum eğim",
+      "inFt2": "{p0} in ({p1} ft)",
+      "rampSurfaceLength": "Rampa yüzey uzunluğu",
+      "runsNeeded": "Gerekli koşu sayısı",
+      "intermediateLandings": "Ara sahanlıklar",
+      "totalFootprintWithLandings": "Sahanlıklı toplam alan",
+      "minimumClearWidth": "Minimum net genişlik",
+      "36In": "36 in",
+      "maximumCrossSlope": "Maksimum enine eğim",
+      "handrails": "Korkuluklar",
+      "requiredOnBothSidesRise": "Her iki tarafta da gerekli (6 inç üzeri yükselme)",
+      "notRequiredBy4058": "§405.8'e göre gerekli değil (6 inç veya daha az yükselme)",
+      "applyTheADAMaximumSlope": "1:12 ADA maksimum eğimini uygulayın",
+      "minimumRunRise12": "minimum mesafe = yükselme × 12",
+      "minimumRun12In": "minimum mesafe = {p0} × 12 = {p1} inç",
+      "minimumRunInFt": "Minimum mesafe: {p0} inç ({p1} fit)",
+      "splitTheRiseIntoRuns": "Yükselmeyi en fazla 30 inçlik koşulara bölün",
+      "runsCeilRise30": "koşu = ceil(yükselme / 30)",
+      "runsCeil30": "koşu = ceil({p0} / 30) = {p1}",
+      "ada4056LimitsThe": "ADA §405.6, tek bir koşunun yükselmesini 30 inçle sınırlar. İlk koşudan sonraki her koşu için düz bir sahanlık gerekir.",
+      "runIntermediateLanding": "{p0} koşu{p1}, {p2} ara sahanlık{p3}",
+      "findTheRampSurfaceLength": "Rampa yüzey uzunluğunu bulun",
+      "l²²In": "L = √({p0}² + {p1}²) = {p2} inç",
+      "surfaceLengthIn": "Yüzey uzunluğu: {p0} inç",
+      "addTheLandingsToGet": "Toplam alanı bulmak için sahanlıkları ekleyin",
+      "footprintRunIntermediateTopBottom": "alan = mesafe + (ara + üst + alt sahanlıklar) × 60 inç",
+      "footprint60In": "alan = {p0} + {p1} × 60 = {p2} inç",
+      "landingsAreAtLeast60": "Sahanlıklar en az 60 inç uzunluğundadır (§405.7): biri üstte, biri altta ve biri koşular arasında.",
+      "totalFootprintInFt": "Toplam alan: {p0} inç ({p1} fit)",
+      "graphOfTheADARamp": "ADA rampasının grafiği, yükselmesi {p0} inç olan bir dik üçgen olarak ",
+      "overAMinimumRunOf": "minimum {p0} inç mesafe üzerinde (1:12 eğim, %8.33, 4.76°).",
+      "adaRampCalculatorSlope": "ADA rampası — CalculatorSlope",
+      "totalRiseIn": "Toplam yükselme: {p0} inç",
+      "minimumRunAt112": "1:12'de minimum mesafe: {p0} inç ({p1} fit)",
+      "runsIntermediateLandings": "Koşu: {p0}, ara sahanlık: {p1}",
+      "totalFootprintWithLandingsIn": "Sahanlıklı toplam alan: {p0} inç",
+      "enterAPositiveAvailableRun": "Fit cinsinden pozitif bir mevcut mesafe girin.",
+      "maximumRiseAt112": "1:12'de maksimum yükselme",
+      "withFtOfRunAvailable": "{p0} fit mesafe mevcutken, 1:12 ADA maksimum eğiminde veya altında kalan en yüksek yükselme {p1} inç ({p2} fit).",
+      "availableRun": "Mevcut mesafe",
+      "ftIn": "{p0} fit ({p1} inç)",
+      "maximumRise": "Maksimum yükselme",
+      "landingNeeded": "Sahanlık gerekli",
+      "yesRiseOver30In": "Evet — 30 inç üzeri yükselme ara sahanlık gerektirir",
+      "noRiseIs30In": "Hayır — yükselme 30 inç veya daha az",
+      "convertTheAvailableRunTo": "Mevcut mesafeyi inçe dönüştürün",
+      "ft12In": "{p0} fit × 12 = {p1} inç",
+      "theRiseAndTheRun": "Bölmeden önce yükselme ve mesafe aynı birimde olmalıdır.",
+      "maximumRiseRun12": "maksimum yükselme = mesafe / 12",
+      "maximumRise12In": "maksimum yükselme = {p0} / 12 = {p1} inç",
+      "maximumRiseIn": "Maksimum yükselme: {p0} inç",
+      "checkThe30InchLimit": "Koşu başına 30 inç sınırını kontrol edin",
+      "oneRunAllowsAtMost": "bir koşu en fazla 30 inç yükselmeye izin verir (§405.6)",
+      "inIsOver30In": "{p0} inç, 30 inçten fazladır, bu nedenle rampanın en az bir ara sahanlığa ihtiyacı vardır.",
+      "inIsWithinThe30": "{p0} inç, 30 inç sınırındadır, bu nedenle tek koşu yeterlidir.",
+      "graphOfTheSteepestADA": "Mevcut mesafeye sığan en dik ADA rampasının grafiği: yükselme {p0} inç ",
+      "overInOfRun1": "{p0} inç mesafe üzerinde (1:12 eğim, %8.33).",
+      "availableRunFt": "Mevcut mesafe: {p0} fit",
+      "maximumRiseAt1122": "1:12'de maksimum yükselme: {p0} inç",
+      "enterAPositiveRiseIn": "İnç cinsinden pozitif bir yükselme girin.",
+      "enterAPositiveRunIn": "İnç cinsinden pozitif bir mesafe girin.",
+      "complianceCheck": "Uygunluk kontrolü",
+      "compliant": "Uygun",
+      "notCompliant": "Uygun değil",
+      "thisRampSSlopeIs": "Bu rampanın eğimi {p0} ({p1}), yani 1:12 (%8.33) ADA maksimumuna eşit veya altındadır.",
+      "thisRampSSlopeIs2": "Bu rampanın eğimi {p0} ({p1}), 1:12 (%8.33) ADA maksimumundan daha diktir. Mesafe {p2} inç eksiktir.",
+      "rise": "Yükselme",
+      "run": "Mesafe",
+      "actualSlope": "Gerçek eğim",
+      "actualAngle": "Gerçek açı",
+      "adaMaximumSlope": "ADA maksimum eğimi",
+      "minimumRunRequired": "Gerekli minimum mesafe",
+      "verdict": "Karar",
+      "compliantWith4052Slope": "§405.2'ye uygun (yalnızca eğim)",
+      "notCompliantRunIsIn": "Uygun değil — mesafe {p0} inç eksik",
+      "maximumRisePerRun": "Koşu başına maksimum yükselme",
+      "30In4056": "30 inç (§405.6)",
+      "36In4055": "36 inç (§405.5)",
+      "calculateTheActualSlope": "Gerçek eğimi hesaplayın",
+      "m3": "m = {p0} / {p1} = {p2} ({p3})",
+      "actualSlope2": "Gerçek eğim: {p0}",
+      "calculateTheMinimumRunThe": "ADA'nın izin verdiği minimum mesafeyi hesaplayın",
+      "minimumRunIn": "Minimum mesafe: {p0} inç",
+      "compareTheActualRunWith": "Gerçek mesafeyi minimum mesafeyle karşılaştırın",
+      "inInSoTheSlope": "{p0} inç ≥ {p1} inç, bu nedenle eğim 1:12'ye eşit veya altındadır.",
+      "inInSoTheSlope2": "{p0} inç < {p1} inç, bu nedenle eğim 1:12'den {p2} inç mesafe kadar daha diktir.",
+      "thisCheckCoversTheRunning": "Bu kontrol yalnızca çalışma eğimini kapsar. Genişlik, enine eğim, sahanlıklar, korkuluklar ve kenar koruması da ADA §405'e uymalıdır — güncel ADA Standartlarını kontrol edin.",
+      "verdictCompliantSlopeOnly": "Karar: uygun (yalnızca eğim)",
+      "verdictNotCompliant": "Karar: uygun değil",
+      "graphOfTheCheckedRamp": "Kontrol edilen rampanın grafiği, yükselmesi {p0} inç olan bir dik üçgen olarak ",
+      "overARunOfIn": "{p0} inç mesafe üzerinde ({p1} eğim).",
+      "adaRampComplianceCheckCalculatorSlope": "ADA rampa uygunluk kontrolü — CalculatorSlope",
+      "riseInRunIn": "Yükselme: {p0} inç, Mesafe: {p1} inç",
+      "actualSlope3": "Gerçek eğim: {p0} ({p1})",
+      "verdict2": "Karar: {p0}",
+      "compliantSlopeOnly": "Uygun (yalnızca eğim)",
+      "roadGrade": "Yol eğimi",
+      "risePerMile": "Mil başına yükselme",
+      "ftMi": "{p0} ft/mi",
+      "findTheRisePerMile": "Mil başına yükselmeyi bulun",
+      "risePerMileGrade5": "mil başına yükselme = eğim × 5,280 fit",
+      "risePerMile5280": "mil başına yükselme = {p0} × 5,280 = {p1} fit",
+      "risePerMileFtMi": "Mil başına yükselme: {p0} ft/mi",
+      "graphOfTheRoadGrade": "Yol eğiminin grafiği, yükselmesi {p0} olan bir dik üçgen olarak ",
+      "overARunOf12": "1 mesafe üzerinde ({p0} eğim, {p1}).",
+      "theDistanceCannotBeZero": "Mesafe sıfır olamaz. Fit cinsinden sıfırdan farklı bir mesafe girin.",
+      "drainageGrade": "Drenaj eğimi",
+      "dropOverDistance": "mesafe başına düşüş",
+      "falling": "alçalan",
+      "fallPerFoot": "Fit başına düşüş",
+      "fallPer10Ft": "10 fit başına düşüş",
+      "graphOfTheDrainageFall": "Drenaj düşüşünün grafiği, düşüşü {p0} inç olan bir dik üçgen olarak ",
+      "overFtGrade": "{p0} fit üzerinde ({p1} eğim).",
+      "dropNeeded": "Gerekli düşüş",
+      "aGradeOverFtNeeds": "{p0} eğim, {p1} fit üzerinde {p2} inç ({p3} fit) düşüş gerektirir.",
+      "multiplyTheSlopeByThe2": "Eğimi fit cinsinden mesafeyle çarpın",
+      "dropFtMDistanceFt": "düşüş (fit) = m × mesafe (fit)",
+      "dropFt": "düşüş = {p0} × {p1} = {p2} fit",
+      "dropIn": "Düşüş: {p0} inç",
+      "thePipeLengthCannotBe": "Boru uzunluğu sıfır olamaz. Fit cinsinden sıfırdan farklı bir uzunluk girin.",
+      "pipeSlope": "Boru eğimi",
+      "pipeLengthAlongTheSlope": "Eğim boyunca boru uzunluğu",
+      "dropOverPipeLength": "boru uzunluğu başına düşüş",
+      "graphOfThePipeFall": "Boru düşüşünün grafiği, düşüşü {p0} inç olan bir dik üçgen olarak ",
+      "enterAPositivePipeRun": "Fit cinsinden pozitif bir boru mesafesi girin.",
+      "totalDrop": "Toplam düşüş",
+      "commonGuidanceForAInch": "{p0} inçlik bir boru için yaygın öneri {p1} in/ft ({p2} eğim). {p3} fit üzerinde bu, toplam {p4} inç düşüş demektir. Yerel sıhhi tesisat yönetmeliğini kontrol edin — bu bir öneridir, yönetmelik gereği değildir.",
+      "takeTheCommonGuidanceFor": "Bu boru boyutu için yaygın öneriyi alın",
+      "inchPipeInFtIs": "{p0} inçlik boru: {p1} in/ft, yaygın olarak kullanılan minimum düşüştür.",
+      "thisIsCommonGuidanceNot": "Bu yaygın bir öneridir, yönetmelik alıntısı değildir. Sıhhi tesisat yönetmelikleri yetki alanına göre değişir — yerel yönetmeliği kontrol edin.",
+      "multiplyTheFallPerFoot": "Fit başına düşüşü mesafeyle çarpın",
+      "totalDropInFtRun": "toplam düşüş = (in/ft) × mesafe (fit)",
+      "totalDropIn": "toplam düşüş = {p0} × {p1} = {p2} inç",
+      "totalDropIn2": "Toplam düşüş: {p0} inç",
+      "convertTheFallToA": "Düşüşü yüzde eğime dönüştürün",
+      "gradeInFt12100": "eğim % = (in/ft ÷ 12) × 100",
+      "grade12100": "eğim % = ({p0} ÷ 12) × 100 = {p1}",
+      "landscapeGrade": "Peyzaj eğimi",
+      "feetAndInchesSlope": "Fit ve inç eğimi",
+      "riseOverRunInInches": "inç cinsinden mesafe başına yükselme",
+      "riseTotal": "Yükselme (toplam)",
+      "in2": "{p0} ({p1} inç)",
+      "runTotal": "Mesafe (toplam)",
+      "metricSlope": "Metrik eğim",
+      "slopeLengthM": "Eğim uzunluğu (m)",
+      "riseOverRunInMetres": "metre cinsinden mesafe başına yükselme",
+      "risePer100M": "100 m başına yükselme",
+      "m4": "{p0} m",
+      "fallPer10M": "10 m başına düşüş",
+      "mm": "{p0} mm",
+      "graphOfTheMetricSlope": "Metrik eğimin grafiği, yükselmesi {p0} m olan bir dik üçgen olarak ",
+      "overARunOfM": "{p0} m mesafe üzerinde ({p1} eğim).",
+      "checkTheInputsAboveThe": "Yukarıdaki girdileri kontrol edin — sonuç henüz hesaplanamaz.",
+      "noGraphIsShownYet": "Henüz grafik gösterilmiyor. Eğimi çizmek için geçerli değerler girin.",
+      "enterValuesToCalculateThe": "Sonucu hesaplamak için değerler girin.",
+      "calculatorResetEnterValuesTo": "Hesaplayıcı sıfırlandı. Sonucu hesaplamak için değerler girin.",
+      "statusResult": "{label}: {value}.",
+      "copiedToClipboard": "Panoya kopyalandı.",
+      "copyFailedSelectTheResults": "Kopyalama başarısız — sonuçları el ile seçin.",
+      "graphRunLabel": "Mesafe: {run}",
+      "graphRiseLabel": "Yükselme: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphPointAriaDraggable": "{point} noktası ({x}, {y}) konumunda. Taşımak için ok tuşlarını kullanın.",
+      "graphPointAriaStatic": "{point} noktası ({x}, {y}) konumunda",
+      "graphPointValueText": "({x}, {y})",
+      "graphPointLabel": "{point} ({x}, {y})"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is",
+      "h2": "ADA Rampası Nedir?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/ada-ramp-calculator-diagram.svg",
+          "alt": "ADA Rampa Hesaplayıcı şeması: 1:12 maksimum eğim — 30 inç yükselme için 30 fit mesafe gerekir",
+          "caption": "ADA Rampa Hesaplayıcı — 1:12 maksimum eğim — 30 inç yükselme için 30 fit mesafe gerekir",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Erişilebilir Tasarım ADA Standartları, 405. bölüm, erişilebilir güzergâhlardaki rampalar için gereklilikleri belirler. Bir rampa koşusu, 1:12'den daha dik bir çalışma eğimine sahip olamaz — her 12 inç mesafe için bir inç yükselme, yani 4.76°'de %8.33 eğim. Tek bir koşunun yükselmesi 30 inçle sınırlıdır, bu nedenle daha yüksek yükselmeler koşular arasında düz sahanlıklar gerektirir."
+        },
+        {
+          "type": "p",
+          "text": "Aynı bölüm enine eğimi 1:48 ile sınırlar, en az 36 inç net genişlik gerektirir ve yükselme 6 inçten fazla olduğunda her iki tarafta da korkuluk gerektirir. Bu hesaplayıcı, minimum mesafeyi, koşu sayısını ve sahanlıkları bulmak için eğim ve yükselme sınırlarını uygular ve mevcut bir rampayı 1:12 maksimuma göre kontrol eder."
+        }
+      ]
+    },
+    {
+      "id": "formula",
+      "h2": "ADA Rampa Formülleri",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{asgari mesafe} = \\text{yükselme} \\times 12 \\quad \\text{ve} \\quad \\text{mesafeler} = \\left\\lceil \\frac{\\text{yükselme}}{30} \\right\\rceil"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Sembol",
+            "Anlamı"
+          ],
+          "rows": [
+            [
+              "<em>yükselme</em>",
+              "İnç cinsinden toplam dikey yükselme"
+            ],
+            [
+              "<em>minimum mesafe</em>",
+              "1:12 maksimum eğimde izin verilen en kısa yatay mesafe, inç cinsinden"
+            ],
+            [
+              "<em>koşular</em>",
+              "Rampa koşusu sayısı — her koşu en fazla 30 inç yükselmeye izin verir (§405.6)"
+            ],
+            [
+              "<em>1:12</em>",
+              "ADA maksimum çalışma eğimi (§405.2): %8.33 eğim, 4.76°"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Toplam alan sahanlıkları ekler: biri üstte, biri altta ve biri koşular arasında, her biri en az 60 inç uzunluğunda (§405.7). 36 inçlik yükselme 432 inç mesafe ve bir ara sahanlık gerektirir, toplam alan 432 + 3 × 60 = 612 inç, yani 51 fit olur."
+        }
+      ]
+    },
+    {
+      "id": "how-to",
+      "h2": "ADA Rampa Hesaplayıcı Nasıl Kullanılır?",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Toplam Yükselmeden"
+        },
+        {
+          "type": "p",
+          "text": "Toplam Yükselme modunu seçin ve rampanın çıkması gereken toplam yüksekliği inç cinsinden girin. Hesaplayıcı, 1:12'de minimum yatay mesafeyi, rampa yüzey uzunluğunu, koşu sayısını, ara sahanlıkları ve sahanlıklı toplam alanı verir."
+        },
+        {
+          "type": "h3",
+          "text": "Mevcut Mesafeden"
+        },
+        {
+          "type": "p",
+          "text": "Mevcut Mesafe modunu seçin ve mevcut yatay alanı fit cinsinden girin. Hesaplayıcı, 1:12'de veya altında kalan en yüksek yükselmeyi ve bu yükselmenin ara sahanlık gerektirip gerektirmediğini verir."
+        },
+        {
+          "type": "h3",
+          "text": "Mevcut Bir Rampayı Kontrol Etme"
+        },
+        {
+          "type": "p",
+          "text": "Rampayı Kontrol Et modunu seçin ve rampanın yükselmesini ve mesafesini inç cinsinden girin. Hesaplayıcı, gerçek eğimi ve oranı, ADA'nın izin verdiği minimum mesafeyi ve eğimin §405.2'ye uygun olup olmadığını verir."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "ADA Rampa Hesaplayıcı Örnekleri",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Aşağıdaki her örnek tam hesaplamayı gösterir. Yukarıdaki hesaplayıcıya yüklemek için “Örnek Dene”yi seçin."
+        },
+        {
+          "type": "example",
+          "title": "Örnek 1 — 30 inçlik yükselme",
+          "given": "Verilen: toplam yükselme = 30 inç.",
+          "steps": [
+            "Minimum mesafe = 30 × 12 = 360 inç (30 fit).",
+            "Koşu = ceil(30 / 30) = 1, bu nedenle ara sahanlık gerekmez.",
+            "Yüzey uzunluğu = √(30² + 360²) = 361.25 inç.",
+            "Üst ve alt sahanlıklı alan = 360 + 2 × 60 = 480 inç (40 fit)."
+          ],
+          "answer": "Cevap: minimum mesafe 30 fit, bir koşu, yüzey uzunluğu 361.25 inç.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "360",
+            "y2": "30"
+          },
+          "mode": "rise"
+        },
+        {
+          "type": "example",
+          "title": "Örnek 2 — 36 inçlik yükselme",
+          "given": "Verilen: toplam yükselme = 36 inç.",
+          "steps": [
+            "Minimum mesafe = 36 × 12 = 432 inç (36 fit).",
+            "Koşu = ceil(36 / 30) = 2, bu nedenle bir ara sahanlık gerekir.",
+            "Her koşu, 216 inç mesafede 18 inç yükselir.",
+            "Sahanlıklı alan = 432 + 3 × 60 = 612 inç (51 fit)."
+          ],
+          "answer": "Cevap: minimum mesafe 36 fit, iki koşu, bir ara sahanlık, toplam 51 fit.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "432",
+            "y2": "36"
+          },
+          "mode": "rise"
+        },
+        {
+          "type": "example",
+          "title": "Örnek 3 — Mevcut bir rampayı kontrol etme",
+          "given": "Verilen: yükselme = 9 inç, mesafe = 100 inç.",
+          "steps": [
+            "Gerçek eğim = 9 / 100 = 0.09, yani %9 eğim.",
+            "Oran: 1 / 0.09 = 11.1, bu nedenle oran 1:11.1.",
+            "1:12'de minimum mesafe = 9 × 12 = 108 inç.",
+            "Mesafe 100 inç, yani 8 inç eksik — rampa uygun değil."
+          ],
+          "answer": "Cevap: %9 eğim, uygun değil — mesafe 1:12'den 8 inç eksik.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "100",
+            "y2": "9"
+          },
+          "mode": "rise"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Özel Durumlar ve Sınırlamalar",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bu sayfa, hesaplama amacıyla ADA Standartları §405'i özetler. Yasal tavsiye değildir ve bir tasarımı onaylamaz. Gereklilikler güncel ADA Standartlarına göre kontrol edilmeli ve yerel yönetmelikler ek gereklilikler getirebilir."
+        },
+        {
+          "type": "p",
+          "text": "Uygunluk kontrolü yalnızca çalışma eğimini kapsar. Genişlik, enine eğim, sahanlıklar, korkuluklar, kenar koruması ve yüzeyler de §405'e uymalıdır — eğim kontrolünü geçen bir rampa başka bir gereklilikte başarısız olabilir."
+        },
+        {
+          "type": "p",
+          "text": "1:12'nin alan sınırları nedeniyle mümkün olmadığı mevcut binalarda, ADA kısa yükselmeler için daha dik eğimlere izin verir: 6 inçe kadar yükselmeler için 1:10 ve 3 inçe kadar yükselmeler için 1:8. Yeni inşaat her zaman 1:12'ye uymalıdır."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "İlgili Hesaplayıcılar",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Eğim Hesaplayıcı",
+              "href": "/",
+              "description": "iki noktadan, bir denklemden veya yükselme ve mesafeden bir doğrunun eğimini bulun."
+            },
+            {
+              "name": "Eğim Yüzdesi Hesaplayıcı",
+              "href": "/slope-percentage-calculator/",
+              "description": "bir eğimi yüzdeye dönüştürün veya bir yüzdeyi ondalık eğime geri dönüştürün."
+            },
+            {
+              "name": "Eğim Derece Hesaplayıcı",
+              "href": "/slope-to-degrees-calculator/",
+              "description": "bir eğimi derece cinsinden açıya dönüştürün veya bir açıyı eğime dönüştürün."
+            },
+            {
+              "name": "Rampa Eğimi Hesaplayıcı",
+              "href": "/ramp-slope-calculator/",
+              "description": "herhangi bir rampanın eğimini, açısını ve uzunluğunu hesaplayın."
+            },
+            {
+              "name": "Yüzde Eğim Hesaplayıcı",
+              "href": "/slope-grade-calculator/",
+              "description": "yüzde eğimle doğrudan çalışın."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Sıkça Sorulan Sorular",
+    "items": [
+      {
+        "question": "Tekerlekli sandalye rampası için maksimum ADA eğimi nedir?",
+        "answer": "Maksimum çalışma eğimi 1:12'dir — her 12 inç yatay mesafe için 1 inç yükselme, 4.76°'de %8.33 eğim (ADA §405.2). Bu, yeni inşaat için izin verilen en dik eğimdir."
+      },
+      {
+        "question": "30 inçlik yükselme için rampa ne kadar uzun olmalıdır?",
+        "answer": "1:12'de 30 inçlik yükselme için 360 inç (30 fit) yatay mesafe gerekir. Rampa yüzey uzunluğu √(30² + 360²) = 361.25 inçtir. Tek koşu yeterlidir, çünkü 30 inç koşu başına maksimum yükselmektir."
+      },
+      {
+        "question": "ADA rampasında sahanlıklar ne zaman gereklidir?",
+        "answer": "Her rampanın üstünde ve altında, her 30 inç yükselmeli ve her yön değişikliğinde düz bir sahanlık gereklidir. Sahanlıklar en az 60 inç uzunluğunda ve rampa kadar geniştir."
+      },
+      {
+        "question": "ADA rampalarda korkuluk gerektirir mi?",
+        "answer": "Evet, yükselmesi 6 inçten fazla olan her rampa koşusunun her iki tarafında (§405.8). Korkuluklar 34 ila 38 inç yüksekliğindedir ve rampanın üstünden ve altından 12 inç uzanır."
+      },
+      {
+        "question": "ADA rampası için maksimum enine eğim nedir?",
+        "answer": "Enine eğim — rampanın genişliği boyunca eğim — 1:48'den daha dik olamaz, yani %2.08 eğimdir (§405.3)."
+      },
+      {
+        "question": "ADA rampasının minimum net genişliği nedir?",
+        "answer": "Net genişlik minimum 36 inçtir ve korkulukların sağlandığı yerlerde korkuluklar arasında ölçülür (§405.5)."
+      },
+      {
+        "question": "ADA kapsamında daha dik eğimlere hiç izin verilir mi?",
+        "answer": "Yalnızca, alan sınırları nedeniyle 1:12 eğimin mümkün olmadığı mevcut binalarda: 6 inçe kadar yükselmeler için 1:10 ve 3 inçe kadar yükselmeler için 1:8. Yeni inşaat her zaman 1:12'ye uymalıdır."
+      }
+    ]
+  },
+  "howto": {
+    "name": "ADA Rampa Hesaplayıcı Nasıl Kullanılır?",
+    "steps": [
+      {
+        "name": "Toplam Yükselmeden",
+        "text": "Toplam Yükselme modunu seçin ve rampanın çıkması gereken toplam yüksekliği inç cinsinden girin. Hesaplayıcı, 1:12'de minimum yatay mesafeyi, rampa yüzey uzunluğunu, koşu sayısını, ara sahanlıkları ve sahanlıklı toplam alanı verir."
+      },
+      {
+        "name": "Mevcut Mesafeden",
+        "text": "Mevcut Mesafe modunu seçin ve mevcut yatay alanı fit cinsinden girin. Hesaplayıcı, 1:12'de veya altında kalan en yüksek yükselmeyi ve bu yükselmenin ara sahanlık gerektirip gerektirmediğini verir."
+      },
+      {
+        "name": "Mevcut Bir Rampayı Kontrol Etme",
+        "text": "Rampayı Kontrol Et modunu seçin ve rampanın yükselmesini ve mesafesini inç cinsinden girin. Hesaplayıcı, gerçek eğimi ve oranı, ADA'nın izin verdiği minimum mesafeyi ve eğimin §405.2'ye uygun olup olmadığını verir."
+      }
+    ]
+  },
+  "tryIt": "Örnek Dene",
+  "breadcrumbs": [
+    {
+      "label": "Ana Sayfa",
+      "href": "/"
+    },
+    {
+      "label": "ADA Rampa Hesaplayıcı"
+    }
+  ],
+  "authorNote": "<strong>Yazar: James Smith</strong><br />\nBu sayfadaki matematiksel içerik CalculatorSlope\n<a href=\"/editorial-policy/\">yayın standartlarına</a> uyar: formüller\ndoğrulanmıştır, örnekler hesaplayıcının kendisinden çalışılmıştır ve\nözel durumlar açıkça belirtilmiştir.",
+  "webAppName": "ADA Rampa Hesaplayıcı"
+}

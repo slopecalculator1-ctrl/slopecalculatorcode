@@ -1,0 +1,308 @@
+---
+/**
+ * AdaRampCalculator.astro — ADA Standards 405: 1:12 max slope, 30 in max rise per run, 36 in min clear width, 1:48 max cross slope. Modes: Total Rise, Available Run, Check a Ramp.
+ *
+ * i18n: all static labels/buttons/hints come from the `strings` prop
+ * (defaults to the merged conversions + shell EN_STRINGS). The prop is
+ * serialised into a <script type="application/json"> block and read by
+ * the module script, which passes it to initConversionCalculator() — so
+ * the client-side strings match the server-rendered ones. (Do NOT use
+ * define:vars here: Astro inlines those scripts verbatim inside an
+ * IIFE, which breaks the `import` and leaves the calculator dead.)
+ * Initial result label/value/note are the default-mode outcome for the
+ * worked-example values, computed from the same conversions functions,
+ * so the first paint is localised too — not English behind a JS run.
+ * The initial graph description is the published static wording: the
+ * lib's graphDescFor text is longer (extra sentence, capitalised
+ * subject) — a pre-existing static/JS wording difference, kept
+ * verbatim here for EN parity.
+ */
+import { Fraction } from '../../lib/math/index.js';
+import {
+	EN_STRINGS as CONV_STRINGS,
+	adaFromRise,
+} from '../../lib/calculators/conversions.js';
+import { EN_ERRORS, type SharedErrors } from '../../i18n/errors.js';
+import { EN_STRINGS as SHELL_STRINGS } from '../../lib/calculators/conversionCalculator.js';
+import type { CalculatorStrings } from '../../i18n/content.js';
+
+export interface Props {
+	strings?: CalculatorStrings;
+	errors?: SharedErrors;
+}
+
+/** Merged English fallback: conversions templates + shell templates/ui. */
+const EN_STRINGS: CalculatorStrings = {
+	ui: { ...SHELL_STRINGS.ui, ...CONV_STRINGS.ui },
+	templates: { ...CONV_STRINGS.templates, ...SHELL_STRINGS.templates },
+};
+
+const { strings = EN_STRINGS, errors = EN_ERRORS } = Astro.props;
+const ui = (key: string): string => strings.ui[key] ?? EN_STRINGS.ui[key] ?? key;
+
+// Initial (worked-example) result text: the default-mode outcome.
+const initialOutcome = adaFromRise(new Fraction(30), strings);
+if ('error' in initialOutcome) throw new Error(initialOutcome.error);
+const initialLabel = initialOutcome.primaryLabel;
+const initialValue = initialOutcome.primaryValue;
+const initialNote = initialOutcome.primaryNote;
+// NOTE: verbatim static graph description (see the comment above).
+const initialGraphDesc = "Graph of the ADA ramp as a right triangle with rise 30 in over a minimum run of 360 in.";
+---
+
+
+<section
+	class="calc-section"
+	id="ada-ramp-calculator"
+	aria-labelledby="calculator-heading"
+>
+	<h2 id="calculator-heading" class="visually-hidden">{ui('calculatorHeading')}</h2>
+	<div
+		class="mode-tabs"
+		role="tablist"
+		aria-label={ui('modeLabel')}
+		id="mode-tabs"
+	>
+		<button
+			type="button"
+			role="tab"
+			id="tab-rise"
+			aria-selected="true"
+			aria-controls="panel-rise"
+			data-mode-tab="rise"
+		>
+			{ui('modeRise')}
+		</button>
+		<button
+			type="button"
+			role="tab"
+			id="tab-available-run"
+			aria-selected="false"
+			aria-controls="panel-available-run"
+			data-mode-tab="available-run"
+			tabindex="-1"
+		>
+			{ui('modeAvailableRun')}
+		</button>
+		<button
+			type="button"
+			role="tab"
+			id="tab-check"
+			aria-selected="false"
+			aria-controls="panel-check"
+			data-mode-tab="check"
+			tabindex="-1"
+		>
+			{ui('modeCheck')}
+		</button>
+	</div>
+	<div class="calc-workspace">
+		<div class="calc-card" id="input-panel">
+			<div data-mode-panel="rise" id="panel-rise">
+				<div class="field">
+					<label for="totalRiseIn">{ui('totalRiseLabel')}</label>
+					<input
+						id="totalRiseIn"
+						name="totalRiseIn"
+						inputmode="decimal"
+						aria-describedby="totalRiseIn-hint"
+						autocomplete="off"
+						value="30"
+					/>
+					<p class="field-hint" id="totalRiseIn-hint">
+						{ui('totalRiseHint')}
+					</p>
+				</div>
+			</div>
+			<div data-mode-panel="available-run" id="panel-available-run" hidden>
+				<div class="field">
+					<label for="availableRunFt">{ui('availableRunLabel')}</label>
+					<input
+						id="availableRunFt"
+						name="availableRunFt"
+						inputmode="decimal"
+						aria-describedby="availableRunFt-hint"
+						autocomplete="off"
+						value="20"
+					/>
+					<p class="field-hint" id="availableRunFt-hint">
+						{ui('availableRunHint')}
+					</p>
+				</div>
+			</div>
+			<div data-mode-panel="check" id="panel-check" hidden>
+				<div class="coord-grid">
+				<div class="field">
+					<label for="checkRiseIn">{ui('riseInchesLabel')}</label>
+					<input
+						id="checkRiseIn"
+						name="checkRiseIn"
+						inputmode="decimal"
+						aria-describedby="checkRiseIn-hint"
+						autocomplete="off"
+						value="9"
+					/>
+					<p class="field-hint" id="checkRiseIn-hint">
+						{ui('checkRiseHint')}
+					</p>
+				</div>
+				<div class="field">
+					<label for="checkRunIn">{ui('runInchesLabel')}</label>
+					<input
+						id="checkRunIn"
+						name="checkRunIn"
+						inputmode="decimal"
+						aria-describedby="checkRunIn-hint"
+						autocomplete="off"
+						value="100"
+					/>
+					<p class="field-hint" id="checkRunIn-hint">
+						{ui('checkRunHint')}
+					</p>
+				</div>
+				</div>
+			</div>
+			<div class="calc-actions">
+				<button type="button" class="btn btn-primary" id="calculate-btn">
+					{ui('calculateButton')}
+				</button>
+				<button type="button" class="btn btn-secondary" id="reset-btn">
+					{ui('resetButton')}
+				</button>
+				<button type="button" class="btn btn-ghost" id="try-example-btn">
+					{ui('tryExampleButton')}
+				</button>
+			</div>
+
+			<div
+				id="calc-error"
+				class="validation-message"
+				role="alert"
+				hidden
+			></div>
+			<p id="result-status" class="visually-hidden" aria-live="polite"></p>
+		</div>
+
+		<div class="calc-card" id="results-panel" aria-labelledby="results-heading">
+			<h3 id="results-heading" class="visually-hidden">{ui('resultsHeading')}</h3>
+			<div id="result-empty" class="result-empty" hidden>{ui('resultEmptyInitial')}</div>
+			<div id="result-content">
+				<p class="result-label" id="primary-label">{initialLabel}</p>
+				<p class="result-primary" id="primary-result">{initialValue}</p>
+				<p class="result-note" id="primary-note">{initialNote}</p>
+				<div class="calc-actions">
+					<button type="button" class="btn btn-secondary" id="copy-btn">
+						{ui('copyButton')}
+					</button>
+					<span
+						id="copy-feedback"
+						class="text-small text-muted"
+						role="status"
+						aria-live="polite"
+					></span>
+				</div>
+			</div>
+
+			<details id="graph-details" open>
+				<summary>{ui('graphSummary')}</summary>
+				<div class="graph-wrap">
+					<div id="graph-container"></div>
+				</div>
+				<div class="graph-controls">
+					<button type="button" class="btn btn-secondary" id="zoom-in">
+						{ui('zoomInButton')}
+					</button>
+					<button type="button" class="btn btn-secondary" id="zoom-out">
+						{ui('zoomOutButton')}
+					</button>
+					<button type="button" class="btn btn-secondary" id="graph-reset">
+						{ui('graphResetButton')}
+					</button>
+				</div>
+				<p class="graph-desc" id="graph-desc">{initialGraphDesc}</p>
+			</details>
+
+			<details id="details-details" open>
+				<summary>{ui('detailsSummary')}</summary>
+				<dl class="result-grid" id="result-grid"></dl>
+			</details>
+		</div>
+	</div>
+
+	<section aria-labelledby="steps-heading" class="calc-card" id="steps-section">
+		<h2 id="steps-heading" class="visually-hidden">{ui('stepsHeading')}</h2>
+		<div id="steps-empty" class="result-empty" hidden>{ui('stepsEmpty')}</div>
+		<ol class="steps" id="steps-list"></ol>
+	</section>
+</section>
+
+<script type="application/json" id="ada-ramp-calculator-strings" set:html={JSON.stringify(strings)} />
+<script type="application/json" id="ada-ramp-calculator-errors" set:html={JSON.stringify(errors)} />
+
+<script>
+
+	import {
+		adaFromRise,
+		adaFromRun,
+		adaCheck,
+		fillAdaRise,
+		fillAdaRun,
+		fillAdaCheck,
+	} from '../../lib/calculators/conversions.js';
+	import { initConversionCalculator } from '../../lib/calculators/conversionCalculator.js';
+
+	const stringsEl = document.getElementById('ada-ramp-calculator-strings');
+	const strings = stringsEl?.textContent
+		? JSON.parse(stringsEl.textContent)
+		: undefined;
+	const errorsEl = document.getElementById('ada-ramp-calculator-errors');
+	const errors = errorsEl?.textContent
+		? JSON.parse(errorsEl.textContent)
+		: undefined;
+	/** Client-side label lookup from the parsed strings. The
+	 * frontmatter `ui` helper is server-only and NOT in scope inside
+	 * this <script> (its top-level scope is the bundled module), so
+	 * the config labels below must read through this helper —
+	 * calling the frontmatter `ui` here throws `ui is not defined`
+	 * and the calculator never initialises. */
+	const ui = (key: string): string => strings?.ui?.[key] ?? key;
+	initConversionCalculator(
+		document.getElementById('ada-ramp-calculator'),
+		{
+			title: ui('copyTitle'),
+			defaultMode: 'rise',
+			modes: [
+				{
+					id: 'rise',
+					label: ui('modeRise'),
+					fields: [
+						{ id: 'totalRiseIn', example: '30' },
+					],
+					compute: (v) => adaFromRise(v.totalRiseIn, strings),
+					fillFromRiseRun: fillAdaRise,
+				},
+				{
+					id: 'available-run',
+					label: ui('modeAvailableRun'),
+					fields: [
+						{ id: 'availableRunFt', example: '20' },
+					],
+					compute: (v) => adaFromRun(v.availableRunFt, strings),
+					fillFromRiseRun: fillAdaRun,
+				},
+				{
+					id: 'check',
+					label: ui('modeCheck'),
+					fields: [
+						{ id: 'checkRiseIn', example: '9' },
+						{ id: 'checkRunIn', example: '100' },
+					],
+					compute: (v) => adaCheck(v.checkRiseIn, v.checkRunIn, strings),
+					fillFromRiseRun: fillAdaCheck,
+				},
+			],
+		},
+		strings,
+		errors,
+	);
+</script>

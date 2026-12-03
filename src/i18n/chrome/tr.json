@@ -1,0 +1,386 @@
+{
+  "backToTop": "Yukarı dön",
+  "breadcrumbHome": "Ana Sayfa",
+  "breadcrumbLabel": "Sayfa yolu",
+  "footer": {
+    "allCalculators": "Tüm Hesaplayıcılar",
+    "browse": "Gözat",
+    "calculators": "Hesaplayıcılar",
+    "company": "Şirket",
+    "contact": "İletişim",
+    "copyright": "© {year} CalculatorSlope. Tüm hakları saklıdır.",
+    "description": "Tam kesirler, adım adım çözümler ve etkileşimli grafiklerle ücretsiz eğim hesaplayıcıları.",
+    "legal": "Yasal"
+  },
+  "footerCalculators": [
+    {
+      "group": "Temel Matematik",
+      "links": [
+        {
+          "label": "Eğim Hesaplayıcı",
+          "href": "/"
+        },
+        {
+          "label": "Eğim-Kesim Formu Hesaplayıcı",
+          "href": "/slope-intercept-form-calculator/"
+        },
+        {
+          "label": "Nokta-Eğim Formu Hesaplayıcı",
+          "href": "/point-slope-form-calculator/"
+        },
+        {
+          "label": "Doğru Denklemi Hesaplayıcı",
+          "href": "/line-equation-calculator/"
+        },
+        {
+          "label": "Paralel ve Dik Doğru Hesaplayıcı",
+          "href": "/parallel-perpendicular-line-calculator/"
+        },
+        {
+          "label": "Tablodan Eğim Hesaplayıcı",
+          "href": "/table-slope-calculator/"
+        },
+        {
+          "label": "Yükselme/Mesafe Hesaplayıcı",
+          "href": "/rise-over-run-calculator/"
+        },
+        {
+          "label": "Değişim Hızı Hesaplayıcı",
+          "href": "/average-rate-change-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Dönüştürmeler",
+      "links": [
+        {
+          "label": "Eğim Yüzdesi Hesaplayıcı",
+          "href": "/slope-percentage-calculator/"
+        },
+        {
+          "label": "Eğim Derece Hesaplayıcı",
+          "href": "/slope-to-degrees-calculator/"
+        },
+        {
+          "label": "Eğim Oranı Hesaplayıcı",
+          "href": "/slope-ratio-calculator/"
+        },
+        {
+          "label": "Eğim Dönüştürme Hesaplayıcı",
+          "href": "/slope-conversion-calculator/"
+        },
+        {
+          "label": "Yüzde Eğim Hesaplayıcı",
+          "href": "/slope-grade-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "İnşaat ve Yapı",
+      "links": [
+        {
+          "label": "Çatı Eğimi Hesaplayıcı",
+          "href": "/roof-pitch-calculator/"
+        },
+        {
+          "label": "Rampa Eğimi Hesaplayıcı",
+          "href": "/ramp-slope-calculator/"
+        },
+        {
+          "label": "Yol Eğimi Hesaplayıcı",
+          "href": "/road-slope-calculator/"
+        },
+        {
+          "label": "Drenaj Eğimi Hesaplayıcı",
+          "href": "/drainage-slope-calculator/"
+        },
+        {
+          "label": "Boru Eğimi Hesaplayıcı",
+          "href": "/pipe-slope-calculator/"
+        },
+        {
+          "label": "Peyzaj Eğimi Hesaplayıcı",
+          "href": "/landscape-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Erişilebilirlik",
+      "links": [
+        {
+          "label": "ADA Rampa Hesaplayıcı",
+          "href": "/ada-ramp-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Ölçüm ve Birimler",
+      "links": [
+        {
+          "label": "Yükseklik ve Mesafe Eğim Hesaplayıcı",
+          "href": "/height-distance-slope-calculator/"
+        },
+        {
+          "label": "Fit ve İnç Eğim Hesaplayıcı",
+          "href": "/feet-inches-slope-calculator/"
+        },
+        {
+          "label": "Metrik Eğim Hesaplayıcı",
+          "href": "/metric-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Veri ve Uzmanlaşmış",
+      "links": [
+        {
+          "label": "Doğrusal Regresyon Hesaplayıcı",
+          "href": "/linear-regression-calculator/"
+        },
+        {
+          "label": "NumPy Eğim Hesaplayıcı",
+          "href": "/numpy-slope-calculator/"
+        },
+        {
+          "label": "QGIS Eğim Hesaplayıcı",
+          "href": "/qgis-slope-calculator/"
+        },
+        {
+          "label": "Desmos Eğim Hesaplayıcı",
+          "href": "/desmos-slope-calculator/"
+        },
+        {
+          "label": "Golf Eğim Hesaplayıcı",
+          "href": "/golf-slope-calculator/"
+        }
+      ]
+    }
+  ],
+  "footerCompany": [
+    {
+      "label": "Hakkımızda",
+      "href": "/about/"
+    },
+    {
+      "label": "Yayın Politikası",
+      "href": "/editorial-policy/"
+    },
+    {
+      "label": "Bize Ulaşın",
+      "href": "/contact/"
+    }
+  ],
+  "footerLegal": [
+    {
+      "label": "Gizlilik Politikası",
+      "href": "/privacy-policy/"
+    },
+    {
+      "label": "Kullanım Şartları",
+      "href": "/terms-of-use/"
+    }
+  ],
+  "languageLabel": "Dil",
+  "mainNavLabel": "Ana gezinme",
+  "nav": {
+    "about": "Hakkında",
+    "calculators": "Hesaplayıcılar",
+    "contact": "Bize Ulaşın",
+    "home": "Ana Sayfa",
+    "menu": "Menü"
+  },
+  "navGroups": [
+    {
+      "group": "Temel Matematik",
+      "links": [
+        {
+          "label": "Eğim Hesaplayıcı",
+          "href": "/"
+        },
+        {
+          "label": "İki Noktalı Eğim Hesaplayıcı",
+          "href": "/"
+        },
+        {
+          "label": "Koordinatlardan Eğim Hesaplayıcı",
+          "href": "/"
+        },
+        {
+          "label": "Grafikli Eğim Hesaplayıcı",
+          "href": "/"
+        },
+        {
+          "label": "Doğrusal Eğim Hesaplayıcı",
+          "href": "/"
+        },
+        {
+          "label": "Geometri Eğim Hesaplayıcı",
+          "href": "/"
+        },
+        {
+          "label": "Negatif Eğim Hesaplayıcı",
+          "href": "/#types-of-slope"
+        },
+        {
+          "label": "Eğim-Kesim Formu Hesaplayıcı",
+          "href": "/slope-intercept-form-calculator/"
+        },
+        {
+          "label": "Nokta-Eğim Formu Hesaplayıcı",
+          "href": "/point-slope-form-calculator/"
+        },
+        {
+          "label": "Doğru Denklemi Hesaplayıcı",
+          "href": "/line-equation-calculator/"
+        },
+        {
+          "label": "Paralel ve Dik Doğru Hesaplayıcı",
+          "href": "/parallel-perpendicular-line-calculator/"
+        },
+        {
+          "label": "Tablodan Eğim Hesaplayıcı",
+          "href": "/table-slope-calculator/"
+        },
+        {
+          "label": "Yükselme/Mesafe Hesaplayıcı",
+          "href": "/rise-over-run-calculator/"
+        },
+        {
+          "label": "Değişim Hızı Hesaplayıcı",
+          "href": "/average-rate-change-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Dönüştürmeler",
+      "links": [
+        {
+          "label": "Eğim Yüzdesi Hesaplayıcı",
+          "href": "/slope-percentage-calculator/"
+        },
+        {
+          "label": "Eğim Derece Hesaplayıcı",
+          "href": "/slope-to-degrees-calculator/"
+        },
+        {
+          "label": "Eğim Oranı Hesaplayıcı",
+          "href": "/slope-ratio-calculator/"
+        },
+        {
+          "label": "Eğim Dönüştürme Hesaplayıcı",
+          "href": "/slope-conversion-calculator/"
+        },
+        {
+          "label": "Yüzde Eğim Hesaplayıcı",
+          "href": "/slope-grade-calculator/"
+        },
+        {
+          "label": "Mühendislik Eğim Hesaplayıcı",
+          "href": "/slope-percentage-calculator/"
+        },
+        {
+          "label": "İnşaat Eğim Hesaplayıcı",
+          "href": "/slope-percentage-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "İnşaat ve Yapı",
+      "links": [
+        {
+          "label": "Çatı Eğimi Hesaplayıcı",
+          "href": "/roof-pitch-calculator/"
+        },
+        {
+          "label": "Rampa Eğimi Hesaplayıcı",
+          "href": "/ramp-slope-calculator/"
+        },
+        {
+          "label": "Yol Eğimi Hesaplayıcı",
+          "href": "/road-slope-calculator/"
+        },
+        {
+          "label": "Drenaj Eğimi Hesaplayıcı",
+          "href": "/drainage-slope-calculator/"
+        },
+        {
+          "label": "Boru Eğimi Hesaplayıcı",
+          "href": "/pipe-slope-calculator/"
+        },
+        {
+          "label": "Peyzaj Eğimi Hesaplayıcı",
+          "href": "/landscape-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Erişilebilirlik",
+      "links": [
+        {
+          "label": "ADA Rampa Hesaplayıcı",
+          "href": "/ada-ramp-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Ölçüm ve Birimler",
+      "links": [
+        {
+          "label": "Yükseklik ve Mesafe Eğim Hesaplayıcı",
+          "href": "/height-distance-slope-calculator/"
+        },
+        {
+          "label": "Fit ve İnç Eğim Hesaplayıcı",
+          "href": "/feet-inches-slope-calculator/"
+        },
+        {
+          "label": "Metrik Eğim Hesaplayıcı",
+          "href": "/metric-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Veri ve Uzmanlaşmış",
+      "links": [
+        {
+          "label": "Doğrusal Regresyon Hesaplayıcı",
+          "href": "/linear-regression-calculator/"
+        },
+        {
+          "label": "NumPy Eğim Hesaplayıcı",
+          "href": "/numpy-slope-calculator/"
+        },
+        {
+          "label": "QGIS Eğim Hesaplayıcı",
+          "href": "/qgis-slope-calculator/"
+        },
+        {
+          "label": "Desmos Eğim Hesaplayıcı",
+          "href": "/desmos-slope-calculator/"
+        },
+        {
+          "label": "Golf Eğim Hesaplayıcı",
+          "href": "/golf-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Gözat",
+      "links": [
+        {
+          "label": "Tüm Hesaplayıcılar",
+          "href": "/calculators/"
+        }
+      ]
+    }
+  ],
+  "search": {
+    "clearLabel": "Aramayı temizle",
+    "countTemplate": "{total} hesaplayıcıdan {shown} tanesi gösteriliyor",
+    "label": "Hesaplayıcı ara",
+    "noResultsTemplate": "“{query}” ile eşleşen hesaplayıcı yok. Farklı bir arama deneyin.",
+    "placeholder": "Hesaplayıcı ara…"
+  },
+  "skipLink": "Ana içeriğe atla",
+  "useButtonTemplate": "{name} kullan"
+}

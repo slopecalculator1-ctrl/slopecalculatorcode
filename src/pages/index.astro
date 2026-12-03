@@ -1,0 +1,19 @@
+---
+/**
+ * Homepage — EN thin shell (Phase 2A).
+ * All content comes from src/i18n/pages/home/en.json via
+ * getPageContent(); all chrome from src/i18n/chrome/en.json.
+ * Rendering lives in src/components/i18n/PageRenderer.astro.
+ * Non-English homepages are served by src/pages/[locale]/index.astro
+ * from the same PageRenderer once their JSON lands.
+ */
+import PageRenderer from '../components/i18n/PageRenderer.astro';
+import { getEnglishContent } from '../i18n/pages.ts';
+import { getChrome } from '../i18n/chrome.ts';
+
+const slug = '';
+const content = getEnglishContent(slug);
+const chrome = getChrome('en');
+---
+
+<PageRenderer content={content} chrome={chrome} locale="en" slug={slug} />

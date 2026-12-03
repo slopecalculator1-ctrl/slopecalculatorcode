@@ -1,0 +1,277 @@
+---
+/**
+ * RiseOverRunCalculator.astro — rise over run calculator shell (P09).
+ * Static HTML rendered by Astro; interactivity is wired by
+ * src/lib/calculators/riseOverRun.ts (single shared state, math engine
+ * as the source of truth). Initial values are the worked example
+ * rise 6, run 8 → slope 3/4.
+ *
+ * i18n: all static labels come from the `strings` prop (defaults to
+ * EN_STRINGS); initial rendered result text is produced from the same
+ * templates with the worked-example values, so the no-JS render matches
+ * what init() computes. Strings reach the client script through the
+ * JSON script block below — never define:vars (Astro inlines
+ * define:vars scripts verbatim inside an IIFE, so the `import`
+ * statements inside them never run).
+ */
+import {
+	EN_STRINGS,
+	fillTemplate,
+	type RiseOverRunStrings,
+} from '../../lib/calculators/riseOverRun.js';
+import { EN_ERRORS, type SharedErrors } from '../../i18n/errors.js';
+
+interface Props {
+	strings?: RiseOverRunStrings;
+	errors?: SharedErrors;
+}
+const { strings = EN_STRINGS, errors = EN_ERRORS } = Astro.props;
+
+const ui = (key: string): string => strings.ui[key] ?? EN_STRINGS.ui[key] ?? key;
+const tpl = (key: string, vars: Record<string, string> = {}): string =>
+	fillTemplate(strings.templates[key] ?? EN_STRINGS.templates[key] ?? key, vars);
+---
+
+<section class="calc-section" id="rise-over-run-calculator" aria-labelledby="calculator-heading">
+	<h2 id="calculator-heading" class="visually-hidden">{ui('calculatorHeading')}</h2>
+
+	<div
+		class="mode-tabs"
+		role="tablist"
+		aria-label={ui('modeLabel')}
+		id="mode-tabs"
+	>
+		<button
+			type="button"
+			role="tab"
+			id="tab-find-slope"
+			aria-selected="true"
+			aria-controls="panel-find-slope"
+			data-mode-tab="find-slope"
+		>
+			{ui('modeFindSlope')}
+		</button>
+		<button
+			type="button"
+			role="tab"
+			id="tab-find-rise"
+			aria-selected="false"
+			aria-controls="panel-find-rise"
+			data-mode-tab="find-rise"
+			tabindex="-1"
+		>
+			{ui('modeFindRise')}
+		</button>
+		<button
+			type="button"
+			role="tab"
+			id="tab-find-run"
+			aria-selected="false"
+			aria-controls="panel-find-run"
+			data-mode-tab="find-run"
+			tabindex="-1"
+		>
+			{ui('modeFindRun')}
+		</button>
+	</div>
+
+	<div class="calc-workspace">
+		<div class="calc-card" id="input-panel">
+			<div data-mode-panel="find-slope" id="panel-find-slope">
+				<div class="coord-grid">
+					<div class="field">
+						<label for="rise-input">{ui('riseLabel')}</label>
+						<input
+							id="rise-input"
+							name="rise"
+							inputmode="decimal"
+							autocomplete="off"
+							value="6"
+							aria-describedby="input-format-hint"
+						/>
+					</div>
+					<div class="field">
+						<label for="run-input">{ui('runLabel')}</label>
+						<input
+							id="run-input"
+							name="run"
+							inputmode="decimal"
+							autocomplete="off"
+							value="8"
+							aria-describedby="input-format-hint"
+						/>
+					</div>
+				</div>
+				<p class="field-hint" id="input-format-hint">
+					{ui('inputHint')}
+				</p>
+			</div>
+
+			<div data-mode-panel="find-rise" id="panel-find-rise" hidden>
+				<div class="coord-grid">
+					<div class="field">
+						<label for="slope-rise-input">{ui('slopeLabel')}</label>
+						<input
+							id="slope-rise-input"
+							name="slope"
+							inputmode="decimal"
+							autocomplete="off"
+							value="2"
+							aria-describedby="input-format-hint"
+						/>
+					</div>
+					<div class="field">
+						<label for="run-rise-input">{ui('runLabel')}</label>
+						<input
+							id="run-rise-input"
+							name="run"
+							inputmode="decimal"
+							autocomplete="off"
+							value="5"
+							aria-describedby="input-format-hint"
+						/>
+					</div>
+				</div>
+				<p class="field-hint">
+					{ui('findRiseHint')}
+				</p>
+			</div>
+
+			<div data-mode-panel="find-run" id="panel-find-run" hidden>
+				<div class="coord-grid">
+					<div class="field">
+						<label for="rise-run-input">{ui('riseLabel')}</label>
+						<input
+							id="rise-run-input"
+							name="rise"
+							inputmode="decimal"
+							autocomplete="off"
+							value="12"
+							aria-describedby="input-format-hint"
+						/>
+					</div>
+					<div class="field">
+						<label for="slope-run-input">{ui('slopeLabel')}</label>
+						<input
+							id="slope-run-input"
+							name="slope"
+							inputmode="decimal"
+							autocomplete="off"
+							value="3"
+							aria-describedby="input-format-hint"
+						/>
+					</div>
+				</div>
+				<p class="field-hint">
+					{ui('findRunHint')}
+				</p>
+			</div>
+
+			<div class="calc-actions">
+				<button type="button" class="btn btn-primary" id="calculate-btn">
+					{ui('calculateButton')}
+				</button>
+				<button type="button" class="btn btn-secondary" id="reset-btn">
+					{ui('resetButton')}
+				</button>
+				<button type="button" class="btn btn-ghost" id="try-example-btn">
+					{ui('tryExampleButton')}
+				</button>
+			</div>
+
+			<div
+				id="calc-error"
+				class="validation-message"
+				role="alert"
+				hidden
+			></div>
+			<p id="result-status" class="visually-hidden" aria-live="polite"></p>
+		</div>
+
+		<div class="calc-card" id="results-panel" aria-labelledby="results-heading">
+			<h3 id="results-heading" class="visually-hidden">{ui('resultsHeading')}</h3>
+			<div id="result-empty" class="result-empty" hidden>
+				{ui('resultEmptyInitial')}
+			</div>
+			<div id="result-content">
+				<p class="result-label">{ui('resultLabel')}</p>
+				<p class="result-primary" id="primary-result">3/4</p>
+				<p class="text-small text-muted" id="primary-sub">
+					{tpl('primarySubDecimal', { decimal: '0.75' })}
+				</p>
+				<p class="result-note" id="primary-note">
+					{tpl('primaryNotePositive')}
+				</p>
+				<div class="calc-actions">
+					<button type="button" class="btn btn-secondary" id="copy-btn">
+						{ui('copyButton')}
+					</button>
+					<span
+						id="copy-feedback"
+						class="text-small text-muted"
+						role="status"
+						aria-live="polite"
+					></span>
+				</div>
+			</div>
+
+			<details id="graph-details" open>
+				<summary>{ui('graphSummary')}</summary>
+				<div class="graph-wrap">
+					<div id="graph-container"></div>
+				</div>
+				<p class="graph-desc" id="graph-desc">
+					{tpl('graphDesc', { rise: '6', run: '8', slope: '3/4' })}
+				</p>
+			</details>
+
+			<details id="details-details" open>
+				<summary>{ui('detailsSummary')}</summary>
+				<dl class="result-grid" id="result-grid">
+					<div class="result-item">
+						<dt>{ui('detailSlopeExact')}</dt>
+						<dd id="res-slope">3/4</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('detailSlopeDecimal')}</dt>
+						<dd id="res-slope-decimal">0.75</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('detailRise')}</dt>
+						<dd id="res-rise">6</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('detailRun')}</dt>
+						<dd id="res-run">8</dd>
+					</div>
+				</dl>
+			</details>
+		</div>
+	</div>
+
+	<section aria-labelledby="steps-heading" class="calc-card" id="steps-section">
+		<h2 id="steps-heading" class="visually-hidden">{ui('stepsHeading')}</h2>
+		<div id="steps-empty" class="result-empty" hidden>
+			{ui('stepsEmpty')}
+		</div>
+		<ol class="steps" id="steps-list"></ol>
+	</section>
+</section>
+
+<!-- Calculator strings for the client script (same object as the `strings` prop). Read by the module script below. NOT define:vars: Astro inlines define:vars scripts verbatim inside an IIFE, so the `import` inside the module script would never run. -->
+<script type="application/json" id="rise-over-run-strings" set:html={JSON.stringify(strings)} />
+<script type="application/json" id="rise-over-run-errors" set:html={JSON.stringify(errors)} />
+
+<script>
+	import { initRiseOverRunCalculator } from '../../lib/calculators/riseOverRun.js';
+
+	const el = document.getElementById('rise-over-run-strings');
+	const strings = el ? JSON.parse(el.textContent ?? '{}') : undefined;
+	const errorsEl = document.getElementById('rise-over-run-errors');
+	const errors = errorsEl ? JSON.parse(errorsEl.textContent ?? '{}') : undefined;
+	initRiseOverRunCalculator(
+		document.getElementById('rise-over-run-calculator'),
+		strings,
+		errors,
+	);
+</script>

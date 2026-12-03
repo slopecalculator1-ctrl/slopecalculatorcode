@@ -1,0 +1,646 @@
+{
+  "slug": "roof-pitch-calculator",
+  "title": "Calculadora de inclinação de telhado – Inclinação X/12, caibro e ângulo 2027",
+  "description": "Converta a inclinação do telhado (X/12) em ângulo, grau percentual e inclinação em 2027. Calcule o comprimento do caibro e a elevação total a partir da inclinação e do percurso horizontal.",
+  "h1": "Calculadora de inclinação de telhado",
+  "lead": "A **Calculadora de inclinação do telhado** converte a inclinação do telhado em um ângulo e umo grau percentual ou encontra o comprimento do caibro a partir da inclinação e da extensão horizontal. Insira a inclinação como X/12 e a calculadora fornecerá o ângulo, a inclinação e o fator de caibro.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Calculadora de inclinação do telhado",
+      "modePitch": "Passo (X/12)",
+      "modeRafter": "Comprimento do caibro",
+      "pitchXLabel": "Elevação por 12 polegadas de percurso (X)",
+      "pitchExampleHint": "Insira X na afinação X/12 — por exemplo, 6 para uma afinação 6/12.",
+      "pitchHint": "Insira X no tom X/12.",
+      "runFtLabel": "Percurso horizontal (pés)",
+      "runFtHint": "Insira o percurso horizontal em pés.",
+      "calculateButton": "Calcular o tom",
+      "modeLabel": "Modo da calculadora",
+      "resetButton": "Redefinir",
+      "tryExampleButton": "Testar um exemplo",
+      "resultsHeading": "Resultado",
+      "copyButton": "Copiar resultado",
+      "graphSummary": "Gráfico",
+      "zoomInButton": "Aproximar",
+      "zoomOutButton": "Afastar",
+      "graphResetButton": "Redefinir gráfico",
+      "detailsSummary": "Resultados detalhados",
+      "stepsHeading": "Solução passo a passo",
+      "copyTitle": "Calculadora de inclinação do telhado – CalculatorSlope",
+      "resultEmptyInitial": "Insira a inclinação do telhado para calcular o ângulo e a inclinação.",
+      "stepsEmpty": "As etapas do cálculo aparecerão aqui depois que você calcular o resultado.",
+      "graphTitle": "Gráfico de inclinação",
+      "graphDescription": "Gráfico interativo mostrando a linha que passa pelos dois pontos. Arraste um ponto para alterá-lo ou use as teclas de seta quando um ponto estiver em foco.",
+      "graphAriaLabel": "Gráfico de coordenadas interativo",
+      "graphUndefinedSlopeLabel": "Inclinação indefinida",
+      "graphEmptyText": "Insira dois pontos para desenhar a reta."
+    },
+    "templates": {
+      "inFt": "{p0} pol/pés",
+      "uphill": "ladeira acima",
+      "downhill": "ladeira abaixo",
+      "level": "nivelada",
+      "noLine": "sem reta",
+      "identifyTheRiseAndThe": "Identifique a elevação e o percurso",
+      "riseRun": "Subir = {p0}, executar = {p1} ({p2}).",
+      "noUniqueLine": "Nenhuma linha única",
+      "riseAndRunAreBoth": "Subida e percurso são zero, então os dois pontos são iguais e não existe uma inclinação única.",
+      "divideRiseByRun": "Divida a subida pelo percurso",
+      "mRiseRun": "m = subir / correr",
+      "m0": "m = {p0} / 0",
+      "divisionByZeroIsNot": "A divisão por zero não está definida, portanto a inclinação é indefinida. A linha é vertical.",
+      "slopeUndefined": "Inclinação: indefinida",
+      "divideRiseByRunTo": "Divida a subida pelo percurso para obter a inclinação",
+      "m": "m = {p0} / {p1} = {p2}",
+      "asADecimalM": "Como decimal, m ≈ {p0}.",
+      "asADecimalM2": "Como decimal, m = {p0}.",
+      "slopeM": "Inclinação m = {p0}",
+      "convertTheSlopeToA": "Converta a inclinação em umo grau percentual",
+      "gradeM100": "grau % = m × 100",
+      "grade100": "grau % = {p0} × 100 = {p1}",
+      "grade": "Grau: {p0}",
+      "convertTheSlopeToAn": "Converter a inclinação em um ângulo",
+      "θArctanM": "θ = arctan(m)",
+      "θArctan": "θ = arctan({p0}) = {p1}",
+      "theSignedAngleIsThe": "O ângulo assinado é {p0}; a inclinação da linha é {p1}.",
+      "angleSigned": "Ângulo: {p0} (assinado)",
+      "slopeM2": "Inclinação (m)",
+      "decimalSlope": "Inclinação decimal",
+      "percentGrade": "Grau percentual",
+      "signedAngle": "Ângulo com sinal",
+      "lineInclination": "Inclinação da reta",
+      "ratio1N": "Razão (1:N)",
+      "ratioHV": "Razão (H:V)",
+      "inchesPerFoot": "Polegadas por pé",
+      "millimetresPerMetre": "Milímetros por metro",
+      "mmM": "{p0} mm/m",
+      "undefined": "Indefinida",
+      "noLineIsDrawnRise": "Nenhuma linha é desenhada: elevação e percurso são ambos zero, portanto não existe uma linha única.",
+      "graphOfTheVerticalRise": "Gráfico do {p0} vertical: subida {p1} com percurso zero. A inclinação é indefinida.",
+      "graphOfTheAsA": "Gráfico do {p0} como um triângulo retângulo com elevação {p1} ",
+      "andRunTheSlopeIs": "e execute {p0}. A inclinação é {p1} ",
+      "gradeSignedAngle": "(Grau {p0}, ângulo sinalizado {p1}).",
+      "riseAndRunAreBoth2": "A elevação e o percurso são ambos zero, então não há inclinação a calcular.",
+      "undefinedSlopeTheLineIs": "Inclinação indefinida — a linha é vertical. A inclinação é indefinida porque a mudança horizontal é zero.",
+      "zeroSlopeTheSurfaceIs": "Inclinação zero — a superfície está nivelada.",
+      "gradeSignedAngleInclination": "Grau {p0}, {p1} (ângulo sinalizado {p2}, inclinação {p3}).",
+      "calculatorslope": "{p0} — CalculatorSlope",
+      "riseRun2": "Elevação: {p0}, percurso: {p1}",
+      "slope": "Inclinação: {p0} ({p1})",
+      "slope2": "Inclinação: {p0}",
+      "signedAngle2": "Ângulo assinado: {p0}",
+      "ratio": "Razão: {p0}",
+      "slopeRatio": "Razão de inclinação",
+      "slopeLength": "Comprimento da inclinação",
+      "riseOverRun": "elevação sobre percurso",
+      "1Level": "1:∞ (nível)",
+      "theSurfaceIsLevelThere": "A superfície é nivelada: não há subida para nenhum trecho, então a razão não tem N finito.",
+      "1UnitOfRiseFor": "Unidade de elevação 1 para cada unidade de percurso {p0} (classe {p1}, {p2}).",
+      "percentGradeConvertedToA": "grau percentual convertida em inclinação",
+      "convertThePercentGradeTo": "Converta o grau percentual em uma inclinação decimal",
+      "mPercent100": "m = porcentagem / 100",
+      "m100": "m = {p0} / 100 = {p1}",
+      "decimalSlopeM": "Inclinação decimal m = {p0}",
+      "expressTheSlopeAsA": "Expresse a inclinação como uma razão",
+      "a0GradeIsLevel": "Um grau 0% é nivelada: não há elevação para nenhumo percurso, portanto a razão não tem N finito.",
+      "ratio1Level": "Razão: 1:∞ (nível)",
+      "1NWhereN1": "1:N, onde N = 1 /m",
+      "n1": "N = 1 / {p0} = {p1}",
+      "ratioLevelNoRise": "Razão: nível (sem elevação)",
+      "gradeRatio": "Grau {p0} = razão {p1} ({p2}).",
+      "a0GradeIsLevel2": "Um grau 0% é nivelada, portanto não há elevação em nenhumo percurso.",
+      "a90AngleIsA": "Um ângulo 90° é uma linha vertical, portanto não tem razão finita. Insira um ângulo abaixo de 90°.",
+      "thatAngleHasNoDefined": "Esse ângulo não tem inclinação definida. Insira um ângulo entre −90° e 90°.",
+      "angleConvertedToASlope": "ângulo convertido em inclinação",
+      "convertTheAngleToA": "Converta o ângulo em uma inclinação decimal",
+      "mTanΘ": "m = tan(θ)",
+      "mTan": "m = tan({p0}°) = {p1}",
+      "a0AngleIsLevel": "Um ângulo 0° é nivelado: não há elevação para nenhumo percurso, então a razão não tem N finito.",
+      "ratioGrade": "{p0} = {p1} razão (grau {p2}).",
+      "a0AngleIsLevel2": "Um ângulo 0° é nivelado, portanto não há elevação para nenhumo percurso.",
+      "degrees": "Graus",
+      "decimalSlopeM2": "Inclinação decimal (m)",
+      "risePer100Ft": "Elevação por 100 pés",
+      "ft": "{p0} pés",
+      "signedAngleInclinationDecimalSlope": "Ângulo sinalizado {p0} (inclinação {p1}), inclinação decimal {p2}{p3}.",
+      "ratio2": ", razão {p0}",
+      "graphOfTheConvertedSlope": "Gráfico da inclinação convertida como um triângulo retângulo com elevação {p0} ",
+      "overARunOf1": "durante umo percurso de 1. A inclinação é {p0} ",
+      "grade2": "(Grau {p0}, {p1}).",
+      "slopeConversionCalculatorSlope": "Conversão de inclinação — CalculatorSlope",
+      "source": "Fonte: {p0}",
+      "degrees2": "Graus: {p0}",
+      "percentGrade2": "Grau percentual: {p0}",
+      "decimalSlope2": "Inclinação decimal: {p0}",
+      "inchesPerFoot2": "Polegadas por pé: {p0}",
+      "aZeroSlopeIsLevel": "Uma inclinação zero é nivelada: não há subida para nenhumo percurso, então a razão não tem N finito.",
+      "levelNoRise": "nível (sem elevação)",
+      "a90AngleIsA2": "Um ângulo 90° é uma linha vertical, portanto não tem inclinação finita para converter. Insira um ângulo abaixo de 90°.",
+      "convertDegreesToADecimal": "Converter graus em uma inclinação decimal",
+      "convertTheDecimalSlopeTo": "Converta a inclinação decimal em umo grau percentual",
+      "convertTheDecimalSlopeTo2": "Converta a inclinação decimal em um ângulo",
+      "angle": "Ângulo: {p0}",
+      "aRatioOf10": "Uma razão de 1:0 significaria uma elevação vertical sem percurso. Insira umo percurso diferente de zero.",
+      "convertTheRatioToA": "Converta a razão em uma inclinação decimal",
+      "m1N": "m = 1/N",
+      "m1": "m = 1 / {p0} = {p1}",
+      "m2": "m = {p0}",
+      "convertInchesPerFootTo": "Converter polegadas por pé em uma inclinação decimal",
+      "mInFt12": "m = (pol/pés) / 12",
+      "m12": "m = {p0} / 12 = {p1}",
+      "grade3": "Grau",
+      "slopeGrade": "Grau de inclinação",
+      "elevationChangeOverHorizontalDistance": "mudança de elevação ao longo da distância horizontal",
+      "gradeSignedAngleInclinationFt": "Grau {p0} = ângulo sinalizado {p1} (inclinação {p2}) {p3}, {p4} pés de elevação por 100 pés de percurso.",
+      "readTheRisePer100": "Leia a elevação por unidades de percurso 100",
+      "risePer100Percent": "elevação por 100 = porcentagem",
+      "meansUnitsOfRisePer": "{p0} significa unidades de elevação {p1} por unidades de percurso 100.",
+      "risePer100FtFt": "Elevação por pés 100: pés {p0}",
+      "heightAndDistanceSlope": "Inclinação de altura e distância",
+      "heightChangeOverHorizontalDistance": "mudança de altura ao longo da distância horizontal",
+      "findTheTrueSlopeLength": "Encontre o verdadeiro comprimento da inclinação (hipotenusa)",
+      "lRise²Run²": "L = √(elevação² + percurso²)",
+      "l²²": "L = √({p0}² + {p1}²) = √{p2} = {p3}",
+      "slopeLength2": "Comprimento da inclinação: {p0}",
+      "theHorizontalDistanceCannotBe": "A distância horizontal não pode ser zero. Insira uma distância diferente de zero.",
+      "multiplyTheSlopeByThe": "Multiplique a inclinação pela distância horizontal",
+      "heightMDistance": "altura = m distância ×",
+      "height": "height = {p0} × {p1} = {p2}",
+      "heightChange": "Mudança de altura: {p0}",
+      "roofPitch": "Inclinação do telhado",
+      "angle2": "Ângulo",
+      "rafterFactor": "Fator de viga",
+      "pitchGradeDecimalSlopeRafter": "Passo {p0} = grau {p1}, inclinação decimal {p2}, fator de caibro {p3}.",
+      "convertThePitchToA": "Converta o tom em uma inclinação decimal",
+      "mX12": "m = X / 12",
+      "findTheRafterFactor": "Encontre o fator de caibro",
+      "rafterFactor1M²": "fator de caibro = √(1 + m²)",
+      "rafterFactor1²": "fator de caibro = √(1 + {p0}²) = {p1}",
+      "multiplyTheHorizontalRunBy": "Multiplique o percurso horizontal pelo fator de caibro para obter o comprimento do caibro ao longo da inclinação.",
+      "rafterFactor2": "Fator de viga: {p0}",
+      "graphOfTheRoofSlope": "Gráfico da inclinação do telhado como um triângulo retângulo com elevação {p0} ",
+      "overA12InchRun": "em umo percurso de polegadas 12 (passo {p0}, {p1}).",
+      "roofPitchCalculatorSlope": "Inclinação do telhado – CalculatorSlope",
+      "pitch": "Argumento: {p0}",
+      "theHorizontalRunCannotBe": "O percurso horizontal não pode ser zero. Insira umo percurso diferente de zero em pés.",
+      "rafterLength": "Comprimento do caibro",
+      "forAPitchOverA": "Para uma inclinação {p0} em umo percurso horizontal {p1} pés: elevação total {p2} pés, ângulo {p3}.",
+      "horizontalRun": "Percurso horizontal",
+      "totalRise": "Elevação total",
+      "multiplyTheRunByThe": "Multiplique o percurso pelo fator de caibro",
+      "rafterLengthRunRafterFactor": "comprimento do caibro = fator de caibro executado ×",
+      "rafterLengthFt": "comprimento do caibro = {p0} × {p1} = {p2} pés",
+      "rafterLengthFt2": "Comprimento do caibro: {p0} pés",
+      "findTheTotalRise": "Encontre a elevação total",
+      "totalRiseRunM": "elevação total = percurso × m",
+      "totalRiseFt": "elevação total = {p0} × {p1} = {p2} pés",
+      "totalRiseFt2": "Elevação total: {p0} pés",
+      "rampSlope": "Inclinação da rampa",
+      "rampLength": "Comprimento da rampa",
+      "findTheRampLengthHypotenuse": "Encontre o comprimento da rampa (hipotenusa)",
+      "l²²2": "L = √({p0}² + {p1}²) = {p2}",
+      "rampLength2": "Comprimento da rampa: {p0}",
+      "enterAPositiveTotalRise": "Insira uma elevação total positivo em polegadas.",
+      "minimumHorizontalRun": "Percurso horizontal mínima",
+      "atTheADAMaximumSlope": "Na inclinação máxima ADA de 1:12 (8.33%, 4.76°), um {p0} em subida precisa de pelo menos {p1} em ({p2} pés) de percurso horizontal.",
+      "in": "{p0} em",
+      "maximumSlope": "Inclinação máxima",
+      "inFt2": "{p0} em ({p1} pés)",
+      "rampSurfaceLength": "Comprimento da superfície da rampa",
+      "runsNeeded": "Execuções necessárias",
+      "intermediateLandings": "Desembarques intermediários",
+      "totalFootprintWithLandings": "Pegada total com desembarques",
+      "minimumClearWidth": "Largura livre mínima",
+      "36In": "36 em",
+      "maximumCrossSlope": "Inclinação transversal máxima",
+      "handrails": "Corrimãos",
+      "requiredOnBothSidesRise": "Necessário em ambos os lados (subir acima de 6 em)",
+      "notRequiredBy4058": "Não exigido por §405.8 (aumentar 6 em ou menos)",
+      "applyTheADAMaximumSlope": "Aplique a inclinação máxima ADA de 1:12",
+      "minimumRunRise12": "percurso mínima = elevação × 12",
+      "minimumRun12In": "percurso mínimo = {p0} × 12 = {p1} em",
+      "minimumRunInFt": "Percurso mínima: {p0} em ({p1} pés)",
+      "splitTheRiseIntoRuns": "Divida a elevação em percursos de no máximo 30 em",
+      "runsCeilRise30": "percursos = ceil(rise / 30)",
+      "runsCeil30": "percursos = ceil({p0} / 30) = {p1}",
+      "ada4056LimitsThe": "ADA §405.6 limita a elevação de qualquer percurso única a polegadas 30. Cado percurso após a primeira precisa de um patamar nivelado.",
+      "runIntermediateLanding": "{p0} run{p1}, {p2} patamar intermediário{p3}",
+      "findTheRampSurfaceLength": "Encontre o comprimento da superfície da rampa",
+      "l²²In": "L = √({p0}² + {p1}²) = {p2} em",
+      "surfaceLengthIn": "Comprimento da superfície: {p0} em",
+      "addTheLandingsToGet": "Adicione os patamares para obter a pegada total",
+      "footprintRunIntermediateTopBottom": "pegada = percurso + (intermediário + patamares superiores + inferiores) × 60 em",
+      "footprint60In": "pegada = {p0} + {p1} × 60 = {p2} em",
+      "landingsAreAtLeast60": "Os patamares têm pelo menos 60 polegadas de comprimento (§405.7): um na parte superior, um na parte inferior e um entre os percursos.",
+      "totalFootprintInFt": "Pegada total: {p0} em ({p1} pés)",
+      "graphOfTheADARamp": "Gráfico da rampa ADA como um triângulo retângulo com subida {p0} em ",
+      "overAMinimumRunOf": "sobre umo percurso mínima de {p0} em (inclinação 1:12, 8.33%, 4.76°).",
+      "adaRampCalculatorSlope": "Rampa ADA – CalculatorSlope",
+      "totalRiseIn": "Elevação total: {p0} em",
+      "minimumRunAt112": "Percurso mínima em 1:12: {p0} em ({p1} pés)",
+      "runsIntermediateLandings": "Execuções: {p0}, patamares intermediários: {p1}",
+      "totalFootprintWithLandingsIn": "Pegada total com patamares: {p0} em",
+      "enterAPositiveAvailableRun": "Insira umo percurso disponível positiva em pés.",
+      "maximumRiseAt112": "Elevação máximo em 1:12",
+      "withFtOfRunAvailable": "Com {p0} pés de percurso disponíveis, a subida mais alta que permanece igual ou abaixo da inclinação máxima ADA de 1:12 é {p1} em ({p2} pés).",
+      "availableRun": "Percurso disponível",
+      "ftIn": "{p0} pés ({p1} pol.)",
+      "maximumRise": "Elevação máximo",
+      "landingNeeded": "Aterrissagem necessária",
+      "yesRiseOver30In": "Sim – a subida sobre 30 precisa de um patamar intermediário",
+      "noRiseIs30In": "Não – a elevação é de 30 ou menos",
+      "convertTheAvailableRunTo": "Converta o percurso disponível em polegadas",
+      "ft12In": "{p0} ft × 12 = {p1} em",
+      "theRiseAndTheRun": "A subida e o percurso devem estar na mesma unidade antes da divisão.",
+      "maximumRiseRun12": "elevação máximo = percurso / 12",
+      "maximumRise12In": "elevação máximo = {p0} / 12 = {p1} em",
+      "maximumRiseIn": "Elevação máximo: {p0} em",
+      "checkThe30InchLimit": "Verifique o limite de polegadas 30 por trecho",
+      "oneRunAllowsAtMost": "umo percurso permite no máximo 30 de subida (§405.6)",
+      "inIsOver30In": "{p0} pol. está acima de 30 pol., então a rampa precisa de pelo menos um patamar intermediário.",
+      "inIsWithinThe30": "{p0} in está dentro do limite 30 in, portanto, uma único percurso é suficiente.",
+      "graphOfTheSteepestADA": "Gráfico da rampa ADA mais íngreme que se ajusta à percurso disponível: suba {p0} em ",
+      "overInOfRun1": "acima de {p0} em percurso (inclinação 1:12, 8.33%).",
+      "availableRunFt": "Percurso disponível: {p0} ft",
+      "maximumRiseAt1122": "Elevação máximo em 1:12: {p0} em",
+      "enterAPositiveRiseIn": "Insira uma elevação positivo em polegadas.",
+      "enterAPositiveRunIn": "Insira umo percurso positiva em polegadas.",
+      "complianceCheck": "Verificação de conformidade",
+      "compliant": "Compatível",
+      "notCompliant": "Não compatível",
+      "thisRampSSlopeIs": "A inclinação desta rampa é {p0} ({p1}), que é igual ou inferior ao máximo ADA de 1:12 (8.33%).",
+      "thisRampSSlopeIs2": "A inclinação desta rampa é {p0} ({p1}), mais acentuada que o máximo ADA de 1:12 (8.33%). O percurso é {p2} em resumo.",
+      "rise": "Elevação",
+      "run": "Percurso",
+      "actualSlope": "Inclinação real",
+      "actualAngle": "Ângulo real",
+      "adaMaximumSlope": "Inclinação máxima ADA",
+      "minimumRunRequired": "Percurso mínima necessária",
+      "verdict": "Veredicto",
+      "compliantWith4052Slope": "Compatível com §405.2 (somente inclinação)",
+      "notCompliantRunIsIn": "Não compatível – o percurso é {p0} resumidamente",
+      "maximumRisePerRun": "Elevação máximo por percurso",
+      "30In4056": "30 em (§405.6)",
+      "36In4055": "36 em (§405.5)",
+      "calculateTheActualSlope": "Calcule a inclinação real",
+      "m3": "m = {p0} / {p1} = {p2} ({p3})",
+      "actualSlope2": "Inclinação real: {p0}",
+      "calculateTheMinimumRunThe": "Calcule o percurso mínima que o ADA permite",
+      "minimumRunIn": "Percurso mínima: {p0} em",
+      "compareTheActualRunWith": "Compare o percurso real com a mínima",
+      "inInSoTheSlope": "{p0} em ≥ {p1} em, então a inclinação é igual ou inferior a 1:12.",
+      "inInSoTheSlope2": "{p0} em < {p1} em, então a inclinação é mais acentuada que 1:12 em {p2} em percurso.",
+      "thisCheckCoversTheRunning": "Esta verificação cobre apenas o declive de percurso. Largura, inclinação transversal, patamares, corrimãos e proteção de borda também devem atender à ADA §405 – verifique os padrões atuais da ADA.",
+      "verdictCompliantSlopeOnly": "Veredicto: compatível (somente inclinação)",
+      "verdictNotCompliant": "Veredicto: não conforme",
+      "graphOfTheCheckedRamp": "Gráfico da rampa verificada como um triângulo retângulo com subida {p0} em ",
+      "overARunOfIn": "ao longo de umo percurso de {p0} em (grau {p1}).",
+      "adaRampComplianceCheckCalculatorSlope": "Verificação de conformidade da rampa ADA – CalculatorSlope",
+      "riseInRunIn": "Subir: {p0} em, Percurso: {p1} em",
+      "actualSlope3": "Inclinação real: {p0} ({p1})",
+      "verdict2": "Veredicto: {p0}",
+      "compliantSlopeOnly": "Compatível (somente inclinação)",
+      "roadGrade": "Grau da estrada",
+      "risePerMile": "Elevação por milha",
+      "ftMi": "{p0} pés/mi",
+      "findTheRisePerMile": "Encontre a elevação por milha",
+      "risePerMileGrade5": "elevação por milha = grau × 5,280 pés",
+      "risePerMile5280": "elevação por milha = {p0} × 5,280 = {p1} pés",
+      "risePerMileFtMi": "Elevação por milha: {p0} pés/mi",
+      "graphOfTheRoadGrade": "Gráfico da inclinação da estrada como um triângulo retângulo com elevação {p0} ",
+      "overARunOf12": "em umo percurso de 1 (grau {p0}, {p1}).",
+      "theDistanceCannotBeZero": "A distância não pode ser zero. Insira uma distância diferente de zero em pés.",
+      "drainageGrade": "Grau de drenagem",
+      "dropOverDistance": "cair na distância",
+      "falling": "caindo",
+      "fallPerFoot": "Queda por pé",
+      "fallPer10Ft": "Queda por 10 pés",
+      "graphOfTheDrainageFall": "Gráfico da queda de drenagem como um triângulo retângulo com uma queda de {p0} em ",
+      "overFtGrade": "acima de {p0} pés (grau {p1}).",
+      "dropNeeded": "Queda necessária",
+      "aGradeOverFtNeeds": "Um grau {p0} acima de {p1} pés precisa de uma queda de {p2} em ({p3} pés).",
+      "multiplyTheSlopeByThe2": "Multiplique a inclinação pela distância em pés",
+      "dropFtMDistanceFt": "queda (pés) = m distância × (pés)",
+      "dropFt": "queda = {p0} × {p1} = {p2} pés",
+      "dropIn": "Soltar: {p0} em",
+      "thePipeLengthCannotBe": "O comprimento do tubo não pode ser zero. Insira um comprimento diferente de zero em pés.",
+      "pipeSlope": "Inclinação do tubo",
+      "pipeLengthAlongTheSlope": "Comprimento do tubo ao longo da inclinação",
+      "dropOverPipeLength": "cair sobre o comprimento do tubo",
+      "graphOfThePipeFall": "Gráfico da queda do tubo como um triângulo retângulo com uma queda de {p0} em ",
+      "enterAPositivePipeRun": "Insira um trecho de tubulação positivo em pés.",
+      "totalDrop": "Queda total",
+      "commonGuidanceForAInch": "A orientação comum para um tubo de polegadas {p0} é {p1} pol/pé (classe {p2}). Acima de {p3} pés, isso representa uma queda total de {p4}. Verifique o código de encanamento local - esta é uma orientação, não um requisito de código.",
+      "takeTheCommonGuidanceFor": "Siga a orientação comum para este tamanho de tubo",
+      "inchPipeInFtIs": "Tubo de polegadas {p0}: {p1} pol/ft é a queda mínima comumente usada.",
+      "thisIsCommonGuidanceNot": "Esta é uma orientação comum, não uma citação de código. Os códigos de encanamento variam de acordo com a jurisdição – verifique o código local.",
+      "multiplyTheFallPerFoot": "Multiplique a queda por pé pelo percurso",
+      "totalDropInFtRun": "queda total = (pol./pés) percurso × (pés)",
+      "totalDropIn": "queda total = {p0} × {p1} = {p2} em",
+      "totalDropIn2": "Queda total: {p0} em",
+      "convertTheFallToA": "Converta a queda em umo grau percentual",
+      "gradeInFt12100": "grau % = (polegadas/pés ÷ 12) × 100",
+      "grade12100": "grau % = ({p0} ÷ 12) × 100 = {p1}",
+      "landscapeGrade": "Grau de paisagem",
+      "feetAndInchesSlope": "Inclinação em pés e polegadas",
+      "riseOverRunInInches": "subir ao longo do percurso em polegadas",
+      "riseTotal": "Elevação (total)",
+      "in2": "{p0} ({p1} em)",
+      "runTotal": "Percurso (total)",
+      "metricSlope": "Inclinação métrica",
+      "slopeLengthM": "Comprimento da inclinação (m)",
+      "riseOverRunInMetres": "subida ao longo do percurso em metros",
+      "risePer100M": "Elevação por 100 m",
+      "m4": "{p0}m",
+      "fallPer10M": "Queda por 10 m",
+      "mm": "{p0} mm",
+      "graphOfTheMetricSlope": "Gráfico da inclinação métrica como um triângulo retângulo com elevação {p0} m ",
+      "overARunOfM": "ao longo de umo percurso de {p0} m (grau {p1}).",
+      "checkTheInputsAboveThe": "Verifique os valores acima — o resultado ainda não pode ser calculado.",
+      "noGraphIsShownYet": "Nenhum gráfico é exibido ainda. Insira valores válidos para desenhar a inclinação.",
+      "enterValuesToCalculateThe": "Insira valores para calcular o resultado.",
+      "calculatorResetEnterValuesTo": "Calculadora redefinida. Insira valores para calcular o resultado.",
+      "statusResult": "{label}: {value}.",
+      "copiedToClipboard": "Copiado para a área de transferência.",
+      "copyFailedSelectTheResults": "Falha ao copiar — selecione os resultados manualmente.",
+      "graphRunLabel": "Execute: {run}",
+      "graphRiseLabel": "Elevação: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphPointAriaDraggable": "Aponte {point} para ({x}, {y}). Use as setas para movê-lo.",
+      "graphPointAriaStatic": "Aponte {point} em ({x}, {y})",
+      "graphPointValueText": "({x}, {y})",
+      "graphPointLabel": "{point} ({x}, {y})"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is",
+      "h2": "O que é inclinação do telhado?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/roof-pitch-calculator-diagram.svg",
+          "alt": "Diagrama da calculadora de inclinação do telhado: 26.57° - uma inclinação 6/12 é umo grau 50%",
+          "caption": "Calculadora de inclinação do telhado - 26.57° - uma inclinação 6/12 é umo grau 50%",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "A inclinação do telhado é escrita como X/12: X polegadas de elevação para cada 12 polegadas de extensão horizontal. Um pitch 6/12 aumenta 6 polegadas em relação a umo percurso de 12 polegadas. É a maneira padrão de descrever a inclinação do telhado nos Estados Unidos, porque é lida diretamente em um nível e em uma fita métrica."
+        },
+        {
+          "type": "p",
+          "text": "A inclinação é igual à inclinação na forma de subida: uma inclinação 6/12 tem uma inclinação decimal de 6/12 = 0.5, uma inclinação 50% e um ângulo de 26.57°. O fator de caibro, √(1 + m²), converte o lance horizontal no comprimento do caibro ao longo da inclinação."
+        }
+      ]
+    },
+    {
+      "id": "formula",
+      "h2": "Fórmulas de inclinação do telhado",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "m = \\frac{X}{12} \\quad \\text{e} \\quad \\theta = \\arctan\\left(\\frac{X}{12}\\right) \\quad \\text{e} \\quad \\text{fator de caibro} = \\sqrt{1 + m^2}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Símbolo",
+            "Significado"
+          ],
+          "rows": [
+            [
+              "<em>X</em>",
+              "Elevação em polegadas para cada polegada 12 de percurso - o numerador do pitch"
+            ],
+            [
+              "<em>m</em>",
+              "Inclinação decimal, m = X / 12"
+            ],
+            [
+              "<em>θ</em>",
+              "Ângulo do telhado em graus"
+            ],
+            [
+              "<em>fator de caibro</em>",
+              "Multiplicador para o lance horizontal para obter o comprimento do caibro"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "O comprimento do caibro é o percurso horizontal vezes o fator do caibro, e a elevação total é o percurso vezes a inclinação decimal. Ambos vêm do mesmo triângulo retângulo: o percurso é um lado, a subida é o outro e o caibro é a hipotenusa."
+        }
+      ]
+    },
+    {
+      "id": "how-to",
+      "h2": "Como usar a calculadora de inclinação do telhado",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Do campo"
+        },
+        {
+          "type": "p",
+          "text": "Escolha o modo Pitch e insira X no pitch X/12 e pressione Calcular Pitch. A calculadora fornece o ângulo, o grau percentual, a inclinação decimal e o fator de caibro."
+        },
+        {
+          "type": "h3",
+          "text": "Encontrando o comprimento do caibro"
+        },
+        {
+          "type": "p",
+          "text": "Escolha o modo Rafter Length, insira a inclinação e o percurso horizontal em pés. A calculadora multiplica o percurso pelo fator do caibro para o comprimento do caibro e pela inclinação decimal para a elevação total."
+        },
+        {
+          "type": "h3",
+          "text": "Medindo o tom a partir do solo"
+        },
+        {
+          "type": "p",
+          "text": "Meça a altura vertical da empena e a meia largura horizontal do edifício, divida a altura pela meia largura e multiplique por 12. Por exemplo, uma empena de pés 10 sobre meia largura de pés 20 é (10/20) × 12 = 6/12."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Exemplos de calculadora de inclinação do telhado",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cada exemplo abaixo mostra o cálculo completo. Selecione &ldquo;Tente este exemplo&rdquo; para carregá-lo na calculadora acima."
+        },
+        {
+          "type": "example",
+          "title": "Exemplo 1 — Um argumento de venda 6/12",
+          "given": "Dado: pitch = 6/12.",
+          "steps": [
+            "Inclinação decimal: m = 6 / 12 = 0.5.",
+            "Ângulo: θ = arctan(0.5) = 26.57°.",
+            "Grau percentual: 0.5 × 100 = 50%.",
+            "Fator de viga: √(1 + 0.5²) = √1.25 = 1.118."
+          ],
+          "answer": "Resposta: 6/12 = 26.57° = 50%, fator de caibro 1.118.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "12",
+            "y2": "6"
+          },
+          "mode": "pitch"
+        },
+        {
+          "type": "example",
+          "title": "Exemplo 2 — Comprimento do caibro para um passo 7/12",
+          "given": "Dado: passo = 7/12, percurso horizontal = 16 pés.",
+          "steps": [
+            "Inclinação decimal: m = 7 / 12 = 0.5833.",
+            "Fator de viga: √(1 + 0.5833²) = √1.3403 = 1.158.",
+            "Comprimento do caibro: 16 × 1.158 = 18.52 pés.",
+            "Elevação total: 16 × 0.5833 = 9.33 pés."
+          ],
+          "answer": "Resposta: comprimento do caibro 18.52 pés, elevação total 9.33 pés.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "16",
+            "y2": "9.33"
+          },
+          "mode": "pitch"
+        },
+        {
+          "type": "example",
+          "title": "Exemplo 3 — Um argumento de venda 3/12",
+          "given": "Dado: pitch = 3/12.",
+          "steps": [
+            "Inclinação decimal: m = 3 / 12 = 0.25.",
+            "Ângulo: θ = arctan(0.25) = 14.04°.",
+            "Grau percentual: 0.25 × 100 = 25%.",
+            "Fator de viga: √(1 + 0.25²) = √1.0625 = 1.031."
+          ],
+          "answer": "Resposta: 3/12 = 14.04° = 25%, fator de caibro 1.031.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "12",
+            "y2": "3"
+          },
+          "mode": "pitch"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Casos especiais e limitações",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Uma inclinação de 0/12 é um telhado plano: 0° e grau 0%. Inclinações acima de 12/12 são possíveis — uma inclinação 24/12 é um ângulo de 63.43° — mas o ângulo se aproxima de 90° e nunca o atinge."
+        },
+        {
+          "type": "p",
+          "text": "O comprimento do caibro desta calculadora é o comprimento ao longo da inclinação para um determinado lance horizontal. Não inclui a saliência: adicione o comprimento da saliência vezes o fator do caibro para o caibro completa."
+        },
+        {
+          "type": "p",
+          "text": "No uso moderno, altura e inclinação significam a mesma coisa na notação X/12. Historicamente, a inclinação significava elevação dividida por todo o vão, enquanto a inclinação significava elevação por lance de um lado."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Calculadoras relacionadas",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Calculadora de inclinação",
+              "href": "/",
+              "description": "encontre a inclinação de uma linha de dois pontos, uma equação ou elevação e percurso."
+            },
+            {
+              "name": "Calculadora de inclinação para graus",
+              "href": "/slope-to-degrees-calculator/",
+              "description": "converter uma inclinação em um ângulo em graus ou um ângulo em uma inclinação."
+            },
+            {
+              "name": "Calculadora de porcentagem de inclinação",
+              "href": "/slope-percentage-calculator/",
+              "description": "converter uma inclinação em uma porcentagem ou uma porcentagem de volta em uma inclinação decimal."
+            },
+            {
+              "name": "Calculadora de conversão de inclinação",
+              "href": "/slope-conversion-calculator/",
+              "description": "converter entre graus, porcentagem, razão e polegadas por pé."
+            },
+            {
+              "name": "Calculadora de razão de inclinação",
+              "href": "/slope-ratio-calculator/",
+              "description": "trabalhar diretamente com proporções 1:N e H:V."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Perguntas frequentes",
+    "items": [
+      {
+        "question": "O que significa pitch 6/12?",
+        "answer": "Uma inclinação 6/12 significa que o telhado sobe 6 polegadas para cada 12 polegadas de percurso horizontal. É igual a um ângulo 26.57°, uma inclinação 50% e uma inclinação decimal de 0.5."
+      },
+      {
+        "question": "Como você converte a inclinação do telhado em graus?",
+        "answer": "Considere o arco tangente da altura como um decimal: ângulo = arctan(X/12). Por exemplo, 6/12 fornece arctan(0.5) = 26.57°."
+      },
+      {
+        "question": "Como você encontra o comprimento do caibro?",
+        "answer": "Multiplique o percurso horizontal pelo fator de caibro, √(1 + m²), onde m é a inclinação decimal. Para uma inclinação 7/12 em um percurso de 16 pés: 16 × 1.158 = 18.52 pés."
+      },
+      {
+        "question": "Qual é o fator de caibro?",
+        "answer": "O fator de caibro é o multiplicador que converte um percurso horizontal no comprimento do caibro ao longo da inclinação: √(1 + m²). Para uma inclinação 6/12, ele é 1.118, então um percurso de 12 pés precisa de um caibro de 13.42 pés."
+      },
+      {
+        "question": "A inclinação do telhado é igual à inclinação do telhado?",
+        "answer": "No uso moderno, sim – a notação X/12 significa a mesma coisa para ambos os termos. Historicamente, a inclinação referia-se à elevação dividida pelo vão total, enquanto a inclinação era a elevação por lance de um lado."
+      },
+      {
+        "question": "Qual é a inclinação de um telhado 45°?",
+        "answer": "Um passo 12/12: 12 polegadas de subida por 12 polegadas de percurso, uma inclinação decimal de 1 e umo grau 100%."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Como usar a calculadora de inclinação do telhado",
+    "steps": [
+      {
+        "name": "Do campo",
+        "text": "Escolha o modo Pitch e insira X no pitch X/12 e pressione Calcular Pitch. A calculadora fornece o ângulo, o grau percentual, a inclinação decimal e o fator de caibro."
+      },
+      {
+        "name": "Encontrando o comprimento do caibro",
+        "text": "Escolha o modo Rafter Length, insira a inclinação e o percurso horizontal em pés. A calculadora multiplica o percurso pelo fator do caibro para o comprimento do caibro e pela inclinação decimal para a elevação total."
+      },
+      {
+        "name": "Medindo o tom a partir do solo",
+        "text": "Meça a altura vertical da empena e a meia largura horizontal do edifício, divida a altura pela meia largura e multiplique por 12. Por exemplo, uma empena de pés 10 sobre meia largura de pés 20 é (10/20) × 12 = 6/12."
+      }
+    ]
+  },
+  "tryIt": "Teste este exemplo",
+  "breadcrumbs": [
+    {
+      "label": "Início",
+      "href": "/"
+    },
+    {
+      "label": "Calculadora de inclinação de telhado"
+    }
+  ],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nO conteúdo matemático desta página segue o CalculatorSlope\n<a href=\"/editorial-policy/\">padrões editoriais</a>: as fórmulas são\nverificados, exemplos são trabalhados na própria calculadora e\ncasos especiais são declarados claramente."
+}

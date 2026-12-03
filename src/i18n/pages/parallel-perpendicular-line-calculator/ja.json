@@ -1,0 +1,434 @@
+{
+  "slug": "parallel-perpendicular-line-calculator",
+  "title": "平行線と垂直線の計算機 – 2027年ガイド",
+  "description": "2027年、基準直線に平行または垂直な直線を、与えられた点を通して求めます。傾き、方程式、または2点を入力してください — ステップとグラフ付き。",
+  "h1": "平行線と垂直線の計算機",
+  "lead": "**平行線と垂直線の計算機**は、基準直線に平行または垂直な直線を、与えられた点を通して求めます。基準直線を傾き、方程式、または2点として入力してください。",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "平行線と垂直線の計算機",
+      "modeLabel": "計算機モード",
+      "modeParallel": "平行",
+      "modePerpendicular": "垂直",
+      "refLabel": "基準直線の入力",
+      "refSlopePoint": "傾きと点",
+      "refEquationPoint": "方程式と点",
+      "refTwoPoints": "2点",
+      "refSlopeLabel": "基準の傾き",
+      "refVerticalLabel": "垂直な基準直線",
+      "inputHint": "数値、小数、または分数を入力してください。基準直線が垂直な場合は、代わりにチェックボックスにチェックを入れてください。",
+      "refPointLegend": "基準直線上の点",
+      "refEqLabel": "基準方程式",
+      "equationHint": "y = 2x + 1、2x + 4y = 12、x = 4のような方程式を入力してください。",
+      "refFirstLegend": "基準直線上の第1の点",
+      "refSecondLegend": "基準直線上の第2の点",
+      "twoPointsHint": "基準直線上の2つの異なる点を入力してください。",
+      "throughLegend": "新しい直線が通る点",
+      "calculateButton": "直線を計算",
+      "resetButton": "リセット",
+      "tryExampleButton": "例を試す",
+      "resultsHeading": "結果",
+      "resultEmptyInitial": "基準直線と点を入力して、新しい直線を計算してください。",
+      "resultLabel": "新しい直線",
+      "copyButton": "結果をコピー",
+      "graphSummary": "グラフ",
+      "detailsSummary": "詳細な結果",
+      "detailRefSlope": "基準の傾き",
+      "detailRefEquation": "基準方程式",
+      "detailNewSlope": "新しい傾き",
+      "detailNewEquation": "新しい方程式",
+      "detailRelationship": "関係",
+      "detailIntersection": "交点",
+      "stepsHeading": "ステップバイステップの解法",
+      "stepsEmpty": "計算ステップは、直線を計算した後にここに表示されます。",
+      "graphAriaLabel": "インタラクティブな平行線と垂直線のグラフ",
+      "graphTitle": "平行線と垂直線のグラフ",
+      "graphDescription": "基準直線と、計算された平行線または垂直線を示すインタラクティブなグラフ。通る点をドラッグして新しい直線を移動します。",
+      "graphEmptyText": "値を入力して直線を描いてください。"
+    },
+    "templates": {
+      "errorDegenerateAll": "この方程式はすべての点で満たされるため、一意の直線は決まりません。",
+      "errorDegenerateNone": "この方程式には解がないため、直線を表しません。",
+      "errorNotUniqueLine": "この方程式は一意の直線を表しません。",
+      "errorDistinctPoints": "一意の直線を決定するには、2つの異なる点を入力してください。",
+      "errorEmpty": "上の入力を確認してください — 新しい直線はまだ計算できません。",
+      "graphDescEmpty": "直線はまだ表示されていません。有効な値を入力して、基準直線と新しい直線を描いてください。",
+      "graphDescCoincident": "基準直線{ref}と、{point}を通る{mode}の直線{new}のグラフ。直線は一致します。",
+      "graphDescIntersection": "基準直線{ref}と、{point}を通る{mode}の直線{new}のグラフ。{intersection}で交わります。",
+      "graphDescParallel": "基準直線{ref}と、{point}を通る{mode}の直線{new}のグラフ。直線は平行で、決して交わりません。",
+      "graphModeParallel": "平行",
+      "graphModePerpendicular": "垂直",
+      "primarySubVertical": "新しい傾き: 未定義（垂直な直線）",
+      "primarySub": "新しい傾き: {slope}（小数{decimal}）",
+      "primaryNoteCoincident": "一致 — 新しい直線は基準直線と同じ直線です。",
+      "primaryNoteParallel": "平行な直線 — 同じ傾きで、直線は決して交わりません。",
+      "primaryNotePerp": "垂直な直線 — {point}で直角に交わります。",
+      "detailSlopeUndefined": "未定義",
+      "relationshipCoincident": "一致",
+      "relationshipParallel": "平行",
+      "relationshipPerp": "垂直",
+      "intersectionCoincident": "無数（同じ直線）",
+      "intersectionNone": "なし（平行な直線は決して交わらない）",
+      "statusResult": "新しい直線: {equation}。",
+      "statusReset": "計算機がリセットされました。値を入力して、平行線または垂直線を計算してください。",
+      "copyTitle": "平行線と垂直線の計算機 — CalculatorSlope",
+      "copyRef": "基準直線: {equation}",
+      "copyNewSlopeVertical": "新しい傾き: 未定義（垂直な直線）",
+      "copyNewSlope": "新しい傾き: {slope}",
+      "copyNewLine": "新しい直線: {equation}",
+      "copyThrough": "通る点: {point}",
+      "copyRelationshipCoincident": "関係: 一致",
+      "copyIntersection": "交点: {point}",
+      "copyRelationshipParallel": "関係: 平行（交点なし）",
+      "copySuccess": "クリップボードにコピーしました。",
+      "copyFailed": "コピーに失敗しました — 結果を手動で選択してください。",
+      "graphRefLabel": "基準: {equation}",
+      "graphNewLabel": "新しい: {equation}",
+      "graphIntersectionLabel": "交点{point}",
+      "graphThroughAriaDraggable": "通る点は{point}にあります。矢印キーを使って移動してください。",
+      "graphThroughAriaStatic": "通る点は{point}にあります",
+      "graphPointLabel": "P {point}",
+      "slopeTextUndefined": "未定義（垂直）",
+      "stepTitleIdentifyRef": "ステップ1: 基準直線を特定する",
+      "stepIdentifyRefDetail": "基準直線は{equation}で、傾きは{slope}です。",
+      "stepIdentifyRefResult": "基準: {equation}",
+      "stepTitleParallelSlope": "ステップ2: 平行な傾きを求める",
+      "stepTitlePerpendicularSlope": "ステップ2: 垂直な傾きを求める",
+      "formulaParallel": "m₂ = m₁",
+      "formulaPerpendicular": "m₂ = −1 / m₁",
+      "stepParallelDetail": "平行な直線は同じ傾きを持つため、新しい傾きは基準の傾きと等しくなります。",
+      "stepPerpVerticalDetail": "基準直線は垂直であるため、垂直な直線は傾き0の水平な直線です。負の逆数は、未定義の傾きには適用されません。",
+      "stepPerpZeroDetail": "基準直線は水平（傾き0）であるため、垂直な直線は未定義の傾きを持つ垂直な直線です。負の逆数は、ゼロの傾きには適用されません。",
+      "stepPerpDetail": "垂直な傾きは負の逆数です: m₂ = −1 / {slope} = {newSlope}、m₁ × m₂ = −1。",
+      "stepSlopeResult": "新しい傾き = {slope}",
+      "stepTitlePointSlope": "ステップ3: 与えられた点を通る点斜式を使う",
+      "formulaPointSlope": "y − y₁ = m₂(x − x₁)",
+      "stepPointSlopeVerticalSub": "新しい直線は{point}を通る垂直な直線です。",
+      "stepPointSlopeSub": "y − {y} = {slope}(x − {x})",
+      "stepPointSlopeDetail": "新しい直線は{point}を通ります。",
+      "stepPointSlopeResult": "新しい直線: {equation}",
+      "stepTitleRelationship": "ステップ4: 関係を述べる",
+      "stepRelationshipCoincidentDetail": "通る点は基準直線上にあり、傾きは等しいため、新しい直線は基準直線と一致します — それは同じ直線であり、異なる平行線ではありません。",
+      "stepRelationshipParallelDetail": "2本の直線は同じ傾きを持ちますが異なります。そのため、平行であり、決して交わりません。",
+      "stepRelationshipPerpDetail": "2本の直線は{point}で直角に交わります。",
+      "stepRelationshipCoincidentResult": "一致する直線",
+      "stepRelationshipParallelResult": "平行な直線 — 交点なし",
+      "stepRelationshipPerpResult": "交点: {point}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "平行線と垂直線の計算機の図: 平行な直線y = 2x − 2、垂直な傾き−1/2",
+          "caption": "平行線と垂直線の計算機 — 平行な直線y = 2x − 2、垂直な傾き−1/2",
+          "height": 300,
+          "src": "/images/parallel-perpendicular-line-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "**平行な直線**は同じ方向に走り、決して交わりません。同じ傾きを持ちます。1本の直線の傾きがmの場合、それに平行なすべての直線も傾きmを持ちます。異なる平行な直線は異なる切片を持ちます。切片も同じ場合、直線は一致します — それは同じ直線であり、2本の平行な直線ではありません。",
+          "type": "p"
+        },
+        {
+          "text": "**垂直な直線**は直角（90°）に交わります。有限でゼロでない傾きを持つ直線の場合、その傾きは負の逆数です。1本の直線の傾きがmの場合、それに垂直な直線の傾きは−1/mで、2つの傾きの積は−1です。水平な直線と垂直な直線は特殊な場合です。水平な直線に垂直なものは垂直で、垂直な直線に垂直なものは水平です。",
+          "type": "p"
+        }
+      ],
+      "h2": "平行な直線と垂直な直線とは何ですか？",
+      "id": "what-is-parallel-perpendicular"
+    },
+    {
+      "blocks": [
+        {
+          "text": "平行な直線の場合、傾きは変わりません:",
+          "type": "p"
+        },
+        {
+          "tex": "m_2 = m_1",
+          "type": "formula"
+        },
+        {
+          "text": "垂直な直線の場合、有限でゼロでない基準の傾きにおいて:",
+          "type": "p"
+        },
+        {
+          "tex": "m_2 = -\\frac{1}{m_1} \\qquad m_1 m_2 = -1",
+          "type": "formula"
+        },
+        {
+          "text": "新しい傾きm₂が分かれば、点(x₁, y₁)を通る新しい直線は点斜式から得られます:",
+          "type": "p"
+        },
+        {
+          "tex": "y - y_1 = m_2(x - x_1)",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "記号",
+            "意味"
+          ],
+          "rows": [
+            [
+              "<em>m₁</em>",
+              "基準直線の傾き"
+            ],
+            [
+              "<em>m₂</em>",
+              "新しい直線の傾き"
+            ],
+            [
+              "<em>x₁, y₁</em>",
+              "新しい直線が通る点"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "負の逆数は、有限でゼロでない傾きにのみ適用されます。ゼロの傾きや未定義の傾きには決して適用されません。水平に垂直なものは垂直で、垂直に垂直なものは水平です。",
+          "type": "p"
+        }
+      ],
+      "h2": "平行線と垂直線の公式",
+      "id": "parallel-perpendicular-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "平行または垂直を選択する",
+          "type": "h3"
+        },
+        {
+          "text": "同じ傾きの直線には平行タブを使い、基準直線に対して直角の直線には垂直タブを使います。",
+          "type": "p"
+        },
+        {
+          "text": "基準直線を説明する",
+          "type": "h3"
+        },
+        {
+          "text": "基準の傾きと直線上の点が分かっている場合は傾きと点を使い、基準直線が垂直な場合は代わりに垂直チェックボックスにチェックを入れます。y = 2x + 1のような方程式がある場合は方程式と点を使い、基準直線上の2点がある場合は2点を使います。",
+          "type": "p"
+        },
+        {
+          "text": "点を入力して計算する",
+          "type": "h3"
+        },
+        {
+          "text": "新しい直線が通る点を入力し、直線を計算を押します。計算機は、新しい傾き、新しい直線の方程式、関係、直線が交わる場合の交点を示します。グラフ上の点をドラッグして新しい直線を移動します。",
+          "type": "p"
+        }
+      ],
+      "h2": "平行線と垂直線の計算機の使い方",
+      "id": "how-to-calculate"
+    },
+    {
+      "blocks": [
+        {
+          "text": "以下の各例は、完全な計算を示しています。上の計算機に読み込むには&ldquo;この例を試す&rdquo;を選択してください。",
+          "type": "p"
+        },
+        {
+          "type": "example",
+          "title": "例1 — 平行な直線",
+          "given": "与えられた条件: 基準直線y = 2x + 1と点(3, 4)。",
+          "answer": "答え: y = 2x − 2。直線は平行で、決して交わりません。",
+          "steps": [
+            "基準の傾きは2であるため、平行な傾きも2です。",
+            "点斜式に代入する: y − 4 = 2(x − 3)。",
+            "簡約する: y = 2x − 2。"
+          ],
+          "mode": "平行",
+          "values": {},
+          "attrs": {
+            "ref": "slope-point",
+            "slope": "2",
+            "refx": "0",
+            "refy": "1",
+            "px": "3",
+            "py": "4"
+          }
+        },
+        {
+          "type": "example",
+          "title": "例2 — 垂直な直線",
+          "given": "与えられた条件: 基準直線y = 2x + 1と点(3, 4)。",
+          "answer": "答え: y = −1/2x + 11/2（計算機ではy = −0.5x + 5.5と表示されます）。直線は(9/5, 23/5)で交わります。",
+          "steps": [
+            "基準の傾きは2であるため、垂直な傾きは−1/2です。",
+            "点斜式に代入する: y − 4 = −1/2(x − 3)。",
+            "簡約する: y = −1/2x + 11/2。"
+          ],
+          "mode": "垂直",
+          "values": {},
+          "attrs": {
+            "ref": "slope-point",
+            "slope": "2",
+            "refx": "0",
+            "refy": "1",
+            "px": "3",
+            "py": "4"
+          }
+        },
+        {
+          "type": "example",
+          "title": "例3 — 水平な直線に垂直な直線",
+          "given": "与えられた条件: 基準直線y = 3と点(2, 5)。",
+          "answer": "答え: x = 2。直線は(2, 3)で直角に交わります。",
+          "steps": [
+            "基準の傾きは0であるため、直線は水平です。",
+            "垂直な直線はx = 2を通る垂直な直線です。"
+          ],
+          "mode": "垂直",
+          "values": {},
+          "attrs": {
+            "ref": "slope-point",
+            "slope": "0",
+            "refx": "0",
+            "refy": "3",
+            "px": "2",
+            "py": "5"
+          }
+        },
+        {
+          "type": "example",
+          "title": "例4 — 垂直な直線に平行な直線",
+          "given": "与えられた条件: 基準直線x = 4と点(1, 2)。",
+          "answer": "答え: x = 1。直線は平行で、決して交わりません。",
+          "steps": [
+            "基準直線は垂直であるため、その傾きは未定義です。",
+            "平行な直線も垂直で、x = 1を通ります。"
+          ],
+          "mode": "平行",
+          "values": {},
+          "attrs": {
+            "ref": "slope-point",
+            "vertical": "true",
+            "refx": "4",
+            "refy": "0",
+            "px": "1",
+            "py": "2"
+          }
+        }
+      ],
+      "h2": "平行線と垂直線の計算機の例",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**異なる平行線は決して交わりません。** 切片の異なる平行な直線は、永遠に離れたままです。計算機は、それらについて交点なしと報告します。",
+          "type": "p"
+        },
+        {
+          "text": "**一致する直線。** 通る点が基準直線上にあり、モードが平行の場合、新しい直線は基準直線と同じ直線です — 計算機は、それを異なる平行線と呼ぶ代わりに、そのことを明示します。",
+          "type": "p"
+        },
+        {
+          "text": "**水平な直線と垂直な直線。** 水平に垂直なものは垂直で、垂直に垂直なものは水平です。負の逆数は、ゼロまたは未定義の傾きには決して適用されません。",
+          "type": "p"
+        },
+        {
+          "text": "**直角には等しいスケールが必要です。** グラフは両軸で等しいスケールを使っているため、垂直な直線の直角マーカーは真の直角です — 引き伸ばされたグラフでは間違って見えます。",
+          "type": "p"
+        }
+      ],
+      "h2": "特殊なケースと制限",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "2点、方程式、または上昇と水平距離から直線の傾きを求めます。正確な分数とグラフ付きです。",
+              "href": "/",
+              "name": "傾き計算機"
+            },
+            {
+              "description": "2点から直線のあらゆる形を求めます。",
+              "href": "/line-equation-calculator/",
+              "name": "直線の方程式計算機"
+            },
+            {
+              "description": "既知の傾きを持つ既知の点を通る直線を書きます。",
+              "href": "/point-slope-form-calculator/",
+              "name": "点斜式計算機"
+            },
+            {
+              "description": "直線をy = mx + bとして書きます。",
+              "href": "/slope-intercept-form-calculator/",
+              "name": "傾き切片形計算機"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "関連する計算機",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "よくある質問",
+    "items": [
+      {
+        "answer": "同じ傾きを使います。平行な直線は等しい傾きを持つため、基準直線の傾きがmの場合、点(x₁, y₁)を通る平行な直線はy − y₁ = m(x − x₁)です。例えば、y = 2x + 1に平行で(3, 4)を通る直線はy = 2x − 2です。",
+        "question": "与えられた直線に平行な直線はどう求めますか？"
+      },
+      {
+        "answer": "傾きの負の逆数を使います。基準直線の傾きが有限でゼロでないmの場合、垂直な傾きは−1/mです。y = 2x + 1に垂直で(3, 4)を通る直線の傾きは−1/2で、方程式はy = −0.5x + 5.5です。",
+        "question": "与えられた直線に垂直な直線はどう求めますか？"
+      },
+      {
+        "answer": "垂直な直線です。水平な直線の傾きは0で、負の逆数はゼロの傾きには適用されません — 垂直な直線は垂直で、未定義の傾きを持ちます。例えば、y = 3に垂直で(2, 5)を通る直線はx = 2です。",
+        "question": "水平な直線に垂直なものは何ですか？"
+      },
+      {
+        "answer": "水平な直線です。垂直な直線の傾きは未定義であるため、負の逆数はそれには適用されません — 垂直な直線は水平で、傾きは0です。例えば、x = 4に垂直で(1, 2)を通る直線はy = 2です。",
+        "question": "垂直な直線に垂直なものは何ですか？"
+      },
+      {
+        "answer": "別の垂直な直線です。x = 4に平行で(1, 2)を通る直線はx = 1です。x座標は一定のままで、傾きは未定義のままです。",
+        "question": "垂直な直線に平行なものは何ですか？"
+      },
+      {
+        "answer": "異なる平行な直線は決して交わりません — 同じ傾きを持ちますが、異なる切片を持つため、同じ距離を保ったままです。唯一の例外は一致する直線です。新しい直線が同じ傾きで基準直線上の点を通る場合、それは同じ直線であり、異なる平行線ではありません。",
+        "question": "平行な直線は交わることがありますか？"
+      },
+      {
+        "answer": "垂直な直線は常にちょうど1点で交わり、直角（90°）に交わります。計算機は交点を示し、グラフ上に直角をマークします。",
+        "question": "垂直な直線はどこで交わりますか？"
+      }
+    ]
+  },
+  "howto": {
+    "name": "平行線と垂直線の計算機の使い方",
+    "steps": [
+      {
+        "name": "平行または垂直を選択する",
+        "text": "同じ傾きの直線には平行タブを使い、基準直線に対して直角の直線には垂直タブを使います。"
+      },
+      {
+        "name": "基準直線を説明する",
+        "text": "基準の傾きと直線上の点が分かっている場合は傾きと点を使い、基準直線が垂直な場合は代わりに垂直チェックボックスにチェックを入れます。y = 2x + 1のような方程式がある場合は方程式と点を使い、基準直線上の2点がある場合は2点を使います。"
+      },
+      {
+        "name": "点を入力して計算する",
+        "text": "新しい直線が通る点を入力し、直線を計算を押します。計算機は、新しい傾き、新しい直線の方程式、関係、直線が交わる場合の交点を示します。グラフ上の点をドラッグして新しい直線を移動します。"
+      }
+    ]
+  },
+  "tryIt": "この例を試す",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "ホーム"
+    },
+    {
+      "label": "平行線と垂直線の計算機"
+    }
+  ],
+  "authorNote": "<strong>著者: James Smith</strong><br />\nこのページの数学コンテンツは、CalculatorSlopeの\n<a href=\"/editorial-policy/\">編集基準</a>に従っています。公式は\n検証され、例は計算機自体から作成され、\n特殊なケースは明確に述べられています。"
+}

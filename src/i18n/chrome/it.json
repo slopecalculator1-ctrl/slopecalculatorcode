@@ -1,0 +1,386 @@
+{
+  "backToTop": "Torna su",
+  "breadcrumbHome": "Home",
+  "breadcrumbLabel": "Percorso di navigazione",
+  "footer": {
+    "allCalculators": "Tutti i calcolatori",
+    "browse": "Sfoglia",
+    "calculators": "Calcolatori",
+    "company": "Azienda",
+    "contact": "Contatti",
+    "copyright": "© {year} CalculatorSlope. Tutti i diritti riservati.",
+    "description": "Calcolatori di pendenza gratuiti con frazioni esatte, soluzioni passo passo e grafici interattivi.",
+    "legal": "Note legali"
+  },
+  "footerCalculators": [
+    {
+      "group": "Matematica di base",
+      "links": [
+        {
+          "label": "Calcolatore di pendenza",
+          "href": "/"
+        },
+        {
+          "label": "Calcolatore della forma pendenza-intercetta",
+          "href": "/slope-intercept-form-calculator/"
+        },
+        {
+          "label": "Calcolatore della forma punto-pendenza",
+          "href": "/point-slope-form-calculator/"
+        },
+        {
+          "label": "Calcolatore dell’equazione di una retta",
+          "href": "/line-equation-calculator/"
+        },
+        {
+          "label": "Calcolatore di rette parallele e perpendicolari",
+          "href": "/parallel-perpendicular-line-calculator/"
+        },
+        {
+          "label": "Calcolatore di pendenza da tabella",
+          "href": "/table-slope-calculator/"
+        },
+        {
+          "label": "Calcolatore di pendenza (dislivello su distanza)",
+          "href": "/rise-over-run-calculator/"
+        },
+        {
+          "label": "Calcolatore del tasso medio di variazione",
+          "href": "/average-rate-change-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Conversioni",
+      "links": [
+        {
+          "label": "Calcolatore di pendenza percentuale",
+          "href": "/slope-percentage-calculator/"
+        },
+        {
+          "label": "Calcolatore di conversione da pendenza a gradi",
+          "href": "/slope-to-degrees-calculator/"
+        },
+        {
+          "label": "Calcolatore di rapporto di pendenza",
+          "href": "/slope-ratio-calculator/"
+        },
+        {
+          "label": "Calcolatore di conversione di pendenza",
+          "href": "/slope-conversion-calculator/"
+        },
+        {
+          "label": "Calcolatore di grado di pendenza",
+          "href": "/slope-grade-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Costruzione ed edilizia",
+      "links": [
+        {
+          "label": "Calcolatore di pendenza del tetto",
+          "href": "/roof-pitch-calculator/"
+        },
+        {
+          "label": "Calcolatore di pendenza di rampa",
+          "href": "/ramp-slope-calculator/"
+        },
+        {
+          "label": "Calcolatore di pendenza stradale",
+          "href": "/road-slope-calculator/"
+        },
+        {
+          "label": "Calcolatore di pendenza di drenaggio",
+          "href": "/drainage-slope-calculator/"
+        },
+        {
+          "label": "Calcolatore di pendenza di tubazioni",
+          "href": "/pipe-slope-calculator/"
+        },
+        {
+          "label": "Calcolatore di pendenza per paesaggistica",
+          "href": "/landscape-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Accessibilità",
+      "links": [
+        {
+          "label": "Calcolatore di rampa ADA",
+          "href": "/ada-ramp-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Misure e unità",
+      "links": [
+        {
+          "label": "Calcolatore di pendenza da altezza e distanza",
+          "href": "/height-distance-slope-calculator/"
+        },
+        {
+          "label": "Calcolatore di pendenza in piedi e pollici",
+          "href": "/feet-inches-slope-calculator/"
+        },
+        {
+          "label": "Calcolatore di pendenza metrico",
+          "href": "/metric-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Dati e strumenti specializzati",
+      "links": [
+        {
+          "label": "Calcolatore di regressione lineare",
+          "href": "/linear-regression-calculator/"
+        },
+        {
+          "label": "Calcolatore di pendenza NumPy",
+          "href": "/numpy-slope-calculator/"
+        },
+        {
+          "label": "Calcolatore di pendenza QGIS",
+          "href": "/qgis-slope-calculator/"
+        },
+        {
+          "label": "Calcolatore di pendenza Desmos",
+          "href": "/desmos-slope-calculator/"
+        },
+        {
+          "label": "Calcolatore di pendenza da golf",
+          "href": "/golf-slope-calculator/"
+        }
+      ]
+    }
+  ],
+  "footerCompany": [
+    {
+      "label": "Chi siamo",
+      "href": "/about/"
+    },
+    {
+      "label": "Politica editoriale",
+      "href": "/editorial-policy/"
+    },
+    {
+      "label": "Contattaci",
+      "href": "/contact/"
+    }
+  ],
+  "footerLegal": [
+    {
+      "label": "Informativa sulla privacy",
+      "href": "/privacy-policy/"
+    },
+    {
+      "label": "Termini di utilizzo",
+      "href": "/terms-of-use/"
+    }
+  ],
+  "languageLabel": "Lingua",
+  "mainNavLabel": "Navigazione principale",
+  "nav": {
+    "about": "Chi siamo",
+    "calculators": "Calcolatori",
+    "contact": "Contattaci",
+    "home": "Home",
+    "menu": "Menu"
+  },
+  "navGroups": [
+    {
+      "group": "Matematica di base",
+      "links": [
+        {
+          "label": "Calcolatore di pendenza",
+          "href": "/"
+        },
+        {
+          "label": "Calcolatore di pendenza da due punti",
+          "href": "/"
+        },
+        {
+          "label": "Calcolatore di pendenza da coordinate",
+          "href": "/"
+        },
+        {
+          "label": "Calcolatore di pendenza con grafico",
+          "href": "/"
+        },
+        {
+          "label": "Calcolatore di pendenza lineare",
+          "href": "/"
+        },
+        {
+          "label": "Calcolatore di pendenza geometrica",
+          "href": "/"
+        },
+        {
+          "label": "Calcolatore di pendenza negativa",
+          "href": "/#types-of-slope"
+        },
+        {
+          "label": "Calcolatore della forma pendenza-intercetta",
+          "href": "/slope-intercept-form-calculator/"
+        },
+        {
+          "label": "Calcolatore della forma punto-pendenza",
+          "href": "/point-slope-form-calculator/"
+        },
+        {
+          "label": "Calcolatore dell’equazione di una retta",
+          "href": "/line-equation-calculator/"
+        },
+        {
+          "label": "Calcolatore di rette parallele e perpendicolari",
+          "href": "/parallel-perpendicular-line-calculator/"
+        },
+        {
+          "label": "Calcolatore di pendenza da tabella",
+          "href": "/table-slope-calculator/"
+        },
+        {
+          "label": "Calcolatore di pendenza (dislivello su distanza)",
+          "href": "/rise-over-run-calculator/"
+        },
+        {
+          "label": "Calcolatore del tasso medio di variazione",
+          "href": "/average-rate-change-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Conversioni",
+      "links": [
+        {
+          "label": "Calcolatore di pendenza percentuale",
+          "href": "/slope-percentage-calculator/"
+        },
+        {
+          "label": "Calcolatore di conversione da pendenza a gradi",
+          "href": "/slope-to-degrees-calculator/"
+        },
+        {
+          "label": "Calcolatore di rapporto di pendenza",
+          "href": "/slope-ratio-calculator/"
+        },
+        {
+          "label": "Calcolatore di conversione di pendenza",
+          "href": "/slope-conversion-calculator/"
+        },
+        {
+          "label": "Calcolatore di grado di pendenza",
+          "href": "/slope-grade-calculator/"
+        },
+        {
+          "label": "Calcolatore di pendenza per ingegneri",
+          "href": "/slope-percentage-calculator/"
+        },
+        {
+          "label": "Calcolatore di pendenza per costruzioni",
+          "href": "/slope-percentage-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Costruzione ed edilizia",
+      "links": [
+        {
+          "label": "Calcolatore di pendenza del tetto",
+          "href": "/roof-pitch-calculator/"
+        },
+        {
+          "label": "Calcolatore di pendenza di rampa",
+          "href": "/ramp-slope-calculator/"
+        },
+        {
+          "label": "Calcolatore di pendenza stradale",
+          "href": "/road-slope-calculator/"
+        },
+        {
+          "label": "Calcolatore di pendenza di drenaggio",
+          "href": "/drainage-slope-calculator/"
+        },
+        {
+          "label": "Calcolatore di pendenza di tubazioni",
+          "href": "/pipe-slope-calculator/"
+        },
+        {
+          "label": "Calcolatore di pendenza per paesaggistica",
+          "href": "/landscape-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Accessibilità",
+      "links": [
+        {
+          "label": "Calcolatore di rampa ADA",
+          "href": "/ada-ramp-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Misure e unità",
+      "links": [
+        {
+          "label": "Calcolatore di pendenza da altezza e distanza",
+          "href": "/height-distance-slope-calculator/"
+        },
+        {
+          "label": "Calcolatore di pendenza in piedi e pollici",
+          "href": "/feet-inches-slope-calculator/"
+        },
+        {
+          "label": "Calcolatore di pendenza metrico",
+          "href": "/metric-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Dati e strumenti specializzati",
+      "links": [
+        {
+          "label": "Calcolatore di regressione lineare",
+          "href": "/linear-regression-calculator/"
+        },
+        {
+          "label": "Calcolatore di pendenza NumPy",
+          "href": "/numpy-slope-calculator/"
+        },
+        {
+          "label": "Calcolatore di pendenza QGIS",
+          "href": "/qgis-slope-calculator/"
+        },
+        {
+          "label": "Calcolatore di pendenza Desmos",
+          "href": "/desmos-slope-calculator/"
+        },
+        {
+          "label": "Calcolatore di pendenza da golf",
+          "href": "/golf-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Sfoglia",
+      "links": [
+        {
+          "label": "Tutti i calcolatori",
+          "href": "/calculators/"
+        }
+      ]
+    }
+  ],
+  "search": {
+    "clearLabel": "Cancella ricerca",
+    "countTemplate": "Visualizzazione di {shown} calcolatori su {total}",
+    "label": "Cerca calcolatori",
+    "noResultsTemplate": "Nessun calcolatore corrisponde a “{query}”. Prova un’altra ricerca.",
+    "placeholder": "Cerca calcolatori…"
+  },
+  "skipLink": "Vai al contenuto principale",
+  "useButtonTemplate": "Utilizza {name}"
+}

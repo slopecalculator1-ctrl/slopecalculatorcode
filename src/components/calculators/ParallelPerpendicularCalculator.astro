@@ -1,0 +1,384 @@
+---
+/**
+ * ParallelPerpendicularCalculator.astro — parallel and perpendicular line
+ * calculator shell (P08). Static HTML rendered by Astro; interactivity is
+ * wired by src/lib/calculators/parallelPerpendicular.ts (single shared
+ * state, math engine as the source of truth). Initial values are the
+ * worked example: reference y = 2x + 1 through (0, 1), new parallel line
+ * through (3, 4) → y = 2x − 2.
+ *
+ * i18n: all static labels come from the `strings` prop (defaults to
+ * EN_STRINGS); initial rendered result text is produced from the same
+ * templates with the worked-example values, so the no-JS render matches
+ * what init() computes. Strings reach the client script through the
+ * JSON script block below — never define:vars (Astro inlines
+ * define:vars scripts verbatim inside an IIFE, so the `import`
+ * statements inside them never run).
+ */
+import {
+	EN_STRINGS,
+	fillTemplate,
+	type ParallelPerpendicularStrings,
+} from '../../lib/calculators/parallelPerpendicular.js';
+import { EN_ERRORS, type SharedErrors } from '../../i18n/errors.js';
+
+interface Props {
+	strings?: ParallelPerpendicularStrings;
+	errors?: SharedErrors;
+}
+const { strings = EN_STRINGS, errors = EN_ERRORS } = Astro.props;
+
+const ui = (key: string): string => strings.ui[key] ?? EN_STRINGS.ui[key] ?? key;
+const tpl = (key: string, vars: Record<string, string> = {}): string =>
+	fillTemplate(strings.templates[key] ?? EN_STRINGS.templates[key] ?? key, vars);
+
+// Worked example: reference y = 2x + 1 through (0, 1), new parallel line
+// through (3, 4) → y = 2x − 2, slope 2.
+const example = {
+	ref: 'y = 2x + 1',
+	new: 'y = 2x − 2',
+	point: '(3, 4)',
+};
+---
+
+<section class="calc-section" id="parallel-perpendicular-calculator" aria-labelledby="calculator-heading">
+	<h2 id="calculator-heading" class="visually-hidden">{ui('calculatorHeading')}</h2>
+
+	<div
+		class="mode-tabs"
+		role="tablist"
+		aria-label={ui('modeLabel')}
+		id="mode-tabs"
+	>
+		<button
+			type="button"
+			role="tab"
+			id="tab-parallel"
+			aria-selected="true"
+			aria-controls="panel-slope-point"
+			data-mode-tab="parallel"
+		>
+			{ui('modeParallel')}
+		</button>
+		<button
+			type="button"
+			role="tab"
+			id="tab-perpendicular"
+			aria-selected="false"
+			aria-controls="panel-slope-point"
+			data-mode-tab="perpendicular"
+			tabindex="-1"
+		>
+			{ui('modePerpendicular')}
+		</button>
+	</div>
+
+	<div class="calc-workspace">
+		<div class="calc-card" id="input-panel">
+			<div
+				class="mode-tabs"
+				role="tablist"
+				aria-label={ui('refLabel')}
+				id="ref-tabs"
+			>
+				<button
+					type="button"
+					role="tab"
+					id="tab-ref-slope-point"
+					aria-selected="true"
+					aria-controls="panel-slope-point"
+					data-ref-tab="slope-point"
+				>
+					{ui('refSlopePoint')}
+				</button>
+				<button
+					type="button"
+					role="tab"
+					id="tab-ref-equation-point"
+					aria-selected="false"
+					aria-controls="panel-equation-point"
+					data-ref-tab="equation-point"
+					tabindex="-1"
+				>
+					{ui('refEquationPoint')}
+				</button>
+				<button
+					type="button"
+					role="tab"
+					id="tab-ref-two-points"
+					aria-selected="false"
+					aria-controls="panel-two-points"
+					data-ref-tab="two-points"
+					tabindex="-1"
+				>
+					{ui('refTwoPoints')}
+				</button>
+			</div>
+
+			<div data-ref-panel="slope-point" id="panel-slope-point">
+				<div class="coord-grid">
+					<div class="field">
+						<label for="ref-slope-input">{ui('refSlopeLabel')}</label>
+						<input
+							id="ref-slope-input"
+							name="ref-slope"
+							inputmode="decimal"
+							autocomplete="off"
+							value="2"
+							aria-describedby="input-format-hint"
+						/>
+					</div>
+					<div class="field">
+						<label for="ref-vertical-input">{ui('refVerticalLabel')}</label>
+						<input
+							id="ref-vertical-input"
+							name="ref-vertical"
+							type="checkbox"
+						/>
+					</div>
+				</div>
+				<p class="field-hint" id="input-format-hint">
+					{ui('inputHint')}
+				</p>
+				<fieldset class="point-group">
+					<legend>{ui('refPointLegend')}</legend>
+					<div class="coord-grid">
+						<div class="field">
+							<label for="ref-x-input">X</label>
+							<input
+								id="ref-x-input"
+								name="ref-x"
+								inputmode="decimal"
+								autocomplete="off"
+								value="0"
+							/>
+						</div>
+						<div class="field">
+							<label for="ref-y-input">Y</label>
+							<input
+								id="ref-y-input"
+								name="ref-y"
+								inputmode="decimal"
+								autocomplete="off"
+								value="1"
+							/>
+						</div>
+					</div>
+				</fieldset>
+			</div>
+
+			<div data-ref-panel="equation-point" id="panel-equation-point" hidden>
+				<div class="field">
+					<label for="ref-equation-input">{ui('refEqLabel')}</label>
+					<input
+						id="ref-equation-input"
+						name="ref-equation"
+						inputmode="text"
+						autocomplete="off"
+						value="y = 2x + 1"
+						aria-describedby="equation-hint"
+					/>
+					<p class="field-hint" id="equation-hint">
+						{ui('equationHint')}
+					</p>
+				</div>
+			</div>
+
+			<div data-ref-panel="two-points" id="panel-two-points" hidden>
+				<fieldset class="point-group">
+					<legend>{ui('refFirstLegend')}</legend>
+					<div class="coord-grid">
+						<div class="field">
+							<label for="ref-x1-input">X₁</label>
+							<input
+								id="ref-x1-input"
+								name="ref-x1"
+								inputmode="decimal"
+								autocomplete="off"
+								value="0"
+							/>
+						</div>
+						<div class="field">
+							<label for="ref-y1-input">Y₁</label>
+							<input
+								id="ref-y1-input"
+								name="ref-y1"
+								inputmode="decimal"
+								autocomplete="off"
+								value="1"
+							/>
+						</div>
+					</div>
+				</fieldset>
+				<fieldset class="point-group">
+					<legend>{ui('refSecondLegend')}</legend>
+					<div class="coord-grid">
+						<div class="field">
+							<label for="ref-x2-input">X₂</label>
+							<input
+								id="ref-x2-input"
+								name="ref-x2"
+								inputmode="decimal"
+								autocomplete="off"
+								value="1"
+							/>
+						</div>
+						<div class="field">
+							<label for="ref-y2-input">Y₂</label>
+							<input
+								id="ref-y2-input"
+								name="ref-y2"
+								inputmode="decimal"
+								autocomplete="off"
+								value="3"
+							/>
+						</div>
+					</div>
+				</fieldset>
+				<p class="field-hint">
+					{ui('twoPointsHint')}
+				</p>
+			</div>
+
+			<fieldset class="point-group">
+				<legend>{ui('throughLegend')}</legend>
+				<div class="coord-grid">
+					<div class="field">
+						<label for="through-x-input">X</label>
+						<input
+							id="through-x-input"
+							name="through-x"
+							inputmode="decimal"
+							autocomplete="off"
+							value="3"
+						/>
+					</div>
+					<div class="field">
+						<label for="through-y-input">Y</label>
+						<input
+							id="through-y-input"
+							name="through-y"
+							inputmode="decimal"
+							autocomplete="off"
+							value="4"
+						/>
+					</div>
+				</div>
+			</fieldset>
+
+			<div class="calc-actions">
+				<button type="button" class="btn btn-primary" id="calculate-btn">
+					{ui('calculateButton')}
+				</button>
+				<button type="button" class="btn btn-secondary" id="reset-btn">
+					{ui('resetButton')}
+				</button>
+				<button type="button" class="btn btn-ghost" id="try-example-btn">
+					{ui('tryExampleButton')}
+				</button>
+			</div>
+
+			<div
+				id="calc-error"
+				class="validation-message"
+				role="alert"
+				hidden
+			></div>
+			<p id="result-status" class="visually-hidden" aria-live="polite"></p>
+		</div>
+
+		<div class="calc-card" id="results-panel" aria-labelledby="results-heading">
+			<h3 id="results-heading" class="visually-hidden">{ui('resultsHeading')}</h3>
+			<div id="result-empty" class="result-empty" hidden>
+				{ui('resultEmptyInitial')}
+			</div>
+			<div id="result-content">
+				<p class="result-label">{ui('resultLabel')}</p>
+				<p class="result-primary" id="primary-result">{example.new}</p>
+				<p class="text-small text-muted" id="primary-sub">
+					{tpl('primarySub', { slope: '2', decimal: '2' })}
+				</p>
+				<p class="result-note" id="primary-note">
+					{tpl('primaryNoteParallel')}
+				</p>
+				<div class="calc-actions">
+					<button type="button" class="btn btn-secondary" id="copy-btn">
+						{ui('copyButton')}
+					</button>
+					<span
+						id="copy-feedback"
+						class="text-small text-muted"
+						role="status"
+						aria-live="polite"
+					></span>
+				</div>
+			</div>
+
+			<details id="graph-details" open>
+				<summary>{ui('graphSummary')}</summary>
+				<div class="graph-wrap">
+					<div id="graph-container"></div>
+				</div>
+				<p class="graph-desc" id="graph-desc">
+					{tpl('graphDescParallel', { ref: example.ref, mode: tpl('graphModeParallel'), new: example.new, point: example.point })}
+				</p>
+			</details>
+
+			<details id="details-details" open>
+				<summary>{ui('detailsSummary')}</summary>
+				<dl class="result-grid" id="result-grid">
+					<div class="result-item">
+						<dt>{ui('detailRefSlope')}</dt>
+						<dd id="res-ref-slope">2</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('detailRefEquation')}</dt>
+						<dd id="res-ref-equation">{example.ref}</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('detailNewSlope')}</dt>
+						<dd id="res-new-slope">2</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('detailNewEquation')}</dt>
+						<dd id="res-new-equation">{example.new}</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('detailRelationship')}</dt>
+						<dd id="res-relationship">{tpl('relationshipParallel')}</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('detailIntersection')}</dt>
+						<dd id="res-intersection">{tpl('intersectionNone')}</dd>
+					</div>
+				</dl>
+			</details>
+		</div>
+	</div>
+
+	<section aria-labelledby="steps-heading" class="calc-card" id="steps-section">
+		<h2 id="steps-heading" class="visually-hidden">{ui('stepsHeading')}</h2>
+		<div id="steps-empty" class="result-empty" hidden>
+			{ui('stepsEmpty')}
+		</div>
+		<ol class="steps" id="steps-list"></ol>
+	</section>
+</section>
+
+<!-- Calculator strings for the client script (same object as the `strings` prop). Read by the module script below. NOT define:vars: Astro inlines define:vars scripts verbatim inside an IIFE, so the `import` inside the module script would never run. -->
+<script type="application/json" id="parallel-perpendicular-strings" set:html={JSON.stringify(strings)} />
+<script type="application/json" id="parallel-perpendicular-errors" set:html={JSON.stringify(errors)} />
+
+<script>
+	import { initParallelPerpendicularCalculator } from '../../lib/calculators/parallelPerpendicular.js';
+
+	const el = document.getElementById('parallel-perpendicular-strings');
+	const strings = el ? JSON.parse(el.textContent ?? '{}') : undefined;
+	const errorsEl = document.getElementById('parallel-perpendicular-errors');
+	const errors = errorsEl ? JSON.parse(errorsEl.textContent ?? '{}') : undefined;
+	initParallelPerpendicularCalculator(
+		document.getElementById('parallel-perpendicular-calculator'),
+		strings,
+		errors,
+	);
+</script>

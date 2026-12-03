@@ -1,0 +1,355 @@
+{
+  "slug": "point-slope-form-calculator",
+  "title": "점-기울기 형태 계산기 – 단계, 형태 및 그래프 2027",
+  "description": "2027년 한 점과 기울기 또는 두 점으로부터 점-기울기 형태 y − y₁ = m(x − x₁)을 구하세요. 기울기-절편 형태, 표준형, 단계를 얻으세요.",
+  "h1": "점-기울기 형태 계산기",
+  "lead": "이 **점-기울기 형태 계산기**는 알려진 점과 알려진 기울기를 지나는 직선의 방정식을 씁니다. 점과 기울기 또는 두 점을 입력하고 점-기울기 형태와 동등한 기울기-절편 형태 및 표준형, 단계, 그래프를 얻으세요.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "점-기울기 형태 계산기",
+      "modeLabel": "계산기 모드",
+      "modePointSlope": "점과 기울기",
+      "modeTwoPoints": "두 점",
+      "dragTip": "팁: 그래프의 기준점을 드래그하거나 포커스가 있을 때 방향키를 사용하세요. 아래 좌표는 자동으로 업데이트됩니다.",
+      "pointLabel": "점",
+      "pointALabel": "점 A",
+      "pointBLabel": "점 B",
+      "slopeLabel": "기울기 (m)",
+      "slopeSliderLabel": "기울기 (m) 조정하기",
+      "inputHint": "숫자, 소수 또는 분수를 입력하세요.",
+      "twoPointsHint": "직선 위의 두 점의 좌표를 입력하세요.",
+      "calculateButton": "계산",
+      "resetButton": "초기화",
+      "tryExampleButton": "예제 시도",
+      "resultsHeading": "결과",
+      "resultEmptyInitial": "점과 기울기를 입력하여 점-기울기 형태를 계산하세요.",
+      "resultLabel": "점-기울기 형태",
+      "copyButton": "결과 복사",
+      "graphSummary": "그래프",
+      "zoomInButton": "확대",
+      "zoomOutButton": "축소",
+      "graphResetButton": "그래프 초기화",
+      "detailsSummary": "자세한 결과",
+      "detailSlope": "기울기 (m)",
+      "detailSlopeIntercept": "기울기-절편 형태",
+      "detailStandard": "표준형",
+      "detailYIntercept": "y절편 (b)",
+      "detailXIntercept": "x절편",
+      "detailClassification": "분류",
+      "stepsHeading": "단계별 풀이",
+      "stepsEmpty": "계산 단계는 점-기울기 형태를 계산한 뒤 여기에 표시됩니다.",
+      "graphTitle": "직선 그래프",
+      "graphDescription": "직선을 보여주는 인터랙티브 그래프. 점을 드래그하여 변경하거나 점에 포커스가 있을 때 방향키를 사용하세요.",
+      "graphAriaLabel": "인터랙티브 좌표 그래프",
+      "graphEmptyText": "값을 입력하여 직선을 그리세요."
+    },
+    "templates": {
+      "errorDistinctPoints": "유일한 직선을 결정하려면 두 개의 서로 다른 점을 입력하세요.",
+      "errorEmpty": "위의 입력을 확인하세요 — 점-기울기 형태는 아직 계산할 수 없습니다.",
+      "graphDescEmpty": "그래프가 아직 표시되지 않았습니다. 유효한 값을 입력하여 직선을 그리세요.",
+      "graphDescVertical": "기준점 {anchor}를 지나는 수직선 {equation}의 그래프. 점-기울기 형태가 없습니다.",
+      "graphDescLine": "기준점 {anchor}, 기울기 {slope}인 직선의 그래프. 그 점-기울기 형태는 {equation}입니다.",
+      "noteVertical": "수직선에는 유한한 기울기가 없으므로 점-기울기 형태가 없습니다. 직선은 x = 기준점의 x좌표입니다.",
+      "noteHorizontal": "수평선 — 기울기는 0입니다.",
+      "noteNegative": "음의 기울기 — 직선은 왼쪽에서 오른쪽으로 하락합니다.",
+      "notePositive": "양의 기울기 — 직선은 왼쪽에서 오른쪽으로 상승합니다.",
+      "classificationVertical": "수직선",
+      "classificationZero": "기울기 0",
+      "classificationNegative": "음의 기울기",
+      "classificationPositive": "양의 기울기",
+      "statusVertical": "수직선 {equation}. 점-기울기 형태가 없습니다.",
+      "statusResult": "점-기울기 형태는 {equation}입니다.",
+      "statusReset": "계산기가 초기화되었습니다. 값을 입력하여 점-기울기 형태를 계산하세요.",
+      "copyTitle": "점-기울기 형태 계산기 — CalculatorSlope",
+      "copyAnchor": "기준점: {point}",
+      "copyPointSlope": "점-기울기 형태: {equation}",
+      "copyLineNoForm": "직선: {equation}(점-기울기 형태 없음)",
+      "copySlope": "기울기: {slope}",
+      "copySlopeUndefined": "기울기: 정의되지 않음",
+      "copySlopeIntercept": "기울기-절편 형태: {form}",
+      "copySlopeInterceptEmpty": "기울기-절편 형태: —",
+      "copyStandard": "표준형: {equation}",
+      "copyYIntercept": "y절편: {value}",
+      "copyYInterceptEmpty": "y절편: —",
+      "copyXIntercept": "x절편: {value}",
+      "copyXInterceptEmpty": "x절편: —",
+      "copySuccess": "클립보드에 복사했습니다.",
+      "copyFailed": "복사에 실패했습니다 — 결과를 수동으로 선택하세요.",
+      "detailSlopeUndefined": "정의되지 않음",
+      "detailSlopeApprox": "{slope} (≈ {decimal})",
+      "detailXInterceptEvery": "직선 위의 모든 점",
+      "graphRunLabel": "수평 거리: {run}",
+      "graphRiseLabel": "상승: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphUndefinedSlope": "정의되지 않은 기울기",
+      "graphYIntPrefix": "y절편",
+      "graphXIntPrefix": "x절편",
+      "graphPointAriaDraggable": "점 {name} ({x}, {y}). 방향키를 사용해 이동하세요.",
+      "graphPointAriaStatic": "점 {name} ({x}, {y})",
+      "stepTitleIdentifyPS": "{n}단계: 점과 기울기 확인하기",
+      "stepIdentifyPSDetail": "직선은 {point}를 지나므로 x₁ = {x1}, y₁ = {y1}입니다. 기울기는 m = {m}입니다.",
+      "stepIdentifyPSResult": "점 {point}, m = {m}",
+      "stepTitleWritePS": "{n}단계: 점-기울기 형태 쓰기",
+      "stepWritePSFormula": "y − y₁ = m(x − x₁)",
+      "stepWritePSDetail": "점-기울기 형태는 하나의 알려진 점 (x₁, y₁)과 기울기 m을 중심으로 만들어집니다.",
+      "stepWritePSResult": "y − y₁ = m(x − x₁)",
+      "stepTitleSubstitutePS": "{n}단계: 점과 기울기 대입하기",
+      "stepSubstitutePSDetail": "x₁을 {x1}로, y₁을 {y1}로, m을 {m}으로 바꿉니다.",
+      "stepTitleConvert": "{n}단계: 기울기-절편 형태로 변환하기",
+      "stepConvertDetail": "양변에 y₁을 더해 y에 대해 풀고 상수항을 합칩니다.",
+      "stepTitleStateResult": "{n}단계: 결과 말하기",
+      "stepStateResultDetail": "점-기울기 형태는 {pointSlope}입니다. 같은 직선의 기울기-절편 형태는 {slopeIntercept}이고 표준형은 {standard}입니다.",
+      "stepIdenticalDetail": "두 개의 동일한 점으로는 유일한 직선이 정해지지 않으므로 쓸 점-기울기 형태가 없습니다.",
+      "stepIdenticalResult": "유일한 직선 없음",
+      "stepVerticalDetail": "수직선에는 유한한 기울기가 없으므로 점-기울기 형태가 없습니다. 직선은 {standard}입니다.",
+      "stepVerticalResult": "점-기울기 형태 없음",
+      "stepWritePSAnchorDetail": "어느 점을 기준점으로 사용해도 됩니다. 점 A {pointA}를 사용하는 경우: x₁을 {x1}로, y₁을 {y1}로, m을 {m}으로 바꿉니다."
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "점-기울기 형태 계산기 다이어그램: 기준점 (2, 5)를 지나는 y − 5 = 3(x − 2)",
+          "caption": "점-기울기 형태 계산기 — 기준점 (2, 5)를 지나는 y − 5 = 3(x − 2)",
+          "height": 300,
+          "src": "/images/point-slope-form-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "점-기울기 형태는 그 위에 있는 한 점을 중심으로 직선의 방정식을 씁니다. 직선이 점 (x₁, y₁)을 지나고 기울기 m을 가지면 그 점-기울기 형태는 y − y₁ = m(x − x₁)입니다. 점은 구조상 직선 위에 있습니다. x = x₁을 대입하면 우변은 0이 되고 y = y₁이 남습니다.",
+          "type": "p"
+        },
+        {
+          "text": "점과 기울기는 알지만 y절편은 모를 때 자연스러운 형태입니다. 절편을 먼저 구하는 것은 추가 단계가 됩니다. 점-기울기 형태는 이를 생략합니다. 이를 얻으면 한 번의 재배열로 기울기-절편 형태를 얻고, 항을 이동하면 표준형을 얻습니다.",
+          "type": "p"
+        }
+      ],
+      "h2": "점-기울기 형태란 무엇인가요?",
+      "id": "what-is-point-slope-form"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "y - y_1 = m(x - x_1)",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "기호",
+            "의미"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "직선의 기울기"
+            ],
+            [
+              "<em>x&#8321;, y&#8321;</em>",
+              "직선 위의 알려진 점의 좌표(기준점)"
+            ],
+            [
+              "<em>x, y</em>",
+              "직선 위의 다른 임의의 점의 좌표"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "기울기 m은 유한한 수여야 합니다. 수직선에는 유한한 기울기가 없으므로 점-기울기 형태가 없습니다. 기준점의 좌표가 음수인 경우 뺄셈은 덧셈이 됩니다. 점 (−2, 4)의 경우 형태는 y − 4 = m(x + 2)로 쓰이며 이중 부정이 되지 않습니다.",
+          "type": "p"
+        }
+      ],
+      "h2": "점-기울기 형태 공식",
+      "id": "point-slope-form-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "점과 기울기에서",
+          "type": "h3"
+        },
+        {
+          "text": "점과 기울기 모드를 선택하고 기준점과 기울기를 입력하세요. 계산기는 점-기울기 형태를 쓴 다음 기울기-절편 형태와 표준형을 씁니다. 그래프의 기준점을 드래그하여 직선의 위치를 바꾸거나 기울기 슬라이더를 사용해 기준점 주위로 회전시키세요.",
+          "type": "p"
+        },
+        {
+          "text": "두 점에서",
+          "type": "h3"
+        },
+        {
+          "text": "두 점 모드를 선택하고 두 점을 모두 입력하세요. 계산기는 두 점에서 기울기를 구하고 첫 번째 점을 기준점으로 하여 점-기울기 형태를 씁니다. 어느 점이든 됩니다 — 둘 다 같은 직선을 제공합니다.",
+          "type": "p"
+        }
+      ],
+      "h2": "점-기울기 형태 계산기 사용 방법",
+      "id": "how-to-use"
+    },
+    {
+      "blocks": [
+        {
+          "text": "아래의 각 예제는 전체 계산을 보여줍니다. 위 계산기에 불러오려면 &ldquo;이 예제 시도하기&rdquo;를 선택하세요.",
+          "type": "p"
+        },
+        {
+          "answer": "답: y − 5 = 3(x − 2). 기울기-절편 형태로는 y = 3x − 1입니다.",
+          "given": "주어진 조건: 점 (2, 5)와 기울기 m = 3.",
+          "mode": "two-points",
+          "steps": [
+            "y − y₁ = m(x − x₁)에 대입: y − 5 = 3(x − 2).",
+            "y에 대해 풀기: y = 3(x − 2) + 5 = 3x − 6 + 5 = 3x − 1.",
+            "표준형은 3x − y = 1입니다."
+          ],
+          "title": "예제 1 — 점과 기울기",
+          "type": "example",
+          "values": {
+            "x1": "2",
+            "x2": "3",
+            "y1": "5",
+            "y2": "8"
+          }
+        },
+        {
+          "answer": "답: y − 4 = −0.5(x + 2). 기울기-절편 형태로는 y = −0.5x + 3입니다.",
+          "given": "주어진 조건: 점 (−2, 4)와 기울기 m = −1/2.",
+          "mode": "two-points",
+          "steps": [
+            "y − y₁ = m(x − x₁)에 대입: y − 4 = −1/2(x − (−2)).",
+            "−2를 빼는 것은 2를 더하는 것과 같습니다: y − 4 = −0.5(x + 2).",
+            "y에 대해 풀기: y = −0.5(x + 2) + 4 = −0.5x − 1 + 4 = −0.5x + 3."
+          ],
+          "title": "예제 2 — 음의 좌표와 기울기",
+          "type": "example",
+          "values": {
+            "x1": "-2",
+            "x2": "0",
+            "y1": "4",
+            "y2": "3"
+          }
+        },
+        {
+          "answer": "답: y − 4 = 2(x − 0). 기울기-절편 형태로는 y = 2x + 4입니다.",
+          "given": "주어진 조건: 점 (0, 4)와 기울기 m = 2.",
+          "mode": "two-points",
+          "steps": [
+            "y − y₁ = m(x − x₁)에 대입: y − 4 = 2(x − 0).",
+            "점 (0, 4)는 y절편이므로 b = 4입니다.",
+            "y에 대해 풀기: y = 2x + 4."
+          ],
+          "title": "예제 3 — y축 위의 기준점",
+          "type": "example",
+          "values": {
+            "x1": "0",
+            "x2": "1",
+            "y1": "4",
+            "y2": "6"
+          }
+        }
+      ],
+      "h2": "점-기울기 형태 계산기 예제",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**유한한 기울기가 필요합니다.** 점-기울기 형태에는 유한한 기울기 m이 필요합니다. 수직선에는 유한한 기울기가 없으므로 점-기울기 형태가 없습니다. 그 방정식은 x = x₁입니다.",
+          "type": "p"
+        },
+        {
+          "text": "**동일한 점.** 두 개의 동일한 점으로는 유일한 직선이 정해지지 않으므로 기울기도 쓸 점-기울기 형태도 없습니다.",
+          "type": "p"
+        },
+        {
+          "text": "**수평선.** 수평선의 기울기는 0이므로 그 점-기울기 형태는 y − y₁ = 0이며 약분하면 y = y₁이 됩니다.",
+          "type": "p"
+        },
+        {
+          "text": "**음의 좌표.** 음의 좌표를 빼는 것은 덧셈으로 씁니다 — y + 2이지 y − −2가 아닙니다 — 따라서 형태는 읽기 쉬운 상태로 유지됩니다.",
+          "type": "p"
+        }
+      ],
+      "h2": "특수한 경우와 제한 사항",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "두 점, 방정식 또는 상승과 수평 거리로부터 직선의 기울기를 구합니다.",
+              "href": "/",
+              "name": "기울기 계산기"
+            },
+            {
+              "description": "직선을 y = mx + b로 씁니다.",
+              "href": "/slope-intercept-form-calculator/",
+              "name": "기울기-절편 형태 계산기"
+            },
+            {
+              "description": "두 점에서 직선의 모든 형태를 구합니다.",
+              "href": "/line-equation-calculator/",
+              "name": "직선의 방정식 계산기"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "관련 계산기",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "자주 묻는 질문",
+    "items": [
+      {
+        "answer": "점-기울기 형태는 직선 위의 한 점과 기울기는 알지만 y절편은 모를 때 사용됩니다. 절편을 먼저 구하지 않고도 직선의 방정식을 바로 쓸 수 있습니다.",
+        "question": "점-기울기 형태는 무엇에 사용되나요?"
+      },
+      {
+        "answer": "y에 대해 풉니다. 양변에 y₁을 더하고 전개하세요. 예를 들어 y − 5 = 3(x − 2)는 y = 3(x − 2) + 5 = 3x − 6 + 5 = 3x − 1이 됩니다. 기울기-절편 형태는 y = 3x − 1입니다.",
+        "question": "점-기울기 형태를 기울기-절편 형태로 어떻게 변환하나요?"
+      },
+      {
+        "answer": "음수를 빼는 것은 덧셈이 됩니다. y − (−2)는 y + 2로 쓰이고 (x − (−3))은 (x + 3)으로 쓰입니다. 계산기는 이렇게 형태를 쓰므로 혼란스러운 이중 부정을 볼 일이 없습니다.",
+        "question": "점의 좌표가 음수이면 어떻게 되나요?"
+      },
+      {
+        "answer": "아니요. 수직선에는 유한한 기울기가 없으며 점-기울기 형태에는 그것이 필요합니다. 점 (x₁, y₁)을 지나는 수직선은 대신 x = x₁로 씁니다.",
+        "question": "점-기울기 형태를 수직선에 사용할 수 있나요?"
+      },
+      {
+        "answer": "어느 점이든 기준점으로 사용할 수 있습니다. 두 점-기울기 방정식은 다르게 보입니다 — 예를 들어 y − 3 = 2(x − 1)과 y − 9 = 2(x − 4) — 하지만 둘 다 같은 기울기-절편 형태 y = 2x + 1로 약분됩니다. 같은 직선을 설명하기 때문입니다.",
+        "question": "두 점이 있을 때 어느 점을 사용하나요?"
+      },
+      {
+        "answer": "점-기울기 형태는 알려진 점과 기울기를 중심으로 만들어집니다. y − y₁ = m(x − x₁)입니다. 기울기-절편 형태는 기울기와 y절편을 중심으로 만들어집니다. y = mx + b입니다. 점-기울기 형태는 절편을 모를 때 자연스러운 선택입니다. 기울기-절편 형태는 기울기와 절편을 직접 읽고 싶을 때 자연스러운 선택입니다.",
+        "question": "점-기울기 형태는 기울기-절편 형태와 어떻게 다른가요?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "점-기울기 형태 계산기 사용 방법",
+    "steps": [
+      {
+        "name": "점과 기울기에서",
+        "text": "점과 기울기 모드를 선택하고 기준점과 기울기를 입력하세요. 계산기는 점-기울기 형태를 쓴 다음 기울기-절편 형태와 표준형을 씁니다. 그래프의 기준점을 드래그하여 직선의 위치를 바꾸거나 기울기 슬라이더를 사용해 기준점 주위로 회전시키세요."
+      },
+      {
+        "name": "두 점에서",
+        "text": "두 점 모드를 선택하고 두 점을 모두 입력하세요. 계산기는 두 점에서 기울기를 구하고 첫 번째 점을 기준점으로 하여 점-기울기 형태를 씁니다. 어느 점이든 됩니다 — 둘 다 같은 직선을 제공합니다."
+      }
+    ]
+  },
+  "tryIt": "이 예제 시도하기",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "홈"
+    },
+    {
+      "label": "점-기울기 형태 계산기"
+    }
+  ],
+  "authorNote": "<strong>저자: James Smith</strong><br />\n이 페이지의 수학 콘텐츠는 CalculatorSlope의\n편집 기준을 따릅니다. 공식은 검증되었고, 예제는 계산기 자체에서 도출되었으며,\n특수한 경우는 명확하게 설명되어 있습니다.\n<a href=\"/editorial-policy/\">편집 정책</a>에서\n공식과 예제가 어떻게 확인되는지 확인하세요."
+}

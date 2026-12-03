@@ -1,0 +1,149 @@
+---
+/**
+ * Footer.astro — brand, calculator/company/legal link columns, support
+ * contact, dynamic copyright year. All links come from
+ * src/config/navigation.ts (single source of truth) and point only to
+ * published pages. Calculator links render grouped, one column per
+ * category, plus an "All Calculators" link to the directory. No
+ * blog/guide/methodology links, no fake socials, no fake address or
+ * phone number.
+ *
+ * i18n: column headings and the brand description come from
+ * chrome.footer. Calculator/company/legal link labels come from
+ * navigation.ts on EN pages (output unchanged) and from
+ * chrome.footerCalculators / footerCompany / footerLegal on
+ * translated non-EN pages. On translated pages, hrefs that point at
+ * translated pages are locale-prefixed (see localizePath); trust-page
+ * hrefs stay unprefixed. The brand link points at the locale
+ * homepage on translated pages.
+ */
+import { SITE } from '../../config/site';
+import {
+	FOOTER_CALCULATORS,
+	FOOTER_COMPANY,
+	FOOTER_LEGAL,
+} from '../../config/navigation';
+import { getChrome, type ChromeContent } from '../../i18n/chrome.ts';
+import { localizePath } from '../../i18n/pages.ts';
+
+export interface Props {
+	chrome?: ChromeContent;
+	locale?: string;
+	isTranslated?: boolean;
+}
+
+const {
+	chrome = getChrome('en'),
+	locale = 'en',
+	isTranslated = false,
+} = Astro.props;
+
+const localize = (href: string) => localizePath(href, locale, isTranslated);
+const year = new Date().getFullYear();
+const copyright = chrome.footer.copyright.replace('{year}', String(year));
+/** Footer link lists: navigation.ts on EN pages (output unchanged);
+ *  chrome on translated non-EN pages, where the group headings and
+ *  link labels are translated. Hrefs are identical in both sources. */
+const footerGroups =
+	isTranslated && locale !== 'en' ? chrome.footerCalculators : FOOTER_CALCULATORS;
+const companyLinks =
+	isTranslated && locale !== 'en' ? chrome.footerCompany : FOOTER_COMPANY;
+const legalLinks =
+	isTranslated && locale !== 'en' ? chrome.footerLegal : FOOTER_LEGAL;
+---
+
+<footer class="site-footer">
+	<div class="container">
+		<div class="footer-grid">
+			<div class="footer-brand">
+				<a class="brand" href={localize('/')} aria-label={`CalculatorSlope — ${chrome.breadcrumbHome}`}>
+					<svg
+						width="28"
+						height="28"
+						viewBox="0 0 32 32"
+						aria-hidden="true"
+						focusable="false"
+					>
+						<rect x="1" y="1" width="30" height="30" rx="7" fill="#eef2ff" />
+						<path
+							d="M7 25 L7 7 M7 25 L25 25"
+							stroke="#0f172a"
+							stroke-width="1.8"
+							stroke-linecap="round"
+						/>
+						<path
+							d="M10 22 L16 15 L21 18 L26 9"
+							stroke="#4f46e5"
+							stroke-width="2.4"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							fill="none"
+						/>
+						<circle cx="26" cy="9" r="2.2" fill="#4f46e5" />
+					</svg>
+					<span>Calculator<span class="brand-slope">Slope</span></span>
+				</a>
+				<p>
+					{chrome.footer.description}
+				</p>
+			</div>
+			{
+				footerGroups.map((group) => (
+					<nav class="footer-links" aria-label={group.group}>
+						<p>
+							<strong>{group.group}</strong>
+						</p>
+						<ul>
+							{group.links.map((link) => (
+								<li>
+									<a href={localize(link.href)}>{link.label}</a>
+								</li>
+							))}
+						</ul>
+					</nav>
+				))
+			}
+			<nav class="footer-links" aria-label={chrome.footer.browse}>
+				<p><strong>{chrome.footer.browse}</strong></p>
+				<ul>
+					<li>
+						<a href={localize('/calculators/')}>{chrome.footer.allCalculators}</a>
+					</li>
+				</ul>
+			</nav>
+			<nav class="footer-links" aria-label={chrome.footer.company}>
+				<p><strong>{chrome.footer.company}</strong></p>
+				<ul>
+					{
+						companyLinks.map((link) => (
+							<li>
+								<a href={localize(link.href)}>{link.label}</a>
+							</li>
+						))
+					}
+				</ul>
+			</nav>
+			<nav class="footer-links" aria-label={chrome.footer.legal}>
+				<p><strong>{chrome.footer.legal}</strong></p>
+				<ul>
+					{
+						legalLinks.map((link) => (
+							<li>
+								<a href={localize(link.href)}>{link.label}</a>
+							</li>
+						))
+					}
+				</ul>
+			</nav>
+			<div class="footer-contact">
+				<p><strong>{chrome.footer.contact}</strong></p>
+				<p>
+					<a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>
+				</p>
+			</div>
+		</div>
+		<div class="footer-bottom">
+			{copyright}
+		</div>
+	</div>
+</footer>

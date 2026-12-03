@@ -1,0 +1,477 @@
+{
+  "slug": "slope-intercept-form-calculator",
+  "title": "Calculadora de forma pendiente-intersección (y = mx + b) – Pasos 2027",
+  "description": "Halla la forma pendiente-intersección y = mx + b a partir de una pendiente y una intersección, una pendiente y un punto, dos puntos o una ecuación en forma estándar en 2027, con pasos.",
+  "h1": "Calculadora de forma pendiente-intersección",
+  "lead": "La **Calculadora de forma de intersección de pendiente** escribe cualquier línea recta como y = mx + b. Introduce una pendiente y una intersección con el eje y, una pendiente y un punto, dos puntos o una ecuación en forma estándar, y obtén la forma pendiente-intersección con las intersecciones, los pasos y una gráfica.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Calculadora de forma de intersección de pendiente",
+      "modeLabel": "Modo de calculadora",
+      "modeSlopeIntercept": "Pendiente e Intercepción",
+      "modeSlopePoint": "Pendiente y punto",
+      "modeTwoPoints": "Dos puntos",
+      "modeConvert": "Convertir ecuación",
+      "modeYIntercept": "Encuentra la intersección en Y",
+      "slopeLabel": "Pendiente (m)",
+      "yInterceptLabel": "Intersección con y (b)",
+      "slopeSliderLabel": "Ajustar pendiente (m)",
+      "yInterceptSliderLabel": "Ajustar la intersección y (b)",
+      "inputHint": "Introduce un número, un decimal o una fracción.",
+      "slopePointHint": "Introduce la pendiente y un punto en la línea.",
+      "twoPointsHint": "Introduce las coordenadas de dos puntos en la línea.",
+      "pointALabel": "Punto A",
+      "pointBLabel": "Punto B",
+      "convertLabel": "ecuación lineal",
+      "convertHint": "Introduce una ecuación como y = 2x + 1, 2x + 4y = 12 o x = 4.",
+      "yintHint": "Introduce una ecuación como y = 2x + 1 o 2x + 4y = 12 para encontrar su intersección con el eje y.",
+      "calculateButton": "Calcular",
+      "resetButton": "Restablecer",
+      "tryExampleButton": "Probar un ejemplo",
+      "resultsHeading": "Resultado",
+      "resultEmptyInitial": "Introduce una pendiente y una intersección con el eje y para calcular la forma pendiente-intersección.",
+      "resultLabel": "Forma pendiente-intersección",
+      "copyButton": "Copiar resultado",
+      "graphSummary": "Gráfica",
+      "zoomInButton": "Acercar",
+      "zoomOutButton": "Alejar",
+      "graphResetButton": "Restablecer gráfica",
+      "detailsSummary": "Resultados detallados",
+      "detailSlope": "Pendiente (m)",
+      "detailYIntercept": "Intersección con y (b)",
+      "detailXIntercept": "Intersección con x",
+      "detailStandard": "Forma estándar",
+      "detailPointSlope": "Forma punto-pendiente",
+      "detailClassification": "Clasificación",
+      "stepsHeading": "Solución paso a paso",
+      "stepsEmpty": "Los pasos de cálculo aparecerán aquí después de calcular la forma pendiente-intersección.",
+      "graphTitle": "Gráfico de líneas",
+      "graphDescription": "Gráfico interactivo que muestra la línea. Arrastra un punto para cambiarlo o use las teclas de flecha cuando un punto esté enfocado.",
+      "graphAriaLabel": "Gráfica de coordenadas interactiva",
+      "graphEmptyText": "Introduce valores para dibujar la línea."
+    },
+    "templates": {
+      "errorDistinctPoints": "Introduce dos puntos distintos para determinar una única recta.",
+      "errorDegenerateAll": "Esta ecuación la satisfacen todos los puntos, por lo que no determina una línea recta única.",
+      "errorDegenerateNone": "Esta ecuación no tiene solución, por lo que no representa una línea recta.",
+      "errorNoUniqueLine": "Esta ecuación no representa una única recta.",
+      "errorEmpty": "Comprueba las entradas anteriores: la forma pendiente-intersección aún no se puede calcular.",
+      "graphDescEmpty": "Aún no se muestra ninguna gráfica. Introduce valores válidos para trazar la recta.",
+      "graphDescLine": "Gráfica de la recta {equation}. Cruza el eje y en (0, {yInt}) y el eje x en ({xInt}, 0).",
+      "graphDescLineNoXInt": "Gráfica de la recta {equation}. Cruza el eje y en (0, {yInt}).",
+      "graphDescVertical": "Gráfica de la recta vertical {equation}. No se puede escribir como y = mx + b.",
+      "noteNoYIntercept": "Una línea vertical nunca cruza el eje y, por lo que no tiene intersección con el eje y.",
+      "noteVertical": "Una recta vertical no se puede escribir en forma pendiente-intersección porque su pendiente no está definida.",
+      "noteHorizontal": "Línea horizontal: la pendiente es 0.",
+      "noteNegative": "Pendiente negativa: la recta baja de izquierda a derecha.",
+      "notePositive": "Pendiente positiva: la recta sube de izquierda a derecha.",
+      "classificationVertical": "linea vertical",
+      "classificationZero": "Pendiente cero",
+      "classificationNegative": "Pendiente negativa",
+      "classificationPositive": "Pendiente positiva",
+      "primaryNoYIntercept": "Sin intersección con el eje y",
+      "statusNoYIntercept": "Sin intersección con el eje y: la línea es vertical.",
+      "statusVertical": "Línea vertical {equation}. No tiene forma pendiente-intersección.",
+      "statusResult": "La forma pendiente-intersección es {equation}.",
+      "statusReset": "Reinicio de la calculadora. Introduce valores para calcular la forma pendiente-intersección.",
+      "copyTitle": "Calculadora de forma de intersección de pendiente — CalculatorSlope",
+      "copySlopeIntercept": "Forma pendiente-intersección: {equation}",
+      "copyLineNoForm": "Línea: {equation} (sin forma pendiente-intersección)",
+      "copySlope": "Pendiente: {slope}",
+      "copySlopeUndefined": "Pendiente: indefinida",
+      "copyYIntercept": "Intersección en Y: {value}",
+      "copyYInterceptEmpty": "Intersección en Y: -",
+      "copyXIntercept": "Intercepción X: {value}",
+      "copyXInterceptEmpty": "Intercepción X: -",
+      "copyStandard": "Forma estándar: {equation}",
+      "copyPointSlope": "Forma punto-pendiente: {form}",
+      "copyPointSlopeEmpty": "Forma punto-pendiente: —",
+      "copySuccess": "Copiado al portapapeles.",
+      "copyFailed": "No se pudo copiar; selecciona los resultados manualmente.",
+      "detailSlopeUndefined": "No definida",
+      "detailSlopeApprox": "{slope} (≈ {decimal})",
+      "detailXInterceptEvery": "Cada punto de la recta",
+      "graphRunLabel": "Recorrido: {run}",
+      "graphRiseLabel": "Subida: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphUndefinedSlope": "Pendiente no definida",
+      "graphYIntPrefix": "y-int",
+      "graphXIntPrefix": "x-int",
+      "graphPointAriaDraggable": "Apunte {name} a ({x}, {y}). Utiliza las teclas de flecha para moverlo.",
+      "graphPointAriaStatic": "Punto {name} en ({x}, {y})",
+      "stepTitleFindXInt": "Paso {n}: Encuentra la intersección con el eje x",
+      "stepXInterceptInfiniteDetail": "La recta es y = 0, el propio eje x, por lo que cada punto de la recta es una intersección con el eje x. No existe un valor único para la intersección con el eje x.",
+      "stepXInterceptInfiniteResult": "Infinitas intersecciones x",
+      "stepXInterceptNoneDetail": "La línea es horizontal y nunca cruza el eje x, por lo que no tiene intersección con el eje x.",
+      "stepXInterceptNoneResult": "Sin intersección x",
+      "stepXInterceptFormula": "x = −b/m",
+      "stepXInterceptSubstitution": "x = {negB} / {m} = {xInt}",
+      "stepXInterceptDetail": "La intersección con el eje x es donde y = 0. Establezca y = 0 en y = mx + b y resuelva para x.",
+      "stepXInterceptResult": "intercepción x = {xInt}",
+      "stepTitleStateResult": "Paso {n}: Indique el resultado",
+      "stepStateResultDetail": "La forma pendiente-intersección es {equation}. La pendiente es {m}, por lo que la recta {classification}.",
+      "stepClassificationHorizontal": "horizontal",
+      "stepClassificationFalls": "cae de izquierda a derecha",
+      "stepClassificationRises": "se eleva de izquierda a derecha",
+      "stepTitleIdentifySI": "Paso 1: Identificar la pendiente y la intersección en y",
+      "stepIdentifySIDetail": "La pendiente es m = {m} y la intersección con el eje y es b = {b}. La línea cruza el eje y en (0, {b}).",
+      "stepIdentifySIResult": "m = {m}, b = {b}",
+      "stepTitleWriteForm": "Paso {n}: Escribe la forma pendiente-intersección",
+      "stepWriteFormFormula": "y = mx + b",
+      "stepWriteFormDetail": "En y = mx + b, m es la pendiente y b es la intersección con el eje y.",
+      "stepWriteFormResult": "y = mx + b",
+      "stepTitleSubstitute": "Paso 3: Sustituir myb",
+      "stepSubstituteDetail": "Reemplace m con {m} y b con {b}.",
+      "stepTitleIdentifySP": "Paso 1: Identificar la pendiente y el punto",
+      "stepIdentifySPDetail": "La pendiente es m = {m} y la línea pasa por {point}, por lo que x₁ = {x1} e y₁ = {y1}.",
+      "stepIdentifySPResult": "m = {m}, punto {point}",
+      "stepTitleFindB": "Paso {n}: Encuentra la intersección con el eje y",
+      "stepFindBFormula": "b = y₁ − mx₁",
+      "stepFindBSubstitution": "b = {y1} − {m} × {x1} = {y1} − {mx1} = {b}",
+      "stepFindBDetail": "La intersección con el eje y b es el valor de y cuando x = 0. Sustituye el punto conocido en y = mx + b y resuelve para b.",
+      "stepFindBResult": "b = {b}",
+      "stepTwoPointsFindBDetail": "Sustituye el primer punto en y = mx + b y resuelve para b.",
+      "stepIdenticalDetail": "Dos puntos idénticos no determinan una recta única, por lo que no existe una forma pendiente-intersección para escribir.",
+      "stepIdenticalResult": "Sin línea única",
+      "stepVerticalDetail": "Una recta vertical no se puede escribir como y = mx + b, porque su pendiente no está definida. La línea es {standard}.",
+      "stepVerticalResult": "Sin forma pendiente-intersección",
+      "stepTitleCheck": "Paso 1: Verifica la ecuación",
+      "stepCheckDetail": "Esta ecuación no representa una línea recta única, por lo que no hay una forma pendiente-intersección que encontrar.",
+      "stepCheckResult": "Sin línea única",
+      "stepTitleIdentifyLine": "Paso 1: Identificar la línea",
+      "stepIdentifyLineDetail": "La ecuación describe la línea vertical {standard}. Una línea vertical tiene una pendiente indefinida.",
+      "stepIdentifyLineDetailYInt": "La ecuación describe la línea vertical {standard}.",
+      "stepWriteFormVerticalDetail": "Una recta vertical no se puede escribir como y = mx + b, porque esa forma requiere una pendiente definida. La línea es {standard}.",
+      "stepWriteFormVerticalResult": "Sin forma pendiente-intersección",
+      "stepTitleRead": "Paso 1: leer la pendiente y la intersección en y",
+      "stepReadDetail": "La ecuación ya está en forma pendiente-intersección, por lo que la pendiente es m = {m} y la intersección y es b = {b}.",
+      "stepReadDetailPlain": "La pendiente es m = {m} y la intersección con el eje y es b = {b}.",
+      "stepTitleIdentifyABC": "Paso 1: Identificar A, B y C",
+      "stepIdentifyABCDetail": "En la forma estándar Ax + By = C, A = {a}, B = {b} y C = {c}.",
+      "stepIdentifyABCResult": "A = {a}, B = {b}, C = {c}",
+      "stepTitleFindSlopeB": "Paso 2: Encuentra la pendiente y la intersección en y",
+      "stepFindSlopeBFormula": "m = −A / B, b = C / B (B ≠ 0)",
+      "stepFindSlopeBSubstitution": "m = −({a}) / {b} = {m}; b = {c} / {b} = {bVal}",
+      "stepFindSlopeBDetail": "Resuelva Ax + By = C para y: By = −Ax + C, luego divide por B.",
+      "stepFindSlopeBResult": "m = {m}, b = {bVal}",
+      "stepCheckYIntDetail": "Esta ecuación no representa una línea recta única, por lo que no hay que encontrar una intersección con el eje y.",
+      "stepFindYIntVerticalDetail": "Una línea vertical nunca cruza el eje y, por lo que no tiene intersección con el eje y. Su intersección con el eje x es {xInt}.",
+      "stepFindYIntVerticalResult": "Sin intersección con el eje y",
+      "stepTitleIdentifyBC": "Paso 1: Identificar B y C",
+      "stepIdentifyBCDetail": "En la forma estándar Ax + By = C, B = {b} y C = {c}.",
+      "stepIdentifyBCResult": "B = {b}, C = {c}",
+      "stepTitleSolveYInt": "Paso 2: Resuelva la intersección con el eje y",
+      "stepSolveYIntFormula": "b = C/B (B ≠ 0)",
+      "stepSolveYIntSubstitution": "b = {c} / {b} = {bVal}",
+      "stepSolveYIntDetail": "La intersección con el eje y es el valor de y cuando x = 0. Establecer x = 0 en Ax + By = C da By = C, entonces b = C / B.",
+      "stepSolveYIntResult": "b = {bVal}",
+      "stepStateYIntDetail": "La línea cruza el eje y en (0, {b}).",
+      "stepStateYIntResult": "intercepción y = {b}",
+      "stepTitleReadYInt": "Paso 1: leer la intersección con el eje y",
+      "stepReadYIntDetail": "La ecuación está en forma pendiente-intersección, por lo que la intersección y es el término constante: b = {b}.",
+      "stepReadYIntResult": "b = {b}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Diagrama de la calculadora de forma de intersección de pendiente: y = 3x + 1 — pendiente 3, intersección con el eje y 1",
+          "caption": "Calculadora de forma de intersección de pendiente - y = 3x + 1 - pendiente 3, intersección con el eje y 1",
+          "height": 300,
+          "src": "/images/slope-intercept-form-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "La forma pendiente-intersección escribe la ecuación de una línea recta como y = mx + b. El número m es la pendiente: te indica qué tan pronunciada es la línea y si sube o baja de izquierda a derecha. El número b es la intersección con el eje y: la línea cruza el eje y en el punto (0, b).",
+          "type": "p"
+        },
+        {
+          "text": "Es la forma más directa de leer una línea de su ecuación. Cuando ve y = 3x + 1, sabrá de inmediato que la pendiente es 3 y que la línea cruza el eje y en (0, 1); no se necesitan cálculos. Cada línea recta, excepto una línea vertical, se puede escribir en forma pendiente-intersección.",
+          "type": "p"
+        }
+      ],
+      "h2": "¿Qué es la forma pendiente-intersección?",
+      "id": "what-is-slope-intercept-form"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "y = mx + b",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Símbolo",
+            "Significado"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Pendiente de la recta"
+            ],
+            [
+              "<em>b</em>",
+              "Intersección en Y: el valor de y donde la línea cruza el eje y"
+            ],
+            [
+              "<em>x</em>",
+              "Coordenada horizontal de un punto en la recta."
+            ],
+            [
+              "<em>y</em>",
+              "Coordenada vertical de un punto en la recta."
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "Cuando se conocen la pendiente y un punto, la intersección con el eje y proviene de b = y₁ − mx₁. Cuando se conocen dos puntos, la pendiente proviene de m = (y₂ − y₁) / (x₂ − x₁) primero, y luego b se deriva de la misma fórmula.",
+          "type": "p"
+        },
+        {
+          "tex": "b = y_1 - mx_1",
+          "type": "formula"
+        },
+        {
+          "text": "A partir de una ecuación en forma estándar Ax + By = C con B ≠ 0, la pendiente y la intersección son m = −A / B y b = C / B.",
+          "type": "p"
+        },
+        {
+          "tex": "m = -\\frac{A}{B}, \\quad b = \\frac{C}{B} \\quad (B \\neq 0)",
+          "type": "formula"
+        }
+      ],
+      "h2": "Fórmula de forma pendiente-intersección",
+      "id": "slope-intercept-form-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Desde una pendiente y una intersección en Y",
+          "type": "h3"
+        },
+        {
+          "text": "Elige el modo de intercepción Slope &amp; e introduce my b. La calculadora escribe y = mx + b de una vez. Arrastra los controles deslizantes para ver la línea girar alrededor de la intersección con el eje y a medida que m cambia, y moverse hacia arriba o hacia abajo a medida que b cambia.",
+          "type": "p"
+        },
+        {
+          "text": "Desde una pendiente y un punto",
+          "type": "h3"
+        },
+        {
+          "text": "Elige el modo Pendiente &amp; Punto e introduce la pendiente y un punto en la línea. La calculadora encuentra b = y₁ − mx₁ y luego escribe la ecuación.",
+          "type": "p"
+        },
+        {
+          "text": "A partir de dos puntos",
+          "type": "h3"
+        },
+        {
+          "text": "Elige el modo Dos puntos e introduce ambos puntos. La calculadora encuentra la pendiente desde los dos puntos, luego la intersección con el eje y y luego la ecuación.",
+          "type": "p"
+        },
+        {
+          "text": "Convertir una ecuación",
+          "type": "h3"
+        },
+        {
+          "text": "Elige el modo Convertir ecuación e introduce una ecuación lineal en cualquier forma aceptada, por ejemplo 2x + 4y = 12. La calculadora lo reescribe como y = mx + b y muestra la pendiente y las intersecciones.",
+          "type": "p"
+        },
+        {
+          "text": "Encuentra la intersección en Y",
+          "type": "h3"
+        },
+        {
+          "text": "Elige el modo Buscar intersección en Y e introduce una ecuación lineal. La calculadora devuelve b (el valor de y donde la línea cruza el eje y) y se muestra el funcionamiento.",
+          "type": "p"
+        }
+      ],
+      "h2": "Cómo utilizar la calculadora de forma de intersección de pendientes",
+      "id": "how-to-use"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Cada ejemplo a continuación muestra el cálculo completo. Selecciona &ldquo;Try This Ejemplo&rdquo; para cargarlo en la calculadora de arriba.",
+          "type": "p"
+        },
+        {
+          "answer": "Respuesta: y = 3x + 1. La intersección con el eje y es 1 y la intersección con el eje x es −1/3.",
+          "given": "Dado: pendiente m = 3 y el punto (2, 7).",
+          "mode": "two-points",
+          "steps": [
+            "Encuentra la intersección con el eje y: b = y₁ − mx₁ = 7 − 3 × 2 = 7 − 6 = 1.",
+            "Sustituye m = 3 y b = 1 en y = mx + b.",
+            "La intersección con el eje x es −b / m = −1 / 3."
+          ],
+          "title": "Ejemplo 1: Pendiente y un punto",
+          "type": "example",
+          "values": {
+            "x1": "2",
+            "x2": "0",
+            "y1": "7",
+            "y2": "1"
+          }
+        },
+        {
+          "answer": "Respuesta: y = −0.5x + 3. La pendiente es −1/2 y la intersección con el eje y es 3.",
+          "given": "Dado: 2x + 4y = 12.",
+          "mode": "two-points",
+          "steps": [
+            "Identifique A = 2, B = 4 y C = 12.",
+            "Encuentra la pendiente: m = −A / B = −2 / 4 = −1/2.",
+            "Encuentra la intersección con el eje y: b = C / B = 12 / 4 = 3."
+          ],
+          "title": "Ejemplo 2: convertir una ecuación en forma estándar",
+          "type": "example",
+          "values": {
+            "x1": "0",
+            "x2": "6",
+            "y1": "3",
+            "y2": "0"
+          }
+        },
+        {
+          "answer": "Respuesta: y = −0.5x. La recta pasa por el origen.",
+          "given": "Dado: pendiente m = −1/2 e intersección con el eje y b = 0.",
+          "mode": "two-points",
+          "steps": [
+            "Sustituye m = −1/2 y b = 0 en y = mx + b.",
+            "La ecuación es y = −0.5x.",
+            "La recta pasa por el origen (0, 0)."
+          ],
+          "title": "Ejemplo 3: línea que pasa por el origen",
+          "type": "example",
+          "values": {
+            "x1": "0",
+            "x2": "2",
+            "y1": "0",
+            "y2": "-1"
+          }
+        }
+      ],
+      "h2": "Ejemplos de calculadora de forma de intersección de pendiente",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Líneas verticales.** Una línea vertical tiene una pendiente indefinida, por lo que no se puede escribir como y = mx + b. Su ecuación es x = a, donde a es la coordenada x compartida. La calculadora informa esto en lugar de una forma pendiente-intersección.",
+          "type": "p"
+        },
+        {
+          "text": "**Rectas horizontales.** Una recta horizontal tiene una pendiente de 0, por lo que su forma pendiente-intersección es y = b. No tiene intersección con el eje x a menos que b = 0.",
+          "type": "p"
+        },
+        {
+          "text": "**Intersecciones con el eje X.** Cuando la pendiente no es cero, la intersección con el eje x es −b / m. La recta y = 0 es el eje x en sí, por lo que cada punto en ella es una intersección con el eje x; una línea horizontal distinta de cero no tiene ninguna intersección con el eje x.",
+          "type": "p"
+        },
+        {
+          "text": "**Ecuaciones degeneradas.** Una ecuación como 0x + 0y = 0 se satisface en todos los puntos, y 0x + 0y = 5 no tiene solución alguna. Ninguno de los dos determina una línea recta única, por lo que ninguno tiene una forma pendiente-intersección.",
+          "type": "p"
+        }
+      ],
+      "h2": "Casos especiales y limitaciones",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "encontrar la pendiente de una línea desde dos puntos, una ecuación o elevarse y correr.",
+              "href": "/",
+              "name": "Calculadora de pendientes"
+            },
+            {
+              "description": "Escribe una línea que pase por un punto conocido con una pendiente conocida.",
+              "href": "/point-slope-form-calculator/",
+              "name": "Calculadora de forma punto-pendiente"
+            },
+            {
+              "description": "halla todas las formas de una recta a partir de dos puntos.",
+              "href": "/line-equation-calculator/",
+              "name": "Calculadora de ecuación de una recta"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Calculadoras relacionadas",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Preguntas frecuentes",
+    "items": [
+      {
+        "answer": "La forma pendiente-intersección es y = mx + b, donde m es la pendiente de la recta y b es la intersección con el eje y. La línea cruza el eje y en (0, b). Es la forma más directa de leer la pendiente y la intersección con el eje y de una ecuación.",
+        "question": "¿Cuál es la forma pendiente-intersección de una recta?"
+      },
+      {
+        "answer": "Utiliza b = y₁ − mx₁. Sustituye la pendiente y el punto en y = mx + b y resuelve para b. Por ejemplo, con una pendiente de 3 y el punto (2, 7): b = 7 − 3 × 2 = 7 − 6 = 1, entonces la recta es y = 3x + 1.",
+        "question": "¿Cómo encuentras b cuando conoces la pendiente y un punto?"
+      },
+      {
+        "answer": "Cuando B no es cero, la pendiente es m = −A / B y la intersección con el eje y es b = C / B. Por ejemplo, 2x + 4y = 12 da m = −2 / 4 = −1/2 y b = 12 / 4 = 3, por lo que la forma pendiente-intersección es y = −0.5x + 3.",
+        "question": "¿Cómo se convierte la forma estándar Ax + By = C a la forma pendiente-intersección?"
+      },
+      {
+        "answer": "Una recta vertical tiene pendiente indefinida, porque el cambio horizontal entre dos de sus puntos cualesquiera es cero y la división por cero no está definida. La forma pendiente-intersección requiere una pendiente definida, por lo que una línea vertical se escribe como x = a, donde a es la coordenada x compartida.",
+        "question": "¿Por qué una línea vertical no se puede escribir como y = mx + b?"
+      },
+      {
+        "answer": "Cuando la pendiente no es cero, la intersección con el eje x es x = −b / m. Para y = 3x + 1, la intersección con el eje x es −1/3. Una línea horizontal distinta de y = 0 no tiene intersección con el eje x, y la línea y = 0 tiene infinitas intersecciones con el eje x porque es el propio eje x.",
+        "question": "¿Cuál es la intersección con el eje x de y = mx + b?"
+      },
+      {
+        "answer": "Una recta horizontal tiene una pendiente de 0, por lo que su forma pendiente-intersección es y = b, donde b es la altura de la recta. Por ejemplo, la línea que pasa por (0, 5) y (3, 5) es y = 5.",
+        "question": "¿Cómo se ve la forma pendiente-intersección de una línea horizontal?"
+      },
+      {
+        "answer": "Si la ecuación ya está en la forma y = mx + b, la intersección con el eje y es el término constante b. Si está en la forma estándar Ax + By = C, la intersección con el eje y es b = C / B. También puedes usar el modo Buscar intersección con el eje Y de esta calculadora e ingresar la ecuación directamente.",
+        "question": "¿Cómo se encuentra la intersección y de una ecuación?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Cómo utilizar la calculadora de forma de intersección de pendientes",
+    "steps": [
+      {
+        "name": "Desde una pendiente y una intersección en Y",
+        "text": "Elige el modo Pendiente e Intercepción e introduce my b. La calculadora escribe y = mx + b de una vez. Arrastra los controles deslizantes para ver la línea girar alrededor de la intersección con el eje y a medida que m cambia, y moverse hacia arriba o hacia abajo a medida que b cambia."
+      },
+      {
+        "name": "Desde una pendiente y un punto",
+        "text": "Elige el modo Pendiente y Punto e introduce la pendiente y un punto en la línea. La calculadora encuentra b = y₁ − mx₁ y luego escribe la ecuación."
+      },
+      {
+        "name": "A partir de dos puntos",
+        "text": "Elige el modo Dos puntos e introduce ambos puntos. La calculadora encuentra la pendiente desde los dos puntos, luego la intersección con el eje y y luego la ecuación."
+      },
+      {
+        "name": "Convertir una ecuación",
+        "text": "Elige el modo Convertir ecuación e introduce una ecuación lineal en cualquier forma aceptada, por ejemplo 2x + 4y = 12. La calculadora lo reescribe como y = mx + b y muestra la pendiente y las intersecciones."
+      },
+      {
+        "name": "Encuentra la intersección en Y",
+        "text": "Elige el modo Buscar intersección en Y e introduce una ecuación lineal. La calculadora devuelve b (el valor de y donde la línea cruza el eje y) y se muestra el funcionamiento."
+      }
+    ]
+  },
+  "tryIt": "Prueba este ejemplo",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Inicio"
+    },
+    {
+      "label": "Calculadora de forma pendiente-intersección"
+    }
+  ],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nEl contenido matemático de esta página sigue el CalculatorSlope\nEstándares editoriales: se verifican fórmulas, se trabajan ejemplos\ndesde la propia calculadora, y los casos especiales se indican claramente.\nConsulta la Política editorial <a href=\"/editorial-policy/\"></a> para saber cómo\nSe comprueban fórmulas y ejemplos."
+}

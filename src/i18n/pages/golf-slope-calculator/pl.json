@@ -1,0 +1,366 @@
+{
+  "slug": "golf-slope-calculator",
+  "title": "Kalkulator nachylenia golfowego – różnica handicapu 2027",
+  "description": "Oblicz różnicę handicapu golfowego i handicap pola na podstawie oceny nachylenia USGA w 2027 roku. Wpisz swój wynik, ocenę pola i ocenę nachylenia 55–155.",
+  "h1": "Kalkulator nachylenia golfowego",
+  "lead": "**Kalkulator nachylenia golfowego** oblicza różnicę handicapu golfowego i handicap pola na podstawie oceny nachylenia USGA.",
+  "introBlocks": [
+    {
+      "type": "lead",
+      "text": "Najpierw ważne rozróżnienie: **ocena nachylenia** w golfie to **inne pojęcie** niż geometryczne nachylenie prostej. Ocena nachylenia (55–155) to ocena trudności pola golfowego — o ile trudniej gra się na nim golfiście z wysokim handicapem niż golfiście scratch. Nie jest to wzrost na bieg ani nie jest mierzona w stopniach czy procentach."
+    }
+  ],
+  "calculator": {
+    "ui": {
+      "graphGaugeTitle": "Skala oceny nachylenia",
+      "graphGaugeDescription": "Pozioma skala od oceny nachylenia 55 (bardzo łatwe) do 155 (bardzo trudne). Zaznaczona jest standardowa ocena 113. Przeciągnij znacznik lub użyj klawiszy strzałek, aby zmienić ocenę nachylenia.",
+      "graphGaugeAriaLabel": "Skala oceny nachylenia od 55 do 155",
+      "graphGaugeStandardLabel": "113 — standardowa",
+      "graphGaugeBandEasier": "Łatwiejsze",
+      "graphGaugeBandAverage": "Średnie",
+      "graphGaugeBandHarder": "Trudniejsze",
+      "graphGaugeEmptyText": "Wpisz ocenę nachylenia od 55 do 155.",
+      "graphGaugeVeryEasy": "Bardzo łatwe",
+      "graphGaugeBelowAverage": "Poniżej średniej",
+      "graphGaugeAverage": "Średnie",
+      "graphGaugeAboveAverage": "Powyżej średniej",
+      "graphGaugeVeryDifficult": "Bardzo trudne",
+      "calculatorHeading": "Kalkulator nachylenia golfowego",
+      "modeLabel": "Tryb kalkulatora",
+      "modeDifferential": "Różnica handicapu",
+      "modeCourseHandicap": "Handicap pola",
+      "hintDifferential": "Wpisz swój skorygowany wynik brutto rundy, ocenę pola oraz ocenę nachylenia pola (55–155).",
+      "scoreLabel": "Skorygowany wynik brutto",
+      "ratingLabel": "Ocena pola",
+      "slopeLabel": "Ocena nachylenia (55–155)",
+      "inputHint": "Wpisz liczbę lub ułamek dziesiętny. Ocena nachylenia musi mieścić się w przedziale od 55 do 155.",
+      "hintCourseHandicap": "Wpisz swój indeks handicapu oraz ocenę nachylenia pola, ocenę pola i par, aby znaleźć swój handicap pola.",
+      "handicapIndexLabel": "Indeks handicapu",
+      "parLabel": "Par",
+      "calculateButton": "Oblicz",
+      "resetButton": "Resetuj",
+      "tryExampleButton": "Wypróbuj przykład",
+      "resultsHeading": "Wynik",
+      "resultEmptyInitial": "Wpisz swój wynik, ocenę pola i ocenę nachylenia.",
+      "resultLabel": "Różnica handicapu",
+      "copyButton": "Kopiuj wynik",
+      "detailsSummary": "Szczegółowe wyniki",
+      "stepsHeading": "Rozwiązanie krok po kroku",
+      "stepsEmpty": "Kroki obliczeń pojawią się tutaj po obliczeniu."
+    },
+    "templates": {
+      "enterASlopeRatingFrom": "Wpisz ocenę nachylenia od 55 do 155.",
+      "enterAnAdjustedGrossScore": "Wpisz skorygowany wynik brutto większy od zera.",
+      "step1SubtractTheCourse": "Krok 1: Odejmij ocenę pola od wyniku",
+      "scoreCourseRating": "Wynik − ocena pola",
+      "theCourseRatingIsThe": "Ocena pola to wynik, jakiego oczekuje się od golfisty scratch na tym polu. Różnica pokazuje, jak bardzo powyżej lub poniżej tego standardu była runda.",
+      "scoreCourseRating2": "Wynik − ocena pola = {p0}",
+      "step2MultiplyBy113": "Krok 2: Pomnóż przez 113",
+      "scoreCourseRating113": "(Wynik − ocena pola) × 113",
+      "113IsTheSlopeRating": "113 to ocena nachylenia pola o standardowej trudności. Pomnożenie przez 113 normalizuje różnicę, aby można było porównywać rundy na polach o różnej trudności.",
+      "step3DivideByThe": "Krok 3: Podziel przez ocenę nachylenia",
+      "differentialScoreCourseRating113": "Różnica = (wynik − ocena pola) × 113 / ocena nachylenia",
+      "dividingByTheCourseS": "Podzielenie przez ocenę nachylenia pola {p0} uwzględnia, o ile trudniej gra się na tym polu golfiście z wysokim handicapem niż golfiście scratch.",
+      "differential": "Różnica = {p0}",
+      "step4RoundToOne": "Krok 4: Zaokrąglij do jednego miejsca po przecinku",
+      "handicapDifferentialsAreRoundedTo": "Różnice handicapu są zaokrąglane do najbliższej dziesiątej, tak jak robi to USGA przy ich zapisywaniu.",
+      "handicapDifferential": "Różnica handicapu = {p0}",
+      "unroundedValueFromAScore": "Wartość niezaokrąglona: {p0} — na podstawie wyniku {p1}, oceny pola {p2} i oceny nachylenia {p3}.",
+      "adjustedGrossScore": "Skorygowany wynik brutto",
+      "courseRating": "Ocena pola",
+      "slopeRating": "Ocena nachylenia",
+      "handicapDifferential2": "Różnica handicapu",
+      "unroundedDifferential": "Niezaokrąglona różnica",
+      "step1ScaleTheHandicap": "Krok 1: Przeskaluj indeks handicapu według oceny nachylenia",
+      "handicapIndexSlopeRating113": "Indeks handicapu × (ocena nachylenia / 113)",
+      "113IsTheSlopeRating2": "113 to ocena nachylenia pola o standardowej trudności. Ocena nachylenia powyżej 113 podwyższa handicap pola; poniżej 113 obniża go.",
+      "step2AddTheDifference": "Krok 2: Dodaj różnicę między oceną pola a parem",
+      "courseHandicapHandicapIndexSlope": "Handicap pola = indeks handicapu × (ocena nachylenia / 113) + (ocena pola − par)",
+      "theCourseRatingMinusPar": "Ocena pola minus par uwzględnia pola, na których gra się trudniej lub łatwiej niż par dla golfisty scratch.",
+      "courseHandicap": "Handicap pola = {p0}",
+      "step3RoundToThe": "Krok 3: Zaokrąglij do najbliższej liczby całkowitej",
+      "courseHandicapsAreWholeNumbers": "Handicapy pola są liczbami całkowitymi, więc wynik jest zaokrąglany do najbliższej liczby całkowitej.",
+      "unroundedValueFromAHandicap": "Wartość niezaokrąglona: {p0} — na podstawie indeksu handicapu {p1}, oceny nachylenia {p2}, oceny pola {p3} i paru {p4}.",
+      "handicapIndex": "Indeks handicapu",
+      "par": "Par",
+      "courseRatingPar": "Ocena pola − par",
+      "courseHandicapUnrounded": "Handicap pola (niezaokrąglony)",
+      "courseHandicap2": "Handicap pola",
+      "checkTheInputsAboveThe": "Sprawdź dane powyżej — wyniku nie można jeszcze obliczyć.",
+      "noGaugeIsShownYet": "Nie pokazano jeszcze skali. Wpisz prawidłową ocenę nachylenia od 55 do 155.",
+      "lowerIsBetterADifferential": "Niżej znaczy lepiej: różnica bliska 0 oznacza, że runda była bliska wynikowi, jakiego oczekuje się od golfisty scratch.",
+      "yourCourseHandicapIsThe": "Twój handicap pola to liczba uderzeń, które otrzymujesz na tym polu.",
+      "slopeRatingScaleFrom55": "Skala oceny nachylenia od 55 do 155. Znacznik znajduje się na {p0} ({p1}). Standardowa ocena 113 jest zaznaczona linią przerywaną. Przeciągnij znacznik lub użyj klawiszy strzałek, aby zmienić ocenę nachylenia.",
+      "handicapDifferentialIs": "Różnica handicapu wynosi {p0}.",
+      "courseHandicapIs": "Handicap pola wynosi {p0}.",
+      "enterYourScoreCourseRating": "Wpisz swój wynik, ocenę pola i ocenę nachylenia.",
+      "calculatorResetEnterValuesTo": "Kalkulator zresetowany. Wpisz wartości, aby obliczyć.",
+      "golfSlopeCalculatorCalculatorSlope": "Kalkulator nachylenia golfowego — CalculatorSlope",
+      "handicapDifferential3": "Różnica handicapu: {p0}",
+      "courseHandicap3": "Handicap pola: {p0}",
+      "copiedToClipboard": "Skopiowano do schowka.",
+      "copyFailedSelectTheResults": "Kopiowanie nie powiodło się — zaznacz wyniki ręcznie.",
+      "graphGaugeMarkerAria": "Ocena nachylenia {value}, {label}. Użyj klawiszy strzałek, aby ją zmienić.",
+      "graphGaugeMarkerValueText": "{value}, {label}"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-golf-slope",
+      "h2": "Czym jest ocena nachylenia w golfie?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/golf-slope-calculator-diagram.svg",
+          "alt": "Schemat kalkulatora nachylenia golfowego: różnica handicapu 11.3 — (85 − 72) × 113 / 130",
+          "caption": "Kalkulator nachylenia golfowego — różnica handicapu 11.3 — (85 − 72) × 113 / 130",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Ocena nachylenia w golfie mierzy względną trudność pola dla golfisty z wysokim handicapem (gracza z handicapem około 20) w porównaniu z golfistą scratch (graczem z handicapem 0). USGA ocenia każde pole od 55 (minimum) do 155, przy czym 113 to standard dla pola o średniej trudności. Wyższa ocena nachylenia oznacza, że pole bardziej karze graczy z wyższym handicapem: przeszkody, długość i zagrożenia kosztują golfistę z wysokim handicapem więcej uderzeń niż golfistę scratch."
+        },
+        {
+          "type": "p",
+          "text": "Ocena nachylenia jest używana w dwóch wzorach Światowego Systemu Handicapowego. Różnica handicapu dostosowuje wynik jednej rundy do trudności pola, na którym została rozegrana, dzięki czemu można porównywać rundy na różnych polach. Handicap pola przelicza twój indeks handicapu na liczbę uderzeń, które otrzymujesz na jednym konkretnym polu."
+        }
+      ]
+    },
+    {
+      "id": "golf-slope-formula",
+      "h2": "Wzory USGA na ocenę nachylenia",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Różnica handicapu dla jednej rundy wynosi:"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Różnica handicapu} = \\frac{(\\text{Skorygowany wynik brutto} - \\text{Ocena pola}) \\times 113}{\\text{Ocena nachylenia}}"
+        },
+        {
+          "type": "p",
+          "text": "Handicap pola dla pola wynosi:"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Handicap pola} = \\text{Indeks handicapu} \\times \\frac{\\text{Ocena nachylenia}}{113} + (\\text{Ocena pola} - \\text{Par})"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Symbol",
+            "Znaczenie"
+          ],
+          "rows": [
+            [
+              "<em>Skorygowany wynik brutto</em>",
+              "Twój wynik rundy, po korekcie sprawiedliwej kontroli uderzeń dla bardzo wysokich dołków"
+            ],
+            [
+              "<em>Ocena pola</em>",
+              "Wynik, jakiego oczekuje się od golfisty scratch na polu (zwykle około 68–74)"
+            ],
+            [
+              "<em>Ocena nachylenia</em>",
+              "Trudność pola dla golfisty z wysokim handicapem w porównaniu z golfistą scratch, od 55 do 155 (standard 113)"
+            ],
+            [
+              "<em>Indeks handicapu</em>",
+              "Twój przenośny numer handicapu, oparty na twoich najlepszych różnicach"
+            ],
+            [
+              "<em>Par</em>",
+              "Par pola (zwykle 70–72)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Różnice są zaokrąglane do jednego miejsca po przecinku, a handicapy pola są zaokrąglane do najbliższej liczby całkowitej."
+        }
+      ]
+    },
+    {
+      "id": "slope-rating-table",
+      "h2": "Wyjaśnienie oceny nachylenia USGA",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Ocena nachylenia",
+            "Trudność",
+            "Opis"
+          ],
+          "rows": [
+            [
+              "55 (minimum)",
+              "Bardzo łatwe",
+              "Płaskie pole executive, minimalne zagrożenia"
+            ],
+            [
+              "90–100",
+              "Poniżej średniej",
+              "Wybaczające pole miejskie"
+            ],
+            [
+              "113",
+              "Średnie",
+              "Standard USGA (pole neutralne)"
+            ],
+            [
+              "120–135",
+              "Powyżej średniej",
+              "Wymagające pole klubowe"
+            ],
+            [
+              "140–155",
+              "Bardzo trudne",
+              "Pole mistrzowskie / turniejowe"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "h2": "Jak korzystać z kalkulatora nachylenia golfowego",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Różnica handicapu"
+        },
+        {
+          "type": "p",
+          "text": "Wpisz swój skorygowany wynik brutto rundy, ocenę pola oraz ocenę nachylenia. Kalkulator zwraca różnicę handicapu dla tej rundy, zaokrągloną do jednego miejsca po przecinku. Twój indeks handicapu opiera się na najlepszych 8 spośród twoich ostatnich 20 różnic."
+        },
+        {
+          "type": "h3",
+          "text": "Handicap pola"
+        },
+        {
+          "type": "p",
+          "text": "Wpisz swój indeks handicapu oraz ocenę nachylenia pola, ocenę pola i par. Kalkulator zwraca twój handicap pola — liczbę uderzeń, które otrzymujesz na tym polu, zaokrągloną do najbliższej liczby całkowitej."
+        },
+        {
+          "type": "h3",
+          "text": "Skala oceny nachylenia"
+        },
+        {
+          "type": "p",
+          "text": "Skala pokazuje, gdzie ocena nachylenia pola znajduje się na skali 55–155, z zaznaczonym standardem 113. Przeciągnij znacznik lub użyj klawiszy strzałek, gdy jest zaznaczony, aby zmienić ocenę nachylenia i obserwować aktualizację wyniku."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Przykłady kalkulatora nachylenia golfowego",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Każdy przykład poniżej pokazuje pełne obliczenie. Wybierz „Wypróbuj przykład”, aby wczytać go do kalkulatora powyżej."
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"example-list\">\n<article class=\"example-card\">\n<h3>Przykład 1 — Różnica handicapu</h3>\n<p class=\"example-given\">\nDane: skorygowany wynik brutto 85, ocena pola 72.0,\nocena nachylenia 130.\n</p>\n<ol>\n<li>\nOdejmij ocenę pola: 85 − 72.0 = 13.\n</li>\n<li>\nPomnóż przez 113: 13 × 113 = 1469.\n</li>\n<li>\nPodziel przez ocenę nachylenia: 1469 / 130 = 11.3.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nOdpowiedź: różnica handicapu 11.3. Runda została rozegrana\nokoło 11 uderzeń powyżej standardu scratch, z uwzględnieniem\ntrudności pola.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-golf\ndata-mode=\"differential\"\ndata-score=\"85\"\ndata-rating=\"72.0\"\ndata-slope=\"130\"\n>\nWypróbuj przykład\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Przykład 2 — Handicap pola</h3>\n<p class=\"example-given\">\nDane: indeks handicapu 18.2, ocena nachylenia 130, ocena\npola 72.0, par 72.\n</p>\n<ol>\n<li>\nPrzeskaluj indeks: 18.2 × (130 / 113) ≈ 20.94.\n</li>\n<li>\nDodaj ocenę pola minus par: 72.0 − 72 = 0.\n</li>\n<li>\nZaokrąglij do najbliższej liczby całkowitej: 21.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nOdpowiedź: handicap pola 21. Na tym polu gracz\nz indeksem 18.2 otrzymuje 21 uderzeń.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-golf\ndata-mode=\"course-handicap\"\ndata-hi=\"18.2\"\ndata-slope=\"130\"\ndata-rating=\"72.0\"\ndata-par=\"72\"\n>\nWypróbuj przykład\n</button>\n</article>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Przypadki szczególne i ograniczenia",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Zakres oceny nachylenia.** Oceny nachylenia wynoszą od 55 do 155. Wartość spoza tego zakresu nie jest prawidłową oceną nachylenia USGA, a kalkulator jej nie zaakceptuje."
+        },
+        {
+          "type": "p",
+          "text": "**Wyniki poniżej oceny pola.** Wynik poniżej oceny pola daje ujemną różnicę. To dobra runda: gracz pokonał standard scratch."
+        },
+        {
+          "type": "p",
+          "text": "**Skorygowany wynik brutto.** Wpisany wynik powinien być skorygowanym wynikiem brutto, z zastosowaną korektą sprawiedliwej kontroli uderzeń dla bardzo wysokich dołków. Nieskorygowany wynik daje zbyt wysoką różnicę."
+        },
+        {
+          "type": "p",
+          "text": "**Indeks handicapu nie jest tutaj obliczany.** Twój indeks handicapu opiera się na najlepszych 8 spośród twoich ostatnich 20 różnic, z dalszymi korektami w ramach Światowego Systemu Handicapowego. Kalkulator oblicza tylko pojedyncze różnice i handicapy pola."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Powiązane kalkulatory",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Kalkulator nachylenia",
+              "href": "/",
+              "description": "geometryczne nachylenie prostej: inne pojęcie niż ocena nachylenia w golfie."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Często zadawane pytania",
+    "items": [
+      {
+        "question": "Co oznacza ocena nachylenia w golfie?",
+        "answer": "Ocena nachylenia (55–155) mierzy, o ile trudniejsze jest pole dla golfisty z wysokim handicapem w porównaniu z golfistą scratch. Wyższa ocena oznacza, że pole karze graczy z wyższym handicapem nieproporcjonalnie. Standard to 113. Służy do przeliczania twojego indeksu handicapu na handicap pola dla konkretnego pola. Jest to ocena trudności, a nie geometryczne nachylenie terenu."
+      },
+      {
+        "question": "Czym różni się ocena pola od oceny nachylenia?",
+        "answer": "Ocena pola to wynik, jakiego oczekuje się od golfisty scratch (zwykle około 68–74). Ocena nachylenia (55–155) mierzy względną trudność dla golfistów z wysokim handicapem w porównaniu z golfistami scratch. Pole o ocenie 72.5 i nachyleniu 135 jest trudniejsze dla graczy z wysokim handicapem niż pole o ocenie 72.5 i nachyleniu 110, mimo że golfista scratch uzyskałby na obu podobne wyniki."
+      },
+      {
+        "question": "Czym jest różnica handicapu?",
+        "answer": "Różnica handicapu mierzy, jak dobrze zagrałeś w jednej rundzie, z uwzględnieniem trudności pola. Jest to (skorygowany wynik brutto − ocena pola) × 113 / ocena nachylenia. Twój indeks handicapu opiera się na najlepszych 8 spośród twoich ostatnich 20 różnic. Niższe różnice są lepsze."
+      },
+      {
+        "question": "Jaki jest dobry wynik oceny nachylenia?",
+        "answer": "Nie ma dobrej ani złej oceny nachylenia — opisuje ona pole, a nie gracza. Ocena bliska 113 to średnia. Poniżej 100 jest łagodna, 120–135 jest wymagająca, a 140–155 jest bardzo trudna. Twój handicap pola rośnie na polach o wyższym nachyleniu, ponieważ oczekuje się, że gra będzie dla ciebie trudniejsza."
+      },
+      {
+        "question": "Dlaczego 113 to standardowa ocena nachylenia?",
+        "answer": "113 to ocena nachylenia, którą USGA przypisała polu o standardowej trudności, i jest to punkt odniesienia we wzorach handicapowych. Pole ocenione na 113 gra dokładnie tak, jak sugeruje jego ocena pola, zarówno dla golfistów scratch, jak i z wysokim handicapem, więc 113 znika ze wzoru na różnicę dla takiego pola."
+      },
+      {
+        "question": "Czym handicap pola różni się od indeksu handicapu?",
+        "answer": "Twój indeks handicapu to przenośna liczba, która podróżuje z tobą z pola na pole. Twój handicap pola to liczba uderzeń, które otrzymujesz na jednym konkretnym polu, obliczona na podstawie twojego indeksu oraz oceny nachylenia, oceny pola i paru tego pola. Ten sam indeks daje inny handicap pola na różnych polach."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Jak korzystać z kalkulatora nachylenia golfowego",
+    "steps": [
+      {
+        "name": "Różnica handicapu",
+        "text": "Wpisz swój skorygowany wynik brutto rundy, ocenę pola oraz ocenę nachylenia. Kalkulator zwraca różnicę handicapu dla tej rundy, zaokrągloną do jednego miejsca po przecinku. Twój indeks handicapu opiera się na najlepszych 8 spośród twoich ostatnich 20 różnic."
+      },
+      {
+        "name": "Handicap pola",
+        "text": "Wpisz swój indeks handicapu oraz ocenę nachylenia pola, ocenę pola i par. Kalkulator zwraca twój handicap pola — liczbę uderzeń, które otrzymujesz na tym polu, zaokrągloną do najbliższej liczby całkowitej."
+      },
+      {
+        "name": "Skala oceny nachylenia",
+        "text": "Skala pokazuje, gdzie ocena nachylenia pola znajduje się na skali 55–155, z zaznaczonym standardem 113. Przeciągnij znacznik lub użyj klawiszy strzałek, gdy jest zaznaczony, aby zmienić ocenę nachylenia i obserwować aktualizację wyniku."
+      }
+    ]
+  },
+  "tryIt": "Wypróbuj przykład",
+  "breadcrumbs": [
+    {
+      "label": "Strona główna",
+      "href": "/"
+    },
+    {
+      "label": "Kalkulator nachylenia golfowego"
+    }
+  ],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nTreść matematyczna na tej stronie jest zgodna ze\n<a href=\"/editorial-policy/\">standardami redakcyjnymi CalculatorSlope</a>: wzory są\nzweryfikowane, przykłady są opracowane na podstawie samego kalkulatora, a\nprzypadki szczególne są podane wprost."
+}

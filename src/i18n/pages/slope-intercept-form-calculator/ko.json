@@ -1,0 +1,477 @@
+{
+  "slug": "slope-intercept-form-calculator",
+  "title": "기울기-절편 형태 계산기 (y = mx + b) – 단계 2027",
+  "description": "2027년 기울기와 절편, 기울기와 점, 두 점 또는 표준형 방정식으로부터 기울기-절편 형태 y = mx + b를 단계와 함께 구하세요.",
+  "h1": "기울기-절편 형태 계산기",
+  "lead": "이 **기울기-절편 형태 계산기**는 모든 직선을 y = mx + b로 씁니다. 기울기와 y절편, 기울기와 점, 두 점 또는 표준형 방정식을 입력하면 절편, 단계, 그래프와 함께 기울기-절편 형태를 얻을 수 있습니다.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "기울기-절편 형태 계산기",
+      "modeLabel": "계산기 모드",
+      "modeSlopeIntercept": "기울기와 절편",
+      "modeSlopePoint": "기울기와 점",
+      "modeTwoPoints": "두 점",
+      "modeConvert": "방정식 변환",
+      "modeYIntercept": "Y절편 구하기",
+      "slopeLabel": "기울기 (m)",
+      "yInterceptLabel": "y절편 (b)",
+      "slopeSliderLabel": "기울기 (m) 조정하기",
+      "yInterceptSliderLabel": "y절편(b) 조정",
+      "inputHint": "숫자, 소수 또는 분수를 입력하세요.",
+      "slopePointHint": "기울기와 직선 위의 한 점을 입력하세요.",
+      "twoPointsHint": "직선 위의 두 점의 좌표를 입력하세요.",
+      "pointALabel": "점 A",
+      "pointBLabel": "점 B",
+      "convertLabel": "일차 방정식",
+      "convertHint": "y = 2x + 1, 2x + 4y = 12, x = 4와 같은 방정식을 입력하세요.",
+      "yintHint": "y = 2x + 1 또는 2x + 4y = 12와 같은 방정식을 입력하여 y절편을 구하세요.",
+      "calculateButton": "계산",
+      "resetButton": "초기화",
+      "tryExampleButton": "예제 시도",
+      "resultsHeading": "결과",
+      "resultEmptyInitial": "기울기와 y절편을 입력하여 기울기-절편 형태를 계산하세요.",
+      "resultLabel": "기울기-절편 형태",
+      "copyButton": "결과 복사",
+      "graphSummary": "그래프",
+      "zoomInButton": "확대",
+      "zoomOutButton": "축소",
+      "graphResetButton": "그래프 초기화",
+      "detailsSummary": "자세한 결과",
+      "detailSlope": "기울기 (m)",
+      "detailYIntercept": "y절편 (b)",
+      "detailXIntercept": "x절편",
+      "detailStandard": "표준형",
+      "detailPointSlope": "점-기울기 형태",
+      "detailClassification": "분류",
+      "stepsHeading": "단계별 풀이",
+      "stepsEmpty": "기울기-절편 형태를 계산하면 계산 단계가 여기에 표시됩니다.",
+      "graphTitle": "직선 그래프",
+      "graphDescription": "직선을 보여주는 인터랙티브 그래프. 점을 드래그하여 변경하거나 점에 포커스가 있을 때 방향키를 사용하세요.",
+      "graphAriaLabel": "인터랙티브 좌표 그래프",
+      "graphEmptyText": "값을 입력하여 직선을 그리세요."
+    },
+    "templates": {
+      "errorDistinctPoints": "유일한 직선을 결정하려면 두 개의 서로 다른 점을 입력하세요.",
+      "errorDegenerateAll": "이 방정식은 모든 점에서 만족되므로 유일한 직선이 정해지지 않습니다.",
+      "errorDegenerateNone": "이 방정식에는 해가 없으므로 직선을 나타내지 않습니다.",
+      "errorNoUniqueLine": "이 방정식은 유일한 직선을 나타내지 않습니다.",
+      "errorEmpty": "위 입력을 확인하세요 — 기울기-절편 형태를 아직 계산할 수 없습니다.",
+      "graphDescEmpty": "그래프가 아직 표시되지 않았습니다. 유효한 값을 입력하여 직선을 그리세요.",
+      "graphDescLine": "직선 {equation}의 그래프. y축과 (0, {yInt})에서, x축과 ({xInt}, 0)에서 만납니다.",
+      "graphDescLineNoXInt": "직선 {equation}의 그래프. y축과 (0, {yInt})에서 만납니다.",
+      "graphDescVertical": "수직선 {equation}의 그래프. y = mx + b로 쓸 수 없습니다.",
+      "noteNoYIntercept": "수직선은 y축과 절대 만나지 않으므로 y절편이 없습니다.",
+      "noteVertical": "수직선은 기울기가 정의되지 않으므로 y = mx + b로 쓸 수 없습니다.",
+      "noteHorizontal": "수평선 — 기울기는 0입니다.",
+      "noteNegative": "음의 기울기 — 직선은 왼쪽에서 오른쪽으로 하락합니다.",
+      "notePositive": "양의 기울기 — 직선은 왼쪽에서 오른쪽으로 상승합니다.",
+      "classificationVertical": "수직선",
+      "classificationZero": "기울기 0",
+      "classificationNegative": "음의 기울기",
+      "classificationPositive": "양의 기울기",
+      "primaryNoYIntercept": "y절편 없음",
+      "statusNoYIntercept": "y절편 없음: 직선은 수직입니다.",
+      "statusVertical": "수직선 {equation}. 기울기-절편 형태가 없습니다.",
+      "statusResult": "기울기-절편 형태는 {equation}입니다.",
+      "statusReset": "계산기가 초기화되었습니다. 값을 입력하여 기울기-절편 형태를 계산하세요.",
+      "copyTitle": "기울기-절편 형태 계산기 — CalculatorSlope",
+      "copySlopeIntercept": "기울기-절편 형태: {equation}",
+      "copyLineNoForm": "직선: {equation}(기울기-절편 형태 없음)",
+      "copySlope": "기울기: {slope}",
+      "copySlopeUndefined": "기울기: 정의되지 않음",
+      "copyYIntercept": "y절편: {value}",
+      "copyYInterceptEmpty": "y절편: —",
+      "copyXIntercept": "x절편: {value}",
+      "copyXInterceptEmpty": "x절편: —",
+      "copyStandard": "표준형: {equation}",
+      "copyPointSlope": "점-기울기 형태: {form}",
+      "copyPointSlopeEmpty": "점-기울기 형태: —",
+      "copySuccess": "클립보드에 복사했습니다.",
+      "copyFailed": "복사에 실패했습니다 — 결과를 수동으로 선택하세요.",
+      "detailSlopeUndefined": "정의되지 않음",
+      "detailSlopeApprox": "{slope} (≈ {decimal})",
+      "detailXInterceptEvery": "직선 위의 모든 점",
+      "graphRunLabel": "수평 거리: {run}",
+      "graphRiseLabel": "상승: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphUndefinedSlope": "정의되지 않은 기울기",
+      "graphYIntPrefix": "y절편",
+      "graphXIntPrefix": "x절편",
+      "graphPointAriaDraggable": "점 {name} ({x}, {y}). 방향키를 사용해 이동하세요.",
+      "graphPointAriaStatic": "점 {name} ({x}, {y})",
+      "stepTitleFindXInt": "{n}단계: x절편 구하기",
+      "stepXInterceptInfiniteDetail": "직선은 y = 0, 즉 x축 자체이므로 직선 위의 모든 점이 x절편입니다. 단일 x절편 값은 없습니다.",
+      "stepXInterceptInfiniteResult": "x절편이 무한히 많음",
+      "stepXInterceptNoneDetail": "직선은 수평이며 x축과 절대 만나지 않으므로 x절편이 없습니다.",
+      "stepXInterceptNoneResult": "x절편 없음",
+      "stepXInterceptFormula": "x = −b / m",
+      "stepXInterceptSubstitution": "x = {negB} / {m} = {xInt}",
+      "stepXInterceptDetail": "x절편은 y = 0인 지점입니다. y = mx + b에서 y = 0으로 두고 x에 대해 풉니다.",
+      "stepXInterceptResult": "x절편 = {xInt}",
+      "stepTitleStateResult": "{n}단계: 결과 말하기",
+      "stepStateResultDetail": "기울기-절편 형태는 {equation}입니다. 기울기는 {m}이므로 직선은 {classification}입니다.",
+      "stepClassificationHorizontal": "수평",
+      "stepClassificationFalls": "왼쪽에서 오른쪽으로 하락합니다",
+      "stepClassificationRises": "왼쪽에서 오른쪽으로 상승합니다",
+      "stepTitleIdentifySI": "1단계: 기울기와 y절편 확인하기",
+      "stepIdentifySIDetail": "기울기는 m = {m}이고 y절편은 b = {b}입니다. 직선은 y축과 (0, {b})에서 만납니다.",
+      "stepIdentifySIResult": "m = {m}, b = {b}",
+      "stepTitleWriteForm": "{n}단계: 기울기-절편 형태 쓰기",
+      "stepWriteFormFormula": "y = mx + b",
+      "stepWriteFormDetail": "y = mx + b에서 m은 기울기이고 b는 y절편입니다.",
+      "stepWriteFormResult": "y = mx + b",
+      "stepTitleSubstitute": "3단계: m과 b 대입하기",
+      "stepSubstituteDetail": "m을 {m}로, b를 {b}로 바꿉니다.",
+      "stepTitleIdentifySP": "1단계: 기울기와 점 확인하기",
+      "stepIdentifySPDetail": "기울기는 m = {m}이고 직선은 {point}를 지나므로 x₁ = {x1}, y₁ = {y1}입니다.",
+      "stepIdentifySPResult": "m = {m}, 점 {point}",
+      "stepTitleFindB": "{n}단계: y절편 구하기",
+      "stepFindBFormula": "b = y₁ − mx₁",
+      "stepFindBSubstitution": "b = {y1} − {m} × {x1} = {y1} − {mx1} = {b}",
+      "stepFindBDetail": "y절편 b는 x = 0일 때의 y 값입니다. 알려진 점을 y = mx + b에 대입하고 b에 대해 풉니다.",
+      "stepFindBResult": "b = {b}",
+      "stepTwoPointsFindBDetail": "첫 번째 점을 y = mx + b에 대입하고 b에 대해 풉니다.",
+      "stepIdenticalDetail": "두 개의 동일한 점으로는 유일한 직선이 정해지지 않으므로 쓸 기울기-절편 형태가 없습니다.",
+      "stepIdenticalResult": "유일한 직선 없음",
+      "stepVerticalDetail": "수직선은 기울기가 정의되지 않으므로 y = mx + b로 쓸 수 없습니다. 직선은 {standard}입니다.",
+      "stepVerticalResult": "기울기-절편 형태 없음",
+      "stepTitleCheck": "1단계: 방정식 확인하기",
+      "stepCheckDetail": "이 방정식은 유일한 직선을 나타내지 않으므로 구할 기울기-절편 형태가 없습니다.",
+      "stepCheckResult": "유일한 직선 없음",
+      "stepTitleIdentifyLine": "1단계: 직선 확인하기",
+      "stepIdentifyLineDetail": "방정식은 수직선 {standard}를 설명합니다. 수직선의 기울기는 정의되지 않습니다.",
+      "stepIdentifyLineDetailYInt": "방정식은 수직선 {standard}를 설명합니다.",
+      "stepWriteFormVerticalDetail": "수직선은 정의된 기울기가 필요하므로 y = mx + b로 쓸 수 없습니다. 직선은 {standard}입니다.",
+      "stepWriteFormVerticalResult": "기울기-절편 형태 없음",
+      "stepTitleRead": "1단계: 기울기와 y절편 읽기",
+      "stepReadDetail": "방정식은 이미 기울기-절편 형태이므로 기울기는 m = {m}이고 y절편은 b = {b}입니다.",
+      "stepReadDetailPlain": "기울기는 m = {m}이고 y절편은 b = {b}입니다.",
+      "stepTitleIdentifyABC": "1단계: A, B, C 확인하기",
+      "stepIdentifyABCDetail": "표준형 Ax + By = C에서 A = {a}, B = {b}, C = {c}입니다.",
+      "stepIdentifyABCResult": "A = {a}, B = {b}, C = {c}",
+      "stepTitleFindSlopeB": "2단계: 기울기와 y절편 구하기",
+      "stepFindSlopeBFormula": "m = −A / B,  b = C / B  (B ≠ 0)",
+      "stepFindSlopeBSubstitution": "m = −({a}) / {b} = {m}; b = {c} / {b} = {bVal}",
+      "stepFindSlopeBDetail": "Ax + By = C를 y에 대해 풉니다: By = −Ax + C, 그런 다음 B로 나눕니다.",
+      "stepFindSlopeBResult": "m = {m}, b = {bVal}",
+      "stepCheckYIntDetail": "이 방정식은 유일한 직선을 나타내지 않으므로 구할 y절편이 없습니다.",
+      "stepFindYIntVerticalDetail": "수직선은 y축과 절대 만나지 않으므로 y절편이 없습니다. x절편은 {xInt}입니다.",
+      "stepFindYIntVerticalResult": "y절편 없음",
+      "stepTitleIdentifyBC": "1단계: B와 C 확인하기",
+      "stepIdentifyBCDetail": "표준형 Ax + By = C에서 B = {b}, C = {c}입니다.",
+      "stepIdentifyBCResult": "B = {b}, C = {c}",
+      "stepTitleSolveYInt": "2단계: y절편에 대해 풀기",
+      "stepSolveYIntFormula": "b = C / B  (B ≠ 0)",
+      "stepSolveYIntSubstitution": "b = {c} / {b} = {bVal}",
+      "stepSolveYIntDetail": "y절편은 x = 0일 때의 y 값입니다. Ax + By = C에서 x = 0으로 두면 By = C가 되므로 b = C / B입니다.",
+      "stepSolveYIntResult": "b = {bVal}",
+      "stepStateYIntDetail": "직선은 y축과 (0, {b})에서 만납니다.",
+      "stepStateYIntResult": "y절편 = {b}",
+      "stepTitleReadYInt": "1단계: y절편 읽기",
+      "stepReadYIntDetail": "방정식은 기울기-절편 형태이므로 y절편은 상수항입니다: b = {b}.",
+      "stepReadYIntResult": "b = {b}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "기울기-절편 형태 계산기 다이어그램: y = 3x + 1 — 기울기 3, y절편 1",
+          "caption": "기울기-절편 형태 계산기 — y = 3x + 1 — 기울기 3, y절편 1",
+          "height": 300,
+          "src": "/images/slope-intercept-form-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "기울기-절편 형태는 직선의 방정식을 y = mx + b로 씁니다. 숫자 m은 기울기입니다: 직선이 얼마나 가파른지, 왼쪽에서 오른쪽으로 오르는지 떨어지는지 알려줍니다. 숫자 b는 y절편입니다: 직선은 y축과 점 (0, b)에서 만납니다.",
+          "type": "p"
+        },
+        {
+          "text": "이는 방정식에서 직선을 읽는 가장 직접적인 형태입니다. y = 3x + 1을 보면 계산 없이 바로 기울기가 3이고 직선이 y축과 (0, 1)에서 만난다는 것을 알 수 있습니다. 수직선을 제외한 모든 직선은 기울기-절편 형태로 쓸 수 있습니다.",
+          "type": "p"
+        }
+      ],
+      "h2": "기울기-절편 형태란 무엇인가요?",
+      "id": "what-is-slope-intercept-form"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "y = mx + b",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "기호",
+            "의미"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "직선의 기울기"
+            ],
+            [
+              "<em>b</em>",
+              "Y절편 — 직선이 y축과 만나는 지점의 y값"
+            ],
+            [
+              "<em>x</em>",
+              "직선 위의 점의 수평 좌표"
+            ],
+            [
+              "<em>y</em>",
+              "직선 위의 점의 수직 좌표"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "기울기와 점을 알면 y절편은 b = y₁ − mx₁에서 얻어집니다. 두 점을 알면 먼저 m = (y₂ − y₁) / (x₂ − x₁)에서 기울기를 구한 다음 같은 공식에서 b가 도출됩니다.",
+          "type": "p"
+        },
+        {
+          "tex": "b = y_1 - mx_1",
+          "type": "formula"
+        },
+        {
+          "text": "B ≠ 0인 표준형 방정식 Ax + By = C에서 기울기와 절편은 m = −A / B 및 b = C / B입니다.",
+          "type": "p"
+        },
+        {
+          "tex": "m = -\\frac{A}{B}, \\quad b = \\frac{C}{B} \\quad (B \\neq 0)",
+          "type": "formula"
+        }
+      ],
+      "h2": "기울기-절편 형태 공식",
+      "id": "slope-intercept-form-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "기울기와 Y절편에서",
+          "type": "h3"
+        },
+        {
+          "text": "기울기와 절편 모드를 선택하고 m과 b를 입력하세요. 계산기는 바로 y = mx + b를 씁니다. 슬라이더를 드래그하면 m이 변할 때 직선이 y절편을 중심으로 회전하고 b가 변할 때 위아래로 이동하는 것을 볼 수 있습니다.",
+          "type": "p"
+        },
+        {
+          "text": "기울기와 점에서",
+          "type": "h3"
+        },
+        {
+          "text": "기울기와 점 모드를 선택하고 기울기와 직선 위의 한 점을 입력하세요. 계산기는 b = y₁ − mx₁를 구한 다음 방정식을 씁니다.",
+          "type": "p"
+        },
+        {
+          "text": "두 점에서",
+          "type": "h3"
+        },
+        {
+          "text": "두 점 모드를 선택하고 두 점을 입력하세요. 계산기는 두 점에서 기울기를 구한 다음 y절편을 구한 다음 방정식을 구합니다.",
+          "type": "p"
+        },
+        {
+          "text": "방정식 변환",
+          "type": "h3"
+        },
+        {
+          "text": "방정식 변환 모드를 선택하고 예를 들어 2x + 4y = 12와 같은 허용되는 형식의 일차방정식을 입력하세요. 계산기는 이를 y = mx + b로 다시 쓰고 기울기와 절편을 보여줍니다.",
+          "type": "p"
+        },
+        {
+          "text": "Y절편 구하기",
+          "type": "h3"
+        },
+        {
+          "text": "Y절편 구하기 모드를 선택하고 일차방정식을 입력하세요. 계산기는 b — 직선이 y축과 만나는 지점의 y 값 — 를 계산 과정과 함께 반환합니다.",
+          "type": "p"
+        }
+      ],
+      "h2": "기울기-절편 형태 계산기 사용 방법",
+      "id": "how-to-use"
+    },
+    {
+      "blocks": [
+        {
+          "text": "아래의 각 예제는 전체 계산을 보여줍니다. 위 계산기에 불러오려면 &ldquo;이 예제 시도하기&rdquo;를 선택하세요.",
+          "type": "p"
+        },
+        {
+          "answer": "답: y = 3x + 1. y절편은 1이고 x절편은 −1/3입니다.",
+          "given": "주어진 조건: 기울기 m = 3과 점 (2, 7).",
+          "mode": "two-points",
+          "steps": [
+            "y절편 구하기: b = y₁ − mx₁ = 7 − 3 × 2 = 7 − 6 = 1.",
+            "m = 3과 b = 1을 y = mx + b에 대입하세요.",
+            "x절편은 −b / m = −1 / 3입니다."
+          ],
+          "title": "예제 1 — 기울기와 점",
+          "type": "example",
+          "values": {
+            "x1": "2",
+            "x2": "0",
+            "y1": "7",
+            "y2": "1"
+          }
+        },
+        {
+          "answer": "답: y = −0.5x + 3. 기울기는 −1/2이고 y절편은 3입니다.",
+          "given": "주어진 조건: 2x + 4y = 12.",
+          "mode": "two-points",
+          "steps": [
+            "A = 2, B = 4, C = 12를 확인하세요.",
+            "기울기 구하기: m = −A / B = −2 / 4 = −1/2.",
+            "y절편 구하기: b = C / B = 12 / 4 = 3."
+          ],
+          "title": "예제 2 — 표준형 방정식 변환하기",
+          "type": "example",
+          "values": {
+            "x1": "0",
+            "x2": "6",
+            "y1": "3",
+            "y2": "0"
+          }
+        },
+        {
+          "answer": "답: y = −0.5x. 직선은 원점을 지납니다.",
+          "given": "주어진 조건: 기울기 m = −1/2와 y절편 b = 0.",
+          "mode": "two-points",
+          "steps": [
+            "m = −1/2와 b = 0을 y = mx + b에 대입하세요.",
+            "방정식은 y = −0.5x입니다.",
+            "직선은 원점 (0, 0)을 지납니다."
+          ],
+          "title": "예제 3 — 원점을 지나는 직선",
+          "type": "example",
+          "values": {
+            "x1": "0",
+            "x2": "2",
+            "y1": "0",
+            "y2": "-1"
+          }
+        }
+      ],
+      "h2": "기울기-절편 형태 계산기 예제",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**수직선.** 수직선은 기울기가 정의되지 않으므로 y = mx + b로 쓸 수 없습니다. 방정식은 x = a이며, 여기서 a는 공유된 x좌표입니다. 계산기는 기울기-절편 형태 대신 이를 보고합니다.",
+          "type": "p"
+        },
+        {
+          "text": "**수평선.** 수평선의 기울기는 0이므로 기울기-절편 형태는 y = b입니다. b = 0이 아닌 한 x절편이 없습니다.",
+          "type": "p"
+        },
+        {
+          "text": "**X절편.** 기울기가 0이 아닌 경우 x절편은 −b / m입니다. 직선 y = 0은 x축 자체이므로 그 위의 모든 점이 x절편입니다. 0이 아닌 수평선에는 x절편이 전혀 없습니다.",
+          "type": "p"
+        },
+        {
+          "text": "**퇴화 방정식.** 0x + 0y = 0와 같은 방정식은 모든 점에서 만족되고 0x + 0y = 5는 해가 전혀 없습니다. 어느 쪽도 유일한 직선을 결정하지 않으므로 어느 쪽에도 기울기-절편 형태가 없습니다.",
+          "type": "p"
+        }
+      ],
+      "h2": "특수한 경우와 제한 사항",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "두 점, 방정식 또는 상승과 수평 거리로부터 직선의 기울기를 구합니다.",
+              "href": "/",
+              "name": "기울기 계산기"
+            },
+            {
+              "description": "알려진 기울기를 가진 알려진 점을 지나는 직선을 씁니다.",
+              "href": "/point-slope-form-calculator/",
+              "name": "점-기울기 형태 계산기"
+            },
+            {
+              "description": "두 점에서 직선의 모든 형태를 구합니다.",
+              "href": "/line-equation-calculator/",
+              "name": "직선의 방정식 계산기"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "관련 계산기",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "자주 묻는 질문",
+    "items": [
+      {
+        "answer": "기울기-절편 형태는 y = mx + b이며, 여기서 m은 직선의 기울기이고 b는 y절편입니다. 직선은 y축과 (0, b)에서 만납니다. 이는 방정식에서 기울기와 y절편을 읽는 가장 직접적인 방법입니다.",
+        "question": "직선의 기울기-절편 형태란 무엇인가요?"
+      },
+      {
+        "answer": "b = y₁ − mx₁를 사용하세요. 기울기와 점을 y = mx + b에 대입하고 b에 대해 풉니다. 예를 들어 기울기 3과 점 (2, 7)의 경우: b = 7 − 3 × 2 = 7 − 6 = 1이므로 직선은 y = 3x + 1입니다.",
+        "question": "기울기와 점을 알 때 b를 어떻게 구하나요?"
+      },
+      {
+        "answer": "B가 0이 아닌 경우 기울기는 m = −A / B이고 y절편은 b = C / B입니다. 예를 들어 2x + 4y = 12는 m = −2 / 4 = −1/2 및 b = 12 / 4 = 3을 제공하므로 기울기-절편 형태는 y = −0.5x + 3입니다.",
+        "question": "표준형 Ax + By = C를 기울기-절편 형태로 어떻게 변환하나요?"
+      },
+      {
+        "answer": "수직선의 기울기는 정의되지 않습니다. 그 위의 어떤 두 점 사이의 수평 변화가 0이고 0으로 나누는 것이 정의되지 않기 때문입니다. 기울기-절편 형태에는 정의된 기울기가 필요하므로 수직선은 대신 x = a로 씁니다. 여기서 a는 공유된 x좌표입니다.",
+        "question": "왜 수직선을 y = mx + b로 쓸 수 없나요?"
+      },
+      {
+        "answer": "기울기가 0이 아닌 경우 x절편은 x = −b / m입니다. y = 3x + 1의 경우 x절편은 −1/3입니다. y = 0이 아닌 수평선에는 x절편이 없고 직선 y = 0에는 x축 자체이므로 x절편이 무한히 많습니다.",
+        "question": "y = mx + b의 x절편은 무엇인가요?"
+      },
+      {
+        "answer": "수평선의 기울기는 0이므로 기울기-절편 형태는 y = b이며, 여기서 b는 직선의 높이입니다. 예를 들어 (0, 5)와 (3, 5)를 지나는 직선은 y = 5입니다.",
+        "question": "수평선의 기울기-절편 형태는 어떻게 생겼나요?"
+      },
+      {
+        "answer": "방정식이 이미 y = mx + b 형태인 경우 y절편은 상수항 b입니다. 표준형 Ax + By = C인 경우 y절편은 b = C / B입니다. 이 계산기의 Y절편 구하기 모드를 사용하여 방정식을 직접 입력할 수도 있습니다.",
+        "question": "방정식에서 y절편을 어떻게 구하나요?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "기울기-절편 형태 계산기 사용 방법",
+    "steps": [
+      {
+        "name": "기울기와 Y절편에서",
+        "text": "기울기와 절편 모드를 선택하고 m과 b를 입력하세요. 계산기는 바로 y = mx + b를 씁니다. 슬라이더를 드래그하면 m이 변할 때 직선이 y절편을 중심으로 회전하고 b가 변할 때 위아래로 이동하는 것을 볼 수 있습니다."
+      },
+      {
+        "name": "기울기와 점에서",
+        "text": "기울기와 점 모드를 선택하고 기울기와 직선 위의 한 점을 입력하세요. 계산기는 b = y₁ − mx₁를 구한 다음 방정식을 씁니다."
+      },
+      {
+        "name": "두 점에서",
+        "text": "두 점 모드를 선택하고 두 점을 입력하세요. 계산기는 두 점에서 기울기를 구한 다음 y절편을 구한 다음 방정식을 구합니다."
+      },
+      {
+        "name": "방정식 변환",
+        "text": "방정식 변환 모드를 선택하고 예를 들어 2x + 4y = 12와 같은 허용되는 형식의 일차방정식을 입력하세요. 계산기는 이를 y = mx + b로 다시 쓰고 기울기와 절편을 보여줍니다."
+      },
+      {
+        "name": "Y절편 구하기",
+        "text": "Y절편 구하기 모드를 선택하고 일차방정식을 입력하세요. 계산기는 b — 직선이 y축과 만나는 지점의 y 값 — 를 계산 과정과 함께 반환합니다."
+      }
+    ]
+  },
+  "tryIt": "이 예제 시도하기",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "홈"
+    },
+    {
+      "label": "기울기-절편 형태 계산기"
+    }
+  ],
+  "authorNote": "<strong>저자: James Smith</strong><br />\n이 페이지의 수학 콘텐츠는 CalculatorSlope의\n편집 기준을 따릅니다. 공식은 검증되었고, 예제는 계산기 자체에서 도출되었으며,\n특수한 경우는 명확하게 설명되어 있습니다.\n<a href=\"/editorial-policy/\">편집 정책</a>에서\n공식과 예제가 어떻게 확인되는지 확인하세요."
+}

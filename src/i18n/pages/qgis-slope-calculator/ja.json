@@ -1,0 +1,504 @@
+{
+  "slug": "qgis-slope-calculator",
+  "title": "QGIS傾き計算機 – 地形、DEM、プロファイル 2027",
+  "description": "2027年、QGISの方法で標高データから地形の傾きを計算します。水平距離に対する上昇、3×3 DEMグリッドでのHornのアルゴリズム、またはプロファイルです。",
+  "h1": "QGIS傾き計算機",
+  "lead": "**QGIS傾き計算機**は、QGISの方法で標高データから地形の傾きを計算します — 2つの標高点から、Hornのアルゴリズムによる3×3 DEMグリッドから、または地形プロファイルに沿って。",
+  "introBlocks": [
+    {
+      "type": "lead",
+      "text": "このウェブページは**QGISを実行しません**。QGISの傾きツールが標高データから生成するのと同じ数値を計算するため、結果を手計算で確認したり、ラスターで実際のツールを実行する前に方法を学んだりできます。"
+    }
+  ],
+  "calculator": {
+    "ui": {
+      "graphTriangleTitle": "傾きパーセントの三角形",
+      "graphTriangleDescription": "インタラクティブな傾きの三角形。端点をドラッグして上昇と水平距離を変更すると、傾きパーセントも一緒に更新されます。",
+      "graphTriangleOriginLabel": "O (0, 0)",
+      "graphTriangleEmptyText": "値を入力して傾きの三角形を描いてください。",
+      "graphDemTitle": "3×3 DEM標高グリッド",
+      "graphDemDescription": "9つの標高セルのグリッド。暗いセルほど高くなっています。中央セルからの矢印は、下り方向である方位を示します。",
+      "graphDemAriaLabel": "3×3 DEM標高グリッド",
+      "graphDemEmptyText": "9つの標高を入力してDEMグリッドを描いてください。",
+      "calculatorHeading": "QGIS傾き計算機",
+      "modeLabel": "計算機モード",
+      "modeTwoPoint": "2つの標高点",
+      "modeDem": "3×3 DEMグリッド",
+      "modeProfile": "地形プロファイル",
+      "hintTwoPoint": "QGISプロファイルツールと同じように、座標付きの2つの標高点を入力してください。東座標と北座標は同じ単位（通常メートル）を使い、標高も同じ単位を使います。",
+      "pointALegend": "点A",
+      "pointBLegend": "点B",
+      "eastingLabel": "東座標 (X)",
+      "northingLabel": "北座標 (Y)",
+      "elevationLabel": "標高 (Z)",
+      "inputHint": "数値、小数、または分数を入力してください。",
+      "hintDem": "QGISがラスターから読み取るのと同じように、3×3 DEM標高グリッドを入力してください。傾きは、8つの隣接セルを使ってHornのアルゴリズムで中央セルについて計算されます。",
+      "demNwLabel": "NW",
+      "demNLabel": "N",
+      "demNeLabel": "NE",
+      "demWLabel": "W",
+      "demCenterLabel": "中央",
+      "demELabel": "E",
+      "demSwLabel": "SW",
+      "demSLabel": "S",
+      "demSeLabel": "SE",
+      "cellSizeLabel": "セルサイズ (m)",
+      "cellHint": "1つのラスターセルがカバーする地上距離。標高と同じ単位です。",
+      "hintProfile": "地形プロファイルの開始標高と終了標高、その間の水平距離を入力してください。",
+      "startElevationLabel": "開始標高 (m)",
+      "endElevationLabel": "終了標高 (m)",
+      "horizontalDistanceLabel": "水平距離 (m)",
+      "calculateButton": "傾きを計算",
+      "resetButton": "リセット",
+      "tryExampleButton": "例を試す",
+      "resultsHeading": "結果",
+      "resultEmptyInitial": "標高データを入力して傾きを計算してください。",
+      "resultLabel": "傾きの勾配",
+      "copyButton": "結果をコピー",
+      "graphSummary": "グラフ",
+      "detailsSummary": "詳細な結果",
+      "stepsHeading": "ステップバイステップの解法",
+      "stepsEmpty": "計算ステップは、傾きを計算した後にここに表示されます。"
+    },
+    "templates": {
+      "nE": "N {p0}° E",
+      "sE": "S {p0}° E",
+      "sW": "S {p0}° W",
+      "nW": "N {p0}° W",
+      "aNearlyLevel03": "A — ほぼ平坦（0–3%）",
+      "bGentlySloping38": "B — 緩やかに傾斜（3–8%）",
+      "cStronglySloping815": "C — 強く傾斜（8–15%）",
+      "dModeratelySteep1530": "D — 中程度に急（15–30%）",
+      "eSteep3060": "E — 急（30–60%）",
+      "fVerySteep60": "F — 非常に急（60%+）",
+      "theTwoPointsShareThe": "2点は同じ東座標と北座標を共有するため、水平距離がなく、計算する傾きもありません。",
+      "step1FindTheHorizontal": "ステップ1: 水平距離を求める",
+      "horizontalDistanceΔE²ΔN²": "水平距離 = √(ΔE² + ΔN²)",
+      "horizontalDistance²²": "水平距離 = √({p0}² + {p1}²)",
+      "theEastingChangesByM": "東座標は{p0} m変化し、北座標は{p1} m変化します。",
+      "horizontalDistanceM": "水平距離 = {p0} m",
+      "step2FindTheElevation": "ステップ2: 標高変化を求める",
+      "elevationChangeZ₂Z₁": "標高変化 = Z₂ − Z₁",
+      "elevationChange": "標高変化 = {p0} − {p1}",
+      "theElevationFallsFromA": "標高はAからBへ下がるため、勾配は負（下り坂）です。",
+      "bothPointsHaveTheSame": "両方の点の標高が同じであるため、その間の地面は平坦です。",
+      "theElevationRisesFromA": "標高はAからBへ上がるため、勾配は正（上り坂）です。",
+      "elevationChangeM": "標高変化 = {p0} m",
+      "step3DivideTheElevation": "ステップ3: 標高変化を水平距離で割る",
+      "slopeElevationChangeHorizontalDistance": "傾き% = （標高変化 / 水平距離）× 100",
+      "slope100": "傾き% = （{p0} / {p1}）× 100",
+      "theSlopeGradeIsThe": "傾き勾配は、水平な水平距離に対する上昇で、パーセントで表されます。度単位の角度ではありません。",
+      "slopeGrade": "傾き勾配 = {p0}%",
+      "step4ConvertTheGrade": "ステップ4: 勾配を角度に変換する",
+      "angleArctanSlope100": "角度 = arctan（傾き% / 100）",
+      "angleArctan100": "角度 = arctan（{p0} / 100）",
+      "theAngleIsTheArctangent": "角度は、小数としての傾きの逆正接です。",
+      "angle": "角度 = {p0}°",
+      "horizontalDistance": "水平距離",
+      "m": "{p0} m",
+      "elevationChange2": "標高変化",
+      "3dDistance": "3D距離",
+      "slopeGrade2": "傾きの勾配",
+      "slopeAngle": "傾き角度",
+      "directionBearing": "方向（方位角）",
+      "terrainClassUSDA": "地形クラス（USDA）",
+      "enterACellSizeGreater": "ゼロより大きいセルサイズを入力してください。",
+      "step1ApplyHornS": "ステップ1: dz/dxにHornの公式を適用する",
+      "dzDxNE2E": "dz/dx = ((NE + 2×E + SE) − (NW + 2×W + SW)) / (8 × セルサイズ)",
+      "dzDx228": "dz/dx = (({p0} + 2×{p1} + {p2}) − ({p3} + 2×{p4} + {p5})) / (8 × {p6})",
+      "theEastColumnMinusThe": "東の列から西の列を引いたものは、中央の隣のセルが2倍に重み付けされ、西から東への標高変化率を与えます。",
+      "dzDx": "dz/dx = {p0}",
+      "step2ApplyHornS": "ステップ2: dz/dyにHornの公式を適用する",
+      "dzDyNW2N": "dz/dy = ((NW + 2×N + NE) − (SW + 2×S + SE)) / (8 × セルサイズ)",
+      "dzDy228": "dz/dy = (({p0} + 2×{p1} + {p2}) − ({p3} + 2×{p4} + {p5})) / (8 × {p6})",
+      "theNorthRowMinusThe": "北の行から南の行を引いたものは、南から北への標高変化率を与えます。",
+      "dzDy": "dz/dy = {p0}",
+      "step3CombineTheTwo": "ステップ3: 2つの勾配を組み合わせる",
+      "slopeDzDx²DzDy²": "傾き = √(dz/dx² + dz/dy²)",
+      "slope²²": "傾き = √({p0}² + {p1}²)",
+      "theSlopeIsTheMagnitude": "傾きは勾配ベクトルの大きさです。中央セルにおける最も急な標高変化率です。",
+      "slope": "傾き = {p0}",
+      "step4ExpressTheSlope": "ステップ4: 傾きをパーセントと角度で表す",
+      "slopeSlope100AngleArctan": "傾き% = 傾き × 100。角度 = arctan（傾き）",
+      "percentGradeIsTheSlope": "パーセント勾配は傾き×100です。角度は傾きの逆正接です。",
+      "slopeAngle2": "傾き = {p0}%、角度 = {p1}°",
+      "step5FindTheAspect": "ステップ5: 方位（下り方向）を求める",
+      "theCenterCellIsFlat": "中央セルは平坦です（両方の勾配がゼロ）。そのため、下り方向がなく、方位は未定義です。",
+      "theDownhillDirectionIsOpposite": "下り方向は勾配の反対です。方位 = 北から時計回りに{p0}°で、{p1}向きです。",
+      "aspectIsUndefinedFlatCell": "方位は未定義です（平坦なセル）。",
+      "aspect": "方位 = {p0}°（{p1}）",
+      "dzDxWestToEast": "dz/dx（西から東）",
+      "dzDySouthToNorth": "dz/dy（南から北）",
+      "aspect2": "方位",
+      "undefinedFlatCell": "未定義（平坦なセル）",
+      "facing": "{p0}°（{p1}向き）",
+      "cellSize": "セルサイズ",
+      "enterAHorizontalDistanceGreater": "ゼロより大きい水平距離を入力してください。",
+      "step1FindTheElevation": "ステップ1: 標高変化を求める",
+      "theEndElevationIsLower": "終了標高は開始標高より低いため、プロファイルは下ります。",
+      "startAndEndElevationsAre": "開始標高と終了標高は等しいため、プロファイルは平坦です。",
+      "theEndElevationIsHigher": "終了標高は開始標高より高いため、プロファイルは上ります。",
+      "step2DivideByThe": "ステップ2: 水平距離で割る",
+      "averageGradeElevationChangeHorizontal": "平均勾配 = （標高変化 / 水平距離）× 100",
+      "averageGrade100": "平均勾配 = （{p0} / {p1}）× 100",
+      "thisIsTheAverageGrade": "これはプロファイル全体の平均勾配であり、その最も急な部分ではありません。",
+      "averageGrade": "平均勾配 = {p0}%",
+      "step3ConvertTheGrade": "ステップ3: 勾配を角度に変換する",
+      "angleArctanAverageGrade100": "角度 = arctan（平均勾配 / 100）",
+      "theAngleIsTheArctangent2": "角度は、小数としての勾配の逆正接です。",
+      "averageGrade2": "平均勾配",
+      "cell": "{p0}セル: {p1}",
+      "checkTheInputsAboveThe": "上の入力を確認してください — 傾きはまだ計算できません。",
+      "noGraphIsShownYet": "グラフはまだ表示されていません。有効な値を入力して地形を描いてください。",
+      "slopeAngle3": "傾き角度: {p0}°",
+      "horn1981SlopeForThe": "3×3 DEMウィンドウの中央セルに対するHorn (1981)の傾き — QGISがGDAL経由で使う方法です。",
+      "averageGradeAlongTheWhole": "プロファイル全体の平均勾配であり、その最も急な点ではありません。",
+      "slopeGradeBetweenTheTwo": "上昇÷水平距離による、2つの標高点間の傾き勾配。",
+      "33DEMGridThe": "3×3 DEMグリッド。中央セルは平坦であるため、方位の方向がありません。",
+      "33DEMGridShaded": "3×3 DEMグリッド。標高で色分けされています。中央セルからの赤い矢印は北から時計回りに{p0}°（{p1}向き）を指します — 下り方向です。",
+      "terrainProfileTriangleWithHorizontal": "水平距離{p0} m、標高変化{p1} mの地形プロファイルの三角形。端点をドラッグして距離または終了標高を変更します。平均勾配は{p2}%です。",
+      "slopeTriangleWithHorizontalDistance": "水平距離{p0} m、標高変化{p1} mの傾きの三角形。傾き勾配は{p2}%です。",
+      "slopeGradeIsAngle": "傾き勾配は{p0}%、角度は{p1}°です。",
+      "enterElevationDataToCalculate": "標高データを入力して傾きを計算してください。",
+      "calculatorResetEnterValuesTo": "計算機がリセットされました。値を入力して傾きを計算してください。",
+      "qgisSlopeCalculatorCalculatorSlope": "QGIS傾き計算機 — CalculatorSlope",
+      "slopeGrade3": "傾き勾配: {p0}%",
+      "copiedToClipboard": "クリップボードにコピーしました。",
+      "copyFailedSelectTheResults": "コピーに失敗しました — 結果を手動で選択してください。",
+      "graphTriangleRunLabel": "水平距離: {run}",
+      "graphTriangleRiseLabel": "上昇: {rise}",
+      "graphTriangleEndpointAriaDraggable": "三角形の端点は水平距離{run}、上昇{rise}にあります。矢印キーを使って移動してください。",
+      "graphTriangleEndpointAriaStatic": "三角形の端点は水平距離{run}、上昇{rise}にあります",
+      "graphTriangleEndpointValueText": "水平距離{run}、上昇{rise}"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-qgis-slope",
+      "h2": "QGISの傾きとは何ですか？",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/qgis-slope-calculator-diagram.svg",
+          "alt": "QGIS傾き計算機の図: 26%の勾配、14.57° — 標高による地形の傾き",
+          "caption": "QGIS傾き計算機 — 26%の勾配、14.57° — 標高による地形の傾き",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "QGISでは、傾きは地形の測定値です。デジタル標高モデル（DEM）の各セルで地面がどれだけ急に上昇または下降するかです。QGISの傾きツールはDEMラスターを読み込み、すべてのセルがその場所の傾きを度またはパーセントで保持する新しいラスターを生成します。計算にはHorn (1981)のアルゴリズムを使います。各セルを8つの隣接セルと比較する3×3の移動ウィンドウです。"
+        },
+        {
+          "type": "p",
+          "text": "地面上の2点については、傾きはより単純です。標高変化をその間の水平距離で割ったもの — 直線の傾きと同じ上昇÷水平距離の考え方を地形に適用したものです。プロファイルに沿って、平均勾配は総標高変化を総水平距離で割ったものです。このページでは3つすべてを計算します。2点、3×3 DEMウィンドウ、プロファイルの平均です。"
+        }
+      ]
+    },
+    {
+      "id": "how-qgis-calculates-slope",
+      "h2": "QGISが傾きを計算する方法（Hornの方法）",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "QGISは、3×3カーネルを使ってラスターDEMを処理し、中央セルにおける方向微分dz/dxとdz/dyを計算します。セルサイズLの3×3ウィンドウが与えられた場合、QGISは傾きを次のように計算します:"
+        },
+        {
+          "type": "formula",
+          "tex": "dz/dx = \\frac{(NE + 2 \\times E + SE) - (NW + 2 \\times W + SW)}{8 \\times L}"
+        },
+        {
+          "type": "formula",
+          "tex": "dz/dy = \\frac{(NW + 2 \\times N + NE) - (SW + 2 \\times S + SE)}{8 \\times L}"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{傾きの角度} = \\arctan\\left(\\sqrt{(dz/dx)^2 + (dz/dy)^2}\\right)"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{傾きパーセント} = \\tan(\\text{傾きの角度}) \\times 100"
+        },
+        {
+          "type": "p",
+          "text": "方位 — 下り方向 — は、勾配の反対方向の、北から時計回りの方位角です。平坦なセルは傾き0°で、方位がありません。"
+        },
+        {
+          "type": "h3",
+          "text": "QGISで傾きツールを実行する"
+        },
+        {
+          "type": "p",
+          "text": "QGISでは、DEMラスターを読み込み、ラスター &rarr; 解析 &rarr; 傾斜（または処理 &rarr; ツールボックス &rarr; 傾斜）を開きます。DEMレイヤーを選択し、角度（デフォルト）またはパーセント出力を選び、Z係数を設定します — 投影座標系では1.0、地理座標系（緯度と経度）では111120 — そして実行します。出力は、すべてのセルに値を持つ傾きラスターです。"
+        }
+      ]
+    },
+    {
+      "id": "slope-formula",
+      "h2": "2つの標高点に対する傾きの公式",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "東座標、北座標、標高を持つ2点AとBの間では、傾き勾配は標高変化を水平距離で割ったものです:"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{水平距離} = \\sqrt{(E_B - E_A)^2 + (N_B - N_A)^2}"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{勾配 \\%} = \\frac{Z_B - Z_A}{\\text{水平距離}} \\times 100"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{角度} = \\arctan\\left(\\frac{Z_B - Z_A}{\\text{水平距離}}\\right)"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "記号",
+            "意味"
+          ],
+          "rows": [
+            [
+              "<em>E、N</em>",
+              "東座標と北座標（水平座標）"
+            ],
+            [
+              "<em>Z</em>",
+              "標高"
+            ],
+            [
+              "<em>L</em>",
+              "標高と同じ単位のDEMセルサイズ"
+            ],
+            [
+              "<em>dz/dx、dz/dy</em>",
+              "西から東へ、および南から北への標高変化率（Hornのアルゴリズム）"
+            ],
+            [
+              "<em>方位</em>",
+              "下り方向、北から時計回りの方位角として"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slope-classification",
+      "h2": "傾き分類スキーム",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "結果に示されるUSDA土壌調査クラスは、傾きをパーセント勾配でグループ化します:"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "クラス",
+            "勾配",
+            "説明"
+          ],
+          "rows": [
+            [
+              "A",
+              "0–3%",
+              "ほぼ平坦"
+            ],
+            [
+              "B",
+              "3–8%",
+              "緩やかに傾斜"
+            ],
+            [
+              "C",
+              "8–15%",
+              "強く傾斜"
+            ],
+            [
+              "D",
+              "15–30%",
+              "中程度に急"
+            ],
+            [
+              "E",
+              "30–60%",
+              "急"
+            ],
+            [
+              "F",
+              "60%+",
+              "非常に急"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "FAOのガイドラインは、世界の土壌図と土地能力のために同様の尺度を使います。0–2%は平坦、30%+まで急です。クラスは要約であり、安全や工学的な判断ではありません — 傾きの安定性は、勾配だけでなく土壌、水、植生にも依存します。"
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "h2": "QGIS傾き計算機の使い方",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "2つの標高点"
+        },
+        {
+          "type": "p",
+          "text": "点Aと点Bの東座標、北座標、標高を入力します。計算機は水平距離、標高変化、3D距離、傾き勾配と角度、AからBへの方位角を返します。"
+        },
+        {
+          "type": "h3",
+          "text": "3×3 DEMグリッド"
+        },
+        {
+          "type": "p",
+          "text": "DEMウィンドウの9つの標高とセルサイズを入力します。計算機は中央セルにHornのアルゴリズムを適用し、dz/dx、dz/dy、傾き勾配と角度、方位を返します。グリッド図はセルを標高で色分けし、方位の方向に矢印を描きます。"
+        },
+        {
+          "type": "h3",
+          "text": "地形プロファイル"
+        },
+        {
+          "type": "p",
+          "text": "開始標高と終了標高、水平距離を入力します。計算機はプロファイルに沿った平均勾配を返します。三角形の端点をドラッグして距離または終了標高を変更します。"
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "QGIS傾き計算機の例",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "以下の各例は、完全な計算を示しています。上の計算機に読み込むには&ldquo;この例を試す&rdquo;を選択してください。"
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"example-list\">\n<article class=\"example-card\">\n<h3>例1 — 2つの標高点</h3>\n<p class=\"example-given\">\n与えられた条件: A = (0, 0, 50 m)、B = (120, 160, 102 m)。\n</p>\n<ol>\n<li>\n水平距離 = √(120² + 160²) = 200 m。\n</li>\n<li>\n標高変化 = 102 − 50 = 52 m。\n</li>\n<li>\n勾配 = (52 / 200) × 100 = 26%。角度 =\narctan(0.26) ≈ 14.57°。\n</li>\n<li>\nAからBへの方位角 = atan2(120, 160) ≈ 36.87°、\nつまり北36.9°東。\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\n答え: 勾配26%、角度14.57°、3D距離\n206.65 m、方位角は北36.9°東。\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-qgis\ndata-mode=\"two-point\"\n>\nこの例を試す\n</button>\n</article>\n<article class=\"example-card\">\n<h3>例2 — 3×3 DEMグリッド（Horn）</h3>\n<p class=\"example-given\">\n与えられた条件: NW 100、N 102、NE 105、W 101、中央103、E 106、\nSW 102、S 104、SE 107。セルサイズ10 m。\n</p>\n<ol>\n<li>\ndz/dx = ((105 + 2×106 + 107) − (100 + 2×101 + 102)) /\n(8 × 10) = 20 / 80 = 0.25。\n</li>\n<li>\ndz/dy = ((100 + 2×102 + 105) − (102 + 2×104 + 107)) /\n(8 × 10) = −8 / 80 = −0.1。\n</li>\n<li>\n傾き = √(0.25² + (−0.1)²) ≈ 0.2693のため、勾配は\n約26.93%、角度は約15.07°です。\n</li>\n<li>\n下り方向は北から248.2°\n（WSW向き）です。\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\n答え: dz/dx 0.25、dz/dy −0.1、勾配26.93%、\n角度15.07°、方位248.2°（WSW）。\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-qgis\ndata-mode=\"dem\"\n>\nこの例を試す\n</button>\n</article>\n<article class=\"example-card\">\n<h3>例3 — 地形プロファイル</h3>\n<p class=\"example-given\">\n与えられた条件: 開始標高120 m、終了標高490 m、\n水平距離2000 m。\n</p>\n<ol>\n<li>\n標高変化 = 490 − 120 = 370 m。\n</li>\n<li>\n平均勾配 = (370 / 2000) × 100 = 18.5%。\n</li>\n<li>\n角度 = arctan(0.185) ≈ 10.48°。3D距離 ≈\n2033.94 m。\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\n答え: 平均勾配18.5%、角度10.48° — USDA\nクラスD、中程度に急。\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-qgis\ndata-mode=\"profile\"\n>\nこの例を試す\n</button>\n</article>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "QGISの傾きでよくある問題",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Z係数の混乱。** 投影座標系（UTM、州平面）には1.0を使います。地理座標系（EPSG:4326）には111120を使い、度をメートルに変換します。"
+        },
+        {
+          "type": "p",
+          "text": "**端の影響。** セルの最も外側の行や列については傾きを計算できません — 片側に隣接セルがありません。"
+        },
+        {
+          "type": "p",
+          "text": "**解像度が重要です。** 粗いDEM（90 m SRTM）は急な傾きを過小評価し、尾根や溝のような狭い地形を見逃します。"
+        },
+        {
+          "type": "p",
+          "text": "**平坦な区域。** 完全に平坦なDEMセルは0°の傾きと未定義の方位を生みます — 分析ではこれらを除外してください。"
+        },
+        {
+          "type": "p",
+          "text": "**NoDataの扱い。** NoData値が正しく設定されていることを確認してください。そうでないと、データの端に人工的な崖ができます。"
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "関連する計算機",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "傾き計算機",
+              "href": "/",
+              "description": "2点間、方程式、または上昇と水平距離から正確な傾きを求めます。"
+            },
+            {
+              "name": "表とグラフによる傾き計算機",
+              "href": "/table-slope-calculator/",
+              "description": "値の表から傾きを求め、点が同一直線上にあるかを確認し、区間の傾きを読み取ります。"
+            },
+            {
+              "name": "Desmos傾き計算機",
+              "href": "/desmos-slope-calculator/",
+              "description": "2点または方程式からの傾き。インタラクティブなグラフ付き。"
+            },
+            {
+              "name": "すべての傾き計算機",
+              "href": "/calculators/",
+              "description": "このウェブサイトのすべてのツールを閲覧します。"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "よくある質問",
+    "items": [
+      {
+        "question": "QGISは傾きの計算にどのアルゴリズムを使いますか？",
+        "answer": "QGISは、GDALのgdaldem傾きツールを通じてHorn (1981)のアルゴリズムを使います。DEMラスター上で3×3の移動ウィンドウを適用し、各セルについて東西方向と南北方向の標高変化率を計算します。傾きは、組み合わせた勾配の逆正接です。同じアルゴリズムは、ArcGIS、GRASS GIS、その他のほとんどの地形解析ソフトウェアでも使われています。"
+      },
+      {
+        "question": "QGISの傾き解析におけるZ係数とは何ですか？",
+        "answer": "Z係数は、水平（XY）と垂直（Z）の単位の違いを調整します。DEMが投影座標系（XYとZの両方がメートル）の場合、Z係数1.0を使います。座標系が地理座標系（XYは度、Zはメートル）の場合、赤道で度をメートルに変換するために111120を使います。より高緯度では、111120 × cos(緯度)で調整します。"
+      },
+      {
+        "question": "傾きの出力には度とパーセントのどちらを使うべきですか？",
+        "answer": "地形分類と可視化には度を使い、工学的な作業にはパーセントを使います。度は範囲が決まっています（0–90°）。そのため、色付けと分類がしやすくなります。パーセントは急な傾きでは100%を超えることがあります。建設、道路設計、整地では、パーセント勾配が業界標準です。"
+      },
+      {
+        "question": "どのDEM解像度を使うべきですか？",
+        "answer": "調査地域で利用可能な最高の解像度を使ってください。SRTM 30 mデータは地域の景観分析には十分です。敷地計画にはLiDAR由来のDEM（1–5 m）を使ってください。建設整地には測量級のデータ（1 m未満）を使ってください。解像度が高いほど地形の詳細をより多く捉えますが、ファイルが大きくなり処理が遅くなるため、解像度を分析のニーズに合わせてください。"
+      },
+      {
+        "question": "傾きと方位の違いは何ですか？",
+        "answer": "傾きは急峻さを測ります — 地形がどれだけ上昇または下降するか — 度（0–90°）またはパーセントで表されます。方位は方向を測ります — 傾きがどちらを向いているか — コンパス方位角（0–360°、0° = 北）で表されます。両方とも同じ3×3 DEMウィンドウから計算されます。方位は、傾きが0°の平坦な区域では未定義です。"
+      },
+      {
+        "question": "このページはQGISを実行しますか？",
+        "answer": "いいえ。これはウェブページであり、QGISではありません。ラスターファイルを開いたり処理したりすることはできません。QGISの傾きツールが生成するのと同じ数値 — 2つの標高点間の勾配、3×3 DEMウィンドウに対するHornの傾き、プロファイルに沿った平均勾配 — を計算するため、結果を手計算で確認したり、QGISで実際のツールを実行する前に方法を学んだりできます。"
+      },
+      {
+        "question": "なぜDEMの端では傾きを計算できないのですか？",
+        "answer": "Hornのアルゴリズムは、セルの8つの隣接セルすべてを必要とします。ラスターの最も外側の行と列は片側に隣接セルがないため、QGISはそこで傾きを計算できず、それらのセルには値がありません。NoData値に隣接するセルにも同じことが当てはまります。"
+      }
+    ]
+  },
+  "howto": {
+    "name": "QGIS傾き計算機の使い方",
+    "steps": [
+      {
+        "name": "2つの標高点",
+        "text": "点Aと点Bの東座標、北座標、標高を入力します。計算機は水平距離、標高変化、3D距離、傾き勾配と角度、AからBへの方位角を返します。"
+      },
+      {
+        "name": "3×3 DEMグリッド",
+        "text": "DEMウィンドウの9つの標高とセルサイズを入力します。計算機は中央セルにHornのアルゴリズムを適用し、dz/dx、dz/dy、傾き勾配と角度、方位を返します。グリッド図はセルを標高で色分けし、方位の方向に矢印を描きます。"
+      },
+      {
+        "name": "地形プロファイル",
+        "text": "開始標高と終了標高、水平距離を入力します。計算機はプロファイルに沿った平均勾配を返します。三角形の端点をドラッグして距離または終了標高を変更します。"
+      }
+    ]
+  },
+  "tryIt": "この例を試す",
+  "breadcrumbs": [
+    {
+      "label": "ホーム",
+      "href": "/"
+    },
+    {
+      "label": "QGIS傾き計算機"
+    }
+  ],
+  "authorNote": "<strong>著者: James Smith</strong><br />\nこのページの数学コンテンツは、CalculatorSlopeの\n<a href=\"/editorial-policy/\">編集基準</a>に従っています。公式は\n検証され、例は計算機自体から作成され、\n特殊なケースは明確に述べられています。"
+}

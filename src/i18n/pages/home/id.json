@@ -1,0 +1,688 @@
+{
+  "slug": "",
+  "title": "Kalkulator Kemiringan dengan Langkah & Grafik 2027 | CalculatorSlope",
+  "description": "Hitung kemiringan garis dari dua titik, persamaan, atau kenaikan dan jarak datar. Dapatkan pecahan eksak, desimal, grafik, dan solusi langkah demi langkah pada 2027.",
+  "h1": "Kalkulator Kemiringan dengan Langkah & Grafik",
+  "lead": "Temukan kemiringan garis dari dua titik, persamaan, grafik, atau kenaikan dan jarak datar. Dapatkan hasil instan, grafik interaktif, dan solusi langkah demi langkah.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Kalkulator kemiringan",
+      "modeLabel": "Mode kalkulator",
+      "modeTwoPoints": "Dua Titik",
+      "modeEquation": "Persamaan",
+      "modeRiseRun": "Kenaikan & Jarak Datar",
+      "modeGraph": "Grafik",
+      "modeTable": "Tabel",
+      "graphModeHint": "Tips: seret titik pada grafik, atau klik grafik untuk memindahkan titik terdekat. Koordinat di bawah diperbarui secara otomatis.",
+      "pointALegend": "Titik A",
+      "pointBLegend": "Titik B",
+      "x1Label": "X₁",
+      "y1Label": "Y₁",
+      "x2Label": "X₂",
+      "y2Label": "Y₂",
+      "inputHintPoints": "Masukkan angka, desimal, atau pecahan.",
+      "equationLabel": "Persamaan linear",
+      "equationHint": "Masukkan persamaan seperti y = 2x + 1, y = −1/2x + 3, 2x + 4y = 12, atau x = 4.",
+      "riseLabel": "Kenaikan (perubahan vertikal)",
+      "runLabel": "Jarak datar (perubahan horizontal)",
+      "tableHint": "Masukkan pasangan koordinat dalam tabel, lalu pilih dua baris yang akan digunakan sebagai Titik A dan Titik B.",
+      "tableHeaderA": "Titik A",
+      "tableHeaderB": "Titik B",
+      "tableHeaderX": "X",
+      "tableHeaderY": "Y",
+      "tableRemoveHeader": "Hapus baris",
+      "addRowButton": "Tambah baris",
+      "calculateButton": "Hitung Kemiringan",
+      "resetButton": "Atur Ulang",
+      "tryExampleButton": "Coba Contoh",
+      "resultsHeading": "Hasil",
+      "resultEmptyInitial": "Masukkan koordinat dua titik untuk menghitung kemiringan.",
+      "resultLabel": "Kemiringan",
+      "primaryUndefined": "Tidak terdefinisi",
+      "copyButton": "Salin Hasil",
+      "graphSummary": "Grafik",
+      "zoomInButton": "Perbesar",
+      "zoomOutButton": "Perkecil",
+      "graphResetButton": "Atur Ulang Grafik",
+      "detailsSummary": "Hasil terperinci",
+      "detailExactSlope": "Kemiringan eksak",
+      "detailDecimalSlope": "Kemiringan desimal",
+      "detailClassification": "Klasifikasi",
+      "detailRise": "Kenaikan",
+      "detailRun": "Jarak datar",
+      "detailLineEquation": "Persamaan garis",
+      "detailYIntercept": "Perpotongan-Y",
+      "detailXIntercept": "Perpotongan-X",
+      "detailSlopePercentage": "Persentase kemiringan",
+      "detailSignedAngle": "Sudut kemiringan bertanda",
+      "stepsHeading": "Solusi langkah demi langkah",
+      "stepsEmpty": "Langkah perhitungan akan muncul di sini setelah Anda menghitung kemiringan.",
+      "classificationPositive": "Kemiringan positif",
+      "classificationNegative": "Kemiringan negatif",
+      "classificationZero": "Kemiringan nol",
+      "classificationUndefined": "Kemiringan tidak terdefinisi",
+      "classificationIdentical": "Tidak ada garis unik",
+      "graphTitle": "Grafik kemiringan",
+      "graphDescription": "Grafik interaktif yang menunjukkan garis melalui kedua titik. Seret titik untuk mengubahnya, atau gunakan tombol panah saat titik difokuskan.",
+      "graphAriaLabel": "Grafik koordinat interaktif",
+      "graphUndefinedSlopeLabel": "Kemiringan tidak terdefinisi",
+      "graphEmptyText": "Masukkan dua titik untuk menggambar garis."
+    },
+    "templates": {
+      "step1Title": "Langkah 1: Kenali kedua titik",
+      "step1Detail": "Kedua titik tersebut adalah A {pointA} dan B {pointB}. Titik A menghasilkan x₁ = {x1} dan y₁ = {y1}; titik B menghasilkan x₂ = {x2} dan y₂ = {y2}.",
+      "step1Result": "A {pointA}, B {pointB}",
+      "stepIdenticalTitle": "Langkah 2: Periksa apakah titik-titik itu menentukan garis",
+      "stepIdenticalDetail": "Kedua titik adalah {pointA}, sehingga x₂ − x₁ = 0 dan y₂ − y₁ = 0. Dua titik yang sama tidak menentukan garis yang unik — ada garis yang tak berhingga melalui satu titik, sehingga tidak ada satu kemiringan untuk dihitung.",
+      "stepIdenticalResult": "Tidak ada garis unik",
+      "step2Title": "Langkah 2: Tulis rumus kemiringan",
+      "step2Formula": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "step2Detail": "Kemiringan m adalah perubahan y (kenaikan) dibagi perubahan x (jarak datar).",
+      "step2Result": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "step3Title": "Langkah 3: Substitusikan koordinat",
+      "step3Substitution": "m = ({y2} − {y1}) / ({x2} − {x1})",
+      "step3Detail": "Ganti y₂ dengan {y2}, y₁ dengan {y1}, x₂ dengan {x2}, dan x₁ dengan {x1}.",
+      "step3Result": "m = ({y2} − {y1}) / ({x2} − {x1})",
+      "step4Title": "Langkah 4: Hitung kenaikan dan jarak datar",
+      "step4Detail": "Kenaikan = y₂ − y₁ = {y2} − {y1} = {rise}. Jarak datar = x₂ − x₁ = {x2} − {x1} = {run}.",
+      "step4Result": "Kenaikan = {rise}, Jarak datar = {run}",
+      "step5UndefinedTitle": "Langkah 5: Bagi kenaikan dengan jarak datar",
+      "step5UndefinedDetail": "Jarak datarnya adalah 0, sehingga kemiringannya menjadi m = {rise} / 0. Pembagian dengan nol tidak terdefinisi, sehingga kemiringan ini tidak dapat dihitung sebagai angka.",
+      "step5UndefinedResult": "m = tidak terdefinisi",
+      "step6UndefinedTitle": "Langkah 6: Nyatakan hasil",
+      "step6UndefinedDetail": "Garis melalui kedua titik itu vertikal, dan garis vertikal memiliki kemiringan yang tidak terdefinisi.",
+      "step6UndefinedResult": "Kemiringan tidak terdefinisi",
+      "step5Title": "Langkah 5: Sederhanakan pecahan",
+      "step5ZeroDetail": "Kenaikannya adalah 0, sehingga m = 0 / {run} = 0. Pembilang nol selalu menghasilkan kemiringan 0.",
+      "step5ZeroResult": "m = 0",
+      "step5GcdDetail": "Bagi pembilang dan penyebut dengan pembagi persekutuan terbesarnya, {gcd}: {rise} / {run} = {slope}.",
+      "step5GcdResult": "m = {slope}",
+      "step5SimpleDetail": "Pecahan {rise} / {run} sudah dalam bentuk paling sederhana.",
+      "step5SimpleResult": "m = {slope}",
+      "step5ExactDetail": "Kemiringan sudah dalam bentuk paling sederhana sebagai pecahan eksak {slope}.",
+      "step5ExactResult": "m = {slope}",
+      "step6Title": "Langkah 6: Nyatakan hasil",
+      "step6Detail": "Kemiringan garis melalui {pointA} dan {pointB} adalah {slope}.",
+      "step6Result": "m = {slope}",
+      "step6ApproxDetail": "Kemiringan garis melalui {pointA} dan {pointB} adalah {slope}, yaitu kira-kira {decimal} sebagai desimal.",
+      "step6ApproxResult": "m = {slope} ≈ {decimal}",
+      "primaryDecimalExact": "Perkiraan desimal: {decimal}",
+      "primaryDecimalApprox": "Perkiraan desimal: ≈ {decimal}",
+      "primaryNotePositive": "Kemiringan positif — garis naik dari kiri ke kanan.",
+      "primaryNoteNegative": "Kemiringan negatif — garis turun dari kiri ke kanan.",
+      "primaryNoteZero": "Kemiringan nol — garis horizontal.",
+      "primaryNoteUndefined": "Kemiringan tidak terdefinisi — garisnya vertikal. Kemiringan tidak terdefinisi karena perubahan horizontalnya nol.",
+      "primaryNoteIdentical": "Titik-titik itu sama, sehingga tidak menentukan garis yang unik.",
+      "errorEmpty": "Periksa input di atas — kemiringan belum dapat dihitung.",
+      "errorDegenerateAll": "Persamaan ini dipenuhi oleh setiap titik, sehingga tidak menentukan satu garis lurus yang unik.",
+      "errorDegenerateNone": "Persamaan ini tidak memiliki solusi, sehingga tidak mewakili garis lurus.",
+      "errorNoUniqueLine": "Persamaan ini tidak mewakili garis lurus yang unik.",
+      "errorChooseTwoRows": "Pilih dua baris tabel untuk menghitung kemiringan.",
+      "graphDescEmpty": "Belum ada grafik yang ditampilkan. Masukkan nilai yang valid untuk menggambar garis.",
+      "graphDescIdentical": "Kedua titik adalah {pointA}, sehingga tidak ada garis unik yang dapat digambar.",
+      "graphDescUndefined": "Grafik garis vertikal melalui {pointA} dan {pointB}. Kemiringannya tidak terdefinisi.",
+      "graphDescLine": "Grafik garis melalui {pointA} dan {pointB}. Garis tersebut {direction} dengan kemiringan {slope}.",
+      "directionPositive": "naik dari kiri ke kanan",
+      "directionNegative": "turun dari kiri ke kanan",
+      "directionZero": "horizontal",
+      "graphRunLabel": "Jarak datar: {run}",
+      "graphRiseLabel": "Kenaikan: {rise}",
+      "graphPointAriaDraggable": "Titik {point} di ({x}, {y}). Gunakan tombol panah untuk memindahkannya.",
+      "graphPointAriaStatic": "Titik {point} di ({x}, {y})",
+      "statusIdentical": "Tidak ada garis unik: titik-titik itu sama.",
+      "statusUndefined": "Kemiringan tidak terdefinisi. Garisnya vertikal.",
+      "statusResult": "Kemiringan adalah {slope}. {classification}.",
+      "statusReset": "Kalkulator diatur ulang. Masukkan nilai untuk menghitung kemiringan.",
+      "copyTitle": "Kalkulator Kemiringan — CalculatorSlope",
+      "copyPoints": "Titik: A {pointA}, B {pointB}",
+      "copySlope": "Kemiringan: {slope} (eksak), desimal {decimal}",
+      "copySlopeClassification": "Kemiringan: {classification}",
+      "copyClassification": "Klasifikasi: {classification}",
+      "copyRiseRun": "Kenaikan: {rise}, Jarak datar: {run}",
+      "copyEquation": "Persamaan: {equation}",
+      "copyEquationEmpty": "Persamaan: —",
+      "copyYIntercept": "Perpotongan-Y: {value}",
+      "copyXIntercept": "Perpotongan-X: {value}",
+      "copyPercent": "Persentase kemiringan: {value}",
+      "copyAngle": "Sudut kemiringan bertanda: {value}",
+      "copySuccess": "Disalin ke papan klip.",
+      "copyFailed": "Penyalinan gagal — pilih hasilnya secara manual.",
+      "tableRowAAria": "Gunakan baris {row} sebagai Titik A",
+      "tableRowBAria": "Gunakan baris {row} sebagai Titik B",
+      "tableRowXAria": "Nilai X baris {row}",
+      "tableRowYAria": "Nilai Y baris {row}",
+      "tableRemoveAria": "Hapus baris {row}",
+      "tableRemoveButton": "Hapus",
+      "intervalSlope": "Baris {a} → {b}: kemiringan {slope}",
+      "intervalSlopeEmpty": "Baris {a} → {b}: —",
+      "intervalSlopesPrefix": "Kemiringan interval — {intervals}"
+    }
+  },
+  "webAppName": "Kalkulator Kemiringan",
+  "includeWebSite": true,
+  "sections": [
+    {
+      "id": "what-is-a-slope-calculator",
+      "h2": "Apa Itu Kalkulator Kemiringan?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/slope-calculator-diagram.svg",
+          "alt": "Diagram Kalkulator Kemiringan: m = 2 — garis y = 2x − 1 melalui (2, 3) dan (6, 11)",
+          "caption": "Kalkulator Kemiringan — m = 2 — garis y = 2x − 1 melalui (2, 3) dan (6, 11)",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Sebuah **Kalkulator Kemiringan** mencari kemiringan garis lurus — angka yang menggambarkan seberapa curam garis itu dan apakah garis naik atau turun saat Anda bergerak dari kiri ke kanan. Berikan dua titik pada garis kepada kalkulator, dan ia mengembalikan kemiringan sebagai pecahan eksak dan desimal, beserta persamaan garis dan grafik interaktif."
+        },
+        {
+          "type": "p",
+          "text": "Kemiringan digunakan di seluruh aljabar dan geometri setiap kali hubungan garis lurus penting: mencari persamaan garis, membandingkan laju perubahan, atau membaca nilai dari grafik. Semakin curam garis, semakin besar kemiringannya; garis datar memiliki kemiringan nol, dan garis vertikal sama sekali tidak memiliki kemiringan."
+        }
+      ]
+    },
+    {
+      "id": "slope-formula",
+      "h2": "Rumus Kemiringan",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "m = \\frac{y_2 - y_1}{x_2 - x_1}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Simbol",
+            "Arti"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Kemiringan garis"
+            ],
+            [
+              "<em>x&#8321;, y&#8321;</em>",
+              "Koordinat titik pertama"
+            ],
+            [
+              "<em>x&#8322;, y&#8322;</em>",
+              "Koordinat titik kedua"
+            ],
+            [
+              "<em>&Delta;y = y&#8322; &minus; y&#8321;</em>",
+              "Perubahan vertikal (kenaikan)"
+            ],
+            [
+              "<em>&Delta;x = x&#8322; &minus; x&#8321;</em>",
+              "Perubahan horizontal (jarak datar)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Kemiringan adalah rasio perubahan vertikal terhadap perubahan horizontal. Penyebut tidak boleh nol: ketika x&#8322; = x&#8321;, kedua titik memiliki koordinat-x yang sama, garisnya vertikal, dan kemiringan tidak terdefinisi."
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "h2": "Cara Menggunakan Kalkulator Kemiringan",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Hitung Kemiringan dari Dua Titik"
+        },
+        {
+          "type": "p",
+          "text": "Pilih mode Dua Titik, masukkan koordinat Titik A dan Titik B, lalu tekan Hitung Kemiringan. Kalkulator menampilkan pecahan eksak, nilai desimal, persamaan garis, dan grafik."
+        },
+        {
+          "type": "h3",
+          "text": "Hitung Kemiringan dari Persamaan"
+        },
+        {
+          "type": "p",
+          "text": "Pilih mode Persamaan dan masukkan persamaan linear, misalnya y = 2x + 1. Kalkulator membaca kemiringan dari persamaan dan menggambar garis yang sesuai."
+        },
+        {
+          "type": "h3",
+          "text": "Hitung Kemiringan Menggunakan Kenaikan dan Jarak Datar"
+        },
+        {
+          "type": "p",
+          "text": "Pilih mode Kenaikan &amp; Jarak Datar dan masukkan kenaikan (perubahan vertikal) dan jarak datar (perubahan horizontal). Kemiringan adalah kenaikan dibagi jarak datar."
+        },
+        {
+          "type": "h3",
+          "text": "Hitung Kemiringan dari Grafik atau Tabel"
+        },
+        {
+          "type": "p",
+          "text": "Dalam mode Grafik, seret kedua titik pada grafik atau klik grafik untuk memindahkan titik terdekat. Dalam mode Tabel, masukkan pasangan koordinat dalam tabel dan pilih dua baris untuk digunakan sebagai titik. Kedua mode memperbarui hasil, langkah, dan grafik secara bersamaan."
+        }
+      ]
+    },
+    {
+      "id": "types-of-slope",
+      "h2": "Jenis Kemiringan",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Setiap garis lurus termasuk dalam salah satu dari empat jenis, yang ditentukan oleh tanda kemiringannya."
+        },
+        {
+          "type": "typeGrid",
+          "cards": [
+            {
+              "src": "/images/slope-calculator-positive-slope-graph.svg",
+              "alt": "Diagram Kalkulator Kemiringan: grafik garis dengan kemiringan positif, naik dari kiri ke kanan",
+              "width": 320,
+              "height": 200,
+              "heading": "Kemiringan Positif",
+              "text": "Garis dengan kemiringan positif naik dari kiri ke kanan. Saat x bertambah, y bertambah. Garis melalui (2, 3) dan (6, 11) memiliki kemiringan 2."
+            },
+            {
+              "src": "/images/slope-calculator-negative-slope-graph.svg",
+              "alt": "Diagram Kalkulator Kemiringan: grafik garis dengan kemiringan negatif, turun dari kiri ke kanan",
+              "width": 320,
+              "height": 200,
+              "heading": "Kemiringan Negatif",
+              "text": "Garis dengan kemiringan negatif turun dari kiri ke kanan. Saat x bertambah, y berkurang. Garis melalui (1, 5) dan (4, &minus;1) memiliki kemiringan &minus;2."
+            },
+            {
+              "src": "/images/slope-calculator-horizontal-line-zero-slope.svg",
+              "alt": "Diagram Kalkulator Kemiringan: grafik garis horizontal dengan kemiringan nol",
+              "width": 320,
+              "height": 200,
+              "heading": "Kemiringan Nol",
+              "text": "Garis horizontal memiliki kemiringan nol. Nilai y tidak pernah berubah, sehingga kenaikannya adalah 0, dan 0 dibagi jarak datar bukan nol berapa pun adalah 0. Titik (2, 4) dan (7, 4) menghasilkan kemiringan 0."
+            },
+            {
+              "src": "/images/slope-calculator-vertical-line-undefined-slope.svg",
+              "alt": "Diagram Kalkulator Kemiringan: grafik garis vertikal dengan kemiringan tidak terdefinisi",
+              "width": 320,
+              "height": 200,
+              "heading": "Kemiringan Tidak Terdefinisi",
+              "text": "Garis vertikal memiliki kemiringan yang tidak terdefinisi. Nilai x tidak pernah berubah, sehingga jarak datarnya adalah 0, dan pembagian dengan nol tidak terdefinisi. Titik (3, 1) dan (3, 8) membentuk garis vertikal."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Contoh Kalkulator Kemiringan",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Setiap contoh di bawah menunjukkan perhitungan lengkap. Pilih &ldquo;Coba Contoh Ini&rdquo; untuk memuatnya ke kalkulator di atas."
+        },
+        {
+          "type": "example",
+          "title": "Contoh 1 — Kemiringan positif",
+          "given": "Diketahui: A = (2, 3) dan B = (6, 11).",
+          "steps": [
+            "Substitusikan ke dalam rumus kemiringan: m = (11 − 3) / (6 − 2).",
+            "Hitung kenaikan dan jarak datar: kenaikan = 8, jarak datar = 4.",
+            "Sederhanakan: m = 8 / 4 = 2."
+          ],
+          "answer": "Jawaban: m = 2. Persamaan garisnya adalah y = 2x − 1.",
+          "mode": "two-points",
+          "values": {
+            "x1": "2",
+            "y1": "3",
+            "x2": "6",
+            "y2": "11"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Contoh 2 — Kemiringan negatif",
+          "given": "Diketahui: A = (1, 5) dan B = (4, −1).",
+          "steps": [
+            "Substitusikan ke dalam rumus kemiringan: m = (−1 − 5) / (4 − 1).",
+            "Hitung kenaikan dan jarak datar: kenaikan = −6, jarak datar = 3.",
+            "Sederhanakan: m = −6 / 3 = −2."
+          ],
+          "answer": "Jawaban: m = −2. Garis turun dari kiri ke kanan.",
+          "mode": "two-points",
+          "values": {
+            "x1": "1",
+            "y1": "5",
+            "x2": "4",
+            "y2": "-1"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Contoh 3 — Kemiringan pecahan",
+          "given": "Diketahui: A = (1, 2) dan B = (5, 5).",
+          "steps": [
+            "Substitusikan ke dalam rumus kemiringan: m = (5 − 2) / (5 − 1).",
+            "Hitung kenaikan dan jarak datar: kenaikan = 3, jarak datar = 4.",
+            "Pecahan 3 / 4 sudah dalam bentuk paling sederhana."
+          ],
+          "answer": "Jawaban: m = 3/4 = 0.75.",
+          "mode": "two-points",
+          "values": {
+            "x1": "1",
+            "y1": "2",
+            "x2": "5",
+            "y2": "5"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Contoh 4 — Garis horizontal",
+          "given": "Diketahui: A = (2, 4) dan B = (7, 4).",
+          "steps": [
+            "Substitusikan ke dalam rumus kemiringan: m = (4 − 4) / (7 − 2).",
+            "Kenaikannya adalah 0 dan jarak datarnya adalah 5.",
+            "Sederhanakan: m = 0 / 5 = 0."
+          ],
+          "answer": "Jawaban: m = 0. Garisnya horizontal.",
+          "mode": "two-points",
+          "values": {
+            "x1": "2",
+            "y1": "4",
+            "x2": "7",
+            "y2": "4"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Contoh 5 — Garis vertikal",
+          "given": "Diketahui: A = (3, 1) dan B = (3, 8).",
+          "steps": [
+            "Substitusikan ke dalam rumus kemiringan: m = (8 − 1) / (3 − 3).",
+            "Kenaikannya adalah 7 dan jarak datarnya adalah 0.",
+            "Pembagian dengan nol tidak terdefinisi, sehingga tidak ada kemiringan."
+          ],
+          "answer": "Jawaban: kemiringan tidak terdefinisi. Garisnya vertikal.",
+          "mode": "two-points",
+          "values": {
+            "x1": "3",
+            "y1": "1",
+            "x2": "3",
+            "y2": "8"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Contoh 6 — Titik yang sama",
+          "given": "Diketahui: A = (2, 3) dan B = (2, 3).",
+          "steps": [
+            "Kenaikannya adalah 3 − 3 = 0 dan jarak datarnya adalah 2 − 2 = 0.",
+            "Dua titik yang sama tidak menentukan garis yang unik."
+          ],
+          "answer": "Jawaban: tidak ada kemiringan untuk dihitung. Titik-titik itu tidak menentukan garis yang unik.",
+          "mode": "two-points",
+          "values": {
+            "x1": "2",
+            "y1": "3",
+            "x2": "2",
+            "y2": "3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Kalkulator Terkait",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Setiap kalkulator di CalculatorSlope, dikelompokkan berdasarkan fungsinya. Setiap alat bersifat interaktif dan menunjukkan cara kerjanya langkah demi langkah."
+        },
+        {
+          "type": "search"
+        },
+        {
+          "type": "relatedGroups"
+        },
+        {
+          "type": "p",
+          "text": "<a href=\"/calculators/\">Jelajahi semua kalkulator kemiringan</a> dalam satu halaman."
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Pertanyaan yang Sering Diajukan",
+    "items": [
+      {
+        "question": "Bagaimana cara mencari kemiringan antara dua titik?",
+        "answer": "Gunakan rumus m = (y₂ − y₁) / (x₂ − x₁). Kurangkan koordinat-y, kurangkan koordinat-x, lalu bagi. Misalnya, titik (2, 3) dan (6, 11) menghasilkan (11 − 3) / (6 − 2) = 8 / 4 = 2."
+      },
+      {
+        "question": "Apa rumus kemiringan?",
+        "answer": "Rumus kemiringan adalah m = (y₂ − y₁) / (x₂ − x₁), dengan (x₁, y₁) dan (x₂, y₂) adalah dua titik pada garis. Dengan kata lain, kemiringan adalah kenaikan per jarak datar: perubahan vertikal dibagi perubahan horizontal."
+      },
+      {
+        "question": "Bisakah kemiringan bernilai negatif?",
+        "answer": "Ya. Kemiringan negatif berarti garis turun saat Anda bergerak dari kiri ke kanan. Misalnya, garis melalui (1, 5) dan (4, −1) memiliki kemiringan −2."
+      },
+      {
+        "question": "Berapa kemiringan garis horizontal?",
+        "answer": "Kemiringan garis horizontal adalah 0. Nilai-y sama, sehingga kenaikannya adalah 0, dan 0 dibagi jarak datar bukan nol berapa pun adalah 0."
+      },
+      {
+        "question": "Mengapa kemiringan garis vertikal tidak terdefinisi?",
+        "answer": "Garis vertikal memiliki koordinat-x yang sama di setiap titik, sehingga perubahan horizontal (jarak datar) adalah 0. Kemiringan adalah kenaikan dibagi jarak datar, dan pembagian dengan nol tidak terdefinisi, sehingga garis vertikal tidak memiliki kemiringan."
+      },
+      {
+        "question": "Bisakah saya menghitung kemiringan menggunakan pecahan dan desimal?",
+        "answer": "Ya. Masukkan pecahan seperti 1/2 atau desimal seperti 0.75 di bidang koordinat mana pun. Kalkulator mengembalikan pecahan eksak yang telah disederhanakan beserta nilai desimal."
+      },
+      {
+        "question": "Bagaimana cara mencari kemiringan dari persamaan linear?",
+        "answer": "Jika persamaan ditulis sebagai y = mx + b, kemiringannya adalah m, angka yang dikalikan dengan x. Misalnya, y = 2x + 1 memiliki kemiringan 2. Anda juga dapat mengalihkan kalkulator ini ke mode Persamaan dan memasukkan persamaan secara langsung."
+      },
+      {
+        "question": "Apa yang terjadi jika kedua titik koordinat sama?",
+        "answer": "Dua titik yang sama tidak menentukan garis yang unik — ada garis yang tak berhingga melalui satu titik — sehingga tidak ada kemiringan untuk dihitung. Kalkulator melaporkan \"Tidak ada garis unik\" alih-alih kemiringan."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Cara Menggunakan Kalkulator Kemiringan",
+    "steps": [
+      {
+        "name": "Hitung Kemiringan dari Dua Titik",
+        "text": "Pilih mode Dua Titik, masukkan koordinat Titik A dan Titik B, lalu tekan Hitung Kemiringan. Kalkulator menampilkan pecahan eksak, nilai desimal, persamaan garis, dan grafik."
+      },
+      {
+        "name": "Hitung Kemiringan dari Persamaan",
+        "text": "Pilih mode Persamaan dan masukkan persamaan linear, misalnya y = 2x + 1. Kalkulator membaca kemiringan dari persamaan dan menggambar garis yang sesuai."
+      },
+      {
+        "name": "Hitung Kemiringan Menggunakan Kenaikan dan Jarak Datar",
+        "text": "Pilih mode Kenaikan & Jarak Datar dan masukkan kenaikan (perubahan vertikal) dan jarak datar (perubahan horizontal). Kemiringan adalah kenaikan dibagi jarak datar."
+      },
+      {
+        "name": "Hitung Kemiringan dari Grafik atau Tabel",
+        "text": "Dalam mode Grafik, seret kedua titik pada grafik atau klik grafik untuk memindahkan titik terdekat. Dalam mode Tabel, masukkan pasangan koordinat dalam tabel dan pilih dua baris untuk digunakan sebagai titik. Kedua mode memperbarui hasil, langkah, dan grafik secara bersamaan."
+      }
+    ]
+  },
+  "tryIt": "Coba Contoh Ini",
+  "breadcrumbs": [],
+  "authorNote": "<strong>Penulis: James Smith</strong><br />\nKonten matematika di halaman ini mengikuti standar editorial CalculatorSlope: rumus diverifikasi,\ncontoh dikerjakan dari kalkulator itu sendiri, dan\nkasus-kasus khusus dinyatakan dengan jelas.",
+  "relatedGroups": [
+    {
+      "heading": "Matematika Inti",
+      "entries": [
+        {
+          "name": "Kalkulator Bentuk Slope-Intercept",
+          "href": "/slope-intercept-form-calculator/",
+          "description": "Temukan kemiringan dan perpotongan-y garis dalam bentuk y = mx + b."
+        },
+        {
+          "name": "Kalkulator Bentuk Titik-Kemiringan",
+          "href": "/point-slope-form-calculator/",
+          "description": "Tulis garis dalam bentuk titik-kemiringan dari satu titik dan kemiringan."
+        },
+        {
+          "name": "Kalkulator Persamaan Garis",
+          "href": "/line-equation-calculator/",
+          "description": "Temukan persamaan garis dari dua titik, dalam bentuk slope-intercept, bentuk titik-kemiringan, dan bentuk standar."
+        },
+        {
+          "name": "Kalkulator Garis Sejajar dan Tegak Lurus",
+          "href": "/parallel-perpendicular-line-calculator/",
+          "description": "Temukan garis yang sejajar atau tegak lurus dengan garis yang diberikan melalui satu titik."
+        },
+        {
+          "name": "Kalkulator Kemiringan dari Tabel",
+          "href": "/table-slope-calculator/",
+          "description": "Temukan kemiringan dari tabel nilai, dengan grafik di sampingnya."
+        },
+        {
+          "name": "Kalkulator Kenaikan per Jarak Datar",
+          "href": "/rise-over-run-calculator/",
+          "description": "Temukan kemiringan, kenaikan, atau jarak datar dari dua nilai lainnya."
+        },
+        {
+          "name": "Kalkulator Laju Perubahan",
+          "href": "/average-rate-change-calculator/",
+          "description": "Temukan laju perubahan rata-rata suatu fungsi pada suatu interval."
+        }
+      ]
+    },
+    {
+      "heading": "Konversi",
+      "entries": [
+        {
+          "name": "Kalkulator Persentase Kemiringan",
+          "href": "/slope-percentage-calculator/",
+          "description": "Ubah kemiringan menjadi grade persen, dan grade persen kembali menjadi kemiringan."
+        },
+        {
+          "name": "Kalkulator Kemiringan ke Derajat",
+          "href": "/slope-to-degrees-calculator/",
+          "description": "Ubah kemiringan menjadi sudut dalam derajat, dan derajat kembali menjadi kemiringan."
+        },
+        {
+          "name": "Kalkulator Rasio Kemiringan",
+          "href": "/slope-ratio-calculator/",
+          "description": "Nyatakan kemiringan sebagai rasio, seperti 1:12."
+        },
+        {
+          "name": "Kalkulator Konversi Kemiringan",
+          "href": "/slope-conversion-calculator/",
+          "description": "Ubah kemiringan antara persen, derajat, rasio, dan desimal."
+        },
+        {
+          "name": "Kalkulator Grade Kemiringan",
+          "href": "/slope-grade-calculator/",
+          "description": "Temukan grade kemiringan sebagai persen, dari kenaikan dan jarak datar."
+        }
+      ]
+    },
+    {
+      "heading": "Konstruksi & Bangunan",
+      "entries": [
+        {
+          "name": "Kalkulator Kemiringan Atap",
+          "href": "/roof-pitch-calculator/",
+          "description": "Temukan kemiringan atap dari kenaikan dan jarak datar, sebagai rasio atau sudut."
+        },
+        {
+          "name": "Kalkulator Kemiringan Ramp",
+          "href": "/ramp-slope-calculator/",
+          "description": "Periksa kemiringan ramp dari kenaikan dan jarak datarnya."
+        },
+        {
+          "name": "Kalkulator Kemiringan Jalan",
+          "href": "/road-slope-calculator/",
+          "description": "Temukan grade jalan dari kenaikan dan jarak datarnya."
+        },
+        {
+          "name": "Kalkulator Kemiringan Drainase",
+          "href": "/drainage-slope-calculator/",
+          "description": "Temukan kemiringan yang dibutuhkan agar air mengalir, dari penurunan dan jarak."
+        },
+        {
+          "name": "Kalkulator Kemiringan Pipa",
+          "href": "/pipe-slope-calculator/",
+          "description": "Temukan kemiringan jalur pipa dari penurunan dan jaraknya."
+        },
+        {
+          "name": "Kalkulator Kemiringan Lansekap",
+          "href": "/landscape-slope-calculator/",
+          "description": "Temukan kemiringan tanah untuk lansekap dan perataan."
+        }
+      ]
+    },
+    {
+      "heading": "Aksesibilitas",
+      "entries": [
+        {
+          "name": "Kalkulator Ramp ADA",
+          "href": "/ada-ramp-calculator/",
+          "description": "Periksa ramp terhadap kemiringan maksimum ADA 1:12 (8.33%)."
+        }
+      ]
+    },
+    {
+      "heading": "Pengukuran & Satuan",
+      "entries": [
+        {
+          "name": "Kalkulator Kemiringan Tinggi & Jarak",
+          "href": "/height-distance-slope-calculator/",
+          "description": "Temukan tinggi, jarak, atau kemiringan dari dua nilai lainnya."
+        },
+        {
+          "name": "Kalkulator Kemiringan Kaki & Inci",
+          "href": "/feet-inches-slope-calculator/",
+          "description": "Hitung kemiringan dengan input kaki dan inci."
+        },
+        {
+          "name": "Kalkulator Kemiringan Metrik",
+          "href": "/metric-slope-calculator/",
+          "description": "Hitung kemiringan dengan satuan metrik."
+        }
+      ]
+    },
+    {
+      "heading": "Data & Khusus",
+      "entries": [
+        {
+          "name": "Kalkulator Regresi Linear",
+          "href": "/linear-regression-calculator/",
+          "description": "Cocokkan garis terbaik kuadrat terkecil pada sekumpulan titik data, dengan R² dan residual."
+        },
+        {
+          "name": "Kalkulator Kemiringan NumPy",
+          "href": "/numpy-slope-calculator/",
+          "description": "Temukan kemiringan dengan cara NumPy, dengan kode np.polyfit yang dapat dijalankan untuk data Anda."
+        },
+        {
+          "name": "Kalkulator Kemiringan QGIS",
+          "href": "/qgis-slope-calculator/",
+          "description": "Hitung kemiringan medan dari data elevasi, seperti QGIS."
+        },
+        {
+          "name": "Kalkulator Kemiringan Desmos",
+          "href": "/desmos-slope-calculator/",
+          "description": "Temukan kemiringan dari titik atau persamaan, dengan cara Desmos, menggunakan grafik yang dapat diseret."
+        },
+        {
+          "name": "Kalkulator Kemiringan Golf",
+          "href": "/golf-slope-calculator/",
+          "description": "Hitung diferensial handicap golf atau handicap lapangan dari rating kemiringan."
+        }
+      ]
+    }
+  ],
+  "search": {
+    "label": "Cari kalkulator",
+    "placeholder": "Cari kalkulator…",
+    "clearLabel": "Hapus pencarian",
+    "countTemplate": "Menampilkan {shown} dari {total} kalkulator",
+    "noResultsTemplate": "Tidak ada kalkulator yang cocok dengan “{query}”. Coba pencarian lain.",
+    "targetId": "related-calculators"
+  }
+}

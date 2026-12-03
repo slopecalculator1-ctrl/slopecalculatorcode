@@ -1,0 +1,355 @@
+{
+  "slug": "point-slope-form-calculator",
+  "title": "Kalkulator postaci punktowo-kierunkowej prostej – kroki, postacie i wykres 2027",
+  "description": "Znajdź postać punktowo-kierunkową y − y₁ = m(x − x₁) na podstawie punktu i nachylenia albo dwóch punktów w 2027 roku. Uzyskaj postać kierunkową, postać standardową i kroki.",
+  "h1": "Kalkulator postaci punktowo-kierunkowej prostej",
+  "lead": "**Kalkulator postaci punktowo-kierunkowej prostej** zapisuje równanie prostej przechodzącej przez znany punkt o znanym nachyleniu. Wpisz punkt i nachylenie albo dwa punkty, a otrzymasz postać punktowo-kierunkową wraz z równoważną postacią kierunkową i standardową, krokami i wykresem.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Kalkulator postaci punktowo-kierunkowej",
+      "modeLabel": "Tryb kalkulatora",
+      "modePointSlope": "Punkt i nachylenie",
+      "modeTwoPoints": "Dwa punkty",
+      "dragTip": "Wskazówka: przeciągnij punkt kotwiczny na wykresie albo użyj klawiszy strzałek, gdy jest zaznaczony. Współrzędne poniżej aktualizują się automatycznie.",
+      "pointLabel": "Punkt",
+      "pointALabel": "Punkt A",
+      "pointBLabel": "Punkt B",
+      "slopeLabel": "Nachylenie (m)",
+      "slopeSliderLabel": "Dostosuj nachylenie (m)",
+      "inputHint": "Wpisz liczbę, ułamek dziesiętny lub zwykły.",
+      "twoPointsHint": "Wpisz współrzędne dwóch punktów na prostej.",
+      "calculateButton": "Oblicz",
+      "resetButton": "Resetuj",
+      "tryExampleButton": "Wypróbuj przykład",
+      "resultsHeading": "Wynik",
+      "resultEmptyInitial": "Wpisz punkt i nachylenie, aby obliczyć postać punktowo-kierunkową.",
+      "resultLabel": "Postać punktowo-kierunkowa",
+      "copyButton": "Kopiuj wynik",
+      "graphSummary": "Wykres",
+      "zoomInButton": "Przybliż",
+      "zoomOutButton": "Oddal",
+      "graphResetButton": "Resetuj wykres",
+      "detailsSummary": "Szczegółowe wyniki",
+      "detailSlope": "Nachylenie (m)",
+      "detailSlopeIntercept": "Postać kierunkowa",
+      "detailStandard": "Postać ogólna",
+      "detailYIntercept": "Przecięcie z osią y (b)",
+      "detailXIntercept": "Przecięcie z osią x",
+      "detailClassification": "Klasyfikacja",
+      "stepsHeading": "Rozwiązanie krok po kroku",
+      "stepsEmpty": "Kroki obliczeń pojawią się tutaj po obliczeniu postaci punktowo-kierunkowej.",
+      "graphTitle": "Wykres prostej",
+      "graphDescription": "Interaktywny wykres przedstawiający prostą. Przeciągnij punkt, aby go zmienić, albo użyj klawiszy strzałek, gdy punkt jest zaznaczony.",
+      "graphAriaLabel": "Interaktywny wykres współrzędnych",
+      "graphEmptyText": "Wpisz wartości, aby narysować prostą."
+    },
+    "templates": {
+      "errorDistinctPoints": "Wpisz dwa różne punkty, aby wyznaczyć jednoznaczną prostą.",
+      "errorEmpty": "Sprawdź dane powyżej — postaci punktowo-kierunkowej nie można jeszcze obliczyć.",
+      "graphDescEmpty": "Nie pokazano jeszcze wykresu. Wpisz prawidłowe wartości, aby narysować prostą.",
+      "graphDescVertical": "Wykres prostej pionowej {equation} przechodzącej przez punkt kotwiczny {anchor}. Nie ma ona postaci punktowo-kierunkowej.",
+      "graphDescLine": "Wykres prostej przechodzącej przez punkt kotwiczny {anchor} o nachyleniu {slope}. Jej postać punktowo-kierunkowa to {equation}.",
+      "noteVertical": "Prosta pionowa nie ma skończonego nachylenia, więc nie ma postaci punktowo-kierunkowej. Prosta to x = współrzędna x punktu kotwicznego.",
+      "noteHorizontal": "Prosta pozioma — nachylenie wynosi 0.",
+      "noteNegative": "Nachylenie ujemne — prosta opada od lewej do prawej.",
+      "notePositive": "Nachylenie dodatnie — prosta wznosi się od lewej do prawej.",
+      "classificationVertical": "Prosta pionowa",
+      "classificationZero": "Nachylenie zerowe",
+      "classificationNegative": "Nachylenie ujemne",
+      "classificationPositive": "Nachylenie dodatnie",
+      "statusVertical": "Prosta pionowa {equation}. Nie ma ona postaci punktowo-kierunkowej.",
+      "statusResult": "Postać punktowo-kierunkowa to {equation}.",
+      "statusReset": "Kalkulator zresetowany. Wpisz wartości, aby obliczyć postać punktowo-kierunkową.",
+      "copyTitle": "Kalkulator postaci punktowo-kierunkowej prostej — CalculatorSlope",
+      "copyAnchor": "Punkt kotwiczny: {point}",
+      "copyPointSlope": "Postać punktowo-kierunkowa: {equation}",
+      "copyLineNoForm": "Prosta: {equation} (brak postaci punktowo-kierunkowej)",
+      "copySlope": "Nachylenie: {slope}",
+      "copySlopeUndefined": "Nachylenie: nieokreślone",
+      "copySlopeIntercept": "Postać kierunkowa: {form}",
+      "copySlopeInterceptEmpty": "Postać kierunkowa: —",
+      "copyStandard": "Postać standardowa: {equation}",
+      "copyYIntercept": "Przecięcie z osią y: {value}",
+      "copyYInterceptEmpty": "Przecięcie z osią y: —",
+      "copyXIntercept": "Przecięcie z osią x: {value}",
+      "copyXInterceptEmpty": "Przecięcie z osią x: —",
+      "copySuccess": "Skopiowano do schowka.",
+      "copyFailed": "Kopiowanie nie powiodło się — zaznacz wyniki ręcznie.",
+      "detailSlopeUndefined": "Nieokreślone",
+      "detailSlopeApprox": "{slope} (≈ {decimal})",
+      "detailXInterceptEvery": "Każdy punkt na prostej",
+      "graphRunLabel": "Bieg: {run}",
+      "graphRiseLabel": "Wzrost: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphUndefinedSlope": "Nachylenie nieokreślone",
+      "graphYIntPrefix": "y-int",
+      "graphXIntPrefix": "x-int",
+      "graphPointAriaDraggable": "Punkt {name} w ({x}, {y}). Użyj klawiszy strzałek, aby go przesunąć.",
+      "graphPointAriaStatic": "Punkt {name} w ({x}, {y})",
+      "stepTitleIdentifyPS": "Krok {n}: Określ punkt i nachylenie",
+      "stepIdentifyPSDetail": "Prosta przechodzi przez {point}, więc x₁ = {x1} i y₁ = {y1}. Nachylenie wynosi m = {m}.",
+      "stepIdentifyPSResult": "Punkt {point}, m = {m}",
+      "stepTitleWritePS": "Krok {n}: Zapisz postać punktowo-kierunkową",
+      "stepWritePSFormula": "y − y₁ = m(x − x₁)",
+      "stepWritePSDetail": "Postać punktowo-kierunkowa jest zbudowana wokół jednego znanego punktu (x₁, y₁) i nachylenia m.",
+      "stepWritePSResult": "y − y₁ = m(x − x₁)",
+      "stepTitleSubstitutePS": "Krok {n}: Podstaw punkt i nachylenie",
+      "stepSubstitutePSDetail": "Zastąp x₁ przez {x1}, y₁ przez {y1}, a m przez {m}.",
+      "stepTitleConvert": "Krok {n}: Przekształć do postaci kierunkowej",
+      "stepConvertDetail": "Dodaj y₁ do obu stron, aby rozwiązać względem y, a następnie połącz wyrazy stałe.",
+      "stepTitleStateResult": "Krok {n}: Podaj wynik",
+      "stepStateResultDetail": "Postać punktowo-kierunkowa to {pointSlope}. Ta sama prosta w postaci kierunkowej to {slopeIntercept}, a w postaci standardowej to {standard}.",
+      "stepIdenticalDetail": "Dwa identyczne punkty nie wyznaczają jednoznacznej prostej, więc nie ma postaci punktowo-kierunkowej do zapisania.",
+      "stepIdenticalResult": "Brak jednoznacznej prostej",
+      "stepVerticalDetail": "Prosta pionowa nie ma skończonego nachylenia, więc nie ma postaci punktowo-kierunkowej. Prosta to {standard}.",
+      "stepVerticalResult": "Brak postaci punktowo-kierunkowej",
+      "stepWritePSAnchorDetail": "Użyj dowolnego punktu jako kotwicznego. Dla punktu A {pointA}: zastąp x₁ przez {x1}, y₁ przez {y1}, a m przez {m}."
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Schemat kalkulatora postaci punktowo-kierunkowej: y − 5 = 3(x − 2) przechodząca przez punkt kotwiczny (2, 5)",
+          "caption": "Kalkulator postaci punktowo-kierunkowej — y − 5 = 3(x − 2) przechodząca przez punkt kotwiczny (2, 5)",
+          "height": 300,
+          "src": "/images/point-slope-form-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "Postać punktowo-kierunkowa zapisuje równanie prostej wokół jednego punktu, który na niej leży. Jeśli prosta przechodzi przez punkt (x₁, y₁) i ma nachylenie m, jej postać punktowo-kierunkowa to y − y₁ = m(x − x₁). Punkt leży na prostej z konstrukcji: podstaw x = x₁, a prawa strona staje się zerowa, pozostawiając y = y₁.",
+          "type": "p"
+        },
+        {
+          "text": "To naturalna postać, gdy znasz punkt i nachylenie, ale nie przecięcie z osią y. Znalezienie najpierw przecięcia byłoby dodatkowym krokiem; postać punktowo-kierunkowa go pomija. Gdy już ją masz, jedno przekształcenie daje postać kierunkową, a przeniesienie wyrazów daje postać standardową.",
+          "type": "p"
+        }
+      ],
+      "h2": "Czym jest postać punktowo-kierunkowa?",
+      "id": "what-is-point-slope-form"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "y - y_1 = m(x - x_1)",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Symbol",
+            "Znaczenie"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Nachylenie prostej"
+            ],
+            [
+              "<em>x&#8321;, y&#8321;</em>",
+              "Współrzędne znanego punktu na prostej (punkt kotwiczny)"
+            ],
+            [
+              "<em>x, y</em>",
+              "Współrzędne dowolnego innego punktu na prostej"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "Nachylenie m musi być liczbą skończoną. Prosta pionowa nie ma skończonego nachylenia, więc nie ma postaci punktowo-kierunkowej. Gdy punkt kotwiczny ma ujemne współrzędne, odejmowanie staje się dodawaniem: dla punktu (−2, 4) postać zapisuje się jako y − 4 = m(x + 2), nigdy z podwójnym minusem.",
+          "type": "p"
+        }
+      ],
+      "h2": "Wzór na postać punktowo-kierunkową",
+      "id": "point-slope-form-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Na podstawie punktu i nachylenia",
+          "type": "h3"
+        },
+        {
+          "text": "Wybierz tryb Punkt i nachylenie i wpisz punkt kotwiczny oraz nachylenie. Kalkulator zapisuje postać punktowo-kierunkową, a następnie postać kierunkową i standardową. Przeciągnij punkt kotwiczny na wykresie, aby zmienić położenie prostej, albo użyj suwaka nachylenia, aby obrócić ją wokół punktu kotwicznego.",
+          "type": "p"
+        },
+        {
+          "text": "Na podstawie dwóch punktów",
+          "type": "h3"
+        },
+        {
+          "text": "Wybierz tryb Dwa punkty i wpisz oba punkty. Kalkulator znajduje nachylenie na podstawie dwóch punktów i zapisuje postać punktowo-kierunkową, używając pierwszego punktu jako kotwicznego. Każdy punkt się nada — oba dają tę samą prostą.",
+          "type": "p"
+        }
+      ],
+      "h2": "Jak korzystać z kalkulatora postaci punktowo-kierunkowej",
+      "id": "how-to-use"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Każdy przykład poniżej pokazuje pełne obliczenie. Wybierz „Wypróbuj przykład”, aby wczytać go do kalkulatora powyżej.",
+          "type": "p"
+        },
+        {
+          "answer": "Odpowiedź: y − 5 = 3(x − 2). W postaci kierunkowej: y = 3x − 1.",
+          "given": "Dane: punkt (2, 5) i nachylenie m = 3.",
+          "mode": "two-points",
+          "steps": [
+            "Podstaw do y − y₁ = m(x − x₁): y − 5 = 3(x − 2).",
+            "Rozwiąż względem y: y = 3(x − 2) + 5 = 3x − 6 + 5 = 3x − 1.",
+            "Postać standardowa to 3x − y = 1."
+          ],
+          "title": "Przykład 1 — Punkt i nachylenie",
+          "type": "example",
+          "values": {
+            "x1": "2",
+            "x2": "3",
+            "y1": "5",
+            "y2": "8"
+          }
+        },
+        {
+          "answer": "Odpowiedź: y − 4 = −0.5(x + 2). W postaci kierunkowej: y = −0.5x + 3.",
+          "given": "Dane: punkt (−2, 4) i nachylenie m = −1/2.",
+          "mode": "two-points",
+          "steps": [
+            "Podstaw do y − y₁ = m(x − x₁): y − 4 = −1/2(x − (−2)).",
+            "Odjęcie −2 to to samo co dodanie 2: y − 4 = −0.5(x + 2).",
+            "Rozwiąż względem y: y = −0.5(x + 2) + 4 = −0.5x − 1 + 4 = −0.5x + 3."
+          ],
+          "title": "Przykład 2 — Ujemne współrzędne i nachylenie",
+          "type": "example",
+          "values": {
+            "x1": "-2",
+            "x2": "0",
+            "y1": "4",
+            "y2": "3"
+          }
+        },
+        {
+          "answer": "Odpowiedź: y − 4 = 2(x − 0). W postaci kierunkowej: y = 2x + 4.",
+          "given": "Dane: punkt (0, 4) i nachylenie m = 2.",
+          "mode": "two-points",
+          "steps": [
+            "Podstaw do y − y₁ = m(x − x₁): y − 4 = 2(x − 0).",
+            "Punkt (0, 4) jest przecięciem z osią y, więc b = 4.",
+            "Rozwiąż względem y: y = 2x + 4."
+          ],
+          "title": "Przykład 3 — Punkt kotwiczny na osi y",
+          "type": "example",
+          "values": {
+            "x1": "0",
+            "x2": "1",
+            "y1": "4",
+            "y2": "6"
+          }
+        }
+      ],
+      "h2": "Przykłady kalkulatora postaci punktowo-kierunkowej",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Wymagane skończone nachylenie.** Postać punktowo-kierunkowa potrzebuje skończonego nachylenia m. Prosta pionowa nie ma skończonego nachylenia, więc nie ma postaci punktowo-kierunkowej; jej równanie to x = x₁.",
+          "type": "p"
+        },
+        {
+          "text": "**Identyczne punkty.** Dwa identyczne punkty nie wyznaczają jednoznacznej prostej, więc nie ma nachylenia ani postaci punktowo-kierunkowej do zapisania.",
+          "type": "p"
+        },
+        {
+          "text": "**Proste poziome.** Prosta pozioma ma nachylenie 0, więc jej postać punktowo-kierunkowa to y − y₁ = 0, co upraszcza się do y = y₁.",
+          "type": "p"
+        },
+        {
+          "text": "**Ujemne współrzędne.** Odejmowanie ujemnej współrzędnej zapisuje się jako dodawanie — y + 2, a nie y − −2 — aby postać pozostała czytelna.",
+          "type": "p"
+        }
+      ],
+      "h2": "Przypadki szczególne i ograniczenia",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "znajdź nachylenie prostej na podstawie dwóch punktów, równania albo wzrostu i biegu.",
+              "href": "/",
+              "name": "Kalkulator nachylenia"
+            },
+            {
+              "description": "zapisz prostą jako y = mx + b.",
+              "href": "/slope-intercept-form-calculator/",
+              "name": "Kalkulator postaci kierunkowej prostej"
+            },
+            {
+              "description": "znajdź każdą postać prostej na podstawie dwóch punktów.",
+              "href": "/line-equation-calculator/",
+              "name": "Kalkulator równania prostej"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Powiązane kalkulatory",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Często zadawane pytania",
+    "items": [
+      {
+        "answer": "Postać punktowo-kierunkowa jest używana, gdy znasz jeden punkt na prostej i nachylenie, ale nie przecięcie z osią y. Pozwala zapisać równanie prostej od razu, bez wcześniejszego znajdowania przecięcia.",
+        "question": "Do czego służy postać punktowo-kierunkowa?"
+      },
+      {
+        "answer": "Rozwiąż względem y: dodaj y₁ do obu stron i rozwiń. Na przykład y − 5 = 3(x − 2) staje się y = 3(x − 2) + 5 = 3x − 6 + 5 = 3x − 1. Postać kierunkowa to y = 3x − 1.",
+        "question": "Jak przekształcić postać punktowo-kierunkową w postać kierunkową?"
+      },
+      {
+        "answer": "Odejmowanie liczby ujemnej staje się dodawaniem: y − (−2) zapisuje się jako y + 2, a (x − (−3)) zapisuje się jako (x + 3). Kalkulator zapisuje postać w ten sposób, więc nigdy nie zobaczysz mylącego podwójnego minusa.",
+        "question": "Co się stanie, gdy punkt ma ujemne współrzędne?"
+      },
+      {
+        "answer": "Nie. Prosta pionowa nie ma skończonego nachylenia, a postać punktowo-kierunkowa go wymaga. Prostą pionową przechodzącą przez punkt (x₁, y₁) zapisuje się zamiast tego jako x = x₁.",
+        "question": "Czy można użyć postaci punktowo-kierunkowej dla prostej pionowej?"
+      },
+      {
+        "answer": "Każdy punkt nadaje się jako kotwiczny. Dwa równania punktowo-kierunkowe wyglądają inaczej — na przykład y − 3 = 2(x − 1) i y − 9 = 2(x − 4) — ale oba upraszczają się do tej samej postaci kierunkowej, y = 2x + 1, ponieważ opisują tę samą prostą.",
+        "question": "Którego punktu użyć, gdy masz dwa punkty?"
+      },
+      {
+        "answer": "Postać punktowo-kierunkowa jest zbudowana wokół znanego punktu i nachylenia: y − y₁ = m(x − x₁). Postać kierunkowa jest zbudowana wokół nachylenia i przecięcia z osią y: y = mx + b. Postać punktowo-kierunkowa to naturalny wybór, gdy przecięcie jest nieznane; postać kierunkowa to naturalny wybór, gdy chcesz odczytać nachylenie i przecięcie bezpośrednio.",
+        "question": "Czym postać punktowo-kierunkowa różni się od postaci kierunkowej?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Jak korzystać z kalkulatora postaci punktowo-kierunkowej",
+    "steps": [
+      {
+        "name": "Na podstawie punktu i nachylenia",
+        "text": "Wybierz tryb Punkt i nachylenie i wpisz punkt kotwiczny oraz nachylenie. Kalkulator zapisuje postać punktowo-kierunkową, a następnie postać kierunkową i standardową. Przeciągnij punkt kotwiczny na wykresie, aby zmienić położenie prostej, albo użyj suwaka nachylenia, aby obrócić ją wokół punktu kotwicznego."
+      },
+      {
+        "name": "Na podstawie dwóch punktów",
+        "text": "Wybierz tryb Dwa punkty i wpisz oba punkty. Kalkulator znajduje nachylenie na podstawie dwóch punktów i zapisuje postać punktowo-kierunkową, używając pierwszego punktu jako kotwicznego. Każdy punkt się nada — oba dają tę samą prostą."
+      }
+    ]
+  },
+  "tryIt": "Wypróbuj przykład",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Strona główna"
+    },
+    {
+      "label": "Kalkulator postaci punktowo-kierunkowej prostej"
+    }
+  ],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nTreść matematyczna na tej stronie jest zgodna ze standardami redakcyjnymi CalculatorSlope:\nwzory są zweryfikowane, przykłady są opracowane na podstawie samego kalkulatora, a\nprzypadki szczególne są podane wprost.\nZobacz <a href=\"/editorial-policy/\">Politykę redakcyjną</a>, aby dowiedzieć się, jak\nwzory i przykłady są sprawdzane."
+}

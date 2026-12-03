@@ -1,0 +1,386 @@
+{
+  "backToTop": "トップに戻る",
+  "breadcrumbHome": "ホーム",
+  "breadcrumbLabel": "パンくずリスト",
+  "footer": {
+    "allCalculators": "すべての計算機",
+    "browse": "閲覧",
+    "calculators": "計算機",
+    "company": "会社",
+    "contact": "お問い合わせ",
+    "copyright": "© {year} CalculatorSlope. すべての権利を保有します。",
+    "description": "正確な分数、ステップバイステップの解法、インタラクティブなグラフを備えた無料の傾き計算機。",
+    "legal": "法的情報"
+  },
+  "footerCalculators": [
+    {
+      "group": "基礎数学",
+      "links": [
+        {
+          "label": "傾き計算機",
+          "href": "/"
+        },
+        {
+          "label": "傾き切片形計算機",
+          "href": "/slope-intercept-form-calculator/"
+        },
+        {
+          "label": "点斜式計算機",
+          "href": "/point-slope-form-calculator/"
+        },
+        {
+          "label": "直線の方程式計算機",
+          "href": "/line-equation-calculator/"
+        },
+        {
+          "label": "平行線と垂直線の計算機",
+          "href": "/parallel-perpendicular-line-calculator/"
+        },
+        {
+          "label": "表から傾きを求める計算機",
+          "href": "/table-slope-calculator/"
+        },
+        {
+          "label": "上昇と水平距離の計算機",
+          "href": "/rise-over-run-calculator/"
+        },
+        {
+          "label": "変化率計算機",
+          "href": "/average-rate-change-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "変換",
+      "links": [
+        {
+          "label": "傾きパーセント計算機",
+          "href": "/slope-percentage-calculator/"
+        },
+        {
+          "label": "傾きを度に変換する計算機",
+          "href": "/slope-to-degrees-calculator/"
+        },
+        {
+          "label": "傾き比率計算機",
+          "href": "/slope-ratio-calculator/"
+        },
+        {
+          "label": "傾き変換計算機",
+          "href": "/slope-conversion-calculator/"
+        },
+        {
+          "label": "傾き勾配計算機",
+          "href": "/slope-grade-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "建設と建築",
+      "links": [
+        {
+          "label": "屋根勾配計算機",
+          "href": "/roof-pitch-calculator/"
+        },
+        {
+          "label": "ランプ傾き計算機",
+          "href": "/ramp-slope-calculator/"
+        },
+        {
+          "label": "道路勾配計算機",
+          "href": "/road-slope-calculator/"
+        },
+        {
+          "label": "排水勾配計算機",
+          "href": "/drainage-slope-calculator/"
+        },
+        {
+          "label": "配管勾配計算機",
+          "href": "/pipe-slope-calculator/"
+        },
+        {
+          "label": "造園勾配計算機",
+          "href": "/landscape-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "アクセシビリティ",
+      "links": [
+        {
+          "label": "ADAランプ計算機",
+          "href": "/ada-ramp-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "測定と単位",
+      "links": [
+        {
+          "label": "高さと距離の傾き計算機",
+          "href": "/height-distance-slope-calculator/"
+        },
+        {
+          "label": "フィートとインチの傾き計算機",
+          "href": "/feet-inches-slope-calculator/"
+        },
+        {
+          "label": "メートル法傾き計算機",
+          "href": "/metric-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "データと専門",
+      "links": [
+        {
+          "label": "直線回帰計算機",
+          "href": "/linear-regression-calculator/"
+        },
+        {
+          "label": "NumPy傾き計算機",
+          "href": "/numpy-slope-calculator/"
+        },
+        {
+          "label": "QGIS傾き計算機",
+          "href": "/qgis-slope-calculator/"
+        },
+        {
+          "label": "Desmos傾き計算機",
+          "href": "/desmos-slope-calculator/"
+        },
+        {
+          "label": "ゴルフ傾き計算機",
+          "href": "/golf-slope-calculator/"
+        }
+      ]
+    }
+  ],
+  "footerCompany": [
+    {
+      "label": "私たちについて",
+      "href": "/about/"
+    },
+    {
+      "label": "編集方針",
+      "href": "/editorial-policy/"
+    },
+    {
+      "label": "お問い合わせ",
+      "href": "/contact/"
+    }
+  ],
+  "footerLegal": [
+    {
+      "label": "プライバシーポリシー",
+      "href": "/privacy-policy/"
+    },
+    {
+      "label": "利用規約",
+      "href": "/terms-of-use/"
+    }
+  ],
+  "languageLabel": "言語",
+  "mainNavLabel": "メインナビゲーション",
+  "nav": {
+    "about": "概要",
+    "calculators": "計算機",
+    "contact": "お問い合わせ",
+    "home": "ホーム",
+    "menu": "メニュー"
+  },
+  "navGroups": [
+    {
+      "group": "基礎数学",
+      "links": [
+        {
+          "label": "傾き計算機",
+          "href": "/"
+        },
+        {
+          "label": "2点傾き計算機",
+          "href": "/"
+        },
+        {
+          "label": "座標から傾きを求める計算機",
+          "href": "/"
+        },
+        {
+          "label": "グラフ付き傾き計算機",
+          "href": "/"
+        },
+        {
+          "label": "線形傾き計算機",
+          "href": "/"
+        },
+        {
+          "label": "幾何傾き計算機",
+          "href": "/"
+        },
+        {
+          "label": "負の傾き計算機",
+          "href": "/#types-of-slope"
+        },
+        {
+          "label": "傾き切片形計算機",
+          "href": "/slope-intercept-form-calculator/"
+        },
+        {
+          "label": "点斜式計算機",
+          "href": "/point-slope-form-calculator/"
+        },
+        {
+          "label": "直線の方程式計算機",
+          "href": "/line-equation-calculator/"
+        },
+        {
+          "label": "平行線と垂直線の計算機",
+          "href": "/parallel-perpendicular-line-calculator/"
+        },
+        {
+          "label": "表から傾きを求める計算機",
+          "href": "/table-slope-calculator/"
+        },
+        {
+          "label": "上昇と水平距離の計算機",
+          "href": "/rise-over-run-calculator/"
+        },
+        {
+          "label": "変化率計算機",
+          "href": "/average-rate-change-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "変換",
+      "links": [
+        {
+          "label": "傾きパーセント計算機",
+          "href": "/slope-percentage-calculator/"
+        },
+        {
+          "label": "傾きを度に変換する計算機",
+          "href": "/slope-to-degrees-calculator/"
+        },
+        {
+          "label": "傾き比率計算機",
+          "href": "/slope-ratio-calculator/"
+        },
+        {
+          "label": "傾き変換計算機",
+          "href": "/slope-conversion-calculator/"
+        },
+        {
+          "label": "傾き勾配計算機",
+          "href": "/slope-grade-calculator/"
+        },
+        {
+          "label": "工学傾き計算機",
+          "href": "/slope-percentage-calculator/"
+        },
+        {
+          "label": "建設傾き計算機",
+          "href": "/slope-percentage-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "建設と建築",
+      "links": [
+        {
+          "label": "屋根勾配計算機",
+          "href": "/roof-pitch-calculator/"
+        },
+        {
+          "label": "ランプ傾き計算機",
+          "href": "/ramp-slope-calculator/"
+        },
+        {
+          "label": "道路勾配計算機",
+          "href": "/road-slope-calculator/"
+        },
+        {
+          "label": "排水勾配計算機",
+          "href": "/drainage-slope-calculator/"
+        },
+        {
+          "label": "配管勾配計算機",
+          "href": "/pipe-slope-calculator/"
+        },
+        {
+          "label": "造園勾配計算機",
+          "href": "/landscape-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "アクセシビリティ",
+      "links": [
+        {
+          "label": "ADAランプ計算機",
+          "href": "/ada-ramp-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "測定と単位",
+      "links": [
+        {
+          "label": "高さと距離の傾き計算機",
+          "href": "/height-distance-slope-calculator/"
+        },
+        {
+          "label": "フィートとインチの傾き計算機",
+          "href": "/feet-inches-slope-calculator/"
+        },
+        {
+          "label": "メートル法傾き計算機",
+          "href": "/metric-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "データと専門",
+      "links": [
+        {
+          "label": "直線回帰計算機",
+          "href": "/linear-regression-calculator/"
+        },
+        {
+          "label": "NumPy傾き計算機",
+          "href": "/numpy-slope-calculator/"
+        },
+        {
+          "label": "QGIS傾き計算機",
+          "href": "/qgis-slope-calculator/"
+        },
+        {
+          "label": "Desmos傾き計算機",
+          "href": "/desmos-slope-calculator/"
+        },
+        {
+          "label": "ゴルフ傾き計算機",
+          "href": "/golf-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "閲覧",
+      "links": [
+        {
+          "label": "すべての計算機",
+          "href": "/calculators/"
+        }
+      ]
+    }
+  ],
+  "search": {
+    "clearLabel": "検索をクリア",
+    "countTemplate": "{total}件の計算機のうち{shown}件を表示しています",
+    "label": "計算機を検索",
+    "noResultsTemplate": "「{query}」に一致する計算機がありません。別の検索をお試しください。",
+    "placeholder": "計算機を検索…"
+  },
+  "skipLink": "メインコンテンツへスキップ",
+  "useButtonTemplate": "{name}を使う"
+}

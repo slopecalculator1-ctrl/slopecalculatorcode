@@ -1,0 +1,400 @@
+{
+  "slug": "rise-over-run-calculator",
+  "title": "Kalkulator Kenaikan Atas Larian – Cari Cerun, Kenaikan atau Larian 2027",
+  "description": "Cari cerun, kenaikan, atau larian daripada kenaikan atas larian pada 2027. Masukkan mana-mana dua nilai untuk mencari yang ketiga, dengan pecahan tepat, langkah, dan segi tiga interaktif.",
+  "h1": "Kalkulator Kenaikan per Larian",
+  "lead": "**Kalkulator Kenaikan Atas Larian** mencari cerun, kenaikan, atau larian daripada kenaikan atas larian. Masukkan mana-mana dua nilai untuk mencari yang ketiga.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Kalkulator kenaikan atas larian",
+      "modeLabel": "Mod kalkulator",
+      "modeFindSlope": "Cari Cerun",
+      "modeFindRise": "Cari Kenaikan",
+      "modeFindRun": "Cari Larian",
+      "riseLabel": "Kenaikan (perubahan menegak)",
+      "runLabel": "Larian (perubahan mengufuk)",
+      "slopeLabel": "Cerun",
+      "inputHint": "Masukkan nombor, perpuluhan, atau pecahan.",
+      "findRiseHint": "Masukkan cerun dan larian untuk mencari kenaikan.",
+      "findRunHint": "Masukkan kenaikan dan cerun untuk mencari larian.",
+      "calculateButton": "Kira",
+      "resetButton": "Set Semula",
+      "tryExampleButton": "Cuba Contoh",
+      "resultsHeading": "Keputusan",
+      "resultEmptyInitial": "Masukkan kenaikan dan larian untuk mencari cerun.",
+      "resultLabel": "Cerun",
+      "copyButton": "Salin Keputusan",
+      "graphSummary": "Graf",
+      "detailsSummary": "Keputusan terperinci",
+      "detailSlopeExact": "Cerun (pecahan tepat)",
+      "detailSlopeDecimal": "Cerun (perpuluhan)",
+      "detailRise": "Kenaikan",
+      "detailRun": "Larian",
+      "stepsHeading": "Penyelesaian langkah demi langkah",
+      "stepsEmpty": "Langkah pengiraan akan muncul di sini selepas anda mengira.",
+      "graphTitle": "Segi tiga kenaikan atas larian",
+      "graphDescription": "Segi tiga tepat interaktif. Seret titik akhir untuk mengubah kenaikan dan larian; nisbah cerun dikemas kini bersamanya.",
+      "graphOriginLabel": "O (0, 0)"
+    },
+    "templates": {
+      "errorBothZero": "Kenaikan dan larian kedua-duanya sifar, jadi tiada arah yang unik dan tiada cerun untuk dikira.",
+      "errorRunZero": "Cerun tidak tertakrif kerana perubahan mengufuk adalah sifar.",
+      "errorRunUndetermined": "Dengan cerun 0 dan kenaikan 0, larian tidak dapat ditentukan — mana-mana larian bukan sifar memberikan cerun 0.",
+      "errorRunNoValid": "Dengan cerun 0, kenaikan mestilah 0. Tiada larian terhingga yang sah untuk kenaikan bukan sifar.",
+      "errorRunRiseZero": "Dengan kenaikan 0 dan cerun bukan sifar, tiada larian terhingga yang sah — larian 0 akan menyebabkan arah tidak tertakrif.",
+      "errorEmpty": "Semak input di atas — pengiraan belum dapat diselesaikan.",
+      "graphDescEmpty": "Tiada segi tiga ditunjukkan lagi. Masukkan nilai yang sah untuk melukis segi tiga kenaikan atas larian.",
+      "graphDesc": "Segi tiga tepat dengan kenaikan {rise} dan larian {run}. Cerun ialah {slope}.",
+      "graphDescUndefined": "Segi tiga tepat dengan kenaikan {rise} dan larian {run}. Cerun tidak tertakrif.",
+      "noteRunZeroRise": "Dengan larian 0, kenaikan ialah 0 — tetapi kenaikan 0 dengan larian 0 tidak menentukan arah yang unik.",
+      "primarySubDecimal": "Perpuluhan: {decimal}",
+      "primaryNoteNegative": "Cerun negatif — garis jatuh dari kiri ke kanan.",
+      "primaryNoteZero": "Cerun sifar — garis mengufuk.",
+      "primaryNotePositive": "Cerun positif — garis naik dari kiri ke kanan.",
+      "primarySubSlopeRun": "Cerun: {slope} · Larian: {run}",
+      "primaryNoteRise": "Kenaikan = cerun × larian = {slope} × {run}.",
+      "primarySubSlopeRise": "Cerun: {slope} · Kenaikan: {rise}",
+      "primaryNoteRun": "Larian = kenaikan / cerun = {rise} / {slope}.",
+      "detailSlopeUndefined": "Tidak tertakrif",
+      "graphHypotenuse": "m = {slope}",
+      "graphHypotenuseUndefined": "Cerun tidak tertakrif",
+      "statusSlope": "Cerun ialah {slope}.",
+      "statusRise": "Kenaikan ialah {rise}.",
+      "statusRun": "Larian ialah {run}.",
+      "statusReset": "Kalkulator ditetapkan semula. Masukkan nilai untuk mengira kenaikan, larian, atau cerun.",
+      "copyTitle": "Kalkulator Kenaikan Atas Larian — CalculatorSlope",
+      "copySlope": "Cerun: {slope} (tepat), perpuluhan {decimal}",
+      "copySlopeUndefined": "Cerun: Tidak tertakrif",
+      "copyRise": "Kenaikan: {rise}",
+      "copyRiseEmpty": "Kenaikan: —",
+      "copyRun": "Larian: {run}",
+      "copyRunEmpty": "Larian: —",
+      "copySuccess": "Disalin ke papan klip.",
+      "copyFailed": "Salinan gagal — pilih keputusan secara manual.",
+      "graphRunLabel": "Larian: {run}",
+      "graphRiseLabel": "Kenaikan: {rise}",
+      "graphEmptyText": "Masukkan nilai untuk melukis segi tiga cerun.",
+      "graphEndpointAriaDraggable": "Hujung segi tiga pada larian {run}, kenaikan {rise}. Gunakan kekunci anak panah untuk mengalihkannya.",
+      "graphEndpointAriaStatic": "Hujung segi tiga pada larian {run}, kenaikan {rise}",
+      "graphEndpointValueText": "larian {run}, kenaikan {rise}",
+      "stepTitleIdentifyRiseRun": "Langkah 1: Kenal pasti kenaikan dan larian",
+      "stepIdentifyRiseRunDetail": "Kenaikan ialah {rise} dan larian ialah {run}.",
+      "stepIdentifyRiseRunResult": "Kenaikan = {rise}, Larian = {run}",
+      "stepTitleSlopeFormula": "Langkah 2: Tulis formula kenaikan atas larian",
+      "slopeFormula": "m = Kenaikan / Larian",
+      "stepSlopeFormulaDetail": "Cerun ialah perubahan menegak dibahagi dengan perubahan mengufuk.",
+      "stepTitleSubstituteSlope": "Langkah 3: Gantikan nilai",
+      "stepSubstituteSlopeFormula": "m = {rise} / {run}",
+      "stepSubstituteSlopeDetail": "Gantikan Kenaikan dengan {rise} dan Larian dengan {run}.",
+      "stepTitleSimplifySlope": "Langkah 4: Permudahkan dan nyatakan keputusan",
+      "stepSimplifySlopeDetail": "{rise} / {run} dipermudahkan menjadi {slope}, jadi cerun ialah {slope}.",
+      "stepSimplifySlopeResult": "Cerun = {slope}",
+      "stepTitleIdentifySlopeRun": "Langkah 1: Kenal pasti cerun dan larian",
+      "stepIdentifySlopeRunDetail": "Cerun ialah {slope} dan larian ialah {run}.",
+      "stepIdentifySlopeRunResult": "Cerun = {slope}, Larian = {run}",
+      "stepTitleRiseFormula": "Langkah 2: Tulis formula kenaikan",
+      "riseFormula": "Kenaikan = m × Larian",
+      "stepRiseFormulaDetail": "Kenaikan atas larian menyatakan m = Kenaikan / Larian, jadi mendarab kedua-dua belah dengan larian memberikan Kenaikan = m × Larian.",
+      "stepTitleSubstituteRise": "Langkah 3: Gantikan dan nyatakan keputusan",
+      "stepSubstituteRiseFormula": "Kenaikan = {slope} × {run}",
+      "stepSubstituteRiseDetail": "{slope} × {run} = {rise}, jadi kenaikan ialah {rise}.",
+      "stepSubstituteRiseResult": "Kenaikan = {rise}",
+      "stepTitleIdentifyRiseSlope": "Langkah 1: Kenal pasti kenaikan dan cerun",
+      "stepIdentifyRiseSlopeDetail": "Kenaikan ialah {rise} dan cerun ialah {slope}.",
+      "stepIdentifyRiseSlopeResult": "Kenaikan = {rise}, Cerun = {slope}",
+      "stepTitleRunFormula": "Langkah 2: Tulis formula larian",
+      "runFormula": "Larian = Kenaikan / m",
+      "stepRunFormulaDetail": "Kenaikan atas larian menyatakan m = Kenaikan / Larian, jadi menyusun semula memberikan Larian = Kenaikan / m.",
+      "stepTitleSubstituteRun": "Langkah 3: Gantikan dan nyatakan keputusan",
+      "stepSubstituteRunFormula": "Larian = {rise} / {slope}",
+      "stepSubstituteRunDetail": "{rise} / {slope} = {run}, jadi larian ialah {run}.",
+      "stepSubstituteRunResult": "Larian = {run}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Gambar rajah Kalkulator Kenaikan Atas Larian: cerun 3/4 — kenaikan 3, larian 4",
+          "caption": "Kalkulator Kenaikan Atas Larian — cerun 3/4 — kenaikan 3, larian 4",
+          "height": 300,
+          "src": "/images/rise-over-run-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "Kenaikan atas larian ialah cerun garis yang dinyatakan sebagai nisbah dua perubahan. **Kenaikan** ialah perubahan menegak — sejauh mana garis naik atau turun — dan **larian** ialah perubahan mengufuk — sejauh mana ia pergi melintang. Cerun ialah kenaikan dibahagi dengan larian.",
+          "type": "p"
+        },
+        {
+          "text": "Nisbah yang sama berfungsi secara terbalik: jika anda tahu cerun dan larian, kenaikan ialah cerun darab larian; jika anda tahu kenaikan dan cerun, larian ialah kenaikan dibahagi cerun. Kalkulator ini menyelesaikan ketiga-tiga arah, dan menolak gabungan yang tiada jawapan sah bukannya menunjukkan nombor yang mengelirukan.",
+          "type": "p"
+        }
+      ],
+      "h2": "Apakah Kenaikan Atas Larian?",
+      "id": "what-is-rise-over-run"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "m = \\frac{\\text{Kenaikan}}{\\text{Larian}}",
+          "type": "formula"
+        },
+        {
+          "text": "Disusun semula untuk mencari kenaikan atau larian:",
+          "type": "p"
+        },
+        {
+          "tex": "\\text{Kenaikan} = m \\times \\text{Larian}",
+          "type": "formula"
+        },
+        {
+          "tex": "\\text{Larian} = \\frac{\\text{Kenaikan}}{m}",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Simbol",
+            "Maksud"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Cerun garis"
+            ],
+            [
+              "<em>Kenaikan</em>",
+              "Perubahan menegak"
+            ],
+            [
+              "<em>Larian</em>",
+              "Perubahan mengufuk (tidak boleh sifar apabila mencari cerun)"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "Larian tidak boleh sifar apabila mencari cerun: garis menegak tiada cerun terhingga. Kenaikan dan larian mesti menggunakan unit yang sama, kerana cerun ialah nisbah dan unitnya saling membatalkan.",
+          "type": "p"
+        }
+      ],
+      "h2": "Formula Kenaikan Atas Larian",
+      "id": "rise-over-run-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Cari Cerun",
+          "type": "h3"
+        },
+        {
+          "text": "Pilih mod Cari Cerun, masukkan kenaikan dan larian, kemudian tekan Kira. Kalkulator membahagikan kenaikan dengan larian dan mempermudahkan pecahan.",
+          "type": "p"
+        },
+        {
+          "text": "Cari Kenaikan",
+          "type": "h3"
+        },
+        {
+          "text": "Pilih mod Cari Kenaikan dan masukkan cerun dan larian. Kalkulator mendarabnya untuk memberikan kenaikan.",
+          "type": "p"
+        },
+        {
+          "text": "Cari Larian",
+          "type": "h3"
+        },
+        {
+          "text": "Pilih mod Cari Larian dan masukkan kenaikan dan cerun. Kalkulator membahagikan kenaikan dengan cerun untuk memberikan larian — tetapi hanya apabila larian yang sah wujud.",
+          "type": "p"
+        }
+      ],
+      "h2": "Cara Menggunakan Kalkulator Kenaikan Atas Larian",
+      "id": "how-to-calculate"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Setiap contoh di bawah menunjukkan pengiraan penuh. Pilih &ldquo;Cuba Contoh Ini&rdquo; untuk memuatkannya ke dalam kalkulator di atas.",
+          "type": "p"
+        },
+        {
+          "type": "example",
+          "title": "Contoh 1 — Cari cerun",
+          "given": "Diberi: kenaikan = 6 dan larian = 8.",
+          "answer": "Jawapan: m = 3/4 = 0.75.",
+          "steps": [
+            "Gantikan ke dalam formula: m = 6 / 8.",
+            "Permudahkan: bahagi pengangka dan penyebut dengan 2."
+          ],
+          "mode": "find-slope",
+          "values": {
+            "rise": "6",
+            "run": "8"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Contoh 2 — Cari kenaikan",
+          "given": "Diberi: cerun m = 2 dan larian = 5.",
+          "answer": "Jawapan: kenaikan = 10.",
+          "steps": [
+            "Gantikan ke dalam formula: kenaikan = 2 × 5.",
+            "Darab: 2 × 5 = 10."
+          ],
+          "mode": "find-rise",
+          "values": {},
+          "attrs": {
+            "slope-rise": "2",
+            "run-rise": "5"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Contoh 3 — Cari larian",
+          "given": "Diberi: kenaikan = 12 dan cerun m = 3.",
+          "answer": "Jawapan: larian = 4.",
+          "steps": [
+            "Gantikan ke dalam formula: larian = 12 / 3.",
+            "Bahagi: 12 / 3 = 4."
+          ],
+          "mode": "find-run",
+          "values": {},
+          "attrs": {
+            "rise-run": "12",
+            "slope-run": "3"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Contoh 4 — Larian sifar tiada cerun",
+          "given": "Diberi: kenaikan = 7 dan larian = 0.",
+          "answer": "Jawapan: cerun tidak tertakrif. Garis itu menegak.",
+          "steps": [
+            "Gantikan ke dalam formula: m = 7 / 0.",
+            "Pembahagian dengan sifar tidak tertakrif."
+          ],
+          "mode": "find-slope",
+          "values": {
+            "rise": "7",
+            "run": "0"
+          }
+        }
+      ],
+      "h2": "Contoh Kalkulator Kenaikan Atas Larian",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Larian sifar.** Larian 0 memberikan tiada cerun terhingga. Garis menegak, dan cerun tidak tertakrif.",
+          "type": "p"
+        },
+        {
+          "text": "**Kenaikan dan larian kedua-duanya sifar.** Apabila kenaikan dan larian kedua-duanya 0, tiada arah yang unik dan tiada cerun untuk dikira.",
+          "type": "p"
+        },
+        {
+          "text": "**Mencari larian dengan cerun sifar.** Dengan cerun 0 dan kenaikan 0, larian tidak dapat ditentukan — mana-mana larian bukan sifar memberikan cerun 0. Dengan cerun 0 dan kenaikan bukan sifar, tiada larian terhingga yang sah.",
+          "type": "p"
+        },
+        {
+          "text": "**Mencari larian dengan kenaikan sifar.** Dengan kenaikan 0 dan cerun bukan sifar, tiada larian terhingga yang sah: larian 0 akan menyebabkan arah tidak tertakrif, dan larian lain akan memberikan cerun 0, bukan cerun yang dimasukkan.",
+          "type": "p"
+        },
+        {
+          "text": "**Nilai negatif.** Kenaikan negatif atau larian negatif memberikan cerun negatif. Segi tiga melukis arah bertanda, jadi garis yang jatuh menunjukkan kaki ke bawah.",
+          "type": "p"
+        }
+      ],
+      "h2": "Kes Khas dan Batasan",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "cari cerun garis daripada dua titik, persamaan, atau kenaikan dan larian, dengan pecahan tepat dan graf.",
+              "href": "/",
+              "name": "Kalkulator Cerun"
+            },
+            {
+              "description": "tukar cerun kepada peratusan, atau peratusan kembali kepada cerun perpuluhan.",
+              "href": "/slope-percentage-calculator/",
+              "name": "Kalkulator Peratusan Cerun"
+            },
+            {
+              "description": "tukar cerun kepada sudut dalam darjah, atau sudut kepada cerun.",
+              "href": "/slope-to-degrees-calculator/",
+              "name": "Kalkulator Cerun ke Darjah"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Kalkulator Berkaitan",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Soalan Lazim",
+    "items": [
+      {
+        "answer": "Kenaikan atas larian ialah cerun garis yang ditulis sebagai nisbah: perubahan menegak (kenaikan) dibahagi dengan perubahan mengufuk (larian). Kenaikan 6 dan larian 8 memberikan cerun 6 / 8 = 3/4.",
+        "question": "Apakah kenaikan atas larian?"
+      },
+      {
+        "answer": "Bahagikan kenaikan dengan larian: m = kenaikan / larian. Contohnya, kenaikan 6 dan larian 8 memberikan m = 6 / 8 = 3/4 = 0.75.",
+        "question": "Bagaimanakah anda mencari cerun daripada kenaikan dan larian?"
+      },
+      {
+        "answer": "Darabkan cerun dengan larian: kenaikan = m × larian. Contohnya, cerun 2 dan larian 5 memberikan kenaikan 2 × 5 = 10.",
+        "question": "Bagaimanakah anda mencari kenaikan apabila anda tahu cerun dan larian?"
+      },
+      {
+        "answer": "Bahagikan kenaikan dengan cerun: larian = kenaikan / m. Contohnya, kenaikan 12 dan cerun 3 memberikan larian 12 / 3 = 4.",
+        "question": "Bagaimanakah anda mencari larian apabila anda tahu kenaikan dan cerun?"
+      },
+      {
+        "answer": "Tiada cerun terhingga. Larian sifar bermakna garis menegak, dan pembahagian dengan sifar tidak tertakrif, jadi cerun tidak tertakrif.",
+        "question": "Apakah yang berlaku apabila larian adalah sifar?"
+      },
+      {
+        "answer": "Hanya kadangkala. Dengan cerun 0 dan kenaikan 0, larian tidak dapat ditentukan — mana-mana larian bukan sifar memberikan cerun 0. Dengan cerun 0 dan kenaikan bukan sifar, tiada larian terhingga yang sah langsung.",
+        "question": "Bolehkah larian dicari apabila cerun ialah sifar?"
+      },
+      {
+        "answer": "Kenaikan negatif bermakna garis turun apabila x bertambah; larian negatif bermakna perubahan mengufuk diukur dalam arah bertentangan. Mana-mana satu menjadikan cerun negatif, dan segi tiga di halaman ini melukis arah bertanda.",
+        "question": "Apakah maksud kenaikan atau larian negatif?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Cara Menggunakan Kalkulator Kenaikan Atas Larian",
+    "steps": [
+      {
+        "name": "Cari Cerun",
+        "text": "Pilih mod Cari Cerun, masukkan kenaikan dan larian, kemudian tekan Kira. Kalkulator membahagikan kenaikan dengan larian dan mempermudahkan pecahan."
+      },
+      {
+        "name": "Cari Kenaikan",
+        "text": "Pilih mod Cari Kenaikan dan masukkan cerun dan larian. Kalkulator mendarabnya untuk memberikan kenaikan."
+      },
+      {
+        "name": "Cari Larian",
+        "text": "Pilih mod Cari Larian dan masukkan kenaikan dan cerun. Kalkulator membahagikan kenaikan dengan cerun untuk memberikan larian — tetapi hanya apabila larian yang sah wujud."
+      }
+    ]
+  },
+  "tryIt": "Cuba Contoh Ini",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Laman Utama"
+    },
+    {
+      "label": "Kalkulator Kenaikan per Larian"
+    }
+  ],
+  "authorNote": "<strong>Pengarang: James Smith</strong><br />\nKandungan matematik di halaman ini mengikut CalculatorSlope\n<a href=\"/editorial-policy/\">piawaian editorial</a>: formula\ndisahkan, contoh dikerjakan daripada kalkulator itu sendiri, dan\nkes-kes khas dinyatakan dengan jelas."
+}

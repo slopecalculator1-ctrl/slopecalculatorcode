@@ -1,0 +1,366 @@
+{
+  "slug": "golf-slope-calculator",
+  "title": "Calculadora de pendiente de golf – Diferencial de hándicap 2027",
+  "description": "Calcula tu diferencial de hándicap de golf y tu hándicap de campo a partir de la clasificación de pendiente USGA en 2027. Introduce tu puntuación, la clasificación del campo y la clasificación de pendiente 55–155.",
+  "h1": "Calculadora de pendiente de golf",
+  "lead": "La **Calculadora de pendientes de golf** calcula el diferencial de handicap de golf y el handicap del campo a partir de la clasificación de pendientes USGA.",
+  "introBlocks": [
+    {
+      "type": "lead",
+      "text": "Primero, una distinción importante: la **grado de pendiente** del golf es un **concepto diferente** de la pendiente geométrica de una línea. Un grado de pendiente (55 – 155) es un grado de dificultad para un campo de golf: cuánto más difícil es jugar para un golfista bogey que para un golfista scratch. No es una subida sobre el rendimiento y no se mide en grados ni en porcentaje."
+    }
+  ],
+  "calculator": {
+    "ui": {
+      "graphGaugeTitle": "Escala de grado de pendiente",
+      "graphGaugeDescription": "Escala horizontal desde grado de pendiente 55 (muy fácil) a 155 (muy difícil). El grado estándar 113 está marcada. Arrastra el marcador o use las teclas de flecha para cambiar la clasificación de pendiente.",
+      "graphGaugeAriaLabel": "Escala de grado de pendiente de 55 a 155",
+      "graphGaugeStandardLabel": "113 — estándar",
+      "graphGaugeBandEasier": "Más fácil",
+      "graphGaugeBandAverage": "Promedio",
+      "graphGaugeBandHarder": "Más difícil",
+      "graphGaugeEmptyText": "Introduce una clasificación de pendiente de 55 a 155.",
+      "graphGaugeVeryEasy": "muy facil",
+      "graphGaugeBelowAverage": "Por debajo del promedio",
+      "graphGaugeAverage": "Promedio",
+      "graphGaugeAboveAverage": "Por encima del promedio",
+      "graphGaugeVeryDifficult": "muy dificil",
+      "calculatorHeading": "Calculadora de pendientes de golf",
+      "modeLabel": "Modo de calculadora",
+      "modeDifferential": "Diferencial de handicap",
+      "modeCourseHandicap": "Hándicap del curso",
+      "hintDifferential": "Introduce su puntaje bruto ajustado para la ronda, el grado del recorrido y el grado de la pendiente del recorrido (55–155).",
+      "scoreLabel": "Puntuación bruta ajustada",
+      "ratingLabel": "Valoración del campo",
+      "slopeLabel": "Clasificación de pendiente (55–155)",
+      "inputHint": "Introduce un número o decimal. La clasificación de pendiente debe estar entre 55 y 155.",
+      "hintCourseHandicap": "Introduce su índice de handicap y el grado de pendiente, grado del campo y par del campo para encontrar el handicap de su campo.",
+      "handicapIndexLabel": "Índice de hándicap",
+      "parLabel": "Par",
+      "calculateButton": "Calcular",
+      "resetButton": "Restablecer",
+      "tryExampleButton": "Probar un ejemplo",
+      "resultsHeading": "Resultado",
+      "resultEmptyInitial": "Introduce su puntaje, grado del curso y grado de la pendiente.",
+      "resultLabel": "Diferencial de handicap",
+      "copyButton": "Copiar resultado",
+      "detailsSummary": "Resultados detallados",
+      "stepsHeading": "Solución paso a paso",
+      "stepsEmpty": "Los pasos de cálculo aparecerán aquí después de realizar el cálculo."
+    },
+    "templates": {
+      "enterASlopeRatingFrom": "Introduce una clasificación de pendiente de 55 a 155.",
+      "enterAnAdjustedGrossScore": "Introduce una puntuación bruta ajustada mayor que cero.",
+      "step1SubtractTheCourse": "Paso 1: Reste el grado del curso de la puntuación",
+      "scoreCourseRating": "Puntuación Grado del curso −",
+      "theCourseRatingIsThe": "El grado del campo es la puntuación que se espera que obtén un golfista scratch en el campo. La diferencia muestra qué tan por encima o por debajo de ese estándar estuvo la ronda.",
+      "scoreCourseRating2": "Puntuación − Grado del curso = {p0}",
+      "step2MultiplyBy113": "Paso 2: Multiplicar por 113",
+      "scoreCourseRating113": "(Puntuación − Grado del curso) × 113",
+      "113IsTheSlopeRating": "113 es el grado de pendiente de un recorrido de dificultad estándar. Multiplicar por 113 normaliza la diferencia para que se puedan comparar rondas en campos de diferente dificultad.",
+      "step3DivideByThe": "Paso 3: Dividir por la clasificación de pendiente",
+      "differentialScoreCourseRating113": "Diferencial = (Puntuación − Grado del recorrido) × 113 / Grado de pendiente",
+      "dividingByTheCourseS": "Al dividir por el grado de pendiente del campo de {p0}, se ajusta la intensidad del juego del campo para un golfista bogey que para un golfista scratch.",
+      "differential": "Diferencial = {p0}",
+      "step4RoundToOne": "Paso 4: Redondear a un decimal",
+      "handicapDifferentialsAreRoundedTo": "Los diferenciales de hándicap se redondean a la décima más cercana, como hace el USGA cuando los registra.",
+      "handicapDifferential": "Diferencial de handicap = {p0}",
+      "unroundedValueFromAScore": "Valor no redondeado: {p0}: a partir de una puntuación de {p1}, un grado de campo de {p2} y un grado de pendiente de {p3}.",
+      "adjustedGrossScore": "Puntuación bruta ajustada",
+      "courseRating": "Valoración del campo",
+      "slopeRating": "Clasificación de pendiente",
+      "handicapDifferential2": "Diferencial de handicap",
+      "unroundedDifferential": "Diferencial no redondeado",
+      "step1ScaleTheHandicap": "Paso 1: Escalar el índice de handicap según el grado de pendiente",
+      "handicapIndexSlopeRating113": "Índice de handicap × (clasificación de pendiente / 113)",
+      "113IsTheSlopeRating2": "113 es el grado de pendiente de un recorrido de dificultad estándar. Un grado de pendiente superior a 113 aumenta el handicap del campo; debajo de 113 lo baja.",
+      "step2AddTheDifference": "Paso 2: agregue la diferencia entre el grado del campo y el par",
+      "courseHandicapHandicapIndexSlope": "Handicap del campo = Índice de handicap × (Valoración de pendiente / 113) + (Valoración del campo − Par)",
+      "theCourseRatingMinusPar": "El grado del campo menos el par se ajusta a los campos que juegan más o mejor que el par para un golfista scratch.",
+      "courseHandicap": "Hándicap del recorrido = {p0}",
+      "step3RoundToThe": "Paso 3: Redondear al número entero más cercano",
+      "courseHandicapsAreWholeNumbers": "Los handicaps del campo son números enteros, por lo que el resultado se redondea al entero más cercano.",
+      "unroundedValueFromAHandicap": "Valor no redondeado: {p0}: a partir de un índice de handicap de {p1}, un grado de pendiente de {p2}, un grado de campo de {p3} y un par de {p4}.",
+      "handicapIndex": "Índice de hándicap",
+      "par": "Par",
+      "courseRatingPar": "Grado del curso − Par",
+      "courseHandicapUnrounded": "Hándicap del campo (no redondeado)",
+      "courseHandicap2": "Hándicap del campo",
+      "checkTheInputsAboveThe": "Revisa los valores de arriba: el resultado aún no se puede calcular.",
+      "noGaugeIsShownYet": "Aún no se muestra ningún indicador. Introduce una clasificación de pendiente válida de 55 a 155.",
+      "lowerIsBetterADifferential": "Cuanto más bajo, mejor: un diferencial cercano a 0 significa que la ronda estuvo cerca del puntaje que se espera que obtén un golfista scratch.",
+      "yourCourseHandicapIsThe": "Su handicap del campo es el número de golpes que recibe en este campo.",
+      "slopeRatingScaleFrom55": "Escala de grado de pendiente de 55 a 155. El marcador está en {p0} ({p1}). La clasificación estándar 113 está marcada con una línea discontinua. Arrastra el marcador o use las teclas de flecha para cambiar la clasificación de pendiente.",
+      "handicapDifferentialIs": "El diferencial de handicap es {p0}.",
+      "courseHandicapIs": "El handicap del campo es {p0}.",
+      "enterYourScoreCourseRating": "Introduce su puntaje, grado del curso y grado de la pendiente.",
+      "calculatorResetEnterValuesTo": "Reinicio de la calculadora. Introduce los valores para calcular.",
+      "golfSlopeCalculatorCalculatorSlope": "Calculadora de pendientes de golf — CalculatorSlope",
+      "handicapDifferential3": "Diferencial de handicap: {p0}",
+      "courseHandicap3": "Hándicap del campo: {p0}",
+      "copiedToClipboard": "Copiado al portapapeles.",
+      "copyFailedSelectTheResults": "No se pudo copiar; selecciona los resultados manualmente.",
+      "graphGaugeMarkerAria": "Clasificación de pendiente {value}, {label}. Utiliza las teclas de flecha para cambiarlo.",
+      "graphGaugeMarkerValueText": "{value}, {label}"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-golf-slope",
+      "h2": "¿Qué es la clasificación de una pista de golf?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/golf-slope-calculator-diagram.svg",
+          "alt": "Diagrama de la calculadora de pendientes de golf: diferencial de hándicap 11.3 — (85 − 72) × 113 / 130",
+          "caption": "Calculadora de pendiente de golf — diferencial de handicap 11.3 — (85 − 72) × 113 / 130",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "El grado de una pendiente de golf mide la dificultad relativa de un campo para un golfista bogey (un jugador con un hándicap alrededor de 20) en comparación con un golfista scratch (un jugador con un hándicap de 0). El USGA califica todos los cursos desde 55 (el mínimo) hasta 155, con 113 como estándar para un curso de dificultad media. Un grado de pendiente más alta significa que el campo castiga más a los jugadores con mayor hándicap: los obstáculos, la longitud y los peligros le cuestan más golpes a un golfista bogey que a un golfista scratch."
+        },
+        {
+          "type": "p",
+          "text": "La clasificación de la pendiente se utiliza en dos fórmulas del World Handicap System. El diferencial de hándicap ajusta la puntuación de una sola ronda según la dificultad del campo en el que se disparó, de modo que se pueden comparar rondas en diferentes campos. El hándicap del campo convierte su índice de hándicap en el número de golpes que recibe en un campo específico."
+        }
+      ]
+    },
+    {
+      "id": "golf-slope-formula",
+      "h2": "Fórmulas de clasificación de pendientes USGA",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "El diferencial de hándicap para una ronda es:"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Diferencial} = \\frac{(\\text{Puntuación bruta ajustada} - \\text{Valoración del campo}) \\times 113}{\\text{Clasificación de pendiente}}"
+        },
+        {
+          "type": "p",
+          "text": "El hándicap de un curso es:"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Hándicap del campo} = \\text{Índice de hándicap} \\times \\frac{\\text{Clasificación de pendiente}}{113} + (\\text{Valoración del campo} - \\text{Par})"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Símbolo",
+            "Significado"
+          ],
+          "rows": [
+            [
+              "<em>Apuntuación bruta ajustada</em>",
+              "Su puntuación para la ronda, después del ajuste equitativo del control de golpe para hoyos muy altos"
+            ],
+            [
+              "<em>Grado del curso</em>",
+              "La puntuación que se espera que obtén un golfista scratch en el campo (generalmente alrededor de 68 – 74)"
+            ],
+            [
+              "<em>Clasificación de pendiente</em>",
+              "Dificultad del campo para un golfista bogey versus un golfista scratch, de 55 a 155 (113 estándar)"
+            ],
+            [
+              "<em>Híndice de handicap</em>",
+              "Su número de hándicap portátil, basado en sus mejores diferenciales"
+            ],
+            [
+              "<em>Par</em>",
+              "El par del curso (generalmente 70 – 72)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Los diferenciales se redondean a un decimal y los handicaps del campo se redondean al número entero más cercano."
+        }
+      ]
+    },
+    {
+      "id": "slope-rating-table",
+      "h2": "Clasificación de pendiente USGA explicada",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Clasificación de pendiente",
+            "Dificultad",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "55 (mínimo)",
+              "muy facil",
+              "Curso ejecutivo plano, riesgos mínimos."
+            ],
+            [
+              "90–100",
+              "Por debajo del promedio",
+              "Curso municipal perdonador"
+            ],
+            [
+              "113",
+              "Promedio",
+              "Estándar USGA (curso neutral)"
+            ],
+            [
+              "120–135",
+              "Por encima del promedio",
+              "Curso de club desafiante"
+            ],
+            [
+              "140–155",
+              "muy dificil",
+              "Curso de campeonato/torneo"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "h2": "Cómo utilizar la calculadora de pendientes de golf",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Diferencial de handicap"
+        },
+        {
+          "type": "p",
+          "text": "Introduce su puntaje bruto ajustado para la ronda, el grado del recorrido y el grado de la pendiente. La calculadora devuelve su diferencial de hándicap para esa ronda, redondeado a un decimal. Su índice de handicap se basa en el mejor 8 de sus diferenciales 20 más recientes."
+        },
+        {
+          "type": "h3",
+          "text": "Hándicap del campo"
+        },
+        {
+          "type": "p",
+          "text": "Introduce su índice de handicap y el grado de pendiente, grado del campo y par del campo. La calculadora devuelve el hándicap de tu campo: el número de golpes que recibes en ese campo, redondeado al número entero más cercano."
+        },
+        {
+          "type": "h3",
+          "text": "Escala de grado de pendiente"
+        },
+        {
+          "type": "p",
+          "text": "El indicador muestra dónde se ubica el grado de pendiente del campo en la escala 55-155, con el estándar 113 marcado. Arrastra el marcador o use las teclas de flecha cuando esté enfocado para cambiar el grado de la pendiente y ver cómo se actualiza el resultado."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Ejemplos de calculadora de pendientes de golf",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cada ejemplo a continuación muestra el cálculo completo. Selecciona &ldquo;Try This Ejemplo&rdquo; para cargarlo en la calculadora de arriba."
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"example-list\">\n<article class=\"example-card\">\n<h3>Ejemplo 1: diferencial de hándicap</h3>\n<p class=\"example-given\">\nDado: puntaje bruto ajustado 85, grado del curso 72.0,\nclasificación de pendiente 130.\n</p>\n<ol>\n<li>\nReste el grado del curso: 85 − 72.0 = 13.\n</li>\n<li>\nMultiplicar por 113: 13 × 113 = 1469.\n</li>\n<li>\nDivide por la clasificación de pendiente: 1469 / 130 = 11.3.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nRespuesta: diferencial de handicap 11.3. La ronda jugada\nsobre trazos 11 por encima del estándar scratch, ajustado\npor la dificultad del curso.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-golf\ndata-mode=\"differential\"\ndata-score=\"85\"\ndata-rating=\"72.0\"\ndata-slope=\"130\"\n>\nPruebe este ejemplo\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Ejemplo 2: Hándicap del recorrido</h3>\n<p class=\"example-given\">\nDado: índice de handicap 18.2, grado de pendiente 130, recorrido\ngrado 72.0, par 72.\n</p>\n<ol>\n<li>\nEscalar el índice: 18.2 × (130 / 113) ≈ 20.94.\n</li>\n<li>\nSumar grado del campo menos par: 72.0 − 72 = 0.\n</li>\n<li>\nRedondea al número entero más cercano: 21.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nRespuesta: handicap del curso 21. En este campo, un jugador\ncon un índice 18.2 recibe trazos 21.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-golf\ndata-mode=\"course-handicap\"\ndata-hi=\"18.2\"\ndata-slope=\"130\"\ndata-rating=\"72.0\"\ndata-par=\"72\"\n>\nPruebe este ejemplo\n</button>\n</article>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Casos especiales y limitaciones",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Rango de clasificación de pendiente.** Las clasificaciones de pendiente van desde 55 a 155. Un valor fuera de ese rango no es un grado de pendiente USGA válida y la calculadora no lo aceptará."
+        },
+        {
+          "type": "p",
+          "text": "**Puntuaciones por debajo de el grado del curso.** Una puntuación por debajo de el grado del curso da un diferencial negativo. Esa es una buena ronda: el jugador superó el estándar de scratch."
+        },
+        {
+          "type": "p",
+          "text": "**Puntuación bruta ajustada.** La puntuación ingresada debe ser la puntuación bruta ajustada, con el ajuste de control de recorrido equitativo aplicado a hoyos muy altos. Una puntuación no ajustada da un diferencial demasiado alto."
+        },
+        {
+          "type": "p",
+          "text": "**El índice de hándicap no se calcula aquí.** Su índice de hándicap se basa en el mejor 8 de sus diferenciales 20 más recientes, con ajustes adicionales según el Sistema Mundial de Hándicap. Esta calculadora calcula diferenciales simples y handicaps de campo únicamente."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Calculadoras relacionadas",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Calculadora de pendientes",
+              "href": "/",
+              "description": "La pendiente geométrica de una línea: un concepto diferente al de grado de pendiente de golf."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Preguntas frecuentes",
+    "items": [
+      {
+        "question": "¿Qué significa el grado de pendiente en el golf?",
+        "answer": "El grado de pendiente (55 – 155) mide qué tan difícil es un campo para un golfista bogey en comparación con un golfista scratch. Una pendiente más alta significa que el campo castiga desproporcionadamente a los jugadores con mayor hándicap. El estándar es 113. Se utiliza para convertir su índice de handicap en un handicap de campo para un curso específico. Es un grado de dificultad, no la pendiente geométrica del terreno."
+      },
+      {
+        "question": "¿Cuál es la diferencia entre grado de recorrido y grado de pendiente?",
+        "answer": "El grado del campo es la puntuación que se espera que obtén un golfista scratch (generalmente alrededor de 68 – 74). El grado de pendiente (55 – 155) mide la dificultad relativa para los golfistas bogey versus los golfistas scratch. Un campo con un grado 72.5 y una pendiente 135 es más difícil para los jugadores con handicap alto que uno con un grado 72.5 y una pendiente 110, aunque un golfista scratch obtendría una puntuación similar en ambos."
+      },
+      {
+        "question": "¿Qué es un diferencial de discapacidad?",
+        "answer": "Un diferencial de hándicap mide qué tan bien jugaste en una sola ronda, ajustado a la dificultad del campo. Es (puntuación bruta ajustada grado del curso −) × 113 / grado de pendiente. Su índice de handicap se basa en el mejor 8 de sus diferenciales 20 más recientes. Los diferenciales más bajos son mejores."
+      },
+      {
+        "question": "¿Qué es una buena grado de pendiente?",
+        "answer": "No existe un grado de pendiente buena o mala: describe el campo, no al jugador. Un grado cercana a 113 es promedio. Por debajo, 100 es indulgente, 120 – 135 es desafiante y 140 – 155 es muy difícil. El hándicap del campo aumenta en los campos con pendiente más alta porque se espera que el campo sea más difícil para usted."
+      },
+      {
+        "question": "¿Por qué 113 es la clasificación de pendiente estándar?",
+        "answer": "113 es el grado de pendiente que el USGA asigna a un recorrido de dificultad estándar y es el punto de referencia en las fórmulas de hándicap. Un campo clasificado como 113 juega exactamente como sugiere su clasificación para golfistas tanto scratch como bogey, por lo que el 113 cancela la fórmula diferencial para dicho campo."
+      },
+      {
+        "question": "¿En qué se diferencia un handicap de campo de un índice de handicap?",
+        "answer": "Su Índice de Handicap es un número portátil que viaja con usted de un curso a otro. Su hándicap de campo es la cantidad de golpes que recibe en un campo específico, calculado a partir de su índice y el grado de pendiente, grado del campo y par de ese campo. El mismo índice da un hándicap de campo diferente en diferentes campos."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Cómo utilizar la calculadora de pendientes de golf",
+    "steps": [
+      {
+        "name": "Diferencial de handicap",
+        "text": "Introduce su puntaje bruto ajustado para la ronda, el grado del recorrido y el grado de la pendiente. La calculadora devuelve su diferencial de hándicap para esa ronda, redondeado a un decimal. Su índice de handicap se basa en el mejor 8 de sus diferenciales 20 más recientes."
+      },
+      {
+        "name": "Hándicap del campo",
+        "text": "Introduce su índice de handicap y el grado de pendiente, grado del campo y par del campo. La calculadora devuelve el hándicap de tu campo: el número de golpes que recibes en ese campo, redondeado al número entero más cercano."
+      },
+      {
+        "name": "Escala de grado de pendiente",
+        "text": "El indicador muestra dónde se ubica el grado de pendiente del campo en la escala 55-155, con el estándar 113 marcado. Arrastra el marcador o use las teclas de flecha cuando esté enfocado para cambiar el grado de la pendiente y ver cómo se actualiza el resultado."
+      }
+    ]
+  },
+  "tryIt": "Prueba este ejemplo",
+  "breadcrumbs": [
+    {
+      "label": "Inicio",
+      "href": "/"
+    },
+    {
+      "label": "Calculadora de pendiente de golf"
+    }
+  ],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nEl contenido matemático de esta página sigue el CalculatorSlope\n<a href=\"/editorial-policy/\">estándares editoriales</a>: las fórmulas son\nverificado, los ejemplos se trabajan desde la propia calculadora, y\nLos casos especiales se indican claramente."
+}

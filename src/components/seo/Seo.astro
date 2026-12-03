@@ -1,0 +1,105 @@
+---
+/**
+ * Seo.astro — page metadata, canonical, Open Graph and JSON-LD.
+ * All values are authored in page frontmatter; nothing is fabricated.
+ *
+ * i18n: on translated pages the caller passes `ogLocale`, `alternates`
+ * (hreflang links, including the x-default entry) and
+ * `ogLocaleAlternates`. `locale` (BCP 47 htmlLang) is accepted for the
+ * layout contract — <html lang> itself is rendered by BaseLayout.
+ * Trust pages pass none of these and keep the previous behaviour
+ * exactly (no hreflang, no og:locale).
+ */
+import { SITE } from '../../config/site';
+
+export interface AlternateLink {
+	hreflang: string;
+	href: string;
+}
+
+export interface Props {
+	title: string;
+	description: string;
+	canonicalPath?: string;
+	ogImage?: string;
+	jsonLd?: Record<string, unknown>[];
+	noindex?: boolean;
+	/** BCP 47 tag, e.g. "en-US". Only rendered when passed. */
+	locale?: string;
+	/** Alt text for the og:image. Defaults to the English site tagline;
+	 *  translated pages pass their own locale's text (via PageRenderer,
+	 *  derived from the translated H1) so no locale ships English alt. */
+	ogImageAlt?: string;
+	/** Open Graph locale, e.g. "en_US". Only rendered when passed. */
+	ogLocale?: string;
+	/** hreflang alternates (absolute URLs), x-default included.
+	 *  Only rendered when passed (translated pages only). */
+	alternates?: AlternateLink[];
+	/** og:locale:alternate values for the other locales. */
+	ogLocaleAlternates?: string[];
+}
+
+const {
+	title,
+	description,
+	canonicalPath = '/',
+	ogImage,
+	ogImageAlt = `${SITE.name} — Slope Calculator`,
+	jsonLd = [],
+	noindex = false,
+	locale,
+	ogLocale,
+	alternates,
+	ogLocaleAlternates = [],
+} = Astro.props;
+
+const canonical = new URL(canonicalPath, SITE.origin).toString();
+const ogImageUrl = ogImage ? new URL(ogImage, SITE.origin).toString() : undefined;
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{
+	noindex ? (
+		<meta name="robots" content="noindex, nofollow" />
+	) : (
+		<meta name="robots" content="index, follow" />
+	)
+}
+{
+	alternates?.map((alt) => (
+		<link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
+	))
+}
+<meta property="og:type" content="website" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:site_name" content={SITE.name} />
+{ogLocale && <meta property="og:locale" content={ogLocale} />}
+{
+	ogLocaleAlternates.map((alt) => (
+		<meta property="og:locale:alternate" content={alt} />
+	))
+}
+{
+	ogImageUrl && (
+		<>
+			<meta property="og:image" content={ogImageUrl} />
+			<meta property="og:image:alt" content={ogImageAlt} />
+			<meta property="og:image:type" content="image/png" />
+			<meta property="og:image:width" content="1200" />
+			<meta property="og:image:height" content="630" />
+		</>
+	)
+}
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+{ogImageUrl && <meta name="twitter:image" content={ogImageUrl} />}
+{
+	jsonLd.map((item) => (
+		<script type="application/ld+json" set:html={JSON.stringify(item)} />
+	))
+}

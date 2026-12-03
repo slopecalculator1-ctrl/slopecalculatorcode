@@ -1,0 +1,410 @@
+{
+  "slug": "slope-to-degrees-calculator",
+  "title": "Slope to Degrees Calculator – Convert Angle & Slope 2027",
+  "description": "Convert a slope to degrees, degrees to slope, or a slope percentage to degrees in 2027. Signed angle and inclination are shown separately, with steps.",
+  "h1": "Slope to Degrees Calculator",
+  "lead": "The **Slope to Degrees Calculator** converts a slope to degrees, degrees to slope, or a slope percentage to degrees — with the signed angle and the inclination shown separately.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Slope to degrees calculator",
+      "modeLabel": "Calculator mode",
+      "modeSlopeToDegrees": "Slope to Degrees",
+      "modeDegreesToSlope": "Degrees to Slope",
+      "modePercentToDegrees": "Percent to Degrees",
+      "slopeLabel": "Slope",
+      "inputHint": "Enter a number, decimal, or fraction.",
+      "angleLabel": "Angle (degrees)",
+      "angleHint": "Enter an angle in degrees. At 90° (and 90° + k · 180°) the tangent is undefined and the line is vertical.",
+      "sliderLabel": "Adjust the angle",
+      "percentLabel": "Slope percentage",
+      "percentHint": "Enter the slope percentage as a number, for example 100 for 100%.",
+      "calculateButton": "Convert to Degrees",
+      "resetButton": "Reset",
+      "tryExampleButton": "Try an Example",
+      "resultsHeading": "Result",
+      "resultEmptyInitial": "Enter a slope to convert it to degrees.",
+      "resultLabel": "Signed angle",
+      "copyButton": "Copy Result",
+      "graphSummary": "Graph",
+      "detailsSummary": "Detailed results",
+      "detailSlopeExact": "Slope (exact fraction)",
+      "detailSlopeDecimal": "Slope (decimal)",
+      "detailSigned": "Signed angle",
+      "detailInclination": "Inclination",
+      "detailPercent": "Slope percentage",
+      "stepsHeading": "Step-by-step solution",
+      "stepsEmpty": "Calculation steps will appear here after you convert the slope.",
+      "graphAriaLabel": "Interactive slope angle graph",
+      "graphTitle": "Slope angle graph",
+      "graphDescription": "Interactive graph showing the slope line and its angle to the horizontal. Drag the endpoint to change the angle, or use the arrow keys when it is focused.",
+      "graphVerticalTheta": "θ = 90°",
+      "graphUndefinedSlope": "Undefined slope",
+      "graphOriginLabel": "O (0, 0)"
+    },
+    "templates": {
+      "errorSingular": "The tangent is undefined at 90° (and at 90° + k · 180°), so this angle has no finite slope — the line is vertical.",
+      "errorTangentUndefined": "The tangent is undefined at this angle, so the line is vertical and has no finite slope.",
+      "errorEmpty": "Check the inputs above — the angle cannot be calculated yet.",
+      "graphDescEmpty": "No angle is shown yet. Enter valid values to draw the slope line and its angle.",
+      "graphDescVertical": "Graph of a vertical line. The inclination is 90° and the slope is undefined.",
+      "graphDescLine": "Graph of a line with slope {slope}. The signed angle is {signed} and the inclination is {inclination}.",
+      "primaryVertical": "Undefined slope",
+      "primarySubVertical": "Inclination: 90° — the line is vertical.",
+      "primaryNoteVertical": "A vertical line has no finite slope, so there is no slope angle to convert from.",
+      "primarySub": "Inclination: {inclination} · Slope: {slope}",
+      "primaryNoteNegative": "Negative slope — the signed angle is negative and the inclination is the signed angle plus 180°.",
+      "primaryNoteZero": "Horizontal line — the slope is 0 and the angle is 0°.",
+      "primaryNotePositive": "Positive slope — the line rises from left to right.",
+      "detailSlopeUndefined": "Undefined",
+      "statusVertical": "The line is vertical: inclination 90°, slope undefined.",
+      "statusResult": "Signed angle is {signed}, inclination {inclination}.",
+      "statusReset": "Calculator reset. Enter values to convert between slope and degrees.",
+      "copyTitle": "Slope to Degrees Calculator — CalculatorSlope",
+      "copySlope": "Slope: {slope} (exact), decimal {decimal}",
+      "copySlopeUndefined": "Slope: Undefined (vertical line)",
+      "copySigned": "Signed angle: {angle}",
+      "copySignedEmpty": "Signed angle: —",
+      "copyInclination": "Inclination: {angle}",
+      "copyInclinationEmpty": "Inclination: —",
+      "copySuccess": "Copied to clipboard.",
+      "copyFailed": "Copy failed — select the results manually.",
+      "graphThetaLabel": "θ = {angle}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphEndpointAriaDraggable": "Line endpoint at signed angle {angle}. Use arrow keys to change the angle.",
+      "graphEndpointAriaStatic": "Line endpoint at signed angle {angle}",
+      "stepTitleIdentifySlope": "Step 1: Identify the slope",
+      "stepIdentifySlopePercentDetail": "The slope percentage is {percent}%, so first convert it to a decimal slope: {slope}.",
+      "stepIdentifySlopeDetail": "The slope is {slope}.",
+      "stepIdentifySlopeResult": "Slope = {slope}",
+      "stepTitleAngleFormula": "Step 2: Write the angle formula",
+      "angleFormula": "θ = arctan(m) × 180 / π",
+      "stepAngleFormulaDetail": "The signed angle θ is the inverse tangent of the slope, converted from radians to degrees.",
+      "stepTitleSubstituteSigned": "Step 3: Substitute and calculate the signed angle",
+      "stepSubstituteSignedFormula": "θ = arctan({slope}) × 180 / π",
+      "stepSubstituteSignedDetail": "For {source}, arctan({slope}) gives a signed angle of {angle}. The signed angle is negative when the slope is negative.",
+      "stepSubstituteSignedResult": "Signed angle = {angle}",
+      "stepTitleInclination": "Step 4: Find the inclination",
+      "stepInclinationNegativeDetail": "The inclination is measured from the positive x-axis in [0°, 180°), so add 180° to the negative signed angle: {signed} + 180° = {inclination}.",
+      "stepInclinationPositiveDetail": "The signed angle is already in [0°, 90°], so the inclination is the same: {inclination}.",
+      "stepInclinationResult": "Inclination = {inclination}",
+      "sourcePercent": "a slope percentage of {percent}% (slope {slope})",
+      "sourceSlope": "a slope of {slope}",
+      "stepTitleIdentifyAngle": "Step 1: Identify the angle",
+      "stepIdentifyAngleDetail": "The angle is {angle}. The tangent is defined here because the angle is not 90° + k · 180°.",
+      "stepIdentifyAngleResult": "Angle = {angle}",
+      "stepTitleSlopeFormula": "Step 2: Write the slope formula",
+      "slopeFormula": "m = tan(θ × π / 180)",
+      "stepSlopeFormulaDetail": "The slope is the tangent of the angle, with the angle first converted from degrees to radians.",
+      "stepTitleSubstituteSlope": "Step 3: Substitute and state the result",
+      "stepSubstituteSlopeFormula": "m = tan({angle})",
+      "stepSubstituteSlopeDetail": "tan({angle}) = {slope} (approximately {decimal}), so the slope is {slope}.",
+      "stepSubstituteSlopeResult": "Slope = {slope}",
+      "stepTitleCheckConventions": "Step 4: Check the two angle conventions",
+      "stepCheckDetail": "The same line has a signed angle of {signed} and an inclination of {inclination}.",
+      "stepCheckResult": "Signed angle = {signed}, Inclination = {inclination}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Slope to Degrees Calculator diagram: slope 1 is 45° — signed angle and inclination",
+          "caption": "Slope to Degrees Calculator — slope 1 is 45° — signed angle and inclination",
+          "height": 300,
+          "src": "/images/slope-to-degrees-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "A slope to degrees conversion turns the slope of a line — a ratio of vertical to horizontal change — into the angle the line makes with the horizontal. The conversion uses the arctangent for slope to degrees, and the tangent for degrees to slope.",
+          "type": "p"
+        },
+        {
+          "text": "This page shows two angles for every line, and keeps them separate. The **signed angle** is arctan(m) and ranges from −90° to 90°; it is negative when the line falls from left to right. The **inclination** is the same line measured from the positive x-axis in [0°, 180°); for a falling line it is the signed angle plus 180°. A slope of −1 therefore has a signed angle of −45° and an inclination of 135° — two descriptions of the same line, not two different answers.",
+          "type": "p"
+        }
+      ],
+      "h2": "What Is a Slope to Degrees Conversion?",
+      "id": "what-is-slope-to-degrees"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "\\theta = \\arctan(m) \\times \\frac{180}{\\pi}",
+          "type": "formula"
+        },
+        {
+          "text": "To go from an angle back to a slope:",
+          "type": "p"
+        },
+        {
+          "tex": "m = \\tan\\left(\\theta \\times \\frac{\\pi}{180}\\right)",
+          "type": "formula"
+        },
+        {
+          "text": "From a slope percentage <em>p</em>, convert to a decimal slope first:",
+          "type": "p"
+        },
+        {
+          "tex": "\\theta = \\arctan\\left(\\frac{p}{100}\\right) \\times \\frac{180}{\\pi}",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Symbol",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "<em>θ</em>",
+              "Angle in degrees (signed angle, unless stated otherwise)"
+            ],
+            [
+              "<em>m</em>",
+              "Slope of the line"
+            ],
+            [
+              "<em>p</em>",
+              "Slope percentage"
+            ],
+            [
+              "<em>Inclination</em>",
+              "Angle from the positive x-axis, in [0°, 180°)"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "The tangent is undefined at 90° + k · 180°, so those angles have no finite slope: the line is vertical, with an inclination of 90° and an undefined slope.",
+          "type": "p"
+        }
+      ],
+      "h2": "Slope to Degrees Formula",
+      "id": "slope-to-degrees-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Slope to Degrees",
+          "type": "h3"
+        },
+        {
+          "text": "Choose the Slope to Degrees mode, enter the slope, then press Convert to Degrees. The calculator shows the signed angle and the inclination.",
+          "type": "p"
+        },
+        {
+          "text": "Degrees to Slope",
+          "type": "h3"
+        },
+        {
+          "text": "Choose the Degrees to Slope mode and enter the angle in degrees, or move the angle slider. The calculator shows the slope as an exact fraction where possible, with its decimal value alongside. Angles of 90° + k · 180° are reported as vertical lines with no finite slope.",
+          "type": "p"
+        },
+        {
+          "text": "Percent to Degrees",
+          "type": "h3"
+        },
+        {
+          "text": "Choose the Percent to Degrees mode and enter the slope percentage as a number, for example 100 for 100%. The calculator divides by 100 to get the decimal slope, then takes the arctangent.",
+          "type": "p"
+        }
+      ],
+      "h2": "How to Use the Slope to Degrees Calculator",
+      "id": "how-to-calculate"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Each example below shows the full calculation. Select &ldquo;Try This Example&rdquo; to load it into the calculator above.",
+          "type": "p"
+        },
+        {
+          "type": "example",
+          "title": "Example 1 — Slope 1 is 45°",
+          "given": "Given: slope m = 1.",
+          "answer": "Answer: signed angle 45°, inclination 45°.",
+          "steps": [
+            "Substitute into the formula: θ = arctan(1) × 180 / π.",
+            "arctan(1) = 45°."
+          ],
+          "mode": "slope-to-degrees",
+          "values": {},
+          "attrs": {
+            "slope": "1"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Example 2 — Slope 0.5",
+          "given": "Given: slope m = 0.5.",
+          "answer": "Answer: signed angle ≈ 26.57°, inclination ≈ 26.57°.",
+          "steps": [
+            "Substitute into the formula: θ = arctan(0.5) × 180 / π.",
+            "arctan(0.5) ≈ 26.565°."
+          ],
+          "mode": "slope-to-degrees",
+          "values": {},
+          "attrs": {
+            "slope": "0.5"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Example 3 — 100% slope is 45°",
+          "given": "Given: slope percentage = 100%.",
+          "answer": "Answer: signed angle 45°, inclination 45°.",
+          "steps": [
+            "Convert to a decimal slope: 100 / 100 = 1.",
+            "Substitute: θ = arctan(1) × 180 / π = 45°."
+          ],
+          "mode": "percent-to-degrees",
+          "values": {
+            "percent": "100"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Example 4 — 30° to slope",
+          "given": "Given: angle θ = 30°.",
+          "answer": "Answer: slope ≈ 0.57735.",
+          "steps": [
+            "Substitute into the formula: m = tan(30°).",
+            "tan(30°) = 1/√3 ≈ 0.57735."
+          ],
+          "mode": "degrees-to-slope",
+          "values": {},
+          "attrs": {
+            "angle": "30"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Example 5 — Negative slope, two angles",
+          "given": "Given: slope m = −1.",
+          "answer": "Answer: signed angle −45°, inclination 135°. Both describe the same falling line.",
+          "steps": [
+            "Substitute into the formula: θ = arctan(−1) × 180 / π.",
+            "arctan(−1) = −45°, so the signed angle is −45°.",
+            "The inclination is the signed angle plus 180°: −45° + 180° = 135°."
+          ],
+          "mode": "slope-to-degrees",
+          "values": {},
+          "attrs": {
+            "slope": "-1"
+          }
+        }
+      ],
+      "h2": "Slope to Degrees Calculator Examples",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Horizontal line.** A slope of 0 gives a signed angle of 0° and an inclination of 0°.",
+          "type": "p"
+        },
+        {
+          "text": "**Vertical line.** A vertical line has an inclination of 90° and an undefined slope. There is no finite slope to convert from, and entering 90° (or 270°, or any 90° + k · 180°) as an angle reports the line as vertical instead of showing a misleading large number.",
+          "type": "p"
+        },
+        {
+          "text": "**Negative slopes.** A negative slope gives a negative signed angle. The inclination is the signed angle plus 180°, so it stays in [0°, 180°). Always check which convention a result uses before comparing angles.",
+          "type": "p"
+        },
+        {
+          "text": "**Rounding.** Most slopes give angles that are not whole numbers. Results are rounded to two decimal places and marked with ≈ where the value is approximate.",
+          "type": "p"
+        }
+      ],
+      "h2": "Special Cases and Limitations",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "find the slope of a line from two points, an equation, or rise and run, with exact fractions and a graph.",
+              "href": "/",
+              "name": "Slope Calculator"
+            },
+            {
+              "description": "convert a slope to a percentage, or a percentage back to a decimal slope.",
+              "href": "/slope-percentage-calculator/",
+              "name": "Slope Percentage Calculator"
+            },
+            {
+              "description": "find the slope, rise, or run from rise over run.",
+              "href": "/rise-over-run-calculator/",
+              "name": "Rise Over Run Calculator"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Related Calculators",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Frequently Asked Questions",
+    "items": [
+      {
+        "answer": "Use the arctangent: θ = arctan(m) × 180 / π, where m is the slope. For example, a slope of 1 gives arctan(1) = 45°, and a slope of 0.5 gives about 26.57°.",
+        "question": "How do you convert a slope to degrees?"
+      },
+      {
+        "answer": "The signed angle is arctan(m) and ranges from −90° to 90°: it is negative when the slope is negative. The inclination is the same line measured from the positive x-axis in [0°, 180°). For a negative slope, the inclination is the signed angle plus 180° — for example, a slope of −1 has a signed angle of −45° and an inclination of 135°. Both describe the same line.",
+        "question": "What is the difference between the signed angle and the inclination?"
+      },
+      {
+        "answer": "Use the tangent: m = tan(θ × π / 180), where θ is the angle in degrees. For example, 30° gives tan(30°) = 1/√3 ≈ 0.57735, and 45° gives tan(45°) = 1.",
+        "question": "How do you convert degrees to slope?"
+      },
+      {
+        "answer": "A 100% slope is a decimal slope of 1, and arctan(1) = 45°. In general, convert the percentage to a decimal slope first (divide by 100), then take the arctangent.",
+        "question": "What angle is a 100% slope?"
+      },
+      {
+        "answer": "At 90° (and at 90° + k · 180°) the tangent is undefined, so there is no finite slope — the line is vertical. The calculator reports this explicitly instead of showing a misleading large number. A vertical line has an inclination of 90° and an undefined slope.",
+        "question": "What happens at 90 degrees?"
+      },
+      {
+        "answer": "A horizontal line has a slope of 0, so its signed angle is arctan(0) = 0° and its inclination is 0°.",
+        "question": "What angle does a horizontal line have?"
+      },
+      {
+        "answer": "No. A slope percentage and an angle in degrees measure steepness on different scales. A 100% slope is 45°, but a 50% slope is about 26.57°, not 50°. Convert the percentage to a decimal slope first, then use the arctangent.",
+        "question": "Is a slope percentage the same as an angle in degrees?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "How to Use the Slope to Degrees Calculator",
+    "steps": [
+      {
+        "name": "Slope to Degrees",
+        "text": "Choose the Slope to Degrees mode, enter the slope, then press Convert to Degrees. The calculator shows the signed angle and the inclination."
+      },
+      {
+        "name": "Degrees to Slope",
+        "text": "Choose the Degrees to Slope mode and enter the angle in degrees, or move the angle slider. The calculator shows the slope as an exact fraction where possible, with its decimal value alongside. Angles of 90° + k · 180° are reported as vertical lines with no finite slope."
+      },
+      {
+        "name": "Percent to Degrees",
+        "text": "Choose the Percent to Degrees mode and enter the slope percentage as a number, for example 100 for 100%. The calculator divides by 100 to get the decimal slope, then takes the arctangent."
+      }
+    ]
+  },
+  "tryIt": "Try This Example",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Home"
+    },
+    {
+      "label": "Slope to Degrees Calculator"
+    }
+  ],
+  "authorNote": "<strong>Author: James Smith</strong><br />\nMathematical content on this page follows the CalculatorSlope\n<a href=\"/editorial-policy/\">editorial standards</a>: formulas are\nverified, examples are worked from the calculator itself, and\nspecial cases are stated plainly."
+}

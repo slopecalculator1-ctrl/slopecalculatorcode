@@ -1,0 +1,434 @@
+{
+  "slug": "parallel-perpendicular-line-calculator",
+  "title": "Calcolatore di rette parallele e perpendicolari – Guida 2027",
+  "description": "Trova la retta parallela o perpendicolare a una retta di riferimento passante per un dato punto nel 2027. Inserisci una pendenza, un’equazione o due punti — con passaggi e grafico.",
+  "h1": "Calcolatore di rette parallele e perpendicolari",
+  "lead": "Il **Calcolatore di rette parallele e perpendicolari** trova la linea parallela o perpendicolare a una linea di riferimento attraverso un dato punto. Immettere la linea di riferimento come pendenza, un'equazione o due punti.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Calcolatore di rette parallele e perpendicolari",
+      "modeLabel": "Modalità calcolatrice",
+      "modeParallel": "Parallelo",
+      "modePerpendicular": "Perpendicolare",
+      "refLabel": "Ingresso linea di riferimento",
+      "refSlopePoint": "Pendenza e punto",
+      "refEquationPoint": "Equazione e punto",
+      "refTwoPoints": "Due punti",
+      "refSlopeLabel": "Pendenza di riferimento",
+      "refVerticalLabel": "Linea di riferimento verticale",
+      "inputHint": "Inserisci un numero, un decimale o una frazione. Spuntare invece la casella quando la linea di riferimento è verticale.",
+      "refPointLegend": "Punto sulla linea di riferimento",
+      "refEqLabel": "Equazione di riferimento",
+      "equationHint": "Inserisci un'equazione come y = 2x + 1, 2x + 4y = 12 o x = 4.",
+      "refFirstLegend": "Primo punto sulla linea di riferimento",
+      "refSecondLegend": "Secondo punto sulla linea di riferimento",
+      "twoPointsHint": "Immettere due punti distinti sulla linea di riferimento.",
+      "throughLegend": "Punto attraverso il quale passa la nuova linea",
+      "calculateButton": "Calcola linea",
+      "resetButton": "Reset",
+      "tryExampleButton": "Prova un esempio",
+      "resultsHeading": "Risultato",
+      "resultEmptyInitial": "Immettere la linea di riferimento e un punto per calcolare la nuova linea.",
+      "resultLabel": "Nuova linea",
+      "copyButton": "Copia risultato",
+      "graphSummary": "Grafico",
+      "detailsSummary": "Risultati dettagliati",
+      "detailRefSlope": "Pendenza di riferimento",
+      "detailRefEquation": "Equazione di riferimento",
+      "detailNewSlope": "Nuova pendenza",
+      "detailNewEquation": "Nuova equazione",
+      "detailRelationship": "Relazione",
+      "detailIntersection": "Intersezione",
+      "stepsHeading": "Soluzione passo dopo passo",
+      "stepsEmpty": "I passaggi di calcolo verranno visualizzati qui dopo aver calcolato la linea.",
+      "graphAriaLabel": "Grafico interattivo delle linee parallele e perpendicolari",
+      "graphTitle": "Grafico delle linee parallele e perpendicolari",
+      "graphDescription": "Grafico interattivo che mostra la linea di riferimento e la linea parallela o perpendicolare calcolata. Trascinare il punto di passaggio per spostare la nuova linea.",
+      "graphEmptyText": "Immettere i valori per tracciare le linee."
+    },
+    "templates": {
+      "errorDegenerateAll": "Questa equazione è soddisfatta da ogni punto, quindi non determina un'unica retta.",
+      "errorDegenerateNone": "Questa equazione non ha soluzione, quindi non rappresenta una linea retta.",
+      "errorNotUniqueLine": "Questa equazione non rappresenta una linea retta unica.",
+      "errorDistinctPoints": "Inserisci due punti distinti per determinare una linea univoca.",
+      "errorEmpty": "Controlla gli input sopra: la nuova linea non può ancora essere calcolata.",
+      "graphDescEmpty": "Nessuna riga è stata ancora mostrata. Immettere valori validi per tracciare la linea di riferimento e la nuova linea.",
+      "graphDescCoincident": "Grafico della linea di riferimento {ref} e della linea {mode} da {new} a {point}. Le linee coincidono.",
+      "graphDescIntersection": "Grafico della linea di riferimento {ref} e della linea {mode} da {new} a {point}. Si intersecano a {intersection}.",
+      "graphDescParallel": "Grafico della linea di riferimento {ref} e della linea {mode} da {new} a {point}. Le linee sono parallele e non si intersecano mai.",
+      "graphModeParallel": "parallelo",
+      "graphModePerpendicular": "perpendicolare",
+      "primarySubVertical": "Nuova pendenza: non definita (linea verticale)",
+      "primarySub": "Nuova pendenza: {slope} (decimale {decimal})",
+      "primaryNoteCoincident": "Coincidente: la nuova linea è la stessa linea della linea di riferimento.",
+      "primaryNoteParallel": "Linee parallele: la stessa pendenza e le linee non si intersecano mai.",
+      "primaryNotePerp": "Linee perpendicolari: si incontrano ad angolo retto in {point}.",
+      "detailSlopeUndefined": "Indefinito",
+      "relationshipCoincident": "Coincidente",
+      "relationshipParallel": "Parallelo",
+      "relationshipPerp": "Perpendicolare",
+      "intersectionCoincident": "Infinitamente molti (stessa riga)",
+      "intersectionNone": "Nessuno (le linee parallele non si incontrano mai)",
+      "statusResult": "Nuova linea: {equation}.",
+      "statusReset": "Reimpostazione della calcolatrice. Immettere i valori per calcolare la linea parallela o perpendicolare.",
+      "copyTitle": "Calcolatore di rette parallele e perpendicolari - CalculatorSlope",
+      "copyRef": "Linea di riferimento: {equation}",
+      "copyNewSlopeVertical": "Nuova pendenza: non definita (linea verticale)",
+      "copyNewSlope": "Nuova pista: {slope}",
+      "copyNewLine": "Nuova linea: {equation}",
+      "copyThrough": "Punto di passaggio: {point}",
+      "copyRelationshipCoincident": "Relazione: coincidente",
+      "copyIntersection": "Intersezione: {point}",
+      "copyRelationshipParallel": "Relazione: parallela (nessuna intersezione)",
+      "copySuccess": "Copiato negli appunti.",
+      "copyFailed": "Copia non riuscita: seleziona i risultati manualmente.",
+      "graphRefLabel": "Riferimento: {equation}",
+      "graphNewLabel": "Novità: {equation}",
+      "graphIntersectionLabel": "Intersezione {point}",
+      "graphThroughAriaDraggable": "Attraverso il punto in {point}. Usa i tasti freccia per spostarlo.",
+      "graphThroughAriaStatic": "Attraverso il punto in {point}",
+      "graphPointLabel": "P{point}",
+      "slopeTextUndefined": "indefinito (verticale)",
+      "stepTitleIdentifyRef": "Passaggio 1: identificare la linea di riferimento",
+      "stepIdentifyRefDetail": "La linea di riferimento è {equation}, con pendenza {slope}.",
+      "stepIdentifyRefResult": "Riferimento: {equation}",
+      "stepTitleParallelSlope": "Passaggio 2: trova la pendenza parallela",
+      "stepTitlePerpendicularSlope": "Passaggio 2: trova la pendenza perpendicolare",
+      "formulaParallel": "m₂ = m₁",
+      "formulaPerpendicular": "m₂ = −1 / m₁",
+      "stepParallelDetail": "Le linee parallele hanno la stessa pendenza, quindi la nuova pendenza è uguale alla pendenza di riferimento.",
+      "stepPerpVerticalDetail": "La linea di riferimento è verticale, quindi la linea perpendicolare è orizzontale con pendenza 0. Il reciproco negativo non viene applicato a una pendenza indefinita.",
+      "stepPerpZeroDetail": "La linea di riferimento è orizzontale (pendenza 0), quindi la linea perpendicolare è verticale con pendenza non definita. Il reciproco negativo non viene applicato a una pendenza zero.",
+      "stepPerpDetail": "Le pendenze perpendicolari sono reciproci negativi: m₂ = −1 / {slope} = {newSlope} e m₁ × m₂ = −1.",
+      "stepSlopeResult": "Nuova pendenza = {slope}",
+      "stepTitlePointSlope": "Passaggio 3: utilizzare la forma punto-pendenza attraverso il punto indicato",
+      "formulaPointSlope": "y − y₁ = m₂(x − x₁)",
+      "stepPointSlopeVerticalSub": "La nuova linea è verticale attraverso {point}.",
+      "stepPointSlopeSub": "y − {y} = {slope}(x − {x})",
+      "stepPointSlopeDetail": "La nuova linea passa per {point}.",
+      "stepPointSlopeResult": "Nuova linea: {equation}",
+      "stepTitleRelationship": "Passaggio 4: dichiara la relazione",
+      "stepRelationshipCoincidentDetail": "Il punto passante si trova sulla linea di riferimento e le pendenze sono uguali, quindi la nuova linea coincide con la linea di riferimento: è la stessa linea, non un parallelo distinto.",
+      "stepRelationshipParallelDetail": "Le due rette hanno la stessa pendenza ma sono distinte, quindi sono parallele e non si intersecano mai.",
+      "stepRelationshipPerpDetail": "Le due linee si incontrano ad angolo retto in {point}.",
+      "stepRelationshipCoincidentResult": "Linee coincidenti",
+      "stepRelationshipParallelResult": "Linee parallele: nessuna intersezione",
+      "stepRelationshipPerpResult": "Intersezione: {point}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Diagramma del calcolatore della linea parallela e perpendicolare: linea parallela y = 2x − 2, pendenza perpendicolare −1/2",
+          "caption": "Calcolatore di rette parallele e perpendicolari: linea parallela y = 2x − 2, pendenza perpendicolare −1/2",
+          "height": 300,
+          "src": "/images/parallel-perpendicular-line-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "**Le rette parallele** corrono nella stessa direzione e non si incontrano mai. Hanno la stessa pendenza: se una retta ha pendenza m, anche ogni retta parallela ad essa avrà pendenza m. Rette parallele distinte hanno intercette diverse; quando anche le intercette sono le stesse, le rette coincidono: sono la stessa retta, non due rette parallele.",
+          "type": "p"
+        },
+        {
+          "text": "**Le linee perpendicolari** si incontrano ad angolo retto (90°). Per le linee con pendenze finite diverse da zero, le loro pendenze sono reciproche negative: se una linea ha pendenza m, una linea perpendicolare ad essa ha pendenza −1/m, e le due pendenze si moltiplicano per −1. Le linee orizzontali e verticali sono casi speciali: la perpendicolare a una linea orizzontale è verticale e la perpendicolare a una linea verticale è orizzontale.",
+          "type": "p"
+        }
+      ],
+      "h2": "Cosa sono le linee parallele e perpendicolari?",
+      "id": "what-is-parallel-perpendicular"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Per una retta parallela la pendenza resta invariata:",
+          "type": "p"
+        },
+        {
+          "tex": "m_2 = m_1",
+          "type": "formula"
+        },
+        {
+          "text": "Per una linea perpendicolare, con una pendenza di riferimento finita diversa da zero:",
+          "type": "p"
+        },
+        {
+          "tex": "m_2 = -\\frac{1}{m_1} \\qquad m_1 m_2 = -1",
+          "type": "formula"
+        },
+        {
+          "text": "Una volta nota la nuova pendenza m₂, la nuova retta passante per il punto (x₁, y₁) deriva dalla forma punto-pendenza:",
+          "type": "p"
+        },
+        {
+          "tex": "y - y_1 = m_2(x - x_1)",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Simbolo",
+            "Senso"
+          ],
+          "rows": [
+            [
+              "<em>m₁</em>",
+              "Pendenza della linea di riferimento"
+            ],
+            [
+              "<em>m₂</em>",
+              "Pendenza della nuova linea"
+            ],
+            [
+              "<em>x₁, y₁</em>",
+              "Punto attraverso il quale passa la nuova linea"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "Il reciproco negativo si applica solo a pendenze finite diverse da zero. Non viene mai applicato a una pendenza zero o a una pendenza indefinita: perpendicolare all'orizzontale è verticale e perpendicolare alla verticale è orizzontale.",
+          "type": "p"
+        }
+      ],
+      "h2": "Formule di retta parallela e perpendicolare",
+      "id": "parallel-perpendicular-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Scegli Parallelo o Perpendicolare",
+          "type": "h3"
+        },
+        {
+          "text": "Utilizzare la scheda Parallelo per una linea con la stessa pendenza o la scheda Perpendicolare per una linea ad angolo retto rispetto alla linea di riferimento.",
+          "type": "p"
+        },
+        {
+          "text": "Descrivi la linea di riferimento",
+          "type": "h3"
+        },
+        {
+          "text": "Utilizzare Pendenza e Punto quando si conosce la pendenza di riferimento e un punto sulla linea; spuntare invece la casella verticale quando la linea di riferimento è verticale. Utilizza Equazione e punto quando hai un'equazione come y = 2x + 1. Usa Due Punti quando hai due punti sulla linea di riferimento.",
+          "type": "p"
+        },
+        {
+          "text": "Inserisci il punto e calcola",
+          "type": "h3"
+        },
+        {
+          "text": "Immettere il punto attraversato dalla nuova linea, quindi premere Calcola linea. La calcolatrice mostra la nuova pendenza, la nuova equazione della linea, la relazione e il punto di intersezione quando le linee si incontrano. Trascina il punto sul grafico per spostare la nuova linea.",
+          "type": "p"
+        }
+      ],
+      "h2": "Come utilizzare il Calcolatore di rette parallele e perpendicolari",
+      "id": "how-to-calculate"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Ciascun esempio riportato di seguito mostra il calcolo completo. Seleziona &ldquo;Tprova questo esempio&rdquo; per caricarlo nella calcolatrice sopra.",
+          "type": "p"
+        },
+        {
+          "type": "example",
+          "title": "Esempio 1 — Linea parallela",
+          "given": "Dati: linea di riferimento y = 2x + 1 e punto (3, 4).",
+          "answer": "Risposta: y = 2x − 2. Le linee sono parallele e non si intersecano mai.",
+          "steps": [
+            "La pendenza di riferimento è 2, quindi anche la pendenza parallela è 2.",
+            "Sostituisci nella forma punto-pendenza: y − 4 = 2(x − 3).",
+            "Semplifica: y = 2x − 2."
+          ],
+          "mode": "parallel",
+          "values": {},
+          "attrs": {
+            "ref": "slope-point",
+            "slope": "2",
+            "refx": "0",
+            "refy": "1",
+            "px": "3",
+            "py": "4"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Esempio 2 — Linea perpendicolare",
+          "given": "Dati: linea di riferimento y = 2x + 1 e punto (3, 4).",
+          "answer": "Risposta: y = −1/2x + 11/2 (indicato dalla calcolatrice come y = −0.5x + 5.5). Le linee si incontrano a (9/5, 23/5).",
+          "steps": [
+            "La pendenza di riferimento è 2, quindi la pendenza perpendicolare è −1/2.",
+            "Sostituisci nella forma punto-pendenza: y − 4 = −1/2(x − 3).",
+            "Semplifica: y = −1/2x + 11/2."
+          ],
+          "mode": "perpendicular",
+          "values": {},
+          "attrs": {
+            "ref": "slope-point",
+            "slope": "2",
+            "refx": "0",
+            "refy": "1",
+            "px": "3",
+            "py": "4"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Esempio 3 — Perpendicolare a una linea orizzontale",
+          "given": "Dati: linea di riferimento y = 3 e punto (2, 5).",
+          "answer": "Risposta: x = 2. Le linee si incontrano ad angolo retto in (2, 3).",
+          "steps": [
+            "La pendenza di riferimento è 0, quindi la linea è orizzontale.",
+            "La linea perpendicolare è verticale passante per x = 2."
+          ],
+          "mode": "perpendicular",
+          "values": {},
+          "attrs": {
+            "ref": "slope-point",
+            "slope": "0",
+            "refx": "0",
+            "refy": "3",
+            "px": "2",
+            "py": "5"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Esempio 4 — Parallelo a una linea verticale",
+          "given": "Dati: linea di riferimento x = 4 e punto (1, 2).",
+          "answer": "Risposta: x = 1. Le linee sono parallele e non si intersecano mai.",
+          "steps": [
+            "La linea di riferimento è verticale, quindi la sua pendenza non è definita.",
+            "Anche una retta parallela è verticale, passante per x = 1."
+          ],
+          "mode": "parallel",
+          "values": {},
+          "attrs": {
+            "ref": "slope-point",
+            "vertical": "true",
+            "refx": "4",
+            "refy": "0",
+            "px": "1",
+            "py": "2"
+          }
+        }
+      ],
+      "h2": "Esempi di calcolatori di linee parallele e perpendicolari",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**I paralleli distinti non si intersecano mai.** Le rette parallele con intercette diverse rimangono separate per sempre. La calcolatrice non segnala alcuna intersezione per loro.",
+          "type": "p"
+        },
+        {
+          "text": "**Linee coincidenti.** Quando il punto passante si trova sulla linea di riferimento e la modalità è Parallela, la nuova linea è la stessa linea del riferimento: la calcolatrice lo dice esplicitamente invece di chiamarla parallela distinta.",
+          "type": "p"
+        },
+        {
+          "text": "**Linee orizzontali e verticali.** Perpendicolare all'orizzontale è verticale e perpendicolare alla verticale è orizzontale. Il reciproco negativo non viene mai applicato a una pendenza zero o indefinita.",
+          "type": "p"
+        },
+        {
+          "text": "**Gli angoli retti necessitano di un ridimensionamento uguale.** Il grafico utilizza un ridimensionamento uguale su entrambi gli assi, quindi l'indicatore dell'angolo retto per le linee perpendicolari è un vero angolo retto: un grafico allungato lo farebbe sembrare sbagliato.",
+          "type": "p"
+        }
+      ],
+      "h2": "Casi particolari e limitazioni",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "trovare la pendenza di una linea da due punti, un'equazione o alza e distanza, con le frazioni esatte e un grafico.",
+              "href": "/",
+              "name": "Calcolatore di pendenza"
+            },
+            {
+              "description": "trovare ogni forma di retta partendo da due punti.",
+              "href": "/line-equation-calculator/",
+              "name": "Calcolatore dell’equazione di una retta"
+            },
+            {
+              "description": "scrivere una retta passante per un punto noto con pendenza nota.",
+              "href": "/point-slope-form-calculator/",
+              "name": "Calcolatore della forma punto-pendenza"
+            },
+            {
+              "description": "scrivi una riga come y = mx + b.",
+              "href": "/slope-intercept-form-calculator/",
+              "name": "Calcolatore della forma pendenza-intercetta"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Calcolatori correlati",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Domande frequenti",
+    "items": [
+      {
+        "answer": "Usa la stessa pendenza. Le linee parallele hanno pendenze uguali, quindi se la linea di riferimento ha pendenza m, la linea parallela che passa per un punto (x₁, y₁) è y − y₁ = m(x − x₁). Ad esempio, la linea parallela a y = 2x + 1 passante per (3, 4) è y = 2x − 2.",
+        "question": "Come trovi una retta parallela ad una retta data?"
+      },
+      {
+        "answer": "Utilizzare il reciproco negativo della pendenza. Se la linea di riferimento ha una pendenza finita diversa da zero m, la pendenza perpendicolare è −1/m. La linea perpendicolare a y = 2x + 1 passante per (3, 4) ha pendenza −1/2 ed equazione y = −0.5x + 5.5.",
+        "question": "Come si trova una retta perpendicolare ad una data retta?"
+      },
+      {
+        "answer": "Una linea verticale. Una linea orizzontale ha pendenza 0 e il reciproco negativo non viene applicato a una pendenza zero: la linea perpendicolare è verticale, con una pendenza indefinita. Ad esempio, la linea perpendicolare a y = 3 attraverso (2, 5) è x = 2.",
+        "question": "Cosa è perpendicolare ad una linea orizzontale?"
+      },
+      {
+        "answer": "Una linea orizzontale. Una linea verticale ha una pendenza indefinita, quindi il reciproco negativo non le viene applicato: la linea perpendicolare è orizzontale, con pendenza 0. Ad esempio, la linea perpendicolare a x = 4 passante per (1, 2) è y = 2.",
+        "question": "Cosa è perpendicolare ad una linea verticale?"
+      },
+      {
+        "answer": "Un'altra linea verticale. Una linea parallela a x = 4 passante per (1, 2) è x = 1: la coordinata x rimane costante e la pendenza rimane indefinita.",
+        "question": "Cos'è parallelo ad una linea verticale?"
+      },
+      {
+        "answer": "Rette parallele distinte non si intersecano mai: hanno la stessa pendenza ma intercette diverse, quindi rimangono alla stessa distanza. L’unica eccezione sono le rette coincidenti: quando la nuova retta passa attraverso un punto sulla retta di riferimento con la stessa pendenza, è la stessa retta, non una parallela distinta.",
+        "question": "Le rette parallele si intersecano mai?"
+      },
+      {
+        "answer": "Le linee perpendicolari si intersecano sempre esattamente in un punto e si incontrano ad angolo retto (90°). La calcolatrice mostra il punto di intersezione e segna l'angolo retto sul grafico.",
+        "question": "Dove si intersecano le linee perpendicolari?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Come utilizzare il Calcolatore di rette parallele e perpendicolari",
+    "steps": [
+      {
+        "name": "Scegli Parallelo o Perpendicolare",
+        "text": "Utilizzare la scheda Parallelo per una linea con la stessa pendenza o la scheda Perpendicolare per una linea ad angolo retto rispetto alla linea di riferimento."
+      },
+      {
+        "name": "Descrivi la linea di riferimento",
+        "text": "Utilizzare Pendenza e Punto quando si conosce la pendenza di riferimento e un punto sulla linea; spuntare invece la casella verticale quando la linea di riferimento è verticale. Utilizza Equazione e punto quando hai un'equazione come y = 2x + 1. Usa Due Punti quando hai due punti sulla linea di riferimento."
+      },
+      {
+        "name": "Inserisci il punto e calcola",
+        "text": "Immettere il punto attraversato dalla nuova linea, quindi premere Calcola linea. La calcolatrice mostra la nuova pendenza, la nuova equazione della linea, la relazione e il punto di intersezione quando le linee si incontrano. Trascina il punto sul grafico per spostare la nuova linea."
+      }
+    ]
+  },
+  "tryIt": "Prova questo esempio",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Home"
+    },
+    {
+      "label": "Calcolatore di rette parallele e perpendicolari"
+    }
+  ],
+  "authorNote": "<strong>Autore: James Smith</strong><br />\nI contenuti matematici di questa pagina seguono gli <a href=\"/editorial-policy/\">standard editoriali</a> di CalculatorSlope: le formule sono verificate, gli esempi sono ricavati dalla calcolatrice stessa e i casi particolari sono indicati chiaramente."
+}

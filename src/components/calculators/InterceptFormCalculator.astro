@@ -1,0 +1,433 @@
+---
+/**
+ * InterceptFormCalculator.astro — slope-intercept form calculator shell.
+ * Static HTML rendered by Astro; interactivity is wired by
+ * src/lib/calculators/interceptForm.ts (single shared state, math engine
+ * as the source of truth). Modes: slope+intercept (default), slope+point,
+ * two points, convert an equation, find the y-intercept.
+ * Initial values are the worked example m = 3, b = 1 — calculated on load.
+ *
+ * i18n: all static labels/buttons/hints come from the `strings` prop
+ * (defaults to EN_STRINGS). The prop is serialised into a
+ * <script type="application/json"> block and read by the module script,
+ * which passes it to initInterceptFormCalculator() — so the
+ * client-side strings match the server-rendered ones. (Do NOT use
+ * define:vars here: Astro inlines those scripts verbatim inside an
+ * IIFE, which breaks the `import` and leaves the calculator dead.)
+ * Initial result text is rendered from the same templates with the
+ * worked-example values, so the first paint is localised too — not
+ * English behind a JS run.
+ */
+import { EN_STRINGS, fillTemplate, type InterceptStrings } from '../../lib/calculators/interceptForm.js';
+import { EN_ERRORS, type SharedErrors } from '../../i18n/errors.js';
+
+export interface Props {
+	strings?: InterceptStrings;
+	errors?: SharedErrors;
+}
+
+const { strings = EN_STRINGS, errors = EN_ERRORS } = Astro.props;
+const ui = (key: string): string => strings.ui[key] ?? EN_STRINGS.ui[key] ?? key;
+const tpl = (key: string, vars: Record<string, string> = {}): string =>
+	fillTemplate(strings.templates[key] ?? EN_STRINGS.templates[key] ?? key, vars);
+
+// Initial (worked-example) result text, rendered from the templates.
+const initialNote = tpl('notePositive');
+const initialGraphDesc = tpl('graphDescLine', { equation: 'y = 3x + 1', yInt: '1', xInt: '−1/3' });
+const initialClassification = tpl('classificationPositive');
+---
+
+<section class="calc-section" id="intercept-form-calculator" aria-labelledby="calculator-heading">
+	<h2 id="calculator-heading" class="visually-hidden">{ui('calculatorHeading')}</h2>
+
+	<div
+		class="mode-tabs"
+		role="tablist"
+		aria-label={ui('modeLabel')}
+		id="mode-tabs"
+	>
+		<button
+			type="button"
+			role="tab"
+			id="if-tab-slope-intercept"
+			aria-selected="true"
+			aria-controls="if-panel-slope-intercept"
+			data-mode-tab="slope-intercept"
+		>
+			{ui('modeSlopeIntercept')}
+		</button>
+		<button
+			type="button"
+			role="tab"
+			id="if-tab-slope-point"
+			aria-selected="false"
+			aria-controls="if-panel-slope-point"
+			data-mode-tab="slope-point"
+			tabindex="-1"
+		>
+			{ui('modeSlopePoint')}
+		</button>
+		<button
+			type="button"
+			role="tab"
+			id="if-tab-two-points"
+			aria-selected="false"
+			aria-controls="if-panel-two-points"
+			data-mode-tab="two-points"
+			tabindex="-1"
+		>
+			{ui('modeTwoPoints')}
+		</button>
+		<button
+			type="button"
+			role="tab"
+			id="if-tab-convert"
+			aria-selected="false"
+			aria-controls="if-panel-convert"
+			data-mode-tab="convert"
+			tabindex="-1"
+		>
+			{ui('modeConvert')}
+		</button>
+		<button
+			type="button"
+			role="tab"
+			id="if-tab-y-intercept"
+			aria-selected="false"
+			aria-controls="if-panel-y-intercept"
+			data-mode-tab="y-intercept"
+			tabindex="-1"
+		>
+			{ui('modeYIntercept')}
+		</button>
+	</div>
+
+	<div class="calc-workspace">
+		<div class="calc-card" id="input-panel">
+			<!-- Slope + intercept -->
+			<div data-mode-panel="slope-intercept" id="if-panel-slope-intercept">
+				<div class="coord-grid">
+					<div class="field">
+						<label for="if-m">{ui('slopeLabel')}</label>
+						<input
+							id="if-m"
+							name="m"
+							inputmode="decimal"
+							autocomplete="off"
+							value="3"
+							aria-describedby="input-format-hint"
+						/>
+					</div>
+					<div class="field">
+						<label for="if-b">{ui('yInterceptLabel')}</label>
+						<input
+							id="if-b"
+							name="b"
+							inputmode="decimal"
+							autocomplete="off"
+							value="1"
+							aria-describedby="input-format-hint"
+						/>
+					</div>
+				</div>
+				<div class="field">
+					<label for="if-m-slider">{ui('slopeSliderLabel')}</label>
+					<input
+						type="range"
+						id="if-m-slider"
+						min="-5"
+						max="5"
+						step="0.25"
+						value="3"
+					/>
+				</div>
+				<div class="field">
+					<label for="if-b-slider">{ui('yInterceptSliderLabel')}</label>
+					<input
+						type="range"
+						id="if-b-slider"
+						min="-10"
+						max="10"
+						step="0.5"
+						value="1"
+					/>
+				</div>
+				<p class="field-hint" id="input-format-hint">
+					{ui('inputHint')}
+				</p>
+			</div>
+
+			<!-- Slope + point -->
+			<div data-mode-panel="slope-point" id="if-panel-slope-point" hidden>
+				<div class="coord-grid">
+					<div class="field">
+						<label for="if-sp-m">{ui('slopeLabel')}</label>
+						<input
+							id="if-sp-m"
+							name="sp-m"
+							inputmode="decimal"
+							autocomplete="off"
+							value="3"
+							aria-describedby="input-format-hint"
+						/>
+					</div>
+					<div class="field">
+						<label for="if-sp-x1">X₁</label>
+						<input
+							id="if-sp-x1"
+							name="sp-x1"
+							inputmode="decimal"
+							autocomplete="off"
+							value="2"
+							aria-describedby="input-format-hint"
+						/>
+					</div>
+					<div class="field">
+						<label for="if-sp-y1">Y₁</label>
+						<input
+							id="if-sp-y1"
+							name="sp-y1"
+							inputmode="decimal"
+							autocomplete="off"
+							value="7"
+							aria-describedby="input-format-hint"
+						/>
+					</div>
+				</div>
+				<p class="field-hint">
+					{ui('slopePointHint')}
+				</p>
+			</div>
+
+			<!-- Two points -->
+			<div data-mode-panel="two-points" id="if-panel-two-points" hidden>
+				<div class="coord-grid">
+					<fieldset class="point-group">
+						<legend>{ui('pointALabel')}</legend>
+						<div class="coord-grid">
+							<div class="field">
+								<label for="if-x1">X₁</label>
+								<input
+									id="if-x1"
+									name="x1"
+									inputmode="decimal"
+									autocomplete="off"
+									value="2"
+									aria-describedby="input-format-hint"
+								/>
+							</div>
+							<div class="field">
+								<label for="if-y1">Y₁</label>
+								<input
+									id="if-y1"
+									name="y1"
+									inputmode="decimal"
+									autocomplete="off"
+									value="7"
+									aria-describedby="input-format-hint"
+								/>
+							</div>
+						</div>
+					</fieldset>
+					<fieldset class="point-group">
+						<legend>{ui('pointBLabel')}</legend>
+						<div class="coord-grid">
+							<div class="field">
+								<label for="if-x2">X₂</label>
+								<input
+									id="if-x2"
+									name="x2"
+									inputmode="decimal"
+									autocomplete="off"
+									value="0"
+									aria-describedby="input-format-hint"
+								/>
+							</div>
+							<div class="field">
+								<label for="if-y2">Y₂</label>
+								<input
+									id="if-y2"
+									name="y2"
+									inputmode="decimal"
+									autocomplete="off"
+									value="1"
+									aria-describedby="input-format-hint"
+								/>
+							</div>
+						</div>
+					</fieldset>
+				</div>
+				<p class="field-hint">
+					{ui('twoPointsHint')}
+				</p>
+			</div>
+
+			<!-- Convert equation -->
+			<div data-mode-panel="convert" id="if-panel-convert" hidden>
+				<div class="field">
+					<label for="if-convert-eq">{ui('convertLabel')}</label>
+					<input
+						id="if-convert-eq"
+						name="convert-eq"
+						inputmode="text"
+						autocomplete="off"
+						value="2x + 4y = 12"
+						aria-describedby="convert-hint"
+					/>
+					<p class="field-hint" id="convert-hint">
+						{ui('convertHint')}
+					</p>
+				</div>
+			</div>
+
+			<!-- Find y-intercept -->
+			<div data-mode-panel="y-intercept" id="if-panel-y-intercept" hidden>
+				<div class="field">
+					<label for="if-yint-eq">{ui('convertLabel')}</label>
+					<input
+						id="if-yint-eq"
+						name="yint-eq"
+						inputmode="text"
+						autocomplete="off"
+						value="2x + 4y = 12"
+						aria-describedby="yint-hint"
+					/>
+					<p class="field-hint" id="yint-hint">
+						{ui('yintHint')}
+					</p>
+				</div>
+			</div>
+
+			<div class="calc-actions">
+				<button type="button" class="btn btn-primary" id="if-calculate-btn">
+					{ui('calculateButton')}
+				</button>
+				<button type="button" class="btn btn-secondary" id="if-reset-btn">
+					{ui('resetButton')}
+				</button>
+				<button type="button" class="btn btn-ghost" id="if-try-example-btn">
+					{ui('tryExampleButton')}
+				</button>
+			</div>
+
+			<div
+				id="if-calc-error"
+				class="validation-message"
+				role="alert"
+				hidden
+			></div>
+			<p id="if-result-status" class="visually-hidden" aria-live="polite"></p>
+		</div>
+
+		<div class="calc-card" id="results-panel" aria-labelledby="results-heading">
+			<h3 id="results-heading" class="visually-hidden">{ui('resultsHeading')}</h3>
+			<div id="if-result-empty" class="result-empty" hidden>
+				{ui('resultEmptyInitial')}
+			</div>
+			<div id="if-result-content">
+				<p class="result-label">{ui('resultLabel')}</p>
+				<p class="result-primary" id="if-primary">y = 3x + 1</p>
+				<p class="result-note" id="if-primary-note">
+					{initialNote}
+				</p>
+				<div class="calc-actions">
+					<button type="button" class="btn btn-secondary" id="if-copy-btn">
+						{ui('copyButton')}
+					</button>
+					<span
+						id="if-copy-feedback"
+						class="text-small text-muted"
+						role="status"
+						aria-live="polite"
+					></span>
+				</div>
+			</div>
+
+			<details id="if-graph-details" open>
+				<summary>{ui('graphSummary')}</summary>
+				<div class="graph-wrap">
+					<div id="if-graph-container"></div>
+				</div>
+				<div class="graph-controls">
+					<button type="button" class="btn btn-secondary" id="if-zoom-in">
+						{ui('zoomInButton')}
+					</button>
+					<button type="button" class="btn btn-secondary" id="if-zoom-out">
+						{ui('zoomOutButton')}
+					</button>
+					<button type="button" class="btn btn-secondary" id="if-graph-reset">
+						{ui('graphResetButton')}
+					</button>
+				</div>
+				<p class="graph-desc" id="if-graph-desc">
+					{initialGraphDesc}
+				</p>
+			</details>
+
+			<details id="if-details-details" open>
+				<summary>{ui('detailsSummary')}</summary>
+				<dl class="result-grid" id="result-grid">
+					<div class="result-item">
+						<dt>{ui('detailSlope')}</dt>
+						<dd id="if-res-slope">3</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('detailYIntercept')}</dt>
+						<dd id="if-res-y-intercept">1</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('detailXIntercept')}</dt>
+						<dd id="if-res-x-intercept">−1/3</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('detailStandard')}</dt>
+						<dd id="if-res-standard">3x − y = −1</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('detailPointSlope')}</dt>
+						<dd id="if-res-point-slope">y − 1 = 3(x)</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('detailClassification')}</dt>
+						<dd id="if-res-classification">{initialClassification}</dd>
+					</div>
+				</dl>
+			</details>
+		</div>
+	</div>
+
+	<section aria-labelledby="steps-heading" class="calc-card" id="steps-section">
+		<h2 id="steps-heading" class="visually-hidden">{ui('stepsHeading')}</h2>
+		<div id="if-steps-empty" class="result-empty" hidden>
+			{ui('stepsEmpty')}
+		</div>
+		<ol class="steps" id="if-steps-list"></ol>
+	</section>
+</section>
+
+<!-- Calculator strings for the client script (same object as the `strings`
+	prop). Read by the module script below. NOT define:vars: Astro inlines
+	define:vars scripts verbatim inside an IIFE, so the `import` inside
+	one is a syntax error and the calculator never initialises. A plain
+	module script is bundled normally and its import is rewritten to the
+	/_astro/ asset. -->
+<script type="application/json" id="intercept-form-strings" set:html={JSON.stringify(strings)} />
+<script type="application/json" id="intercept-form-errors" set:html={JSON.stringify(errors)} />
+
+<script>
+	import { initInterceptFormCalculator } from '../../lib/calculators/interceptForm.js';
+
+	const stringsEl = document.getElementById('intercept-form-strings');
+	const strings = stringsEl?.textContent
+		? JSON.parse(stringsEl.textContent)
+		: undefined;
+	const errorsEl = document.getElementById('intercept-form-errors');
+	const errors = errorsEl?.textContent
+		? JSON.parse(errorsEl.textContent)
+		: undefined;
+	initInterceptFormCalculator(
+		document.getElementById('intercept-form-calculator'),
+		strings,
+		errors,
+	);
+</script>

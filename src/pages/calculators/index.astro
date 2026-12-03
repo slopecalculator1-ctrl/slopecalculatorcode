@@ -1,0 +1,20 @@
+---
+/**
+ * /calculators/ directory — EN thin shell (Phase 2A).
+ * All content comes from src/i18n/pages/calculators/en.json via
+ * getPageContent(); all chrome from src/i18n/chrome/en.json.
+ * Rendering lives in src/components/i18n/PageRenderer.astro.
+ * Non-English directory pages are served by
+ * src/pages/[locale]/[page].astro from the same PageRenderer once
+ * their JSON lands.
+ */
+import PageRenderer from '../../components/i18n/PageRenderer.astro';
+import { getEnglishContent } from '../../i18n/pages.ts';
+import { getChrome } from '../../i18n/chrome.ts';
+
+const slug = 'calculators';
+const content = getEnglishContent(slug);
+const chrome = getChrome('en');
+---
+
+<PageRenderer content={content} chrome={chrome} locale="en" slug={slug} />

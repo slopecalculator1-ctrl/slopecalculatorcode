@@ -1,0 +1,688 @@
+{
+  "slug": "",
+  "title": "Calculateur de pente avec étapes et graphique 2027 | CalculatorSlope",
+  "description": "Calculez la pente d’une droite à partir de deux points, d’une équation ou de la montée et de la course. Obtenez des fractions exactes, des décimales, des graphiques et des solutions étape par étape en 2027.",
+  "h1": "Calculateur de pente avec étapes et graphique",
+  "lead": "Trouvez la pente d'une ligne à partir de deux points, d'une équation, d'un graphique ou montez et courez. Obtenez des résultats instantanés, des graphiques interactifs et des solutions étape par étape.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Calculateur de pente",
+      "modeLabel": "Mode calculatrice",
+      "modeTwoPoints": "Deux points",
+      "modeEquation": "Équation",
+      "modeRiseRun": "Montée et course",
+      "modeGraph": "Graphique",
+      "modeTable": "Tableau",
+      "graphModeHint": "Astuce : faites glisser les points sur le graphique ou cliquez sur le graphique pour déplacer le point le plus proche. Les coordonnées ci-dessous se mettent à jour automatiquement.",
+      "pointALegend": "Point A",
+      "pointBLegend": "Point B",
+      "x1Label": "X₁",
+      "y1Label": "Y₁",
+      "x2Label": "X₂",
+      "y2Label": "Y₂",
+      "inputHintPoints": "Entrez un nombre, un nombre décimal ou une fraction.",
+      "equationLabel": "Équation linéaire",
+      "equationHint": "Entrez une équation telle que y = 2x + 1, y = −1/2x + 3, 2x + 4y = 12 ou x = 4.",
+      "riseLabel": "Montée (changement vertical)",
+      "runLabel": "Course (changement horizontal)",
+      "tableHint": "Entrez les paires de coordonnées dans le tableau, puis choisissez les deux lignes à utiliser comme point A et point B.",
+      "tableHeaderA": "Point A",
+      "tableHeaderB": "Point B",
+      "tableHeaderX": "X",
+      "tableHeaderY": "Oui",
+      "tableRemoveHeader": "Supprimer la ligne",
+      "addRowButton": "Ajouter une ligne",
+      "calculateButton": "Calculer la pente",
+      "resetButton": "Réinitialiser",
+      "tryExampleButton": "Essayez un exemple",
+      "resultsHeading": "Résultat",
+      "resultEmptyInitial": "Entrez les coordonnées de deux points pour calculer la pente.",
+      "resultLabel": "Pente",
+      "primaryUndefined": "Indéfini",
+      "copyButton": "Copier le résultat",
+      "graphSummary": "Graphique",
+      "zoomInButton": "Zoomer",
+      "zoomOutButton": "Zoom arrière",
+      "graphResetButton": "Réinitialiser le graphique",
+      "detailsSummary": "Résultats détaillés",
+      "detailExactSlope": "Pente exacte",
+      "detailDecimalSlope": "Pente décimale",
+      "detailClassification": "Classification",
+      "detailRise": "Montée",
+      "detailRun": "Course",
+      "detailLineEquation": "Équation de droite",
+      "detailYIntercept": "Interception Y",
+      "detailXIntercept": "Interception X",
+      "detailSlopePercentage": "Pourcentage de pente",
+      "detailSignedAngle": "Angle de pente signé",
+      "stepsHeading": "Solution étape par étape",
+      "stepsEmpty": "Les étapes de calcul apparaîtront ici après avoir calculé la pente.",
+      "classificationPositive": "Pente positive",
+      "classificationNegative": "Pente négative",
+      "classificationZero": "Pente nulle",
+      "classificationUndefined": "Pente indéfinie",
+      "classificationIdentical": "Pas de ligne unique",
+      "graphTitle": "Graphique de pente",
+      "graphDescription": "Graphique interactif montrant la ligne passant par les deux points. Faites glisser un point pour le modifier ou utilisez les touches fléchées lorsqu'un point est mis au point.",
+      "graphAriaLabel": "Graphique de coordonnées interactif",
+      "graphUndefinedSlopeLabel": "Pente indéfinie",
+      "graphEmptyText": "Entrez deux points pour tracer la ligne."
+    },
+    "templates": {
+      "step1Title": "Étape 1 : Identifiez les deux points",
+      "step1Detail": "Les deux points sont A {pointA} et B {pointB}. Le point A donne x₁ = {x1} et y₁ = {y1} ; le point B donne x₂ = {x2} et y₂ = {y2}.",
+      "step1Result": "A {pointA}, B {pointB}",
+      "stepIdenticalTitle": "Étape 2 : Vérifier si les points déterminent une ligne",
+      "stepIdenticalDetail": "Les deux points sont {pointA}, donc x₂ − x₁ = 0 et y₂ − y₁ = 0. Deux points identiques ne déterminent pas une ligne unique : une infinité de lignes passent par un seul point, il n’y a donc pas de pente unique à calculer.",
+      "stepIdenticalResult": "Pas de ligne unique",
+      "step2Title": "Étape 2 : Écrivez la formule de la pente",
+      "step2Formula": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "step2Detail": "La pente m est la variation de y (la montée) divisée par la variation de x (la course).",
+      "step2Result": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "step3Title": "Étape 3 : Remplacer les coordonnées",
+      "step3Substitution": "m = ({y2} − {y1}) / ({x2} − {x1})",
+      "step3Detail": "Remplacez y₂ par {y2}, y₁ par {y1}, x₂ par {x2} et x₁ par {x1}.",
+      "step3Result": "m = ({y2} − {y1}) / ({x2} − {x1})",
+      "step4Title": "Étape 4 : Calculer la montée et la course",
+      "step4Detail": "Montée = y₂ − y₁ = {y2} − {y1} = {rise}. Course = x₂ − x₁ = {x2} − {x1} = {run}.",
+      "step4Result": "Montée = {rise}, Course = {run}",
+      "step5UndefinedTitle": "Étape 5 : divisez la montée par la course",
+      "step5UndefinedDetail": "L'course est 0, donc la pente serait m = {rise} / 0. La division par zéro n'est pas définie, cette pente ne peut donc pas être calculée sous forme de nombre.",
+      "step5UndefinedResult": "m = indéfini",
+      "step6UndefinedTitle": "Étape 6 : énoncer le résultat",
+      "step6UndefinedDetail": "La ligne passant par les deux points est verticale et une ligne verticale a une pente indéfinie.",
+      "step6UndefinedResult": "La pente n'est pas définie",
+      "step5Title": "Étape 5 : Simplifiez la fraction",
+      "step5ZeroDetail": "La montée est 0, donc m = 0 / {run} = 0. Un numérateur nul donne toujours une pente de 0.",
+      "step5ZeroResult": "m = 0",
+      "step5GcdDetail": "Divisez le numérateur et le dénominateur par leur plus grand diviseur commun, {gcd} : {rise} / {run} = {slope}.",
+      "step5GcdResult": "m = {slope}",
+      "step5SimpleDetail": "La fraction {rise} / {run} se présente déjà sous sa forme la plus simple.",
+      "step5SimpleResult": "m = {slope}",
+      "step5ExactDetail": "La pente se présente déjà sous sa forme la plus simple sous la forme de la fraction exacte {slope}.",
+      "step5ExactResult": "m = {slope}",
+      "step6Title": "Étape 6 : énoncer le résultat",
+      "step6Detail": "La pente de la droite passant par {pointA} et {pointB} est {slope}.",
+      "step6Result": "m = {slope}",
+      "step6ApproxDetail": "La pente de la droite passant par {pointA} et {pointB} est {slope}, ce qui correspond approximativement à {decimal} sous forme décimale.",
+      "step6ApproxResult": "m = {slope} ≈ {decimal}",
+      "primaryDecimalExact": "Approximation décimale : {decimal}",
+      "primaryDecimalApprox": "Approximation décimale : ≈ {decimal}",
+      "primaryNotePositive": "Pente positive — la ligne monte de gauche à droite.",
+      "primaryNoteNegative": "Pente négative — la ligne tombe de gauche à droite.",
+      "primaryNoteZero": "Pente nulle — la ligne est horizontale.",
+      "primaryNoteUndefined": "Pente non définie — la ligne est verticale. La pente n'est pas définie car le changement horizontal est nul.",
+      "primaryNoteIdentical": "Les points sont identiques, ils ne déterminent donc pas une ligne unique.",
+      "errorEmpty": "Vérifiez les entrées ci-dessus – la pente ne peut pas encore être calculée.",
+      "errorDegenerateAll": "Cette équation est satisfaite par chaque point, elle ne détermine donc pas une ligne droite unique.",
+      "errorDegenerateNone": "Cette équation n’a pas de solution, elle ne représente donc pas une ligne droite.",
+      "errorNoUniqueLine": "Cette équation ne représente pas une ligne droite unique.",
+      "errorChooseTwoRows": "Choisissez deux lignes du tableau pour calculer la pente.",
+      "graphDescEmpty": "Aucun graphique n'est encore affiché. Entrez des valeurs valides pour tracer la ligne.",
+      "graphDescIdentical": "Les deux points sont {pointA}, aucune ligne unique ne peut donc être tracée.",
+      "graphDescUndefined": "Graphique de la ligne verticale passant par {pointA} et {pointB}. La pente n'est pas définie.",
+      "graphDescLine": "Graphique de la ligne passant par {pointA} et {pointB}. La droite {direction} avec une pente de {slope}.",
+      "directionPositive": "monte de gauche à droite",
+      "directionNegative": "tombe de gauche à droite",
+      "directionZero": "est horizontal",
+      "graphRunLabel": "Course : {run}",
+      "graphRiseLabel": "Montée : {rise}",
+      "graphPointAriaDraggable": "Pointez {point} sur ({x}, {y}). Utilisez les touches fléchées pour le déplacer.",
+      "graphPointAriaStatic": "Pointez {point} sur ({x}, {y})",
+      "statusIdentical": "Pas de ligne unique : les points sont identiques.",
+      "statusUndefined": "La pente n'est pas définie. La ligne est verticale.",
+      "statusResult": "La pente est {slope}. {classification}.",
+      "statusReset": "Réinitialisation de la calculatrice. Entrez des valeurs pour calculer la pente.",
+      "copyTitle": "Calculateur de pente — CalculatorSlope",
+      "copyPoints": "Points : A {pointA}, B {pointB}",
+      "copySlope": "Pente : {slope} (exacte), décimal {decimal}",
+      "copySlopeClassification": "Pente : {classification}",
+      "copyClassification": "Classification : {classification}",
+      "copyRiseRun": "Montée : {rise}, Course : {run}",
+      "copyEquation": "Équation : {equation}",
+      "copyEquationEmpty": "Équation: -",
+      "copyYIntercept": "Interception Y : {value}",
+      "copyXIntercept": "Interception X : {value}",
+      "copyPercent": "Pourcentage de pente : {value}",
+      "copyAngle": "Angle de pente signé : {value}",
+      "copySuccess": "Copié dans le presse-papiers.",
+      "copyFailed": "Échec de la copie : sélectionnez les résultats manuellement.",
+      "tableRowAAria": "Utiliser la ligne {row} comme point A",
+      "tableRowBAria": "Utiliser la ligne {row} comme point B",
+      "tableRowXAria": "Ligne {row} Valeur X",
+      "tableRowYAria": "Ligne {row} Valeur Y",
+      "tableRemoveAria": "Supprimer la ligne {row}",
+      "tableRemoveButton": "Retirer",
+      "intervalSlope": "Lignes {a} → {b} : pente {slope}",
+      "intervalSlopeEmpty": "Lignes {a} → {b} : —",
+      "intervalSlopesPrefix": "Pentes d'intervalle — {intervals}"
+    }
+  },
+  "webAppName": "Calculateur de pente",
+  "includeWebSite": true,
+  "sections": [
+    {
+      "id": "what-is-a-slope-calculator",
+      "h2": "Qu'est-ce qu'un calculateur de pente ?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/slope-calculator-diagram.svg",
+          "alt": "Diagramme du calculateur de pente : m = 2 — la ligne y = 2x − 1 passant par (2, 3) et (6, 11)",
+          "caption": "Calculateur de pente — m = 2 — la ligne y = 2x − 1 passant par (2, 3) et (6, 11)",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Un **Calculateur de pente** détermine la pente d'une ligne droite : un nombre qui décrit la pente de la ligne et si elle monte ou descend lorsque vous vous déplacez de gauche à droite. Donnez à la calculatrice deux points sur la ligne et elle renvoie la pente sous forme de fraction exacte et décimale, ainsi que l'équation line&rsquo;s et un graphique interactif."
+        },
+        {
+          "type": "p",
+          "text": "La pente est utilisée en algèbre et en géométrie chaque fois qu'une relation en ligne droite est importante : trouver l'équation d'une droite, comparer les taux de changement ou lire les valeurs d'un graphique. Plus la ligne est raide, plus la pente est grande ; une ligne plate a une pente nulle et une ligne verticale n’a aucune pente."
+        }
+      ]
+    },
+    {
+      "id": "slope-formula",
+      "h2": "Formule de pente",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "m = \\frac{y_2 - y_1}{x_2 - x_1}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Symbole",
+            "Signification"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Pente de la ligne"
+            ],
+            [
+              "<em>x&#8321;, y&#8321;</em>",
+              "Coordonnées du premier point"
+            ],
+            [
+              "<em>x&#8322;, y&#8322;</em>",
+              "Coordonnées du deuxième point"
+            ],
+            [
+              "<em>&Delta;y = y&#8322; &minus; y&#8321;</em>",
+              "Changement vertical (montée)"
+            ],
+            [
+              "<em>&Delta;x = x&#8322; &minus; x&#8321;</em>",
+              "Changement horizontal (course)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "La pente est le rapport entre le changement vertical et le changement horizontal. Le dénominateur ne peut pas être nul : lorsque x&#8322; = x&#8321;, les deux points partagent la même abscisse, la ligne est verticale et la pente n'est pas définie."
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "h2": "Comment utiliser le Calculateur de pente",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Calculer la pente à partir de deux points"
+        },
+        {
+          "type": "p",
+          "text": "Choisissez le mode Deux points, entrez les coordonnées du point A et du point B, puis appuyez sur Calculer la pente. La calculatrice affiche la fraction exacte, la valeur décimale, l'équation linéaire et le graphique."
+        },
+        {
+          "type": "h3",
+          "text": "Calculer la pente à partir d'une équation"
+        },
+        {
+          "type": "p",
+          "text": "Choisissez le mode Équation et entrez une équation linéaire, par exemple y = 2x + 1. La calculatrice lit la pente de l'équation et trace la ligne correspondante."
+        },
+        {
+          "type": "h3",
+          "text": "Calculer la pente à l'aide de la montée et la course"
+        },
+        {
+          "type": "p",
+          "text": "Choisissez le mode Montée et course et entrez la montée (changement vertical) et la course (changement horizontal). La pente est la montée divisée par la course."
+        },
+        {
+          "type": "h3",
+          "text": "Calculer la pente à partir d'un graphique ou d'un tableau"
+        },
+        {
+          "type": "p",
+          "text": "En mode Graphique, faites glisser les deux points sur le graphique ou cliquez sur le graphique pour déplacer le point le plus proche. En mode Tableau, entrez les paires de coordonnées dans le tableau et choisissez deux lignes à utiliser comme points. Les deux modes mettent à jour le résultat, les étapes et le graphique ensemble."
+        }
+      ]
+    },
+    {
+      "id": "types-of-slope",
+      "h2": "Types de pente",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Chaque ligne droite appartient à l'un des quatre types suivants, déterminés par le signe de sa pente."
+        },
+        {
+          "type": "typeGrid",
+          "cards": [
+            {
+              "src": "/images/slope-calculator-positive-slope-graph.svg",
+              "alt": "Schéma du calculateur de pente : graphique d'une ligne à pente positive, montant de gauche à droite",
+              "width": 320,
+              "height": 200,
+              "heading": "Pente positive",
+              "text": "Une ligne à pente positive monte de gauche à droite. À mesure que x augmente, y augmente. La droite passant par (2, 3) et (6, 11) a une pente de 2."
+            },
+            {
+              "src": "/images/slope-calculator-negative-slope-graph.svg",
+              "alt": "Diagramme du calculateur de pente : graphique d'une ligne à pente négative, descendant de gauche à droite",
+              "width": 320,
+              "height": 200,
+              "heading": "Pente négative",
+              "text": "Une ligne à pente négative tombe de gauche à droite. À mesure que x augmente, y diminue. La droite passant par (1, 5) et (4, &minus;1) a une pente de &minus;2."
+            },
+            {
+              "src": "/images/slope-calculator-horizontal-line-zero-slope.svg",
+              "alt": "Diagramme du calculateur de pente : graphique d'une ligne horizontale avec une pente nulle",
+              "width": 320,
+              "height": 200,
+              "heading": "Pente nulle",
+              "text": "Une ligne horizontale a une pente nulle. La valeur y ne change jamais, donc la montée est 0, et 0 divisé par toute course non nulle est 0. Les points (2, 4) et (7, 4) donnent une pente de 0."
+            },
+            {
+              "src": "/images/slope-calculator-vertical-line-undefined-slope.svg",
+              "alt": "Diagramme du calculateur de pente : graphique d'une ligne verticale avec une pente indéfinie",
+              "width": 320,
+              "height": 200,
+              "heading": "Pente non définie",
+              "text": "Une ligne verticale a une pente indéfinie. La valeur x ne change jamais, donc l'course est 0 et la division par zéro n'est pas définie. Les points (3, 1) et (3, 8) forment une ligne verticale."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Exemples de calculateur de pente",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Chaque exemple ci-dessous montre le calcul complet. Sélectionnez &ldquo;Try This Sample&rdquo; pour le charger dans la calculatrice ci-dessus."
+        },
+        {
+          "type": "example",
+          "title": "Exemple 1 — Pente positive",
+          "given": "Étant donné : A = (2, 3) et B = (6, 11).",
+          "steps": [
+            "Remplacez dans la formule de pente : m = (11 − 3) / (6 − 2).",
+            "Calculez la montée et la course : montée = 8, course = 4.",
+            "Simplifiez : m = 8 / 4 = 2."
+          ],
+          "answer": "Réponse : m = 2. L'équation de la droite est y = 2x − 1.",
+          "mode": "two-points",
+          "values": {
+            "x1": "2",
+            "y1": "3",
+            "x2": "6",
+            "y2": "11"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Exemple 2 — Pente négative",
+          "given": "Étant donné : A = (1, 5) et B = (4, −1).",
+          "steps": [
+            "Remplacez dans la formule de pente : m = (−1 − 5) / (4 − 1).",
+            "Calculez la montée et la course : montée = −6, course = 3.",
+            "Simplifiez : m = −6 / 3 = −2."
+          ],
+          "answer": "Réponse : m = −2. La ligne tombe de gauche à droite.",
+          "mode": "two-points",
+          "values": {
+            "x1": "1",
+            "y1": "5",
+            "x2": "4",
+            "y2": "-1"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Exemple 3 — Pente fractionnaire",
+          "given": "Étant donné : A = (1, 2) et B = (5, 5).",
+          "steps": [
+            "Remplacez dans la formule de pente : m = (5 − 2) / (5 − 1).",
+            "Calculez la montée et la course : montée = 3, course = 4.",
+            "La fraction 3 / 4 est déjà sous sa forme la plus simple."
+          ],
+          "answer": "Réponse : m = 3/4 = 0.75.",
+          "mode": "two-points",
+          "values": {
+            "x1": "1",
+            "y1": "2",
+            "x2": "5",
+            "y2": "5"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Exemple 4 — Ligne horizontale",
+          "given": "Étant donné : A = (2, 4) et B = (7, 4).",
+          "steps": [
+            "Remplacez dans la formule de pente : m = (4 − 4) / (7 − 2).",
+            "La montée est 0 et la course est 5.",
+            "Simplifiez : m = 0 / 5 = 0."
+          ],
+          "answer": "Réponse : m = 0. La ligne est horizontale.",
+          "mode": "two-points",
+          "values": {
+            "x1": "2",
+            "y1": "4",
+            "x2": "7",
+            "y2": "4"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Exemple 5 — Ligne verticale",
+          "given": "Étant donné : A = (3, 1) et B = (3, 8).",
+          "steps": [
+            "Remplacez dans la formule de pente : m = (8 − 1) / (3 − 3).",
+            "La montée est 7 et la course est 0.",
+            "La division par zéro n'est pas définie, il n'y a donc pas de pente."
+          ],
+          "answer": "Réponse : la pente n'est pas définie. La ligne est verticale.",
+          "mode": "two-points",
+          "values": {
+            "x1": "3",
+            "y1": "1",
+            "x2": "3",
+            "y2": "8"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Exemple 6 — Points identiques",
+          "given": "Étant donné : A = (2, 3) et B = (2, 3).",
+          "steps": [
+            "La montée est 3 − 3 = 0 et la course est 2 − 2 = 0.",
+            "Deux points identiques ne déterminent pas une ligne unique."
+          ],
+          "answer": "Réponse : il n’y a pas de pente à calculer. Les points ne déterminent pas une ligne unique.",
+          "mode": "two-points",
+          "values": {
+            "x1": "2",
+            "y1": "3",
+            "x2": "2",
+            "y2": "3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Calculatrices associées",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Chaque calculatrice sur CalculatorSlope, regroupée selon son utilité. Chaque outil est interactif et montre son fonctionnement étape par étape."
+        },
+        {
+          "type": "search"
+        },
+        {
+          "type": "relatedGroups"
+        },
+        {
+          "type": "p",
+          "text": "<a href=\"/calculators/\">Parcourez tous les calculateurs de pente </a> sur une seule page."
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Questions fréquentes",
+    "items": [
+      {
+        "question": "Comment trouver la pente entre deux points ?",
+        "answer": "Utilisez la formule m = (y₂ − y₁) / (x₂ − x₁). Soustrayez les coordonnées y, soustrayez les coordonnées x, puis divisez. Par exemple, les points (2, 3) et (6, 11) donnent (11 − 3) / (6 − 2) = 8 / 4 = 2."
+      },
+      {
+        "question": "Quelle est la formule de la pente ?",
+        "answer": "La formule de la pente est m = (y₂ − y₁) / (x₂ − x₁), où (x₁, y₁) et (x₂, y₂) sont deux points de la ligne. En d’autres termes, la pente est la montée sur la course : le changement vertical divisé par le changement horizontal."
+      },
+      {
+        "question": "Une pente peut-elle être négative ?",
+        "answer": "Oui. Une pente négative signifie que la ligne descend lorsque vous vous déplacez de gauche à droite. Par exemple, la droite passant par (1, 5) et (4, −1) a une pente de −2."
+      },
+      {
+        "question": "Quelle est la pente d’une ligne horizontale ?",
+        "answer": "La pente d'une ligne horizontale est 0. Les valeurs y sont égales, donc la montée est 0, et 0 divisé par toute course non nulle est 0."
+      },
+      {
+        "question": "Pourquoi la pente d’une ligne verticale n’est-elle pas définie ?",
+        "answer": "Une ligne verticale a la même coordonnée x en chaque point, donc le changement horizontal (course) est 0. La pente est la montée divisée par le parcours, et la division par zéro n'est pas définie, donc une ligne verticale n'a pas de pente."
+      },
+      {
+        "question": "Puis-je calculer la pente en utilisant des fractions et des décimales ?",
+        "answer": "Oui. Entrez des fractions telles que 1/2 ou des décimales telles que 0.75 dans n'importe quel champ de coordonnées. La calculatrice renvoie la fraction simplifiée exacte ainsi que la valeur décimale."
+      },
+      {
+        "question": "Comment trouver la pente à partir d’une équation linéaire ?",
+        "answer": "Si l'équation s'écrit y = mx + b, la pente est m, le nombre multiplié par x. Par exemple, y = 2x + 1 a une pente de 2. Vous pouvez également passer cette calculatrice en mode Équation et saisir directement l'équation."
+      },
+      {
+        "question": "Que se passe-t-il lorsque les deux points de coordonnées sont identiques ?",
+        "answer": "Deux points identiques ne déterminent pas une ligne unique — une infinité de lignes passent par un seul point — il n'y a donc pas de pente à calculer. La calculatrice indique \"Aucune ligne unique\" au lieu d'une pente."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Comment utiliser le Calculateur de pente",
+    "steps": [
+      {
+        "name": "Calculer la pente à partir de deux points",
+        "text": "Choisissez le mode Deux points, entrez les coordonnées du point A et du point B, puis appuyez sur Calculer la pente. La calculatrice affiche la fraction exacte, la valeur décimale, l'équation linéaire et le graphique."
+      },
+      {
+        "name": "Calculer la pente à partir d'une équation",
+        "text": "Choisissez le mode Équation et entrez une équation linéaire, par exemple y = 2x + 1. La calculatrice lit la pente de l'équation et trace la ligne correspondante."
+      },
+      {
+        "name": "Calculer la pente à l'aide de la montée et la course",
+        "text": "Choisissez le mode Montée et course et entrez la montée (changement vertical) et la course (changement horizontal). La pente est la montée divisée par la course."
+      },
+      {
+        "name": "Calculer la pente à partir d'un graphique ou d'un tableau",
+        "text": "En mode Graphique, faites glisser les deux points sur le graphique ou cliquez sur le graphique pour déplacer le point le plus proche. En mode Tableau, entrez les paires de coordonnées dans le tableau et choisissez deux lignes à utiliser comme points. Les deux modes mettent à jour le résultat, les étapes et le graphique ensemble."
+      }
+    ]
+  },
+  "tryIt": "Essayer cet exemple",
+  "breadcrumbs": [],
+  "authorNote": "<strong>Auteur : James Smith</strong><br />\nLe contenu mathématique de cette page suit les normes éditoriales de CalculatorSlope : les formules sont vérifiées, les exemples sont tirés de la calculatrice elle-même et les cas particuliers sont indiqués clairement.",
+  "relatedGroups": [
+    {
+      "heading": "Mathématiques de base",
+      "entries": [
+        {
+          "name": "Calculateur de forme pente-ordonnée à l’origine",
+          "href": "/slope-intercept-form-calculator/",
+          "description": "Trouvez la pente et l'ordonnée à l'origine d'une ligne sous la forme y = mx + b."
+        },
+        {
+          "name": "Calculateur de forme point-pente",
+          "href": "/point-slope-form-calculator/",
+          "description": "Écrivez une ligne sous forme de point-pente à partir d'un point et d'une pente."
+        },
+        {
+          "name": "Calculateur d’équation de droite",
+          "href": "/line-equation-calculator/",
+          "description": "Trouvez l'équation d'une droite à partir de deux points, sous forme de pente à l'origine, de point-pente et sous forme standard."
+        },
+        {
+          "name": "Calculateur de droites parallèles et perpendiculaires",
+          "href": "/parallel-perpendicular-line-calculator/",
+          "description": "Trouver une ligne parallèle ou perpendiculaire à une ligne donnée passant par un point."
+        },
+        {
+          "name": "Calculateur de pente à partir d’un tableau",
+          "href": "/table-slope-calculator/",
+          "description": "Trouvez la pente à partir d’un tableau de valeurs, avec le graphique à côté."
+        },
+        {
+          "name": "Calculateur de pente par montée et course",
+          "href": "/rise-over-run-calculator/",
+          "description": "Recherchez la pente, la montée ou la course à partir des deux autres valeurs."
+        },
+        {
+          "name": "Calculateur de taux de variation moyen",
+          "href": "/average-rate-change-calculator/",
+          "description": "Trouvez le taux de changement moyen d’une fonction sur un intervalle."
+        }
+      ]
+    },
+    {
+      "heading": "Conversions",
+      "entries": [
+        {
+          "name": "Calculateur de pente en pourcentage",
+          "href": "/slope-percentage-calculator/",
+          "description": "Convertissez une pente en pourcentage et une nouvelle pente en pourcentage."
+        },
+        {
+          "name": "Calculateur de conversion pente en degrés",
+          "href": "/slope-to-degrees-calculator/",
+          "description": "Convertissez une pente en angle en degrés, puis reconvertissez les degrés en pente."
+        },
+        {
+          "name": "Calculateur de ratio de pente",
+          "href": "/slope-ratio-calculator/",
+          "description": "Exprimez une pente sous forme de rapport, tel que 1:12."
+        },
+        {
+          "name": "Calculateur de conversion de pente",
+          "href": "/slope-conversion-calculator/",
+          "description": "Convertissez une pente entre pourcentage, degrés, rapport et décimal."
+        },
+        {
+          "name": "Calculateur de déclivité de pente",
+          "href": "/slope-grade-calculator/",
+          "description": "Trouvez la pente d'une pente en pourcentage, à partir de la montée et de la course."
+        }
+      ]
+    },
+    {
+      "heading": "Construction et bâtiment",
+      "entries": [
+        {
+          "name": "Calculateur de pente de toit",
+          "href": "/roof-pitch-calculator/",
+          "description": "Déterminez la pente du toit à partir de la montée et de la course, sous forme de rapport ou d'angle."
+        },
+        {
+          "name": "Calculateur de pente de rampe",
+          "href": "/ramp-slope-calculator/",
+          "description": "Vérifiez la pente d'une rampe depuis sa montée et sa course."
+        },
+        {
+          "name": "Calculateur de pente de route",
+          "href": "/road-slope-calculator/",
+          "description": "Trouvez la pente d'une route à partir de sa montée et de son parcours."
+        },
+        {
+          "name": "Calculateur de pente de drainage",
+          "href": "/drainage-slope-calculator/",
+          "description": "Trouvez la pente nécessaire pour que l'eau s'écoule, en fonction de la chute et de la distance."
+        },
+        {
+          "name": "Calculateur de pente de tuyau",
+          "href": "/pipe-slope-calculator/",
+          "description": "Trouvez la pente d'un tuyau à partir de sa chute et de sa distance."
+        },
+        {
+          "name": "Calculateur de pente paysagère",
+          "href": "/landscape-slope-calculator/",
+          "description": "Trouvez la pente du terrain pour l'aménagement paysager et le nivellement."
+        }
+      ]
+    },
+    {
+      "heading": "Accessibilité",
+      "entries": [
+        {
+          "name": "Calculateur de rampe ADA",
+          "href": "/ada-ramp-calculator/",
+          "description": "Vérifiez une rampe par rapport à la pente maximale ADA de 1:12 (8.33%)."
+        }
+      ]
+    },
+    {
+      "heading": "Mesures et unités",
+      "entries": [
+        {
+          "name": "Calculateur de pente par hauteur et distance",
+          "href": "/height-distance-slope-calculator/",
+          "description": "Recherchez la hauteur, la distance ou la pente à partir des deux autres valeurs."
+        },
+        {
+          "name": "Calculateur de pente en pieds et pouces",
+          "href": "/feet-inches-slope-calculator/",
+          "description": "Calculez la pente avec des entrées en pieds et en pouces."
+        },
+        {
+          "name": "Calculateur de pente métrique",
+          "href": "/metric-slope-calculator/",
+          "description": "Calculez la pente avec des unités métriques."
+        }
+      ]
+    },
+    {
+      "heading": "Données et spécialisé",
+      "entries": [
+        {
+          "name": "Calculateur de régression linéaire",
+          "href": "/linear-regression-calculator/",
+          "description": "Ajustez la ligne la mieux ajustée des moindres carrés à un ensemble de points de données, avec R² et les résidus."
+        },
+        {
+          "name": "Calculateur de pente NumPy",
+          "href": "/numpy-slope-calculator/",
+          "description": "Trouvez la pente à la manière NumPy, avec du code np.polyfit exécutable pour vos données."
+        },
+        {
+          "name": "Calculateur de pente QGIS",
+          "href": "/qgis-slope-calculator/",
+          "description": "Calculez la pente du terrain à partir des données d'élévation, comme le fait QGIS."
+        },
+        {
+          "name": "Calculateur de pente Desmos",
+          "href": "/desmos-slope-calculator/",
+          "description": "Trouvez la pente à partir de points ou d'équations, à la manière Desmos, avec un graphique déplaçable."
+        },
+        {
+          "name": "Calculateur de pente de golf",
+          "href": "/golf-slope-calculator/",
+          "description": "Calculez un différentiel de handicap de golf ou un handicap de parcours à partir de l'slope rating."
+        }
+      ]
+    }
+  ],
+  "search": {
+    "label": "Rechercher une calculatrice",
+    "placeholder": "Rechercher une calculatrice…",
+    "clearLabel": "Effacer la recherche",
+    "countTemplate": "Affichage de {shown} calculatrices sur {total}",
+    "noResultsTemplate": "Aucune calculatrice ne correspond à « {query} ». Essayez une autre recherche.",
+    "targetId": "related-calculators"
+  }
+}

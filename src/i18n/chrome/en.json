@@ -1,0 +1,386 @@
+{
+  "backToTop": "Back to top",
+  "breadcrumbHome": "Home",
+  "breadcrumbLabel": "Breadcrumb",
+  "footer": {
+    "allCalculators": "All Calculators",
+    "browse": "Browse",
+    "calculators": "Calculators",
+    "company": "Company",
+    "contact": "Contact",
+    "copyright": "© {year} CalculatorSlope. All rights reserved.",
+    "description": "Free slope calculators with exact fractions, step-by-step solutions, and interactive graphs.",
+    "legal": "Legal"
+  },
+  "footerCalculators": [
+    {
+      "group": "Core Math",
+      "links": [
+        {
+          "label": "Slope Calculator",
+          "href": "/"
+        },
+        {
+          "label": "Slope Intercept Form Calculator",
+          "href": "/slope-intercept-form-calculator/"
+        },
+        {
+          "label": "Point Slope Form Calculator",
+          "href": "/point-slope-form-calculator/"
+        },
+        {
+          "label": "Equation of a Line Calculator",
+          "href": "/line-equation-calculator/"
+        },
+        {
+          "label": "Parallel and Perpendicular Line Calculator",
+          "href": "/parallel-perpendicular-line-calculator/"
+        },
+        {
+          "label": "Slope from Table Calculator",
+          "href": "/table-slope-calculator/"
+        },
+        {
+          "label": "Rise Over Run Calculator",
+          "href": "/rise-over-run-calculator/"
+        },
+        {
+          "label": "Rate of Change Calculator",
+          "href": "/average-rate-change-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Conversions",
+      "links": [
+        {
+          "label": "Slope Percentage Calculator",
+          "href": "/slope-percentage-calculator/"
+        },
+        {
+          "label": "Slope to Degrees Calculator",
+          "href": "/slope-to-degrees-calculator/"
+        },
+        {
+          "label": "Slope Ratio Calculator",
+          "href": "/slope-ratio-calculator/"
+        },
+        {
+          "label": "Slope Conversion Calculator",
+          "href": "/slope-conversion-calculator/"
+        },
+        {
+          "label": "Slope Grade Calculator",
+          "href": "/slope-grade-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Construction & Building",
+      "links": [
+        {
+          "label": "Roof Pitch Calculator",
+          "href": "/roof-pitch-calculator/"
+        },
+        {
+          "label": "Ramp Slope Calculator",
+          "href": "/ramp-slope-calculator/"
+        },
+        {
+          "label": "Road Slope Calculator",
+          "href": "/road-slope-calculator/"
+        },
+        {
+          "label": "Drainage Slope Calculator",
+          "href": "/drainage-slope-calculator/"
+        },
+        {
+          "label": "Pipe Slope Calculator",
+          "href": "/pipe-slope-calculator/"
+        },
+        {
+          "label": "Landscape Slope Calculator",
+          "href": "/landscape-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Accessibility",
+      "links": [
+        {
+          "label": "ADA Ramp Calculator",
+          "href": "/ada-ramp-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Measurement & Units",
+      "links": [
+        {
+          "label": "Height & Distance Slope Calculator",
+          "href": "/height-distance-slope-calculator/"
+        },
+        {
+          "label": "Feet & Inches Slope Calculator",
+          "href": "/feet-inches-slope-calculator/"
+        },
+        {
+          "label": "Metric Slope Calculator",
+          "href": "/metric-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Data & Specialized",
+      "links": [
+        {
+          "label": "Linear Regression Calculator",
+          "href": "/linear-regression-calculator/"
+        },
+        {
+          "label": "NumPy Slope Calculator",
+          "href": "/numpy-slope-calculator/"
+        },
+        {
+          "label": "QGIS Slope Calculator",
+          "href": "/qgis-slope-calculator/"
+        },
+        {
+          "label": "Desmos Slope Calculator",
+          "href": "/desmos-slope-calculator/"
+        },
+        {
+          "label": "Golf Slope Calculator",
+          "href": "/golf-slope-calculator/"
+        }
+      ]
+    }
+  ],
+  "footerCompany": [
+    {
+      "label": "About Us",
+      "href": "/about/"
+    },
+    {
+      "label": "Editorial Policy",
+      "href": "/editorial-policy/"
+    },
+    {
+      "label": "Contact Us",
+      "href": "/contact/"
+    }
+  ],
+  "footerLegal": [
+    {
+      "label": "Privacy Policy",
+      "href": "/privacy-policy/"
+    },
+    {
+      "label": "Terms of Use",
+      "href": "/terms-of-use/"
+    }
+  ],
+  "languageLabel": "Language",
+  "mainNavLabel": "Main navigation",
+  "nav": {
+    "about": "About",
+    "calculators": "Calculators",
+    "contact": "Contact Us",
+    "home": "Home",
+    "menu": "Menu"
+  },
+  "navGroups": [
+    {
+      "group": "Core Math",
+      "links": [
+        {
+          "label": "Slope Calculator",
+          "href": "/"
+        },
+        {
+          "label": "Two-Point Slope Calculator",
+          "href": "/"
+        },
+        {
+          "label": "Slope Calculator from Coordinates",
+          "href": "/"
+        },
+        {
+          "label": "Slope Calculator with Graph",
+          "href": "/"
+        },
+        {
+          "label": "Linear Slope Calculator",
+          "href": "/"
+        },
+        {
+          "label": "Geometry Slope Calculator",
+          "href": "/"
+        },
+        {
+          "label": "Negative Slope Calculator",
+          "href": "/#types-of-slope"
+        },
+        {
+          "label": "Slope Intercept Form Calculator",
+          "href": "/slope-intercept-form-calculator/"
+        },
+        {
+          "label": "Point Slope Form Calculator",
+          "href": "/point-slope-form-calculator/"
+        },
+        {
+          "label": "Equation of a Line Calculator",
+          "href": "/line-equation-calculator/"
+        },
+        {
+          "label": "Parallel and Perpendicular Line Calculator",
+          "href": "/parallel-perpendicular-line-calculator/"
+        },
+        {
+          "label": "Slope from Table Calculator",
+          "href": "/table-slope-calculator/"
+        },
+        {
+          "label": "Rise Over Run Calculator",
+          "href": "/rise-over-run-calculator/"
+        },
+        {
+          "label": "Rate of Change Calculator",
+          "href": "/average-rate-change-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Conversions",
+      "links": [
+        {
+          "label": "Slope Percentage Calculator",
+          "href": "/slope-percentage-calculator/"
+        },
+        {
+          "label": "Slope to Degrees Calculator",
+          "href": "/slope-to-degrees-calculator/"
+        },
+        {
+          "label": "Slope Ratio Calculator",
+          "href": "/slope-ratio-calculator/"
+        },
+        {
+          "label": "Slope Conversion Calculator",
+          "href": "/slope-conversion-calculator/"
+        },
+        {
+          "label": "Slope Grade Calculator",
+          "href": "/slope-grade-calculator/"
+        },
+        {
+          "label": "Engineering Slope Calculator",
+          "href": "/slope-percentage-calculator/"
+        },
+        {
+          "label": "Construction Slope Calculator",
+          "href": "/slope-percentage-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Construction & Building",
+      "links": [
+        {
+          "label": "Roof Pitch Calculator",
+          "href": "/roof-pitch-calculator/"
+        },
+        {
+          "label": "Ramp Slope Calculator",
+          "href": "/ramp-slope-calculator/"
+        },
+        {
+          "label": "Road Slope Calculator",
+          "href": "/road-slope-calculator/"
+        },
+        {
+          "label": "Drainage Slope Calculator",
+          "href": "/drainage-slope-calculator/"
+        },
+        {
+          "label": "Pipe Slope Calculator",
+          "href": "/pipe-slope-calculator/"
+        },
+        {
+          "label": "Landscape Slope Calculator",
+          "href": "/landscape-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Accessibility",
+      "links": [
+        {
+          "label": "ADA Ramp Calculator",
+          "href": "/ada-ramp-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Measurement & Units",
+      "links": [
+        {
+          "label": "Height & Distance Slope Calculator",
+          "href": "/height-distance-slope-calculator/"
+        },
+        {
+          "label": "Feet & Inches Slope Calculator",
+          "href": "/feet-inches-slope-calculator/"
+        },
+        {
+          "label": "Metric Slope Calculator",
+          "href": "/metric-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Data & Specialized",
+      "links": [
+        {
+          "label": "Linear Regression Calculator",
+          "href": "/linear-regression-calculator/"
+        },
+        {
+          "label": "NumPy Slope Calculator",
+          "href": "/numpy-slope-calculator/"
+        },
+        {
+          "label": "QGIS Slope Calculator",
+          "href": "/qgis-slope-calculator/"
+        },
+        {
+          "label": "Desmos Slope Calculator",
+          "href": "/desmos-slope-calculator/"
+        },
+        {
+          "label": "Golf Slope Calculator",
+          "href": "/golf-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Browse",
+      "links": [
+        {
+          "label": "All Calculators",
+          "href": "/calculators/"
+        }
+      ]
+    }
+  ],
+  "search": {
+    "clearLabel": "Clear search",
+    "countTemplate": "Showing {shown} of {total} calculators",
+    "label": "Search calculators",
+    "noResultsTemplate": "No calculators match “{query}”. Try a different search.",
+    "placeholder": "Search calculators…"
+  },
+  "skipLink": "Skip to main content",
+  "useButtonTemplate": "Use {name}"
+}

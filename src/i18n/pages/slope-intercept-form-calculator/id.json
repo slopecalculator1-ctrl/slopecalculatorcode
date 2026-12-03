@@ -1,0 +1,477 @@
+{
+  "slug": "slope-intercept-form-calculator",
+  "title": "Kalkulator Bentuk Slope-Intercept (y = mx + b) – Langkah 2027",
+  "description": "Temukan bentuk slope-intercept y = mx + b dari kemiringan dan perpotongan, kemiringan dan titik, dua titik, atau persamaan bentuk standar pada 2027, dengan langkah.",
+  "h1": "Kalkulator Bentuk Slope-Intercept",
+  "lead": "**Kalkulator Bentuk Slope-Intercept** menulis garis lurus apa pun sebagai y = mx + b. Masukkan kemiringan dan perpotongan-y, kemiringan dan titik, dua titik, atau persamaan bentuk standar, dan dapatkan bentuk slope-intercept beserta perpotongannya, langkah, dan grafik.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Kalkulator bentuk slope-intercept",
+      "modeLabel": "Mode kalkulator",
+      "modeSlopeIntercept": "Kemiringan & Perpotongan",
+      "modeSlopePoint": "Kemiringan & Titik",
+      "modeTwoPoints": "Dua Titik",
+      "modeConvert": "Konversi Persamaan",
+      "modeYIntercept": "Cari Perpotongan-Y",
+      "slopeLabel": "Kemiringan (m)",
+      "yInterceptLabel": "Perpotongan-Y (b)",
+      "slopeSliderLabel": "Sesuaikan kemiringan (m)",
+      "yInterceptSliderLabel": "Sesuaikan perpotongan-y (b)",
+      "inputHint": "Masukkan angka, desimal, atau pecahan.",
+      "slopePointHint": "Masukkan kemiringan dan satu titik pada garis.",
+      "twoPointsHint": "Masukkan koordinat dua titik pada garis.",
+      "pointALabel": "Titik A",
+      "pointBLabel": "Titik B",
+      "convertLabel": "Persamaan linear",
+      "convertHint": "Masukkan persamaan seperti y = 2x + 1, 2x + 4y = 12, atau x = 4.",
+      "yintHint": "Masukkan persamaan seperti y = 2x + 1 atau 2x + 4y = 12 untuk menemukan perpotongan-y.",
+      "calculateButton": "Hitung",
+      "resetButton": "Atur Ulang",
+      "tryExampleButton": "Coba Contoh",
+      "resultsHeading": "Hasil",
+      "resultEmptyInitial": "Masukkan kemiringan dan perpotongan-y untuk menghitung bentuk slope-intercept.",
+      "resultLabel": "Bentuk slope-intercept",
+      "copyButton": "Salin Hasil",
+      "graphSummary": "Grafik",
+      "zoomInButton": "Perbesar",
+      "zoomOutButton": "Perkecil",
+      "graphResetButton": "Atur Ulang Grafik",
+      "detailsSummary": "Hasil terperinci",
+      "detailSlope": "Kemiringan (m)",
+      "detailYIntercept": "Perpotongan-Y (b)",
+      "detailXIntercept": "Perpotongan-X",
+      "detailStandard": "Bentuk standar",
+      "detailPointSlope": "Bentuk titik-kemiringan",
+      "detailClassification": "Klasifikasi",
+      "stepsHeading": "Solusi langkah demi langkah",
+      "stepsEmpty": "Langkah perhitungan akan muncul di sini setelah Anda menghitung bentuk slope-intercept.",
+      "graphTitle": "Grafik garis",
+      "graphDescription": "Grafik interaktif yang menunjukkan garis. Seret titik untuk mengubahnya, atau gunakan tombol panah saat titik difokuskan.",
+      "graphAriaLabel": "Grafik koordinat interaktif",
+      "graphEmptyText": "Masukkan nilai untuk menggambar garis."
+    },
+    "templates": {
+      "errorDistinctPoints": "Masukkan dua titik berbeda untuk menentukan garis yang unik.",
+      "errorDegenerateAll": "Persamaan ini dipenuhi oleh setiap titik, sehingga tidak menentukan satu garis lurus yang unik.",
+      "errorDegenerateNone": "Persamaan ini tidak memiliki solusi, sehingga tidak mewakili garis lurus.",
+      "errorNoUniqueLine": "Persamaan ini tidak mewakili garis lurus yang unik.",
+      "errorEmpty": "Periksa input di atas — bentuk slope-intercept belum dapat dihitung.",
+      "graphDescEmpty": "Belum ada grafik yang ditampilkan. Masukkan nilai yang valid untuk menggambar garis.",
+      "graphDescLine": "Grafik garis {equation}. Garis memotong sumbu-y di (0, {yInt}) dan sumbu-x di ({xInt}, 0).",
+      "graphDescLineNoXInt": "Grafik garis {equation}. Garis memotong sumbu-y di (0, {yInt}).",
+      "graphDescVertical": "Grafik garis vertikal {equation}. Garis tidak dapat ditulis sebagai y = mx + b.",
+      "noteNoYIntercept": "Garis vertikal tidak pernah memotong sumbu-y, sehingga tidak memiliki perpotongan-y.",
+      "noteVertical": "Garis vertikal tidak dapat ditulis dalam bentuk slope-intercept, karena kemiringannya tidak terdefinisi.",
+      "noteHorizontal": "Garis horizontal — kemiringannya 0.",
+      "noteNegative": "Kemiringan negatif — garis turun dari kiri ke kanan.",
+      "notePositive": "Kemiringan positif — garis naik dari kiri ke kanan.",
+      "classificationVertical": "Garis vertikal",
+      "classificationZero": "Kemiringan nol",
+      "classificationNegative": "Kemiringan negatif",
+      "classificationPositive": "Kemiringan positif",
+      "primaryNoYIntercept": "Tidak ada perpotongan-y",
+      "statusNoYIntercept": "Tidak ada perpotongan-y: garisnya vertikal.",
+      "statusVertical": "Garis vertikal {equation}. Garis tidak memiliki bentuk slope-intercept.",
+      "statusResult": "Bentuk slope-intercept adalah {equation}.",
+      "statusReset": "Kalkulator diatur ulang. Masukkan nilai untuk menghitung bentuk slope-intercept.",
+      "copyTitle": "Kalkulator Bentuk Slope-Intercept — CalculatorSlope",
+      "copySlopeIntercept": "Bentuk slope-intercept: {equation}",
+      "copyLineNoForm": "Garis: {equation} (tanpa bentuk slope-intercept)",
+      "copySlope": "Kemiringan: {slope}",
+      "copySlopeUndefined": "Kemiringan: tidak terdefinisi",
+      "copyYIntercept": "Perpotongan-Y: {value}",
+      "copyYInterceptEmpty": "Perpotongan-Y: —",
+      "copyXIntercept": "Perpotongan-X: {value}",
+      "copyXInterceptEmpty": "Perpotongan-X: —",
+      "copyStandard": "Bentuk standar: {equation}",
+      "copyPointSlope": "Bentuk titik-kemiringan: {form}",
+      "copyPointSlopeEmpty": "Bentuk titik-kemiringan: —",
+      "copySuccess": "Disalin ke papan klip.",
+      "copyFailed": "Penyalinan gagal — pilih hasilnya secara manual.",
+      "detailSlopeUndefined": "Tidak terdefinisi",
+      "detailSlopeApprox": "{slope} (≈ {decimal})",
+      "detailXInterceptEvery": "Setiap titik pada garis",
+      "graphRunLabel": "Jarak datar: {run}",
+      "graphRiseLabel": "Kenaikan: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphUndefinedSlope": "Kemiringan tidak terdefinisi",
+      "graphYIntPrefix": "perpotongan-y",
+      "graphXIntPrefix": "perpotongan-x",
+      "graphPointAriaDraggable": "Titik {name} di ({x}, {y}). Gunakan tombol panah untuk memindahkannya.",
+      "graphPointAriaStatic": "Titik {name} di ({x}, {y})",
+      "stepTitleFindXInt": "Langkah {n}: Temukan perpotongan-x",
+      "stepXInterceptInfiniteDetail": "Garisnya adalah y = 0, sumbu-x itu sendiri, sehingga setiap titik pada garis adalah perpotongan-x. Tidak ada satu nilai perpotongan-x.",
+      "stepXInterceptInfiniteResult": "Perpotongan-x yang tak berhingga banyaknya",
+      "stepXInterceptNoneDetail": "Garisnya horizontal dan tidak pernah memotong sumbu-x, sehingga tidak memiliki perpotongan-x.",
+      "stepXInterceptNoneResult": "Tidak ada perpotongan-x",
+      "stepXInterceptFormula": "x = −b / m",
+      "stepXInterceptSubstitution": "x = {negB} / {m} = {xInt}",
+      "stepXInterceptDetail": "Perpotongan-x adalah tempat y = 0. Tetapkan y = 0 dalam y = mx + b dan selesaikan untuk x.",
+      "stepXInterceptResult": "perpotongan-x = {xInt}",
+      "stepTitleStateResult": "Langkah {n}: Nyatakan hasil",
+      "stepStateResultDetail": "Bentuk slope-intercept adalah {equation}. Kemiringannya adalah {m}, sehingga garis {classification}.",
+      "stepClassificationHorizontal": "horizontal",
+      "stepClassificationFalls": "turun dari kiri ke kanan",
+      "stepClassificationRises": "naik dari kiri ke kanan",
+      "stepTitleIdentifySI": "Langkah 1: Kenali kemiringan dan perpotongan-y",
+      "stepIdentifySIDetail": "Kemiringannya adalah m = {m} dan perpotongan-y adalah b = {b}. Garis memotong sumbu-y di (0, {b}).",
+      "stepIdentifySIResult": "m = {m}, b = {b}",
+      "stepTitleWriteForm": "Langkah {n}: Tulis bentuk slope-intercept",
+      "stepWriteFormFormula": "y = mx + b",
+      "stepWriteFormDetail": "Dalam y = mx + b, m adalah kemiringan dan b adalah perpotongan-y.",
+      "stepWriteFormResult": "y = mx + b",
+      "stepTitleSubstitute": "Langkah 3: Substitusikan m dan b",
+      "stepSubstituteDetail": "Ganti m dengan {m} dan b dengan {b}.",
+      "stepTitleIdentifySP": "Langkah 1: Kenali kemiringan dan titik",
+      "stepIdentifySPDetail": "Kemiringannya adalah m = {m} dan garis melalui {point}, sehingga x₁ = {x1} dan y₁ = {y1}.",
+      "stepIdentifySPResult": "m = {m}, titik {point}",
+      "stepTitleFindB": "Langkah {n}: Temukan perpotongan-y",
+      "stepFindBFormula": "b = y₁ − mx₁",
+      "stepFindBSubstitution": "b = {y1} − {m} × {x1} = {y1} − {mx1} = {b}",
+      "stepFindBDetail": "Perpotongan-y b adalah nilai y ketika x = 0. Substitusikan titik yang diketahui ke dalam y = mx + b dan selesaikan untuk b.",
+      "stepFindBResult": "b = {b}",
+      "stepTwoPointsFindBDetail": "Substitusikan titik pertama ke dalam y = mx + b dan selesaikan untuk b.",
+      "stepIdenticalDetail": "Dua titik yang sama tidak menentukan garis yang unik, sehingga tidak ada bentuk slope-intercept untuk ditulis.",
+      "stepIdenticalResult": "Tidak ada garis unik",
+      "stepVerticalDetail": "Garis vertikal tidak dapat ditulis sebagai y = mx + b, karena kemiringannya tidak terdefinisi. Garisnya adalah {standard}.",
+      "stepVerticalResult": "Tidak ada bentuk slope-intercept",
+      "stepTitleCheck": "Langkah 1: Periksa persamaan",
+      "stepCheckDetail": "Persamaan ini tidak mewakili garis lurus yang unik, sehingga tidak ada bentuk slope-intercept untuk dicari.",
+      "stepCheckResult": "Tidak ada garis unik",
+      "stepTitleIdentifyLine": "Langkah 1: Kenali garis",
+      "stepIdentifyLineDetail": "Persamaan itu menggambarkan garis vertikal {standard}. Garis vertikal memiliki kemiringan yang tidak terdefinisi.",
+      "stepIdentifyLineDetailYInt": "Persamaan itu menggambarkan garis vertikal {standard}.",
+      "stepWriteFormVerticalDetail": "Garis vertikal tidak dapat ditulis sebagai y = mx + b, karena bentuk itu membutuhkan kemiringan yang terdefinisi. Garisnya adalah {standard}.",
+      "stepWriteFormVerticalResult": "Tidak ada bentuk slope-intercept",
+      "stepTitleRead": "Langkah 1: Baca kemiringan dan perpotongan-y",
+      "stepReadDetail": "Persamaan sudah dalam bentuk slope-intercept, sehingga kemiringannya adalah m = {m} dan perpotongan-y adalah b = {b}.",
+      "stepReadDetailPlain": "Kemiringannya adalah m = {m} dan perpotongan-y adalah b = {b}.",
+      "stepTitleIdentifyABC": "Langkah 1: Kenali A, B, dan C",
+      "stepIdentifyABCDetail": "Dalam bentuk standar Ax + By = C, A = {a}, B = {b}, dan C = {c}.",
+      "stepIdentifyABCResult": "A = {a}, B = {b}, C = {c}",
+      "stepTitleFindSlopeB": "Langkah 2: Temukan kemiringan dan perpotongan-y",
+      "stepFindSlopeBFormula": "m = −A / B,  b = C / B  (B ≠ 0)",
+      "stepFindSlopeBSubstitution": "m = −({a}) / {b} = {m}; b = {c} / {b} = {bVal}",
+      "stepFindSlopeBDetail": "Selesaikan Ax + By = C untuk y: By = −Ax + C, lalu bagi dengan B.",
+      "stepFindSlopeBResult": "m = {m}, b = {bVal}",
+      "stepCheckYIntDetail": "Persamaan ini tidak mewakili garis lurus yang unik, sehingga tidak ada perpotongan-y untuk dicari.",
+      "stepFindYIntVerticalDetail": "Garis vertikal tidak pernah memotong sumbu-y, sehingga tidak memiliki perpotongan-y. Perpotongan-x adalah {xInt}.",
+      "stepFindYIntVerticalResult": "Tidak ada perpotongan-y",
+      "stepTitleIdentifyBC": "Langkah 1: Kenali B dan C",
+      "stepIdentifyBCDetail": "Dalam bentuk standar Ax + By = C, B = {b} dan C = {c}.",
+      "stepIdentifyBCResult": "B = {b}, C = {c}",
+      "stepTitleSolveYInt": "Langkah 2: Selesaikan untuk perpotongan-y",
+      "stepSolveYIntFormula": "b = C / B  (B ≠ 0)",
+      "stepSolveYIntSubstitution": "b = {c} / {b} = {bVal}",
+      "stepSolveYIntDetail": "Perpotongan-y adalah nilai y ketika x = 0. Menetapkan x = 0 dalam Ax + By = C menghasilkan By = C, sehingga b = C / B.",
+      "stepSolveYIntResult": "b = {bVal}",
+      "stepStateYIntDetail": "Garis memotong sumbu-y di (0, {b}).",
+      "stepStateYIntResult": "perpotongan-y = {b}",
+      "stepTitleReadYInt": "Langkah 1: Baca perpotongan-y",
+      "stepReadYIntDetail": "Persamaan dalam bentuk slope-intercept, sehingga perpotongan-y adalah suku tetap: b = {b}.",
+      "stepReadYIntResult": "b = {b}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Diagram Kalkulator Bentuk Slope-Intercept: y = 3x + 1 — kemiringan 3, perpotongan-y 1",
+          "caption": "Kalkulator Bentuk Slope-Intercept — y = 3x + 1 — kemiringan 3, perpotongan-y 1",
+          "height": 300,
+          "src": "/images/slope-intercept-form-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "Bentuk slope-intercept menulis persamaan garis lurus sebagai y = mx + b. Angka m adalah kemiringan: angka ini memberi tahu Anda seberapa curam garis itu dan apakah garis naik atau turun dari kiri ke kanan. Angka b adalah perpotongan-y: garis memotong sumbu-y di titik (0, b).",
+          "type": "p"
+        },
+        {
+          "text": "Ini adalah bentuk paling langsung untuk membaca garis dari persamaannya. Saat Anda melihat y = 3x + 1, Anda langsung tahu kemiringannya adalah 3 dan garis memotong sumbu-y di (0, 1) — tanpa perlu perhitungan. Setiap garis lurus kecuali garis vertikal dapat ditulis dalam bentuk slope-intercept.",
+          "type": "p"
+        }
+      ],
+      "h2": "Apa Itu Bentuk Slope-Intercept?",
+      "id": "what-is-slope-intercept-form"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "y = mx + b",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Simbol",
+            "Arti"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Kemiringan garis"
+            ],
+            [
+              "<em>b</em>",
+              "Perpotongan-Y — nilai-y tempat garis memotong sumbu-y"
+            ],
+            [
+              "<em>x</em>",
+              "Koordinat horizontal titik pada garis"
+            ],
+            [
+              "<em>y</em>",
+              "Koordinat vertikal titik pada garis"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "Ketika kemiringan dan titik diketahui, perpotongan-y berasal dari b = y₁ − mx₁. Ketika dua titik diketahui, kemiringan berasal dari m = (y₂ − y₁) / (x₂ − x₁) terlebih dahulu, lalu b mengikuti dari rumus yang sama.",
+          "type": "p"
+        },
+        {
+          "tex": "b = y_1 - mx_1",
+          "type": "formula"
+        },
+        {
+          "text": "Dari persamaan bentuk standar Ax + By = C dengan B ≠ 0, kemiringan dan perpotongannya adalah m = −A / B dan b = C / B.",
+          "type": "p"
+        },
+        {
+          "tex": "m = -\\frac{A}{B}, \\quad b = \\frac{C}{B} \\quad (B \\neq 0)",
+          "type": "formula"
+        }
+      ],
+      "h2": "Rumus Bentuk Slope-Intercept",
+      "id": "slope-intercept-form-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Dari Kemiringan dan Perpotongan-Y",
+          "type": "h3"
+        },
+        {
+          "text": "Pilih mode Kemiringan &amp; Perpotongan dan masukkan m dan b. Kalkulator menulis y = mx + b sekaligus. Seret penggeser untuk melihat garis berputar mengelilingi perpotongan-y saat m berubah, dan bergerak ke atas atau ke bawah saat b berubah.",
+          "type": "p"
+        },
+        {
+          "text": "Dari Kemiringan dan Titik",
+          "type": "h3"
+        },
+        {
+          "text": "Pilih mode Kemiringan &amp; Titik dan masukkan kemiringan dan satu titik pada garis. Kalkulator menemukan b = y₁ − mx₁ lalu menulis persamaan.",
+          "type": "p"
+        },
+        {
+          "text": "Dari Dua Titik",
+          "type": "h3"
+        },
+        {
+          "text": "Pilih mode Dua Titik dan masukkan kedua titik. Kalkulator menemukan kemiringan dari kedua titik, lalu perpotongan-y, lalu persamaan.",
+          "type": "p"
+        },
+        {
+          "text": "Konversi Persamaan",
+          "type": "h3"
+        },
+        {
+          "text": "Pilih mode Konversi Persamaan dan masukkan persamaan linear dalam bentuk apa pun yang diterima, misalnya 2x + 4y = 12. Kalkulator menulis ulang persamaan sebagai y = mx + b dan menampilkan kemiringan dan perpotongan.",
+          "type": "p"
+        },
+        {
+          "text": "Temukan Perpotongan-Y",
+          "type": "h3"
+        },
+        {
+          "text": "Pilih mode Temukan Perpotongan-Y dan masukkan persamaan linear. Kalkulator mengembalikan b — nilai y tempat garis memotong sumbu-y — dengan cara kerja yang ditampilkan.",
+          "type": "p"
+        }
+      ],
+      "h2": "Cara Menggunakan Kalkulator Bentuk Slope-Intercept",
+      "id": "how-to-use"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Setiap contoh di bawah menunjukkan perhitungan lengkap. Pilih &ldquo;Coba Contoh Ini&rdquo; untuk memuatnya ke kalkulator di atas.",
+          "type": "p"
+        },
+        {
+          "answer": "Jawaban: y = 3x + 1. Perpotongan-y adalah 1 dan perpotongan-x adalah −1/3.",
+          "given": "Diketahui: kemiringan m = 3 dan titik (2, 7).",
+          "mode": "two-points",
+          "steps": [
+            "Temukan perpotongan-y: b = y₁ − mx₁ = 7 − 3 × 2 = 7 − 6 = 1.",
+            "Substitusikan m = 3 dan b = 1 ke dalam y = mx + b.",
+            "Perpotongan-x adalah −b / m = −1 / 3."
+          ],
+          "title": "Contoh 1 — Kemiringan dan titik",
+          "type": "example",
+          "values": {
+            "x1": "2",
+            "x2": "0",
+            "y1": "7",
+            "y2": "1"
+          }
+        },
+        {
+          "answer": "Jawaban: y = −0.5x + 3. Kemiringannya adalah −1/2 dan perpotongan-y adalah 3.",
+          "given": "Diketahui: 2x + 4y = 12.",
+          "mode": "two-points",
+          "steps": [
+            "Kenali A = 2, B = 4, dan C = 12.",
+            "Temukan kemiringan: m = −A / B = −2 / 4 = −1/2.",
+            "Temukan perpotongan-y: b = C / B = 12 / 4 = 3."
+          ],
+          "title": "Contoh 2 — Konversi persamaan bentuk standar",
+          "type": "example",
+          "values": {
+            "x1": "0",
+            "x2": "6",
+            "y1": "3",
+            "y2": "0"
+          }
+        },
+        {
+          "answer": "Jawaban: y = −0.5x. Garis melalui titik asal.",
+          "given": "Diketahui: kemiringan m = −1/2 dan perpotongan-y b = 0.",
+          "mode": "two-points",
+          "steps": [
+            "Substitusikan m = −1/2 dan b = 0 ke dalam y = mx + b.",
+            "Persamaannya adalah y = −0.5x.",
+            "Garis melalui titik asal (0, 0)."
+          ],
+          "title": "Contoh 3 — Garis melalui titik asal",
+          "type": "example",
+          "values": {
+            "x1": "0",
+            "x2": "2",
+            "y1": "0",
+            "y2": "-1"
+          }
+        }
+      ],
+      "h2": "Contoh Kalkulator Bentuk Slope-Intercept",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Garis vertikal.** Garis vertikal memiliki kemiringan yang tidak terdefinisi, sehingga tidak dapat ditulis sebagai y = mx + b. Persamaannya adalah x = a, dengan a adalah koordinat-x bersama. Kalkulator melaporkan hal ini alih-alih bentuk slope-intercept.",
+          "type": "p"
+        },
+        {
+          "text": "**Garis horizontal.** Garis horizontal memiliki kemiringan 0, sehingga bentuk slope-intercept-nya adalah y = b. Garis tidak memiliki perpotongan-x kecuali b = 0.",
+          "type": "p"
+        },
+        {
+          "text": "**Perpotongan-x.** Ketika kemiringan tidak nol, perpotongan-x adalah −b / m. Garis y = 0 adalah sumbu-x itu sendiri, sehingga setiap titik di atasnya adalah perpotongan-x; garis horizontal bukan nol sama sekali tidak memiliki perpotongan-x.",
+          "type": "p"
+        },
+        {
+          "text": "**Persamaan degenerat.** Persamaan seperti 0x + 0y = 0 dipenuhi oleh setiap titik, dan 0x + 0y = 5 sama sekali tidak memiliki solusi. Keduanya tidak menentukan garis lurus yang unik, sehingga keduanya tidak memiliki bentuk slope-intercept.",
+          "type": "p"
+        }
+      ],
+      "h2": "Kasus Khusus dan Batasan",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "temukan kemiringan garis dari dua titik, persamaan, atau kenaikan dan jarak datar.",
+              "href": "/",
+              "name": "Kalkulator Kemiringan"
+            },
+            {
+              "description": "tulis garis melalui titik yang diketahui dengan kemiringan yang diketahui.",
+              "href": "/point-slope-form-calculator/",
+              "name": "Kalkulator Bentuk Titik-Kemiringan"
+            },
+            {
+              "description": "temukan setiap bentuk garis dari dua titik.",
+              "href": "/line-equation-calculator/",
+              "name": "Kalkulator Persamaan Garis"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Kalkulator Terkait",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Pertanyaan yang Sering Diajukan",
+    "items": [
+      {
+        "answer": "Bentuk slope-intercept adalah y = mx + b, dengan m adalah kemiringan garis dan b adalah perpotongan-y. Garis memotong sumbu-y di (0, b). Ini adalah cara paling langsung untuk membaca kemiringan dan perpotongan-y dari sebuah persamaan.",
+        "question": "Apa bentuk slope-intercept dari sebuah garis?"
+      },
+      {
+        "answer": "Gunakan b = y₁ − mx₁. Substitusikan kemiringan dan titik ke dalam y = mx + b dan selesaikan untuk b. Misalnya, dengan kemiringan 3 dan titik (2, 7): b = 7 − 3 × 2 = 7 − 6 = 1, sehingga garisnya adalah y = 3x + 1.",
+        "question": "Bagaimana cara mencari b jika Anda tahu kemiringan dan titik?"
+      },
+      {
+        "answer": "Ketika B tidak nol, kemiringannya adalah m = −A / B dan perpotongan-y adalah b = C / B. Misalnya, 2x + 4y = 12 menghasilkan m = −2 / 4 = −1/2 dan b = 12 / 4 = 3, sehingga bentuk slope-intercept-nya adalah y = −0.5x + 3.",
+        "question": "Bagaimana cara mengubah bentuk standar Ax + By = C menjadi bentuk slope-intercept?"
+      },
+      {
+        "answer": "Garis vertikal memiliki kemiringan yang tidak terdefinisi, karena perubahan horizontal antara dua titik mana pun adalah nol dan pembagian dengan nol tidak terdefinisi. Bentuk slope-intercept membutuhkan kemiringan yang terdefinisi, sehingga garis vertikal ditulis sebagai x = a, dengan a adalah koordinat-x bersama.",
+        "question": "Mengapa garis vertikal tidak dapat ditulis sebagai y = mx + b?"
+      },
+      {
+        "answer": "Ketika kemiringan tidak nol, perpotongan-x adalah x = −b / m. Untuk y = 3x + 1, perpotongan-x adalah −1/3. Garis horizontal selain y = 0 tidak memiliki perpotongan-x, dan garis y = 0 memiliki perpotongan-x yang tak berhingga banyaknya karena garis itu adalah sumbu-x itu sendiri.",
+        "question": "Berapa perpotongan-x dari y = mx + b?"
+      },
+      {
+        "answer": "Garis horizontal memiliki kemiringan 0, sehingga bentuk slope-intercept-nya adalah y = b, dengan b adalah tinggi garis. Misalnya, garis melalui (0, 5) dan (3, 5) adalah y = 5.",
+        "question": "Seperti apa bentuk slope-intercept dari garis horizontal?"
+      },
+      {
+        "answer": "Jika persamaan sudah dalam bentuk y = mx + b, perpotongan-y adalah suku tetap b. Jika persamaan dalam bentuk standar Ax + By = C, perpotongan-y adalah b = C / B. Anda juga dapat menggunakan mode Cari Perpotongan-Y pada kalkulator ini dan memasukkan persamaan secara langsung.",
+        "question": "Bagaimana cara mencari perpotongan-y dari persamaan?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Cara Menggunakan Kalkulator Bentuk Slope-Intercept",
+    "steps": [
+      {
+        "name": "Dari Kemiringan dan Perpotongan-Y",
+        "text": "Pilih mode Kemiringan & Perpotongan dan masukkan m dan b. Kalkulator menulis y = mx + b sekaligus. Seret penggeser untuk melihat garis berputar mengelilingi perpotongan-y saat m berubah, dan bergerak ke atas atau bawah saat b berubah."
+      },
+      {
+        "name": "Dari Kemiringan dan Titik",
+        "text": "Pilih mode Kemiringan & Titik dan masukkan kemiringan dan satu titik pada garis. Kalkulator menemukan b = y₁ − mx₁ lalu menulis persamaan."
+      },
+      {
+        "name": "Dari Dua Titik",
+        "text": "Pilih mode Dua Titik dan masukkan kedua titik. Kalkulator menemukan kemiringan dari kedua titik, lalu perpotongan-y, lalu persamaan."
+      },
+      {
+        "name": "Konversi Persamaan",
+        "text": "Pilih mode Konversi Persamaan dan masukkan persamaan linear dalam bentuk apa pun yang diterima, misalnya 2x + 4y = 12. Kalkulator menulis ulang persamaan sebagai y = mx + b dan menampilkan kemiringan dan perpotongan."
+      },
+      {
+        "name": "Temukan Perpotongan-Y",
+        "text": "Pilih mode Temukan Perpotongan-Y dan masukkan persamaan linear. Kalkulator mengembalikan b — nilai y tempat garis memotong sumbu-y — dengan cara kerja yang ditampilkan."
+      }
+    ]
+  },
+  "tryIt": "Coba Contoh Ini",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Beranda"
+    },
+    {
+      "label": "Kalkulator Bentuk Slope-Intercept"
+    }
+  ],
+  "authorNote": "<strong>Penulis: James Smith</strong><br />\nKonten matematika di halaman ini mengikuti standar editorial CalculatorSlope: rumus diverifikasi, contoh dikerjakan\ndari kalkulator itu sendiri, dan kasus-kasus khusus dinyatakan dengan jelas.\nLihat <a href=\"/editorial-policy/\">Kebijakan Editorial</a> untuk mengetahui cara\nrumus dan contoh diperiksa."
+}

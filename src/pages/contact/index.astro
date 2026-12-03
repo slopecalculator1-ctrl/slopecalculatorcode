@@ -1,0 +1,125 @@
+---
+import CalculatorLayout from '../../layouts/CalculatorLayout.astro';
+import { SITE } from '../../config/site';
+
+const title = 'Contact CalculatorSlope – Support and Feedback 2027';
+const description = 'Contact CalculatorSlope by email in 2027 for general inquiries, calculator error reports, mathematical corrections, website feedback, and privacy queries.';
+
+const jsonLd = [
+	{
+		'@context': 'https://schema.org',
+		'@type': 'ContactPage',
+		name: title,
+		url: `${SITE.origin}/contact/`,
+		description,
+		inLanguage: 'en-US',
+		isPartOf: { '@type': 'WebSite', name: SITE.name, url: `${SITE.origin}/` },
+	},
+	{
+		'@context': 'https://schema.org',
+		'@type': 'BreadcrumbList',
+		itemListElement: [
+			{
+				'@type': 'ListItem',
+				position: 1,
+				name: 'Home',
+				item: `${SITE.origin}/`,
+			},
+			{
+				'@type': 'ListItem',
+				position: 2,
+				name: 'Contact Us',
+				item: `${SITE.origin}/contact/`,
+			},
+		],
+	},
+];
+---
+
+<CalculatorLayout
+	title={title}
+	description={description}
+	canonicalPath="/contact/"
+	ogImage="/og-image.png"
+	jsonLd={jsonLd}
+	breadcrumbs={[
+		{ label: 'Home', href: '/' },
+		{ label: 'Contact Us' },
+	]}
+>
+	<div class="container">
+		<div class="reading">
+			<h1>Contact CalculatorSlope</h1>
+			<p class="lead">The fastest way to <strong>contact CalculatorSlope</strong> is by email. Write to <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a> and include enough detail for your message to be understood without a follow-up question where possible.</p>
+			<figure class="page-diagram">
+						<img src="/images/contact-calculatorslope-diagram.svg" alt="Contact CalculatorSlope diagram: email support@calculatorslope.com for help and corrections" width="480" height="300" loading="lazy" />
+						<figcaption>Contact CalculatorSlope — email support@calculatorslope.com for help and corrections</figcaption>
+					</figure>
+			<p>
+				<a class="btn btn-primary" href={`mailto:${SITE.supportEmail}`}
+					>Email {SITE.supportEmail}</a
+				>
+			</p>
+
+			<section class="content-section">
+				<h2>General Inquiries</h2>
+				<p>
+					Use this address for any general question about the website, its
+					calculators, or its content. If your question is about how to use
+					a calculator, mention which calculator and which mode you were
+					using, and what you were trying to calculate.
+				</p>
+			</section>
+
+			<section class="content-section">
+				<h2>Calculator Error Reports</h2>
+				<p>
+					If a calculator gives a wrong answer, fails to calculate, or
+					behaves unexpectedly, please report it. Include the exact values
+					you entered, the calculator mode (for example, Two Points or
+					Equation), the result you received, and the result you expected.
+					These details make it possible to reproduce the problem and fix
+					it. Reports that include the full inputs are resolved faster
+					than reports that describe the problem in general terms.
+				</p>
+			</section>
+
+			<section class="content-section">
+				<h2>Mathematical Corrections</h2>
+				<p>
+					If you believe a formula, a worked example, or an explanation on
+					this website is mathematically incorrect, please say which page
+					it is on and what the correction should be. Corrections are
+					checked against standard mathematical definitions and, when
+					confirmed, the page is updated. If a suggested correction turns
+					out to be a misunderstanding rather than an error, the reply
+					will explain why the existing content is correct.
+				</p>
+			</section>
+
+			<section class="content-section">
+				<h2>Website Feedback</h2>
+				<p>
+					Suggestions for improving the website are welcome, including
+					ideas for new calculators, clearer explanations, or usability
+					problems on a particular device or browser. When reporting a
+					display or usability problem, mention the device and browser
+					you were using. Not every suggestion can be implemented, but
+					every message is read.
+				</p>
+			</section>
+
+			<section class="content-section">
+				<h2>Privacy Inquiries</h2>
+				<p>
+					Questions about how this website handles personal information
+					can also be sent to the same address. The <a
+						href="/privacy-policy/">Privacy Policy</a
+					> explains what the website collects — which, for ordinary
+					calculator use, is nothing — and what happens to the information
+					you choose to send by email.
+				</p>
+			</section>
+		</div>
+	</div>
+</CalculatorLayout>

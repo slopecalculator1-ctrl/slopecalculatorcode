@@ -1,0 +1,414 @@
+{
+  "slug": "slope-percentage-calculator",
+  "title": "Kalkulator procentu nachylenia – przelicz nachylenie na procent 2027",
+  "description": "Przelicz nachylenie na procent na podstawie wzrostu i biegu, liczby dziesiętnej lub ułamka w 2027 roku — lub przelicz procent nachylenia z powrotem na liczbę dziesiętną. Dokładne ułamki.",
+  "h1": "Kalkulator procentu nachylenia",
+  "lead": "**Kalkulator procentu nachylenia** przelicza nachylenie na procent na podstawie wzrostu i biegu, liczby dziesiętnej lub ułamka — lub przelicza procent nachylenia z powrotem na nachylenie dziesiętne.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Kalkulator procentu nachylenia",
+      "modeLabel": "Tryb kalkulatora",
+      "modeRiseRun": "Wzrost i bieg",
+      "modeDecimal": "Nachylenie dziesiętne",
+      "modeFractional": "Nachylenie ułamkowe",
+      "modePercentToDecimal": "Procent na liczbę dziesiętną",
+      "riseLabel": "Wzrost (zmiana pionowa)",
+      "runLabel": "Bieg (zmiana pozioma)",
+      "decimalLabel": "Nachylenie (dziesiętne)",
+      "numeratorLabel": "Licznik",
+      "denominatorLabel": "Mianownik",
+      "percentLabel": "Procent nachylenia",
+      "inputHintRiseRun": "Wprowadź liczbę, liczbę dziesiętną lub ułamek. Użyj tej samej jednostki dla wzrostu i biegu.",
+      "inputHintDecimal": "Wprowadź nachylenie jako liczbę dziesiętną, na przykład 0.5 lub -0.4.",
+      "inputHintFractional": "Wprowadź nachylenie jako ułamek, na przykład 3 przez 2.",
+      "inputHintPercent": "Wprowadź procent nachylenia jako liczbę, na przykład 25 dla 25%.",
+      "calculateButton": "Oblicz procent",
+      "resetButton": "Resetuj",
+      "tryExampleButton": "Wypróbuj przykład",
+      "resultsHeading": "Wynik",
+      "resultLabel": "Procent nachylenia",
+      "copyButton": "Kopiuj wynik",
+      "graphSummary": "Wykres",
+      "detailsSummary": "Szczegółowe wyniki",
+      "detailSlopeExact": "Nachylenie (dokładny ułamek)",
+      "detailSlopeDecimal": "Nachylenie (dziesiętne)",
+      "detailSlopePercent": "Procent nachylenia",
+      "detailRise": "Wzrost",
+      "detailRun": "Bieg",
+      "stepsHeading": "Rozwiązanie krok po kroku",
+      "stepsEmpty": "Kroki obliczeń pojawią się tutaj po obliczeniu procentu nachylenia.",
+      "resultEmptyInitial": "Wprowadź wzrost i bieg, aby obliczyć procent nachylenia.",
+      "graphTitle": "Trójkąt procentu nachylenia",
+      "graphDescription": "Interaktywny trójkąt nachylenia. Przeciągnij koniec, aby zmienić wzrost i bieg; procent nachylenia aktualizuje się wraz z nim.",
+      "graphOriginLabel": "O (0, 0)",
+      "graphEmptyText": "Wpisz wartości, aby narysować trójkąt nachylenia."
+    },
+    "templates": {
+      "errorRunZero": "Nachylenie jest nieokreślone, ponieważ zmiana pozioma wynosi zero.",
+      "errorDenominatorZero": "Mianownik ułamka nie może być zerowy.",
+      "errorEmpty": "Sprawdź powyższe dane — procentu nachylenia nie można jeszcze obliczyć.",
+      "graphDescEmpty": "Nie pokazano jeszcze żadnego trójkąta. Wprowadź prawidłowe wartości, aby narysować trójkąt nachylenia.",
+      "primarySubDecimal": "Nachylenie dziesiętne: {slope} ({decimal})",
+      "primarySubPercentToDecimal": "Nachylenie dziesiętne: {slope}",
+      "noteNegative": "Ujemny procent nachylenia — prosta opada od lewej do prawej.",
+      "noteZero": "Zerowy procent nachylenia — prosta jest pozioma.",
+      "notePositive": "Dodatni procent nachylenia — prosta wznosi się od lewej do prawej.",
+      "graphDescRiseRun": "Trójkąt nachylenia o wzroście {rise} i biegu {run}. Procent nachylenia wynosi {percent}.",
+      "graphDescSlope": "Trójkąt nachylenia dla nachylenia {slope}, narysowany z biegiem 1 i wzrostem {slope}. Procent nachylenia wynosi {percent}.",
+      "graphRunLabel": "Bieg: {run}",
+      "graphRiseLabel": "Wzrost: {rise}",
+      "graphEndpointAriaDraggable": "Koniec trójkąta przy biegu {run}, wzroście {rise}. Użyj klawiszy strzałek, aby go przesunąć.",
+      "graphEndpointAriaStatic": "Koniec trójkąta przy biegu {run}, wzroście {rise}",
+      "graphEndpointValueText": "bieg {run}, wzrost {rise}",
+      "statusResult": "Procent nachylenia wynosi {percent}.",
+      "statusReset": "Kalkulator zresetowany. Wprowadź wartości, aby obliczyć procent nachylenia.",
+      "copyTitle": "Kalkulator procentu nachylenia — CalculatorSlope",
+      "copyPercent": "Procent nachylenia: {percent}",
+      "copySlope": "Nachylenie: {slope} (dokładne), dziesiętne {decimal}",
+      "copyRiseRun": "Wzrost: {rise}, bieg: {run}",
+      "copyRiseRunEmpty": "Wzrost/Bieg: —",
+      "copySuccess": "Skopiowano do schowka.",
+      "copyFailed": "Kopiowanie nie powiodło się — zaznacz wyniki ręcznie.",
+      "stepRiseRun1Title": "Krok 1: Określ wzrost i bieg",
+      "stepRiseRun1Detail": "Wzrost wynosi {rise}, a bieg {run}. Oba muszą używać tej samej jednostki długości.",
+      "stepRiseRun1Result": "Wzrost = {rise}, bieg = {run}",
+      "stepRiseRun2Title": "Krok 2: Zapisz wzór na procent nachylenia",
+      "stepRiseRun2Formula": "Nachylenie % = (Wzrost / Bieg) × 100",
+      "stepRiseRun2Detail": "Procent nachylenia to nachylenie (wzrost podzielony przez bieg) pomnożone przez 100.",
+      "stepRiseRun3Title": "Krok 3: Podstaw wartości",
+      "stepRiseRun3Substitution": "Nachylenie % = ({rise} / {run}) × 100",
+      "stepRiseRun3Detail": "Zastąp wzrost przez {rise}, a bieg przez {run}.",
+      "stepRiseRun4Title": "Krok 4: Podziel wzrost przez bieg",
+      "stepRiseRun4Detail": "Nachylenie wynosi {rise} / {run} = {slope}.",
+      "stepRiseRun4Result": "Nachylenie = {slope}",
+      "stepRiseRun5Title": "Krok 5: Pomnóż przez 100 i podaj wynik",
+      "stepRiseRun5Detail": "{slope} × 100 = {percent}, więc procent nachylenia wynosi {percentDisplay}.",
+      "stepRiseRun5Result": "Nachylenie % = {percentDisplay}",
+      "stepSlope1Title": "Krok 1: Zidentyfikuj nachylenie",
+      "stepSlope1Detail": "Nachylenie wynosi {slope}.",
+      "stepSlope1Result": "Nachylenie = {slope}",
+      "stepSlope2Title": "Krok 2: Zapisz wzór na procent nachylenia",
+      "stepSlope2Formula": "Nachylenie % = m × 100",
+      "stepSlope2Detail": "Procent nachylenia to nachylenie pomnożone przez 100.",
+      "stepSlope3Title": "Krok 3: Podstaw i podaj wynik",
+      "stepSlope3Substitution": "Nachylenie % = {slope} × 100",
+      "stepSlope3Detail": "{slope} × 100 = {percent}, więc procent nachylenia wynosi {percentDisplay}.",
+      "stepSlope3Result": "Nachylenie % = {percentDisplay}",
+      "stepPercent1Title": "Krok 1: Zidentyfikuj procent nachylenia",
+      "stepPercent1Detail": "Procent nachylenia wynosi {percentDisplay}.",
+      "stepPercent1Result": "Nachylenie % = {percentDisplay}",
+      "stepPercent2Title": "Krok 2: Zapisz wzór przeliczeniowy",
+      "stepPercent2Formula": "Nachylenie (dziesiętne) = Nachylenie % / 100",
+      "stepPercent2Detail": "Aby przeliczyć procent z powrotem na nachylenie dziesiętne, podziel przez 100.",
+      "stepPercent2Result": "Nachylenie = Nachylenie % / 100",
+      "stepPercent3Title": "Krok 3: Podstaw i podaj wynik",
+      "stepPercent3Substitution": "Nachylenie = {percent} / 100",
+      "stepPercent3Detail": "{percent} / 100 = {slope}, więc nachylenie dziesiętne wynosi {slope}.",
+      "stepPercent3Result": "Nachylenie = {slope}"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-slope-percentage",
+      "h2": "Czym jest procent nachylenia?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/slope-percentage-calculator-diagram.svg",
+          "alt": "Diagram kalkulatora procentu nachylenia: 25% — wzrost 5, bieg 20",
+          "caption": "Kalkulator procentu nachylenia — 25% — wzrost 5, bieg 20",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Procent nachylenia wyraża nachylenie prostej w procentach. To nachylenie — wzrost podzielony przez bieg — pomnożone przez 100. Procent nachylenia 25% oznacza, że prosta wznosi się o 25 jednostek na każde 100 jednostek biegu poziomego."
+        },
+        {
+          "type": "p",
+          "text": "Procenty nachylenia to zwięzły sposób opisywania stromości: 0% oznacza płasko, 100% wznosi się dokładnie o tyle, o ile biegnie, a wartości powyżej 100% wznoszą się bardziej, niż biegną. Ujemny procent nachylenia opisuje prostą, która opada od lewej do prawej. Procent nachylenia to nie kąt w stopniach — oba mierzą stromość w różnych skalach."
+        }
+      ]
+    },
+    {
+      "id": "slope-percentage-formula",
+      "h2": "Wzór na procent nachylenia",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{Nachylenie \\%} = \\frac{\\text{Wzrost}}{\\text{Bieg}} \\times 100"
+        },
+        {
+          "type": "p",
+          "text": "Na podstawie nachylenia dziesiętnego <em>m</em> wzór jest prostszy:"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Nachylenie \\%} = m \\times 100"
+        },
+        {
+          "type": "p",
+          "text": "A aby wrócić z procentu do nachylenia dziesiętnego:"
+        },
+        {
+          "type": "formula",
+          "tex": "m = \\frac{\\text{Nachylenie \\%}}{100}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Symbol",
+            "Znaczenie"
+          ],
+          "rows": [
+            [
+              "<em>Nachylenie %</em>",
+              "Procent nachylenia"
+            ],
+            [
+              "<em>Wzrost</em>",
+              "Zmiana pionowa"
+            ],
+            [
+              "<em>Bieg</em>",
+              "Zmiana pozioma (nie może być zerowa)"
+            ],
+            [
+              "<em>m</em>",
+              "Nachylenie jako liczba dziesiętna (wzrost / bieg)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Wzrost i bieg muszą używać tej samej jednostki długości, ponieważ procent to stosunek — jednostki się znoszą. Bieg nie może być zerowy: prosta pionowa nie ma skończonego procentu nachylenia."
+        }
+      ]
+    },
+    {
+      "id": "how-to-calculate",
+      "h2": "Jak korzystać z kalkulatora procentu nachylenia",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Na podstawie wzrostu i biegu"
+        },
+        {
+          "type": "p",
+          "text": "Wybierz tryb Wzrost &amp; bieg, wprowadź wzrost i bieg, a następnie naciśnij Oblicz procent. Kalkulator dzieli wzrost przez bieg i mnoży przez 100."
+        },
+        {
+          "type": "h3",
+          "text": "Na podstawie nachylenia dziesiętnego"
+        },
+        {
+          "type": "p",
+          "text": "Wybierz tryb Nachylenie dziesiętne i wprowadź nachylenie, na przykład 0.5 lub −0.4. Kalkulator mnoży je przez 100."
+        },
+        {
+          "type": "h3",
+          "text": "Na podstawie nachylenia ułamkowego"
+        },
+        {
+          "type": "p",
+          "text": "Wybierz tryb Nachylenie ułamkowe i wprowadź licznik oraz mianownik, na przykład 3 przez 2. Kalkulator przelicza ułamek na nachylenie i mnoży przez 100."
+        },
+        {
+          "type": "h3",
+          "text": "Z procentu na liczbę dziesiętną"
+        },
+        {
+          "type": "p",
+          "text": "Wybierz tryb Procent na liczbę dziesiętną i wprowadź procent jako liczbę, na przykład 25 dla 25%. Kalkulator dzieli przez 100, aby uzyskać nachylenie dziesiętne."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Przykłady kalkulatora procentu nachylenia",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Każdy przykład poniżej pokazuje pełne obliczenie. Wybierz „Wypróbuj przykład”, aby wczytać go do kalkulatora powyżej."
+        },
+        {
+          "type": "example",
+          "title": "Przykład 1 — Wzrost 5, bieg 20",
+          "given": "Dane: wzrost = 5 i bieg = 20.",
+          "steps": [
+            "Podstaw do wzoru: Nachylenie % = (5 / 20) × 100.",
+            "Podziel: 5 / 20 = 1/4 = 0.25.",
+            "Pomnóż przez 100: 0.25 × 100 = 25."
+          ],
+          "answer": "Odpowiedź: 25%. Nachylenie dziesiętne wynosi 0.25.",
+          "mode": "rise-run",
+          "values": {
+            "rise": "5",
+            "run": "20"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Przykład 2 — Nachylenie ujemne",
+          "given": "Dane: nachylenie = −0.4.",
+          "steps": [
+            "Podstaw do wzoru: Nachylenie % = −0.4 × 100.",
+            "Pomnóż: −0.4 × 100 = −40."
+          ],
+          "answer": "Odpowiedź: −40%. Prosta opada od lewej do prawej.",
+          "mode": "decimal",
+          "values": {
+            "value": "-0.4"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Przykład 3 — Ponad 100%",
+          "given": "Dane: nachylenie = 3/2.",
+          "steps": [
+            "Podstaw do wzoru: Nachylenie % = (3/2) × 100.",
+            "Przelicz: 3/2 = 1.5.",
+            "Pomnóż: 1.5 × 100 = 150."
+          ],
+          "answer": "Odpowiedź: 150%. Wzrost jest większy od biegu, więc procent przekracza 100%.",
+          "mode": "fractional",
+          "values": {
+            "num": "3",
+            "den": "2"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Przykład 4 — Procent z powrotem na liczbę dziesiętną",
+          "given": "Dane: procent nachylenia = 25%.",
+          "steps": [
+            "Podstaw do wzoru: nachylenie = 25 / 100.",
+            "Podziel: 25 / 100 = 1/4 = 0.25."
+          ],
+          "answer": "Odpowiedź: nachylenie dziesiętne wynosi 0.25.",
+          "mode": "percent-to-decimal",
+          "values": {
+            "percent": "25"
+          }
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Przypadki szczególne i ograniczenia",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Zerowy wzrost.** Wzrost 0 przy niezerowym biegu daje procent nachylenia 0% — prosta jest pozioma."
+        },
+        {
+          "type": "p",
+          "text": "**Zerowy bieg.** Bieg 0 oznacza, że prosta jest pionowa. Dzielenie przez zero nie jest zdefiniowane, więc nie ma skończonego procentu nachylenia; kalkulator zgłasza to zamiast pokazywać liczbę."
+        },
+        {
+          "type": "p",
+          "text": "**Wartości ujemne.** Ujemny wzrost lub ujemny bieg daje ujemny procent nachylenia. Znak mówi, czy prosta wznosi się, czy opada od lewej do prawej."
+        },
+        {
+          "type": "p",
+          "text": "**Procenty powyżej 100%.** Procent nachylenia może przekraczać 100%, gdy wzrost jest większy od biegu. To normalne dla stromych prostych i nie jest błędem."
+        },
+        {
+          "type": "p",
+          "text": "**Procent to nie kąt.** Procent nachylenia i kąt w stopniach to różne miary stromości. Przeliczenie między nimi wymaga arcus tangensa, a nie bezpośredniej zamiany procentu na stopnie."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Powiązane kalkulatory",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Kalkulator nachylenia",
+              "href": "/",
+              "description": "znajdź nachylenie prostej na podstawie dwóch punktów, równania albo wzrostu i biegu, z dokładnymi ułamkami i wykresem."
+            },
+            {
+              "name": "Kalkulator nachylenia w stopniach",
+              "href": "/slope-to-degrees-calculator/",
+              "description": "przelicz nachylenie na kąt w stopniach albo kąt na nachylenie."
+            },
+            {
+              "name": "Kalkulator wzrostu na bieg",
+              "href": "/rise-over-run-calculator/",
+              "description": "znajdź nachylenie, wzrost lub bieg na podstawie wzrostu na bieg."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Często zadawane pytania",
+    "items": [
+      {
+        "question": "Jak przeliczyć nachylenie na procent?",
+        "answer": "Pomnóż nachylenie przez 100. Nachylenie to wzrost podzielony przez bieg, więc procent nachylenia to (wzrost / bieg) × 100. Na przykład wzrost 5 i bieg 20 dają nachylenie 5 / 20 = 1/4 = 0.25, a 0.25 × 100 = 25%."
+      },
+      {
+        "question": "Czy procent nachylenia może przekraczać 100%?",
+        "answer": "Tak. Procent nachylenia powyżej 100% oznacza po prostu, że wzrost jest większy od biegu. Wzrost 3 i bieg 2 dają nachylenie 3/2 = 1.5, co stanowi procent nachylenia 150%."
+      },
+      {
+        "question": "Czy procent nachylenia może być ujemny?",
+        "answer": "Tak. Ujemne nachylenie daje ujemny procent nachylenia. Nachylenie −0.4 to procent nachylenia −40% i opisuje prostą, która opada od lewej do prawej."
+      },
+      {
+        "question": "Jaki jest procent nachylenia, gdy wzrost wynosi zero?",
+        "answer": "Wynosi 0%, o ile bieg nie jest zerowy. Wzrost 0 oznacza, że prosta jest pozioma, a 0 podzielone przez dowolny niezerowy bieg to 0, więc procent nachylenia wynosi 0%."
+      },
+      {
+        "question": "Co się dzieje, gdy bieg wynosi zero?",
+        "answer": "Nie ma skończonego procentu nachylenia. Bieg zerowy oznacza, że prosta jest pionowa, a dzielenie przez zero nie jest zdefiniowane, więc nachylenie — a tym samym procent nachylenia — jest nieokreślone."
+      },
+      {
+        "question": "Czy procent nachylenia to to samo co kąt w stopniach?",
+        "answer": "Nie. Procent nachylenia i kąt w stopniach mierzą stromość w różny sposób. Nachylenie 100% to kąt 45°, ale nachylenie 50% to około 26.57°, a nie 50°. Użyj <a href=\"/slope-to-degrees-calculator/\">Kalkulatora nachylenia w stopniach</a>, aby przeliczać nachylenia na kąty."
+      },
+      {
+        "question": "Jak przeliczyć procent nachylenia z powrotem na liczbę dziesiętną?",
+        "answer": "Podziel procent przez 100. Procent nachylenia 25% to nachylenie dziesiętne 25 / 100 = 0.25, a procent nachylenia 150% to nachylenie dziesiętne 1.5."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Jak korzystać z kalkulatora procentu nachylenia",
+    "steps": [
+      {
+        "name": "Na podstawie wzrostu i biegu",
+        "text": "Wybierz tryb Wzrost & bieg, wprowadź wzrost i bieg, a następnie naciśnij Oblicz procent. Kalkulator dzieli wzrost przez bieg i mnoży przez 100."
+      },
+      {
+        "name": "Na podstawie nachylenia dziesiętnego",
+        "text": "Wybierz tryb Nachylenie dziesiętne i wprowadź nachylenie, na przykład 0.5 lub −0.4. Kalkulator mnoży je przez 100."
+      },
+      {
+        "name": "Na podstawie nachylenia ułamkowego",
+        "text": "Wybierz tryb Nachylenie ułamkowe i wprowadź licznik oraz mianownik, na przykład 3 przez 2. Kalkulator przelicza ułamek na nachylenie i mnoży przez 100."
+      },
+      {
+        "name": "Z procentu na liczbę dziesiętną",
+        "text": "Wybierz tryb Procent na liczbę dziesiętną i wprowadź procent jako liczbę, na przykład 25 dla 25%. Kalkulator dzieli przez 100, aby uzyskać nachylenie dziesiętne."
+      }
+    ]
+  },
+  "tryIt": "Wypróbuj przykład",
+  "breadcrumbs": [
+    {
+      "label": "Strona główna",
+      "href": "/"
+    },
+    {
+      "label": "Kalkulator procentu nachylenia"
+    }
+  ],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nTreść matematyczna na tej stronie jest zgodna ze\n<a href=\"/editorial-policy/\">standardami redakcyjnymi CalculatorSlope</a>: wzory są\nzweryfikowane, przykłady są opracowane na podstawie samego kalkulatora, a\nprzypadki szczególne są podane wprost."
+}

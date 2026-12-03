@@ -1,0 +1,639 @@
+{
+  "slug": "pipe-slope-calculator",
+  "title": "Calcolatore di pendenza di tubazioni – Dislivello, grado, angolo e caduta 2027",
+  "description": "Calcola la pendenza di una tubazione da dislivello e lunghezza nel 2027, oppure trova il dislivello dal diametro del tubo con le indicazioni comuni di caduta. Ottieni grado percentuale, angolo e caduta.",
+  "h1": "Calcolatore di pendenza di tubazioni",
+  "lead": "Il **Calcolatore di pendenza per tubi** calcola la pendenza di un tubo di scarico in base alla sua caduta e lunghezza oppure trova la caduta totale per una dimensione di tubo utilizzando la caduta minima comunemente utilizzata. Inserisci le misure e la calcolatrice ti darà la percentuale, l'angolo e la caduta per piede.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Calcolatore di pendenza per tubi",
+      "modeDropLength": "Caduta e lunghezza",
+      "modeDiameter": "Diametro del tubo",
+      "dropLabel": "Goccia (pollici)",
+      "dropTotalHint": "Inserisci il calo totale in pollici.",
+      "pipeRunLabel": "Tratto del tubo (piedi)",
+      "pipeRunHint": "Immettere la lunghezza del tubo orizzontale in piedi.",
+      "diameterLabel": "Diametro del tubo (pollici)",
+      "option1Quarter": "1¼ pollici",
+      "option1Half": "1½ pollici",
+      "option2": "2 pollici",
+      "option3": "3 pollici",
+      "option4": "4 pollici",
+      "option6": "6 pollici",
+      "option8": "8 pollici",
+      "option10": "10 pollici",
+      "option12": "12 pollici",
+      "calculateButton": "Calcolare la pendenza del tubo",
+      "modeLabel": "Modalità calcolatrice",
+      "resetButton": "Reset",
+      "tryExampleButton": "Prova un esempio",
+      "resultsHeading": "Risultato",
+      "copyButton": "Copia risultato",
+      "graphSummary": "Grafico",
+      "zoomInButton": "Ingrandisci",
+      "zoomOutButton": "Rimpicciolisci",
+      "graphResetButton": "Reimposta il grafico",
+      "detailsSummary": "Risultati dettagliati",
+      "stepsHeading": "Soluzione passo dopo passo",
+      "copyTitle": "Calcolatore di pendenza per tubi — CalculatorSlope",
+      "resultEmptyInitial": "Immettere la lunghezza della caduta e del tubo per calcolare la pendenza del tubo.",
+      "stepsEmpty": "I passaggi del calcolo verranno visualizzati qui dopo aver calcolato il risultato.",
+      "graphTitle": "Grafico della pendenza",
+      "graphDescription": "Grafico interattivo che mostra la linea che passa per i due punti. Trascina un punto per modificarlo oppure utilizza i tasti freccia quando un punto è focalizzato.",
+      "graphAriaLabel": "Grafico delle coordinate interattivo",
+      "graphUndefinedSlopeLabel": "Pendenza non definita",
+      "graphEmptyText": "Immettere due punti per tracciare la linea."
+    },
+    "templates": {
+      "inFt": "{p0} in/ft",
+      "uphill": "dislivello",
+      "downhill": "discesa",
+      "level": "livello",
+      "noLine": "nessuna linea",
+      "identifyTheRiseAndThe": "Individua il dislivello e la distanza",
+      "riseRun": "Dislivello = {p0}, distanza = {p1} ({p2}).",
+      "noUniqueLine": "Nessuna linea unica",
+      "riseAndRunAreBoth": "Il dislivello e la distanza sono entrambe pari a zero, quindi i due punti sono gli stessi e non esiste un'unica pendenza.",
+      "divideRiseByRun": "Dividi il dislivello per la distanza",
+      "mRiseRun": "m = dislivello / distanza",
+      "m0": "m = {p0} / 0",
+      "divisionByZeroIsNot": "La divisione per zero non è definita, quindi la pendenza non è definita. La linea è verticale.",
+      "slopeUndefined": "Pendenza: indefinita",
+      "divideRiseByRunTo": "Dividi il dislivello per la distanza per ottenere la pendenza",
+      "m": "m = {p0} / {p1} = {p2}",
+      "asADecimalM": "Come decimale, m ≈ {p0}.",
+      "asADecimalM2": "Come decimale, m = {p0}.",
+      "slopeM": "Pendenza m = {p0}",
+      "convertTheSlopeToA": "Converti la pendenza in una percentuale",
+      "gradeM100": "pendenza % = m × 100",
+      "grade100": "grado % = {p0} × 100 = {p1}",
+      "grade": "Grado: {p0}",
+      "convertTheSlopeToAn": "Converti la pendenza in un angolo",
+      "θArctanM": "θ = arctan(m)",
+      "θArctan": "θ = arctan({p0}) = {p1}",
+      "theSignedAngleIsThe": "L'angolo con segno è {p0}; l'inclinazione della linea è {p1}.",
+      "angleSigned": "Angolo: {p0} (firmato)",
+      "slopeM2": "Pendenza (m)",
+      "decimalSlope": "Pendenza decimale",
+      "percentGrade": "Grado percentuale",
+      "signedAngle": "Angolo segnato",
+      "lineInclination": "Inclinazione della linea",
+      "ratio1N": "Rapporto (1:N)",
+      "ratioHV": "Rapporto (O:V)",
+      "inchesPerFoot": "Pollici per piede",
+      "millimetresPerMetre": "Millimetri per metro",
+      "mmM": "{p0} mm/m",
+      "undefined": "Indefinito",
+      "noLineIsDrawnRise": "Non viene tracciata alcuna linea: dislivello e distanza sono entrambe zero, quindi non esiste una linea unica.",
+      "graphOfTheVerticalRise": "Grafico della verticale {p0}: dislivello {p1} con distanza zero. La pendenza non è definita.",
+      "graphOfTheAsA": "Grafico di {p0} come triangolo rettangolo con dislivello {p1} ",
+      "andRunTheSlopeIs": "e distanza {p0}. La pendenza è {p1} ",
+      "gradeSignedAngle": "(Grado {p0}, angolo con segno {p1}).",
+      "riseAndRunAreBoth2": "Il dislivello e la distanza sono entrambe pari a zero, quindi non c'è alcuna pendenza da calcolare.",
+      "undefinedSlopeTheLineIs": "Pendenza non definita: la linea è verticale. La pendenza non è definita perché la variazione orizzontale è zero.",
+      "zeroSlopeTheSurfaceIs": "Pendenza zero: la superficie è piana.",
+      "gradeSignedAngleInclination": "Grado {p0}, {p1} (angolo con segno {p2}, inclinazione {p3}).",
+      "calculatorslope": "{p0}-CalculatorSlope",
+      "riseRun2": "Dislivello: {p0}, Distanza: {p1}",
+      "slope": "Pendenza: {p0} ({p1})",
+      "slope2": "Pendenza: {p0}",
+      "signedAngle2": "Angolo segnato: {p0}",
+      "ratio": "Rapporto: {p0}",
+      "slopeRatio": "Rapporto pendenza",
+      "slopeLength": "Lunghezza della pendenza",
+      "riseOverRun": "dislivello durante la distanza",
+      "1Level": "1:∞ (livello)",
+      "theSurfaceIsLevelThere": "La superficie è piana: non c'è dislivello per nessun percorso, quindi il rapporto non ha N finito.",
+      "1UnitOfRiseFor": "1 unità di dislivello per ogni {p0} unità di distanza (grado {p1}, {p2}).",
+      "percentGradeConvertedToA": "pendenza percentuale convertita in pendenza",
+      "convertThePercentGradeTo": "Converti la pendenza percentuale in una pendenza decimale",
+      "mPercent100": "m = percentuale / 100",
+      "m100": "m = {p0} / 100 = {p1}",
+      "decimalSlopeM": "Pendenza decimale m = {p0}",
+      "expressTheSlopeAsA": "Esprimi la pendenza come rapporto",
+      "a0GradeIsLevel": "Una pendenza 0% è livellata: non c'è dislivello per nessuna distanza, quindi il rapporto non ha N finito.",
+      "ratio1Level": "Rapporto: 1:∞ (livello)",
+      "1NWhereN1": "1:N, dove N = 1 / m",
+      "n1": "N = 1 / {p0} = {p1}",
+      "ratioLevelNoRise": "Rapporto: livello (nessun dislivello)",
+      "gradeRatio": "Grado {p0} = rapporto {p1} ({p2}).",
+      "a0GradeIsLevel2": "Una pendenza 0% è in piano, quindi non è previsto alcun dislivello per nessuna distanza.",
+      "a90AngleIsA": "Un angolo 90° è una linea verticale, quindi non ha rapporti finiti. Inserisci un angolo inferiore a 90°.",
+      "thatAngleHasNoDefined": "Quell'angolo non ha una pendenza definita. Inserisci un angolo compreso tra −90° e 90°.",
+      "angleConvertedToASlope": "angolo convertito in pendenza",
+      "convertTheAngleToA": "Converti l'angolo in una pendenza decimale",
+      "mTanΘ": "m = tan(θ)",
+      "mTan": "m = tan({p0}°) = {p1}",
+      "a0AngleIsLevel": "Un angolo 0° è piano: non c'è dislivello per nessun tratto, quindi il rapporto non ha N finito.",
+      "ratioGrade": "{p0} = rapporto {p1} (grado {p2}).",
+      "a0AngleIsLevel2": "Un angolo 0° è a livello, quindi non vi è alcun dislivello per nessuna distanza.",
+      "degrees": "Gradi",
+      "decimalSlopeM2": "Pendenza decimale (m)",
+      "risePer100Ft": "Dislivello per 100 ft",
+      "ft": "{p0} ft",
+      "signedAngleInclinationDecimalSlope": "{p0} angolo con segno (inclinazione {p1}), pendenza decimale {p2}{p3}.",
+      "ratio2": ", rapporto {p0}",
+      "graphOfTheConvertedSlope": "Grafico della pendenza convertita come triangolo rettangolo con dislivello {p0} ",
+      "overARunOf1": "su una distanza di 1. La pendenza è {p0} ",
+      "grade2": "(grado {p0}, {p1}).",
+      "slopeConversionCalculatorSlope": "Conversione pendenza — CalculatorSlope",
+      "source": "Fonte: {p0}",
+      "degrees2": "Gradi: {p0}",
+      "percentGrade2": "Grado percentuale: {p0}",
+      "decimalSlope2": "Pendenza decimale: {p0}",
+      "inchesPerFoot2": "Pollici per piede: {p0}",
+      "aZeroSlopeIsLevel": "Una pendenza zero è piana: non c'è dislivello per nessuna distanza, quindi il rapporto non ha N finito.",
+      "levelNoRise": "livello (nessun dislivello)",
+      "a90AngleIsA2": "Un angolo 90° è una linea verticale, quindi non ha una pendenza finita da convertire. Inserisci un angolo inferiore a 90°.",
+      "convertDegreesToADecimal": "Converti i gradi in una pendenza decimale",
+      "convertTheDecimalSlopeTo": "Converti la pendenza decimale in una percentuale",
+      "convertTheDecimalSlopeTo2": "Converti la pendenza decimale in un angolo",
+      "angle": "Angolo: {p0}",
+      "aRatioOf10": "Un rapporto di 1:0 significherebbe un dislivello verticale senza distanza. Immettere un'distanza diversa da zero.",
+      "convertTheRatioToA": "Converti il ​​rapporto in una pendenza decimale",
+      "m1N": "m = 1/N",
+      "m1": "m = 1 / {p0} = {p1}",
+      "m2": "m = {p0}",
+      "convertInchesPerFootTo": "Converti pollici per piede in una pendenza decimale",
+      "mInFt12": "m = (in/ft) / 12",
+      "m12": "m = {p0} / 12 = {p1}",
+      "grade3": "Grado",
+      "slopeGrade": "Grado di pendenza",
+      "elevationChangeOverHorizontalDistance": "variazione di elevazione sulla distanza orizzontale",
+      "gradeSignedAngleInclinationFt": "Grado {p0} = {p1} angolo con segno (inclinazione {p2}){p3}, {p4} piedi di dislivello per 100 piedi di distanza.",
+      "readTheRisePer100": "Leggi il dislivello per 100 unità di distanza",
+      "risePer100Percent": "dislivello per 100 = percentuale",
+      "meansUnitsOfRisePer": "{p0} significa {p1} unità di dislivello per 100 unità di distanza.",
+      "risePer100FtFt": "Dislivello per 100 ft: {p0} ft",
+      "heightAndDistanceSlope": "Pendenza in altezza e distanza",
+      "heightChangeOverHorizontalDistance": "variazione di altezza rispetto alla distanza orizzontale",
+      "findTheTrueSlopeLength": "Trova la vera lunghezza del pendio (ipotenusa)",
+      "lRise²Run²": "L = √(dislivello² + distanza²)",
+      "l²²": "L = √({p0}² + {p1}²) = √{p2} = {p3}",
+      "slopeLength2": "Lunghezza pendenza: {p0}",
+      "theHorizontalDistanceCannotBe": "La distanza orizzontale non può essere zero. Immettere una distanza diversa da zero.",
+      "multiplyTheSlopeByThe": "Moltiplicare la pendenza per la distanza orizzontale",
+      "heightMDistance": "altezza = m × distanza",
+      "height": "height = {p0} × {p1} = {p2}",
+      "heightChange": "Variazione di altezza: {p0}",
+      "roofPitch": "Inclinazione del tetto",
+      "angle2": "Angolo",
+      "rafterFactor": "Fattore travetto",
+      "pitchGradeDecimalSlopeRafter": "Passo {p0} = pendenza {p1}, pendenza decimale {p2}, fattore puntone {p3}.",
+      "convertThePitchToA": "Converti l'altezza in una pendenza decimale",
+      "mX12": "m = X/12",
+      "findTheRafterFactor": "Trova il fattore del travetto",
+      "rafterFactor1M²": "fattore del travetto = √(1 + m²)",
+      "rafterFactor1²": "fattore del travetto = √(1 + {p0}²) = {p1}",
+      "multiplyTheHorizontalRunBy": "Moltiplicare la distanza orizzontale per il fattore del travetto per ottenere la lunghezza del travetto lungo il pendio.",
+      "rafterFactor2": "Fattore travetto: {p0}",
+      "graphOfTheRoofSlope": "Grafico della pendenza del tetto come triangolo rettangolo con dislivello {p0} ",
+      "overA12InchRun": "su una distanza di 12 pollici (inclinazione {p0}, {p1}).",
+      "roofPitchCalculatorSlope": "Inclinazione del tetto — CalculatorSlope",
+      "pitch": "Intonazione: {p0}",
+      "theHorizontalRunCannotBe": "La distanza orizzontale non può essere zero. Inserisci una distanza diversa da zero in piedi.",
+      "rafterLength": "Lunghezza del travetto",
+      "forAPitchOverA": "Per un passo {p0} su una distanza orizzontale {p1} ft: dislivello totale {p2} ft, ​​angolo {p3}.",
+      "horizontalRun": "Distanza orizzontale",
+      "totalRise": "Dislivello totale",
+      "multiplyTheRunByThe": "Moltiplica la distanza per il fattore del travetto",
+      "rafterLengthRunRafterFactor": "lunghezza travetto = fattore del travetto ×",
+      "rafterLengthFt": "lunghezza travetto = {p0} × {p1} = {p2} ft",
+      "rafterLengthFt2": "Lunghezza travetto: {p0} ft",
+      "findTheTotalRise": "Trova il dislivello totale",
+      "totalRiseRunM": "dislivello totale = distanza × m",
+      "totalRiseFt": "dislivello totale = {p0} × {p1} = {p2} ft",
+      "totalRiseFt2": "Dislivello totale: {p0} ft",
+      "rampSlope": "Pendenza della rampa",
+      "rampLength": "Lunghezza della rampa",
+      "findTheRampLengthHypotenuse": "Trova la lunghezza della rampa (ipotenusa)",
+      "l²²2": "L = √({p0}² + {p1}²) = {p2}",
+      "rampLength2": "Lunghezza rampa: {p0}",
+      "enterAPositiveTotalRise": "Inserisci un dislivello totale positivo in pollici.",
+      "minimumHorizontalRun": "Distanza orizzontale minima",
+      "atTheADAMaximumSlope": "Alla pendenza massima ADA di 1:12 (8.33%, 4.76°), un {p0} in salita necessita di almeno {p1} in ({p2} piedi) di distanza orizzontale.",
+      "in": "{p0} pollici",
+      "maximumSlope": "Pendenza massima",
+      "inFt2": "{p0} pollici ({p1} piedi)",
+      "rampSurfaceLength": "Lunghezza della superficie della rampa",
+      "runsNeeded": "Sono necessarie tratti",
+      "intermediateLandings": "Pianerottoli intermedi",
+      "totalFootprintWithLandings": "Impronta totale con pianerottoli",
+      "minimumClearWidth": "Larghezza libera minima",
+      "36In": "36 pollici",
+      "maximumCrossSlope": "Pendenza trasversale massima",
+      "handrails": "Corrimano",
+      "requiredOnBothSidesRise": "Richiesto su entrambi i lati (dislivello su 6 in)",
+      "notRequiredBy4058": "Non richiesto da §405.8 (dislivello 6 pari o inferiore)",
+      "applyTheADAMaximumSlope": "Applicare la pendenza massima ADA di 1:12",
+      "minimumRunRise12": "distanza minima = dislivello × 12",
+      "minimumRun12In": "distanza minima = {p0} × 12 = {p1} pollici",
+      "minimumRunInFt": "Distanza minima: {p0} pollici ({p1} ft)",
+      "splitTheRiseIntoRuns": "Suddividi il dislivello in tratti di massimo 30 pollici",
+      "runsCeilRise30": "corre = ceil(dislivello / 30)",
+      "runsCeil30": "corre = ceil({p0} / 30) = {p1}",
+      "ada4056LimitsThe": "ADA §405.6 limita l'dislivello di ogni singola distanza a 30 pollici. Ogni distanza successiva alla prima richiede un pianerottolo in piano.",
+      "runIntermediateLanding": "Tratti: {p0}, pianerottoli intermedi: {p2}",
+      "findTheRampSurfaceLength": "Trova la lunghezza della superficie della rampa",
+      "l²²In": "L = √({p0}² + {p1}²) = {p2} in",
+      "surfaceLengthIn": "Lunghezza della superficie: {p0} pollici",
+      "addTheLandingsToGet": "Aggiungi i pianerottoli per ottenere l’ingombro totale",
+      "footprintRunIntermediateTopBottom": "ingombro = distanza + (pianerottoli intermedi + superiore + inferiore) × 60 pollici",
+      "footprint60In": "impronta = {p0} + {p1} × 60 = {p2} in",
+      "landingsAreAtLeast60": "I pianerottoli sono lunghi almeno 60 pollici (§405.7): uno in alto, uno in basso e uno tra i tratti.",
+      "totalFootprintInFt": "Impronta totale: {p0} pollici ({p1} piedi)",
+      "graphOfTheADARamp": "Grafico della rampa ADA come triangolo rettangolo con dislivello {p0} pollici ",
+      "overAMinimumRunOf": "su una distanza minima di {p0} pollici (pendenza 1:12, 8.33%, 4.76°).",
+      "adaRampCalculatorSlope": "Rampa ADA — CalculatorSlope",
+      "totalRiseIn": "Dislivello totale: {p0} pollici",
+      "minimumRunAt112": "Distanza minima a 1:12: {p0} pollici ({p1} ft)",
+      "runsIntermediateLandings": "Percorsi: {p0}, pianerottoli intermedi: {p1}",
+      "totalFootprintWithLandingsIn": "Impronta totale con pianerottoli: {p0} pollici",
+      "enterAPositiveAvailableRun": "Inserisci una distanza disponibile positiva in piedi.",
+      "maximumRiseAt112": "Dislivello massimo a 1:12",
+      "withFtOfRunAvailable": "Con {p0} ft di distanza disponibile, il dislivello massimo che resta pari o inferiore alla pendenza massima ADA di 1:12 è di {p1} pollici ({p2} ft).",
+      "availableRun": "Distanza disponibile",
+      "ftIn": "{p0} piedi ({p1} pollici)",
+      "maximumRise": "Dislivello massimo",
+      "landingNeeded": "Necessario l'pianerottolo",
+      "yesRiseOver30In": "Sì — un dislivello oltre 30 pollici richiede un pianerottolo intermedio",
+      "noRiseIs30In": "No — il dislivello è di 30 pollici o meno",
+      "convertTheAvailableRunTo": "Converti la distanza disponibile in pollici",
+      "ft12In": "{p0} ft × 12 = {p1} pollici",
+      "theRiseAndTheRun": "Il dislivello e la distanza devono essere nella stessa unità prima di dividersi.",
+      "maximumRiseRun12": "dislivello massimo = distanza / 12",
+      "maximumRise12In": "dislivello massimo = {p0} / 12 = {p1} pollici",
+      "maximumRiseIn": "Dislivello massimo: {p0} pollici",
+      "checkThe30InchLimit": "Controlla il limite di 30 pollici per tratto",
+      "oneRunAllowsAtMost": "un tratto consente al massimo 30 pollici di dislivello (§405.6)",
+      "inIsOver30In": "{p0} in è sopra 30 in, quindi la rampa necessita di almeno un pianerottolo intermedio.",
+      "inIsWithinThe30": "{p0} rientra nel limite 30, quindi è sufficiente una singola distanza.",
+      "graphOfTheSteepestADA": "Grafico della rampa ADA più ripida adatta alla distanza disponibile: dislivello {p0} in ",
+      "overInOfRun1": "su {p0} pollici di distanza (pendenza 1:12, 8.33%).",
+      "availableRunFt": "Distanza disponibile: {p0} ft",
+      "maximumRiseAt1122": "Dislivello massimo a 1:12: {p0} pollici",
+      "enterAPositiveRiseIn": "Inserisci un dislivello positivo in pollici.",
+      "enterAPositiveRunIn": "Inserisci una distanza positiva in pollici.",
+      "complianceCheck": "Controllo di conformità",
+      "compliant": "Compiacente",
+      "notCompliant": "Non conforme",
+      "thisRampSSlopeIs": "La pendenza di questa rampa è {p0} ({p1}), ovvero pari o inferiore al massimo ADA di 1:12 (8.33%).",
+      "thisRampSSlopeIs2": "La pendenza di questa rampa è {p0} ({p1}), più ripida del massimo ADA di 1:12 (8.33%). La distanza è {p2} in breve.",
+      "rise": "Dislivello",
+      "run": "Distanza",
+      "actualSlope": "Pendenza effettiva",
+      "actualAngle": "Angolo effettivo",
+      "adaMaximumSlope": "Pendenza massima ADA",
+      "minimumRunRequired": "Distanza minima richiesta",
+      "verdict": "Verdetto",
+      "compliantWith4052Slope": "Conforme a §405.2 (solo pendenza)",
+      "notCompliantRunIsIn": "Non conforme — la distanza è più corta di {p0} pollici",
+      "maximumRisePerRun": "Dislivello massimo per tratto",
+      "30In4056": "30 tra (§405.6)",
+      "36In4055": "36 tra (§405.5)",
+      "calculateTheActualSlope": "Calcolare la pendenza effettiva",
+      "m3": "m = {p0} / {p1} = {p2} ({p3})",
+      "actualSlope2": "Pendenza effettiva: {p0}",
+      "calculateTheMinimumRunThe": "Calcola la distanza minima consentita dall’ADA",
+      "minimumRunIn": "Distanza minima: {p0} pollici",
+      "compareTheActualRunWith": "Confronta la distanza effettiva con la minima",
+      "inInSoTheSlope": "{p0} in ≥ {p1} in, quindi la pendenza è pari o inferiore a 1:12.",
+      "inInSoTheSlope2": "{p0} in < {p1} in, quindi la pendenza è più ripida di 1:12 di {p2} in di distanza.",
+      "thisCheckCoversTheRunning": "Questo controllo riguarda solo la pendenza longitudinale. Larghezza, pendenza trasversale, pianerottoli, corrimano e protezione dei bordi devono anch’essi soddisfare l’ADA §405 — controlla gli Standard ADA vigenti.",
+      "verdictCompliantSlopeOnly": "Verdetto: conforme (solo pendenza)",
+      "verdictNotCompliant": "Verdetto: non conforme",
+      "graphOfTheCheckedRamp": "Grafico della rampa controllata come un triangolo rettangolo con dislivello {p0} in ",
+      "overARunOfIn": "su una distanza di {p0} pollici (grado {p1}).",
+      "adaRampComplianceCheckCalculatorSlope": "Controllo di conformità della rampa ADA: CalculatorSlope",
+      "riseInRunIn": "Dislivello: {p0} pollici, Distanza: {p1} pollici",
+      "actualSlope3": "Pendenza effettiva: {p0} ({p1})",
+      "verdict2": "Verdetto: {p0}",
+      "compliantSlopeOnly": "Conforme (solo pendenza)",
+      "roadGrade": "Grado stradale",
+      "risePerMile": "Dislivello per miglio",
+      "ftMi": "{p0} piedi/mi",
+      "findTheRisePerMile": "Trova il dislivello per miglio",
+      "risePerMileGrade5": "dislivello per miglio = pendenza × 5,280 ft",
+      "risePerMile5280": "dislivello per miglio = {p0} × 5,280 = {p1} ft",
+      "risePerMileFtMi": "Dislivello per miglio: {p0} ft/mi",
+      "graphOfTheRoadGrade": "Grafico del grado stradale come triangolo rettangolo con dislivello {p0} ",
+      "overARunOf12": "su una distanza di 1 (grado {p0}, {p1}).",
+      "theDistanceCannotBeZero": "La distanza non può essere zero. Inserisci una distanza diversa da zero in piedi.",
+      "drainageGrade": "Grado di drenaggio",
+      "dropOverDistance": "cadere a distanza",
+      "falling": "cadente",
+      "fallPerFoot": "Caduta per piede",
+      "fallPer10Ft": "Caduta per 10 ft",
+      "graphOfTheDrainageFall": "Grafico della caduta del drenaggio come un triangolo rettangolo con una caduta di {p0} all'interno ",
+      "overFtGrade": "oltre {p0} ft (grado {p1}).",
+      "dropNeeded": "Goccia necessaria",
+      "aGradeOverFtNeeds": "Un grado {p0} superiore a {p1} ft richiede una caduta di {p2} in ({p3} ft).",
+      "multiplyTheSlopeByThe2": "Moltiplicare la pendenza per la distanza in piedi",
+      "dropFtMDistanceFt": "dislivello (ft) = m × distanza (ft)",
+      "dropFt": "caduta = {p0} × {p1} = {p2} ft",
+      "dropIn": "Caduta: {p0} pollici",
+      "thePipeLengthCannotBe": "La lunghezza del tubo non può essere zero. Inserisci una lunghezza diversa da zero in piedi.",
+      "pipeSlope": "Pendenza del tubo",
+      "pipeLengthAlongTheSlope": "Lunghezza del tubo lungo il pendio",
+      "dropOverPipeLength": "caduta lungo la lunghezza del tubo",
+      "graphOfThePipeFall": "Grafico della caduta del tubo come un triangolo rettangolo con una caduta di {p0} all'interno ",
+      "enterAPositivePipeRun": "Inserisci un tratto di tubo positivo in piedi.",
+      "totalDrop": "Calo totale",
+      "commonGuidanceForAInch": "La guida comune per un tubo da {p0} pollici è {p1} in/ft (grado {p2}). Su {p3} ft si tratta di un calo totale di {p4} in. Controlla il codice idraulico locale — si tratta di una guida, non di un requisito del codice.",
+      "takeTheCommonGuidanceFor": "Seguire le linee guida comuni per questa dimensione di tubo",
+      "inchPipeInFtIs": "Tubo da {p0} pollici: {p1} in/ft è la caduta minima comunemente utilizzata.",
+      "thisIsCommonGuidanceNot": "Questa è una guida comune, non una citazione nel codice. I codici idraulici variano in base alla giurisdizione: controlla il codice locale.",
+      "multiplyTheFallPerFoot": "Moltiplica la caduta per piede per la distanza",
+      "totalDropInFtRun": "dislivello totale = (in/ft) × distanza (piedi)",
+      "totalDropIn": "caduta totale = {p0} × {p1} = {p2} pollici",
+      "totalDropIn2": "Dislivello totale: {p0} pollici",
+      "convertTheFallToA": "Converti la caduta in una percentuale",
+      "gradeInFt12100": "pendenza % = (in/ft ÷ 12) × 100",
+      "grade12100": "pendenza % = ({p0} ÷ 12) × 100 = {p1}",
+      "landscapeGrade": "Grado paesaggistico",
+      "feetAndInchesSlope": "Pendenza in piedi e pollici",
+      "riseOverRunInInches": "dislivello su distanza in pollici",
+      "riseTotal": "Dislivello (totale)",
+      "in2": "{p0} ({p1} pollici)",
+      "runTotal": "Distanza (totale)",
+      "metricSlope": "Pendenza metrica",
+      "slopeLengthM": "Lunghezza pista (m)",
+      "riseOverRunInMetres": "dislivello su distanza in metri",
+      "risePer100M": "Dislivello per 100 m",
+      "m4": "{p0}m",
+      "fallPer10M": "Caduta per 10 m",
+      "mm": "{p0} mm",
+      "graphOfTheMetricSlope": "Grafico della pendenza metrica come triangolo rettangolo con innalzamento {p0} m ",
+      "overARunOfM": "su una distanza di {p0} m (grado {p1}).",
+      "checkTheInputsAboveThe": "Controlla gli input sopra: il risultato non può ancora essere calcolato.",
+      "noGraphIsShownYet": "Nessun grafico è ancora mostrato. Immettere valori validi per disegnare la pendenza.",
+      "enterValuesToCalculateThe": "Immettere i valori per calcolare il risultato.",
+      "calculatorResetEnterValuesTo": "Reimpostazione della calcolatrice. Immettere i valori per calcolare il risultato.",
+      "statusResult": "{label}: {value}.",
+      "copiedToClipboard": "Copiato negli appunti.",
+      "copyFailedSelectTheResults": "Copia non riuscita: seleziona i risultati manualmente.",
+      "graphRunLabel": "Distanza: {run}",
+      "graphRiseLabel": "Dislivello: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphPointAriaDraggable": "Puntare {point} in ({x}, {y}). Usa i tasti freccia per spostarlo.",
+      "graphPointAriaStatic": "Punto {point} in ({x}, {y})",
+      "graphPointValueText": "({x}, {y})",
+      "graphPointLabel": "{point} ({x}, {y})"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is",
+      "h2": "Cos'è la pendenza del tubo?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/pipe-slope-calculator-diagram.svg",
+          "alt": "Diagramma del calcolatore di pendenza per tubi: grado del 2.08% – una caduta di 10 pollici su 40 piedi",
+          "caption": "Calcolatore di pendenza per tubi – grado del 2.08% – una caduta di 10 pollici su 40 piedi",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "La pendenza del tubo è la caduta di un tubo di scarico divisa per la sua distanza orizzontale, solitamente espressa in pollici per piede. Un tubo che cade 10 pollici su 40 piedi cade ¼ pollici per piede, che è una pendenza 2.08% a 1.19°. Il dislivello totale è la caduta per piede moltiplicata per la distanza in piedi."
+        },
+        {
+          "type": "p",
+          "text": "Gli scarichi alimentati per gravità necessitano di una caduta sufficiente per mantenere l'acqua in movimento, ma non così tanto da superare i solidi che trasporta. La caduta minima comunemente utilizzata è ¼ pollici per piede per tubi 3 pollici e più piccoli e ⅛ pollici per piede per tubi 4 pollici e più grandi. Questa è una guida comune, non una citazione di codice: i codici idraulici variano in base alla giurisdizione, quindi controlla il codice locale."
+        }
+      ]
+    },
+    {
+      "id": "formula",
+      "h2": "Formule di pendenza del tubo",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{grado \\%} = \\frac{\\text{calo}}{\\text{lunghezza}} \\times 100 \\quad \\text{e} \\quad \\text{calo totale} = \\text{caduta per piede} \\times \\text{distanza}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Simbolo",
+            "Senso"
+          ],
+          "rows": [
+            [
+              "<em>drop</em>",
+              "Dislivello totale del tubo, in pollici"
+            ],
+            [
+              "<em>lunghezza</em>",
+              "Percorso del tubo orizzontale, in piedi"
+            ],
+            [
+              "<em>caduta per piede</em>",
+              "Calo in pollici per ogni piede di distanza (in/ft)"
+            ],
+            [
+              "<em>grado %</em>",
+              "Grado percentuale — calo per 100 unità di distanza"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Caduta e lunghezza devono essere nella stessa unità per il grado. La caduta per piede converte la caduta in pollici e la lunghezza in piedi: una caduta di 10 pollici su 40 piedi è 10/40 = 0.25 pollici per piede e (0.25/12) × 100 = 2.08%."
+        }
+      ]
+    },
+    {
+      "id": "how-to",
+      "h2": "Come utilizzare il Calcolatore di pendenza per tubi",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Dalla caduta e dalla lunghezza"
+        },
+        {
+          "type": "p",
+          "text": "Scegliere la modalità Dislivello e lunghezza, immettere il dislivello totale in pollici e il tratto orizzontale del tubo in piedi, quindi premere Calcola pendenza tubo. Il calcolatore fornisce la pendenza percentuale, l'angolo, il rapporto e la caduta per piede."
+        },
+        {
+          "type": "h3",
+          "text": "Dal diametro del tubo"
+        },
+        {
+          "type": "p",
+          "text": "Scegli la modalità Diametro tubo, scegli la dimensione del tubo e inserisci la distanza in piedi. Il calcolatore applica la caduta minima comunemente utilizzata per quella dimensione: ¼ in/ft per 3 pollici e inferiori, ⅛ in/ft per 4 fino a 6 pollici, 1/16 in/ft per 8 pollici e superiori - e fornisce la caduta totale. Controlla il codice idraulico locale: si tratta di una guida, non di un requisito del codice."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Esempi di calcolatori di pendenza dei tubi",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ciascun esempio riportato di seguito mostra il calcolo completo. Seleziona &ldquo;Tprova questo esempio&rdquo; per caricarlo nella calcolatrice sopra."
+        },
+        {
+          "type": "example",
+          "title": "Esempio 1 — Un tubo da 3 pollici su 40 piedi",
+          "given": "Dato: diametro del tubo = 3 pollici, distanza = 40 piedi.",
+          "steps": [
+            "La guida comune per un tubo da 3 pollici è ¼ in/ft.",
+            "Caduta totale = 0.25 × 40 = 10 pollici.",
+            "Grado = (0.25 / 12) × 100 = 2.08%.",
+            "Angolo = arctan(10 / 480) = arctan(0.0208) = 1.19°."
+          ],
+          "answer": "Risposta: calo totale 10 in, 2.08% grado a 1.19°.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "480",
+            "y2": "10"
+          },
+          "mode": "drop-length"
+        },
+        {
+          "type": "example",
+          "title": "Esempio 2 — Una caduta di 10 pollici su 40 piedi",
+          "given": "Dato: drop = 10 in, distanza = 40 ft.",
+          "steps": [
+            "Convertire la distanza in pollici: 40 ft × 12 = 480 in.",
+            "Grado = (10 / 480) × 100 = 2.08%.",
+            "Caduta per piede: 10 / 40 = 0.25 in/ft.",
+            "Angolo = arctan(10 / 480) = 1.19°."
+          ],
+          "answer": "Risposta: Pendenza 2.08% a 1.19°, caduta ¼ in/ft.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "480",
+            "y2": "10"
+          },
+          "mode": "drop-length"
+        },
+        {
+          "type": "example",
+          "title": "Esempio 3 — Un tubo da 4 pollici su 100 piedi",
+          "given": "Dato: diametro del tubo = 4 pollici, distanza = 100 piedi.",
+          "steps": [
+            "La guida comune per un tubo da 4 pollici è ⅛ in/ft.",
+            "Caduta totale = 0.125 × 100 = 12.5 pollici.",
+            "Grado = (0.125 / 12) × 100 = 1.04%.",
+            "Angolo = arctan(12.5 / 1,200) = arctan(0.0104) = 0.6°."
+          ],
+          "answer": "Risposta: calo totale 12.5 in, 1.04% grado a 0.6°.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "1200",
+            "y2": "12.5"
+          },
+          "mode": "drop-length"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Casi particolari e limitazioni",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "La modalità diametro indica una guida comune, non un requisito normativo. I codici idraulici stabiliscono le pendenze minime in base alle dimensioni e alla giurisdizione del tubo e cambiano: controlla sempre il codice locale prima di installare il tubo."
+        },
+        {
+          "type": "p",
+          "text": "Un tubo che sale invece di scendere ha un calo e un grado negativi. Gli scarichi a gravità non possono salire: qualsiasi punto basso o sezione in contropendenza trattiene acqua e solidi."
+        },
+        {
+          "type": "p",
+          "text": "Quando la distanza è zero, il grado non è definito. Misurare il percorso orizzontale, non la lunghezza del tubo lungo il pendio: per le pendenze poco accentuate utilizzate negli scarichi i due sono quasi gli stessi, ma la definizione utilizza la distanza orizzontale."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Calcolatori correlati",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Calcolatore di pendenza",
+              "href": "/",
+              "description": "trovare la pendenza di una linea da due punti, un'equazione o dislivello e distanza."
+            },
+            {
+              "name": "Calcolatore di pendenza percentuale",
+              "href": "/slope-percentage-calculator/",
+              "description": "convertire una pendenza in una percentuale o una percentuale nuovamente in una pendenza decimale."
+            },
+            {
+              "name": "Calcolatore di conversione da pendenza a gradi",
+              "href": "/slope-to-degrees-calculator/",
+              "description": "convertire una pendenza in un angolo in gradi o un angolo in una pendenza."
+            },
+            {
+              "name": "Calcolatore di pendenza di drenaggio",
+              "href": "/drainage-slope-calculator/",
+              "description": "lavorare con gradi di drenaggio superficiale e caduta per piede."
+            },
+            {
+              "name": "Calcolatore di grado di pendenza",
+              "href": "/slope-grade-calculator/",
+              "description": "lavorare direttamente con il grado percentuale."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Domande frequenti",
+    "items": [
+      {
+        "question": "Qual è la regola 1/4 pollici per piede per la pendenza del tubo?",
+        "answer": "È la caduta minima comunemente utilizzata per i tubi di scarico 3 pollici e più piccoli: il tubo scende ¼ pollici per ogni piede di percorso orizzontale, una pendenza 2.08%. Per una distanza di 20 piedi, l'uscita deve essere 5 pollici più bassa dell'ingresso. Controlla il codice idraulico locale: si tratta di una guida, non di una citazione del codice."
+      },
+      {
+        "question": "Come si calcola la caduta totale di un tubo?",
+        "answer": "Moltiplicare la caduta per piede per la distanza orizzontale in piedi. Ad esempio, un tubo da 2 pollici su una distanza di 25 piedi a ¼ in/ft perde 0.25 × 25 = 6.25 pollici."
+      },
+      {
+        "question": "Un tubo di scarico può essere troppo ripido?",
+        "answer": "SÌ. Quando l'acqua scorre troppo velocemente può lasciare residui solidi, che portano ad accumuli e intasamenti. Il calcolatore riporta solo la geometria: la giusta pendenza per un tubo dipende dalle sue dimensioni, dal materiale e dalla normativa locale."
+      },
+      {
+        "question": "Come si calcola la pendenza del tubo dalla caduta e dalla lunghezza?",
+        "answer": "Dividi la caduta per la distanza e moltiplicala per 100, con entrambi nella stessa unità. Ad esempio, una caduta di 10 pollici su 40 piedi è (10/480) × 100 = 2.08%."
+      },
+      {
+        "question": "Di quale pendenza ha bisogno un tubo da 4 pollici?",
+        "answer": "L’indicazione comune è ⅛ di pollice per piede (1.04%) per tubi da 4 pollici e più grandi. Per una distanza di 100 piedi corrisponde a un calo di 12.5 pollici. Controlla il codice idraulico locale per i requisiti applicabili."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Come utilizzare il Calcolatore di pendenza per tubi",
+    "steps": [
+      {
+        "name": "Dalla caduta e dalla lunghezza",
+        "text": "Scegliere la modalità Dislivello e lunghezza, immettere il dislivello totale in pollici e il tratto orizzontale del tubo in piedi, quindi premere Calcola pendenza tubo. Il calcolatore fornisce la pendenza percentuale, l'angolo, il rapporto e la caduta per piede."
+      },
+      {
+        "name": "Dal diametro del tubo",
+        "text": "Scegli la modalità Diametro tubo, scegli la dimensione del tubo e inserisci la distanza in piedi. Il calcolatore applica la caduta minima comunemente utilizzata per quella dimensione: ¼ in/ft per 3 pollici e inferiori, ⅛ in/ft per 4 fino a 6 pollici, 1/16 in/ft per 8 pollici e superiori - e fornisce la caduta totale. Controlla il codice idraulico locale: si tratta di una guida, non di un requisito del codice."
+      }
+    ]
+  },
+  "tryIt": "Prova questo esempio",
+  "breadcrumbs": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Calcolatore di pendenza di tubazioni"
+    }
+  ],
+  "authorNote": "<strong>Autore: James Smith</strong><br />\nI contenuti matematici di questa pagina seguono gli <a href=\"/editorial-policy/\">standard editoriali</a> di CalculatorSlope: le formule sono verificate, gli esempi sono ricavati dalla calcolatrice stessa e i casi particolari sono indicati chiaramente."
+}

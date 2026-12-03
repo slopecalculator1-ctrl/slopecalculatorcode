@@ -1,0 +1,321 @@
+{
+  "slug": "average-rate-change-calculator",
+  "title": "Kalkulator Kadar Perubahan Purata – Langkah & Graf 2027",
+  "description": "Kira kadar perubahan purata fungsi sepanjang selang, atau antara dua titik, pada 2027. Lihat f(a), f(b), Δx, Δy, garis sekan, dan langkah.",
+  "h1": "Kalkulator Kadar Perubahan Purata",
+  "lead": "**Kalkulator Kadar Perubahan Purata** mencari kadar perubahan purata fungsi sepanjang selang, atau antara dua titik. Lihat nilai fungsi pada kedua-dua titik akhir, perubahan dalam x dan f(x), garis sekan, dan kerja langkah demi langkah yang penuh.",
+  "calculator": {
+    "ui": {
+      "heading": "Kalkulator kadar perubahan purata",
+      "modeTabsLabel": "Mod kalkulator",
+      "functionTab": "Fungsi + Selang",
+      "twoPointsTab": "Dua Titik",
+      "functionLabel": "Fungsi f(x)",
+      "functionHint": "Masukkan fungsi x, contohnya x^2, 2x + 3, sin(x), atau sqrt(x). Disokong: + − × ÷ ^, kurungan, sin, cos, tan, sqrt, abs, log, ln, exp, pi, e.",
+      "aLabel": "a (mula selang)",
+      "bLabel": "b (akhir selang)",
+      "labelA": "a",
+      "labelFa": "f(a)",
+      "labelB": "b",
+      "labelFb": "f(b)",
+      "inputFormatHint": "Masukkan nombor, perpuluhan, atau pecahan. Titik akhir mestilah berbeza, dan fungsi mesti tertakrif pada kedua-duanya.",
+      "twoPointsHint": "Masukkan nilai-x bagi dua titik akhir dan nilai fungsi pada titik-titik itu. Kadar purata ialah perubahan nilai fungsi dibahagi dengan perubahan x.",
+      "firstPointLegend": "Titik pertama (a, f(a))",
+      "secondPointLegend": "Titik kedua (b, f(b))",
+      "calculate": "Kira Kadar Perubahan",
+      "reset": "Set Semula",
+      "tryExample": "Cuba Contoh",
+      "resultsHeading": "Keputusan",
+      "resultEmpty": "Masukkan fungsi dan selang untuk mengira kadar perubahan purata.",
+      "resultLabel": "Kadar perubahan purata",
+      "primaryNote": "Kadar perubahan purata sepanjang selang — cerun garis sekan, bukan kadar serta-merta.",
+      "copyButton": "Salin Keputusan",
+      "graphSummary": "Graf",
+      "zoomIn": "Zum masuk",
+      "zoomOut": "Zum keluar",
+      "graphReset": "Set Semula Graf",
+      "detailsSummary": "Keputusan terperinci",
+      "resFunctionLabel": "Fungsi",
+      "resFaLabel": "f(a)",
+      "resFbLabel": "f(b)",
+      "resDeltaXLabel": "Perubahan x (Δx)",
+      "resDeltaYLabel": "Perubahan f(x) (Δy)",
+      "resRateLabel": "Kadar perubahan purata",
+      "resRateDecimalLabel": "Kadar purata (perpuluhan)",
+      "stepsHeading": "Penyelesaian langkah demi langkah",
+      "stepsEmpty": "Langkah pengiraan akan muncul di sini selepas anda mengira kadar perubahan purata.",
+      "copySuccess": "Disalin ke papan klip.",
+      "copyFailed": "Salinan gagal — pilih keputusan secara manual.",
+      "copyTitle": "Kalkulator Kadar Perubahan Purata — CalculatorSlope",
+      "errorEmpty": "Semak input di atas — kadar purata belum dapat dikira.",
+      "graphDescEmpty": "Tiada graf ditunjukkan lagi. Masukkan nilai yang sah untuk melukis fungsi.",
+      "statusReset": "Kalkulator ditetapkan semula. Masukkan nilai untuk mengira kadar perubahan purata.",
+      "graphAriaLabel": "Graf fungsi interaktif",
+      "graphTitle": "Graf fungsi",
+      "graphDescription": "Graf interaktif yang menunjukkan fungsi dan garis sekan melalui dua titik akhir selang. Seret titik akhir sepanjang lengkung untuk mengubah selang, atau gunakan kekunci anak panah apabila titik difokuskan.",
+      "graphRateLabel": "Kadar purata = {rate}",
+      "graphEndpointAriaDraggable": "Titik akhir {tag} pada ({x}, {y}). Gunakan kekunci anak panah untuk mengalihkannya sepanjang lengkung.",
+      "graphEndpointAriaStatic": "Titik akhir {tag} pada ({x}, {y})",
+      "graphEmptyText": "Masukkan fungsi dan selang untuk melukis graf."
+    },
+    "templates": {
+      "errorEndpointsEqual": "Titik akhir selang mestilah berbeza.",
+      "errorFunctionUndefined": "Fungsi tidak tertakrif pada satu atau kedua-dua titik akhir selang.",
+      "errorEndpointA": "Titik akhir a: {error}",
+      "errorEndpointB": "Titik akhir b: {error}",
+      "stepNumberedTitle": "Langkah {n}: {title}",
+      "stepTitleIdentifyPoints": "Kenal pasti dua titik",
+      "stepIdentifyPointsDetail": "Selang berjalan dari a = {a} ke b = {b}, dengan f(a) = {fa} dan f(b) = {fb}. Kedua-dua titik ialah ({a}, {fa}) dan ({b}, {fb}).",
+      "stepTitleRateFormula": "Tulis formula kadar perubahan purata",
+      "rateFormula": "Kadar perubahan purata = [f(b) − f(a)] / (b − a)",
+      "stepRateFormulaDetail": "Kadar perubahan purata ialah perubahan nilai fungsi dibahagi dengan perubahan x.",
+      "stepTitleSubstitute": "Gantikan nilai",
+      "stepSubstituteSub": "[f(b) − f(a)] / (b − a) = ({fb} − {fa}) / ({b} − {a}).",
+      "stepSubstituteDetail": "Gantikan f(a) dan f(b) dengan nilai fungsi pada titik akhir.",
+      "stepTitleChanges": "Kira perubahan",
+      "stepChangesSub": "Δy = f(b) − f(a) = {deltaY}; Δx = b − a = {deltaX}.",
+      "stepChangesDetail": "Δy ialah perubahan nilai fungsi; Δx ialah panjang selang.",
+      "stepTitleDivide": "Bahagi dan nyatakan keputusan",
+      "stepDivideSub": "Kadar purata = Δy / Δx = {deltaY} / {deltaX} = {rate}.",
+      "stepDivideDetail": "Ini ialah kadar perubahan purata sepanjang selang — cerun garis sekan — bukan kadar perubahan serta-merta pada satu titik.",
+      "stepDivideResult": "Kadar perubahan purata = {rate}.",
+      "stepTitleIdentifyFunction": "Kenal pasti fungsi dan selang",
+      "stepIdentifyFunctionDetail": "Fungsi ialah f(x) = {fn}, dan selang ialah [{a}, {b}].",
+      "stepTitleEvaluate": "Nilaikan fungsi pada titik akhir",
+      "stepEvaluateSub": "f({a}) = {fa}; f({b}) = {fb}.",
+      "stepEvaluateDetail": "Kedua-dua titik akhir mestilah berada dalam domain fungsi; jika tidak, kadar purata tidak dapat dikira.",
+      "stepSubstituteFunctionDetail": "Gantikan f(a) dan f(b) dengan nilai yang diperoleh dalam Langkah 2.",
+      "primaryDecimal": "Anggaran perpuluhan: {value}",
+      "graphDescFunction": "Graf f(x) = {fn} dengan garis sekan melalui ({ax}, {ay}) dan ({bx}, {by}). Kadar perubahan purata ialah {rate}.",
+      "graphDescTwoPoints": "Graf titik ({ax}, {ay}) dan ({bx}, {by}) dengan garis sekan antara mereka. Kadar perubahan purata ialah {rate}.",
+      "resFunction": "f(x) = {fn}",
+      "resFa": "f({a}) = {fa}",
+      "resFb": "f({b}) = {fb}",
+      "statusRate": "Kadar perubahan purata ialah {rate}.",
+      "copyFunction": "Fungsi: f(x) = {fn}",
+      "copyModeTwoPoints": "Mod: Dua Titik",
+      "copyInterval": "Selang: [{a}, {b}]",
+      "copyValues": "f(a) = {fa}, f(b) = {fb}",
+      "copyDeltas": "Δx = {dx}, Δy = {dy}",
+      "copyRate": "Kadar perubahan purata: {rate}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Gambar rajah Kalkulator Kadar Perubahan Purata: kadar perubahan purata 4 sepanjang [1, 3] untuk f(x) = x²",
+          "caption": "Kalkulator Kadar Perubahan Purata — kadar perubahan purata 4 sepanjang [1, 3] untuk f(x) = x²",
+          "height": 300,
+          "src": "/images/average-rate-change-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "Kadar perubahan purata fungsi sepanjang selang memberitahu anda betapa cepat nilai fungsi berubah, secara purata, apabila x bergerak dari satu hujung selang ke hujung yang lain. Ia ialah perubahan nilai fungsi dibahagi dengan perubahan x — idea yang sama seperti cerun, digunakan pada fungsi sepanjang selang bukannya garis lurus antara dua titik.",
+          "type": "p"
+        },
+        {
+          "text": "Pada graf, kadar perubahan purata ialah cerun garis sekan: garis lurus yang menghubungkan dua titik (a, f(a)) dan (b, f(b)) pada lengkung. Kadar purata positif bermakna fungsi naik secara keseluruhan sepanjang selang; yang negatif bermakna ia turun; sifar bermakna ia berakhir pada nilai yang sama seperti mula.",
+          "type": "p"
+        }
+      ],
+      "h2": "Apakah Kadar Perubahan Purata?",
+      "id": "what-is-average-rate-of-change"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "\\text{Kadar perubahan purata} = \\frac{f(b) - f(a)}{b - a}",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Simbol",
+            "Maksud"
+          ],
+          "rows": [
+            [
+              "<em>f(x)</em>",
+              "Fungsi yang kadar perubahannya diukur"
+            ],
+            [
+              "<em>a</em>",
+              "Mula selang (nilai-x pertama)"
+            ],
+            [
+              "<em>b</em>",
+              "Akhir selang (nilai-x kedua)"
+            ],
+            [
+              "<em>f(a), f(b)</em>",
+              "Nilai fungsi pada titik akhir"
+            ],
+            [
+              "<em>&Delta;y = f(b) &minus; f(a)</em>",
+              "Perubahan nilai fungsi"
+            ],
+            [
+              "<em>&Delta;x = b &minus; a</em>",
+              "Panjang selang (mestilah bukan sifar)"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "Titik akhir mestilah berbeza (a &ne; b), dan fungsi mesti tertakrif dan terhingga pada kedua-dua titik akhir. Keputusan ialah purata sepanjang selang: ia tidak mengatakan apa-apa tentang bagaimana fungsi berkelakuan di tengah.",
+          "type": "p"
+        }
+      ],
+      "h2": "Formula Kadar Perubahan Purata",
+      "id": "average-rate-of-change-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Daripada Fungsi dan Selang",
+          "type": "h3"
+        },
+        {
+          "text": "Pilih mod Fungsi + Selang, masukkan fungsi — contohnya x^2 atau 2x + 3 — kemudian masukkan titik akhir a dan b dan tekan Kira Kadar Perubahan. Kalkulator menilai f(a) dan f(b), menggantikannya ke dalam formula, dan menunjukkan perubahan &Delta;x dan &Delta;y di samping garis sekan pada graf. Seret mana-mana titik akhir sepanjang lengkung untuk mengubah selang, atau edit titik akhir secara langsung.",
+          "type": "p"
+        },
+        {
+          "text": "Daripada Dua Titik",
+          "type": "h3"
+        },
+        {
+          "text": "Pilih mod Dua Titik dan masukkan a dan f(a) untuk titik pertama, kemudian b dan f(b) untuk titik kedua. Kadar purata ialah (f(b) &minus; f(a)) / (b &minus; a) — cerun antara dua titik. Gunakan mod ini apabila anda sudah tahu nilai fungsi dan tidak perlu memasukkan fungsi itu sendiri.",
+          "type": "p"
+        }
+      ],
+      "h2": "Cara Menggunakan Kalkulator Kadar Perubahan Purata",
+      "id": "how-to-calculate-average-rate-of-change"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Setiap contoh di bawah menunjukkan pengiraan penuh. Pilih &ldquo;Cuba Contoh Ini&rdquo; untuk memuatkannya ke dalam kalkulator di atas.",
+          "type": "p"
+        },
+        {
+          "html": "<div class=\"example-list\"><article class=\"example-card\"><h3>Contoh 1 — Fungsi kuadratik</h3><p class=\"example-given\">Diberi: f(x) = x&sup2;, sepanjang selang [1, 3].</p><ol><li>Nilaikan pada titik akhir: f(1) = 1&sup2; = 1; f(3) = 3&sup2; = 9.</li><li>Gantikan ke dalam formula: [f(3) &minus; f(1)] / (3 &minus; 1) = (9 &minus; 1) / (3 &minus; 1).</li><li>Kira perubahan: &Delta;y = 8, &Delta;x = 2.</li><li>Bahagi: 8 / 2 = 4.</li></ol><p><span class=\"example-answer\">Jawapan: kadar perubahan purata ialah 4.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-rate-example=\"quadratic\">Cuba Contoh Ini</button></article><article class=\"example-card\"><h3>Contoh 2 — Fungsi linear, kadar malar</h3><p class=\"example-given\">Diberi: f(x) = 2x + 3, sepanjang selang [0, 4].</p><ol><li>Nilaikan pada titik akhir: f(0) = 3; f(4) = 2 &times; 4 + 3 = 11.</li><li>Gantikan ke dalam formula: [f(4) &minus; f(0)] / (4 &minus; 0) = (11 &minus; 3) / (4 &minus; 0).</li><li>Kira perubahan: &Delta;y = 8, &Delta;x = 4.</li><li>Bahagi: 8 / 4 = 2.</li></ol><p><span class=\"example-answer\">Jawapan: kadar perubahan purata ialah 2. Fungsi linear mempunyai kadar purata yang sama sepanjang setiap selang.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-rate-example=\"linear\">Cuba Contoh Ini</button></article><article class=\"example-card\"><h3>Contoh 3 — Dua titik</h3><p class=\"example-given\">Diberi: titik (0, 3) dan (4, 11).</p><ol><li>Perubahan nilai fungsi ialah &Delta;y = 11 &minus; 3 = 8.</li><li>Perubahan x ialah &Delta;x = 4 &minus; 0 = 4.</li><li>Bahagi: kadar purata = &Delta;y / &Delta;x = 8 / 4 = 2.</li></ol><p><span class=\"example-answer\">Jawapan: kadar perubahan purata ialah 2.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-rate-example=\"two-points\">Cuba Contoh Ini</button></article></div>",
+          "type": "html"
+        }
+      ],
+      "h2": "Contoh Kalkulator Kadar Perubahan Purata",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Kadar perubahan purata diukur sepanjang selang, dan grafnya ialah garis sekan melalui dua titik akhir. Kadar perubahan serta-merta — terbitan — diukur pada satu titik, dan grafnya ialah garis tangen pada titik itu. Kedua-duanya sepadan hanya apabila fungsi linear, atau dalam had apabila selang mengecut kepada titik. Kalkulator ini hanya mencari kadar purata; ia tidak mengira terbitan.",
+          "type": "p"
+        }
+      ],
+      "h2": "Kadar Purata lawan Kadar Serta-merta",
+      "id": "average-vs-instantaneous"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Titik akhir yang sama.** Apabila a = b, selang mempunyai panjang sifar dan formula membahagi dengan sifar. Titik akhir mestilah berbeza.",
+          "type": "p"
+        },
+        {
+          "text": "**Tidak tertakrif pada titik akhir.** Jika f tidak tertakrif atau tidak terhingga pada a atau b — contohnya 1/x pada x = 0, atau sqrt(x) pada x negatif — kadar purata tidak dapat dikira sepanjang selang itu. Pilih titik akhir dalam domain fungsi.",
+          "type": "p"
+        },
+        {
+          "text": "**Ketakselanjaran dalam selang.** Kadar purata masih tertakrif apabila fungsi tertakrif pada kedua-dua titik akhir, walaupun ia melompat di antaranya — tetapi nombor tunggal itu kemudiannya mengatakan sangat sedikit tentang kelakuan dalam selang. Graf memutuskan lengkung pada jurang bukannya menghubungkannya.",
+          "type": "p"
+        },
+        {
+          "text": "**Pembundaran.** Nilai fungsi dikira dalam aritmetik titik terapung. Keputusan yang tidak dapat ditulis tepat dalam beberapa perpuluhan ditanda dengan &asymp; supaya nilai yang dibundarkan tidak pernah dibentangkan sebagai tepat.",
+          "type": "p"
+        }
+      ],
+      "h2": "Kes Khas dan Batasan",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "cari cerun daripada dua titik, persamaan, atau kenaikan atas larian, dengan graf interaktif dan penyelesaian langkah demi langkah.",
+              "href": "/",
+              "name": "Kalkulator Cerun"
+            },
+            {
+              "description": "cari cerun daripada jadual nilai, semak sama ada titik-titik itu kolinear, dan baca cerun selang.",
+              "href": "/table-slope-calculator/",
+              "name": "Kalkulator Cerun daripada Jadual & Graf"
+            },
+            {
+              "description": "cari setiap bentuk garis daripada dua titik.",
+              "href": "/line-equation-calculator/",
+              "name": "Kalkulator Persamaan Garis"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Kalkulator Berkaitan",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Soalan Lazim",
+    "items": [
+      {
+        "answer": "Kadar perubahan purata fungsi f sepanjang selang [a, b] ialah [f(b) − f(a)] / (b − a): perubahan nilai fungsi dibahagi dengan perubahan x. Ia ialah cerun garis sekan yang menghubungkan titik (a, f(a)) dan (b, f(b)) pada graf fungsi.",
+        "question": "Apakah kadar perubahan purata?"
+      },
+      {
+        "answer": "Kadar perubahan purata menerangkan keseluruhan selang: ia ialah cerun garis sekan antara dua titik akhir. Kadar perubahan serta-merta (terbitan) menerangkan satu titik: ia ialah cerun garis tangen pada titik itu. Apabila selang mengecut ke arah titik, kadar purata mendekati kadar serta-merta, tetapi ia bukan perkara yang sama.",
+        "question": "Bagaimanakah kadar perubahan purata berbeza daripada kadar perubahan serta-merta?"
+      },
+      {
+        "answer": "Kadar purata tidak dapat dikira, kerana f(a) atau f(b) tidak wujud. Contohnya, f(x) = 1/x tidak tertakrif pada x = 0, dan f(x) = sqrt(x) tidak tertakrif untuk x negatif. Pilih selang yang kedua-dua titik akhirnya berada dalam domain fungsi.",
+        "question": "Apakah yang berlaku apabila fungsi tidak tertakrif pada titik akhir?"
+      },
+      {
+        "answer": "Ya. Kadar purata negatif bermakna fungsi berkurang sepanjang selang secara keseluruhan; kadar purata sifar bermakna f(b) = f(a), jadi fungsi berakhir di tempat ia bermula — walaupun ia naik dan turun di antaranya.",
+        "question": "Bolehkah kadar perubahan purata menjadi negatif atau sifar?"
+      },
+      {
+        "answer": "Bagi fungsi linear seperti f(x) = 2x + 3, graf ialah garis lurus dengan cerun 2, jadi garis sekan antara mana-mana dua titik ialah garis yang sama. Kadar purata ialah 2 sepanjang setiap selang, yang juga merupakan cerun fungsi.",
+        "question": "Mengapakah kadar purata fungsi linear sentiasa sama?"
+      },
+      {
+        "answer": "Apabila a = b, formula menjadi [f(a) − f(a)] / (a − a) = 0 / 0, yang tidak tertakrif. Titik akhir selang mestilah berbeza. Kalkulator melaporkan ini sebagai ralat bukannya menunjukkan nombor.",
+        "question": "Apakah yang berlaku apabila dua titik akhir adalah sama?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Cara Menggunakan Kalkulator Kadar Perubahan Purata",
+    "steps": [
+      {
+        "name": "Daripada Fungsi dan Selang",
+        "text": "Pilih mod Fungsi + Selang, masukkan fungsi — contohnya x^2 atau 2x + 3 — kemudian masukkan titik akhir a dan b dan tekan Kira Kadar Perubahan. Kalkulator menilai f(a) dan f(b), menggantikannya ke dalam formula, dan menunjukkan perubahan &Delta;x dan &Delta;y di samping garis sekan pada graf. Seret mana-mana titik akhir sepanjang lengkung untuk mengubah selang, atau edit titik akhir secara langsung."
+      },
+      {
+        "name": "Daripada Dua Titik",
+        "text": "Pilih mod Dua Titik dan masukkan a dan f(a) untuk titik pertama, kemudian b dan f(b) untuk titik kedua. Kadar purata ialah (f(b) &minus; f(a)) / (b &minus; a) — cerun antara dua titik. Gunakan mod ini apabila anda sudah tahu nilai fungsi dan tidak perlu memasukkan fungsi itu sendiri."
+      }
+    ]
+  },
+  "tryIt": "Cuba Contoh Ini",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Laman Utama"
+    },
+    {
+      "label": "Kalkulator Kadar Perubahan Purata"
+    }
+  ],
+  "authorNote": "<strong>Pengarang: James Smith</strong><br />\nKandungan matematik di halaman ini mengikut piawaian editorial CalculatorSlope: formula disahkan, contoh dikira daripada kalkulator itu sendiri, dan kes istimewa dinyatakan dengan jelas."
+}

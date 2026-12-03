@@ -1,0 +1,266 @@
+{
+  "slug": "calculators",
+  "title": "Tüm Eğim Hesaplayıcıları – 28 Araç, Adımlar ve Grafikler 2027",
+  "description": "2027'de CalculatorSlope'taki tüm eğim hesaplayıcılarına göz atın: temel matematik, dönüştürme, inşaat, erişilebilirlik, ölçüm ve veri araçları, her biri adımlarla.",
+  "h1": "Tüm Eğim Hesaplayıcıları",
+  "lead": "CalculatorSlope'taki tüm <strong>eğim hesaplayıcıları</strong>, her birinin ne işe yaradığına göre gruplandırılmıştır. Her araç etkileşimlidir, çalışmasını adım adım gösterir ve ücretsizdir.",
+  "leadInReading": true,
+  "introBlocks": [
+    {
+      "type": "visual",
+      "src": "/images/slope-calculators-diagram.svg",
+      "alt": "Eğim Hesaplayıcıları şeması: 28 hesaplayıcı — temel matematik, dönüştürmeler, inşaat ve daha fazlası",
+      "caption": "Eğim Hesaplayıcıları — 28 hesaplayıcı — temel matematik, dönüştürmeler, inşaat ve daha fazlası",
+      "width": 480,
+      "height": 300
+    },
+    {
+      "type": "p",
+      "text": "Aşağıdaki bazı girdiler aynı hesaplayıcıyı gösterir, çünkü aynı şeyi sorarlar. Her ihtiyaca bir araç hizmet eder — iki noktalı eğim, koordinatlardan eğim veya grafikli eğim için yinelenen sayfalar yoktur; hepsi ana Eğim Hesaplayıcıda bulunur."
+    },
+    {
+      "type": "search"
+    }
+  ],
+  "sections": [],
+  "tryIt": "Örnek Dene",
+  "breadcrumbs": [
+    {
+      "label": "Ana Sayfa",
+      "href": "/"
+    },
+    {
+      "label": "Eğim Hesaplayıcıları"
+    }
+  ],
+  "authorNote": "<strong>Yazar: James Smith</strong><br />\nBu sitedeki matematiksel içerik\nCalculatorSlope\n<a href=\"/editorial-policy/\">yayın standartlarına</a> uyar: formüller\ndoğrulanmıştır, örnekler hesaplayıcının kendisinden çalışılmıştır\nve özel durumlar açıkça belirtilmiştir.",
+  "relatedGroups": [
+    {
+      "heading": "Temel Matematik",
+      "entries": [
+        {
+          "name": "Eğim Hesaplayıcı",
+          "href": "/",
+          "description": "Bir doğrunun eğimini iki noktadan, bir denklemden, bir grafikten veya yükselme ve mesafeden bulun — tam kesirler, adımlar ve etkileşimli grafikle."
+        },
+        {
+          "name": "İki Noktalı Eğim Hesaplayıcı",
+          "href": "/",
+          "description": "İki nokta arasındaki eğimi bulun. Ana Eğim Hesaplayıcı tarafından sağlanır.",
+          "sameIntent": "Eğim Hesaplayıcı"
+        },
+        {
+          "name": "Koordinatlardan Eğim Hesaplayıcı",
+          "href": "/",
+          "description": "İki noktanın koordinatlarından eğimi bulun. Ana Eğim Hesaplayıcı tarafından sağlanır.",
+          "sameIntent": "Eğim Hesaplayıcı"
+        },
+        {
+          "name": "Grafikli Eğim Hesaplayıcı",
+          "href": "/",
+          "description": "Sürüklenebilir noktalarla etkileşimli bir grafikte eğimi bulun. Ana Eğim Hesaplayıcının Grafik modu tarafından sağlanır.",
+          "sameIntent": "Eğim Hesaplayıcı"
+        },
+        {
+          "name": "Doğrusal Eğim Hesaplayıcı",
+          "href": "/",
+          "description": "Düz bir doğrunun eğimini bulun. Ana Eğim Hesaplayıcı tarafından sağlanır.",
+          "sameIntent": "Eğim Hesaplayıcı"
+        },
+        {
+          "name": "Geometri Eğim Hesaplayıcı",
+          "href": "/",
+          "description": "Koordinat düzleminde bir doğrunun eğimini bulun. Ana Eğim Hesaplayıcı tarafından sağlanır.",
+          "sameIntent": "Eğim Hesaplayıcı"
+        },
+        {
+          "name": "Negatif Eğim Hesaplayıcı",
+          "href": "/",
+          "description": "Negatif eğimleri bulun ve anlayın — soldan sağa alçalan doğrular. Ana Eğim Hesaplayıcının Eğim Türleri bölümü tarafından sağlanır.",
+          "sameIntent": "Eğim Hesaplayıcı"
+        },
+        {
+          "name": "Eğim-Kesim Formu Hesaplayıcı",
+          "href": "/slope-intercept-form-calculator/",
+          "description": "y = mx + b biçimindeki bir doğrunun eğimini ve y-kesim noktasını bulun."
+        },
+        {
+          "name": "Nokta-Eğim Formu Hesaplayıcı",
+          "href": "/point-slope-form-calculator/",
+          "description": "Bir noktadan ve bir eğimden bir doğruyu nokta-eğim biçiminde yazın."
+        },
+        {
+          "name": "Doğru Denklemi Hesaplayıcı",
+          "href": "/line-equation-calculator/",
+          "description": "İki noktadan bir doğrunun denklemini, eğim-kesim, nokta-eğim ve standart biçimde bulun."
+        },
+        {
+          "name": "Paralel ve Dik Doğru Hesaplayıcı",
+          "href": "/parallel-perpendicular-line-calculator/",
+          "description": "Bir noktadan geçen, verilen bir doğruya paralel veya dik bir doğru bulun."
+        },
+        {
+          "name": "Tablodan Eğim Hesaplayıcı",
+          "href": "/table-slope-calculator/",
+          "description": "Bir değer tablosundan eğimi, yanındaki grafikle birlikte bulun."
+        },
+        {
+          "name": "Yükselme/Mesafe Hesaplayıcı",
+          "href": "/rise-over-run-calculator/",
+          "description": "Diğer iki değerden eğimi, yükselmeyi veya mesafeyi bulun."
+        },
+        {
+          "name": "Değişim Hızı Hesaplayıcı",
+          "href": "/average-rate-change-calculator/",
+          "description": "Bir fonksiyonun bir aralıktaki ortalama değişim hızını bulun."
+        }
+      ]
+    },
+    {
+      "heading": "Dönüştürmeler",
+      "entries": [
+        {
+          "name": "Eğim Yüzdesi Hesaplayıcı",
+          "href": "/slope-percentage-calculator/",
+          "description": "Bir eğimi yüzde eğime dönüştürün ve yüzde eğimi tekrar eğime dönüştürün."
+        },
+        {
+          "name": "Eğim Derece Hesaplayıcı",
+          "href": "/slope-to-degrees-calculator/",
+          "description": "Bir eğimi derece cinsinden açıya dönüştürün ve dereceyi tekrar eğime dönüştürün."
+        },
+        {
+          "name": "Eğim Oranı Hesaplayıcı",
+          "href": "/slope-ratio-calculator/",
+          "description": "Bir eğimi 1:12 gibi bir oran olarak ifade edin."
+        },
+        {
+          "name": "Eğim Dönüştürme Hesaplayıcı",
+          "href": "/slope-conversion-calculator/",
+          "description": "Bir eğimi yüzde, derece, oran ve ondalık arasında dönüştürün."
+        },
+        {
+          "name": "Yüzde Eğim Hesaplayıcı",
+          "href": "/slope-grade-calculator/",
+          "description": "Yükselme ve mesafeden bir eğimin yüzdesini bulun."
+        },
+        {
+          "name": "Mühendislik Eğim Hesaplayıcı",
+          "href": "/slope-percentage-calculator/",
+          "description": "Mühendislik işleri için bir eğimi yüzde eğim olarak bulun. Eğim Yüzdesi Hesaplayıcı tarafından sağlanır.",
+          "sameIntent": "Eğim Yüzdesi Hesaplayıcı"
+        },
+        {
+          "name": "İnşaat Eğim Hesaplayıcı",
+          "href": "/slope-percentage-calculator/",
+          "description": "İnşaat işleri için bir eğimi yüzde eğim olarak bulun. Eğim Yüzdesi Hesaplayıcı tarafından sağlanır.",
+          "sameIntent": "Eğim Yüzdesi Hesaplayıcı"
+        }
+      ]
+    },
+    {
+      "heading": "İnşaat ve Yapı",
+      "entries": [
+        {
+          "name": "Çatı Eğimi Hesaplayıcı",
+          "href": "/roof-pitch-calculator/",
+          "description": "Çatı eğimini yükselme ve mesafeden, oran veya açı olarak bulun."
+        },
+        {
+          "name": "Rampa Eğimi Hesaplayıcı",
+          "href": "/ramp-slope-calculator/",
+          "description": "Bir rampanın eğimini yükselme ve mesafesinden kontrol edin."
+        },
+        {
+          "name": "Yol Eğimi Hesaplayıcı",
+          "href": "/road-slope-calculator/",
+          "description": "Bir yolun eğimini yükselme ve mesafesinden bulun."
+        },
+        {
+          "name": "Drenaj Eğimi Hesaplayıcı",
+          "href": "/drainage-slope-calculator/",
+          "description": "Suyun akması için gereken eğimi, düşüş ve mesafeden bulun."
+        },
+        {
+          "name": "Boru Eğimi Hesaplayıcı",
+          "href": "/pipe-slope-calculator/",
+          "description": "Bir boru hattının eğimini, düşüş ve mesafesinden bulun."
+        },
+        {
+          "name": "Peyzaj Eğimi Hesaplayıcı",
+          "href": "/landscape-slope-calculator/",
+          "description": "Peyzaj ve tesviye için zeminin eğimini bulun."
+        }
+      ]
+    },
+    {
+      "heading": "Erişilebilirlik",
+      "entries": [
+        {
+          "name": "ADA Rampa Hesaplayıcı",
+          "href": "/ada-ramp-calculator/",
+          "description": "Bir rampayı 1:12 (%8.33) ADA maksimum eğimine göre kontrol edin."
+        }
+      ]
+    },
+    {
+      "heading": "Ölçüm ve Birimler",
+      "entries": [
+        {
+          "name": "Yükseklik Mesafe Eğim Hesaplayıcı",
+          "href": "/height-distance-slope-calculator/",
+          "description": "Diğer iki değerden yüksekliği, mesafeyi veya eğimi bulun."
+        },
+        {
+          "name": "Fit ve İnç Eğim Hesaplayıcı",
+          "href": "/feet-inches-slope-calculator/",
+          "description": "Fit ve inç girdileriyle eğim hesaplayın."
+        },
+        {
+          "name": "Metrik Eğim Hesaplayıcı",
+          "href": "/metric-slope-calculator/",
+          "description": "Metrik birimlerle eğim hesaplayın."
+        }
+      ]
+    },
+    {
+      "heading": "Veri ve Uzmanlaşmış",
+      "entries": [
+        {
+          "name": "Doğrusal Regresyon Hesaplayıcı",
+          "href": "/linear-regression-calculator/",
+          "description": "Bir veri noktası kümesine en küçük kareler en iyi uyum doğrusunu, R² ve artıklarla birlikte uydurun."
+        },
+        {
+          "name": "NumPy Eğim Hesaplayıcı",
+          "href": "/numpy-slope-calculator/",
+          "description": "Eğimi NumPy yöntemiyle bulun; verileriniz için çalıştırılabilir np.polyfit kodu ile."
+        },
+        {
+          "name": "QGIS Eğim Hesaplayıcı",
+          "href": "/qgis-slope-calculator/",
+          "description": "Arazi eğimini yükseklik verilerinden, QGIS'in yaptığı gibi hesaplayın."
+        },
+        {
+          "name": "Desmos Eğim Hesaplayıcı",
+          "href": "/desmos-slope-calculator/",
+          "description": "Eğimi noktalardan veya denklemlerden, Desmos yöntemiyle, sürüklenebilir grafikle bulun."
+        },
+        {
+          "name": "Golf Eğim Hesaplayıcı",
+          "href": "/golf-slope-calculator/",
+          "description": "Eğim derecesinden bir golf handikap farkı veya saha handikapı hesaplayın."
+        }
+      ]
+    }
+  ],
+  "relatedGroupsStyle": "list",
+  "search": {
+    "label": "Hesaplayıcı ara",
+    "placeholder": "Hesaplayıcı ara…",
+    "clearLabel": "Aramayı temizle",
+    "countTemplate": "{total} hesaplayıcıdan {shown} tanesi gösteriliyor",
+    "noResultsTemplate": "“{query}” ile eşleşen hesaplayıcı yok. Farklı bir arama deneyin.",
+    "targetId": "directory-groups"
+  }
+}

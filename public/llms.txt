@@ -1,0 +1,68 @@
+# CalculatorSlope
+
+> CalculatorSlope is a free collection of slope calculators. Calculate the slope of a line from two points, an equation, or rise and run, with exact fractions, decimals, interactive graphs, and step-by-step solutions. Calculations run in the browser; no account or download is needed.
+
+## Slope Calculators
+
+- [Slope Calculator with Steps & Graph 2027 | CalculatorSlope](https://calculatorslope.com/): Calculate the slope of a line from two points, an equation, or rise and run. Get exact fractions, decimals, graphs and step-by-step solutions in 2027.
+- [ADA Ramp Calculator – 1:12 Max Slope & Landings 2027](https://calculatorslope.com/ada-ramp-calculator/): Design a wheelchair ramp to ADA Standards 405 in 2027: minimum run at the 1:12 maximum slope, landings, and a full compliance check for an existing ramp.
+- [Average Rate of Change Calculator – Steps & Graph 2027](https://calculatorslope.com/average-rate-change-calculator/): Calculate the average rate of change of a function over an interval, or between two points, in 2027. See f(a), f(b), Δx, Δy, the secant line, and steps.
+- [Desmos Slope Calculator – Points, Equations & Graphs 2027](https://calculatorslope.com/desmos-slope-calculator/): Find slope the Desmos way in 2027: from two points, from a linear equation, or for parallel and perpendicular lines. Drag points on the interactive graph.
+- [Drainage Slope Calculator – Grade, Angle & Fall 2027](https://calculatorslope.com/drainage-slope-calculator/): Calculate surface drainage grade from drop and distance in 2027. Get the percent grade, angle, ratio, and fall per foot, or find the drop a grade needs.
+- [Feet & Inches Slope Calculator – Percent Grade 2027](https://calculatorslope.com/feet-inches-slope-calculator/): Calculate slope from feet and inches measurements in 2027. Enter rise and run in feet, inches and fractions to get percent grade, angle, ratio, and length.
+- [Golf Slope Calculator – Handicap Differential 2027](https://calculatorslope.com/golf-slope-calculator/): Calculate your golf handicap differential and course handicap from the USGA slope rating in 2027. Enter your score, course rating, and slope rating 55–155.
+- [Height & Distance Slope Calculator – Percent Grade 2027](https://calculatorslope.com/height-distance-slope-calculator/): Find the slope from height change and horizontal distance in 2027. Get the percent grade, angle, ratio, and the true slope length from elevation change.
+- [Landscape Slope Calculator – Yard Grading & Fall 2027](https://calculatorslope.com/landscape-slope-calculator/): Calculate landscape slope from elevation change and horizontal distance in 2027. Get the percent grade, angle, ratio, and fall per foot for yard grading.
+- [Equation of a Line Calculator – All Four Forms 2027](https://calculatorslope.com/line-equation-calculator/): Find the equation of a line from two points or from a point and a slope in 2027. Get slope-intercept, point-slope, standard, and general forms with steps.
+- [Linear Regression Calculator – Best-Fit Line & R² 2027](https://calculatorslope.com/linear-regression-calculator/): Calculate the least-squares best-fit line through your data points in 2027. Get the slope, intercept, R², correlation, standard error, residuals, and plot.
+- [Metric Slope Calculator – Metres & Millimetres 2027](https://calculatorslope.com/metric-slope-calculator/): Calculate slope with metric measurements in metres, centimetres, and millimetres in 2027. Get the percent grade, angle, ratio, and millimetres per metre.
+- [NumPy Slope Calculator – polyfit Slope, Intercept & R² 2027](https://calculatorslope.com/numpy-slope-calculator/): Calculate slope the NumPy way in 2027: the least-squares fit from np.polyfit(x, y, 1). Enter data points, get slope, intercept, R², and copy runnable code.
+- [Parallel and Perpendicular Line Calculator – 2027 Guide](https://calculatorslope.com/parallel-perpendicular-line-calculator/): Find the line parallel or perpendicular to a reference line through a given point in 2027. Enter a slope, an equation or two points — with steps and graph.
+- [Pipe Slope Calculator – Drop, Grade, Angle & Fall 2027](https://calculatorslope.com/pipe-slope-calculator/): Calculate pipe slope from drop and length in 2027, or find the drop from pipe diameter using common fall guidance. Get percent grade, angle, and fall.
+- [Point Slope Form Calculator – Steps, Forms & Graph 2027](https://calculatorslope.com/point-slope-form-calculator/): Find the point-slope form y − y₁ = m(x − x₁) from a point and a slope or from two points in 2027. Get the slope-intercept form, standard form, and steps.
+- [QGIS Slope Calculator – Terrain, DEM & Profile 2027](https://calculatorslope.com/qgis-slope-calculator/): Calculate terrain slope from elevation data the way QGIS does in 2027: rise over horizontal distance, the Horn algorithm on a 3×3 DEM grid, or a profile.
+- [Ramp Slope Calculator – Grade, Angle & Length 2027](https://calculatorslope.com/ramp-slope-calculator/): Calculate the slope of a ramp from rise and run in 2027. Get the percent grade, angle, ratio, and ramp length along the slope for any ramp you measure.
+- [Rise Over Run Calculator – Find Slope, Rise or Run 2027](https://calculatorslope.com/rise-over-run-calculator/): Find the slope, rise, or run from rise over run in 2027. Enter any two values to find the third, with exact fractions, steps, and an interactive triangle.
+- [Road Slope Calculator – Grade & Rise per Mile 2027](https://calculatorslope.com/road-slope-calculator/): Calculate road grade from elevation change and the horizontal distance in 2027. Get the percent grade, angle, ratio, slope length, and total rise per mile.
+- [Roof Pitch Calculator – X/12 Pitch, Rafter & Angle 2027](https://calculatorslope.com/roof-pitch-calculator/): Convert roof pitch (X/12) to an angle, percent grade, and slope in 2027. Calculate the rafter length and total rise from the pitch and horizontal run.
+- [Slope Conversion Calculator – Degrees & Percent 2027](https://calculatorslope.com/slope-conversion-calculator/): Convert slope between degrees, percent grade, ratio (1:N and H:V), decimal slope, and inches per foot in 2027. Enter any one value to get all the others.
+- [Slope Grade Calculator – Percent Grade & Angle 2027](https://calculatorslope.com/slope-grade-calculator/): Calculate percent grade from rise and run in 2027, or convert a percent grade to an angle and ratio. Get the grade, slope, angle, and rise per 100 feet.
+- [Slope Intercept Form Calculator (y = mx + b) – Steps 2027](https://calculatorslope.com/slope-intercept-form-calculator/): Find the slope-intercept form y = mx + b from a slope and intercept, a slope and a point, two points, or a standard-form equation in 2027, with steps.
+- [Slope Percentage Calculator – Convert Slope to Percent 2027](https://calculatorslope.com/slope-percentage-calculator/): Convert a slope to a percentage from rise and run, a decimal, or a fraction in 2027 — or convert a slope percentage back to a decimal. Exact fractions.
+- [Slope Ratio Calculator – 1:N, Percent & Angle 2027](https://calculatorslope.com/slope-ratio-calculator/): Convert slope between ratio (1:N), percent grade, and angle in 2027. Enter rise and run, a percent grade, or an angle to get the exact ratio and the slope.
+- [Slope to Degrees Calculator – Convert Angle & Slope 2027](https://calculatorslope.com/slope-to-degrees-calculator/): Convert a slope to degrees, degrees to slope, or a slope percentage to degrees in 2027. Signed angle and inclination are shown separately, with steps.
+- [Slope from Table & Graph Calculator – Steps & Checks 2027](https://calculatorslope.com/table-slope-calculator/): Find the slope from a table of values or a graph in 2027. See the slope between consecutive rows, check whether the points are collinear, and get steps.
+
+## Calculator Directory
+
+- [All Slope Calculators – 28 Tools, Steps & Graphs 2027](https://calculatorslope.com/calculators/): Browse every slope calculator on CalculatorSlope in 2027: core math, conversions, construction, accessibility, measurement and data tools, each with steps.
+
+## About and Legal
+
+- [About CalculatorSlope | Our Mathematical Calculators 2027](https://calculatorslope.com/about/): Learn what CalculatorSlope is, how its slope calculators work in 2027, and how mathematical accuracy is checked before anything is published on the site.
+- [Contact CalculatorSlope – Support and Feedback 2027](https://calculatorslope.com/contact/): Contact CalculatorSlope by email in 2027 for general inquiries, calculator error reports, mathematical corrections, website feedback, and privacy queries.
+- [Editorial Policy – CalculatorSlope Content Standards 2027](https://calculatorslope.com/editorial-policy/): How CalculatorSlope writes, checks, and corrects its content in 2027: standards, authorship, formula verification, calculator testing and independence.
+- [Privacy Policy – How CalculatorSlope Uses Data 2027](https://calculatorslope.com/privacy-policy/): How CalculatorSlope handles personal information in 2027: what the website collects, how calculator inputs are processed locally, cookies, and your rights.
+- [Terms of Use – CalculatorSlope Rules & Disclaimers 2027](https://calculatorslope.com/terms-of-use/): The terms for using CalculatorSlope in 2027: educational purpose, calculator limitations, your responsibilities, intellectual property, and disclaimers.
+
+## Other Languages
+
+> The slope calculators are also available in 17 other languages. Each link below is the home page of the calculator in that language.
+
+- [हिन्दी (Hindi)](https://calculatorslope.com/hi/): CalculatorSlope home page in Hindi.
+- [Español (Spanish)](https://calculatorslope.com/es/): CalculatorSlope home page in Spanish.
+- [Русский (Russian)](https://calculatorslope.com/ru/): CalculatorSlope home page in Russian.
+- [Français (French)](https://calculatorslope.com/fr/): CalculatorSlope home page in French.
+- [Deutsch (German)](https://calculatorslope.com/de/): CalculatorSlope home page in German.
+- [Italiano (Italian)](https://calculatorslope.com/it/): CalculatorSlope home page in Italian.
+- [Português (Portuguese)](https://calculatorslope.com/pt/): CalculatorSlope home page in Portuguese.
+- [বাংলা (Bengali)](https://calculatorslope.com/bn/): CalculatorSlope home page in Bengali.
+- [日本語 (Japanese)](https://calculatorslope.com/ja/): CalculatorSlope home page in Japanese.
+- [한국어 (Korean)](https://calculatorslope.com/ko/): CalculatorSlope home page in Korean.
+- [Bahasa Melayu (Malay)](https://calculatorslope.com/ms/): CalculatorSlope home page in Malay.
+- [Polski (Polish)](https://calculatorslope.com/pl/): CalculatorSlope home page in Polish.
+- [Bahasa Indonesia (Indonesian)](https://calculatorslope.com/id/): CalculatorSlope home page in Indonesian.
+- [العربية (Arabic)](https://calculatorslope.com/ar/): CalculatorSlope home page in Arabic.
+- [Български (Bulgarian)](https://calculatorslope.com/bg/): CalculatorSlope home page in Bulgarian.
+- [Türkçe (Turkish)](https://calculatorslope.com/tr/): CalculatorSlope home page in Turkish.
+- [Svenska (Swedish)](https://calculatorslope.com/sv/): CalculatorSlope home page in Swedish.

@@ -1,0 +1,374 @@
+{
+  "slug": "table-slope-calculator",
+  "title": "Kalkulator Kemiringan dari Tabel & Grafik – Langkah & Pemeriksaan 2027",
+  "description": "Temukan kemiringan dari tabel nilai atau grafik pada 2027. Lihat kemiringan antara baris berurutan, periksa apakah titik-titik itu kolinear, dan dapatkan langkah.",
+  "h1": "Kalkulator Kemiringan dari Tabel & Grafik",
+  "lead": "**Kalkulator Kemiringan dari Tabel & Grafik** menemukan kemiringan dari tabel nilai x dan y, atau dari titik-titik pada grafik. Lihat kemiringan antara setiap pasangan baris berurutan, periksa apakah titik-titik itu kolinear, dan dapatkan solusi langkah demi langkah.",
+  "calculator": {
+    "ui": {
+      "heading": "Kalkulator kemiringan dari tabel",
+      "modeTabsLabel": "Mode kalkulator",
+      "tableTab": "Input tabel",
+      "graphTab": "Input grafik",
+      "tableHint": "Masukkan pasangan koordinat dalam tabel, lalu pilih dua baris mana yang digunakan sebagai Titik A dan Titik B. Kalkulator menampilkan kemiringan antara setiap pasangan baris berurutan.",
+      "removeRowHidden": "Hapus baris",
+      "addRow": "Tambah baris",
+      "graphHint": "Tips: seret titik mana pun pada grafik, klik titik untuk memilihnya, atau klik ruang kosong untuk menambahkan titik. Koordinat di bawah adalah dua titik yang dipilih, dan tetap sinkron dengan tabel.",
+      "pointALegend": "Titik A (dipilih)",
+      "pointBLegend": "Titik B (dipilih)",
+      "pointAHeader": "Titik A",
+      "pointBHeader": "Titik B",
+      "xLabel": "X",
+      "yLabel": "Y",
+      "inputFormatHint": "Masukkan angka, desimal, atau pecahan.",
+      "calculate": "Hitung Kemiringan",
+      "reset": "Atur Ulang",
+      "tryExample": "Coba Contoh",
+      "resultEmpty": "Masukkan setidaknya dua titik dalam tabel untuk menemukan kemiringan.",
+      "resultLabel": "Kemiringan",
+      "primaryNoteConstant": "Kemiringan konstan — setiap kemiringan interval sama, sehingga titik-titik terletak pada satu garis lurus.",
+      "resultsHeading": "Hasil",
+      "copyButton": "Salin Hasil",
+      "graphSummary": "Grafik",
+      "zoomIn": "Perbesar",
+      "zoomOut": "Perkecil",
+      "graphReset": "Atur Ulang Grafik",
+      "detailsSummary": "Hasil terperinci",
+      "resClassificationLabel": "Klasifikasi",
+      "resIntervalsLabel": "Kemiringan interval",
+      "resSelectedLabel": "Kemiringan antara titik yang dipilih",
+      "resEquationLabel": "Persamaan garis",
+      "resYInterceptLabel": "Perpotongan-Y",
+      "stepsHeading": "Solusi langkah demi langkah",
+      "stepsEmpty": "Langkah perhitungan akan muncul di sini setelah Anda menghitung kemiringan.",
+      "copySuccess": "Disalin ke papan klip.",
+      "copyFailed": "Penyalinan gagal — pilih hasilnya secara manual.",
+      "copyTitle": "Kalkulator Kemiringan dari Tabel & Grafik — CalculatorSlope",
+      "classificationConstant": "Kemiringan konstan (kolinear)",
+      "classificationNonconstant": "Kemiringan tidak konstan (tidak kolinear)",
+      "classificationVertical": "Interval vertikal",
+      "classificationIdentical": "Titik yang sama",
+      "errorEmpty": "Periksa input di atas — kemiringan belum dapat dihitung.",
+      "graphDescEmpty": "Belum ada grafik yang ditampilkan. Masukkan nilai yang valid untuk menggambar titik-titik.",
+      "statusReset": "Kalkulator diatur ulang. Masukkan nilai untuk menemukan kemiringan.",
+      "removeButton": "Hapus",
+      "graphAriaLabel": "Grafik koordinat interaktif tabel",
+      "graphTitle": "Grafik tabel",
+      "graphDescription": "Grafik interaktif yang menampilkan setiap titik dari tabel. Seret titik untuk mengubahnya, klik titik untuk memilihnya, atau klik ruang kosong untuk menambahkan titik. Gunakan tombol panah saat titik difokuskan.",
+      "graphRunLabel": "Jarak datar: {run}",
+      "graphRiseLabel": "Kenaikan: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphUndefinedSlope": "Kemiringan tidak terdefinisi",
+      "graphPointAriaDraggable": "Baris {n} di ({x}, {y}){selected}. Gunakan tombol panah untuk memindahkannya, Enter untuk memilihnya.",
+      "graphPointAriaStatic": "Baris {n} di ({x}, {y})",
+      "graphPointSelectedSuffix": ", dipilih sebagai Titik {tag}",
+      "graphEmptyText": "Masukkan titik dalam tabel untuk menggambarnya."
+    },
+    "templates": {
+      "stepNumberedTitle": "Langkah {n}: {title}",
+      "errorRowBoth": "Baris {n}: masukkan nilai X dan nilai Y.",
+      "errorRowX": "Baris {n} (X): {error}",
+      "errorRowY": "Baris {n} (Y): {error}",
+      "errorEmptyTable": "Tabel kosong. Masukkan setidaknya dua titik.",
+      "errorTooFewPoints": "Masukkan setidaknya dua titik untuk menemukan kemiringan.",
+      "stepTitleReadPoints": "Baca titik-titik dari tabel",
+      "stepReadDetail": "Tabel berisi titik-titik {points}.",
+      "intervalIdentical": "Baris {a} → {b}: {from} dan {to} adalah titik yang sama, sehingga tidak ada kemiringan.",
+      "intervalVertical": "Baris {a} → {b}: m = ({y2} − {y1}) / ({x2} − {x1}) = {rise} / 0 — tidak terdefinisi.",
+      "intervalSlope": "Baris {a} → {b}: m = ({y2} − {y1}) / ({x2} − {x1}) = {rise} / {run} = {slope}.",
+      "stepTitleIntervals": "Temukan kemiringan antara setiap pasangan baris berurutan",
+      "intervalsFormula": "mᵢ = (yᵢ₊₁ − yᵢ) / (xᵢ₊₁ − xᵢ)",
+      "stepTitleCompare": "Bandingkan kemiringan interval",
+      "stepCompareConstantDetail": "Setiap kemiringan interval adalah {slope}, sehingga titik-titik terletak pada satu garis lurus.",
+      "stepCompareConstantResult": "Kemiringan konstan: m = {slope}.",
+      "stepTitleEquation": "Temukan persamaan garis",
+      "equationFormula": "y = mx + b",
+      "equationSubstitution": "b = y₁ − m·x₁ = {y} − {slope} × {x} = {b}.",
+      "equationDetail": "Perpotongan-y berasal dari titik mana pun pada garis.",
+      "equationResultFallback": "y = {slope}x + {b}",
+      "stepCompareNonconstantDetail": "Kemiringan intervalnya adalah {values}, sehingga titik-titik tidak terletak pada satu garis lurus.",
+      "stepCompareNoSlopeResult": "Tidak ada satu kemiringan konstan.",
+      "stepCompareVerticalDetail": "Setidaknya satu interval vertikal: dua baris memiliki nilai x yang sama dengan nilai y yang berbeda, sehingga interval itu tidak memiliki kemiringan.",
+      "stepCompareIdenticalDetail": "Dua baris berurutan berisi titik yang sama, sehingga pasangan itu tidak memiliki kemiringan dan tidak menentukan arah.",
+      "stepTitleSelected": "Kemiringan antara titik yang dipilih",
+      "stepSelectedIdenticalDetail": "Titik yang dipilih {a} dan {b} sama, sehingga tidak menentukan garis yang unik.",
+      "stepSelectedIdenticalResult": "Tidak ada garis yang unik.",
+      "selectedFormula": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "stepSelectedUndefinedSub": "m = ({y2} − {y1}) / ({x2} − {x1}) = {rise} / 0.",
+      "stepSelectedUndefinedDetail": "Jarak datarnya adalah nol, sehingga pembagian dengan nol tidak terdefinisi dan kemiringan tidak terdefinisi.",
+      "stepSelectedUndefinedResult": "Kemiringan antara titik yang dipilih: tidak terdefinisi.",
+      "stepSelectedSub": "m = ({y2} − {y1}) / ({x2} − {x1}) = {rise} / {run} = {slope}.",
+      "stepSelectedDetail": "Titik yang dipilih adalah {a} dan {b}.",
+      "stepSelectedResult": "Kemiringan antara titik yang dipilih: m = {slope}.",
+      "primaryDecimalExact": "Perkiraan desimal: {value}",
+      "primaryDecimalApprox": "Perkiraan desimal: ≈ {value}",
+      "primaryNoteNonconstant": "Kemiringan tidak konstan — kemiringan interval berbeda, sehingga titik-titik tidak terletak pada satu garis lurus.",
+      "primaryNoteVertical": "Kemiringan tidak terdefinisi — setidaknya satu interval vertikal. Kemiringan tidak terdefinisi karena perubahan horizontal adalah nol.",
+      "primaryNoteIdentical": "Dua baris berisi titik yang sama, sehingga tidak menentukan garis yang unik.",
+      "primaryNoSingleSlope": "Tidak ada satu kemiringan",
+      "primaryUndefined": "Tidak terdefinisi",
+      "primaryNoUniqueLine": "Tidak ada garis unik",
+      "intervalNoSlope": "Baris {a} → {b}: tidak ada kemiringan",
+      "intervalUndefined": "Baris {a} → {b}: tidak terdefinisi",
+      "intervalSlopeDetail": "Baris {a} → {b}: {slope}",
+      "resSelectedWithClassification": "{slope} ({classification})",
+      "radioAriaA": "Gunakan baris {n} sebagai Titik A",
+      "radioAriaB": "Gunakan baris {n} sebagai Titik B",
+      "inputAriaX": "Nilai X baris {n}",
+      "inputAriaY": "Nilai Y baris {n}",
+      "removeAria": "Hapus baris {n}",
+      "intervalSlopeWithLabel": "Baris {a} → {b}: kemiringan {slope}",
+      "intervalLabelPrefix": "Kemiringan interval — ",
+      "statusConstant": "Kemiringan konstannya adalah {slope}. Titik-titik itu kolinear.",
+      "statusNonconstant": "Kemiringan interval berbeda. Tidak ada satu kemiringan konstan.",
+      "statusVertical": "Kemiringan tidak terdefinisi. Setidaknya satu interval vertikal.",
+      "statusIdentical": "Tidak ada garis yang unik: dua baris berisi titik yang sama.",
+      "copyPoints": "Titik: {points}",
+      "copyClassification": "Klasifikasi: {classification}",
+      "copyIntervalSlope": "Baris interval {a} → {b}: {slope}",
+      "copyIntervalIdentical": "Baris interval {a} → {b}: tidak ada kemiringan (titik yang sama)",
+      "copyIntervalUndefined": "Baris interval {a} → {b}: tidak terdefinisi (vertikal)",
+      "copyConstantSlope": "Kemiringan konstan: {slope}",
+      "copyConstantSlopeNone": "Kemiringan konstan: tidak ada",
+      "copySelectedSlope": "Kemiringan antara titik yang dipilih: {slope}",
+      "copySelectedClassification": "Kemiringan antara titik yang dipilih: {classification}",
+      "copyEquation": "Persamaan: {equation}",
+      "copyEquationEmpty": "Persamaan: —",
+      "graphDescConstant": "Grafik titik-titik tabel {points}. Titik-titik itu kolinear dengan kemiringan konstan {slope}.",
+      "graphDescNonconstant": "Grafik titik-titik tabel {points}. Titik-titik itu tidak kolinear, sehingga tidak ada satu garis lurus yang cocok dengan mereka.",
+      "graphDescVertical": "Grafik titik-titik tabel {points}. Setidaknya satu interval vertikal, sehingga kemiringannya tidak terdefinisi.",
+      "graphDescIdentical": "Grafik titik-titik tabel {points}. Dua baris berisi titik yang sama, sehingga tidak ada garis unik yang ditentukan."
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Diagram Kalkulator Kemiringan dari Tabel & Grafik: kemiringan 2 — titik kolinear dari tabel",
+          "caption": "Kalkulator Kemiringan dari Tabel & Grafik — kemiringan 2 — titik kolinear dari tabel",
+          "height": 300,
+          "src": "/images/table-slope-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "Tabel nilai mencantumkan pasangan koordinat x dan y, biasanya diurutkan berdasarkan x. Kemiringan dari tabel ditemukan dengan membandingkan baris berurutan: untuk setiap pasangan baris, kemiringan di antara mereka adalah perubahan y dibagi perubahan x. Ketika setiap kemiringan interval sama, titik-titik terletak pada satu garis lurus, dan nilai bersama itu adalah kemiringan garis.",
+          "type": "p"
+        },
+        {
+          "text": "Ketika kemiringan interval berbeda, titik-titik tidak membentuk garis lurus. Tidak ada satu kemiringan untuk seluruh tabel dalam hal itu — tetapi kemiringan antara dua titik yang dipilih tetap merupakan angka yang bermakna: kemiringan itu adalah laju perubahan rata-rata antara kedua titik itu.",
+          "type": "p"
+        }
+      ],
+      "h2": "Apa Itu Kemiringan dari Tabel?",
+      "id": "what-is-slope-from-a-table"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Kemiringan antara baris berurutan i dan i + 1 adalah:",
+          "type": "p"
+        },
+        {
+          "tex": "m_i = \\frac{y_{i+1} - y_i}{x_{i+1} - x_i}",
+          "type": "formula"
+        },
+        {
+          "text": "Kemiringan antara dua titik yang dipilih adalah rumus kemiringan biasa:",
+          "type": "p"
+        },
+        {
+          "tex": "m = \\frac{y_2 - y_1}{x_2 - x_1}",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Simbol",
+            "Arti"
+          ],
+          "rows": [
+            [
+              "<em>m&#8322;</em>",
+              "Kemiringan interval antara baris i dan i + 1"
+            ],
+            [
+              "<em>x&#8322;, y&#8322;</em>",
+              "Koordinat dalam baris i tabel"
+            ],
+            [
+              "<em>x<sub>i+1</sub>, y<sub>i+1</sub></em>",
+              "Koordinat dalam baris berikutnya"
+            ],
+            [
+              "<em>y<sub>i+1</sub> &minus; y<sub>i</sub></em>",
+              "Perubahan vertikal (kenaikan) selama interval"
+            ],
+            [
+              "<em>x<sub>i+1</sub> &minus; x<sub>i</sub></em>",
+              "Perubahan horizontal (jarak datar) selama interval"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "Tabel dikatakan kolinear ketika setiap kemiringan interval terdefinisi dan sama. Maka kemiringan bersama m dan baris mana pun menghasilkan persamaan garis y = mx + b, dengan b = y &minus; m&middot;x. Tabel dengan interval vertikal (x sama, y berbeda) memiliki kemiringan yang tidak terdefinisi untuk interval itu, dan baris yang sama tidak memiliki kemiringan sama sekali.",
+          "type": "p"
+        }
+      ],
+      "h2": "Rumus Kemiringan dari Tabel",
+      "id": "slope-from-a-table-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Masukkan titik Anda dalam tabel di atas, satu pasangan per baris, secara berurutan. Kalkulator menghitung kemiringan antara setiap pasangan baris berurutan dan membandingkannya:",
+          "type": "p"
+        },
+        {
+          "items": [
+            "**Masukkan baris.** Ketik nilai x dan nilai y di setiap baris. Gunakan Tambah baris untuk titik lebih banyak, atau Hapus untuk menghapus baris. Pecahan dan desimal diterima.",
+            "**Baca kemiringan interval.** Setiap pasangan berurutan menghasilkan satu kemiringan interval, yang ditampilkan di bawah tabel dan dalam solusi langkah demi langkah.",
+            "**Bandingkan.** Jika semua kemiringan interval sama, tabel kolinear dan nilai itu adalah kemiringan garis. Jika berbeda, tidak ada satu kemiringan konstan.",
+            "**Pilih dua titik.** Gunakan tombol radio Titik A dan Titik B untuk memilih dua baris mana pun. Kalkulator menampilkan kemiringan, kenaikan, dan jarak datar antara tepat dua titik itu, dan grafik menyorotinya."
+          ],
+          "type": "steps"
+        }
+      ],
+      "h2": "Cara Menggunakan Kalkulator Kemiringan dari Tabel & Grafik",
+      "id": "how-to-find-slope-from-a-table"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Beralih ke mode Grafik untuk bekerja langsung dengan titik-titik yang diplot. Seret titik mana pun untuk memindahkannya — tabel diperbarui agar cocok. Klik titik untuk memilihnya sebagai Titik A, dan klik titik lain untuk memilihnya sebagai Titik B; grafik menggambar segmen di antara mereka dengan segitiga kenaikan dan jarak datar, dan kalkulator menampilkan kemiringan. Klik ruang kosong pada grafik untuk menambahkan titik baru ke tabel.",
+          "type": "p"
+        },
+        {
+          "text": "Setiap titik dalam tabel diplot. Titik-titik dihubungkan sesuai urutan baris sehingga Anda dapat melihat bentuk data, tetapi grafik hanya menggambar garis lurus penuh melalui titik-titik yang dipilih ketika tabel kolinear. Titik yang tidak kolinear tidak pernah ditampilkan sebagai satu garis yang tepat.",
+          "type": "p"
+        }
+      ],
+      "h2": "Cara Menemukan Kemiringan dari Grafik",
+      "id": "how-to-find-slope-from-a-graph"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Setiap contoh di bawah menunjukkan perhitungan lengkap. Pilih &ldquo;Coba Contoh Ini&rdquo; untuk memuatnya ke kalkulator di atas.",
+          "type": "p"
+        },
+        {
+          "html": "<div class=\"example-list\"><article class=\"example-card\"><h3>Contoh 1 — Tabel kolinear</h3><p class=\"example-given\">Diketahui: tabel (1, 3), (3, 7), (5, 11).</p><ol><li>Kemiringan interval: m&#8321; = (7 &minus; 3) / (3 &minus; 1) = 4 / 2 = 2; m&#8322; = (11 &minus; 7) / (5 &minus; 3) = 4 / 2 = 2.</li><li>Kedua kemiringan interval adalah 2, sehingga titik-titik itu kolinear.</li><li>Perpotongan-y adalah b = 3 &minus; 2 &times; 1 = 1, sehingga garisnya adalah y = 2x + 1.</li></ol><p><span class=\"example-answer\">Jawaban: m = 2. Persamaan garisnya adalah y = 2x + 1.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-table-example=\"collinear\">Coba Contoh Ini</button></article><article class=\"example-card\"><h3>Contoh 2 — Tabel tidak kolinear</h3><p class=\"example-given\">Diketahui: tabel (1, 3), (3, 7), (5, 12).</p><ol><li>Kemiringan interval: m&#8321; = (7 &minus; 3) / (3 &minus; 1) = 4 / 2 = 2; m&#8322; = (12 &minus; 7) / (5 &minus; 3) = 5 / 2.</li><li>Kemiringan interval 2 dan 5/2 tidak sama, sehingga titik-titik tidak terletak pada satu garis lurus.</li><li>Kemiringan antara titik pertama dan terakhir adalah (12 &minus; 3) / (5 &minus; 1) = 9 / 4, tetapi itu hanya kemiringan segmen yang menghubungkannya.</li></ol><p><span class=\"example-answer\">Jawaban: tidak ada satu kemiringan konstan. Kemiringan intervalnya adalah 2 dan 5/2.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-table-example=\"noncollinear\">Coba Contoh Ini</button></article><article class=\"example-card\"><h3>Contoh 3 — Tabel konstan, kemiringan nol</h3><p class=\"example-given\">Diketahui: tabel (0, 5), (2, 5), (4, 5).</p><ol><li>Kemiringan interval: m&#8321; = (5 &minus; 5) / (2 &minus; 0) = 0 / 2 = 0; m&#8322; = (5 &minus; 5) / (4 &minus; 2) = 0 / 2 = 0.</li><li>Kedua kemiringan interval adalah 0, sehingga titik-titik itu kolinear pada garis horizontal.</li></ol><p><span class=\"example-answer\">Jawaban: m = 0. Garisnya adalah y = 5.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-table-example=\"constant-zero\">Coba Contoh Ini</button></article></div>",
+          "type": "html"
+        }
+      ],
+      "h2": "Contoh Kalkulator Kemiringan dari Tabel & Grafik",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Tabel tidak kolinear.** Ketika kemiringan interval berbeda, tabel tidak menggambarkan satu garis lurus, dan tidak ada satu kemiringan. Kalkulator melaporkan hal ini dengan jelas dan tetap memberikan kemiringan antara dua titik yang dipilih.",
+          "type": "p"
+        },
+        {
+          "text": "**Interval vertikal.** Dua baris dengan nilai x yang sama dan nilai y yang berbeda membentuk interval vertikal yang kemiringannya tidak terdefinisi. Tabel yang berisi satu tidak memiliki satu kemiringan konstan.",
+          "type": "p"
+        },
+        {
+          "text": "**Baris yang sama.** Dua baris dengan x yang sama dan y yang sama adalah satu titik, bukan arah. Baris-baris itu tidak memiliki kemiringan, dan tidak menentukan garis sendiri.",
+          "type": "p"
+        },
+        {
+          "text": "**Tidak ada garis regresi.** Kalkulator ini melaporkan kemiringan eksak antara titik-titik yang Anda masukkan. Kalkulator tidak mencocokkan garis paling cocok (regresi) melalui titik-titik yang tersebar, karena garis regresi adalah perkiraan, bukan kemiringan eksak dari data.",
+          "type": "p"
+        },
+        {
+          "text": "**Urutan baris penting.** Kemiringan interval dihitung antara baris berurutan sesuai urutan yang ditampilkan. Mengurutkan ulang baris mengubah pasangan mana yang dibandingkan, jadi pertahankan tabel sesuai urutan nilai diberikan.",
+          "type": "p"
+        }
+      ],
+      "h2": "Kasus Khusus dan Batasan",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "temukan kemiringan dari dua titik, persamaan, atau kenaikan atas jarak datar, dengan grafik interaktif dan solusi langkah demi langkah.",
+              "href": "/",
+              "name": "Kalkulator Kemiringan"
+            },
+            {
+              "description": "temukan setiap bentuk garis dari dua titik.",
+              "href": "/line-equation-calculator/",
+              "name": "Kalkulator Persamaan Garis"
+            },
+            {
+              "description": "temukan laju perubahan rata-rata suatu fungsi selama interval, atau antara dua titik.",
+              "href": "/average-rate-change-calculator/",
+              "name": "Kalkulator Laju Perubahan Rata-Rata"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Kalkulator Terkait",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Pertanyaan yang Sering Diajukan",
+    "items": [
+      {
+        "answer": "Hitung kemiringan antara setiap pasangan baris berurutan: m = (y₂ − y₁) / (x₂ − x₁) untuk baris 1 dan 2, lalu baris 2 dan 3, dan seterusnya. Jika setiap kemiringan interval sama, nilai itu adalah kemiringan garis melalui tabel. Jika kemiringan interval berbeda, titik-titik tidak terletak pada satu garis lurus.",
+        "question": "Bagaimana cara mencari kemiringan dari tabel?"
+      },
+      {
+        "answer": "Itu berarti titik-titik tidak kolinear — titik-titik itu tidak terletak pada satu garis lurus — sehingga tidak ada satu kemiringan konstan untuk seluruh tabel. Anda masih dapat menemukan kemiringan antara dua titik yang dipilih, tetapi kemiringan itu hanya menggambarkan segmen antara kedua titik itu.",
+        "question": "Apa artinya jika kemiringan interval berbeda?"
+      },
+      {
+        "answer": "Ya, ketika tabel kolinear. Setelah Anda mengetahui kemiringan konstan m, temukan perpotongan-y dari baris mana pun dengan b = y − m·x, lalu tulis y = mx + b. Misalnya, tabel (1, 3), (3, 7), (5, 11) memiliki kemiringan 2 dan b = 3 − 2 × 1 = 1, sehingga persamaannya adalah y = 2x + 1.",
+        "question": "Bisakah saya menemukan persamaan garis dari tabel?"
+      },
+      {
+        "answer": "Interval itu vertikal: jarak datarnya adalah nol, sehingga kemiringannya tidak terdefinisi. Tabel yang berisi interval vertikal tidak memiliki satu kemiringan konstan, karena pembagian dengan nol tidak terdefinisi.",
+        "question": "Apa yang terjadi ketika dua baris memiliki nilai x yang sama?"
+      },
+      {
+        "answer": "Dua baris yang sama adalah titik yang sama, sehingga tidak memiliki kemiringan dan tidak menentukan arah. Kalkulator melaporkan bahwa tidak ada garis unik untuk pasangan itu alih-alih menampilkan kemiringan.",
+        "question": "Apa yang terjadi ketika dua baris sama?"
+      },
+      {
+        "answer": "Pilih dua titik pada garis dan gunakan kenaikan atas jarak datar: kemiringan = (perubahan y) / (perubahan x). Dalam mode Grafik di atas, seret titik-titik pada grafik atau klik titik untuk memilihnya, dan kalkulator menampilkan kenaikan, jarak datar, dan kemiringan antara dua titik yang dipilih.",
+        "question": "Bagaimana cara saya menemukan kemiringan dari grafik?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Cara Menggunakan Kalkulator Kemiringan dari Tabel & Grafik",
+    "steps": [
+      {
+        "name": "Cara Menemukan Kemiringan dari Tabel",
+        "text": "Masukkan titik Anda dalam tabel di atas, satu pasangan per baris, secara berurutan. Kalkulator menghitung kemiringan antara setiap pasangan baris berurutan dan membandingkannya:"
+      },
+      {
+        "name": "Cara Menemukan Kemiringan dari Grafik",
+        "text": "Beralih ke mode Grafik untuk bekerja langsung dengan titik-titik yang diplot. Seret titik mana pun untuk memindahkannya — tabel diperbarui agar cocok. Klik titik untuk memilihnya sebagai Titik A, dan klik titik lain untuk memilihnya sebagai Titik B; grafik menggambar segmen di antara mereka dengan segitiga kenaikan dan jarak datar, dan kalkulator menampilkan kemiringan. Klik ruang kosong pada grafik untuk menambahkan titik baru ke tabel."
+      }
+    ]
+  },
+  "tryIt": "Coba Contoh Ini",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Beranda"
+    },
+    {
+      "label": "Kalkulator Kemiringan dari Tabel & Grafik"
+    }
+  ],
+  "authorNote": "<strong>Penulis: James Smith</strong><br />\nKonten matematika di halaman ini mengikuti standar editorial CalculatorSlope: rumus diverifikasi, contoh dihitung dari kalkulator itu sendiri, dan kasus khusus dinyatakan secara jelas."
+}

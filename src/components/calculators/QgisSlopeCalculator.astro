@@ -1,0 +1,388 @@
+---
+/**
+ * QgisSlopeCalculator.astro — QGIS slope calculator shell.
+ * Static HTML rendered by Astro; interactivity is wired by
+ * src/lib/calculators/qgisSlopeCalculator.ts (single shared state, math
+ * engine as the source of truth). Initial values are the worked example
+ * A(0, 0, 50 m), B(120, 160, 102 m) — calculated on load.
+ * This page does not run QGIS; it computes the same numbers QGIS's
+ * slope tools produce from elevation data.
+ *
+ * i18n: all static labels/buttons/hints come from the `strings` prop
+ * (defaults to EN_STRINGS). The prop is serialised into a
+ * <script type="application/json"> block and read by the module script,
+ * which passes it to initQgisSlopeCalculator() — so the
+ * client-side strings match the server-rendered ones. (Do NOT use
+ * define:vars here: Astro inlines those scripts verbatim inside an
+ * IIFE, which breaks the `import` and leaves the calculator dead.)
+ * Initial result text is rendered from the same templates with the
+ * worked-example values, so the first paint is localised too — not
+ * English behind a JS run.
+ */
+import { EN_STRINGS, fillTemplate, type QgisStrings } from '../../lib/calculators/qgisSlopeCalculator.js';
+import { EN_ERRORS, type SharedErrors } from '../../i18n/errors.js';
+
+export interface Props {
+	strings?: QgisStrings;
+	errors?: SharedErrors;
+}
+
+const { strings = EN_STRINGS, errors = EN_ERRORS } = Astro.props;
+const ui = (key: string): string => strings.ui[key] ?? EN_STRINGS.ui[key] ?? key;
+const tpl = (key: string, vars: Record<string, string> = {}): string =>
+	fillTemplate(strings.templates[key] ?? EN_STRINGS.templates[key] ?? key, vars);
+
+// Initial (worked-example) result text, rendered from the templates.
+const initialSub = tpl('slopeAngle3', { p0: '14.57' });
+const initialNote = tpl('slopeGradeBetweenTheTwo');
+const initialGraphDesc = tpl('slopeTriangleWithHorizontalDistance', { p0: '200', p1: '+52', p2: '26' });
+---
+
+<section class="calc-section" id="qgis-slope-calculator" aria-labelledby="calculator-heading">
+	<h2 id="calculator-heading" class="visually-hidden">{ui('calculatorHeading')}</h2>
+
+	<div
+		class="mode-tabs"
+		role="tablist"
+		aria-label={ui('modeLabel')}
+		id="mode-tabs"
+	>
+		<button
+			type="button"
+			role="tab"
+			id="tab-two-point"
+			aria-selected="true"
+			aria-controls="panel-two-point"
+			data-mode-tab="two-point"
+		>
+			{ui('modeTwoPoint')}
+		</button>
+		<button
+			type="button"
+			role="tab"
+			id="tab-dem"
+			aria-selected="false"
+			aria-controls="panel-dem"
+			data-mode-tab="dem"
+			tabindex="-1"
+		>
+			{ui('modeDem')}
+		</button>
+		<button
+			type="button"
+			role="tab"
+			id="tab-profile"
+			aria-selected="false"
+			aria-controls="panel-profile"
+			data-mode-tab="profile"
+			tabindex="-1"
+		>
+			{ui('modeProfile')}
+		</button>
+	</div>
+
+	<div class="calc-workspace">
+		<div class="calc-card" id="input-panel">
+			<div data-mode-panel="two-point" id="panel-two-point">
+				<p class="field-hint">
+					{ui('hintTwoPoint')}
+				</p>
+				<div class="coord-grid">
+					<fieldset class="point-group">
+						<legend>{ui('pointALegend')}</legend>
+						<div class="coord-grid">
+							<div class="field">
+								<label for="ax-input">{ui('eastingLabel')}</label>
+								<input
+									id="ax-input"
+									name="ax"
+									inputmode="decimal"
+									autocomplete="off"
+									value="0"
+									aria-describedby="input-format-hint"
+								/>
+							</div>
+							<div class="field">
+								<label for="ay-input">{ui('northingLabel')}</label>
+								<input
+									id="ay-input"
+									name="ay"
+									inputmode="decimal"
+									autocomplete="off"
+									value="0"
+									aria-describedby="input-format-hint"
+								/>
+							</div>
+							<div class="field">
+								<label for="az-input">{ui('elevationLabel')}</label>
+								<input
+									id="az-input"
+									name="az"
+									inputmode="decimal"
+									autocomplete="off"
+									value="50"
+									aria-describedby="input-format-hint"
+								/>
+							</div>
+						</div>
+					</fieldset>
+					<fieldset class="point-group">
+						<legend>{ui('pointBLegend')}</legend>
+						<div class="coord-grid">
+							<div class="field">
+								<label for="bx-input">{ui('eastingLabel')}</label>
+								<input
+									id="bx-input"
+									name="bx"
+									inputmode="decimal"
+									autocomplete="off"
+									value="120"
+									aria-describedby="input-format-hint"
+								/>
+							</div>
+							<div class="field">
+								<label for="by-input">{ui('northingLabel')}</label>
+								<input
+									id="by-input"
+									name="by"
+									inputmode="decimal"
+									autocomplete="off"
+									value="160"
+									aria-describedby="input-format-hint"
+								/>
+							</div>
+							<div class="field">
+								<label for="bz-input">{ui('elevationLabel')}</label>
+								<input
+									id="bz-input"
+									name="bz"
+									inputmode="decimal"
+									autocomplete="off"
+									value="102"
+									aria-describedby="input-format-hint"
+								/>
+							</div>
+						</div>
+					</fieldset>
+				</div>
+				<p class="field-hint" id="input-format-hint">
+					{ui('inputHint')}
+				</p>
+			</div>
+
+			<div data-mode-panel="dem" id="panel-dem" hidden>
+				<p class="field-hint">
+					{ui('hintDem')}
+				</p>
+				<div class="dem-grid" role="group" aria-label={ui('graphDemAriaLabel')}>
+					<div class="field">
+						<label for="dem-nw">{ui('demNwLabel')}</label>
+						<input id="dem-nw" data-dem-cell inputmode="decimal" autocomplete="off" value="100" />
+					</div>
+					<div class="field">
+						<label for="dem-n">{ui('demNLabel')}</label>
+						<input id="dem-n" data-dem-cell inputmode="decimal" autocomplete="off" value="102" />
+					</div>
+					<div class="field">
+						<label for="dem-ne">{ui('demNeLabel')}</label>
+						<input id="dem-ne" data-dem-cell inputmode="decimal" autocomplete="off" value="105" />
+					</div>
+					<div class="field">
+						<label for="dem-w">{ui('demWLabel')}</label>
+						<input id="dem-w" data-dem-cell inputmode="decimal" autocomplete="off" value="101" />
+					</div>
+					<div class="field">
+						<label for="dem-c">{ui('demCenterLabel')}</label>
+						<input id="dem-c" data-dem-cell inputmode="decimal" autocomplete="off" value="103" />
+					</div>
+					<div class="field">
+						<label for="dem-e">{ui('demELabel')}</label>
+						<input id="dem-e" data-dem-cell inputmode="decimal" autocomplete="off" value="106" />
+					</div>
+					<div class="field">
+						<label for="dem-sw">{ui('demSwLabel')}</label>
+						<input id="dem-sw" data-dem-cell inputmode="decimal" autocomplete="off" value="102" />
+					</div>
+					<div class="field">
+						<label for="dem-s">{ui('demSLabel')}</label>
+						<input id="dem-s" data-dem-cell inputmode="decimal" autocomplete="off" value="104" />
+					</div>
+					<div class="field">
+						<label for="dem-se">{ui('demSeLabel')}</label>
+						<input id="dem-se" data-dem-cell inputmode="decimal" autocomplete="off" value="107" />
+					</div>
+				</div>
+				<div class="field">
+					<label for="cell-input">{ui('cellSizeLabel')}</label>
+					<input
+						id="cell-input"
+						name="cell"
+						inputmode="decimal"
+						autocomplete="off"
+						value="10"
+						aria-describedby="cell-hint"
+					/>
+					<p class="field-hint" id="cell-hint">
+						{ui('cellHint')}
+					</p>
+				</div>
+			</div>
+
+			<div data-mode-panel="profile" id="panel-profile" hidden>
+				<p class="field-hint">
+					{ui('hintProfile')}
+				</p>
+				<div class="coord-grid">
+					<div class="field">
+						<label for="z1-input">{ui('startElevationLabel')}</label>
+						<input
+							id="z1-input"
+							name="z1"
+							inputmode="decimal"
+							autocomplete="off"
+							value="120"
+							aria-describedby="input-format-hint"
+						/>
+					</div>
+					<div class="field">
+						<label for="z2-input">{ui('endElevationLabel')}</label>
+						<input
+							id="z2-input"
+							name="z2"
+							inputmode="decimal"
+							autocomplete="off"
+							value="490"
+							aria-describedby="input-format-hint"
+						/>
+					</div>
+					<div class="field">
+						<label for="dist-input">{ui('horizontalDistanceLabel')}</label>
+						<input
+							id="dist-input"
+							name="dist"
+							inputmode="decimal"
+							autocomplete="off"
+							value="2000"
+							aria-describedby="input-format-hint"
+						/>
+					</div>
+				</div>
+			</div>
+
+			<div class="calc-actions">
+				<button type="button" class="btn btn-primary" id="calculate-btn">
+					{ui('calculateButton')}
+				</button>
+				<button type="button" class="btn btn-secondary" id="reset-btn">
+					{ui('resetButton')}
+				</button>
+				<button type="button" class="btn btn-ghost" id="try-example-btn">
+					{ui('tryExampleButton')}
+				</button>
+			</div>
+
+			<div
+				id="calc-error"
+				class="validation-message"
+				role="alert"
+				hidden
+			></div>
+			<p id="result-status" class="visually-hidden" aria-live="polite"></p>
+		</div>
+
+		<div class="calc-card" id="results-panel" aria-labelledby="results-heading">
+			<h3 id="results-heading" class="visually-hidden">{ui('resultsHeading')}</h3>
+			<div id="result-empty" class="result-empty" hidden>
+				{ui('resultEmptyInitial')}
+			</div>
+			<div id="result-content">
+				<p class="result-label">{ui('resultLabel')}</p>
+				<p class="result-primary" id="primary-result">26%</p>
+				<p class="text-small text-muted" id="primary-sub">
+					{initialSub}
+				</p>
+				<p class="result-note" id="primary-note">
+					{initialNote}
+				</p>
+				<div class="calc-actions">
+					<button type="button" class="btn btn-secondary" id="copy-btn">
+						{ui('copyButton')}
+					</button>
+					<span
+						id="copy-feedback"
+						class="text-small text-muted"
+						role="status"
+						aria-live="polite"
+					></span>
+				</div>
+			</div>
+
+			<details id="graph-details" open>
+				<summary>{ui('graphSummary')}</summary>
+				<div class="graph-wrap">
+					<div id="graph-container-triangle"></div>
+					<div id="graph-container-grid" hidden></div>
+				</div>
+				<p class="graph-desc" id="graph-desc">
+					{initialGraphDesc}
+				</p>
+			</details>
+
+			<details id="details-details" open>
+				<summary>{ui('detailsSummary')}</summary>
+				<dl class="result-grid" id="result-grid"></dl>
+			</details>
+		</div>
+	</div>
+
+	<section aria-labelledby="steps-heading" class="calc-card" id="steps-section">
+		<h2 id="steps-heading" class="visually-hidden">{ui('stepsHeading')}</h2>
+		<div id="steps-empty" class="result-empty" hidden>
+			{ui('stepsEmpty')}
+		</div>
+		<ol class="steps" id="steps-list"></ol>
+	</section>
+</section>
+
+<style>
+	.dem-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 8px;
+		max-width: 420px;
+		margin-bottom: 12px;
+	}
+	.dem-grid .field label {
+		text-align: center;
+	}
+	.dem-grid input {
+		text-align: center;
+	}
+</style>
+
+<!-- Calculator strings for the client script (same object as the `strings`
+	prop). Read by the module script below. NOT define:vars: Astro inlines
+	define:vars scripts verbatim inside an IIFE, so the `import` inside
+	one is a syntax error and the calculator never initialises. A plain
+	module script is bundled normally and its import is rewritten to the
+	/_astro/ asset. -->
+<script type="application/json" id="qgis-slope-strings" set:html={JSON.stringify(strings)} />
+<script type="application/json" id="qgis-slope-errors" set:html={JSON.stringify(errors)} />
+
+<script>
+	import { initQgisSlopeCalculator } from '../../lib/calculators/qgisSlopeCalculator.js';
+
+	const stringsEl = document.getElementById('qgis-slope-strings');
+	const strings = stringsEl?.textContent
+		? JSON.parse(stringsEl.textContent)
+		: undefined;
+	const errorsEl = document.getElementById('qgis-slope-errors');
+	const errors = errorsEl?.textContent
+		? JSON.parse(errorsEl.textContent)
+		: undefined;
+	initQgisSlopeCalculator(
+		document.getElementById('qgis-slope-calculator'),
+		strings,
+		errors,
+	);
+</script>

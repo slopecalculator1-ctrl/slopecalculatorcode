@@ -1,0 +1,160 @@
+---
+/**
+ * CalculatorSearch.astro — live search box for a list of calculators.
+ *
+ * Filters as you type (no button press): every word of the query must
+ * appear in an entry's name or description. Non-matching items are
+ * hidden; a group whose items all fail is hidden too. A live status
+ * line reports the match count, and a no-results message appears when
+ * nothing matches, with a one-click clear button.
+ *
+ * The searchable markup is data-driven: items carry `data-search-item`
+ * + `data-search-text` (name + description) and groups carry
+ * `data-search-group`. All UI strings are props, so a translated page
+ * passes its own strings and the box searches the rendered (translated)
+ * text with no extra work.
+ */
+
+export interface Props {
+	/** Id of the container holding [data-search-item] / [data-search-group]. */
+	targetId: string;
+	label?: string;
+	placeholder?: string;
+	clearLabel?: string;
+	/** "{shown}" and "{total}" are replaced at runtime. */
+	countTemplate?: string;
+	/** "{query}" is replaced at runtime. */
+	noResultsTemplate?: string;
+}
+
+const {
+	targetId,
+	label = 'Search calculators',
+	placeholder = 'Search calculators…',
+	clearLabel = 'Clear search',
+	countTemplate = 'Showing {shown} of {total} calculators',
+	noResultsTemplate = 'No calculators match “{query}”. Try a different search.',
+} = Astro.props;
+const inputId = `calculator-search-${targetId}`;
+---
+
+<div class="calculator-search" data-calculator-search data-target-id={targetId}>
+	<label class="calculator-search-label" for={inputId}>{label}</label>
+	<div class="calculator-search-box">
+		<input
+			id={inputId}
+			type="search"
+			placeholder={placeholder}
+			autocomplete="off"
+			enterkeyhint="search"
+		/>
+		<button
+			type="button"
+			class="calculator-search-clear"
+			data-search-clear
+			aria-label={clearLabel}
+			hidden
+		>
+			<span aria-hidden="true">×</span>
+		</button>
+	</div>
+	<p
+		class="calculator-search-status"
+		data-search-status
+		data-count-template={countTemplate}
+		aria-live="polite"
+	>
+	</p>
+	<p
+		class="calculator-search-no-results"
+		data-search-no-results
+		data-no-results-template={noResultsTemplate}
+		hidden
+	></p>
+</div>
+
+<script>
+	import { initCalculatorSearch } from '../../lib/calculatorSearch.js';
+
+	for (const root of document.querySelectorAll<HTMLElement>('[data-calculator-search]')) {
+		initCalculatorSearch(root);
+	}
+</script>
+
+<style>
+	.calculator-search {
+		margin-top: var(--space-4);
+		margin-bottom: var(--space-2);
+	}
+	/* Guard: component styles set display on the clear button, which
+	 * would otherwise override the [hidden] attribute. */
+	.calculator-search [hidden] {
+		display: none;
+	}
+	.calculator-search-label {
+		display: block;
+		font-weight: 600;
+		margin-bottom: var(--space-2);
+		color: var(--color-navy);
+	}
+	.calculator-search-box {
+		position: relative;
+		max-width: 560px;
+	}
+	.calculator-search-box input {
+		height: 46px;
+		width: 100%;
+		padding: 0 44px 0 var(--space-3);
+		border: 1.5px solid var(--color-border);
+		border-radius: var(--radius-input);
+		background: var(--color-white);
+		color: var(--color-navy);
+		font: inherit;
+	}
+	.calculator-search-box input:hover {
+		border-color: var(--color-slate-muted);
+	}
+	.calculator-search-box input:focus {
+		outline: none;
+		border-color: var(--color-indigo);
+		box-shadow: var(--focus-ring);
+	}
+	/* Hide the browser's native search clear button: the box has its
+	 * own clear button (above), and two × marks side by side look broken. */
+	.calculator-search-box input::-webkit-search-cancel-button {
+		-webkit-appearance: none;
+		appearance: none;
+		display: none;
+	}
+	.calculator-search-clear {
+		position: absolute;
+		right: 6px;
+		top: 50%;
+		transform: translateY(-50%);
+		width: 32px;
+		height: 32px;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		border: none;
+		border-radius: 50%;
+		background: transparent;
+		color: var(--color-slate-muted);
+		font-size: 20px;
+		line-height: 1;
+		cursor: pointer;
+	}
+	.calculator-search-clear:hover {
+		background: var(--color-indigo-soft);
+		color: var(--color-navy);
+	}
+	.calculator-search-status {
+		margin: var(--space-2) 0 0;
+		font-size: 13px;
+		color: var(--color-slate-muted);
+	}
+	.calculator-search-no-results {
+		margin: var(--space-3) 0 0;
+		color: var(--color-navy);
+	}
+</style>

@@ -1,0 +1,434 @@
+{
+  "slug": "parallel-perpendicular-line-calculator",
+  "title": "평행선과 수직선 계산기 – 2027 가이드",
+  "description": "2027년 기준 직선에 평행하거나 수직인 직선을 주어진 점을 통해 구하세요. 기울기, 방정식 또는 두 점을 입력하세요 — 단계와 그래프 포함.",
+  "h1": "평행선과 수직선 계산기",
+  "lead": "이 **평행선과 수직선 계산기**는 기준 직선에 평행하거나 수직인 직선을 주어진 점을 통해 구합니다. 기준 직선을 기울기, 방정식 또는 두 점으로 입력하세요.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "평행선과 수직선 계산기",
+      "modeLabel": "계산기 모드",
+      "modeParallel": "평행",
+      "modePerpendicular": "수직",
+      "refLabel": "기준 직선 입력",
+      "refSlopePoint": "기울기와 점",
+      "refEquationPoint": "방정식과 점",
+      "refTwoPoints": "두 점",
+      "refSlopeLabel": "기준 기울기",
+      "refVerticalLabel": "수직 기준 직선",
+      "inputHint": "숫자, 소수 또는 분수를 입력하세요. 기준 직선이 수직인 경우 대신 체크박스를 선택하세요.",
+      "refPointLegend": "기준 직선 위의 점",
+      "refEqLabel": "기준 방정식",
+      "equationHint": "y = 2x + 1, 2x + 4y = 12, x = 4와 같은 방정식을 입력하세요.",
+      "refFirstLegend": "기준 직선 위의 첫 번째 점",
+      "refSecondLegend": "기준 직선 위의 두 번째 점",
+      "twoPointsHint": "기준 직선 위의 두 개의 서로 다른 점을 입력하세요.",
+      "throughLegend": "새 직선이 지나는 점",
+      "calculateButton": "직선 계산",
+      "resetButton": "초기화",
+      "tryExampleButton": "예제 시도",
+      "resultsHeading": "결과",
+      "resultEmptyInitial": "기준 직선과 점을 입력하여 새 직선을 계산하세요.",
+      "resultLabel": "새 직선",
+      "copyButton": "결과 복사",
+      "graphSummary": "그래프",
+      "detailsSummary": "자세한 결과",
+      "detailRefSlope": "기준 기울기",
+      "detailRefEquation": "기준 방정식",
+      "detailNewSlope": "새 기울기",
+      "detailNewEquation": "새 방정식",
+      "detailRelationship": "관계",
+      "detailIntersection": "교점",
+      "stepsHeading": "단계별 풀이",
+      "stepsEmpty": "계산 단계는 직선을 계산한 뒤 여기에 표시됩니다.",
+      "graphAriaLabel": "인터랙티브 평행선과 수직선 그래프",
+      "graphTitle": "평행선과 수직선 그래프",
+      "graphDescription": "기준 직선과 계산된 평행선 또는 수직선을 보여주는 인터랙티브 그래프. 지나는 점을 드래그하여 새 직선을 이동하세요.",
+      "graphEmptyText": "값을 입력하여 직선을 그리세요."
+    },
+    "templates": {
+      "errorDegenerateAll": "이 방정식은 모든 점에서 만족되므로 유일한 직선이 정해지지 않습니다.",
+      "errorDegenerateNone": "이 방정식에는 해가 없으므로 직선을 나타내지 않습니다.",
+      "errorNotUniqueLine": "이 방정식은 유일한 직선을 나타내지 않습니다.",
+      "errorDistinctPoints": "유일한 직선을 결정하려면 두 개의 서로 다른 점을 입력하세요.",
+      "errorEmpty": "위의 입력을 확인하세요 — 새 직선은 아직 계산할 수 없습니다.",
+      "graphDescEmpty": "직선이 아직 표시되지 않았습니다. 유효한 값을 입력하여 기준 직선과 새 직선을 그리세요.",
+      "graphDescCoincident": "기준 직선 {ref}와 {point}를 지나는 {mode} 직선 {new}의 그래프. 직선은 일치합니다.",
+      "graphDescIntersection": "기준 직선 {ref}와 {point}를 지나는 {mode} 직선 {new}의 그래프. {intersection}에서 만납니다.",
+      "graphDescParallel": "기준 직선 {ref}와 {point}를 지나는 {mode} 직선 {new}의 그래프. 직선은 평행하며 절대 만나지 않습니다.",
+      "graphModeParallel": "평행",
+      "graphModePerpendicular": "수직",
+      "primarySubVertical": "새 기울기: 정의되지 않음(수직선)",
+      "primarySub": "새 기울기: {slope}(소수 {decimal})",
+      "primaryNoteCoincident": "일치 — 새 직선은 기준 직선과 같은 직선입니다.",
+      "primaryNoteParallel": "평행한 직선 — 같은 기울기이며 직선은 절대 만나지 않습니다.",
+      "primaryNotePerp": "수직인 직선 — {point}에서 직각으로 만납니다.",
+      "detailSlopeUndefined": "정의되지 않음",
+      "relationshipCoincident": "일치",
+      "relationshipParallel": "평행",
+      "relationshipPerp": "수직",
+      "intersectionCoincident": "무수히 많음(같은 직선)",
+      "intersectionNone": "없음(평행선은 절대 만나지 않음)",
+      "statusResult": "새 직선: {equation}.",
+      "statusReset": "계산기가 초기화되었습니다. 값을 입력하여 평행선 또는 수직선을 계산하세요.",
+      "copyTitle": "평행선과 수직선 계산기 — CalculatorSlope",
+      "copyRef": "기준 직선: {equation}",
+      "copyNewSlopeVertical": "새 기울기: 정의되지 않음(수직선)",
+      "copyNewSlope": "새 기울기: {slope}",
+      "copyNewLine": "새 직선: {equation}",
+      "copyThrough": "지나는 점: {point}",
+      "copyRelationshipCoincident": "관계: 일치",
+      "copyIntersection": "교점: {point}",
+      "copyRelationshipParallel": "관계: 평행(교점 없음)",
+      "copySuccess": "클립보드에 복사했습니다.",
+      "copyFailed": "복사에 실패했습니다 — 결과를 수동으로 선택하세요.",
+      "graphRefLabel": "기준: {equation}",
+      "graphNewLabel": "새: {equation}",
+      "graphIntersectionLabel": "교점 {point}",
+      "graphThroughAriaDraggable": "지나는 점은 {point}에 있습니다. 방향키를 사용해 이동하세요.",
+      "graphThroughAriaStatic": "지나는 점은 {point}에 있습니다",
+      "graphPointLabel": "P {point}",
+      "slopeTextUndefined": "정의되지 않음(수직)",
+      "stepTitleIdentifyRef": "1단계: 기준 직선 확인하기",
+      "stepIdentifyRefDetail": "기준 직선은 {equation}이며 기울기는 {slope}입니다.",
+      "stepIdentifyRefResult": "기준: {equation}",
+      "stepTitleParallelSlope": "2단계: 평행한 기울기 구하기",
+      "stepTitlePerpendicularSlope": "2단계: 수직인 기울기 구하기",
+      "formulaParallel": "m₂ = m₁",
+      "formulaPerpendicular": "m₂ = −1 / m₁",
+      "stepParallelDetail": "평행한 직선은 같은 기울기를 가지므로 새 기울기는 기준 기울기와 같습니다.",
+      "stepPerpVerticalDetail": "기준 직선은 수직이므로 수직인 직선은 기울기가 0인 수평선입니다. 음의 역수는 정의되지 않은 기울기에는 적용되지 않습니다.",
+      "stepPerpZeroDetail": "기준 직선은 수평(기울기 0)이므로 수직인 직선은 정의되지 않은 기울기를 가진 수직선입니다. 음의 역수는 0인 기울기에는 적용되지 않습니다.",
+      "stepPerpDetail": "수직인 기울기는 음의 역수입니다: m₂ = −1 / {slope} = {newSlope}, m₁ × m₂ = −1.",
+      "stepSlopeResult": "새 기울기 = {slope}",
+      "stepTitlePointSlope": "3단계: 주어진 점을 지나는 점-기울기 형태 사용하기",
+      "formulaPointSlope": "y − y₁ = m₂(x − x₁)",
+      "stepPointSlopeVerticalSub": "새 직선은 {point}를 지나는 수직선입니다.",
+      "stepPointSlopeSub": "y − {y} = {slope}(x − {x})",
+      "stepPointSlopeDetail": "새 직선은 {point}를 지납니다.",
+      "stepPointSlopeResult": "새 직선: {equation}",
+      "stepTitleRelationship": "4단계: 관계 말하기",
+      "stepRelationshipCoincidentDetail": "지나는 점은 기준 직선 위에 있고 기울기가 같으므로 새 직선은 기준 직선과 일치합니다 — 같은 직선이지 별개의 평행선이 아닙니다.",
+      "stepRelationshipParallelDetail": "두 직선은 같은 기울기를 가지지만 다르므로 평행하며 절대 만나지 않습니다.",
+      "stepRelationshipPerpDetail": "두 직선은 {point}에서 직각으로 만납니다.",
+      "stepRelationshipCoincidentResult": "일치하는 직선",
+      "stepRelationshipParallelResult": "평행한 직선 — 교점 없음",
+      "stepRelationshipPerpResult": "교점: {point}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "평행선과 수직선 계산기 다이어그램: 평행 직선 y = 2x − 2, 수직 기울기 −1/2",
+          "caption": "평행선과 수직선 계산기 — 평행 직선 y = 2x − 2, 수직 기울기 −1/2",
+          "height": 300,
+          "src": "/images/parallel-perpendicular-line-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "**평행한 직선**은 같은 방향으로 나아가며 절대 만나지 않습니다. 같은 기울기를 가집니다. 한 직선의 기울기가 m이면 그 직선에 평행한 모든 직선도 기울기 m을 가집니다. 서로 다른 평행선은 서로 다른 절편을 가집니다. 절편도 같으면 직선은 일치합니다 — 같은 직선이지 두 개의 평행선이 아닙니다.",
+          "type": "p"
+        },
+        {
+          "text": "**수직인 직선**은 직각(90°)으로 만납니다. 유한하고 0이 아닌 기울기를 가진 직선의 경우 그 기울기는 음의 역수입니다. 한 직선의 기울기가 m이면 그 직선에 수직인 직선의 기울기는 −1/m이며 두 기울기의 곱은 −1입니다. 수평선과 수직선은 특수한 경우입니다. 수평선에 수직인 것은 수직선이고, 수직선에 수직인 것은 수평선입니다.",
+          "type": "p"
+        }
+      ],
+      "h2": "평행한 직선과 수직인 직선이란 무엇인가요?",
+      "id": "what-is-parallel-perpendicular"
+    },
+    {
+      "blocks": [
+        {
+          "text": "평행한 직선의 경우 기울기는 변하지 않습니다:",
+          "type": "p"
+        },
+        {
+          "tex": "m_2 = m_1",
+          "type": "formula"
+        },
+        {
+          "text": "수직인 직선의 경우 유한하고 0이 아닌 기준 기울기에서:",
+          "type": "p"
+        },
+        {
+          "tex": "m_2 = -\\frac{1}{m_1} \\qquad m_1 m_2 = -1",
+          "type": "formula"
+        },
+        {
+          "text": "새 기울기 m₂를 알면 점 (x₁, y₁)을 지나는 새 직선은 점-기울기 형태에서 나옵니다:",
+          "type": "p"
+        },
+        {
+          "tex": "y - y_1 = m_2(x - x_1)",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "기호",
+            "의미"
+          ],
+          "rows": [
+            [
+              "<em>m₁</em>",
+              "기준 직선의 기울기"
+            ],
+            [
+              "<em>m₂</em>",
+              "새 직선의 기울기"
+            ],
+            [
+              "<em>x₁, y₁</em>",
+              "새 직선이 지나는 점"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "음의 역수는 유한하고 0이 아닌 기울기에만 적용됩니다. 0인 기울기나 정의되지 않은 기울기에는 절대 적용되지 않습니다. 수평에 수직인 것은 수직선이고, 수직에 수직인 것은 수평선입니다.",
+          "type": "p"
+        }
+      ],
+      "h2": "평행선과 수직선 공식",
+      "id": "parallel-perpendicular-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "평행 또는 수직 선택하기",
+          "type": "h3"
+        },
+        {
+          "text": "같은 기울기의 직선에는 평행 탭을 사용하고 기준 직선에 대해 직각인 직선에는 수직 탭을 사용하세요.",
+          "type": "p"
+        },
+        {
+          "text": "기준 직선 설명하기",
+          "type": "h3"
+        },
+        {
+          "text": "기준 기울기와 직선 위의 점을 알 때는 기울기와 점을 사용하고, 기준 직선이 수직인 경우 대신 수직 체크박스를 선택하세요. y = 2x + 1과 같은 방정식이 있을 때는 방정식과 점을 사용하세요. 기준 직선 위의 두 점이 있을 때는 두 점을 사용하세요.",
+          "type": "p"
+        },
+        {
+          "text": "점을 입력하고 계산하기",
+          "type": "h3"
+        },
+        {
+          "text": "새 직선이 지나는 점을 입력한 다음 직선 계산을 누르세요. 계산기는 새 기울기, 새 직선의 방정식, 관계, 직선이 만날 때의 교점을 보여줍니다. 그래프의 점을 드래그하여 새 직선을 이동하세요.",
+          "type": "p"
+        }
+      ],
+      "h2": "평행선과 수직선 계산기 사용 방법",
+      "id": "how-to-calculate"
+    },
+    {
+      "blocks": [
+        {
+          "text": "아래의 각 예제는 전체 계산을 보여줍니다. 위 계산기에 불러오려면 &ldquo;이 예제 시도하기&rdquo;를 선택하세요.",
+          "type": "p"
+        },
+        {
+          "type": "example",
+          "title": "예제 1 — 평행 직선",
+          "given": "주어진 조건: 기준 직선 y = 2x + 1과 점 (3, 4).",
+          "answer": "답: y = 2x − 2. 직선은 평행하며 절대 만나지 않습니다.",
+          "steps": [
+            "기준 기울기는 2이므로 평행한 기울기도 2입니다.",
+            "점-기울기 형태에 대입: y − 4 = 2(x − 3).",
+            "약분: y = 2x − 2."
+          ],
+          "mode": "평행",
+          "values": {},
+          "attrs": {
+            "ref": "slope-point",
+            "slope": "2",
+            "refx": "0",
+            "refy": "1",
+            "px": "3",
+            "py": "4"
+          }
+        },
+        {
+          "type": "example",
+          "title": "예제 2 — 수직선",
+          "given": "주어진 조건: 기준 직선 y = 2x + 1과 점 (3, 4).",
+          "answer": "답: y = −1/2x + 11/2(계산기에서는 y = −0.5x + 5.5로 표시됩니다). 직선은 (9/5, 23/5)에서 만납니다.",
+          "steps": [
+            "기준 기울기는 2이므로 수직인 기울기는 −1/2입니다.",
+            "점-기울기 형태에 대입: y − 4 = −1/2(x − 3).",
+            "약분: y = −1/2x + 11/2."
+          ],
+          "mode": "수직",
+          "values": {},
+          "attrs": {
+            "ref": "slope-point",
+            "slope": "2",
+            "refx": "0",
+            "refy": "1",
+            "px": "3",
+            "py": "4"
+          }
+        },
+        {
+          "type": "example",
+          "title": "예제 3 — 수평선에 수직인 직선",
+          "given": "주어진 조건: 기준 직선 y = 3과 점 (2, 5).",
+          "answer": "답: x = 2. 직선은 (2, 3)에서 직각으로 만납니다.",
+          "steps": [
+            "기준 기울기는 0이므로 직선은 수평입니다.",
+            "수직인 직선은 x = 2를 지나는 수직선입니다."
+          ],
+          "mode": "수직",
+          "values": {},
+          "attrs": {
+            "ref": "slope-point",
+            "slope": "0",
+            "refx": "0",
+            "refy": "3",
+            "px": "2",
+            "py": "5"
+          }
+        },
+        {
+          "type": "example",
+          "title": "예제 4 — 수직선에 평행한 직선",
+          "given": "주어진 조건: 기준 직선 x = 4와 점 (1, 2).",
+          "answer": "답: x = 1. 직선은 평행하며 절대 만나지 않습니다.",
+          "steps": [
+            "기준 직선은 수직이므로 그 기울기는 정의되지 않습니다.",
+            "평행한 직선도 수직이며 x = 1을 지납니다."
+          ],
+          "mode": "평행",
+          "values": {},
+          "attrs": {
+            "ref": "slope-point",
+            "vertical": "true",
+            "refx": "4",
+            "refy": "0",
+            "px": "1",
+            "py": "2"
+          }
+        }
+      ],
+      "h2": "평행선과 수직선 계산기 예제",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**서로 다른 평행선은 절대 만나지 않습니다.** 절편이 다른 평행선은 영원히 떨어져 있습니다. 계산기는 이에 대해 교점 없음으로 보고합니다.",
+          "type": "p"
+        },
+        {
+          "text": "**일치하는 직선.** 지나는 점이 기준 직선 위에 있고 모드가 평행인 경우 새 직선은 기준 직선과 같은 직선입니다 — 계산기는 이를 별개의 평행선이라고 부르는 대신 명시적으로 그렇게 말합니다.",
+          "type": "p"
+        },
+        {
+          "text": "**수평선과 수직선.** 수평에 수직인 것은 수직선이고, 수직에 수직인 것은 수평선입니다. 음의 역수는 0이거나 정의되지 않은 기울기에는 절대 적용되지 않습니다.",
+          "type": "p"
+        },
+        {
+          "text": "**직각에는 동일한 스케일이 필요합니다.** 그래프는 양쪽 축에 동일한 스케일을 사용하므로 수직선의 직각 표시는 진짜 직각입니다 — 늘어난 그래프에서는 잘못 보일 것입니다.",
+          "type": "p"
+        }
+      ],
+      "h2": "특수한 경우와 제한 사항",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "두 점, 방정식 또는 상승과 수평 거리로부터 직선의 기울기를 구합니다. 정확한 분수와 그래프 포함.",
+              "href": "/",
+              "name": "기울기 계산기"
+            },
+            {
+              "description": "두 점에서 직선의 모든 형태를 구합니다.",
+              "href": "/line-equation-calculator/",
+              "name": "직선의 방정식 계산기"
+            },
+            {
+              "description": "알려진 기울기를 가진 알려진 점을 지나는 직선을 씁니다.",
+              "href": "/point-slope-form-calculator/",
+              "name": "점-기울기 형태 계산기"
+            },
+            {
+              "description": "직선을 y = mx + b로 씁니다.",
+              "href": "/slope-intercept-form-calculator/",
+              "name": "기울기-절편 형태 계산기"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "관련 계산기",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "자주 묻는 질문",
+    "items": [
+      {
+        "answer": "같은 기울기를 사용하세요. 평행한 직선은 같은 기울기를 가지므로 기준 직선의 기울기가 m이면 점 (x₁, y₁)을 지나는 평행선은 y − y₁ = m(x − x₁)입니다. 예를 들어 y = 2x + 1에 평행하고 (3, 4)를 지나는 직선은 y = 2x − 2입니다.",
+        "question": "주어진 직선에 평행한 직선은 어떻게 구하나요?"
+      },
+      {
+        "answer": "기울기의 음의 역수를 사용하세요. 기준 직선의 기울기가 유한하고 0이 아닌 m이면 수직인 기울기는 −1/m입니다. y = 2x + 1에 수직이고 (3, 4)를 지나는 직선의 기울기는 −1/2이고 방정식은 y = −0.5x + 5.5입니다.",
+        "question": "주어진 직선에 수직인 직선은 어떻게 구하나요?"
+      },
+      {
+        "answer": "수직선입니다. 수평선의 기울기는 0이고 음의 역수는 0인 기울기에는 적용되지 않습니다 — 수직인 직선은 수직선이며 정의되지 않은 기울기를 가집니다. 예를 들어 y = 3에 수직이고 (2, 5)를 지나는 직선은 x = 2입니다.",
+        "question": "수평선에 수직인 것은 무엇인가요?"
+      },
+      {
+        "answer": "수평선입니다. 수직선의 기울기는 정의되지 않으므로 음의 역수는 이에 적용되지 않습니다 — 수직인 직선은 수평선이며 기울기는 0입니다. 예를 들어 x = 4에 수직이고 (1, 2)를 지나는 직선은 y = 2입니다.",
+        "question": "수직선에 수직인 것은 무엇인가요?"
+      },
+      {
+        "answer": "또 다른 수직선입니다. x = 4에 평행하고 (1, 2)를 지나는 직선은 x = 1입니다. x좌표는 일정하게 유지되고 기울기는 정의되지 않은 상태로 유지됩니다.",
+        "question": "수직선에 평행한 것은 무엇인가요?"
+      },
+      {
+        "answer": "서로 다른 평행선은 절대 만나지 않습니다 — 같은 기울기를 가지지만 서로 다른 절편을 가지므로 같은 거리를 유지합니다. 유일한 예외는 일치하는 직선입니다. 새 직선이 같은 기울기로 기준 직선 위의 점을 지날 때 그것은 같은 직선이지 별개의 평행선이 아닙니다.",
+        "question": "평행선은 만날 수 있나요?"
+      },
+      {
+        "answer": "수직인 직선은 항상 정확히 한 점에서 만나며 직각(90°)으로 만납니다. 계산기는 교점을 보여주고 그래프에 직각을 표시합니다.",
+        "question": "수직인 직선은 어디에서 만나나요?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "평행선과 수직선 계산기 사용 방법",
+    "steps": [
+      {
+        "name": "평행 또는 수직 선택하기",
+        "text": "같은 기울기의 직선에는 평행 탭을 사용하고 기준 직선에 대해 직각인 직선에는 수직 탭을 사용하세요."
+      },
+      {
+        "name": "기준 직선 설명하기",
+        "text": "기준 기울기와 직선 위의 점을 알 때는 기울기와 점을 사용하고, 기준 직선이 수직인 경우 대신 수직 체크박스를 선택하세요. y = 2x + 1과 같은 방정식이 있을 때는 방정식과 점을 사용하세요. 기준 직선 위의 두 점이 있을 때는 두 점을 사용하세요."
+      },
+      {
+        "name": "점을 입력하고 계산하기",
+        "text": "새 직선이 지나는 점을 입력한 다음 직선 계산을 누르세요. 계산기는 새 기울기, 새 직선의 방정식, 관계, 직선이 만날 때의 교점을 보여줍니다. 그래프의 점을 드래그하여 새 직선을 이동하세요."
+      }
+    ]
+  },
+  "tryIt": "이 예제 시도하기",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "홈"
+    },
+    {
+      "label": "평행선과 수직선 계산기"
+    }
+  ],
+  "authorNote": "<strong>저자: James Smith</strong><br />\n이 페이지의 수학 콘텐츠는 CalculatorSlope의\n<a href=\"/editorial-policy/\">편집 기준</a>을 따릅니다. 공식은\n검증되었고, 예제는 계산기 자체에서 도출되었으며,\n특수한 경우는 명확하게 설명되어 있습니다."
+}

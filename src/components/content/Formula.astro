@@ -1,0 +1,23 @@
+---
+/**
+ * Formula.astro — KaTeX formula rendered at build time (htmlAndMathml output
+ * keeps the formula accessible and crawlable without client JavaScript).
+ */
+import katex from 'katex';
+import 'katex/dist/katex.min.css';
+
+export interface Props {
+	tex: string;
+	display?: boolean;
+}
+
+const { tex, display = true } = Astro.props;
+const html = katex.renderToString(tex, {
+	displayMode: display,
+	output: 'htmlAndMathml',
+	throwOnError: false,
+	strict: false,
+});
+---
+
+<span class="formula" set:html={html} />

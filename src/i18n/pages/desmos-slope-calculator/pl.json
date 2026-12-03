@@ -1,0 +1,443 @@
+{
+  "slug": "desmos-slope-calculator",
+  "title": "Kalkulator nachylenia Desmos – punkty, równania i wykresy 2027",
+  "description": "Znajdź nachylenie metodą Desmos w 2027 roku: na podstawie dwóch punktów, równania liniowego albo prostych równoległych i prostopadłych. Przeciągaj punkty na interaktywnym wykresie.",
+  "h1": "Kalkulator nachylenia Desmos",
+  "lead": "**Kalkulator nachylenia Desmos** znajduje nachylenie metodą Desmos — na podstawie dwóch punktów, równania liniowego albo prostych równoległych i prostopadłych — z przeciąganym wykresem, który aktualizuje się podczas pracy.",
+  "introBlocks": [
+    {
+      "type": "lead",
+      "text": "Ta strona **nie jest powiązana z Desmos** i nie uruchamia kalkulatora graficznego Desmos. Uczy tej samej metody i wykonuje te same obliczenia tutaj, dzięki czemu możesz sprawdzić wynik bez opuszczania strony."
+    }
+  ],
+  "calculator": {
+    "ui": {
+      "graphTitle": "Wykres nachylenia",
+      "graphDescription": "Interaktywny wykres przedstawiający prostą przechodzącą przez dwa punkty. Przeciągnij punkt, aby go zmienić, lub użyj klawiszy strzałek, gdy punkt jest zaznaczony.",
+      "graphAriaLabel": "Interaktywny wykres współrzędnych",
+      "graphUndefinedSlopeLabel": "Nachylenie nieokreślone",
+      "graphEmptyText": "Wpisz dwa punkty, aby narysować prostą.",
+      "graphDualGivenLabel": "Dana prosta (przerywana)",
+      "graphDualResultLabel": "Nowa prosta (ciągła)",
+      "graphDualEmptyText": "Wpisz nachylenie i punkt, aby narysować proste.",
+      "calculatorHeading": "Kalkulator nachylenia Desmos",
+      "modeLabel": "Tryb kalkulatora",
+      "modeTwoPoints": "Dwa punkty",
+      "modeEquation": "Równanie",
+      "modeParallelPerp": "Równoległe i prostopadłe",
+      "graphModeHint": "Wskazówka: przeciągnij punkty na wykresie lub kliknij wykres, aby przesunąć najbliższy punkt. Współrzędne poniżej aktualizują się automatycznie.",
+      "pointALegend": "Punkt A",
+      "pointBLegend": "Punkt B",
+      "inputHint": "Wpisz liczbę, ułamek dziesiętny lub zwykły.",
+      "equationLabel": "Równanie liniowe",
+      "equationHint": "Wpisz równanie, na przykład y = 2x + 1, y = −1/2x + 3, 2x + 4y = 12 lub x = 4.",
+      "ppHint": "Znajdź prostą równoległą lub prostopadłą do danej prostej przechodzącą przez punkt.",
+      "ppEquationLabel": "Dana prosta",
+      "ppEquationHint": "Wpisz równanie liniowe, na przykład y = 3x + 1 lub x = 4.",
+      "ppLegend": "Nowa prosta jest",
+      "ppParallelLabel": "Równoległa do danej prostej",
+      "ppPerpendicularLabel": "Prostopadła do danej prostej",
+      "throughXLabel": "Przez X",
+      "throughYLabel": "Przez Y",
+      "calculateButton": "Oblicz nachylenie",
+      "resetButton": "Resetuj",
+      "tryExampleButton": "Wypróbuj przykład",
+      "resultsHeading": "Wynik",
+      "resultEmptyInitial": "Wpisz współrzędne dwóch punktów, aby obliczyć nachylenie.",
+      "resultLabel": "Nachylenie",
+      "copyButton": "Kopiuj wynik",
+      "graphSummary": "Wykres",
+      "detailsSummary": "Szczegółowe wyniki",
+      "stepsHeading": "Rozwiązanie krok po kroku",
+      "stepsEmpty": "Kroki obliczeń pojawią się tutaj po obliczeniu nachylenia."
+    },
+    "templates": {
+      "noUniqueLine": "Brak jednoznacznej prostej",
+      "pointA": "Punkt A",
+      "pointB": "Punkt B",
+      "slope": "Nachylenie",
+      "lineEquation": "Równanie prostej",
+      "step1CompareTheTwo": "Krok 1: Porównaj dwa punkty",
+      "bothPointsAreTwoIdentical": "Oba punkty to {p0}. Dwa identyczne punkty nie wyznaczają jednoznacznej prostej — przez jeden punkt przechodzi nieskończenie wiele prostych.",
+      "noUniqueLineSoThere": "Brak jednoznacznej prostej, więc nie ma nachylenia do obliczenia.",
+      "step1ApplyTheSlope": "Krok 1: Zastosuj wzór na nachylenie",
+      "mY₂Y₁X₂X₁": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "m": "m = ({p0} − {p1}) / ({p2} − {p3})",
+      "theRiseIsAndThe": "Wzrost wynosi {p0}, a bieg {p1}.",
+      "mIsUndefined": "m jest nieokreślone",
+      "m2": "m = {p0}",
+      "step2WriteTheEquation": "Krok 2: Zapisz równanie prostej",
+      "theRunIs0So": "Bieg wynosi 0, więc prosta jest pionowa: każdy jej punkt ma x = {p0}.",
+      "withSlopeAndYIntercept": "Przy nachyleniu {p0} i przecięciu z osią y {p1} prosta to {p2}.",
+      "step3ReadTheSlope": "Krok 3: Odczytaj nachylenie metodą Desmos",
+      "inDesmosTypingX": "W Desmos wpisanie x = ",
+      "drawsThisVerticalLineIt": " rysuje tę pionową prostą. Nie ma ona nachylenia, ponieważ współczynnik x w y = mx + b nie istnieje dla prostej pionowej.",
+      "inDesmosTypingTheEquation": "W Desmos wpisanie równania na listę wyrażeń rysuje prostą, a nachylenie to współczynnik x: ",
+      "plottingTheTwoPointsAnd": ". Narysowanie dwóch punktów i odczytanie wzrostu na bieg daje tę samą liczbę.",
+      "slopeUndefinedVerticalLine": "Nachylenie: nieokreślone (prosta pionowa).",
+      "slope2": "Nachylenie: {p0}",
+      "undefined": "Nieokreślone",
+      "classification": "Klasyfikacja",
+      "rise": "Wzrost",
+      "run": "Bieg",
+      "yIntercept": "Przecięcie z osią y",
+      "xIntercept": "Przecięcie z osią x",
+      "slopePercentage": "Procent nachylenia",
+      "signedSlopeAngle": "Kąt nachylenia ze znakiem",
+      "degenerateAll": "degenerate-all",
+      "thisEquationIsSatisfiedBy": "To równanie spełnia każdy punkt, więc nie wyznacza jednoznacznej prostej.",
+      "degenerateNone": "degenerate-none",
+      "thisEquationHasNoSolution": "To równanie nie ma rozwiązania, więc nie przedstawia prostej.",
+      "thisEquationDoesNotRepresent": "To równanie nie przedstawia jednoznacznej prostej.",
+      "equation": "Równanie",
+      "undefinedSlope": "Nachylenie nieokreślone",
+      "step1RecognizeTheVertical": "Krok 1: Rozpoznaj prostą pionową",
+      "theEquationHasNoY": "Równanie {p0} nie zawiera wyrazu y, więc x wynosi {p1} w każdym punkcie prostej.",
+      "verticalLineX": "Prosta pionowa x = {p0}",
+      "step2ReadTheSlope": "Krok 2: Odczytaj nachylenie",
+      "aVerticalLineCannotBe": "Prostej pionowej nie można zapisać jako y = mx + b, więc nie ma współczynnika x do odczytania. Bieg wynosi 0, a dzielenie przez zero jest nieokreślone.",
+      "slopeUndefined": "Nachylenie: nieokreślone.",
+      "step1WriteTheEquation": "Krok 1: Zapisz równanie w postaci kierunkowej",
+      "yMxB": "y = mx + b",
+      "theEquationRearrangesTo": "Równanie przekształca się do {p0}.",
+      "step2ReadTheCoefficient": "Krok 2: Odczytaj współczynnik x",
+      "inYMxBThe": "W y = mx + b nachylenie to m, liczba pomnożona przez x. Jest to liczba, którą Desmos pokazuje jako nachylenie narysowanej prostej.",
+      "step3ReadTheIntercepts": "Krok 3: Odczytaj przecięcia z osiami",
+      "theYInterceptIsThe": "Przecięcie z osią y wynosi {p0} (prosta przecina oś y w punkcie (0, {p1})).{p2}",
+      "theXInterceptIs": " Przecięcie z osią x wynosi {p0}.",
+      "yIntercept2": "Przecięcie z osią y: {p0}",
+      "equationEntered": "Wprowadzone równanie",
+      "slopeInterceptForm": "Postać kierunkowa",
+      "standardForm": "Postać ogólna",
+      "undefinedVerticalLine": "Nieokreślone (prosta pionowa)",
+      "parallelLinesHaveTheSame": "Proste równoległe mają to samo nachylenie.",
+      "perpendicularLinesMeetAt90": "Proste prostopadłe przecinają się pod kątem 90°, więc ich nachylenia są odwrotnościami ze znakiem minus (ich iloczyn wynosi −1).",
+      "step1ReadTheSlope": "Krok 1: Odczytaj nachylenie danej prostej",
+      "theGivenLineIsVertical": "Dana prosta {p0} jest pionowa, więc jej nachylenie jest nieokreślone.",
+      "theGivenLineIsSo": "Dana prosta to {p0}, więc jej nachylenie wynosi {p1}.",
+      "givenSlopeUndefinedVerticalLine": "Dane nachylenie: nieokreślone (prosta pionowa).",
+      "givenSlope": "Dane nachylenie: {p0}",
+      "step2TheNewSlope": "Krok 2: Nowe nachylenie jest równe danemu nachyleniu",
+      "step2TakeTheNegative": "Krok 2: Weź odwrotność ze znakiem minus danego nachylenia",
+      "m₂M₁": "m₂ = m₁",
+      "m₂1M₁": "m₂ = −1 / m₁",
+      "aLineParallelToA": " Prosta równoległa do prostej pionowej też jest pionowa.",
+      "aLinePerpendicularToA": " Prosta prostopadła do prostej pionowej jest pozioma.",
+      "aLinePerpendicularToA2": " Prosta prostopadła do prostej poziomej jest pionowa.",
+      "newSlope": "Nowe nachylenie: {p0}",
+      "step3PutTheNew": "Krok 3: Poprowadź nową prostą przez punkt",
+      "yY₁M₂XX₁": "y − y₁ = m₂(x − x₁)",
+      "theNewLineIsVertical": "Nowa prosta jest pionowa i przechodzi przez {p0}, więc jej równanie to x = {p1}.",
+      "yX": "y − {p0} = {p1}(x − {p2})",
+      "theNewLinePassesThrough": "Nowa prosta przechodzi przez {p0}.",
+      "givenLine": "Dana prosta",
+      "givenSlope2": "Dane nachylenie",
+      "throughPoint": "Przez punkt",
+      "parallelSlope": "Nachylenie równoległe",
+      "perpendicularSlope": "Nachylenie prostopadłe",
+      "parallelLine": "Prosta równoległa",
+      "perpendicularLine": "Prosta prostopadła",
+      "parallelAndPerpendicularLinesGraph": "Wykres prostych równoległych i prostopadłych",
+      "graphShowingTheGivenLine": "Wykres przedstawiający daną prostą jako linię przerywaną oraz nową prostą równoległą lub prostopadłą jako linię ciągłą przechodzącą przez punkt. Przeciągnij punkt, aby przesunąć nową prostą, lub użyj klawiszy strzałek, gdy punkt jest zaznaczony.",
+      "checkTheInputsAboveThe": "Sprawdź dane powyżej — nachylenia nie można jeszcze obliczyć.",
+      "noGraphIsShownYet": "Nie pokazano jeszcze wykresu. Wpisz prawidłowe wartości, aby narysować prostą.",
+      "perpendicularLinesMeetAt902": "Proste prostopadłe przecinają się pod kątem 90° — wykres oznacza kąt prosty w miejscu przecięcia.",
+      "parallelLinesHaveTheSame2": "Proste równoległe mają to samo nachylenie i nigdy się nie przecinają.",
+      "undefinedSlopeTheLineIs": "Nachylenie nieokreślone — prosta jest pionowa. Nachylenie jest nieokreślone, ponieważ zmiana pozioma wynosi zero.",
+      "thePointsAreIdenticalSo": "Punkty są identyczne, więc nie wyznaczają jednoznacznej prostej.",
+      "theSlopeIsTheCoefficient": "Nachylenie to współczynnik x w równaniu prostej.",
+      "graphOfTheGivenLine": "Wykres danej prostej (przerywanej) i prostej {p0} (ciągłej) przechodzącej przez {p1}. Przeciągnij punkt, aby przesunąć nową prostą.",
+      "thePoint": "punkt",
+      "bothPointsAreIdenticalSo": "Oba punkty są identyczne, więc nie można narysować jednoznacznej prostej.",
+      "graphOfTheLineThrough": "Wykres prostej przechodzącej przez {p0} i {p1}.",
+      "theSlopeIs": " Nachylenie wynosi {p0}.",
+      "theSlopeIsUndefined": " Nachylenie jest nieokreślone.",
+      "slopeIsUndefinedTheLine": "Nachylenie jest nieokreślone. Prosta jest pionowa.",
+      "noUniqueLineThePoints": "Brak jednoznacznej prostej: punkty są identyczne.",
+      "slopeIs": "Nachylenie wynosi {p0}.",
+      "enterTheCoordinatesOfTwo": "Wpisz współrzędne dwóch punktów, aby obliczyć nachylenie.",
+      "calculatorResetEnterValuesTo": "Kalkulator zresetowany. Wpisz wartości, aby obliczyć nachylenie.",
+      "y2x1": "y = 2x + 1",
+      "y3x1": "y = 3x + 1",
+      "desmosSlopeCalculatorCalculatorSlope": "Kalkulator nachylenia Desmos — CalculatorSlope",
+      "copiedToClipboard": "Skopiowano do schowka.",
+      "copyFailedSelectTheResults": "Kopiowanie nie powiodło się — zaznacz wyniki ręcznie.",
+      "graphRunLabel": "Bieg: {run}",
+      "graphRiseLabel": "Wzrost: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphPointAriaDraggable": "Punkt {point} w ({x}, {y}). Użyj klawiszy strzałek, aby go przesunąć.",
+      "graphPointAriaStatic": "Punkt {point} w ({x}, {y})",
+      "graphPointValueText": "({x}, {y})",
+      "graphPointLabel": "{point} ({x}, {y})",
+      "graphDualPointAriaDraggable": "Punkt w ({x}, {y}). Użyj klawiszy strzałek, aby go przesunąć.",
+      "graphDualPointAriaStatic": "Punkt w ({x}, {y})",
+      "graphDualPointValueText": "({x}, {y})",
+      "graphDualPointLabel": "P ({x}, {y})"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-desmos-slope",
+      "h2": "Czym jest metoda nachylenia Desmos?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/desmos-slope-calculator-diagram.svg",
+          "alt": "Schemat kalkulatora nachylenia Desmos: nachylenie 2 na podstawie dwóch punktów, odczytane z równania",
+          "caption": "Kalkulator nachylenia Desmos — nachylenie 2 na podstawie dwóch punktów, odczytane z równania",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Desmos to darmowy internetowy kalkulator graficzny. Aby znaleźć nachylenie w Desmos, wpisujesz to, co znasz, na listę wyrażeń — równanie, dwa punkty lub tabelę danych — a Desmos to rysuje. Nachylenie odczytuje się następnie z wykresu lub z samego równania: w y = mx + b nachylenie to m, współczynnik x."
+        },
+        {
+          "type": "p",
+          "text": "Trzy metody na tej stronie odzwierciedlają ten sposób pracy. Dwa punkty rysuje punkty i prowadzi prostą przez nie. Równanie przyjmuje równanie liniowe i odczytuje z niego nachylenie. Równoległe i prostopadłe znajduje nową prostą przechodzącą przez punkt o właściwej zależności nachylenia względem danej prostej. W każdym przypadku wykres i liczby pochodzą z tego samego obliczenia, więc zawsze są zgodne."
+        }
+      ]
+    },
+    {
+      "id": "slope-formula",
+      "h2": "Kluczowe pojęcia nachylenia w algebrze",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Postać kierunkowa"
+        },
+        {
+          "type": "formula",
+          "tex": "y = mx + b"
+        },
+        {
+          "type": "p",
+          "text": "m = nachylenie, b = przecięcie z osią y."
+        },
+        {
+          "type": "h3",
+          "text": "Postać punktowo-kierunkowa"
+        },
+        {
+          "type": "formula",
+          "tex": "y - y_1 = m(x - x_1)"
+        },
+        {
+          "type": "p",
+          "text": "Dane nachylenie m przechodzące przez punkt (x₁, y₁)."
+        },
+        {
+          "type": "h3",
+          "text": "Wzór na nachylenie"
+        },
+        {
+          "type": "formula",
+          "tex": "m = \\frac{y_2 - y_1}{x_2 - x_1}"
+        },
+        {
+          "type": "p",
+          "text": "Wzrost na bieg między dwoma punktami."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Symbol",
+            "Znaczenie"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Nachylenie prostej"
+            ],
+            [
+              "<em>b</em>",
+              "Przecięcie z osią y — miejsce, w którym prosta przecina oś y"
+            ],
+            [
+              "<em>x&#8321;, y&#8321;</em>",
+              "Współrzędne znanego punktu na prostej"
+            ],
+            [
+              "<em>x&#8322;, y&#8322;</em>",
+              "Współrzędne drugiego punktu na prostej"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "h2": "Jak korzystać z kalkulatora nachylenia Desmos",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Na podstawie równania"
+        },
+        {
+          "type": "p",
+          "text": "W Desmos wpisz równanie na listę wyrażeń — na przykład y = 2x + 3. Prosta pojawi się na wykresie, a nachylenie to współczynnik x: 2. Jeśli równanie ma inną postać, na przykład 2x + 3y = 6, najpierw przekształć je do postaci kierunkowej lub pozwól to zrobić trybowi Równanie na tej stronie."
+        },
+        {
+          "type": "h3",
+          "text": "Na podstawie dwóch punktów"
+        },
+        {
+          "type": "p",
+          "text": "Narysuj dwa punkty, następnie wpisz wzór na nachylenie (y₂ − y₁) / (x₂ − x₁) z podstawionymi współrzędnymi lub narysuj prostą przez punkty i odczytaj jej równanie. Przeciąganie punktów na wykresie na tej stronie robi to samo: nachylenie aktualizuje się wraz z ruchem punktów."
+        },
+        {
+          "type": "h3",
+          "text": "Na podstawie tabeli (regresja)"
+        },
+        {
+          "type": "p",
+          "text": "Wpisz dane w postaci tabeli, następnie wpisz y₁ ~ mx₁ + b. Desmos dopasowuje prostą metodą najmniejszych kwadratów i podaje najlepiej dopasowane nachylenie m oraz wyraz wolny b. Jest to to samo obliczenie co w <a href=\"/linear-regression-calculator/\">kalkulatorze regresji liniowej</a> na tej stronie."
+        },
+        {
+          "type": "h3",
+          "text": "Proste równoległe i prostopadłe"
+        },
+        {
+          "type": "p",
+          "text": "Prosta równoległa do danej prostej ma to samo nachylenie. Prosta do niej prostopadła ma nachylenie będące odwrotnością ze znakiem minus, więc m₁ × m₂ = −1. W Desmos wpisz nowe równanie przechodzące przez twój punkt; na tej stronie tryb Równoległe i prostopadłe znajduje je za ciebie i oznacza kąt prosty na wykresie."
+        },
+        {
+          "type": "p",
+          "text": "Aby wypróbować te kroki w prawdziwym narzędziu, otwórz <a href=\"https://www.desmos.com/calculator\" target=\"_blank\" rel=\"noopener\">kalkulator graficzny Desmos</a>."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Przykłady kalkulatora nachylenia Desmos",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Każdy przykład poniżej pokazuje pełne obliczenie. Wybierz „Wypróbuj przykład”, aby wczytać go do kalkulatora powyżej."
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"example-list\">\n<article class=\"example-card\">\n<h3>Przykład 1 — Dwa punkty</h3>\n<p class=\"example-given\">\nDane: (1, 2) i (4, 8).\n</p>\n<ol>\n<li>\nNachylenie: m = (8 − 2) / (4 − 1) = 6 / 3 = 2.\n</li>\n<li>\nPrzecięcie: b = 2 − 2 × 1 = 0, więc prosta to y = 2x.\n</li>\n<li>\nW Desmos wpisanie y = 2x rysuje tę samą prostą, a\nwspółczynnik przy x wynosi 2.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nOdpowiedź: nachylenie 2, prosta y = 2x.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-desmos\ndata-mode=\"two-points\"\ndata-x1=\"1\"\ndata-y1=\"2\"\ndata-x2=\"4\"\ndata-y2=\"8\"\n>\nWypróbuj przykład\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Przykład 2 — Na podstawie równania</h3>\n<p class=\"example-given\">\nDane: 2x + 4y = 12.\n</p>\n<ol>\n<li>\nPrzekształć do postaci kierunkowej: 4y = −2x + 12,\nwięc y = −(1/2)x + 3.\n</li>\n<li>\nWspółczynnik przy x wynosi −1/2.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nOdpowiedź: nachylenie −1/2, przecięcie z osią y 3, prosta y = −(1/2)x + 3.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-desmos\ndata-mode=\"equation\"\ndata-equation=\"2x + 4y = 12\"\n>\nWypróbuj przykład\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Przykład 3 — Proste równoległe i prostopadłe</h3>\n<p class=\"example-given\">\nDane: znajdź proste równoległe i prostopadłe do y = 3x + 1\nprzechodzące przez (2, 5).\n</p>\n<ol>\n<li>\nDane nachylenie m = 3.\n</li>\n<li>\nNachylenie równoległe = 3 (to samo nachylenie). Równoległa: y − 5 =\n3(x − 2), więc y = 3x − 1.\n</li>\n<li>\nNachylenie prostopadłe = −1/3 (odwrotność ze znakiem minus).\nProstopadła: y − 5 = −(1/3)(x − 2), więc\ny = −(1/3)x + 17/3.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nOdpowiedź: prosta równoległa y = 3x − 1; prosta prostopadła\ny = −(1/3)x + 17/3.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-desmos\ndata-mode=\"parallel-perp\"\ndata-equation=\"y = 3x + 1\"\ndata-px=\"2\"\ndata-py=\"5\"\ndata-kind=\"parallel\"\n>\nWypróbuj przykład\n</button>\n</article>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Przypadki szczególne i ograniczenia",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Proste pionowe.** Prostej pionowej, x = 4, nie można zapisać jako y = mx + b, więc nie ma współczynnika x do odczytania. Jej nachylenie jest nieokreślone."
+        },
+        {
+          "type": "p",
+          "text": "**Proste poziome.** Prosta pozioma, y = 5, ma nachylenie 0. W Desmos wygląda jak płaska linia, a jej równanie nie zawiera wyrazu x."
+        },
+        {
+          "type": "p",
+          "text": "**Identyczne punkty.** Dwa identyczne punkty nie wyznaczają jednoznacznej prostej, więc nie ma nachylenia do obliczenia — ani w Desmos, ani nigdzie indziej."
+        },
+        {
+          "type": "p",
+          "text": "**Prostopadłe do prostej poziomej lub pionowej.** Reguła odwrotności ze znakiem minus dotyczy tylko skończonych, niezerowych nachyleń. Prostopadła do prostej poziomej jest pionowa, a prostopadła do prostej pionowej jest pozioma."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Powiązane kalkulatory",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Kalkulator nachylenia",
+              "href": "/",
+              "description": "znajdź dokładne nachylenie między dwoma punktami, na podstawie równania albo wzrostu i biegu."
+            },
+            {
+              "name": "Kalkulator nachylenia z tabeli i wykresu",
+              "href": "/table-slope-calculator/",
+              "description": "znajdź nachylenie na podstawie tabeli wartości, sprawdź, czy punkty są współliniowe, i odczytaj nachylenia na przedziałach."
+            },
+            {
+              "name": "Kalkulator nachylenia QGIS",
+              "href": "/qgis-slope-calculator/",
+              "description": "oblicz nachylenie terenu na podstawie danych wysokościowych, tak jak QGIS."
+            },
+            {
+              "name": "Wszystkie kalkulatory nachylenia",
+              "href": "/calculators/",
+              "description": "przeglądaj wszystkie narzędzia na tej stronie."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Często zadawane pytania",
+    "items": [
+      {
+        "question": "Jak znaleźć nachylenie w Desmos?",
+        "answer": "W Desmos wpisz swoje równanie (na przykład y = 2x + 3) na listę wyrażeń. Współczynnik x to nachylenie. Dla dwóch punktów wpisz wzór na nachylenie (y₂ − y₁) / (x₂ − x₁). Możesz też użyć regresji Desmos: wpisz tabelę danych, a następnie wpisz y₁ ~ mx₁ + b, aby automatycznie uzyskać najlepiej dopasowane nachylenie."
+      },
+      {
+        "question": "Czym jest ujemne nachylenie?",
+        "answer": "Ujemne nachylenie oznacza, że prosta opada od lewej do prawej. Gdy x rośnie, y maleje. Na przykład y = −2x + 5 ma nachylenie −2, co oznacza, że y spada o 2 przy wzroście x o 1 jednostkę. Graficznie ujemne nachylenia opadają od góry z lewej do dołu z prawej."
+      },
+      {
+        "question": "Czym jest nieokreślone nachylenie?",
+        "answer": "Prosta pionowa ma nieokreślone nachylenie, ponieważ bieg (x₂ − x₁) wynosi zero, co powoduje dzielenie przez zero. Równanie prostej pionowej to x = stała (na przykład x = 3). Wszystkie punkty prostej mają tę samą wartość x. Natomiast prosta pozioma ma nachylenie dokładnie 0 (y = stała)."
+      },
+      {
+        "question": "Dlaczego nachylenie prostopadłe jest odwrotnością ze znakiem minus?",
+        "answer": "Dwie proste są prostopadłe (przecinają się pod kątem 90°), gdy iloczyn ich nachyleń wynosi −1: m₁ × m₂ = −1. Oznacza to m₂ = −1/m₁ (odwróć ułamek i zmień znak). Na przykład jeśli jedna prosta ma nachylenie 3 (= 3/1), nachylenie prostopadłe wynosi −1/3. Zależność ta wynika z geometrii kątów prostych w układzie współrzędnych."
+      },
+      {
+        "question": "Czy ten kalkulator jest powiązany z Desmos?",
+        "answer": "Nie. Ta strona nie jest powiązana z Desmos i nie uruchamia kalkulatora graficznego Desmos. Uczy tej samej metody — wpisz równanie lub dwa punkty i odczytaj nachylenie — oraz wykonuje obliczenia tutaj, z przeciąganym wykresem, dzięki czemu możesz sprawdzić wynik bez opuszczania strony."
+      },
+      {
+        "question": "Jak narysować prostą na podstawie jej nachylenia i przecięcia z osią y w Desmos?",
+        "answer": "Wpisz równanie w postaci kierunkowej, y = mx + b, na listę wyrażeń. Na przykład y = 2x + 1 rysuje prostą o nachyleniu 2, która przecina oś y w punkcie 1. Możesz też wpisać punkt, na przykład (2, 5), i prostą przez niego lub użyć suwaka dla m i b, aby obserwować, jak prosta porusza się wraz ze zmianą wartości."
+      },
+      {
+        "question": "Jaka jest składnia regresji Desmos dla najlepiej dopasowanego nachylenia?",
+        "answer": "Wpisz dane w postaci tabeli, a następnie wpisz y₁ ~ mx₁ + b na listę wyrażeń. Desmos dopasowuje prostą metodą najmniejszych kwadratów i podaje nachylenie m oraz wyraz wolny b. Jest to to samo obliczenie metodą najmniejszych kwadratów co w kalkulatorze regresji liniowej na tej stronie."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Jak korzystać z kalkulatora nachylenia Desmos",
+    "steps": [
+      {
+        "name": "Na podstawie równania",
+        "text": "W Desmos wpisz równanie na listę wyrażeń — na przykład y = 2x + 3. Prosta pojawi się na wykresie, a nachylenie to współczynnik x: 2. Jeśli równanie ma inną postać, na przykład 2x + 3y = 6, najpierw przekształć je do postaci kierunkowej lub pozwól to zrobić trybowi Równanie na tej stronie."
+      },
+      {
+        "name": "Na podstawie dwóch punktów",
+        "text": "Narysuj dwa punkty, następnie wpisz wzór na nachylenie (y₂ − y₁) / (x₂ − x₁) z podstawionymi współrzędnymi lub narysuj prostą przez punkty i odczytaj jej równanie. Przeciąganie punktów na wykresie na tej stronie robi to samo: nachylenie aktualizuje się wraz z ruchem punktów."
+      },
+      {
+        "name": "Na podstawie tabeli (regresja)",
+        "text": "Wpisz dane w postaci tabeli, następnie wpisz y₁ ~ mx₁ + b. Desmos dopasowuje prostą metodą najmniejszych kwadratów i podaje najlepiej dopasowane nachylenie m oraz wyraz wolny b. Jest to to samo obliczenie co w kalkulatorze regresji liniowej na tej stronie."
+      },
+      {
+        "name": "Proste równoległe i prostopadłe",
+        "text": "Prosta równoległa do danej prostej ma to samo nachylenie. Prosta do niej prostopadła ma nachylenie będące odwrotnością ze znakiem minus, więc m₁ × m₂ = −1. W Desmos wpisz nowe równanie przechodzące przez twój punkt; na tej stronie tryb Równoległe i prostopadłe znajduje je za ciebie i oznacza kąt prosty na wykresie."
+      }
+    ]
+  },
+  "tryIt": "Wypróbuj przykład",
+  "breadcrumbs": [
+    {
+      "label": "Strona główna",
+      "href": "/"
+    },
+    {
+      "label": "Kalkulator nachylenia Desmos"
+    }
+  ],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nTreść matematyczna na tej stronie jest zgodna ze\n<a href=\"/editorial-policy/\">standardami redakcyjnymi CalculatorSlope</a>: wzory są\nzweryfikowane, przykłady są opracowane na podstawie samego kalkulatora, a\nprzypadki szczególne są podane wprost."
+}

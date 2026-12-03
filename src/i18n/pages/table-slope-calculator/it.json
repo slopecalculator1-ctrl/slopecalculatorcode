@@ -1,0 +1,374 @@
+{
+  "slug": "table-slope-calculator",
+  "title": "Calcolatore di pendenza da tabella e grafico – Passaggi e controlli 2027",
+  "description": "Trova la pendenza da una tabella di valori o da un grafico nel 2027. Vedi la pendenza tra righe consecutive, controlla se i punti sono collineari e ottieni i passaggi.",
+  "h1": "Calcolatore di pendenza da tabella e grafico",
+  "lead": "Il **Calcolatore di pendenza da tabella e grafico** trova la pendenza da una tabella di valori xey o da punti su un grafico. Visualizza la pendenza tra ciascuna coppia di righe consecutive, controlla se i punti sono collineari e ottieni soluzioni passo passo.",
+  "calculator": {
+    "ui": {
+      "heading": "Pendenza dal calcolatore da tavolo",
+      "modeTabsLabel": "Modalità calcolatrice",
+      "tableTab": "Inserimento tabella",
+      "graphTab": "Ingresso grafico",
+      "tableHint": "Inserisci le coppie di coordinate nella tabella, quindi scegli quali due righe utilizzare come Punto A e Punto B. La calcolatrice mostra la pendenza tra ciascuna coppia di righe consecutive.",
+      "removeRowHidden": "Rimuovi riga",
+      "addRow": "Aggiungi riga",
+      "graphHint": "Suggerimento: trascina qualsiasi punto sul grafico, fai clic su un punto per selezionarlo o fai clic su uno spazio vuoto per aggiungere un punto. Le coordinate sottostanti sono i due punti selezionati e rimangono sincronizzati con la tabella.",
+      "pointALegend": "Punto A (selezionato)",
+      "pointBLegend": "Punto B (selezionato)",
+      "pointAHeader": "Punto A",
+      "pointBHeader": "Punto B",
+      "xLabel": "X",
+      "yLabel": "Y",
+      "inputFormatHint": "Inserisci un numero, un decimale o una frazione.",
+      "calculate": "Calcola la pendenza",
+      "reset": "Reset",
+      "tryExample": "Prova un esempio",
+      "resultEmpty": "Inserisci almeno due punti nella tabella per trovare una pendenza.",
+      "resultLabel": "Pendenza",
+      "primaryNoteConstant": "Pendenza costante: la pendenza di ogni intervallo è la stessa, quindi i punti giacciono su una linea retta.",
+      "resultsHeading": "Risultato",
+      "copyButton": "Copia risultato",
+      "graphSummary": "Grafico",
+      "zoomIn": "Ingrandisci",
+      "zoomOut": "Rimpicciolisci",
+      "graphReset": "Reimposta il grafico",
+      "detailsSummary": "Risultati dettagliati",
+      "resClassificationLabel": "Classificazione",
+      "resIntervalsLabel": "Pendenze di intervallo",
+      "resSelectedLabel": "Pendenza tra i punti selezionati",
+      "resEquationLabel": "Equazione della linea",
+      "resYInterceptLabel": "Intercetta Y",
+      "stepsHeading": "Soluzione passo dopo passo",
+      "stepsEmpty": "I passaggi del calcolo verranno visualizzati qui dopo aver calcolato la pendenza.",
+      "copySuccess": "Copiato negli appunti.",
+      "copyFailed": "Copia non riuscita: seleziona i risultati manualmente.",
+      "copyTitle": "Pendenza dalla calcolatrice tabellare e grafica — CalculatorSlope",
+      "classificationConstant": "Pendenza costante (collineare)",
+      "classificationNonconstant": "Pendenze non costanti (non collineari)",
+      "classificationVertical": "Intervallo verticale",
+      "classificationIdentical": "Punti identici",
+      "errorEmpty": "Controlla gli input sopra: la pendenza non può ancora essere calcolata.",
+      "graphDescEmpty": "Nessun grafico è ancora mostrato. Immettere valori validi per tracciare i punti.",
+      "statusReset": "Reimpostazione della calcolatrice. Immettere i valori per trovare la pendenza.",
+      "removeButton": "Rimuovere",
+      "graphAriaLabel": "Grafico interattivo delle coordinate della tabella",
+      "graphTitle": "Grafico della tabella",
+      "graphDescription": "Grafico interattivo che mostra ogni punto della tabella. Trascina un punto per modificarlo, fai clic su un punto per selezionarlo oppure fai clic su uno spazio vuoto per aggiungere un punto. Utilizzare i tasti freccia quando viene messo a fuoco un punto.",
+      "graphRunLabel": "Distanza: {run}",
+      "graphRiseLabel": "Dislivello: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphUndefinedSlope": "Pendenza non definita",
+      "graphPointAriaDraggable": "Riga {n} in ({x}, {y}){selected}. Usa i tasti freccia per spostarlo, Invio per selezionarlo.",
+      "graphPointAriaStatic": "Riga {n} in ({x}, {y})",
+      "graphPointSelectedSuffix": ", selezionato come punto {tag}",
+      "graphEmptyText": "Inserisci i punti nella tabella per disegnarli."
+    },
+    "templates": {
+      "stepNumberedTitle": "Passaggio {n}: {title}",
+      "errorRowBoth": "Riga {n}: inserisci sia un valore X che un valore Y.",
+      "errorRowX": "Riga {n} (X): {error}",
+      "errorRowY": "Riga {n} (Y): {error}",
+      "errorEmptyTable": "La tabella è vuota. Inserisci almeno due punti.",
+      "errorTooFewPoints": "Inserisci almeno due punti per trovare una pendenza.",
+      "stepTitleReadPoints": "Leggi i punti della tabella",
+      "stepReadDetail": "La tabella contiene i punti {points}.",
+      "intervalIdentical": "Righe {a} → {b}: {from} e {to} sono lo stesso punto, quindi non c'è pendenza.",
+      "intervalVertical": "Righe {a} → {b}: m = ({y2} − {y1}) / ({x2} − {x1}) = {rise} / 0 — non definito.",
+      "intervalSlope": "Righe {a} → {b}: m = ({y2} − {y1}) / ({x2} − {x1}) = {rise} / {run} = {slope}.",
+      "stepTitleIntervals": "Trova la pendenza tra ogni coppia di file consecutive",
+      "intervalsFormula": "mᵢ = (yᵢ₊₁ − yᵢ) / (xᵢ₊₁ − xᵢ)",
+      "stepTitleCompare": "Confronta le pendenze degli intervalli",
+      "stepCompareConstantDetail": "La pendenza di ogni intervallo è {slope}, quindi i punti giacciono su un'unica linea retta.",
+      "stepCompareConstantResult": "Pendenza costante: m = {slope}.",
+      "stepTitleEquation": "Trova l'equazione della retta",
+      "equationFormula": "y = mx + b",
+      "equationSubstitution": "b = y₁ − m·x₁ = {y} − {slope} × {x} = {b}.",
+      "equationDetail": "L'intercetta y proviene da qualsiasi punto della linea.",
+      "equationResultFallback": "y = {slope}x + {b}",
+      "stepCompareNonconstantDetail": "Le pendenze dell'intervallo sono {values}, quindi i punti non giacciono su un'unica linea retta.",
+      "stepCompareNoSlopeResult": "Nessuna pendenza costante.",
+      "stepCompareVerticalDetail": "Almeno un intervallo è verticale: due righe condividono lo stesso valore x con valori y diversi, quindi l'intervallo non ha pendenza.",
+      "stepCompareIdenticalDetail": "Due file consecutive contengono lo stesso punto, quindi quella coppia non ha pendenza e non determina una direzione.",
+      "stepTitleSelected": "Pendenza tra i punti selezionati",
+      "stepSelectedIdenticalDetail": "I punti selezionati {a} e {b} sono identici, quindi non determinano una linea univoca.",
+      "stepSelectedIdenticalResult": "Nessuna linea unica.",
+      "selectedFormula": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "stepSelectedUndefinedSub": "m = ({y2} − {y1}) / ({x2} − {x1}) = {rise} / 0.",
+      "stepSelectedUndefinedDetail": "La distanza è zero, quindi la divisione per zero non è definita e la pendenza non è definita.",
+      "stepSelectedUndefinedResult": "Pendenza tra i punti selezionati: non definita.",
+      "stepSelectedSub": "m = ({y2} − {y1}) / ({x2} − {x1}) = {rise} / {run} = {slope}.",
+      "stepSelectedDetail": "I punti selezionati sono {a} e {b}.",
+      "stepSelectedResult": "Pendenza tra i punti selezionati: m = {slope}.",
+      "primaryDecimalExact": "Approssimazione decimale: {value}",
+      "primaryDecimalApprox": "Approssimazione decimale: ≈ {value}",
+      "primaryNoteNonconstant": "Pendenze non costanti: le pendenze degli intervalli differiscono, quindi i punti non giacciono su una linea retta.",
+      "primaryNoteVertical": "Pendenza non definita: almeno un intervallo è verticale. La pendenza non è definita perché la variazione orizzontale è zero.",
+      "primaryNoteIdentical": "Due righe contengono punti identici, quindi non determinano una linea univoca.",
+      "primaryNoSingleSlope": "Nessuna pendenza unica",
+      "primaryUndefined": "Indefinito",
+      "primaryNoUniqueLine": "Nessuna linea unica",
+      "intervalNoSlope": "Righe {a} → {b}: nessuna pendenza",
+      "intervalUndefined": "Righe {a} → {b}: non definite",
+      "intervalSlopeDetail": "Righe {a} → {b}: {slope}",
+      "resSelectedWithClassification": "{slope} ({classification})",
+      "radioAriaA": "Utilizza la riga {n} come punto A",
+      "radioAriaB": "Utilizza la riga {n} come punto B",
+      "inputAriaX": "Riga {n} Valore X",
+      "inputAriaY": "Riga {n} Valore Y",
+      "removeAria": "Rimuovi la riga {n}",
+      "intervalSlopeWithLabel": "Righe {a} → {b}: pendenza {slope}",
+      "intervalLabelPrefix": "Pendenze intermedie — ",
+      "statusConstant": "La pendenza costante è {slope}. I punti sono collineari.",
+      "statusNonconstant": "Le pendenze degli intervalli differiscono. Non esiste un'unica pendenza costante.",
+      "statusVertical": "La pendenza non è definita. Almeno un intervallo è verticale.",
+      "statusIdentical": "Nessuna linea univoca: due righe contengono punti identici.",
+      "copyPoints": "Punti: {points}",
+      "copyClassification": "Classificazione: {classification}",
+      "copyIntervalSlope": "Righe di intervallo {a} → {b}: {slope}",
+      "copyIntervalIdentical": "Righe intervallate {a} → {b}: nessuna pendenza (punti identici)",
+      "copyIntervalUndefined": "Righe di intervallo {a} → {b}: non definito (verticale)",
+      "copyConstantSlope": "Pendenza costante: {slope}",
+      "copyConstantSlopeNone": "Pendenza costante: nessuna",
+      "copySelectedSlope": "Pendenza tra i punti selezionati: {slope}",
+      "copySelectedClassification": "Pendenza tra i punti selezionati: {classification}",
+      "copyEquation": "Equazione: {equation}",
+      "copyEquationEmpty": "Equazione: —",
+      "graphDescConstant": "Il grafico della tabella punta {points}. I punti sono collineari con una pendenza costante di {slope}.",
+      "graphDescNonconstant": "Il grafico della tabella punta {points}. I punti non sono collineari, quindi non vi è alcuna linea retta che li adatti.",
+      "graphDescVertical": "Il grafico della tabella punta {points}. Almeno un intervallo è verticale, quindi la sua pendenza non è definita.",
+      "graphDescIdentical": "Il grafico della tabella punta {points}. Due righe contengono punti identici, quindi non viene determinata alcuna linea univoca."
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Pendenza dal diagramma del calcolatore tabella e grafico: pendenza 2 — punti collineari da una tabella",
+          "caption": "Pendenza dal calcolatore tabella e grafico: pendenza 2: punti collineari da una tabella",
+          "height": 300,
+          "src": "/images/table-slope-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "Una tabella di valori elenca coppie di coordinate xey, solitamente ordinate per x. La pendenza di una tabella si trova confrontando righe consecutive: per ogni coppia di righe, la pendenza tra di loro è la variazione di y divisa per la variazione di x. Quando la pendenza di ogni intervallo è la stessa, i punti giacciono su un'unica linea retta e quel valore condiviso è la pendenza della linea.",
+          "type": "p"
+        },
+        {
+          "text": "Quando le pendenze dell'intervallo differiscono, i punti non formano una linea retta. In questo caso non esiste un’unica pendenza per l’intera tabella, ma la pendenza tra due punti qualsiasi scelti è comunque un numero significativo: è il tasso medio di variazione tra questi due punti.",
+          "type": "p"
+        }
+      ],
+      "h2": "Cos'è la pendenza di una tabella?",
+      "id": "what-is-slope-from-a-table"
+    },
+    {
+      "blocks": [
+        {
+          "text": "La pendenza tra le file consecutive i e i + 1 è:",
+          "type": "p"
+        },
+        {
+          "tex": "m_i = \\frac{y_{i+1} - y_i}{x_{i+1} - x_i}",
+          "type": "formula"
+        },
+        {
+          "text": "La pendenza tra due punti selezionati è la solita formula della pendenza:",
+          "type": "p"
+        },
+        {
+          "tex": "m = \\frac{y_2 - y_1}{x_2 - x_1}",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Simbolo",
+            "Senso"
+          ],
+          "rows": [
+            [
+              "<em>m&#8322;</em>",
+              "Pendenza dell'intervallo tra le righe i e i + 1"
+            ],
+            [
+              "<em>x&#8322;, y&#8322;</em>",
+              "Coordinate nella riga i della tabella"
+            ],
+            [
+              "<em>x<sub>i+1</sub>, y<sub>i+1</sub></em>",
+              "Coordinate nella riga successiva"
+            ],
+            [
+              "<em>y<sub>i+1</sub> &minus; y<sub>i</sub></em>",
+              "Variazione verticale (dislivello) nell’intervallo"
+            ],
+            [
+              "<em>x<sub>i+1</sub> &minus; x<sub>i</sub></em>",
+              "Variazione orizzontale (distanza) nell’intervallo"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "Una tabella è collineare quando ogni pendenza dell'intervallo è definita e uguale. Allora la pendenza comune m e qualsiasi riga danno l'equazione della linea y = mx + b, con b = y &minus; m&middot;x. Una tabella con un intervallo verticale (stesso x, diverso y) ha una pendenza indefinita per quell'intervallo e le righe identiche non hanno alcuna pendenza.",
+          "type": "p"
+        }
+      ],
+      "h2": "Pendenza da una formula di tabella",
+      "id": "slope-from-a-table-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Inserisci i tuoi punti nella tabella sopra, una coppia per riga, in ordine. La calcolatrice calcola la pendenza tra ciascuna coppia di righe consecutive e le confronta:",
+          "type": "p"
+        },
+        {
+          "items": [
+            "**Inserisci le righe.** Digita un valore x e un valore y in ogni riga. Utilizza Aggiungi riga per più punti o Rimuovi per eliminare una riga. Sono accettate frazioni e decimali.",
+            "**Leggi le pendenze degli intervalli.** Ogni coppia consecutiva fornisce una pendenza dell'intervallo, mostrata sotto la tabella e nella soluzione passo passo.",
+            "**Confrontali.** Se tutte le pendenze degli intervalli sono uguali, la tabella è collineare e quel valore è la pendenza della linea. Se differiscono, non esiste un'unica pendenza costante.",
+            "**Seleziona due punti.** Utilizza i pulsanti di opzione Punto A e Punto B per scegliere due righe qualsiasi. La calcolatrice mostra la pendenza, l'dislivello e la distanza esattamente tra questi due punti e il grafico li evidenzia."
+          ],
+          "type": "steps"
+        }
+      ],
+      "h2": "Come utilizzare il Calcolatore di pendenza da tabella e grafico",
+      "id": "how-to-find-slope-from-a-table"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Passa alla modalità Grafico per lavorare direttamente con i punti tracciati. Trascina qualsiasi punto per spostarlo: la tabella si aggiorna in modo che corrisponda. Fare clic su un punto per selezionarlo come Punto A e fare clic su un altro punto per selezionarlo come Punto B; il grafico disegna il segmento tra di loro con un triangolo dislivello e distanza e la calcolatrice mostra la pendenza. Fare clic su uno spazio vuoto sul grafico per aggiungere un nuovo punto alla tabella.",
+          "type": "p"
+        },
+        {
+          "text": "Viene tracciato ogni punto della tabella. I punti vengono uniti in ordine di riga in modo da poter vedere la forma dei dati, ma il grafico disegna una linea retta completa attraverso i punti selezionati solo quando la tabella è collineare. I punti non collineari non vengono mai visualizzati come una linea esatta.",
+          "type": "p"
+        }
+      ],
+      "h2": "Come trovare la pendenza da un grafico",
+      "id": "how-to-find-slope-from-a-graph"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Ciascun esempio riportato di seguito mostra il calcolo completo. Seleziona &ldquo;Tprova questo esempio&rdquo; per caricarlo nella calcolatrice sopra.",
+          "type": "p"
+        },
+        {
+          "html": "<div class=\"example-list\"><article class=\"example-card\"><h3>Esempio 1 — Tabella collineare</h3><p class=\"example-given\">Data: la tabella (1, 3), (3, 7), (5, 11).</p><ol><li>Pendenze intervallo: m&#8321; = (7 &minus; 3) / (3 &minus; 1) = 4 / 2 = 2; m&#8322; = (11 &minus; 7) / (5 &minus; 3) = 4 / 2 = 2.</li><li>Entrambe le pendenze degli intervalli sono 2, quindi i punti sono collineari.</li><li>L'intercetta y è b = 3 &minus; 2 &times; 1 = 1, quindi la linea è y = 2x + 1.</li></ol><p><span class=\"example-answer\">Risposta: m = 2. L'equazione della retta è y = 2x + 1.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-table-example=\"collinear\">Prova questo esempio</button></article><article class=\"example-card\"><h3>Esempio 2 — Tabella non collineare</h3><p class=\"example-given\">Data: la tabella (1, 3), (3, 7), (5, 12).</p><ol><li>Pendenze intervallo: m&#8321; = (7 &minus; 3) / (3 &minus; 1) = 4 / 2 = 2; m&#8322; = (12 &minus; 7) / (5 &minus; 3) = 5 / 2.</li><li>Le pendenze dell'intervallo 2 e 5/2 non sono uguali, quindi i punti non giacciono su un'unica linea retta.</li><li>La pendenza tra il primo e l'ultimo punto è (12 &minus; 3) / (5 &minus; 1) = 9 / 4, ma è solo la pendenza del segmento che li unisce.</li></ol><p><span class=\"example-answer\">Risposta: nessuna pendenza costante. Le pendenze dell'intervallo sono 2 e 5/2.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-table-example=\"noncollinear\">Prova questo esempio</button></article><article class=\"example-card\"><h3>Esempio 3 — Tabella costante, pendenza zero</h3><p class=\"example-given\">Data: la tabella (0, 5), (2, 5), (4, 5).</p><ol><li>Pendenze intervallo: m&#8321; = (5 &minus; 5) / (2 &minus; 0) = 0 / 2 = 0; m&#8322; = (5 &minus; 5) / (4 &minus; 2) = 0 / 2 = 0.</li><li>Entrambe le pendenze degli intervalli sono 0, quindi i punti sono collineari su una linea orizzontale.</li></ol><p><span class=\"example-answer\">Risposta: m = 0. La linea è y = 5.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-table-example=\"constant-zero\">Prova questo esempio</button></article></div>",
+          "type": "html"
+        }
+      ],
+      "h2": "Pendenza da esempi di calcolatrice tabellare e grafica",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Tabelle non collineari.** Quando le pendenze degli intervalli differiscono, la tabella non descrive una linea retta e non esiste un'unica pendenza. La calcolatrice lo riporta chiaramente e fornisce comunque la pendenza tra due punti selezionati.",
+          "type": "p"
+        },
+        {
+          "text": "**Intervalli verticali.** Due righe con lo stesso valore x e valori y diversi formano un intervallo verticale la cui pendenza non è definita. Una tabella che ne contiene uno non ha un'unica pendenza costante.",
+          "type": "p"
+        },
+        {
+          "text": "**Righe identiche.** Due righe con la stessa x e la stessa y rappresentano un punto, non una direzione. Non hanno pendenza e non determinano da soli una linea.",
+          "type": "p"
+        },
+        {
+          "text": "**Nessuna linea di regressione.** Questa calcolatrice riporta le pendenze esatte tra i punti immessi. Non adatta una linea di adattamento (regressione) attraverso punti sparsi, perché una linea di regressione è un'approssimazione, non l'esatta pendenza dei dati.",
+          "type": "p"
+        },
+        {
+          "text": "**L'ordine delle righe è importante.** Le pendenze degli intervalli vengono calcolate tra righe consecutive nell'ordine mostrato. Riordinando le righe si modificano le coppie da confrontare, quindi mantieni la tabella nell'ordine in cui sono stati forniti i valori.",
+          "type": "p"
+        }
+      ],
+      "h2": "Casi particolari e limitazioni",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "trova la pendenza da due punti, un'equazione, oppure dislivello e distanza, con un grafico interattivo e soluzioni passo passo.",
+              "href": "/",
+              "name": "Calcolatore di pendenza"
+            },
+            {
+              "description": "trovare ogni forma di retta partendo da due punti.",
+              "href": "/line-equation-calculator/",
+              "name": "Calcolatore dell’equazione di una retta"
+            },
+            {
+              "description": "trovare il tasso medio di variazione di una funzione su un intervallo o tra due punti.",
+              "href": "/average-rate-change-calculator/",
+              "name": "Calcolatore del tasso medio di variazione"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Calcolatori correlati",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Domande frequenti",
+    "items": [
+      {
+        "answer": "Calcola la pendenza tra ciascuna coppia di righe consecutive: m = (y₂ − y₁) / (x₂ − x₁) per le righe 1 e 2, quindi le righe 2 e 3 e così via. Se la pendenza di ogni intervallo è la stessa, quel valore è la pendenza della linea che attraversa la tabella. Se le pendenze dell'intervallo differiscono, i punti non giacciono su un'unica linea retta.",
+        "question": "Come trovi la pendenza da una tabella?"
+      },
+      {
+        "answer": "Significa che i punti non sono collineari – non giacciono su una linea retta – quindi non esiste un'unica pendenza costante per l'intera tabella. Puoi comunque trovare la pendenza tra due punti selezionati, ma tale pendenza descrive solo il segmento tra quei due punti.",
+        "question": "Cosa significa se le pendenze degli intervalli sono diverse?"
+      },
+      {
+        "answer": "Sì, quando la tabella è collineare. Una volta che conosci la pendenza costante m, trova l'intercetta su y di qualsiasi riga con b = y − m·x, quindi scrivi y = mx + b. Ad esempio, la tabella (1, 3), (3, 7), (5, 11) ha pendenza 2 e b = 3 − 2 × 1 = 1, quindi l'equazione è y = 2x + 1.",
+        "question": "Posso trovare l'equazione della retta da una tabella?"
+      },
+      {
+        "answer": "Quell'intervallo è verticale: la distanza è zero, quindi la sua pendenza non è definita. Una tabella contenente un intervallo verticale non ha un'unica pendenza costante, poiché la divisione per zero non è definita.",
+        "question": "Cosa succede quando due righe hanno lo stesso valore x?"
+      },
+      {
+        "answer": "Due file identiche rappresentano lo stesso punto, quindi non hanno pendenza e non determinano una direzione. La calcolatrice riporta che non esiste una linea univoca per quella coppia invece di mostrare una pendenza.",
+        "question": "Cosa succede quando due righe sono identiche?"
+      },
+      {
+        "answer": "Scegli due punti sulla linea e usa dislivello su distanza: pendenza = (modifica in y) / (modifica in x). Nella modalità Grafico sopra, trascina i punti sul grafico o fai clic su un punto per selezionarlo e la calcolatrice mostrerà l'dislivello, la distanza e la pendenza tra i due punti selezionati.",
+        "question": "Come trovo la pendenza da un grafico?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Come utilizzare il Calcolatore di pendenza da tabella e grafico",
+    "steps": [
+      {
+        "name": "Come trovare la pendenza da una tabella",
+        "text": "Inserisci i tuoi punti nella tabella sopra, una coppia per riga, in ordine. La calcolatrice calcola la pendenza tra ciascuna coppia di righe consecutive e le confronta:"
+      },
+      {
+        "name": "Come trovare la pendenza da un grafico",
+        "text": "Passa alla modalità Grafico per lavorare direttamente con i punti tracciati. Trascina qualsiasi punto per spostarlo: la tabella si aggiorna in modo che corrisponda. Fare clic su un punto per selezionarlo come Punto A e fare clic su un altro punto per selezionarlo come Punto B; il grafico disegna il segmento tra di loro con un triangolo dislivello e distanza e la calcolatrice mostra la pendenza. Fare clic su uno spazio vuoto sul grafico per aggiungere un nuovo punto alla tabella."
+      }
+    ]
+  },
+  "tryIt": "Prova questo esempio",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Home"
+    },
+    {
+      "label": "Calcolatore di pendenza da tabella e grafico"
+    }
+  ],
+  "authorNote": "<strong>Autore: James Smith</strong><br />\nI contenuti matematici di questa pagina seguono gli standard editoriali di CalculatorSlope: le formule sono verificate, gli esempi sono ricavati dalla calcolatrice stessa e i casi particolari sono indicati chiaramente."
+}

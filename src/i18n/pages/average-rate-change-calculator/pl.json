@@ -1,0 +1,321 @@
+{
+  "slug": "average-rate-change-calculator",
+  "title": "Kalkulator średniej szybkości zmian – kroki i wykres 2027",
+  "description": "Oblicz średnią szybkość zmian funkcji na przedziale lub między dwoma punktami w 2027 roku. Zobacz f(a), f(b), Δx, Δy, sieczną oraz kroki.",
+  "h1": "Kalkulator średniej szybkości zmian",
+  "lead": "**Kalkulator średniej szybkości zmian** znajduje średnią szybkość zmian funkcji na przedziale lub między dwoma punktami. Zobacz wartości funkcji na obu końcach, zmiany x i f(x), sieczną oraz pełne rozwiązanie krok po kroku.",
+  "calculator": {
+    "ui": {
+      "heading": "Kalkulator średniej szybkości zmian",
+      "modeTabsLabel": "Tryb kalkulatora",
+      "functionTab": "Funkcja + przedział",
+      "twoPointsTab": "Dwa punkty",
+      "functionLabel": "Funkcja f(x)",
+      "functionHint": "Wpisz funkcję zmiennej x, na przykład x^2, 2x + 3, sin(x) lub sqrt(x). Obsługiwane: + − × ÷ ^, nawiasy, sin, cos, tan, sqrt, abs, log, ln, exp, pi, e.",
+      "aLabel": "a (początek przedziału)",
+      "bLabel": "b (koniec przedziału)",
+      "labelA": "a",
+      "labelFa": "f(a)",
+      "labelB": "b",
+      "labelFb": "f(b)",
+      "inputFormatHint": "Wpisz liczbę, ułamek dziesiętny lub zwykły. Końce muszą się różnić, a funkcja musi być określona na obu końcach.",
+      "twoPointsHint": "Wpisz wartości x dwóch końcówek oraz wartości funkcji w tych punktach. Średnia szybkość to zmiana wartości funkcji podzielona przez zmianę x.",
+      "firstPointLegend": "Pierwszy punkt (a, f(a))",
+      "secondPointLegend": "Drugi punkt (b, f(b))",
+      "calculate": "Oblicz szybkość zmian",
+      "reset": "Resetuj",
+      "tryExample": "Wypróbuj przykład",
+      "resultsHeading": "Wynik",
+      "resultEmpty": "Wpisz funkcję i przedział, aby obliczyć średnią szybkość zmian.",
+      "resultLabel": "Średnia szybkość zmian",
+      "primaryNote": "Średnia szybkość zmian na przedziale — nachylenie siecznej, a nie szybkość chwilowa.",
+      "copyButton": "Kopiuj wynik",
+      "graphSummary": "Wykres",
+      "zoomIn": "Przybliż",
+      "zoomOut": "Oddal",
+      "graphReset": "Resetuj wykres",
+      "detailsSummary": "Szczegółowe wyniki",
+      "resFunctionLabel": "Funkcja",
+      "resFaLabel": "f(a)",
+      "resFbLabel": "f(b)",
+      "resDeltaXLabel": "Zmiana x (Δx)",
+      "resDeltaYLabel": "Zmiana f(x) (Δy)",
+      "resRateLabel": "Średnia szybkość zmian",
+      "resRateDecimalLabel": "Średnia szybkość (dziesiętna)",
+      "stepsHeading": "Rozwiązanie krok po kroku",
+      "stepsEmpty": "Kroki obliczeń pojawią się tutaj po obliczeniu średniej szybkości zmian.",
+      "copySuccess": "Skopiowano do schowka.",
+      "copyFailed": "Kopiowanie nie powiodło się — zaznacz wyniki ręcznie.",
+      "copyTitle": "Kalkulator średniej szybkości zmian — CalculatorSlope",
+      "errorEmpty": "Sprawdź dane powyżej — średniej szybkości nie można jeszcze obliczyć.",
+      "graphDescEmpty": "Nie pokazano jeszcze wykresu. Wpisz prawidłowe wartości, aby narysować funkcję.",
+      "statusReset": "Kalkulator zresetowany. Wpisz wartości, aby obliczyć średnią szybkość zmian.",
+      "graphAriaLabel": "Interaktywny wykres funkcji",
+      "graphTitle": "Wykres funkcji",
+      "graphDescription": "Interaktywny wykres przedstawiający funkcję oraz sieczną przechodzącą przez dwa końce przedziału. Przeciągnij koniec wzdłuż krzywej, aby zmienić przedział, lub użyj klawiszy strzałek, gdy punkt jest zaznaczony.",
+      "graphRateLabel": "Średnia szybkość = {rate}",
+      "graphEndpointAriaDraggable": "Koniec {tag} w ({x}, {y}). Użyj klawiszy strzałek, aby przesunąć go wzdłuż krzywej.",
+      "graphEndpointAriaStatic": "Koniec {tag} w ({x}, {y})",
+      "graphEmptyText": "Wpisz funkcję i przedział, aby narysować wykres."
+    },
+    "templates": {
+      "errorEndpointsEqual": "Końce przedziału muszą się różnić.",
+      "errorFunctionUndefined": "Funkcja jest nieokreślona na jednym lub obu końcach przedziału.",
+      "errorEndpointA": "Koniec a: {error}",
+      "errorEndpointB": "Koniec b: {error}",
+      "stepNumberedTitle": "Krok {n}: {title}",
+      "stepTitleIdentifyPoints": "Określ dwa punkty",
+      "stepIdentifyPointsDetail": "Przedział biegnie od a = {a} do b = {b}, przy czym f(a) = {fa} i f(b) = {fb}. Dwa punkty to ({a}, {fa}) i ({b}, {fb}).",
+      "stepTitleRateFormula": "Zapisz wzór na średnią szybkość zmian",
+      "rateFormula": "Średnia szybkość zmian = [f(b) − f(a)] / (b − a)",
+      "stepRateFormulaDetail": "Średnia szybkość zmian to zmiana wartości funkcji podzielona przez zmianę x.",
+      "stepTitleSubstitute": "Podstaw wartości",
+      "stepSubstituteSub": "[f(b) − f(a)] / (b − a) = ({fb} − {fa}) / ({b} − {a}).",
+      "stepSubstituteDetail": "Zastąp f(a) i f(b) wartościami funkcji na końcach.",
+      "stepTitleChanges": "Oblicz zmiany",
+      "stepChangesSub": "Δy = f(b) − f(a) = {deltaY}; Δx = b − a = {deltaX}.",
+      "stepChangesDetail": "Δy to zmiana wartości funkcji; Δx to długość przedziału.",
+      "stepTitleDivide": "Podziel i podaj wynik",
+      "stepDivideSub": "Średnia szybkość = Δy / Δx = {deltaY} / {deltaX} = {rate}.",
+      "stepDivideDetail": "Jest to średnia szybkość zmian na przedziale — nachylenie siecznej — a nie chwilowa szybkość zmian w jednym punkcie.",
+      "stepDivideResult": "Średnia szybkość zmian = {rate}.",
+      "stepTitleIdentifyFunction": "Określ funkcję i przedział",
+      "stepIdentifyFunctionDetail": "Funkcja to f(x) = {fn}, a przedział to [{a}, {b}].",
+      "stepTitleEvaluate": "Oblicz wartości funkcji na końcach",
+      "stepEvaluateSub": "f({a}) = {fa}; f({b}) = {fb}.",
+      "stepEvaluateDetail": "Oba końce muszą należeć do dziedziny funkcji; w przeciwnym razie średniej szybkości nie można obliczyć.",
+      "stepSubstituteFunctionDetail": "Zastąp f(a) i f(b) wartościami znalezionymi w kroku 2.",
+      "primaryDecimal": "Przybliżenie dziesiętne: {value}",
+      "graphDescFunction": "Wykres f(x) = {fn} z sieczną przechodzącą przez ({ax}, {ay}) i ({bx}, {by}). Średnia szybkość zmian wynosi {rate}.",
+      "graphDescTwoPoints": "Wykres punktów ({ax}, {ay}) i ({bx}, {by}) z sieczną między nimi. Średnia szybkość zmian wynosi {rate}.",
+      "resFunction": "f(x) = {fn}",
+      "resFa": "f({a}) = {fa}",
+      "resFb": "f({b}) = {fb}",
+      "statusRate": "Średnia szybkość zmian wynosi {rate}.",
+      "copyFunction": "Funkcja: f(x) = {fn}",
+      "copyModeTwoPoints": "Tryb: dwa punkty",
+      "copyInterval": "Przedział: [{a}, {b}]",
+      "copyValues": "f(a) = {fa}, f(b) = {fb}",
+      "copyDeltas": "Δx = {dx}, Δy = {dy}",
+      "copyRate": "Średnia szybkość zmian: {rate}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Schemat kalkulatora średniej szybkości zmian: średnia szybkość zmian 4 na [1, 3] dla f(x) = x²",
+          "caption": "Kalkulator średniej szybkości zmian — średnia szybkość zmian 4 na [1, 3] dla f(x) = x²",
+          "height": 300,
+          "src": "/images/average-rate-change-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "Średnia szybkość zmian funkcji na przedziale mówi, jak szybko wartość funkcji zmienia się średnio, gdy x przesuwa się od jednego końca przedziału do drugiego. Jest to zmiana wartości funkcji podzielona przez zmianę x — ta sama idea co nachylenie, zastosowana do funkcji na przedziale zamiast do prostej między dwoma punktami.",
+          "type": "p"
+        },
+        {
+          "text": "Na wykresie średnia szybkość zmian to nachylenie siecznej: prostej łączącej dwa punkty (a, f(a)) i (b, f(b)) na krzywej. Dodatnia średnia szybkość oznacza, że funkcja ogólnie rosła na przedziale; ujemna — że malała; zero oznacza, że zakończyła się na tej samej wartości, od której zaczęła.",
+          "type": "p"
+        }
+      ],
+      "h2": "Czym jest średnia szybkość zmian?",
+      "id": "what-is-average-rate-of-change"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "\\text{Średnia szybkość zmian} = \\frac{f(b) - f(a)}{b - a}",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Symbol",
+            "Znaczenie"
+          ],
+          "rows": [
+            [
+              "<em>f(x)</em>",
+              "Funkcja, której szybkość zmian jest mierzona"
+            ],
+            [
+              "<em>a</em>",
+              "Początek przedziału (pierwsza wartość x)"
+            ],
+            [
+              "<em>b</em>",
+              "Koniec przedziału (druga wartość x)"
+            ],
+            [
+              "<em>f(a), f(b)</em>",
+              "Wartości funkcji na końcach"
+            ],
+            [
+              "<em>&Delta;y = f(b) &minus; f(a)</em>",
+              "Zmiana wartości funkcji"
+            ],
+            [
+              "<em>&Delta;x = b &minus; a</em>",
+              "Długość przedziału (nie może wynosić zero)"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "Końce muszą się różnić (a &ne; b), a funkcja musi być określona i skończona na obu końcach. Wynik jest średnią z całego przedziału: nic nie mówi o tym, jak funkcja zachowywała się w środku.",
+          "type": "p"
+        }
+      ],
+      "h2": "Wzór na średnią szybkość zmian",
+      "id": "average-rate-of-change-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Na podstawie funkcji i przedziału",
+          "type": "h3"
+        },
+        {
+          "text": "Wybierz tryb Funkcja + przedział, wpisz funkcję — na przykład x^2 lub 2x + 3 — następnie wpisz końce a i b i naciśnij Oblicz szybkość zmian. Kalkulator oblicza f(a) i f(b), podstawia je do wzoru i pokazuje zmiany &Delta;x i &Delta;y wraz z sieczną na wykresie. Przeciągnij dowolny koniec wzdłuż krzywej, aby zmienić przedział, lub edytuj końce bezpośrednio.",
+          "type": "p"
+        },
+        {
+          "text": "Na podstawie dwóch punktów",
+          "type": "h3"
+        },
+        {
+          "text": "Wybierz tryb Dwa punkty i wpisz a oraz f(a) dla pierwszego punktu, a następnie b oraz f(b) dla drugiego. Średnia szybkość wynosi (f(b) &minus; f(a)) / (b &minus; a) — nachylenie między dwoma punktami. Użyj tego trybu, gdy znasz już wartości funkcji i nie musisz wpisywać samej funkcji.",
+          "type": "p"
+        }
+      ],
+      "h2": "Jak korzystać z kalkulatora średniej szybkości zmian",
+      "id": "how-to-calculate-average-rate-of-change"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Każdy przykład poniżej pokazuje pełne obliczenie. Wybierz „Wypróbuj przykład”, aby wczytać go do kalkulatora powyżej.",
+          "type": "p"
+        },
+        {
+          "html": "<div class=\"example-list\"><article class=\"example-card\"><h3>Przykład 1 — Funkcja kwadratowa</h3><p class=\"example-given\">Dane: f(x) = x&sup2;, w przedziale [1, 3].</p><ol><li>Oblicz na końcach: f(1) = 1&sup2; = 1; f(3) = 3&sup2; = 9.</li><li>Podstaw do wzoru: [f(3) &minus; f(1)] / (3 &minus; 1) = (9 &minus; 1) / (3 &minus; 1).</li><li>Oblicz zmiany: &Delta;y = 8, &Delta;x = 2.</li><li>Podziel: 8 / 2 = 4.</li></ol><p><span class=\"example-answer\">Odpowiedź: średnia szybkość zmian wynosi 4.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-rate-example=\"quadratic\">Wypróbuj przykład</button></article><article class=\"example-card\"><h3>Przykład 2 — Funkcja liniowa, stała szybkość</h3><p class=\"example-given\">Dane: f(x) = 2x + 3, w przedziale [0, 4].</p><ol><li>Oblicz na końcach: f(0) = 3; f(4) = 2 &times; 4 + 3 = 11.</li><li>Podstaw do wzoru: [f(4) &minus; f(0)] / (4 &minus; 0) = (11 &minus; 3) / (4 &minus; 0).</li><li>Oblicz zmiany: &Delta;y = 8, &Delta;x = 4.</li><li>Podziel: 8 / 4 = 2.</li></ol><p><span class=\"example-answer\">Odpowiedź: średnia szybkość zmian wynosi 2. Funkcja liniowa ma tę samą średnią szybkość w każdym przedziale.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-rate-example=\"linear\">Wypróbuj przykład</button></article><article class=\"example-card\"><h3>Przykład 3 — Dwa punkty</h3><p class=\"example-given\">Dane: punkty (0, 3) i (4, 11).</p><ol><li>Zmiana wartości funkcji wynosi &Delta;y = 11 &minus; 3 = 8.</li><li>Zmiana x wynosi &Delta;x = 4 &minus; 0 = 4.</li><li>Podziel: średnia szybkość = &Delta;y / &Delta;x = 8 / 4 = 2.</li></ol><p><span class=\"example-answer\">Odpowiedź: średnia szybkość zmian wynosi 2.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-rate-example=\"two-points\">Wypróbuj przykład</button></article></div>",
+          "type": "html"
+        }
+      ],
+      "h2": "Przykłady kalkulatora średniej szybkości zmian",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Średnia szybkość zmian jest mierzona na przedziale, a jej wykresem jest sieczna przechodząca przez dwa końce. Chwilowa szybkość zmian — pochodna — jest mierzona w jednym punkcie, a jej wykresem jest styczna w tym punkcie. Obie są zgodne tylko wtedy, gdy funkcja jest liniowa lub w granicy, gdy przedział kurczy się do punktu. Kalkulator znajduje tylko średnią szybkość; nie oblicza pochodnych.",
+          "type": "p"
+        }
+      ],
+      "h2": "Średnia szybkość a szybkość chwilowa",
+      "id": "average-vs-instantaneous"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Równe końce.** Gdy a = b, przedział ma zerową długość, a wzór dzieli przez zero. Końce muszą się różnić.",
+          "type": "p"
+        },
+        {
+          "text": "**Nieokreślona na końcu.** Jeśli f jest nieokreślona lub nieskończona w a lub b — na przykład 1/x przy x = 0 lub sqrt(x) przy ujemnym x — średniej szybkości nie można obliczyć na tym przedziale. Wybierz końce należące do dziedziny funkcji.",
+          "type": "p"
+        },
+        {
+          "text": "**Nieciągłości wewnątrz przedziału.** Średnia szybkość jest nadal określona, gdy funkcja jest określona na obu końcach, nawet jeśli skacze w środku — ale pojedyncza liczba mówi wtedy bardzo mało o zachowaniu wewnątrz przedziału. Wykres przerywa krzywą w przerwach, zamiast łączyć je w poprzek.",
+          "type": "p"
+        },
+        {
+          "text": "**Zaokrąglenie.** Wartości funkcji są obliczane w arytmetyce zmiennoprzecinkowej. Wyniki, których nie można zapisać dokładnie w kilku miejscach po przecinku, są oznaczone znakiem &asymp;, więc zaokrąglona wartość nigdy nie jest przedstawiana jako dokładna.",
+          "type": "p"
+        }
+      ],
+      "h2": "Przypadki szczególne i ograniczenia",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "znajdź nachylenie na podstawie dwóch punktów, równania albo wzrostu i biegu, z interaktywnym wykresem i rozwiązaniami krok po kroku.",
+              "href": "/",
+              "name": "Kalkulator nachylenia"
+            },
+            {
+              "description": "znajdź nachylenie na podstawie tabeli wartości, sprawdź, czy punkty są współliniowe, i odczytaj nachylenia na przedziałach.",
+              "href": "/table-slope-calculator/",
+              "name": "Kalkulator nachylenia z tabeli i wykresu"
+            },
+            {
+              "description": "znajdź każdą postać prostej na podstawie dwóch punktów.",
+              "href": "/line-equation-calculator/",
+              "name": "Kalkulator równania prostej"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Powiązane kalkulatory",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Często zadawane pytania",
+    "items": [
+      {
+        "answer": "Średnia szybkość zmian funkcji f na przedziale [a, b] wynosi [f(b) − f(a)] / (b − a): zmiana wartości funkcji podzielona przez zmianę x. Jest to nachylenie siecznej łączącej punkty (a, f(a)) i (b, f(b)) na wykresie funkcji.",
+        "question": "Czym jest średnia szybkość zmian?"
+      },
+      {
+        "answer": "Średnia szybkość zmian opisuje cały przedział: jest to nachylenie siecznej między dwoma końcami. Chwilowa szybkość zmian (pochodna) opisuje jeden punkt: jest to nachylenie stycznej w tym punkcie. Gdy przedział kurczy się do punktu, średnia szybkość zbliża się do chwilowej, ale to nie to samo.",
+        "question": "Czym średnia szybkość zmian różni się od chwilowej szybkości zmian?"
+      },
+      {
+        "answer": "Średniej szybkości nie można obliczyć, ponieważ f(a) lub f(b) nie istnieje. Na przykład f(x) = 1/x jest nieokreślona przy x = 0, a f(x) = sqrt(x) jest nieokreślona dla ujemnych x. Wybierz przedział, którego końce należą do dziedziny funkcji.",
+        "question": "Co się dzieje, gdy funkcja jest nieokreślona na końcu?"
+      },
+      {
+        "answer": "Tak. Ujemna średnia szybkość oznacza, że funkcja ogólnie malała na przedziale; zerowa średnia szybkość oznacza f(b) = f(a), więc funkcja zakończyła się tam, gdzie zaczęła — nawet jeśli w międzyczasie rosła i malała.",
+        "question": "Czy średnia szybkość zmian może być ujemna lub zerowa?"
+      },
+      {
+        "answer": "Dla funkcji liniowej, takiej jak f(x) = 2x + 3, wykres jest prostą o nachyleniu 2, więc sieczna między dowolnymi dwoma punktami jest tą samą prostą. Średnia szybkość wynosi 2 na każdym przedziale, co jest również nachyleniem funkcji.",
+        "question": "Dlaczego średnia szybkość funkcji liniowej jest zawsze taka sama?"
+      },
+      {
+        "answer": "Gdy a = b, wzór staje się [f(a) − f(a)] / (a − a) = 0 / 0, co jest nieokreślone. Końce przedziału muszą się różnić. Kalkulator zgłasza to jako błąd zamiast pokazywać liczbę.",
+        "question": "Co się dzieje, gdy oba końce są takie same?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Jak korzystać z kalkulatora średniej szybkości zmian",
+    "steps": [
+      {
+        "name": "Na podstawie funkcji i przedziału",
+        "text": "Wybierz tryb Funkcja + przedział, wprowadź funkcję — na przykład x^2 lub 2x + 3 — a następnie wprowadź końce a i b i naciśnij Oblicz szybkość zmian. Kalkulator oblicza f(a) i f(b), podstawia je do wzoru i pokazuje zmiany Δx i Δy wraz z sieczną na wykresie. Przeciągnij dowolny koniec wzdłuż krzywej, aby zmienić przedział, lub edytuj końce bezpośrednio."
+      },
+      {
+        "name": "Na podstawie dwóch punktów",
+        "text": "Wybierz tryb Dwa punkty i wprowadź a i f(a) dla pierwszego punktu, a następnie b i f(b) dla drugiego. Średnia szybkość to (f(b) − f(a)) / (b − a) — nachylenie między dwoma punktami. Użyj tego trybu, gdy znasz już wartości funkcji i nie musisz wprowadzać samej funkcji."
+      }
+    ]
+  },
+  "tryIt": "Wypróbuj przykład",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Strona główna"
+    },
+    {
+      "label": "Kalkulator średniej szybkości zmian"
+    }
+  ],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nTreść matematyczna na tej stronie jest zgodna ze standardami redakcyjnymi CalculatorSlope: wzory są\nzweryfikowane, przykłady są opracowane na podstawie samego kalkulatora, a\nprzypadki szczególne są podane wprost."
+}

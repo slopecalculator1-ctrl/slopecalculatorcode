@@ -1,0 +1,443 @@
+{
+  "slug": "desmos-slope-calculator",
+  "title": "Desmos Eğim Hesaplayıcı – Noktalar, Denklemler ve Grafikler 2027",
+  "description": "2027'de eğimi Desmos yöntemiyle bulun: iki noktadan, doğrusal bir denklemden veya paralel ve dik doğrular için. Etkileşimli grafikte noktaları sürükleyin.",
+  "h1": "Desmos Eğim Hesaplayıcı",
+  "lead": "**Desmos Eğim Hesaplayıcı**, eğimi Desmos yöntemiyle bulur — iki noktadan, doğrusal bir denklemden veya paralel ve dik doğrular için — çalışırken güncellenen sürüklenebilir bir grafikle.",
+  "introBlocks": [
+    {
+      "type": "lead",
+      "text": "Bu sayfa **Desmos ile bağlantılı değildir** ve Desmos grafik hesaplayıcısını çalıştırmaz. Aynı yöntemi öğretir ve aynı hesaplamaları burada yapar, böylece sayfadan ayrılmadan bir sonucu kontrol edebilirsiniz."
+    }
+  ],
+  "calculator": {
+    "ui": {
+      "graphTitle": "Eğim grafiği",
+      "graphDescription": "İki noktadan geçen doğruyu gösteren etkileşimli grafik. Bir noktayı değiştirmek için sürükleyin veya nokta odaktayken ok tuşlarını kullanın.",
+      "graphAriaLabel": "Etkileşimli koordinat grafiği",
+      "graphUndefinedSlopeLabel": "Tanımsız eğim",
+      "graphEmptyText": "Doğruyu çizmek için iki nokta girin.",
+      "graphDualGivenLabel": "Verilen doğru (kesikli)",
+      "graphDualResultLabel": "Yeni doğru (düz)",
+      "graphDualEmptyText": "Doğruları çizmek için bir eğim ve bir nokta girin.",
+      "calculatorHeading": "Desmos eğim hesaplayıcı",
+      "modeLabel": "Hesaplayıcı modu",
+      "modeTwoPoints": "İki Nokta",
+      "modeEquation": "Denklem",
+      "modeParallelPerp": "Paralel ve Dik",
+      "graphModeHint": "İpucu: grafikteki noktaları sürükleyin veya en yakın noktayı taşımak için grafiğe tıklayın. Aşağıdaki koordinatlar otomatik olarak güncellenir.",
+      "pointALegend": "A Noktası",
+      "pointBLegend": "B Noktası",
+      "inputHint": "Bir sayı, ondalık veya kesir girin.",
+      "equationLabel": "Doğrusal denklem",
+      "equationHint": "y = 2x + 1, y = −1/2x + 3, 2x + 4y = 12 veya x = 4 gibi bir denklem girin.",
+      "ppHint": "Bir noktadan geçen, verilen bir doğruya paralel veya dik bir doğru bulun.",
+      "ppEquationLabel": "Verilen doğru",
+      "ppEquationHint": "y = 3x + 1 veya x = 4 gibi doğrusal bir denklem girin.",
+      "ppLegend": "Yeni doğru",
+      "ppParallelLabel": "Verilen doğruya paralel",
+      "ppPerpendicularLabel": "Verilen doğruya dik",
+      "throughXLabel": "X'ten Geçer",
+      "throughYLabel": "Y'den Geçer",
+      "calculateButton": "Eğimi Hesapla",
+      "resetButton": "Sıfırla",
+      "tryExampleButton": "Örnek Dene",
+      "resultsHeading": "Sonuç",
+      "resultEmptyInitial": "Eğimi hesaplamak için iki noktanın koordinatlarını girin.",
+      "resultLabel": "Eğim",
+      "copyButton": "Sonucu Kopyala",
+      "graphSummary": "Grafik",
+      "detailsSummary": "Ayrıntılı sonuçlar",
+      "stepsHeading": "Adım adım çözüm",
+      "stepsEmpty": "Hesaplama adımları, eğimi hesapladıktan sonra burada görünecek."
+    },
+    "templates": {
+      "noUniqueLine": "Tek bir doğru yok",
+      "pointA": "A Noktası",
+      "pointB": "B Noktası",
+      "slope": "Eğim",
+      "lineEquation": "Doğru denklemi",
+      "step1CompareTheTwo": "Adım 1: İki noktayı karşılaştırın",
+      "bothPointsAreTwoIdentical": "Her iki nokta da {p0}. İki özdeş nokta tek bir doğru belirlemez — tek bir noktadan sonsuz sayıda doğru geçer.",
+      "noUniqueLineSoThere": "Tek bir doğru yok, bu nedenle hesaplanacak eğim yok.",
+      "step1ApplyTheSlope": "Adım 1: Eğim formülünü uygulayın",
+      "mY₂Y₁X₂X₁": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "m": "m = ({p0} − {p1}) / ({p2} − {p3})",
+      "theRiseIsAndThe": "Yükselme {p0} ve mesafe {p1}.",
+      "mIsUndefined": "m tanımsızdır",
+      "m2": "m = {p0}",
+      "step2WriteTheEquation": "Adım 2: Doğrunun denklemini yazın",
+      "theRunIs0So": "Mesafe 0'dır, bu nedenle doğru diktir: üzerindeki her noktanın x değeri {p0}.",
+      "withSlopeAndYIntercept": "Eğimi {p0} ve y-kesim noktası {p1} olan doğru {p2}.",
+      "step3ReadTheSlope": "Adım 3: Eğimi Desmos yöntemiyle okuyun",
+      "inDesmosTypingX": "Desmos'ta x = ",
+      "drawsThisVerticalLineIt": " yazmak bu dikey doğruyu çizer. Eğimi yoktur, çünkü y = mx + b'de x'in katsayısı dikey bir doğru için yoktur.",
+      "inDesmosTypingTheEquation": "Desmos'ta denklemi ifade listesine yazmak doğruyu çizer ve eğim x'in katsayısıdır: ",
+      "plottingTheTwoPointsAnd": ". İki noktayı çizmek ve yükselmenin mesafeye oranını okumak aynı sayıyı verir.",
+      "slopeUndefinedVerticalLine": "Eğim: tanımsız (dikey doğru).",
+      "slope2": "Eğim: {p0}",
+      "undefined": "Tanımsız",
+      "classification": "Sınıflandırma",
+      "rise": "Yükselme",
+      "run": "Mesafe",
+      "yIntercept": "Y-kesim noktası",
+      "xIntercept": "X-kesim noktası",
+      "slopePercentage": "Eğim yüzdesi",
+      "signedSlopeAngle": "İşaretli eğim açısı",
+      "degenerateAll": "degenerate-all",
+      "thisEquationIsSatisfiedBy": "Bu denklem her nokta tarafından sağlanır, bu nedenle tek bir doğru belirlemez.",
+      "degenerateNone": "degenerate-none",
+      "thisEquationHasNoSolution": "Bu denklemin çözümü yoktur, bu nedenle bir doğruyu temsil etmez.",
+      "thisEquationDoesNotRepresent": "Bu denklem tek bir doğruyu temsil etmez.",
+      "equation": "Denklem",
+      "undefinedSlope": "Tanımsız eğim",
+      "step1RecognizeTheVertical": "Adım 1: Dikey doğruyu tanıyın",
+      "theEquationHasNoY": "{p0} denkleminin y terimi yoktur, bu nedenle doğrunun her noktasında x {p1}.",
+      "verticalLineX": "Dikey doğru x = {p0}",
+      "step2ReadTheSlope": "Adım 2: Eğimi okuyun",
+      "aVerticalLineCannotBe": "Dikey bir doğru y = mx + b olarak yazılamaz, bu nedenle okunacak x katsayısı yoktur. Mesafe 0'dır ve sıfıra bölme tanımsızdır.",
+      "slopeUndefined": "Eğim: tanımsız.",
+      "step1WriteTheEquation": "Adım 1: Denklemi eğim-kesim biçiminde yazın",
+      "yMxB": "y = mx + b",
+      "theEquationRearrangesTo": "Denklem {p0} olarak düzenlenir.",
+      "step2ReadTheCoefficient": "Adım 2: x'in katsayısını okuyun",
+      "inYMxBThe": "y = mx + b'de eğim m'dir, x ile çarpılan sayıdır. Bu, Desmos'un grafiği çizilen doğrunun eğimi olarak gösterdiği sayıdır.",
+      "step3ReadTheIntercepts": "Adım 3: Kesim noktalarını okuyun",
+      "theYInterceptIsThe": "Y-kesim noktası {p0} (doğru y eksenini (0, {p1}) noktasında keser).{p2}",
+      "theXInterceptIs": " X-kesim noktası {p0}.",
+      "yIntercept2": "Y-kesim noktası: {p0}",
+      "equationEntered": "Girilen denklem",
+      "slopeInterceptForm": "Eğim-kesim biçimi",
+      "standardForm": "Standart biçim",
+      "undefinedVerticalLine": "Tanımsız (dikey doğru)",
+      "parallelLinesHaveTheSame": "Paralel doğruların eğimi aynıdır.",
+      "perpendicularLinesMeetAt90": "Dik doğrular 90°'de kesişir, bu nedenle eğimleri negatif karşılıklılardır (çarpımları −1).",
+      "step1ReadTheSlope": "Adım 1: Verilen doğrunun eğimini okuyun",
+      "theGivenLineIsVertical": "Verilen {p0} doğrusu diktir, bu nedenle eğimi tanımsızdır.",
+      "theGivenLineIsSo": "Verilen doğru {p0}, bu nedenle eğimi {p1}.",
+      "givenSlopeUndefinedVerticalLine": "Verilen eğim: tanımsız (dikey doğru).",
+      "givenSlope": "Verilen eğim: {p0}",
+      "step2TheNewSlope": "Adım 2: Yeni eğim verilen eğime eşittir",
+      "step2TakeTheNegative": "Adım 2: Verilen eğimin negatif karşılıklısını alın",
+      "m₂M₁": "m₂ = m₁",
+      "m₂1M₁": "m₂ = −1 / m₁",
+      "aLineParallelToA": " Dikey bir doğruya paralel bir doğru da diktir.",
+      "aLinePerpendicularToA": " Dikey bir doğruya dik bir doğru yataydır.",
+      "aLinePerpendicularToA2": " Yatay bir doğruya dik bir doğru diktir.",
+      "newSlope": "Yeni eğim: {p0}",
+      "step3PutTheNew": "Adım 3: Yeni doğruyu noktadan geçirin",
+      "yY₁M₂XX₁": "y − y₁ = m₂(x − x₁)",
+      "theNewLineIsVertical": "Yeni doğru {p0} noktasından dikey olarak geçer, bu nedenle denklemi x = {p1}.",
+      "yX": "y − {p0} = {p1}(x − {p2})",
+      "theNewLinePassesThrough": "Yeni doğru {p0} noktasından geçer.",
+      "givenLine": "Verilen doğru",
+      "givenSlope2": "Verilen eğim",
+      "throughPoint": "Noktadan geçer",
+      "parallelSlope": "Paralel eğim",
+      "perpendicularSlope": "Dik eğim",
+      "parallelLine": "Paralel doğru",
+      "perpendicularLine": "Dik doğru",
+      "parallelAndPerpendicularLinesGraph": "Paralel ve dik doğrular grafiği",
+      "graphShowingTheGivenLine": "Verilen doğruyu kesikli çizgi olarak ve yeni paralel veya dik doğruyu noktadan geçen düz çizgi olarak gösteren grafik. Yeni doğruyu taşımak için noktayı sürükleyin veya nokta odaktayken ok tuşlarını kullanın.",
+      "checkTheInputsAboveThe": "Yukarıdaki girdileri kontrol edin — eğim henüz hesaplanamaz.",
+      "noGraphIsShownYet": "Henüz grafik gösterilmiyor. Doğruyu çizmek için geçerli değerler girin.",
+      "perpendicularLinesMeetAt902": "Dik doğrular 90°'de kesişir — grafik, kesişim noktasındaki dik açıyı işaretler.",
+      "parallelLinesHaveTheSame2": "Paralel doğruların eğimi aynıdır ve asla kesişmezler.",
+      "undefinedSlopeTheLineIs": "Tanımsız eğim — doğru diktir. Eğim tanımsızdır çünkü yatay değişim sıfırdır.",
+      "thePointsAreIdenticalSo": "Noktalar özdeştir, bu nedenle tek bir doğru belirlemezler.",
+      "theSlopeIsTheCoefficient": "Eğim, doğrunun denkleminde x'in katsayısıdır.",
+      "graphOfTheGivenLine": "Verilen doğrunun (kesikli) ve {p1} noktasından geçen {p0} doğrusunun (düz) grafiği. Yeni doğruyu taşımak için noktayı sürükleyin.",
+      "thePoint": "nokta",
+      "bothPointsAreIdenticalSo": "Her iki nokta da özdeştir, bu nedenle tek bir doğru çizilemez.",
+      "graphOfTheLineThrough": "{p0} ve {p1} noktalarından geçen doğrunun grafiği.",
+      "theSlopeIs": " Eğim {p0}.",
+      "theSlopeIsUndefined": " Eğim tanımsızdır.",
+      "slopeIsUndefinedTheLine": "Eğim tanımsızdır. Doğru diktir.",
+      "noUniqueLineThePoints": "Tek bir doğru yok: noktalar özdeştir.",
+      "slopeIs": "Eğim {p0}.",
+      "enterTheCoordinatesOfTwo": "Eğimi hesaplamak için iki noktanın koordinatlarını girin.",
+      "calculatorResetEnterValuesTo": "Hesaplayıcı sıfırlandı. Eğimi hesaplamak için değerler girin.",
+      "y2x1": "y = 2x + 1",
+      "y3x1": "y = 3x + 1",
+      "desmosSlopeCalculatorCalculatorSlope": "Desmos Eğim Hesaplayıcı — CalculatorSlope",
+      "copiedToClipboard": "Panoya kopyalandı.",
+      "copyFailedSelectTheResults": "Kopyalama başarısız — sonuçları el ile seçin.",
+      "graphRunLabel": "Mesafe: {run}",
+      "graphRiseLabel": "Yükselme: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphPointAriaDraggable": "{point} noktası ({x}, {y}) konumunda. Taşımak için ok tuşlarını kullanın.",
+      "graphPointAriaStatic": "{point} noktası ({x}, {y}) konumunda",
+      "graphPointValueText": "({x}, {y})",
+      "graphPointLabel": "{point} ({x}, {y})",
+      "graphDualPointAriaDraggable": "({x}, {y}) konumundaki nokta. Taşımak için ok tuşlarını kullanın.",
+      "graphDualPointAriaStatic": "({x}, {y}) konumundaki nokta",
+      "graphDualPointValueText": "({x}, {y})",
+      "graphDualPointLabel": "P ({x}, {y})"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-desmos-slope",
+      "h2": "Desmos Eğim Yöntemi Nedir?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/desmos-slope-calculator-diagram.svg",
+          "alt": "Desmos Eğim Hesaplayıcı şeması: iki noktadan eğim 2, denklemden okunur",
+          "caption": "Desmos Eğim Hesaplayıcı — iki noktadan eğim 2, denklemden okunur",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Desmos ücretsiz bir çevrimiçi grafik hesaplayıcıdır. Desmos'ta eğim bulmak için bildiklerinizi ifade listesine yazarsınız — bir denklem, iki nokta veya bir veri tablosu — ve Desmos bunu çizer. Eğim daha sonra grafikten veya denklemin kendisinden okunur: y = mx + b'de eğim m'dir, x'in katsayısıdır."
+        },
+        {
+          "type": "p",
+          "text": "Bu sayfadaki üç yöntem bu iş akışını yansıtır. İki Nokta, noktaları çizer ve aralarından geçen doğruyu çizer. Denklem, doğrusal bir denklem alır ve eğimi ondan okur. Paralel ve Dik, bir noktadan geçen ve verilen doğruyla doğru eğim ilişkisine sahip yeni bir doğru bulur. Her durumda grafik ve sayılar aynı hesaplamadan gelir, bu nedenle her zaman uyuşurlar."
+        }
+      ]
+    },
+    {
+      "id": "slope-formula",
+      "h2": "Cebirde Temel Eğim Kavramları",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Eğim-Kesim Biçimi"
+        },
+        {
+          "type": "formula",
+          "tex": "y = mx + b"
+        },
+        {
+          "type": "p",
+          "text": "m = eğim, b = y-kesim noktası."
+        },
+        {
+          "type": "h3",
+          "text": "Nokta-Eğim Biçimi"
+        },
+        {
+          "type": "formula",
+          "tex": "y - y_1 = m(x - x_1)"
+        },
+        {
+          "type": "p",
+          "text": "(x₁, y₁) noktasından geçen verilen eğim m."
+        },
+        {
+          "type": "h3",
+          "text": "Eğim Formülü"
+        },
+        {
+          "type": "formula",
+          "tex": "m = \\frac{y_2 - y_1}{x_2 - x_1}"
+        },
+        {
+          "type": "p",
+          "text": "İki nokta arasında yükselmenin mesafeye oranı."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Sembol",
+            "Anlamı"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Doğrunun eğimi"
+            ],
+            [
+              "<em>b</em>",
+              "Y-kesim noktası — doğrunun y eksenini kestiği yer"
+            ],
+            [
+              "<em>x&#8321;, y&#8321;</em>",
+              "Doğru üzerindeki bilinen bir noktanın koordinatları"
+            ],
+            [
+              "<em>x&#8322;, y&#8322;</em>",
+              "Doğru üzerindeki ikinci bir noktanın koordinatları"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "h2": "Desmos Eğim Hesaplayıcı Nasıl Kullanılır?",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Bir denklemden"
+        },
+        {
+          "type": "p",
+          "text": "Desmos'ta denklemi ifade listesine yazın — örneğin, y = 2x + 3. Doğru grafikte görünür ve eğim x'in katsayısıdır: 2. Denklem 2x + 3y = 6 gibi başka bir biçimdeyse önce eğim-kesim biçimine dönüştürün veya bu sayfadaki Denklem modunun bunu yapmasına izin verin."
+        },
+        {
+          "type": "h3",
+          "text": "İki noktadan"
+        },
+        {
+          "type": "p",
+          "text": "İki noktayı çizin, ardından koordinatları yerine koyarak eğim formülünü (y₂ − y₁) / (x₂ − x₁) yazın veya noktalardan geçen doğruyu çizin ve denklemini okuyun. Bu sayfadaki grafikte noktaları sürüklemek aynı şeyi yapar: noktalar hareket ettikçe eğim güncellenir."
+        },
+        {
+          "type": "h3",
+          "text": "Bir tablodan (regresyon)"
+        },
+        {
+          "type": "p",
+          "text": "Verileri tablo olarak girin, ardından y₁ ~ mx₁ + b yazın. Desmos en küçük kareler doğrusunu uydurur ve en iyi uyum eğimi m ile kesim noktası b'yi bildirir. Bu, bu sitedeki <a href=\"/linear-regression-calculator/\">Doğrusal Regresyon Hesaplayıcı</a> ile aynı hesaplamadır."
+        },
+        {
+          "type": "h3",
+          "text": "Paralel ve dik doğrular"
+        },
+        {
+          "type": "p",
+          "text": "Verilen bir doğruya paralel bir doğrunun eğimi aynıdır. Ona dik bir doğrunun eğimi negatif karşılıklıdır, bu nedenle m₁ × m₂ = −1. Desmos'ta noktanızdan geçen yeni denklemi yazın; bu sayfada Paralel ve Dik modu bunu sizin için bulur ve grafikte dik açıyı işaretler."
+        },
+        {
+          "type": "p",
+          "text": "Bu adımları gerçek araçta denemek için <a href=\"https://www.desmos.com/calculator\" target=\"_blank\" rel=\"noopener\">Desmos grafik hesaplayıcısını</a> açın."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Desmos Eğim Hesaplayıcı Örnekleri",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Aşağıdaki her örnek tam hesaplamayı gösterir. Yukarıdaki hesaplayıcıya yüklemek için “Örnek Dene”yi seçin."
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"example-list\">\n<article class=\"example-card\">\n<h3>Örnek 1 — İki nokta</h3>\n<p class=\"example-given\">\nVerilen: (1, 2) ve (4, 8).\n</p>\n<ol>\n<li>\nEğim: m = (8 − 2) / (4 − 1) = 6 / 3 = 2.\n</li>\n<li>\nKesim noktası: b = 2 − 2 × 1 = 0, yani doğru y = 2x.\n</li>\n<li>\nDesmos'ta y = 2x yazmak aynı doğruyu çizer ve\nx'in katsayısı 2'dir.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nCevap: eğim 2, doğru y = 2x.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-desmos\ndata-mode=\"two-points\"\ndata-x1=\"1\"\ndata-y1=\"2\"\ndata-x2=\"4\"\ndata-y2=\"8\"\n>\nÖrnek Dene\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Örnek 2 — Bir denklemden</h3>\n<p class=\"example-given\">\nVerilen: 2x + 4y = 12.\n</p>\n<ol>\n<li>\nEğim-kesim biçimine düzenleyin: 4y = −2x + 12,\nyani y = −(1/2)x + 3.\n</li>\n<li>\nx'in katsayısı −1/2'dir.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nCevap: eğim −1/2, y-kesim noktası 3, doğru y = −(1/2)x + 3.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-desmos\ndata-mode=\"equation\"\ndata-equation=\"2x + 4y = 12\"\n>\nÖrnek Dene\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Örnek 3 — Paralel ve dik doğrular</h3>\n<p class=\"example-given\">\nVerilen: y = 3x + 1'e paralel ve dik olan ve (2, 5)\nnoktasından geçen doğruları bulun.\n</p>\n<ol>\n<li>\nVerilen eğim m = 3.\n</li>\n<li>\nParalel eğim = 3 (aynı eğim). Paralel: y − 5 =\n3(x − 2), yani y = 3x − 1.\n</li>\n<li>\nDik eğim = −1/3 (negatif tersi).\nDik: y − 5 = −(1/3)(x − 2), yani\ny = −(1/3)x + 17/3.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nCevap: paralel doğru y = 3x − 1; dik doğru\ny = −(1/3)x + 17/3.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-desmos\ndata-mode=\"parallel-perp\"\ndata-equation=\"y = 3x + 1\"\ndata-px=\"2\"\ndata-py=\"5\"\ndata-kind=\"parallel\"\n>\nÖrnek Dene\n</button>\n</article>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Özel Durumlar ve Sınırlamalar",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Dikey doğrular.** Dikey bir doğru, x = 4, y = mx + b olarak yazılamaz, bu nedenle okunacak x katsayısı yoktur. Eğimi tanımsızdır."
+        },
+        {
+          "type": "p",
+          "text": "**Yatay doğrular.** Yatay bir doğru, y = 5, eğimi 0'dır. Desmos'ta düz bir çizgi olarak görünür ve denkleminde x terimi yoktur."
+        },
+        {
+          "type": "p",
+          "text": "**Özdeş noktalar.** İki özdeş nokta tek bir doğru belirlemez, bu nedenle hesaplanacak eğim yoktur — Desmos'ta veya başka bir yerde."
+        },
+        {
+          "type": "p",
+          "text": "**Yatay veya dikey bir doğruya dik.** Negatif karşılıklı kuralı yalnızca sonlu, sıfırdan farklı eğimler için geçerlidir. Yatay bir doğruya dik olan diktir ve dikey bir doğruya dik olan yataydır."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "İlgili Hesaplayıcılar",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Eğim Hesaplayıcı",
+              "href": "/",
+              "description": "iki nokta arasında, bir denklemden veya yükselme ve mesafeden tam eğimi bulun."
+            },
+            {
+              "name": "Tablo ve Grafik Eğim Hesaplayıcı",
+              "href": "/table-slope-calculator/",
+              "description": "bir değer tablosundan eğimi bulun, noktaların doğrusal olup olmadığını kontrol edin ve aralık eğimlerini okuyun."
+            },
+            {
+              "name": "QGIS Eğim Hesaplayıcı",
+              "href": "/qgis-slope-calculator/",
+              "description": "arazi eğimini yükseklik verilerinden, QGIS'in yaptığı gibi hesaplayın."
+            },
+            {
+              "name": "Tüm Eğim Hesaplayıcıları",
+              "href": "/calculators/",
+              "description": "bu sitedeki tüm araçlara göz atın."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Sıkça Sorulan Sorular",
+    "items": [
+      {
+        "question": "Desmos'ta eğimi nasıl bulursunuz?",
+        "answer": "Desmos'ta denkleminizi (y = 2x + 3 gibi) ifade listesine girin. x'in katsayısı eğimdir. İki nokta için eğim formülünü (y₂ − y₁) / (x₂ − x₁) yazın. Desmos regresyonunu da kullanabilirsiniz: bir veri tablosu girin, ardından en iyi uyum eğimini otomatik olarak almak için y₁ ~ mx₁ + b yazın."
+      },
+      {
+        "question": "Negatif eğim nedir?",
+        "answer": "Negatif eğim, doğrunun soldan sağa aşağı indiği anlamına gelir. x arttıkça y azalır. Örneğin, y = −2x + 5'in eğimi −2'dir, yani x'teki her 1 birim artış için y 2 düşer. Grafiksel olarak negatif eğimler sol üstten sağ alta doğru eğilir."
+      },
+      {
+        "question": "Tanımsız eğim nedir?",
+        "answer": "Dikey bir doğrunun eğimi tanımsızdır, çünkü mesafe (x₂ − x₁) sıfırdır ve sıfıra bölmeye neden olur. Dikey bir doğrunun denklemi x = sabittir (örneğin, x = 3). Doğru üzerindeki tüm noktalar aynı x değerine sahiptir. Buna karşılık, yatay bir doğrunun eğimi tam olarak 0'dır (y = sabit)."
+      },
+      {
+        "question": "Dik eğim neden negatif karşılıklıdır?",
+        "answer": "İki doğru, eğimlerinin çarpımı −1'e eşit olduğunda diktir (90°'de kesişirler): m₁ × m₂ = −1. Bu, m₂ = −1/m₁ anlamına gelir (kesri ters çevirin ve işareti değiştirin). Örneğin, bir doğrunun eğimi 3 (= 3/1) ise dik eğim −1/3'tür. Bu ilişki, koordinat düzlemindeki dik açıların geometrisinden gelir."
+      },
+      {
+        "question": "Bu hesaplayıcı Desmos ile bağlantılı mı?",
+        "answer": "Hayır. Bu sayfa Desmos ile bağlantılı değildir ve Desmos grafik hesaplayıcısını çalıştırmaz. Aynı yöntemi öğretir — bir denklem veya iki nokta yazın ve eğimi okuyun — ve hesaplamaları burada, sürüklenebilir bir grafikle yapar, böylece sayfadan ayrılmadan sonucu kontrol edebilirsiniz."
+      },
+      {
+        "question": "Desmos'ta eğiminden ve y-kesim noktasından bir doğruyu nasıl çizerim?",
+        "answer": "Eğim-kesim biçimindeki denklemi, y = mx + b, ifade listesine yazın. Örneğin, y = 2x + 1, eğimi 2 olan ve y eksenini 1'de kesen bir doğru çizer. (2, 5) gibi bir nokta ve ondan geçen bir doğru da yazabilir veya değerler değiştikçe doğrunun hareketini izlemek için m ve b için bir kaydırıcı kullanabilirsiniz."
+      },
+      {
+        "question": "En iyi uyum eğimi için Desmos regresyon sözdizimi nedir?",
+        "answer": "Verilerinizi tablo olarak girin, ardından ifade listesine y₁ ~ mx₁ + b yazın. Desmos en küçük kareler doğrusunu uydurur ve eğim m ile kesim noktası b'yi bildirir. Bu, bu sitedeki doğrusal regresyon hesaplayıcısıyla aynı en küçük kareler hesaplamasıdır."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Desmos Eğim Hesaplayıcı Nasıl Kullanılır?",
+    "steps": [
+      {
+        "name": "Bir denklemden",
+        "text": "Desmos'ta denklemi ifade listesine yazın — örneğin, y = 2x + 3. Doğru grafikte görünür ve eğim x'in katsayısıdır: 2. Denklem 2x + 3y = 6 gibi başka bir biçimdeyse önce eğim-kesim biçimine dönüştürün veya bu sayfadaki Denklem modunun bunu yapmasına izin verin."
+      },
+      {
+        "name": "İki noktadan",
+        "text": "İki noktayı çizin, ardından koordinatları yerine koyarak eğim formülünü (y₂ − y₁) / (x₂ − x₁) yazın veya noktalardan geçen doğruyu çizin ve denklemini okuyun. Bu sayfadaki grafikte noktaları sürüklemek aynı şeyi yapar: noktalar hareket ettikçe eğim güncellenir."
+      },
+      {
+        "name": "Bir tablodan (regresyon)",
+        "text": "Verileri tablo olarak girin, ardından y₁ ~ mx₁ + b yazın. Desmos en küçük kareler doğrusunu uydurur ve en iyi uyum eğimi m ile kesim noktası b'yi bildirir. Bu, bu sitedeki Doğrusal Regresyon Hesaplayıcı ile aynı hesaplamadır."
+      },
+      {
+        "name": "Paralel ve dik doğrular",
+        "text": "Verilen bir doğruya paralel olan doğrunun eğimi aynıdır. Ona dik olan doğrunun eğimi negatif tersidir, yani m₁ × m₂ = −1. Desmos'ta yeni denklemi noktanızdan geçecek şekilde yazın; bu sayfada Paralel ve Dik modu onu sizin için bulur ve grafikte dik açıyı işaretler."
+      }
+    ]
+  },
+  "tryIt": "Örnek Dene",
+  "breadcrumbs": [
+    {
+      "label": "Ana Sayfa",
+      "href": "/"
+    },
+    {
+      "label": "Desmos Eğim Hesaplayıcı"
+    }
+  ],
+  "authorNote": "<strong>Yazar: James Smith</strong><br />\nBu sayfadaki matematiksel içerik CalculatorSlope\n<a href=\"/editorial-policy/\">yayın standartlarına</a> uyar: formüller\ndoğrulanmıştır, örnekler hesaplayıcının kendisinden çalışılmıştır ve\nözel durumlar açıkça belirtilmiştir."
+}

@@ -1,0 +1,414 @@
+{
+  "slug": "slope-percentage-calculator",
+  "title": "Calculateur de pente en pourcentage – Convertir une pente en % 2027",
+  "description": "Convertissez une pente en pourcentage à partir de la montée et de la course, d’une décimale ou d’une fraction en 2027 — ou convertissez une pente en pourcentage en décimale. Fractions exactes.",
+  "h1": "Calculateur de pente en pourcentage",
+  "lead": "Le **Calculateur de pente en pourcentage** convertit une pente en un pourcentage de montée et de course, une décimale ou une fraction, ou reconvertit un pourcentage de pente en pente décimale.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Calculateur de pente en pourcentage",
+      "modeLabel": "Mode calculatrice",
+      "modeRiseRun": "Montée et course",
+      "modeDecimal": "Pente décimale",
+      "modeFractional": "Pente en fraction",
+      "modePercentToDecimal": "Pourcentage en décimal",
+      "riseLabel": "Montée (changement vertical)",
+      "runLabel": "Course (changement horizontal)",
+      "decimalLabel": "Pente (décimale)",
+      "numeratorLabel": "Numérateur",
+      "denominatorLabel": "Dénominateur",
+      "percentLabel": "Pourcentage de pente",
+      "inputHintRiseRun": "Saisissez un nombre, un nombre décimal ou une fraction. Utilisez la même unité pour la montée et la course.",
+      "inputHintDecimal": "Entrez la pente sous forme décimale, par exemple 0.5 ou -0.4.",
+      "inputHintFractional": "Entrez la pente sous forme de fraction, par exemple 3 sur 2.",
+      "inputHintPercent": "Entrez le pourcentage de pente sous forme de nombre, par exemple 25 pour 25%.",
+      "calculateButton": "Calculer le pourcentage",
+      "resetButton": "Réinitialiser",
+      "tryExampleButton": "Essayez un exemple",
+      "resultsHeading": "Résultat",
+      "resultLabel": "Pourcentage de pente",
+      "copyButton": "Copier le résultat",
+      "graphSummary": "Graphique",
+      "detailsSummary": "Résultats détaillés",
+      "detailSlopeExact": "Pente (fraction exacte)",
+      "detailSlopeDecimal": "Pente (décimale)",
+      "detailSlopePercent": "Pourcentage de pente",
+      "detailRise": "Montée",
+      "detailRun": "Course",
+      "stepsHeading": "Solution étape par étape",
+      "stepsEmpty": "Les étapes de calcul apparaîtront ici après avoir calculé le pourcentage de pente.",
+      "resultEmptyInitial": "Entrez la montée et la course pour calculer le pourcentage de pente.",
+      "graphTitle": "Triangle de pourcentage de pente",
+      "graphDescription": "Triangle de pente interactif. Faites glisser le point final pour modifier la montée et la course ; le pourcentage de pente se met à jour avec.",
+      "graphOriginLabel": "O (0, 0)",
+      "graphEmptyText": "Entrez des valeurs pour dessiner le triangle de pente."
+    },
+    "templates": {
+      "errorRunZero": "La pente n'est pas définie car le changement horizontal est nul.",
+      "errorDenominatorZero": "Le dénominateur d’une fraction ne peut pas être zéro.",
+      "errorEmpty": "Vérifiez les entrées ci-dessus – le pourcentage de pente ne peut pas encore être calculé.",
+      "graphDescEmpty": "Aucun triangle n'est encore affiché. Entrez des valeurs valides pour dessiner le triangle de pente.",
+      "primarySubDecimal": "Pente décimale : {slope} ({decimal})",
+      "primarySubPercentToDecimal": "Pente décimale : {slope}",
+      "noteNegative": "Pourcentage de pente négative : la ligne tombe de gauche à droite.",
+      "noteZero": "Pourcentage de pente nulle — la ligne est horizontale.",
+      "notePositive": "Pourcentage de pente positive — la ligne monte de gauche à droite.",
+      "graphDescRiseRun": "Triangle de pente avec montée {rise} et course {run}. Le pourcentage de pente est {percent}.",
+      "graphDescSlope": "Triangle de pente pour une pente de {slope}, dessiné avec la course 1 et la montée {slope}. Le pourcentage de pente est {percent}.",
+      "graphRunLabel": "Course : {run}",
+      "graphRiseLabel": "Montée : {rise}",
+      "graphEndpointAriaDraggable": "Extrémité du triangle à l'course {run}, augmentez {rise}. Utilisez les touches fléchées pour le déplacer.",
+      "graphEndpointAriaStatic": "Extrémité du triangle à l'course {run}, montée {rise}",
+      "graphEndpointValueText": "exécutez {run}, montez {rise}",
+      "statusResult": "Le pourcentage de pente est {percent}.",
+      "statusReset": "Réinitialisation de la calculatrice. Entrez des valeurs pour calculer le pourcentage de pente.",
+      "copyTitle": "Calculateur de pente en pourcentage — CalculatorSlope",
+      "copyPercent": "Pourcentage de pente : {percent}",
+      "copySlope": "Pente : {slope} (exacte), décimal {decimal}",
+      "copyRiseRun": "Montée : {rise}, Course : {run}",
+      "copyRiseRunEmpty": "Montée/Course : —",
+      "copySuccess": "Copié dans le presse-papiers.",
+      "copyFailed": "Échec de la copie : sélectionnez les résultats manuellement.",
+      "stepRiseRun1Title": "Étape 1 : Identifier la montée et la course",
+      "stepRiseRun1Detail": "La montée est {rise} et la course est {run}. Les deux doivent utiliser la même unité de longueur.",
+      "stepRiseRun1Result": "Montée = {rise}, Course = {run}",
+      "stepRiseRun2Title": "Étape 2 : écrivez la formule du pourcentage de pente",
+      "stepRiseRun2Formula": "Pente % = (Montée / Course) × 100",
+      "stepRiseRun2Detail": "Le pourcentage de pente est la pente (montée divisée par course) multipliée par 100.",
+      "stepRiseRun3Title": "Étape 3 : substituer les valeurs",
+      "stepRiseRun3Substitution": "Pente % = ({rise} / {run}) × 100",
+      "stepRiseRun3Detail": "Remplacez la montée par {rise} et la course par {run}.",
+      "stepRiseRun4Title": "Étape 4 : divisez la montée par la course",
+      "stepRiseRun4Detail": "La pente est {rise} / {run} = {slope}.",
+      "stepRiseRun4Result": "Pente = {slope}",
+      "stepRiseRun5Title": "Étape 5 : Multipliez par 100 et indiquez le résultat",
+      "stepRiseRun5Detail": "{slope} × 100 = {percent}, donc le pourcentage de pente est {percentDisplay}.",
+      "stepRiseRun5Result": "Pente % = {percentDisplay}",
+      "stepSlope1Title": "Étape 1 : Identifier la pente",
+      "stepSlope1Detail": "La pente est {slope}.",
+      "stepSlope1Result": "Pente = {slope}",
+      "stepSlope2Title": "Étape 2 : écrivez la formule du pourcentage de pente",
+      "stepSlope2Formula": "Pente % = m × 100",
+      "stepSlope2Detail": "Le pourcentage de pente est la pente multipliée par 100.",
+      "stepSlope3Title": "Étape 3 : substituer et énoncer le résultat",
+      "stepSlope3Substitution": "Pente % = {slope} × 100",
+      "stepSlope3Detail": "{slope} × 100 = {percent}, donc le pourcentage de pente est {percentDisplay}.",
+      "stepSlope3Result": "Pente % = {percentDisplay}",
+      "stepPercent1Title": "Étape 1 : identifier le pourcentage de pente",
+      "stepPercent1Detail": "Le pourcentage de pente est {percentDisplay}.",
+      "stepPercent1Result": "Pente % = {percentDisplay}",
+      "stepPercent2Title": "Étape 2 : Écrivez la formule de conversion",
+      "stepPercent2Formula": "Pente (décimale) = Pente % / 100",
+      "stepPercent2Detail": "Pour reconvertir un pourcentage en pente décimale, divisez par 100.",
+      "stepPercent2Result": "Pente = Pente % / 100",
+      "stepPercent3Title": "Étape 3 : substituer et énoncer le résultat",
+      "stepPercent3Substitution": "Pente = {percent} / 100",
+      "stepPercent3Detail": "{percent} / 100 = {slope}, donc la pente décimale est {slope}.",
+      "stepPercent3Result": "Pente = {slope}"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-slope-percentage",
+      "h2": "Qu'est-ce qu'un pourcentage de pente ?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/slope-percentage-calculator-diagram.svg",
+          "alt": "Schéma du Calculateur de pente en pourcentage : 25 % — montée 5, course 20",
+          "caption": "Calculateur de pente en pourcentage - 25% - augmentez 5, exécutez 20",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Un pourcentage de pente exprime la pente d’une droite sous forme de pourcentage. Il s’agit de la pente — la montée divisée par la course — multipliée par 100. Un pourcentage de pente de 25 % signifie que la droite s’élève de 25 unités pour chaque tranche de 100 unités parcourues horizontalement."
+        },
+        {
+          "type": "p",
+          "text": "Les pourcentages de pente constituent une manière compacte de décrire la pente : 0% est plat, 100% augmente exactement autant qu'il s'étend et les valeurs supérieures à 100% augmentent plus qu'elles ne s'étendent. Un pourcentage de pente négative décrit une ligne qui va de gauche à droite. Un pourcentage de pente n’est pas un angle en degrés : les deux mesurent la pente sur des échelles différentes."
+        }
+      ]
+    },
+    {
+      "id": "slope-percentage-formula",
+      "h2": "Formule de pourcentage de pente",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{Pente \\%} = \\frac{\\text{Montée}}{\\text{Course}} \\times 100"
+        },
+        {
+          "type": "p",
+          "text": "A partir d'une pente décimale <em>m</em>, la formule est plus simple :"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Pente \\%} = m \\times 100"
+        },
+        {
+          "type": "p",
+          "text": "Et pour passer d'un pourcentage à une pente décimale :"
+        },
+        {
+          "type": "formula",
+          "tex": "m = \\frac{\\text{Pente \\%}}{100}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Symbole",
+            "Signification"
+          ],
+          "rows": [
+            [
+              "<em>Pente %</em>",
+              "Pourcentage de pente"
+            ],
+            [
+              "<em>Montée</em>",
+              "Changement vertical"
+            ],
+            [
+              "<em>Course</em>",
+              "Changement horizontal (ne peut pas être nul)"
+            ],
+            [
+              "<em>m</em>",
+              "Pente sous forme décimale (montée/course)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "La montée et la course doivent utiliser la même unité de longueur, car le pourcentage est un rapport — les unités s’annulent. La course ne peut pas être nulle : une droite verticale n’a pas de pourcentage de pente fini."
+        }
+      ]
+    },
+    {
+      "id": "how-to-calculate",
+      "h2": "Comment utiliser le Calculateur de pente en pourcentage",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "À partir de la montée et de la course"
+        },
+        {
+          "type": "p",
+          "text": "Choisissez le mode Montée et course, entrez la montée et la course, puis appuyez sur Calculer le pourcentage. La calculatrice divise la montée par la course et multiplie par 100."
+        },
+        {
+          "type": "h3",
+          "text": "À partir d'une pente décimale"
+        },
+        {
+          "type": "p",
+          "text": "Choisissez le mode Pente décimale et saisissez la pente, par exemple 0.5 ou −0.4. La calculatrice le multiplie par 100."
+        },
+        {
+          "type": "h3",
+          "text": "À partir d'une pente fractionnaire"
+        },
+        {
+          "type": "p",
+          "text": "Choisissez le mode Pente en fraction et entrez le numérateur et le dénominateur, par exemple 3 sur 2. La calculatrice convertit la fraction en pente et multiplie par 100."
+        },
+        {
+          "type": "h3",
+          "text": "D'un pourcentage à un nombre décimal"
+        },
+        {
+          "type": "p",
+          "text": "Choisissez le mode Pourcentage en décimal et saisissez le pourcentage sous forme de nombre, par exemple 25 pour 25%. La calculatrice divise par 100 pour donner la pente décimale."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Exemples de calcul de pourcentage de pente",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Chaque exemple ci-dessous montre le calcul complet. Sélectionnez &ldquo;Try This Sample&rdquo; pour le charger dans la calculatrice ci-dessus."
+        },
+        {
+          "type": "example",
+          "title": "Exemple 1 — Montée 5, course 20",
+          "given": "Étant donné : montée = 5 et course = 20.",
+          "steps": [
+            "Remplacez dans la formule : Pente % = (5 / 20) × 100.",
+            "Divisez : 5 / 20 = 1/4 = 0.25.",
+            "Multipliez par 100 : 0.25 × 100 = 25."
+          ],
+          "answer": "Réponse : 25%. La pente décimale est 0.25.",
+          "mode": "rise-run",
+          "values": {
+            "rise": "5",
+            "run": "20"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Exemple 2 — Pente négative",
+          "given": "Étant donné : pente = −0.4.",
+          "steps": [
+            "Remplacez dans la formule : % de pente = −0.4 × 100.",
+            "Multiplier : −0.4 × 100 = −40."
+          ],
+          "answer": "Réponse : −40%. La ligne tombe de gauche à droite.",
+          "mode": "decimal",
+          "values": {
+            "value": "-0.4"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Exemple 3 — Plus de 100%",
+          "given": "Étant donné : pente = 3/2.",
+          "steps": [
+            "Remplacez dans la formule : Pente % = (3/2) × 100.",
+            "Convertir : 3/2 = 1.5.",
+            "Multiplier : 1.5 × 100 = 150."
+          ],
+          "answer": "Réponse : 150%. La montée est plus importante que la course, donc le pourcentage dépasse 100%.",
+          "mode": "fractional",
+          "values": {
+            "num": "3",
+            "den": "2"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Exemple 4 — Pourcentage ramené à une valeur décimale",
+          "given": "Étant donné : pourcentage de pente = 25%.",
+          "steps": [
+            "Remplacez dans la formule : pente = 25 / 100.",
+            "Divisez : 25 / 100 = 1/4 = 0.25."
+          ],
+          "answer": "Réponse : la pente décimale est 0.25.",
+          "mode": "percent-to-decimal",
+          "values": {
+            "percent": "25"
+          }
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Cas particuliers et limitations",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Montée nulle.** Une montée de 0 avec une course non nulle donne un pourcentage de pente de 0% — la ligne est horizontale."
+        },
+        {
+          "type": "p",
+          "text": "**Zéro course.** Une course de 0 signifie que la ligne est verticale. La division par zéro n'est pas définie, il n'y a donc pas de pourcentage de pente fini ; la calculatrice le signale au lieu d'afficher un nombre."
+        },
+        {
+          "type": "p",
+          "text": "**Valeurs négatives.** Une montée négative ou une analyse négative donne un pourcentage de pente négatif. Le panneau vous indique si la ligne monte ou descend de gauche à droite."
+        },
+        {
+          "type": "p",
+          "text": "**Pourcentages supérieurs à 100%.** Un pourcentage de pente peut dépasser 100% chaque fois que la montée est supérieure à la course. Ceci est normal pour les lignes raides et ne constitue pas une erreur."
+        },
+        {
+          "type": "p",
+          "text": "**Le pourcentage n'est pas un angle.** Un pourcentage de pente et un angle en degrés sont des mesures différentes de la pente. La conversion entre eux nécessite l'arctangente, et non un échange direct de pourcentage en degrés."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Calculatrices associées",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Calculateur de pente",
+              "href": "/",
+              "description": "trouver la pente d’une droite à partir de deux points, d’une équation, ou de la montée et de la course, avec des fractions exactes et un graphique."
+            },
+            {
+              "name": "Calculateur de conversion pente en degrés",
+              "href": "/slope-to-degrees-calculator/",
+              "description": "convertir une pente en angle en degrés ou un angle en pente."
+            },
+            {
+              "name": "Calculateur de pente par montée et course",
+              "href": "/rise-over-run-calculator/",
+              "description": "trouver la pente, la montée ou la course à partir de la montée sur la course."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Questions fréquentes",
+    "items": [
+      {
+        "question": "Comment convertir une pente en pourcentage ?",
+        "answer": "Multipliez la pente par 100. La pente est la montée divisée par la course, donc le pourcentage de pente est (montée / course) × 100. Par exemple, une montée de 5 et une course de 20 donnent une pente de 5 / 20 = 1/4 = 0.25 et 0.25 × 100 = 25 %."
+      },
+      {
+        "question": "Un pourcentage de pente peut-il être supérieur à 100% ?",
+        "answer": "Oui. Un pourcentage de pente supérieur à 100% signifie simplement que la montée est supérieure à la course. Une montée de 3 et une course de 2 donnent une pente de 3/2 = 1.5, qui est un pourcentage de pente de 150 %."
+      },
+      {
+        "question": "Un pourcentage de pente peut-il être négatif ?",
+        "answer": "Oui. Une pente négative donne un pourcentage de pente négatif. Une pente de −0.4 est un pourcentage de pente de −40 % et décrit une ligne qui va de gauche à droite."
+      },
+      {
+        "question": "Quel est le pourcentage de pente lorsque la montée est nulle ?",
+        "answer": "Il s'agit de 0%, tant que l'course n'est pas nulle. Une montée de 0 signifie que la ligne est horizontale et que 0 divisé par toute course non nulle est 0, donc le pourcentage de pente est 0 %."
+      },
+      {
+        "question": "Que se passe-t-il lorsque la course est nulle ?",
+        "answer": "Il n’y a pas de pourcentage de pente finie. Une course de zéro signifie que la ligne est verticale et que la division par zéro n'est pas définie, donc la pente - et donc le pourcentage de pente - n'est pas définie."
+      },
+      {
+        "question": "Un pourcentage de pente est-il identique à un angle en degrés ?",
+        "answer": "Non. Un pourcentage de pente et un angle en degrés mesurent la pente de différentes manières. Une pente 100% est un angle 45°, mais une pente 50% concerne 26.57°, et non 50°. Utilisez le Calculateur de conversion pente en degrés <a href=\"/slope-to-degrees-calculator/\"></a> pour convertir entre les pentes et les angles."
+      },
+      {
+        "question": "Comment reconvertir un pourcentage de pente en décimal ?",
+        "answer": "Divisez le pourcentage par 100. Un pourcentage de pente de 25% est une pente décimale de 25 / 100 = 0.25, et un pourcentage de pente de 150% est une pente décimale de 1.5."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Comment utiliser le Calculateur de pente en pourcentage",
+    "steps": [
+      {
+        "name": "À partir de la montée et de la course",
+        "text": "Choisissez le mode Montée et course, entrez la montée et la course, puis appuyez sur Calculer le pourcentage. La calculatrice divise la montée par la course et multiplie par 100."
+      },
+      {
+        "name": "À partir d'une pente décimale",
+        "text": "Choisissez le mode Pente décimale et saisissez la pente, par exemple 0.5 ou −0.4. La calculatrice le multiplie par 100."
+      },
+      {
+        "name": "À partir d'une pente fractionnaire",
+        "text": "Choisissez le mode Pente en fraction et entrez le numérateur et le dénominateur, par exemple 3 sur 2. La calculatrice convertit la fraction en pente et multiplie par 100."
+      },
+      {
+        "name": "D'un pourcentage à un nombre décimal",
+        "text": "Choisissez le mode Pourcentage en décimal et saisissez le pourcentage sous forme de nombre, par exemple 25 pour 25%. La calculatrice divise par 100 pour donner la pente décimale."
+      }
+    ]
+  },
+  "tryIt": "Essayer cet exemple",
+  "breadcrumbs": [
+    {
+      "label": "Accueil",
+      "href": "/"
+    },
+    {
+      "label": "Calculateur de pente en pourcentage"
+    }
+  ],
+  "authorNote": "<strong>Auteur : James Smith</strong><br />\nLe contenu mathématique de cette page suit les <a href=\"/editorial-policy/\">normes éditoriales</a> de CalculatorSlope : les formules sont vérifiées, les exemples sont tirés de la calculatrice elle-même et les cas particuliers sont indiqués clairement."
+}

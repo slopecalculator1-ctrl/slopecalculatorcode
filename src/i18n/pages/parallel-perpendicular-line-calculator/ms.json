@@ -1,0 +1,434 @@
+{
+  "slug": "parallel-perpendicular-line-calculator",
+  "title": "Kalkulator Garis Selari dan Serenjang – Panduan 2027",
+  "description": "Cari garis selari atau serenjang dengan garis rujukan melalui titik yang diberi pada 2027. Masukkan cerun, persamaan atau dua titik — dengan langkah dan graf.",
+  "h1": "Kalkulator Garis Selari dan Serenjang",
+  "lead": "**Kalkulator Garis Selari dan Serenjang** mencari garis selari atau serenjang dengan garis rujukan melalui titik yang diberi. Masukkan garis rujukan sebagai cerun, persamaan, atau dua titik.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Kalkulator garis selari dan serenjang",
+      "modeLabel": "Mod kalkulator",
+      "modeParallel": "Selari",
+      "modePerpendicular": "Serenjang",
+      "refLabel": "Input garis rujukan",
+      "refSlopePoint": "Cerun & Titik",
+      "refEquationPoint": "Persamaan & Titik",
+      "refTwoPoints": "Dua Titik",
+      "refSlopeLabel": "Cerun rujukan",
+      "refVerticalLabel": "Garis rujukan menegak",
+      "inputHint": "Masukkan nombor, perpuluhan, atau pecahan. Tandakan kotak sebaliknya apabila garis rujukan menegak.",
+      "refPointLegend": "Titik pada garis rujukan",
+      "refEqLabel": "Persamaan rujukan",
+      "equationHint": "Masukkan persamaan seperti y = 2x + 1, 2x + 4y = 12, atau x = 4.",
+      "refFirstLegend": "Titik pertama pada garis rujukan",
+      "refSecondLegend": "Titik kedua pada garis rujukan",
+      "twoPointsHint": "Masukkan dua titik berbeza pada garis rujukan.",
+      "throughLegend": "Titik yang dilalui garis baharu",
+      "calculateButton": "Kira Garis",
+      "resetButton": "Set Semula",
+      "tryExampleButton": "Cuba Contoh",
+      "resultsHeading": "Keputusan",
+      "resultEmptyInitial": "Masukkan garis rujukan dan satu titik untuk mengira garis baharu.",
+      "resultLabel": "Garis baharu",
+      "copyButton": "Salin Keputusan",
+      "graphSummary": "Graf",
+      "detailsSummary": "Keputusan terperinci",
+      "detailRefSlope": "Cerun rujukan",
+      "detailRefEquation": "Persamaan rujukan",
+      "detailNewSlope": "Cerun baharu",
+      "detailNewEquation": "Persamaan baharu",
+      "detailRelationship": "Hubungan",
+      "detailIntersection": "Persilangan",
+      "stepsHeading": "Penyelesaian langkah demi langkah",
+      "stepsEmpty": "Langkah pengiraan akan muncul di sini selepas anda mengira garis.",
+      "graphAriaLabel": "Graf interaktif garis selari dan serenjang",
+      "graphTitle": "Graf garis selari dan serenjang",
+      "graphDescription": "Graf interaktif yang menunjukkan garis rujukan dan garis selari atau serenjang yang dikira. Seret titik laluan untuk mengalihkan garis baharu.",
+      "graphEmptyText": "Masukkan nilai untuk melukis garis."
+    },
+    "templates": {
+      "errorDegenerateAll": "Persamaan ini dipenuhi oleh setiap titik, jadi ia tidak menentukan satu garis lurus yang unik.",
+      "errorDegenerateNone": "Persamaan ini tiada penyelesaian, jadi ia tidak mewakili garis lurus.",
+      "errorNotUniqueLine": "Persamaan ini tidak mewakili garis lurus yang unik.",
+      "errorDistinctPoints": "Masukkan dua titik berbeza untuk menentukan garis yang unik.",
+      "errorEmpty": "Semak input di atas — garis baharu belum dapat dikira.",
+      "graphDescEmpty": "Tiada garis ditunjukkan lagi. Masukkan nilai yang sah untuk melukis garis rujukan dan garis baharu.",
+      "graphDescCoincident": "Graf garis rujukan {ref} dan garis {mode} {new} melalui {point}. Garis-garis itu bertindih.",
+      "graphDescIntersection": "Graf garis rujukan {ref} dan garis {mode} {new} melalui {point}. Garis-garis itu bersilang pada {intersection}.",
+      "graphDescParallel": "Graf garis rujukan {ref} dan garis {mode} {new} melalui {point}. Garis-garis itu selari dan tidak bersilang.",
+      "graphModeParallel": "selari",
+      "graphModePerpendicular": "serenjang",
+      "primarySubVertical": "Cerun baharu: tidak tertakrif (garis menegak)",
+      "primarySub": "Cerun baharu: {slope} (perpuluhan {decimal})",
+      "primaryNoteCoincident": "Bertindih — garis baharu ialah garis yang sama dengan garis rujukan.",
+      "primaryNoteParallel": "Garis selari — cerun yang sama, dan garis-garis tidak pernah bersilang.",
+      "primaryNotePerp": "Garis serenjang — ia bertemu pada sudut tepat pada {point}.",
+      "detailSlopeUndefined": "Tidak tertakrif",
+      "relationshipCoincident": "Bertindih",
+      "relationshipParallel": "Selari",
+      "relationshipPerp": "Serenjang",
+      "intersectionCoincident": "Tidak terhingga (garis yang sama)",
+      "intersectionNone": "Tiada (garis selari tidak pernah bertemu)",
+      "statusResult": "Garis baharu: {equation}.",
+      "statusReset": "Kalkulator ditetapkan semula. Masukkan nilai untuk mengira garis selari atau serenjang.",
+      "copyTitle": "Kalkulator Garis Selari dan Serenjang — CalculatorSlope",
+      "copyRef": "Garis rujukan: {equation}",
+      "copyNewSlopeVertical": "Cerun baharu: Tidak tertakrif (garis menegak)",
+      "copyNewSlope": "Cerun baharu: {slope}",
+      "copyNewLine": "Garis baharu: {equation}",
+      "copyThrough": "Titik laluan: {point}",
+      "copyRelationshipCoincident": "Hubungan: Bertindih",
+      "copyIntersection": "Persilangan: {point}",
+      "copyRelationshipParallel": "Hubungan: Selari (tiada persilangan)",
+      "copySuccess": "Disalin ke papan klip.",
+      "copyFailed": "Salinan gagal — pilih keputusan secara manual.",
+      "graphRefLabel": "Rujukan: {equation}",
+      "graphNewLabel": "Baharu: {equation}",
+      "graphIntersectionLabel": "Persilangan {point}",
+      "graphThroughAriaDraggable": "Titik laluan pada {point}. Gunakan kekunci anak panah untuk mengalihkannya.",
+      "graphThroughAriaStatic": "Titik laluan pada {point}",
+      "graphPointLabel": "P {point}",
+      "slopeTextUndefined": "tidak tertakrif (menegak)",
+      "stepTitleIdentifyRef": "Langkah 1: Kenal pasti garis rujukan",
+      "stepIdentifyRefDetail": "Garis rujukan ialah {equation}, dengan cerun {slope}.",
+      "stepIdentifyRefResult": "Rujukan: {equation}",
+      "stepTitleParallelSlope": "Langkah 2: Cari cerun selari",
+      "stepTitlePerpendicularSlope": "Langkah 2: Cari cerun serenjang",
+      "formulaParallel": "m₂ = m₁",
+      "formulaPerpendicular": "m₂ = −1 / m₁",
+      "stepParallelDetail": "Garis selari mempunyai cerun yang sama, jadi cerun baharu sama dengan cerun rujukan.",
+      "stepPerpVerticalDetail": "Garis rujukan menegak, jadi garis serenjang mengufuk dengan cerun 0. Salingan negatif tidak digunakan pada cerun yang tidak tertakrif.",
+      "stepPerpZeroDetail": "Garis rujukan mengufuk (cerun 0), jadi garis serenjang menegak dengan cerun yang tidak tertakrif. Salingan negatif tidak digunakan pada cerun sifar.",
+      "stepPerpDetail": "Cerun serenjang ialah salingan negatif: m₂ = −1 / {slope} = {newSlope}, dan m₁ × m₂ = −1.",
+      "stepSlopeResult": "Cerun baharu = {slope}",
+      "stepTitlePointSlope": "Langkah 3: Gunakan bentuk titik-cerun melalui titik yang diberi",
+      "formulaPointSlope": "y − y₁ = m₂(x − x₁)",
+      "stepPointSlopeVerticalSub": "Garis baharu menegak melalui {point}.",
+      "stepPointSlopeSub": "y − {y} = {slope}(x − {x})",
+      "stepPointSlopeDetail": "Garis baharu melalui {point}.",
+      "stepPointSlopeResult": "Garis baharu: {equation}",
+      "stepTitleRelationship": "Langkah 4: Nyatakan hubungan",
+      "stepRelationshipCoincidentDetail": "Titik laluan terletak pada garis rujukan dan cerunnya sama, jadi garis baharu bertindih dengan garis rujukan — ia garis yang sama, bukan garis selari yang berbeza.",
+      "stepRelationshipParallelDetail": "Kedua-dua garis mempunyai cerun yang sama tetapi berbeza, jadi ia selari dan tidak pernah bersilang.",
+      "stepRelationshipPerpDetail": "Kedua-dua garis bertemu pada sudut tepat pada {point}.",
+      "stepRelationshipCoincidentResult": "Garis bertindih",
+      "stepRelationshipParallelResult": "Garis selari — tiada persilangan",
+      "stepRelationshipPerpResult": "Persilangan: {point}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Gambar rajah Kalkulator Garis Selari dan Serenjang: garis selari y = 2x − 2, cerun serenjang −1/2",
+          "caption": "Kalkulator Garis Selari dan Serenjang — garis selari y = 2x − 2, cerun serenjang −1/2",
+          "height": 300,
+          "src": "/images/parallel-perpendicular-line-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "**Garis selari** bergerak ke arah yang sama dan tidak pernah bertemu. Ia mempunyai cerun yang sama: jika satu garis mempunyai cerun m, setiap garis selari dengannya juga mempunyai cerun m. Garis selari yang berbeza mempunyai pintasan yang berbeza; apabila pintasannya sama juga, garis-garis itu bertindih — ia garis yang sama, bukan dua garis selari.",
+          "type": "p"
+        },
+        {
+          "text": "**Garis serenjang** bertemu pada sudut tepat (90°). Bagi garis dengan cerun terhingga bukan sifar, cerunnya ialah salingan negatif: jika satu garis mempunyai cerun m, garis serenjang dengannya mempunyai cerun −1/m, dan kedua-dua cerun didarab menjadi −1. Garis mengufuk dan menegak ialah kes istimewa: serenjang dengan garis mengufuk ialah menegak, dan serenjang dengan garis menegak ialah mengufuk.",
+          "type": "p"
+        }
+      ],
+      "h2": "Apakah Garis Selari dan Serenjang?",
+      "id": "what-is-parallel-perpendicular"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Bagi garis selari, cerun tidak berubah:",
+          "type": "p"
+        },
+        {
+          "tex": "m_2 = m_1",
+          "type": "formula"
+        },
+        {
+          "text": "Bagi garis serenjang, dengan cerun rujukan terhingga bukan sifar:",
+          "type": "p"
+        },
+        {
+          "tex": "m_2 = -\\frac{1}{m_1} \\qquad m_1 m_2 = -1",
+          "type": "formula"
+        },
+        {
+          "text": "Apabila cerun baharu m₂ diketahui, garis baharu melalui titik (x₁, y₁) diperoleh daripada bentuk titik-cerun:",
+          "type": "p"
+        },
+        {
+          "tex": "y - y_1 = m_2(x - x_1)",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Simbol",
+            "Maksud"
+          ],
+          "rows": [
+            [
+              "<em>m₁</em>",
+              "Cerun garis rujukan"
+            ],
+            [
+              "<em>m₂</em>",
+              "Cerun garis baharu"
+            ],
+            [
+              "<em>x₁, y₁</em>",
+              "Titik yang dilalui garis baharu"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "Salingan negatif hanya digunakan pada cerun terhingga bukan sifar. Ia tidak pernah digunakan pada cerun sifar atau cerun yang tidak tertakrif: serenjang dengan mengufuk ialah menegak, dan serenjang dengan menegak ialah mengufuk.",
+          "type": "p"
+        }
+      ],
+      "h2": "Formula Garis Selari dan Serenjang",
+      "id": "parallel-perpendicular-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Pilih Selari atau Serenjang",
+          "type": "h3"
+        },
+        {
+          "text": "Gunakan tab Selari untuk garis dengan cerun yang sama, atau tab Serenjang untuk garis pada sudut tepat dengan garis rujukan.",
+          "type": "p"
+        },
+        {
+          "text": "Huraikan Garis Rujukan",
+          "type": "h3"
+        },
+        {
+          "text": "Gunakan Cerun & Titik apabila anda tahu cerun rujukan dan titik pada garis; tandakan kotak menegak sebaliknya apabila garis rujukan menegak. Gunakan Persamaan & Titik apabila anda mempunyai persamaan seperti y = 2x + 1. Gunakan Dua Titik apabila anda mempunyai dua titik pada garis rujukan.",
+          "type": "p"
+        },
+        {
+          "text": "Masukkan Titik dan Kira",
+          "type": "h3"
+        },
+        {
+          "text": "Masukkan titik yang dilalui garis baharu, kemudian tekan Kira Garis. Kalkulator menunjukkan cerun baharu, persamaan garis baharu, hubungan, dan titik persilangan apabila garis bertemu. Seret titik pada graf untuk mengalihkan garis baharu.",
+          "type": "p"
+        }
+      ],
+      "h2": "Cara Menggunakan Kalkulator Garis Selari dan Serenjang",
+      "id": "how-to-calculate"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Setiap contoh di bawah menunjukkan pengiraan penuh. Pilih &ldquo;Cuba Contoh Ini&rdquo; untuk memuatkannya ke dalam kalkulator di atas.",
+          "type": "p"
+        },
+        {
+          "type": "example",
+          "title": "Contoh 1 — Garis selari",
+          "given": "Diberi: garis rujukan y = 2x + 1 dan titik (3, 4).",
+          "answer": "Jawapan: y = 2x − 2. Garis-garis itu selari dan tidak pernah bersilang.",
+          "steps": [
+            "Cerun rujukan ialah 2, jadi cerun selari juga 2.",
+            "Gantikan ke dalam bentuk titik-cerun: y − 4 = 2(x − 3).",
+            "Permudahkan: y = 2x − 2."
+          ],
+          "mode": "parallel",
+          "values": {},
+          "attrs": {
+            "ref": "slope-point",
+            "slope": "2",
+            "refx": "0",
+            "refy": "1",
+            "px": "3",
+            "py": "4"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Contoh 2 — Garis serenjang",
+          "given": "Diberi: garis rujukan y = 2x + 1 dan titik (3, 4).",
+          "answer": "Jawapan: y = −1/2x + 11/2 (ditunjukkan oleh kalkulator sebagai y = −0.5x + 5.5). Garis-garis itu bertemu pada (9/5, 23/5).",
+          "steps": [
+            "Cerun rujukan ialah 2, jadi cerun serenjang ialah −1/2.",
+            "Gantikan ke dalam bentuk titik-cerun: y − 4 = −1/2(x − 3).",
+            "Permudahkan: y = −1/2x + 11/2."
+          ],
+          "mode": "perpendicular",
+          "values": {},
+          "attrs": {
+            "ref": "slope-point",
+            "slope": "2",
+            "refx": "0",
+            "refy": "1",
+            "px": "3",
+            "py": "4"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Contoh 3 — Serenjang dengan garis mengufuk",
+          "given": "Diberi: garis rujukan y = 3 dan titik (2, 5).",
+          "answer": "Jawapan: x = 2. Garis-garis itu bertemu pada sudut tepat pada (2, 3).",
+          "steps": [
+            "Cerun rujukan ialah 0, jadi garis itu mengufuk.",
+            "Garis serenjang menegak melalui x = 2."
+          ],
+          "mode": "perpendicular",
+          "values": {},
+          "attrs": {
+            "ref": "slope-point",
+            "slope": "0",
+            "refx": "0",
+            "refy": "3",
+            "px": "2",
+            "py": "5"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Contoh 4 — Selari dengan garis menegak",
+          "given": "Diberi: garis rujukan x = 4 dan titik (1, 2).",
+          "answer": "Jawapan: x = 1. Garis-garis itu selari dan tidak pernah bersilang.",
+          "steps": [
+            "Garis rujukan menegak, jadi cerunnya tidak tertakrif.",
+            "Garis selari juga menegak, melalui x = 1."
+          ],
+          "mode": "parallel",
+          "values": {},
+          "attrs": {
+            "ref": "slope-point",
+            "vertical": "true",
+            "refx": "4",
+            "refy": "0",
+            "px": "1",
+            "py": "2"
+          }
+        }
+      ],
+      "h2": "Contoh Kalkulator Garis Selari dan Serenjang",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Garis selari yang berbeza tidak pernah bersilang.** Garis selari dengan pintasan berbeza kekal berjauhan selama-lamanya. Kalkulator melaporkan tiada persilangan bagi mereka.",
+          "type": "p"
+        },
+        {
+          "text": "**Garis bertindih.** Apabila titik laluan terletak pada garis rujukan dan modnya ialah Selari, garis baharu ialah garis yang sama dengan garis rujukan — kalkulator menyatakan demikian secara jelas bukannya memanggilnya garis selari yang berbeza.",
+          "type": "p"
+        },
+        {
+          "text": "**Garis mengufuk dan menegak.** Serenjang dengan mengufuk ialah menegak, dan serenjang dengan menegak ialah mengufuk. Salingan negatif tidak pernah digunakan pada cerun sifar atau tidak tertakrif.",
+          "type": "p"
+        },
+        {
+          "text": "**Sudut tepat memerlukan penskalaan yang sama.** Graf menggunakan penskalaan yang sama pada kedua-dua paksi, jadi penanda sudut tepat bagi garis serenjang ialah sudut tepat yang sebenar — graf yang diregangkan akan menjadikannya kelihatan salah.",
+          "type": "p"
+        }
+      ],
+      "h2": "Kes Khas dan Batasan",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "cari cerun garis daripada dua titik, persamaan, atau kenaikan dan larian, dengan pecahan tepat dan graf.",
+              "href": "/",
+              "name": "Kalkulator Cerun"
+            },
+            {
+              "description": "cari setiap bentuk garis daripada dua titik.",
+              "href": "/line-equation-calculator/",
+              "name": "Kalkulator Persamaan Garis"
+            },
+            {
+              "description": "tulis garis melalui titik yang diketahui dengan cerun yang diketahui.",
+              "href": "/point-slope-form-calculator/",
+              "name": "Kalkulator Bentuk Titik Cerun"
+            },
+            {
+              "description": "tulis garis sebagai y = mx + b.",
+              "href": "/slope-intercept-form-calculator/",
+              "name": "Kalkulator Bentuk Pintasan Cerun"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Kalkulator Berkaitan",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Soalan Lazim",
+    "items": [
+      {
+        "answer": "Gunakan cerun yang sama. Garis selari mempunyai cerun yang sama, jadi jika garis rujukan mempunyai cerun m, garis selari melalui titik (x₁, y₁) ialah y − y₁ = m(x − x₁). Contohnya, garis selari dengan y = 2x + 1 melalui (3, 4) ialah y = 2x − 2.",
+        "question": "Bagaimanakah anda mencari garis selari dengan garis yang diberi?"
+      },
+      {
+        "answer": "Gunakan salingan negatif cerun. Jika garis rujukan mempunyai cerun terhingga bukan sifar m, cerun serenjang ialah −1/m. Garis serenjang dengan y = 2x + 1 melalui (3, 4) mempunyai cerun −1/2 dan persamaan y = −0.5x + 5.5.",
+        "question": "Bagaimanakah anda mencari garis serenjang dengan garis yang diberi?"
+      },
+      {
+        "answer": "Garis menegak. Garis mengufuk mempunyai cerun 0, dan salingan negatif tidak digunakan pada cerun sifar — garis serenjang menegak, dengan cerun yang tidak tertakrif. Contohnya, garis serenjang dengan y = 3 melalui (2, 5) ialah x = 2.",
+        "question": "Apakah yang serenjang dengan garis mengufuk?"
+      },
+      {
+        "answer": "Garis mengufuk. Garis menegak mempunyai cerun yang tidak tertakrif, jadi salingan negatif tidak digunakan padanya — garis serenjang mengufuk, dengan cerun 0. Contohnya, garis serenjang dengan x = 4 melalui (1, 2) ialah y = 2.",
+        "question": "Apakah yang serenjang dengan garis menegak?"
+      },
+      {
+        "answer": "Garis menegak lain. Garis selari dengan x = 4 melalui (1, 2) ialah x = 1: koordinat-x kekal malar dan cerun kekal tidak tertakrif.",
+        "question": "Apakah yang selari dengan garis menegak?"
+      },
+      {
+        "answer": "Garis selari yang berbeza tidak pernah bersilang — ia mempunyai cerun yang sama tetapi pintasan yang berbeza, jadi ia kekal pada jarak yang sama. Satu pengecualian ialah garis bertindih: apabila garis baharu melalui titik pada garis rujukan dengan cerun yang sama, ia garis yang sama, bukan garis selari yang berbeza.",
+        "question": "Adakah garis selari pernah bersilang?"
+      },
+      {
+        "answer": "Garis serenjang sentiasa bersilang pada tepat satu titik, dan ia bertemu pada sudut tepat (90°). Kalkulator menunjukkan titik persilangan dan menanda sudut tepat pada graf.",
+        "question": "Di manakah garis serenjang bersilang?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Cara Menggunakan Kalkulator Garis Selari dan Serenjang",
+    "steps": [
+      {
+        "name": "Pilih Selari atau Serenjang",
+        "text": "Gunakan tab Selari untuk garis dengan cerun yang sama, atau tab Serenjang untuk garis pada sudut tepat dengan garis rujukan."
+      },
+      {
+        "name": "Huraikan Garis Rujukan",
+        "text": "Gunakan Cerun & Titik apabila anda tahu cerun rujukan dan titik pada garis; tandakan kotak menegak sebaliknya apabila garis rujukan menegak. Gunakan Persamaan & Titik apabila anda mempunyai persamaan seperti y = 2x + 1. Gunakan Dua Titik apabila anda mempunyai dua titik pada garis rujukan."
+      },
+      {
+        "name": "Masukkan Titik dan Kira",
+        "text": "Masukkan titik yang dilalui garis baharu, kemudian tekan Kira Garis. Kalkulator menunjukkan cerun baharu, persamaan garis baharu, hubungan, dan titik persilangan apabila garis bertemu. Seret titik pada graf untuk mengalihkan garis baharu."
+      }
+    ]
+  },
+  "tryIt": "Cuba Contoh Ini",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Laman Utama"
+    },
+    {
+      "label": "Kalkulator Garis Selari dan Serenjang"
+    }
+  ],
+  "authorNote": "<strong>Pengarang: James Smith</strong><br />\nKandungan matematik di halaman ini mengikut CalculatorSlope\n<a href=\"/editorial-policy/\">piawaian editorial</a>: formula\ndisahkan, contoh dikerjakan daripada kalkulator itu sendiri, dan\nkes-kes khas dinyatakan dengan jelas."
+}

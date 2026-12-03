@@ -1,0 +1,68 @@
+---
+/**
+ * CalculatorLayout.astro — wrapper for calculator pages.
+ * Adds a compact breadcrumb trail on subpages (omitted on the homepage).
+ * In Phase 2 the only calculator page is the homepage, so no breadcrumb
+ * is rendered here yet; the prop exists for Phase 4 sub-calculators.
+ *
+ * i18n props (locale, dir, chrome, alternates, ogLocale,
+ * ogLocaleAlternates, isTranslated, pageSlug) pass straight through to
+ * BaseLayout; trust pages omit them and keep English behaviour.
+ */
+import BaseLayout from './BaseLayout.astro';
+import type { AlternateLink } from '../components/seo/Seo.astro';
+import type { ChromeContent } from '../i18n/content.ts';
+
+export interface BreadcrumbItem {
+	label: string;
+	href?: string;
+}
+
+export interface Props {
+	title: string;
+	description: string;
+	canonicalPath?: string;
+	ogImage?: string;
+	/** Alt text for the og:image; passed through to BaseLayout/Seo. */
+	ogImageAlt?: string;
+	jsonLd?: Record<string, unknown>[];
+	noindex?: boolean;
+	breadcrumbs?: BreadcrumbItem[];
+	locale?: string;
+	dir?: 'ltr' | 'rtl';
+	chrome?: ChromeContent;
+	alternates?: AlternateLink[];
+	ogLocale?: string;
+	ogLocaleAlternates?: string[];
+	isTranslated?: boolean;
+	pageSlug?: string | null;
+	/** aria-label for the breadcrumb nav; from chrome when available. */
+	breadcrumbLabel?: string;
+}
+
+const { breadcrumbs, breadcrumbLabel = 'Breadcrumb', ...baseProps } = Astro.props;
+---
+
+<BaseLayout {...baseProps}>
+	{
+		breadcrumbs && breadcrumbs.length > 0 && (
+			<nav aria-label={breadcrumbLabel} class="container" style="padding-top: 12px;">
+				<ol
+					style="list-style: none; display: flex; gap: 8px; margin: 0; padding: 0; font-size: 14px;"
+				>
+					{breadcrumbs.map((item, i) => (
+						<li style="display: flex; gap: 8px; align-items: center;">
+							{i > 0 && <span aria-hidden="true">/</span>}
+							{item.href ? (
+								<a href={item.href}>{item.label}</a>
+							) : (
+								<span aria-current="page">{item.label}</span>
+							)}
+						</li>
+					))}
+				</ol>
+			</nav>
+		)
+	}
+	<slot />
+</BaseLayout>

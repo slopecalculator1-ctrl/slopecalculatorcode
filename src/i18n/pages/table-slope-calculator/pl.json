@@ -1,0 +1,374 @@
+{
+  "slug": "table-slope-calculator",
+  "title": "Kalkulator nachylenia z tabeli i wykresu – kroki i sprawdzenia 2027",
+  "description": "Znajdź nachylenie na podstawie tabeli wartości lub wykresu w 2027 roku. Zobacz nachylenie między kolejnymi wierszami, sprawdź, czy punkty są współliniowe, i uzyskaj kroki.",
+  "h1": "Kalkulator nachylenia z tabeli i wykresu",
+  "lead": "**Kalkulator nachylenia z tabeli i wykresu** znajduje nachylenie na podstawie tabeli wartości x i y lub punktów na wykresie. Zobacz nachylenie między każdą parą kolejnych wierszy, sprawdź, czy punkty są współliniowe, i uzyskaj rozwiązania krok po kroku.",
+  "calculator": {
+    "ui": {
+      "heading": "Kalkulator nachylenia z tabeli",
+      "modeTabsLabel": "Tryb kalkulatora",
+      "tableTab": "Dane z tabeli",
+      "graphTab": "Dane z wykresu",
+      "tableHint": "Wprowadź pary współrzędnych w tabeli, a następnie wybierz, które dwa wiersze mają być punktem A i punktem B. Kalkulator pokazuje nachylenie między każdą parą kolejnych wierszy.",
+      "removeRowHidden": "Usuń wiersz",
+      "addRow": "Dodaj wiersz",
+      "graphHint": "Wskazówka: przeciągnij dowolny punkt na wykresie, kliknij punkt, aby go zaznaczyć, lub kliknij puste miejsce, aby dodać punkt. Współrzędne poniżej to dwa zaznaczone punkty i pozostają zsynchronizowane z tabelą.",
+      "pointALegend": "Punkt A (zaznaczony)",
+      "pointBLegend": "Punkt B (zaznaczony)",
+      "pointAHeader": "Punkt A",
+      "pointBHeader": "Punkt B",
+      "xLabel": "X",
+      "yLabel": "Y",
+      "inputFormatHint": "Wpisz liczbę, ułamek dziesiętny lub zwykły.",
+      "calculate": "Oblicz nachylenie",
+      "reset": "Resetuj",
+      "tryExample": "Wypróbuj przykład",
+      "resultEmpty": "Wprowadź co najmniej dwa punkty w tabeli, aby znaleźć nachylenie.",
+      "resultLabel": "Nachylenie",
+      "primaryNoteConstant": "Stałe nachylenie — każde nachylenie przedziału jest takie samo, więc punkty leżą na jednej prostej.",
+      "resultsHeading": "Wynik",
+      "copyButton": "Kopiuj wynik",
+      "graphSummary": "Wykres",
+      "zoomIn": "Przybliż",
+      "zoomOut": "Oddal",
+      "graphReset": "Resetuj wykres",
+      "detailsSummary": "Szczegółowe wyniki",
+      "resClassificationLabel": "Klasyfikacja",
+      "resIntervalsLabel": "Nachylenia przedziałów",
+      "resSelectedLabel": "Nachylenie między zaznaczonymi punktami",
+      "resEquationLabel": "Równanie prostej",
+      "resYInterceptLabel": "Przecięcie z osią y",
+      "stepsHeading": "Rozwiązanie krok po kroku",
+      "stepsEmpty": "Kroki obliczeń pojawią się tutaj po obliczeniu nachylenia.",
+      "copySuccess": "Skopiowano do schowka.",
+      "copyFailed": "Kopiowanie nie powiodło się — zaznacz wyniki ręcznie.",
+      "copyTitle": "Kalkulator nachylenia z tabeli i wykresu — CalculatorSlope",
+      "classificationConstant": "Stałe nachylenie (współliniowe)",
+      "classificationNonconstant": "Niestałe nachylenia (niewspółliniowe)",
+      "classificationVertical": "Przedział pionowy",
+      "classificationIdentical": "Identyczne punkty",
+      "errorEmpty": "Sprawdź dane powyżej — nachylenia nie można jeszcze obliczyć.",
+      "graphDescEmpty": "Nie pokazano jeszcze żadnego wykresu. Wprowadź prawidłowe wartości, aby narysować punkty.",
+      "statusReset": "Kalkulator zresetowany. Wprowadź wartości, aby znaleźć nachylenie.",
+      "removeButton": "Usuń",
+      "graphAriaLabel": "Interaktywny wykres współrzędnych tabeli",
+      "graphTitle": "Wykres tabeli",
+      "graphDescription": "Interaktywny wykres pokazujący każdy punkt z tabeli. Przeciągnij punkt, aby go zmienić, kliknij punkt, aby go zaznaczyć, lub kliknij puste miejsce, aby dodać punkt. Użyj klawiszy strzałek, gdy punkt jest zaznaczony.",
+      "graphRunLabel": "Bieg: {run}",
+      "graphRiseLabel": "Wzrost: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphUndefinedSlope": "Nachylenie nieokreślone",
+      "graphPointAriaDraggable": "Wiersz {n} w punkcie ({x}, {y}){selected}. Użyj klawiszy strzałek, aby go przesunąć, Enter, aby go zaznaczyć.",
+      "graphPointAriaStatic": "Wiersz {n} w punkcie ({x}, {y})",
+      "graphPointSelectedSuffix": ", zaznaczony jako punkt {tag}",
+      "graphEmptyText": "Wprowadź punkty w tabeli, aby je narysować."
+    },
+    "templates": {
+      "stepNumberedTitle": "Krok {n}: {title}",
+      "errorRowBoth": "Wiersz {n}: wprowadź zarówno wartość X, jak i Y.",
+      "errorRowX": "Wiersz {n} (X): {error}",
+      "errorRowY": "Wiersz {n} (Y): {error}",
+      "errorEmptyTable": "Tabela jest pusta. Wprowadź co najmniej dwa punkty.",
+      "errorTooFewPoints": "Wprowadź co najmniej dwa punkty, aby znaleźć nachylenie.",
+      "stepTitleReadPoints": "Odczytaj punkty z tabeli",
+      "stepReadDetail": "Tabela zawiera punkty {points}.",
+      "intervalIdentical": "Wiersze {a} → {b}: {from} i {to} to ten sam punkt, więc nie ma nachylenia.",
+      "intervalVertical": "Wiersze {a} → {b}: m = ({y2} − {y1}) / ({x2} − {x1}) = {rise} / 0 — nieokreślone.",
+      "intervalSlope": "Wiersze {a} → {b}: m = ({y2} − {y1}) / ({x2} − {x1}) = {rise} / {run} = {slope}.",
+      "stepTitleIntervals": "Znajdź nachylenie między każdą parą kolejnych wierszy",
+      "intervalsFormula": "mᵢ = (yᵢ₊₁ − yᵢ) / (xᵢ₊₁ − xᵢ)",
+      "stepTitleCompare": "Porównaj nachylenia przedziałów",
+      "stepCompareConstantDetail": "Każde nachylenie przedziału wynosi {slope}, więc punkty leżą na jednej prostej.",
+      "stepCompareConstantResult": "Stałe nachylenie: m = {slope}.",
+      "stepTitleEquation": "Znajdź równanie prostej",
+      "equationFormula": "y = mx + b",
+      "equationSubstitution": "b = y₁ − m·x₁ = {y} − {slope} × {x} = {b}.",
+      "equationDetail": "Przecięcie z osią y wynika z dowolnego punktu na prostej.",
+      "equationResultFallback": "y = {slope}x + {b}",
+      "stepCompareNonconstantDetail": "Nachylenia przedziałów wynoszą {values}, więc punkty nie leżą na jednej prostej.",
+      "stepCompareNoSlopeResult": "Brak jednego stałego nachylenia.",
+      "stepCompareVerticalDetail": "Co najmniej jeden przedział jest pionowy: dwa wiersze mają tę samą wartość x przy różnych wartościach y, więc ten przedział nie ma nachylenia.",
+      "stepCompareIdenticalDetail": "Dwa kolejne wiersze zawierają ten sam punkt, więc ta para nie ma nachylenia i nie wyznacza kierunku.",
+      "stepTitleSelected": "Nachylenie między zaznaczonymi punktami",
+      "stepSelectedIdenticalDetail": "Zaznaczone punkty {a} i {b} są identyczne, więc nie wyznaczają jednej prostej.",
+      "stepSelectedIdenticalResult": "Brak jednej prostej.",
+      "selectedFormula": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "stepSelectedUndefinedSub": "m = ({y2} − {y1}) / ({x2} − {x1}) = {rise} / 0.",
+      "stepSelectedUndefinedDetail": "Bieg wynosi zero, więc dzielenie przez zero nie jest zdefiniowane, a nachylenie jest nieokreślone.",
+      "stepSelectedUndefinedResult": "Nachylenie między zaznaczonymi punktami: nieokreślone.",
+      "stepSelectedSub": "m = ({y2} − {y1}) / ({x2} − {x1}) = {rise} / {run} = {slope}.",
+      "stepSelectedDetail": "Zaznaczone punkty to {a} i {b}.",
+      "stepSelectedResult": "Nachylenie między zaznaczonymi punktami: m = {slope}.",
+      "primaryDecimalExact": "Przybliżenie dziesiętne: {value}",
+      "primaryDecimalApprox": "Przybliżenie dziesiętne: ≈ {value}",
+      "primaryNoteNonconstant": "Niestałe nachylenia — nachylenia przedziałów różnią się, więc punkty nie leżą na jednej prostej.",
+      "primaryNoteVertical": "Nieokreślone nachylenie — co najmniej jeden przedział jest pionowy. Nachylenie jest nieokreślone, ponieważ zmiana pozioma wynosi zero.",
+      "primaryNoteIdentical": "Dwa wiersze zawierają identyczne punkty, więc nie wyznaczają jednej prostej.",
+      "primaryNoSingleSlope": "Brak jednego nachylenia",
+      "primaryUndefined": "Nieokreślone",
+      "primaryNoUniqueLine": "Brak jednoznacznej prostej",
+      "intervalNoSlope": "Wiersze {a} → {b}: brak nachylenia",
+      "intervalUndefined": "Wiersze {a} → {b}: nieokreślone",
+      "intervalSlopeDetail": "Wiersze {a} → {b}: {slope}",
+      "resSelectedWithClassification": "{slope} ({classification})",
+      "radioAriaA": "Użyj wiersza {n} jako punktu A",
+      "radioAriaB": "Użyj wiersza {n} jako punktu B",
+      "inputAriaX": "Wartość X wiersza {n}",
+      "inputAriaY": "Wartość Y wiersza {n}",
+      "removeAria": "Usuń wiersz {n}",
+      "intervalSlopeWithLabel": "Wiersze {a} → {b}: nachylenie {slope}",
+      "intervalLabelPrefix": "Nachylenia przedziałów — ",
+      "statusConstant": "Stałe nachylenie wynosi {slope}. Punkty są współliniowe.",
+      "statusNonconstant": "Nachylenia przedziałów różnią się. Nie ma jednego stałego nachylenia.",
+      "statusVertical": "Nachylenie jest nieokreślone. Co najmniej jeden przedział jest pionowy.",
+      "statusIdentical": "Brak jednej prostej: dwa wiersze zawierają identyczne punkty.",
+      "copyPoints": "Punkty: {points}",
+      "copyClassification": "Klasyfikacja: {classification}",
+      "copyIntervalSlope": "Wiersze przedziału {a} → {b}: {slope}",
+      "copyIntervalIdentical": "Wiersze przedziału {a} → {b}: brak nachylenia (identyczne punkty)",
+      "copyIntervalUndefined": "Wiersze przedziału {a} → {b}: nieokreślone (pionowe)",
+      "copyConstantSlope": "Stałe nachylenie: {slope}",
+      "copyConstantSlopeNone": "Stałe nachylenie: brak",
+      "copySelectedSlope": "Nachylenie między zaznaczonymi punktami: {slope}",
+      "copySelectedClassification": "Nachylenie między zaznaczonymi punktami: {classification}",
+      "copyEquation": "Równanie: {equation}",
+      "copyEquationEmpty": "Równanie: —",
+      "graphDescConstant": "Wykres punktów tabeli {points}. Punkty są współliniowe przy stałym nachyleniu {slope}.",
+      "graphDescNonconstant": "Wykres punktów tabeli {points}. Punkty nie są współliniowe, więc żadna pojedyncza prosta do nich nie pasuje.",
+      "graphDescVertical": "Wykres punktów tabeli {points}. Co najmniej jeden przedział jest pionowy, więc jego nachylenie jest nieokreślone.",
+      "graphDescIdentical": "Wykres punktów tabeli {points}. Dwa wiersze zawierają identyczne punkty, więc nie wyznaczono jednej prostej."
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Diagram kalkulatora nachylenia z tabeli i wykresu: nachylenie 2 — współliniowe punkty z tabeli",
+          "caption": "Kalkulator nachylenia z tabeli i wykresu — nachylenie 2 — współliniowe punkty z tabeli",
+          "height": 300,
+          "src": "/images/table-slope-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "Tabela wartości zawiera pary współrzędnych x i y, zwykle uporządkowane według x. Nachylenie z tabeli znajduje się poprzez porównanie kolejnych wierszy: dla każdej pary wierszy nachylenie między nimi to zmiana y podzielona przez zmianę x. Gdy każde nachylenie przedziału jest takie samo, punkty leżą na jednej prostej, a ta wspólna wartość jest nachyleniem prostej.",
+          "type": "p"
+        },
+        {
+          "text": "Gdy nachylenia przedziałów różnią się, punkty nie tworzą prostej. W takim przypadku nie ma jednego nachylenia dla całej tabeli — ale nachylenie między dowolnymi dwoma wybranymi punktami jest nadal znaczącą liczbą: jest to średnia szybkość zmian między tymi dwoma punktami.",
+          "type": "p"
+        }
+      ],
+      "h2": "Czym jest nachylenie z tabeli?",
+      "id": "what-is-slope-from-a-table"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Nachylenie między kolejnymi wierszami i oraz i + 1 wynosi:",
+          "type": "p"
+        },
+        {
+          "tex": "m_i = \\frac{y_{i+1} - y_i}{x_{i+1} - x_i}",
+          "type": "formula"
+        },
+        {
+          "text": "Nachylenie między dowolnymi dwoma zaznaczonymi punktami to zwykły wzór na nachylenie:",
+          "type": "p"
+        },
+        {
+          "tex": "m = \\frac{y_2 - y_1}{x_2 - x_1}",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Symbol",
+            "Znaczenie"
+          ],
+          "rows": [
+            [
+              "<em>m&#8322;</em>",
+              "Nachylenie przedziału między wierszami i oraz i + 1"
+            ],
+            [
+              "<em>x&#8322;, y&#8322;</em>",
+              "Współrzędne w wierszu i tabeli"
+            ],
+            [
+              "<em>x<sub>i+1</sub>, y<sub>i+1</sub></em>",
+              "Współrzędne w następnym wierszu"
+            ],
+            [
+              "<em>y<sub>i+1</sub> &minus; y<sub>i</sub></em>",
+              "Zmiana pionowa (wzrost) w przedziale"
+            ],
+            [
+              "<em>x<sub>i+1</sub> &minus; x<sub>i</sub></em>",
+              "Zmiana pozioma (bieg) w przedziale"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "Tabela jest współliniowa, gdy każde nachylenie przedziału jest określone i równe. Wtedy wspólne nachylenie m i dowolny wiersz dają równanie prostej y = mx + b, przy b = y &minus; m&middot;x. Tabela z pionowym przedziałem (ten sam x, różne y) ma nieokreślone nachylenie dla tego przedziału, a identyczne wiersze w ogóle nie mają nachylenia.",
+          "type": "p"
+        }
+      ],
+      "h2": "Wzór na nachylenie z tabeli",
+      "id": "slope-from-a-table-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Wprowadź swoje punkty w powyższej tabeli, jedną parę na wiersz, w kolejności. Kalkulator oblicza nachylenie między każdą parą kolejnych wierszy i porównuje je:",
+          "type": "p"
+        },
+        {
+          "items": [
+            "**Wprowadź wiersze.** Wpisz wartość x i y w każdym wierszu. Użyj Dodaj wiersz, aby dodać więcej punktów, lub Usuń, aby usunąć wiersz. Ułamki i liczby dziesiętne są akceptowane.",
+            "**Odczytaj nachylenia przedziałów.** Każda kolejna para daje jedno nachylenie przedziału, pokazane pod tabelą i w rozwiązaniu krok po kroku.",
+            "**Porównaj je.** Jeśli wszystkie nachylenia przedziałów są równe, tabela jest współliniowa, a ta wartość jest nachyleniem prostej. Jeśli różnią się, nie ma jednego stałego nachylenia.",
+            "**Wybierz dwa punkty.** Użyj przycisków opcji Punkt A i Punkt B, aby wybrać dowolne dwa wiersze. Kalkulator pokazuje nachylenie, wzrost i bieg między dokładnie tymi dwoma punktami, a wykres je wyróżnia."
+          ],
+          "type": "steps"
+        }
+      ],
+      "h2": "Jak korzystać z kalkulatora nachylenia z tabeli i wykresu",
+      "id": "how-to-find-slope-from-a-table"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Przełącz na tryb Wykres, aby pracować bezpośrednio z naniesionymi punktami. Przeciągnij dowolny punkt, aby go przesunąć — tabela aktualizuje się odpowiednio. Kliknij punkt, aby zaznaczyć go jako punkt A, i kliknij inny, aby zaznaczyć go jako punkt B; wykres rysuje odcinek między nimi z trójkątem wzrostu i biegu, a kalkulator pokazuje nachylenie. Kliknij puste miejsce na wykresie, aby dodać nowy punkt do tabeli.",
+          "type": "p"
+        },
+        {
+          "text": "Każdy punkt z tabeli jest naniesiony. Punkty są łączone w kolejności wierszy, aby można było zobaczyć kształt danych, ale wykres rysuje pełną prostą przez zaznaczone punkty tylko wtedy, gdy tabela jest współliniowa. Punkty niewspółliniowe nigdy nie są pokazywane jako jedna dokładna prosta.",
+          "type": "p"
+        }
+      ],
+      "h2": "Jak znaleźć nachylenie na podstawie wykresu",
+      "id": "how-to-find-slope-from-a-graph"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Każdy przykład poniżej pokazuje pełne obliczenie. Wybierz „Wypróbuj przykład”, aby wczytać go do kalkulatora powyżej.",
+          "type": "p"
+        },
+        {
+          "html": "<div class=\"example-list\"><article class=\"example-card\"><h3>Przykład 1 — Tabela współliniowa</h3><p class=\"example-given\">Dane: tabela (1, 3), (3, 7), (5, 11).</p><ol><li>Nachylenia przedziałów: m&#8321; = (7 &minus; 3) / (3 &minus; 1) = 4 / 2 = 2; m&#8322; = (11 &minus; 7) / (5 &minus; 3) = 4 / 2 = 2.</li><li>Oba nachylenia przedziałów wynoszą 2, więc punkty są współliniowe.</li><li>Przecięcie z osią y wynosi b = 3 &minus; 2 &times; 1 = 1, więc prosta to y = 2x + 1.</li></ol><p><span class=\"example-answer\">Odpowiedź: m = 2. Równanie prostej to y = 2x + 1.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-table-example=\"collinear\">Wypróbuj przykład</button></article><article class=\"example-card\"><h3>Przykład 2 — Tabela niewspółliniowa</h3><p class=\"example-given\">Dane: tabela (1, 3), (3, 7), (5, 12).</p><ol><li>Nachylenia przedziałów: m&#8321; = (7 &minus; 3) / (3 &minus; 1) = 4 / 2 = 2; m&#8322; = (12 &minus; 7) / (5 &minus; 3) = 5 / 2.</li><li>Nachylenia przedziałów 2 i 5/2 nie są równe, więc punkty nie leżą na jednej prostej.</li><li>Nachylenie między pierwszym a ostatnim punktem wynosi (12 &minus; 3) / (5 &minus; 1) = 9 / 4, ale to tylko nachylenie odcinka je łączącego.</li></ol><p><span class=\"example-answer\">Odpowiedź: brak jednego stałego nachylenia. Nachylenia przedziałów wynoszą 2 i 5/2.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-table-example=\"noncollinear\">Wypróbuj przykład</button></article><article class=\"example-card\"><h3>Przykład 3 — Tabela stała, nachylenie zerowe</h3><p class=\"example-given\">Dane: tabela (0, 5), (2, 5), (4, 5).</p><ol><li>Nachylenia przedziałów: m&#8321; = (5 &minus; 5) / (2 &minus; 0) = 0 / 2 = 0; m&#8322; = (5 &minus; 5) / (4 &minus; 2) = 0 / 2 = 0.</li><li>Oba nachylenia przedziałów wynoszą 0, więc punkty są współliniowe na prostej poziomej.</li></ol><p><span class=\"example-answer\">Odpowiedź: m = 0. Prosta to y = 5.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-table-example=\"constant-zero\">Wypróbuj przykład</button></article></div>",
+          "type": "html"
+        }
+      ],
+      "h2": "Przykłady kalkulatora nachylenia z tabeli i wykresu",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Tabele niewspółliniowe.** Gdy nachylenia przedziałów różnią się, tabela nie opisuje jednej prostej i nie istnieje jedno nachylenie. Kalkulator zgłasza to wprost i nadal podaje nachylenie między dowolnymi dwoma zaznaczonymi punktami.",
+          "type": "p"
+        },
+        {
+          "text": "**Przedziały pionowe.** Dwa wiersze o tej samej wartości x i różnych wartościach y tworzą pionowy przedział, którego nachylenie jest nieokreślone. Tabela zawierająca taki przedział nie ma jednego stałego nachylenia.",
+          "type": "p"
+        },
+        {
+          "text": "**Identyczne wiersze.** Dwa wiersze o tym samym x i tym samym y to jeden punkt, a nie kierunek. Nie mają nachylenia i same nie wyznaczają prostej.",
+          "type": "p"
+        },
+        {
+          "text": "**Brak linii regresji.** Ten kalkulator podaje dokładne nachylenia między wprowadzonymi punktami. Nie dopasowuje linii najlepszego dopasowania (regresji) przez rozproszone punkty, ponieważ linia regresji jest przybliżeniem, a nie dokładnym nachyleniem danych.",
+          "type": "p"
+        },
+        {
+          "text": "**Kolejność wierszy ma znaczenie.** Nachylenia przedziałów są obliczane między kolejnymi wierszami w pokazanej kolejności. Zmiana kolejności wierszy zmienia, które pary są porównywane, więc zachowaj tabelę w kolejności, w jakiej podano wartości.",
+          "type": "p"
+        }
+      ],
+      "h2": "Przypadki szczególne i ograniczenia",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "znajdź nachylenie na podstawie dwóch punktów, równania albo wzrostu i biegu, z interaktywnym wykresem i rozwiązaniami krok po kroku.",
+              "href": "/",
+              "name": "Kalkulator nachylenia"
+            },
+            {
+              "description": "znajdź każdą postać prostej na podstawie dwóch punktów.",
+              "href": "/line-equation-calculator/",
+              "name": "Kalkulator równania prostej"
+            },
+            {
+              "description": "znajdź średnią szybkość zmian funkcji w przedziale lub między dwoma punktami.",
+              "href": "/average-rate-change-calculator/",
+              "name": "Kalkulator średniej szybkości zmian"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Powiązane kalkulatory",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Często zadawane pytania",
+    "items": [
+      {
+        "answer": "Oblicz nachylenie między każdą parą kolejnych wierszy: m = (y₂ − y₁) / (x₂ − x₁) dla wierszy 1 i 2, potem wierszy 2 i 3 itd. Jeśli każde nachylenie przedziału jest takie samo, ta wartość jest nachyleniem prostej przechodzącej przez tabelę. Jeśli nachylenia przedziałów różnią się, punkty nie leżą na jednej prostej.",
+        "question": "Jak znaleźć nachylenie na podstawie tabeli?"
+      },
+      {
+        "answer": "Oznacza to, że punkty nie są współliniowe — nie leżą na jednej prostej — więc nie ma jednego stałego nachylenia dla całej tabeli. Nadal możesz znaleźć nachylenie między dowolnymi dwoma zaznaczonymi punktami, ale to nachylenie opisuje tylko odcinek między tymi dwoma punktami.",
+        "question": "Co to znaczy, że nachylenia przedziałów są różne?"
+      },
+      {
+        "answer": "Tak, gdy tabela jest współliniowa. Gdy znasz stałe nachylenie m, znajdź przecięcie z osią y z dowolnego wiersza przy b = y − m·x, a następnie zapisz y = mx + b. Na przykład tabela (1, 3), (3, 7), (5, 11) ma nachylenie 2 i b = 3 − 2 × 1 = 1, więc równanie to y = 2x + 1.",
+        "question": "Czy mogę znaleźć równanie prostej na podstawie tabeli?"
+      },
+      {
+        "answer": "Ten przedział jest pionowy: bieg wynosi zero, więc jego nachylenie jest nieokreślone. Tabela zawierająca pionowy przedział nie ma jednego stałego nachylenia, ponieważ dzielenie przez zero nie jest zdefiniowane.",
+        "question": "Co się dzieje, gdy dwa wiersze mają tę samą wartość x?"
+      },
+      {
+        "answer": "Dwa identyczne wiersze to ten sam punkt, więc nie mają nachylenia i nie wyznaczają kierunku. Kalkulator zgłasza, że dla tej pary nie ma jednej prostej, zamiast pokazywać nachylenie.",
+        "question": "Co się dzieje, gdy dwa wiersze są identyczne?"
+      },
+      {
+        "answer": "Wybierz dwa punkty na prostej i użyj wzrostu na bieg: nachylenie = (zmiana y) / (zmiana x). W trybie Wykres powyżej przeciągnij punkty na wykresie lub kliknij punkt, aby go zaznaczyć, a kalkulator pokaże wzrost, bieg i nachylenie między dwoma zaznaczonymi punktami.",
+        "question": "Jak znaleźć nachylenie na podstawie wykresu?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Jak korzystać z kalkulatora nachylenia z tabeli i wykresu",
+    "steps": [
+      {
+        "name": "Jak znaleźć nachylenie na podstawie tabeli",
+        "text": "Wprowadź swoje punkty w powyższej tabeli, jedną parę na wiersz, w kolejności. Kalkulator oblicza nachylenie między każdą parą kolejnych wierszy i porównuje je:"
+      },
+      {
+        "name": "Jak znaleźć nachylenie na podstawie wykresu",
+        "text": "Przełącz na tryb Wykres, aby pracować bezpośrednio z naniesionymi punktami. Przeciągnij dowolny punkt, aby go przesunąć — tabela aktualizuje się odpowiednio. Kliknij punkt, aby zaznaczyć go jako punkt A, i kliknij inny, aby zaznaczyć go jako punkt B; wykres rysuje odcinek między nimi z trójkątem wzrostu i biegu, a kalkulator pokazuje nachylenie. Kliknij puste miejsce na wykresie, aby dodać nowy punkt do tabeli."
+      }
+    ]
+  },
+  "tryIt": "Wypróbuj przykład",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Strona główna"
+    },
+    {
+      "label": "Kalkulator nachylenia z tabeli i wykresu"
+    }
+  ],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nTreść matematyczna na tej stronie jest zgodna ze standardami redakcyjnymi CalculatorSlope: wzory są\nzweryfikowane, przykłady są opracowane na podstawie samego kalkulatora, a\nprzypadki szczególne są podane wprost."
+}

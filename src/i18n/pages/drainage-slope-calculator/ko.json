@@ -1,0 +1,630 @@
+{
+  "slug": "drainage-slope-calculator",
+  "title": "배수 경사 계산기 – 경사, 각도 및 낙차 2027",
+  "description": "2027년 낙차와 거리로부터 표면 배수 경사를 계산하세요. 퍼센트 경사, 각도, 비율, 피트당 낙차를 구하거나 경사에 필요한 낙차를 찾으세요.",
+  "h1": "배수 경사 계산기",
+  "lead": "이 **배수 경사 계산기**는 낙차와 거리로부터 배수용 표면의 경사를 계산합니다. 고도 낙차와 수평 거리를 입력하면 계산기는 퍼센트 경사, 각도, 비율, 피트당 낙차를 보여줍니다.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "배수 경사 계산기",
+      "modeDropDistance": "낙차와 거리",
+      "modeGradeDistance": "경사와 거리",
+      "dropLabel": "낙차(인치)",
+      "dropHint": "고도 낙차를 인치 단위로 입력하세요.",
+      "distanceFtLabel": "거리(피트)",
+      "distanceFtHint": "수평 거리를 피트 단위로 입력하세요.",
+      "percentLabel": "퍼센트 경사(%)",
+      "percentHint": "퍼센트 경사를 입력하세요.",
+      "calculateButton": "배수 경사 계산",
+      "modeLabel": "계산기 모드",
+      "resetButton": "초기화",
+      "tryExampleButton": "예제 시도",
+      "resultsHeading": "결과",
+      "copyButton": "결과 복사",
+      "graphSummary": "그래프",
+      "zoomInButton": "확대",
+      "zoomOutButton": "축소",
+      "graphResetButton": "그래프 초기화",
+      "detailsSummary": "자세한 결과",
+      "stepsHeading": "단계별 풀이",
+      "copyTitle": "배수 경사 계산기 — CalculatorSlope",
+      "resultEmptyInitial": "낙차와 거리를 입력하여 배수 경사를 계산하세요.",
+      "stepsEmpty": "계산 단계는 결과를 계산한 후에 여기에 표시됩니다.",
+      "graphTitle": "기울기 그래프",
+      "graphDescription": "두 점을 지나는 직선을 보여주는 인터랙티브 그래프. 점을 드래그하여 변경하거나, 점에 포커스가 있을 때 방향키를 사용하세요.",
+      "graphAriaLabel": "인터랙티브 좌표 그래프",
+      "graphUndefinedSlopeLabel": "정의되지 않은 기울기",
+      "graphEmptyText": "두 점을 입력하여 직선을 그리세요."
+    },
+    "templates": {
+      "inFt": "{p0} in/ft",
+      "uphill": "오르막",
+      "downhill": "내리막",
+      "level": "수평",
+      "noLine": "직선 없음",
+      "identifyTheRiseAndThe": "상승과 수평 거리 확인하기",
+      "riseRun": "상승 = {p0}, 수평 거리 = {p1}({p2}).",
+      "noUniqueLine": "유일한 직선 없음",
+      "riseAndRunAreBoth": "상승과 수평 거리가 모두 0이므로 두 점이 동일하고 하나의 기울기가 존재하지 않습니다.",
+      "divideRiseByRun": "상승을 수평 거리로 나누기",
+      "mRiseRun": "m = 상승 / 수평 거리",
+      "m0": "m = {p0} / 0",
+      "divisionByZeroIsNot": "0으로 나누는 것은 정의되지 않으므로 기울기는 정의되지 않습니다. 직선은 수직입니다.",
+      "slopeUndefined": "기울기: 정의되지 않음",
+      "divideRiseByRunTo": "상승을 수평 거리로 나누어 기울기 구하기",
+      "m": "m = {p0} / {p1} = {p2}",
+      "asADecimalM": "소수로는 m ≈ {p0}.",
+      "asADecimalM2": "소수로는 m = {p0}.",
+      "slopeM": "기울기 m = {p0}",
+      "convertTheSlopeToA": "기울기를 퍼센트 경사로 변환하기",
+      "gradeM100": "경사% = m × 100",
+      "grade100": "경사% = {p0} × 100 = {p1}",
+      "grade": "경사: {p0}",
+      "convertTheSlopeToAn": "기울기를 각도로 변환하기",
+      "θArctanM": "θ = arctan(m)",
+      "θArctan": "θ = arctan({p0}) = {p1}",
+      "theSignedAngleIsThe": "부호 있는 각도는 {p0}, 직선 경사각은 {p1}입니다.",
+      "angleSigned": "각도: {p0}(부호 있음)",
+      "slopeM2": "기울기 (m)",
+      "decimalSlope": "소수 기울기",
+      "percentGrade": "퍼센트 경사",
+      "signedAngle": "부호 있는 각도",
+      "lineInclination": "직선 경사각",
+      "ratio1N": "비율 (1:N)",
+      "ratioHV": "비율(수평:수직)",
+      "inchesPerFoot": "피트당 인치",
+      "millimetresPerMetre": "미터당 밀리미터",
+      "mmM": "{p0} mm/m",
+      "undefined": "정의되지 않음",
+      "noLineIsDrawnRise": "직선이 그려지지 않았습니다. 상승과 수평 거리가 모두 0이므로 유일한 직선이 존재하지 않습니다.",
+      "graphOfTheVerticalRise": "수직 {p0}의 그래프: 상승 {p1}, 수평 거리는 0. 기울기는 정의되지 않습니다.",
+      "graphOfTheAsA": "{p0}을 직각삼각형으로 나타낸 그래프: 상승 {p1}, ",
+      "andRunTheSlopeIs": "수평 거리 {p0}. 기울기는 {p1} ",
+      "gradeSignedAngle": "({p0} 경사, {p1} 부호 있는 각도).",
+      "riseAndRunAreBoth2": "상승과 수평 거리가 모두 0이므로 계산할 기울기가 없습니다.",
+      "undefinedSlopeTheLineIs": "정의되지 않은 기울기 — 직선은 수직입니다. 수평 변화가 0이므로 기울기는 정의되지 않습니다.",
+      "zeroSlopeTheSurfaceIs": "기울기 0 — 표면은 수평입니다.",
+      "gradeSignedAngleInclination": "{p0} 경사, {p1}({p2} 부호 있는 각도, {p3} 경사각).",
+      "calculatorslope": "{p0} — CalculatorSlope",
+      "riseRun2": "상승: {p0}, 수평 거리: {p1}",
+      "slope": "기울기: {p0}({p1})",
+      "slope2": "기울기: {p0}",
+      "signedAngle2": "부호 있는 각도: {p0}",
+      "ratio": "비율: {p0}",
+      "slopeRatio": "기울기 비율",
+      "slopeLength": "경사 길이",
+      "riseOverRun": "상승 / 수평 거리",
+      "1Level": "1:∞(수평)",
+      "theSurfaceIsLevelThere": "표면은 수평입니다. 어떤 수평 거리에 대해서도 상승이 없으므로 비율에는 유한한 N이 존재하지 않습니다.",
+      "1UnitOfRiseFor": "수평 거리 {p0}단위당 1단위 상승({p1} 경사, {p2}).",
+      "percentGradeConvertedToA": "퍼센트 경사를 기울기로 변환",
+      "convertThePercentGradeTo": "퍼센트 경사를 소수 기울기로 변환하기",
+      "mPercent100": "m = 퍼센트 / 100",
+      "m100": "m = {p0} / 100 = {p1}",
+      "decimalSlopeM": "소수 기울기 m = {p0}",
+      "expressTheSlopeAsA": "기울기를 비율로 표현하기",
+      "a0GradeIsLevel": "0% 경사는 수평입니다. 어떤 수평 거리에 대해서도 상승이 없으므로 비율에는 유한한 N이 존재하지 않습니다.",
+      "ratio1Level": "비율: 1:∞(수평)",
+      "1NWhereN1": "1:N(여기서 N = 1 / m)",
+      "n1": "N = 1 / {p0} = {p1}",
+      "ratioLevelNoRise": "비율: 수평(상승 없음)",
+      "gradeRatio": "{p0} 경사 = {p1} 비율({p2}).",
+      "a0GradeIsLevel2": "0% 경사는 수평이므로 어떤 수평 거리에 대해서도 상승이 없습니다.",
+      "a90AngleIsA": "90° 각도는 수직선이므로 유한한 비율이 없습니다. 90° 미만의 각도를 입력하세요.",
+      "thatAngleHasNoDefined": "해당 각도에는 정의된 기울기가 없습니다. −90°에서 90° 사이의 각도를 입력하세요.",
+      "angleConvertedToASlope": "각도를 기울기로 변환",
+      "convertTheAngleToA": "각도를 소수 기울기로 변환하기",
+      "mTanΘ": "m = tan(θ)",
+      "mTan": "m = tan({p0}°) = {p1}",
+      "a0AngleIsLevel": "0° 각도는 수평입니다. 어떤 수평 거리에 대해서도 상승이 없으므로 비율에는 유한한 N이 존재하지 않습니다.",
+      "ratioGrade": "{p0} = {p1} 비율({p2} 경사).",
+      "a0AngleIsLevel2": "0° 각도는 수평이므로 어떤 수평 거리에 대해서도 상승이 없습니다.",
+      "degrees": "도",
+      "decimalSlopeM2": "소수 기울기 (m)",
+      "risePer100Ft": "100피트당 상승",
+      "ft": "{p0} ft",
+      "signedAngleInclinationDecimalSlope": "{p0} 부호 있는 각도({p1} 경사각), 소수 기울기 {p2}{p3}.",
+      "ratio2": ", 비율 {p0}",
+      "graphOfTheConvertedSlope": "변환된 기울기를 직각삼각형으로 나타낸 그래프: 상승 {p0}, ",
+      "overARunOf1": "수평 거리 1. 기울기는 {p0} ",
+      "grade2": "({p0} 경사, {p1}).",
+      "slopeConversionCalculatorSlope": "기울기 변환 — CalculatorSlope",
+      "source": "입력: {p0}",
+      "degrees2": "각도: {p0}",
+      "percentGrade2": "퍼센트 경사: {p0}",
+      "decimalSlope2": "소수 기울기: {p0}",
+      "inchesPerFoot2": "피트당 인치: {p0}",
+      "aZeroSlopeIsLevel": "기울기 0은 수평입니다. 어떤 수평 거리에 대해서도 상승이 없으므로 비율에는 유한한 N이 존재하지 않습니다.",
+      "levelNoRise": "수평(상승 없음)",
+      "a90AngleIsA2": "90° 각도는 수직선이므로 변환할 유한한 기울기가 없습니다. 90° 미만의 각도를 입력하세요.",
+      "convertDegreesToADecimal": "각도를 소수 기울기로 변환하기",
+      "convertTheDecimalSlopeTo": "소수 기울기를 퍼센트 경사로 변환하기",
+      "convertTheDecimalSlopeTo2": "소수 기울기를 각도로 변환하기",
+      "angle": "각도: {p0}",
+      "aRatioOf10": "비율 1:0은 수평 거리 없는 수직 상승을 의미합니다. 0이 아닌 수평 거리를 입력하세요.",
+      "convertTheRatioToA": "비율을 소수 기울기로 변환하기",
+      "m1N": "m = 1 / N",
+      "m1": "m = 1 / {p0} = {p1}",
+      "m2": "m = {p0}",
+      "convertInchesPerFootTo": "피트당 인치를 소수 기울기로 변환하기",
+      "mInFt12": "m = (in/ft) / 12",
+      "m12": "m = {p0} / 12 = {p1}",
+      "grade3": "경사",
+      "slopeGrade": "기울기 경사",
+      "elevationChangeOverHorizontalDistance": "수평 거리에 대한 고도 변화",
+      "gradeSignedAngleInclinationFt": "{p0} 경사 = {p1} 부호 있는 각도({p2} 경사각){p3}, 100피트 수평 거리당 {p4}피트 상승.",
+      "readTheRisePer100": "100단위 수평 거리당 상승을 읽기",
+      "risePer100Percent": "100당 상승 = 퍼센트",
+      "meansUnitsOfRisePer": "{p0}는 100단위 수평 거리당 {p1}단위의 상승을 의미합니다.",
+      "risePer100FtFt": "100피트당 상승: {p0}피트",
+      "heightAndDistanceSlope": "높이와 거리 기울기",
+      "heightChangeOverHorizontalDistance": "수평 거리에 대한 높이 변화",
+      "findTheTrueSlopeLength": "실제 경사 길이(빗변)를 구하기",
+      "lRise²Run²": "L = √(상승² + 수평 거리²)",
+      "l²²": "L = √({p0}² + {p1}²) = √{p2} = {p3}",
+      "slopeLength2": "경사 길이: {p0}",
+      "theHorizontalDistanceCannotBe": "수평 거리는 0이 될 수 없습니다. 0이 아닌 거리를 입력하세요.",
+      "multiplyTheSlopeByThe": "기울기에 수평 거리를 곱하기",
+      "heightMDistance": "높이 = m × 거리",
+      "height": "높이 = {p0} × {p1} = {p2}",
+      "heightChange": "높이 변화: {p0}",
+      "roofPitch": "지붕 경사",
+      "angle2": "각도",
+      "rafterFactor": "서까래 계수",
+      "pitchGradeDecimalSlopeRafter": "{p0} 피치 = {p1} 경사, 소수 기울기 {p2}, 서까래 계수 {p3}.",
+      "convertThePitchToA": "피치를 소수 기울기로 변환하기",
+      "mX12": "m = X / 12",
+      "findTheRafterFactor": "서까래 계수를 구하기",
+      "rafterFactor1M²": "서까래 계수 = √(1 + m²)",
+      "rafterFactor1²": "서까래 계수 = √(1 + {p0}²) = {p1}",
+      "multiplyTheHorizontalRunBy": "수평 거리에 서까래 계수를 곱하면 경사를 따른 서까래 길이를 구할 수 있습니다.",
+      "rafterFactor2": "서까래 계수: {p0}",
+      "graphOfTheRoofSlope": "지붕 경사를 직각삼각형으로 나타낸 그래프: 상승 {p0}, ",
+      "overA12InchRun": "12인치 수평 거리({p0} 피치, {p1}).",
+      "roofPitchCalculatorSlope": "지붕 경사 — CalculatorSlope",
+      "pitch": "피치: {p0}",
+      "theHorizontalRunCannotBe": "수평 거리는 0이 될 수 없습니다. 피트 단위로 0이 아닌 수평 거리를 입력하세요.",
+      "rafterLength": "서까래 길이",
+      "forAPitchOverA": "{p0} 피치, {p1}피트 수평 거리의 경우: 총 상승 {p2}피트, 각도 {p3}.",
+      "horizontalRun": "수평 거리",
+      "totalRise": "총 상승",
+      "multiplyTheRunByThe": "수평 거리에 서까래 계수를 곱하기",
+      "rafterLengthRunRafterFactor": "서까래 길이 = 수평 거리 × 서까래 계수",
+      "rafterLengthFt": "서까래 길이 = {p0} × {p1} = {p2}피트",
+      "rafterLengthFt2": "서까래 길이: {p0}피트",
+      "findTheTotalRise": "총 상승을 구하기",
+      "totalRiseRunM": "총 상승 = 수평 거리 × m",
+      "totalRiseFt": "총 상승 = {p0} × {p1} = {p2}피트",
+      "totalRiseFt2": "총 상승: {p0}피트",
+      "rampSlope": "램프 경사",
+      "rampLength": "램프 길이",
+      "findTheRampLengthHypotenuse": "램프 길이(빗변)를 구하기",
+      "l²²2": "L = √({p0}² + {p1}²) = {p2}",
+      "rampLength2": "램프 길이: {p0}",
+      "enterAPositiveTotalRise": "양의 총 상승을 인치 단위로 입력하세요.",
+      "minimumHorizontalRun": "최소 수평 거리",
+      "atTheADAMaximumSlope": "ADA 최대 경사 1:12(8.33%, 4.76°)에서는 {p0}인치 상승에 최소 {p1}인치({p2}피트)의 수평 거리가 필요합니다.",
+      "in": "{p0}인치",
+      "maximumSlope": "최대 경사",
+      "inFt2": "{p0}인치({p1}피트)",
+      "rampSurfaceLength": "램프 표면 길이",
+      "runsNeeded": "필요한 구간 수",
+      "intermediateLandings": "중간 참",
+      "totalFootprintWithLandings": "참을 포함한 전체 설치 면적",
+      "minimumClearWidth": "최소 유효 폭",
+      "36In": "36인치",
+      "maximumCrossSlope": "최대 횡단 경사",
+      "handrails": "핸드레일",
+      "requiredOnBothSidesRise": "양쪽에 필요(상승이 6인치를 초과하는 경우)",
+      "notRequiredBy4058": "§405.8에 따라 불필요(상승이 6인치 이하인 경우)",
+      "applyTheADAMaximumSlope": "ADA 최대 경사 1:12를 적용하기",
+      "minimumRunRise12": "최소 수평 거리 = 상승 × 12",
+      "minimumRun12In": "최소 수평 거리 = {p0} × 12 = {p1}인치",
+      "minimumRunInFt": "최소 수평 거리: {p0}인치({p1}피트)",
+      "splitTheRiseIntoRuns": "상승을 최대 30인치 구간으로 나누기",
+      "runsCeilRise30": "구간 수 = ceil(상승 / 30)",
+      "runsCeil30": "구간 수 = ceil({p0} / 30) = {p1}",
+      "ada4056LimitsThe": "ADA §405.6은 한 구간의 상승을 최대 30인치로 제한합니다. 첫 구간 이후의 각 구간에는 수평 참이 필요합니다.",
+      "runIntermediateLanding": "{p0}개 구간{p1}, 중간 참 {p2}개{p3}",
+      "findTheRampSurfaceLength": "램프 표면 길이를 구하기",
+      "l²²In": "L = √({p0}² + {p1}²) = {p2}인치",
+      "surfaceLengthIn": "표면 길이: {p0}인치",
+      "addTheLandingsToGet": "참을 더해 전체 설치 면적을 구하기",
+      "footprintRunIntermediateTopBottom": "설치 면적 = 수평 거리 + (중간 + 상단 + 하단 참) × 60인치",
+      "footprint60In": "설치 면적 = {p0} + {p1} × 60 = {p2}인치",
+      "landingsAreAtLeast60": "참은 최소 60인치 길이여야 합니다(§405.7). 상단에 하나, 하단에 하나, 구간 사이에 하나씩입니다.",
+      "totalFootprintInFt": "전체 설치 면적: {p0}인치({p1}피트)",
+      "graphOfTheADARamp": "ADA 램프를 직각삼각형으로 나타낸 그래프: 상승 {p0}인치, ",
+      "overAMinimumRunOf": "최소 수평 거리 {p0}인치(1:12 경사, 8.33%, 4.76°).",
+      "adaRampCalculatorSlope": "ADA 램프 — CalculatorSlope",
+      "totalRiseIn": "총 상승: {p0}인치",
+      "minimumRunAt112": "1:12에서의 최소 수평 거리: {p0}인치({p1}피트)",
+      "runsIntermediateLandings": "구간: {p0}, 중간 참: {p1}",
+      "totalFootprintWithLandingsIn": "참을 포함한 전체 설치 면적: {p0}인치",
+      "enterAPositiveAvailableRun": "양의 사용 가능한 수평 거리를 피트 단위로 입력하세요.",
+      "maximumRiseAt112": "1:12에서의 최대 상승",
+      "withFtOfRunAvailable": "{p0}피트의 수평 거리가 있는 경우, ADA 최대 경사 1:12 이하를 유지하는 가장 높은 상승은 {p1}인치({p2}피트)입니다.",
+      "availableRun": "사용 가능한 수평 거리",
+      "ftIn": "{p0}피트({p1}인치)",
+      "maximumRise": "최대 상승",
+      "landingNeeded": "참 필요",
+      "yesRiseOver30In": "예 — 상승이 30인치를 초과하면 중간 참이 필요합니다",
+      "noRiseIs30In": "아니요 — 상승이 30인치 이하입니다",
+      "convertTheAvailableRunTo": "사용 가능한 수평 거리를 인치로 변환하기",
+      "ft12In": "{p0}피트 × 12 = {p1}인치",
+      "theRiseAndTheRun": "나누기 전에 상승과 수평 거리는 같은 단위여야 합니다.",
+      "maximumRiseRun12": "최대 상승 = 수평 거리 / 12",
+      "maximumRise12In": "최대 상승 = {p0} / 12 = {p1}인치",
+      "maximumRiseIn": "최대 상승: {p0}인치",
+      "checkThe30InchLimit": "구간당 30인치 제한을 확인하기",
+      "oneRunAllowsAtMost": "한 구간에서는 최대 30인치의 상승이 허용됩니다(§405.6)",
+      "inIsOver30In": "{p0}인치는 30인치를 초과하므로 램프에는 최소 하나의 중간 참이 필요합니다.",
+      "inIsWithinThe30": "{p0}인치는 30인치 제한 이내이므로 단일 구간으로 충분합니다.",
+      "graphOfTheSteepestADA": "사용 가능한 수평 거리에 맞는 가장 가파른 ADA 램프 그래프: 상승 {p0}인치, ",
+      "overInOfRun1": "수평 거리 {p0}인치(1:12 경사, 8.33%).",
+      "availableRunFt": "사용 가능한 수평 거리: {p0}피트",
+      "maximumRiseAt1122": "1:12에서의 최대 상승: {p0}인치",
+      "enterAPositiveRiseIn": "양의 상승을 인치 단위로 입력하세요.",
+      "enterAPositiveRunIn": "양의 수평 거리를 인치 단위로 입력하세요.",
+      "complianceCheck": "준수 여부 확인",
+      "compliant": "준수",
+      "notCompliant": "미준수",
+      "thisRampSSlopeIs": "이 램프의 경사는 {p0}({p1})이며 ADA 최대값 1:12(8.33%) 이하입니다.",
+      "thisRampSSlopeIs2": "이 램프의 경사는 {p0}({p1})이며 ADA 최대값 1:12(8.33%)보다 가파릅니다. 수평 거리가 {p2}인치 부족합니다.",
+      "rise": "상승",
+      "run": "수평 거리",
+      "actualSlope": "실제 경사",
+      "actualAngle": "실제 각도",
+      "adaMaximumSlope": "ADA 최대 경사",
+      "minimumRunRequired": "필요한 최소 수평 거리",
+      "verdict": "판정",
+      "compliantWith4052Slope": "§405.2 준수(경사만 해당)",
+      "notCompliantRunIsIn": "미준수 — 수평 거리가 {p0}인치 부족",
+      "maximumRisePerRun": "구간당 최대 상승",
+      "30In4056": "30인치(§405.6)",
+      "36In4055": "36인치(§405.5)",
+      "calculateTheActualSlope": "실제 경사를 계산하기",
+      "m3": "m = {p0} / {p1} = {p2} ({p3})",
+      "actualSlope2": "실제 경사: {p0}",
+      "calculateTheMinimumRunThe": "ADA가 허용하는 최소 수평 거리를 계산하기",
+      "minimumRunIn": "최소 수평 거리: {p0}인치",
+      "compareTheActualRunWith": "실제 수평 거리와 최소값을 비교하기",
+      "inInSoTheSlope": "{p0}인치 ≥ {p1}인치이므로 경사는 1:12 이하입니다.",
+      "inInSoTheSlope2": "{p0}인치 < {p1}인치이므로 경사는 1:12보다 가파르며 수평 거리가 {p2}인치 부족합니다.",
+      "thisCheckCoversTheRunning": "이 검사는 주행 경사만 다룹니다. 폭, 횡단 경사, 참, 핸드레일, 가장자리 보호도 ADA §405를 충족해야 합니다. 최신 ADA 기준을 확인하세요.",
+      "verdictCompliantSlopeOnly": "판정: 준수(경사만 해당)",
+      "verdictNotCompliant": "판정: 미준수",
+      "graphOfTheCheckedRamp": "검사한 램프를 직각삼각형으로 나타낸 그래프: 상승 {p0}인치, ",
+      "overARunOfIn": "수평 거리 {p0}인치({p1} 경사).",
+      "adaRampComplianceCheckCalculatorSlope": "ADA 램프 준수 여부 확인 — CalculatorSlope",
+      "riseInRunIn": "상승: {p0}인치, 수평 거리: {p1}인치",
+      "actualSlope3": "실제 경사: {p0}({p1})",
+      "verdict2": "판정: {p0}",
+      "compliantSlopeOnly": "준수(경사만 해당)",
+      "roadGrade": "도로 경사",
+      "risePerMile": "1마일당 상승",
+      "ftMi": "{p0} ft/mi",
+      "findTheRisePerMile": "1마일당 상승을 구하기",
+      "risePerMileGrade5": "1마일당 상승 = 경사 × 5,280피트",
+      "risePerMile5280": "1마일당 상승 = {p0} × 5,280 = {p1}피트",
+      "risePerMileFtMi": "1마일당 상승: {p0} ft/mi",
+      "graphOfTheRoadGrade": "도로 경사를 직각삼각형으로 나타낸 그래프: 상승 {p0}, ",
+      "overARunOf12": "수평 거리 1({p0} 경사, {p1}).",
+      "theDistanceCannotBeZero": "거리는 0이 될 수 없습니다. 피트 단위로 0이 아닌 거리를 입력하세요.",
+      "drainageGrade": "배수 경사",
+      "dropOverDistance": "거리에 대한 낙차",
+      "falling": "하강",
+      "fallPerFoot": "피트당 낙차",
+      "fallPer10Ft": "10피트당 낙차",
+      "graphOfTheDrainageFall": "배수 낙차를 직각삼각형으로 나타낸 그래프: 낙차 {p0}인치, ",
+      "overFtGrade": "{p0}피트({p1} 경사).",
+      "dropNeeded": "필요한 낙차",
+      "aGradeOverFtNeeds": "{p0} 경사로 {p1}피트 거리에는 {p2}인치({p3}피트)의 낙차가 필요합니다.",
+      "multiplyTheSlopeByThe2": "기울기에 피트 단위 거리를 곱하기",
+      "dropFtMDistanceFt": "낙차(피트) = m × 거리(피트)",
+      "dropFt": "낙차 = {p0} × {p1} = {p2}피트",
+      "dropIn": "낙차: {p0}인치",
+      "thePipeLengthCannotBe": "파이프 길이는 0이 될 수 없습니다. 피트 단위로 0이 아닌 길이를 입력하세요.",
+      "pipeSlope": "파이프 경사",
+      "pipeLengthAlongTheSlope": "경사를 따른 파이프 길이",
+      "dropOverPipeLength": "파이프 길이에 대한 낙차",
+      "graphOfThePipeFall": "파이프 낙차를 직각삼각형으로 나타낸 그래프: 낙차 {p0}인치, ",
+      "enterAPositivePipeRun": "양의 파이프 수평 거리를 피트 단위로 입력하세요.",
+      "totalDrop": "총 낙차",
+      "commonGuidanceForAInch": "{p0}인치 파이프에 대한 일반적인 지침은 {p1} in/ft({p2} 경사)입니다. {p3}피트에서는 총 낙차가 {p4}인치가 됩니다. 지역 배관 규정을 확인하세요. 이는 지침일 뿐 규정 요건이 아닙니다.",
+      "takeTheCommonGuidanceFor": "이 파이프 크기에 대한 일반적인 지침을 적용하기",
+      "inchPipeInFtIs": "{p0}인치 파이프: {p1} in/ft가 일반적으로 사용되는 최소 낙차입니다.",
+      "thisIsCommonGuidanceNot": "이는 일반적인 지침이며 규정 인용이 아닙니다. 배관 규정은 관할 구역에 따라 다릅니다. 지역 규정을 확인하세요.",
+      "multiplyTheFallPerFoot": "피트당 낙차에 수평 거리를 곱하기",
+      "totalDropInFtRun": "총 낙차 = (in/ft) × 수평 거리(피트)",
+      "totalDropIn": "총 낙차 = {p0} × {p1} = {p2}인치",
+      "totalDropIn2": "총 낙차: {p0}인치",
+      "convertTheFallToA": "낙차를 퍼센트 경사로 변환하기",
+      "gradeInFt12100": "경사% = (in/ft ÷ 12) × 100",
+      "grade12100": "경사% = ({p0} ÷ 12) × 100 = {p1}",
+      "landscapeGrade": "조경 경사",
+      "feetAndInchesSlope": "피트와 인치 기울기",
+      "riseOverRunInInches": "인치 단위의 상승 / 수평 거리",
+      "riseTotal": "상승(합계)",
+      "in2": "{p0}({p1}인치)",
+      "runTotal": "수평 거리(합계)",
+      "metricSlope": "미터법 기울기",
+      "slopeLengthM": "경사 길이 (m)",
+      "riseOverRunInMetres": "미터 단위의 상승 / 수평 거리",
+      "risePer100M": "100미터당 상승",
+      "m4": "{p0} m",
+      "fallPer10M": "10미터당 낙차",
+      "mm": "{p0} mm",
+      "graphOfTheMetricSlope": "미터법 기울기를 직각삼각형으로 나타낸 그래프: 상승 {p0} m, ",
+      "overARunOfM": "수평 거리 {p0} m({p1} 경사).",
+      "checkTheInputsAboveThe": "위의 입력을 확인하세요 — 결과를 아직 계산할 수 없습니다.",
+      "noGraphIsShownYet": "그래프가 아직 표시되지 않았습니다. 유효한 값을 입력하여 기울기를 그리세요.",
+      "enterValuesToCalculateThe": "값을 입력하여 결과를 계산하세요.",
+      "calculatorResetEnterValuesTo": "계산기가 초기화되었습니다. 값을 입력하여 결과를 계산하세요.",
+      "statusResult": "{label}: {value}.",
+      "copiedToClipboard": "클립보드에 복사했습니다.",
+      "copyFailedSelectTheResults": "복사에 실패했습니다 — 결과를 수동으로 선택하세요.",
+      "graphRunLabel": "수평 거리: {run}",
+      "graphRiseLabel": "상승: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphPointAriaDraggable": "점 {point}({x}, {y}). 방향키를 사용하여 이동하세요.",
+      "graphPointAriaStatic": "점 {point}({x}, {y})",
+      "graphPointValueText": "({x}, {y})",
+      "graphPointLabel": "{point}({x}, {y})"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is",
+      "h2": "배수 경사란?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/drainage-slope-calculator-diagram.svg",
+          "alt": "배수 경사 계산기 다이어그램: 5% 경사 — 10피트에서 6인치 낙차",
+          "caption": "배수 경사 계산기 — 5% 경사 — 10피트에서 6인치 낙차",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "배수 경사는 표면의 낙차를 수평 거리로 나눈 것으로, 퍼센트 경사 또는 피트당 인치로 표시됩니다. 물은 중력을 따르므로 작은 경사에도 물이 움직입니다. 5% 경사(10피트에서 6인치 낙차)는 수평 거리 1피트당 0.6인치씩 떨어집니다."
+        },
+        {
+          "type": "p",
+          "text": "경사는 다른 기울기와 같은 계산입니다. 낙차를 거리로 나누고 100을 곱합니다. 배수에서 중요한 것은 방향(표면은 건물에서 멀어지는 방향으로 떨어져야 합니다)과 관련 거리에서의 낙차 크기입니다. 이 계산기는 경사, 각도, 피트당 낙차를 보여주므로 현장에서 그 숫자를 쉽게 확인할 수 있습니다."
+        }
+      ]
+    },
+    {
+      "id": "formula",
+      "h2": "배수 경사 공식",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{경사 \\%} = \\frac{\\text{낙차}}{\\text{거리}} \\times 100 \\quad \\text{그리고} \\quad \\text{낙차} = \\frac{\\text{경사 \\%}}{100} \\times \\text{거리}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "기호",
+            "의미"
+          ],
+          "rows": [
+            [
+              "<em>낙차</em>",
+              "고도 낙차 — 시작점보다 끝점이 얼마나 낮은지"
+            ],
+            [
+              "<em>거리</em>",
+              "낙차를 측정하는 수평 거리"
+            ],
+            [
+              "<em>경사%</em>",
+              "퍼센트 경사 — 거리 100단위당 낙차"
+            ],
+            [
+              "<em>피트당 낙차</em>",
+              "수평 거리 1피트당 인치 단위의 낙차"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "경사를 구하려면 낙차와 거리는 같은 단위여야 합니다. 피트당 낙차는 낙차를 인치로, 거리를 피트로 변환합니다. 10피트에서 6인치 낙차는 6/10 = 피트당 0.6인치이며, (0.6/12) × 100 = 5%입니다."
+        }
+      ]
+    },
+    {
+      "id": "how-to",
+      "h2": "배수 경사 계산기 사용 방법",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "낙차와 거리에서"
+        },
+        {
+          "type": "p",
+          "text": "낙차와 거리 모드를 선택하고 낙차를 인치 단위로, 수평 거리를 피트 단위로 입력한 다음 배수 경사 계산을 누르세요. 계산기는 퍼센트 경사, 각도, 비율, 피트당 낙차를 보여줍니다."
+        },
+        {
+          "type": "h3",
+          "text": "경사에 필요한 낙차 구하기"
+        },
+        {
+          "type": "p",
+          "text": "경사와 거리 모드를 선택하고 퍼센트 경사와 거리를 피트 단위로 입력하세요. 계산기는 경사에 거리를 곱하여 인치 단위의 낙차를 구합니다."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "배수 경사 계산기 예제",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "아래의 각 예제는 전체 계산을 보여줍니다. 위 계산기에 불러오려면 &ldquo;이 예제 시도하기&rdquo;를 선택하세요."
+        },
+        {
+          "type": "example",
+          "title": "예제 1 — 10피트에서 6인치 낙차",
+          "given": "주어진 조건: 낙차 = 6인치, 거리 = 10피트.",
+          "steps": [
+            "거리를 인치로 변환: 10피트 × 12 = 120인치.",
+            "경사 = (6 / 120) × 100 = 5%.",
+            "각도 = arctan(6 / 120) = arctan(0.05) = 2.86°.",
+            "피트당 낙차: 6 / 10 = 0.6 in/ft."
+          ],
+          "answer": "답: 2.86°에서 5% 경사, 0.6 in/ft로 떨어집니다.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "120",
+            "y2": "6"
+          },
+          "mode": "drop-distance"
+        },
+        {
+          "type": "example",
+          "title": "예제 2 — 10피트에서 4인치 낙차",
+          "given": "주어진 조건: 낙차 = 4인치, 거리 = 10피트.",
+          "steps": [
+            "거리를 인치로 변환: 10피트 × 12 = 120인치.",
+            "경사 = (4 / 120) × 100 = 3.33%.",
+            "각도 = arctan(4 / 120) = arctan(0.0333) = 1.91°.",
+            "피트당 낙차: 4 / 10 = 0.4 in/ft."
+          ],
+          "answer": "답: 1.91°에서 3.33% 경사, 0.4 in/ft로 떨어집니다.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "120",
+            "y2": "4"
+          },
+          "mode": "drop-distance"
+        },
+        {
+          "type": "example",
+          "title": "예제 3 — 2% 경사에 필요한 낙차",
+          "given": "주어진 조건: 경사 = 2%, 거리 = 10피트.",
+          "steps": [
+            "경사를 소수 기울기로 변환: m = 2 / 100 = 0.02.",
+            "거리를 곱하기: 낙차 = 0.02 × 10피트 = 0.2피트.",
+            "인치로 변환: 0.2 × 12 = 2.4인치."
+          ],
+          "answer": "답: 10피트에서 2.4인치 낙차.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "120",
+            "y2": "2.4"
+          },
+          "mode": "drop-distance"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "특수한 경우와 제한 사항",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "거리가 0이면 경사는 정의되지 않습니다. 낙차가 0이면 경사는 0%이고 물은 중력으로 흐르지 않습니다. 평평한 표면에는 물이 고입니다."
+        },
+        {
+          "type": "p",
+          "text": "이 계산기는 형상만 보고합니다. 기초, 마당, 홈통, 파이프의 최소 배수 경사는 건축 규정과 지역 관행에 따라 정해지며 다양합니다. 이 페이지에서는 이를 보편적인 규칙으로 제시하지 않습니다. 건설하는 용도에 대해서는 지역 규정을 확인하세요."
+        },
+        {
+          "type": "p",
+          "text": "경사는 올바른 방향으로 떨어져야 합니다. 기초를 향해 떨어지는 5% 경사는 기초에서 멀어지는 방향으로 떨어지는 2% 경사보다 나쁩니다. 계산기는 경사의 크기를 보여줄 뿐 건물에 대한 방향을 보여주는 것은 아닙니다."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "관련 계산기",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "기울기 계산기",
+              "href": "/",
+              "description": "두 점, 방정식 또는 상승과 수평 거리로부터 직선의 기울기를 구합니다."
+            },
+            {
+              "name": "기울기 퍼센트 계산기",
+              "href": "/slope-percentage-calculator/",
+              "description": "기울기를 퍼센트로 변환하거나 퍼센트를 소수 기울기로 되돌립니다."
+            },
+            {
+              "name": "기울기 각도 계산기",
+              "href": "/slope-to-degrees-calculator/",
+              "description": "기울기를 도 단위 각도로 변환하거나 각도를 기울기로 변환합니다."
+            },
+            {
+              "name": "기울기 경사 계산기",
+              "href": "/slope-grade-calculator/",
+              "description": "퍼센트 경사를 직접 다룹니다."
+            },
+            {
+              "name": "파이프 경사 계산기",
+              "href": "/pipe-slope-calculator/",
+              "description": "파이프 낙차와 피트당 낙차를 다룹니다."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "자주 묻는 질문",
+    "items": [
+      {
+        "question": "배수 경사는 어떻게 계산하나요?",
+        "answer": "낙차를 수평 거리로 나누고 100을 곱하세요. 두 측정값 모두 같은 단위여야 합니다. 예를 들어 10피트에서 6인치 낙차는 (6/120) × 100 = 5%입니다."
+      },
+      {
+        "question": "5% 경사는 피트당 낙차가 얼마인가요?",
+        "answer": "5% 경사는 피트당 0.6인치씩 떨어집니다. 5/100 × 12 = 0.6 in/ft. 10피트에서는 6인치 낙차가 됩니다."
+      },
+      {
+        "question": "피트당 낙차란 무엇인가요?",
+        "answer": "피트당 낙차는 수평 거리 1피트당 인치 단위의 낙차입니다. 줄자와 수평기로 직접 읽을 수 있기 때문에 현장에서 작은 배수 경사를 나타내는 가장 일반적인 방법입니다."
+      },
+      {
+        "question": "경사에 필요한 낙차는 어떻게 구하나요?",
+        "answer": "소수 경사에 거리를 곱하세요. 낙차 = (경사/100) × 거리. 10피트에서 2% 경사의 경우 낙차는 0.02 × 10 = 0.2피트, 즉 2.4인치입니다."
+      },
+      {
+        "question": "낙차가 0이면 어떻게 되나요?",
+        "answer": "낙차가 0이면 0% 경사입니다. 표면은 수평이고 물은 중력으로 흐르지 않습니다. 평평한 표면에는 비가 온 뒤 물이 고입니다."
+      }
+    ]
+  },
+  "howto": {
+    "name": "배수 경사 계산기 사용 방법",
+    "steps": [
+      {
+        "name": "낙차와 거리에서",
+        "text": "낙차와 거리 모드를 선택하고 낙차를 인치 단위로, 수평 거리를 피트 단위로 입력한 다음 배수 경사 계산을 누르세요. 계산기는 퍼센트 경사, 각도, 비율, 피트당 낙차를 보여줍니다."
+      },
+      {
+        "name": "경사에 필요한 낙차 구하기",
+        "text": "경사와 거리 모드를 선택하고 퍼센트 경사와 거리를 피트 단위로 입력하세요. 계산기는 경사에 거리를 곱하여 인치 단위의 낙차를 구합니다."
+      }
+    ]
+  },
+  "tryIt": "이 예제 시도하기",
+  "breadcrumbs": [
+    {
+      "label": "홈",
+      "href": "/"
+    },
+    {
+      "label": "배수 경사 계산기"
+    }
+  ],
+  "authorNote": "<strong>저자: James Smith</strong><br />\n이 페이지의 수학 콘텐츠는 CalculatorSlope의\n<a href=\"/editorial-policy/\">편집 기준</a>을 따릅니다. 공식은\n검증되었고, 예제는 계산기 자체에서 도출되었으며,\n특수한 경우는 명확하게 설명되어 있습니다."
+}

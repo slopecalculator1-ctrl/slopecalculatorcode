@@ -1,0 +1,504 @@
+{
+  "slug": "qgis-slope-calculator",
+  "title": "Calcolatore di pendenza QGIS – Terreno, DEM e profilo 2027",
+  "description": "Calcola la pendenza del terreno da dati di elevazione alla maniera di QGIS nel 2027: dislivello su distanza orizzontale, algoritmo di Horn su griglia DEM 3×3 o profilo.",
+  "h1": "Calcolatore di pendenza QGIS",
+  "lead": "Il **Calcolatore di pendenza QGIS** calcola la pendenza del terreno dai dati di elevazione come fa QGIS: da due punti di elevazione, da una griglia DEM 3×3 con l'algoritmo di Horn o lungo un profilo del terreno.",
+  "introBlocks": [
+    {
+      "type": "lead",
+      "text": "Questa pagina web **non esegue QGIS**. Calcola gli stessi numeri prodotti dagli strumenti di pendenza di QGIS a partire dai dati di elevazione, così puoi controllare un risultato a mano o imparare il metodo prima di eseguire lo strumento vero su un raster."
+    }
+  ],
+  "calculator": {
+    "ui": {
+      "graphTriangleTitle": "Triangolo percentuale di pendenza",
+      "graphTriangleDescription": "Triangolo di pendenza interattivo. Trascina il punto finale per modificare l'dislivello e la distanza; la percentuale di pendenza si aggiorna con essa.",
+      "graphTriangleOriginLabel": "O (0, 0)",
+      "graphTriangleEmptyText": "Immettere i valori per disegnare il triangolo di pendenza.",
+      "graphDemTitle": "3×3 Griglia di elevazione DEM",
+      "graphDemDescription": "Griglia di nove celle di elevazione. Le celle più scure sono più alte. Una freccia dalla cella centrale mostra la direzione dell'aspetto, la direzione in discesa.",
+      "graphDemAriaLabel": "3 per griglia di elevazione 3 DEM",
+      "graphDemEmptyText": "Inserisci nove prospetti per disegnare la griglia DEM.",
+      "calculatorHeading": "Calcolatore di pendenza QGIS",
+      "modeLabel": "Modalità calcolatrice",
+      "modeTwoPoint": "Due punti di elevazione",
+      "modeDem": "3×3 Griglia DEM",
+      "modeProfile": "Profilo del terreno",
+      "hintTwoPoint": "Inserisci due punti di elevazione con le coordinate, come fa lo strumento profilo QGIS. Est e nord utilizzano la stessa unità (solitamente metri); l'elevazione utilizza la stessa unità.",
+      "pointALegend": "Punto A",
+      "pointBLegend": "Punto B",
+      "eastingLabel": "Est (X)",
+      "northingLabel": "Nord (Y)",
+      "elevationLabel": "Altitudine (Z)",
+      "inputHint": "Inserisci un numero, un decimale o una frazione.",
+      "hintDem": "Inserisci una griglia di elevazione DEM 3×3, poiché QGIS la legge da un raster. La pendenza viene calcolata per la cella centrale con l’algoritmo di Horn, utilizzando i suoi otto vicini.",
+      "demNwLabel": "NO",
+      "demNLabel": "N",
+      "demNeLabel": "NE",
+      "demWLabel": "W",
+      "demCenterLabel": "Centro",
+      "demELabel": "E",
+      "demSwLabel": "SW",
+      "demSLabel": "S",
+      "demSeLabel": "SE",
+      "cellSizeLabel": "Dimensione cella (m)",
+      "cellHint": "La distanza dal suolo coperta da una cella raster, nella stessa unità delle quote altimetriche.",
+      "hintProfile": "Immettere le quote iniziali e finali di un profilo del terreno e la distanza orizzontale tra di loro.",
+      "startElevationLabel": "Altitudine iniziale (m)",
+      "endElevationLabel": "Elevazione finale (m)",
+      "horizontalDistanceLabel": "Distanza orizzontale (m)",
+      "calculateButton": "Calcola la pendenza",
+      "resetButton": "Reset",
+      "tryExampleButton": "Prova un esempio",
+      "resultsHeading": "Risultato",
+      "resultEmptyInitial": "Immettere i dati di elevazione per calcolare la pendenza.",
+      "resultLabel": "Grado di pendenza",
+      "copyButton": "Copia risultato",
+      "graphSummary": "Grafico",
+      "detailsSummary": "Risultati dettagliati",
+      "stepsHeading": "Soluzione passo dopo passo",
+      "stepsEmpty": "I passaggi del calcolo verranno visualizzati qui dopo aver calcolato la pendenza."
+    },
+    "templates": {
+      "nE": "N {p0}° E",
+      "sE": "S {p0}° E",
+      "sW": "S {p0}° W",
+      "nW": "N {p0}° W",
+      "aNearlyLevel03": "A — Quasi livello (0–3%)",
+      "bGentlySloping38": "B — Leggermente inclinato (3–8%)",
+      "cStronglySloping815": "C — Forte pendenza (8–15%)",
+      "dModeratelySteep1530": "D — Moderatamente ripido (15–30%)",
+      "eSteep3060": "E — Ripido (30–60%)",
+      "fVerySteep60": "F — Molto ripido (60%+)",
+      "theTwoPointsShareThe": "I due punti condividono la stessa direzione est e nord, quindi non c'è né distanza orizzontale né pendenza da calcolare.",
+      "step1FindTheHorizontal": "Passaggio 1: trova la distanza orizzontale",
+      "horizontalDistanceΔE²ΔN²": "Distanza orizzontale = √(ΔE² + ΔN²)",
+      "horizontalDistance²²": "Distanza orizzontale = √({p0}² + {p1}²)",
+      "theEastingChangesByM": "L'est cambia di {p0} me il nord di {p1} m.",
+      "horizontalDistanceM": "Distanza orizzontale = {p0} m",
+      "step2FindTheElevation": "Passaggio 2: trova il cambio di elevazione",
+      "elevationChangeZ₂Z₁": "Dislivello = Z₂ − Z₁",
+      "elevationChange": "Cambio di quota = {p0} − {p1}",
+      "theElevationFallsFromA": "La quota scende da A a B, quindi la pendenza è negativa (in discesa).",
+      "bothPointsHaveTheSame": "Entrambi i punti hanno la stessa elevazione, quindi il terreno è a livello tra di loro.",
+      "theElevationRisesFromA": "La quota sale da A a B, quindi la pendenza è positiva (in salita).",
+      "elevationChangeM": "Dislivello = {p0} m",
+      "step3DivideTheElevation": "Passaggio 3: dividere la variazione di elevazione per la distanza orizzontale",
+      "slopeElevationChangeHorizontalDistance": "Pendenza % = (Cambiamento di altitudine / Distanza orizzontale) × 100",
+      "slope100": "Pendenza % = ({p0} / {p1}) × 100",
+      "theSlopeGradeIsThe": "La pendenza è l'dislivello rispetto al percorso orizzontale, espresso in percentuale. Non è un angolo in gradi.",
+      "slopeGrade": "Pendenza = {p0}%",
+      "step4ConvertTheGrade": "Passaggio 4: converti la pendenza in un angolo",
+      "angleArctanSlope100": "Angolo = arctan(Pendenza % / 100)",
+      "angleArctan100": "Angolo = arctan({p0} / 100)",
+      "theAngleIsTheArctangent": "L'angolo è l'arcotangente della pendenza in formato decimale.",
+      "angle": "Angolo = {p0}°",
+      "horizontalDistance": "Distanza orizzontale",
+      "m": "{p0}m",
+      "elevationChange2": "Cambio di quota",
+      "3dDistance": "Distanza 3D",
+      "slopeGrade2": "Grado di pendenza",
+      "slopeAngle": "Angolo di pendenza",
+      "directionBearing": "Direzione (rilevamento)",
+      "terrainClassUSDA": "Classe del terreno (USDA)",
+      "enterACellSizeGreater": "Inserisci una dimensione della cella maggiore di zero.",
+      "step1ApplyHornS": "Passaggio 1: applica la formula di Horn per dz/dx",
+      "dzDxNE2E": "dz/dx = ((NE + 2×E + SE) − (NW + 2×W + SW)) / (dimensione della cella 8 ×)",
+      "dzDx228": "dz/dx = (({p0} + 2×{p1} + {p2}) − ({p3} + 2×{p4} + {p5})) / (8 × {p6})",
+      "theEastColumnMinusThe": "La colonna est meno la colonna ovest, ponderata in modo che le celle accanto al centro contino il doppio, fornisce la velocità di variazione dell'elevazione da ovest a est.",
+      "dzDx": "dz/dx = {p0}",
+      "step2ApplyHornS": "Passaggio 2: applica la formula di Horn per dz/dy",
+      "dzDyNW2N": "dz/dy = ((NW + 2×N + NE) − (SW + 2×S + SE)) / (dimensione cella 8 ×)",
+      "dzDy228": "dz/dy = (({p0} + 2×{p1} + {p2}) − ({p3} + 2×{p4} + {p5})) / (8 × {p6})",
+      "theNorthRowMinusThe": "La riga nord meno la riga sud indica il tasso di variazione di elevazione da sud a nord.",
+      "dzDy": "dz/dy = {p0}",
+      "step3CombineTheTwo": "Passaggio 3: combina i due gradienti",
+      "slopeDzDx²DzDy²": "Pendenza = √(dz/dx² + dz/dy²)",
+      "slope²²": "Pendenza = √({p0}² + {p1}²)",
+      "theSlopeIsTheMagnitude": "La pendenza è l'entità del vettore gradiente: il tasso più ripido di cambiamento di elevazione nella cella centrale.",
+      "slope": "Pendenza = {p0}",
+      "step4ExpressTheSlope": "Passaggio 4: esprimere la pendenza come percentuale e un angolo",
+      "slopeSlope100AngleArctan": "Pendenza % = Pendenza × 100; Angolo = arctan(Pendenza)",
+      "percentGradeIsTheSlope": "La pendenza percentuale corrisponde ai tempi di pendenza 100. L'angolo è l'arcotangente della pendenza.",
+      "slopeAngle2": "Pendenza = {p0}%, Angolo = {p1}°",
+      "step5FindTheAspect": "Passo 5: Trova l'aspetto (direzione in discesa)",
+      "theCenterCellIsFlat": "La cella centrale è pianeggiante (entrambe le pendenze sono pari a zero), quindi non c'è direzione in discesa e l'esposizione è indefinita.",
+      "theDownhillDirectionIsOpposite": "La direzione di discesa è opposta alla pendenza. Aspetto = {p0}° in senso orario da nord, che è rivolto a {p1}.",
+      "aspectIsUndefinedFlatCell": "L'aspetto è indefinito (cella piatta).",
+      "aspect": "Aspetto = {p0}° ({p1})",
+      "dzDxWestToEast": "dz/dx (da ovest a est)",
+      "dzDySouthToNorth": "dz/dy (da sud a nord)",
+      "aspect2": "Aspetto",
+      "undefinedFlatCell": "Non definito (cella piatta)",
+      "facing": "{p0}° (rivolto verso {p1})",
+      "cellSize": "Dimensione della cella",
+      "enterAHorizontalDistanceGreater": "Immettere una distanza orizzontale maggiore di zero.",
+      "step1FindTheElevation": "Passaggio 1: trova il cambio di elevazione",
+      "theEndElevationIsLower": "La quota altimetrica finale è inferiore a quella iniziale, quindi il profilo scende.",
+      "startAndEndElevationsAre": "Le quote iniziali e finali sono uguali, quindi il profilo è a livello.",
+      "theEndElevationIsHigher": "La quota finale è più alta di quella iniziale, quindi il profilo sale.",
+      "step2DivideByThe": "Passaggio 2: dividere per la distanza orizzontale",
+      "averageGradeElevationChangeHorizontal": "Pendenza media = (variazione di altitudine/distanza orizzontale) × 100",
+      "averageGrade100": "Grado medio = ({p0} / {p1}) × 100",
+      "thisIsTheAverageGrade": "Questa è la pendenza media lungo l'intero profilo, non la parte più ripida.",
+      "averageGrade": "Grado medio = {p0}%",
+      "step3ConvertTheGrade": "Passaggio 3: converti la pendenza in un angolo",
+      "angleArctanAverageGrade100": "Angolo = arctan(Average grade / 100)",
+      "theAngleIsTheArctangent2": "L'angolo è l'arcotangente del grado espresso in formato decimale.",
+      "averageGrade2": "Grado medio",
+      "cell": "Cella {p0}: {p1}",
+      "checkTheInputsAboveThe": "Controlla gli input sopra: la pendenza non può ancora essere calcolata.",
+      "noGraphIsShownYet": "Nessun grafico è ancora mostrato. Inserisci valori validi per disegnare il terreno.",
+      "slopeAngle3": "Angolo di inclinazione: {p0}°",
+      "horn1981SlopeForThe": "Pendenza Horn (1981) per la cella centrale della finestra DEM 3×3: il metodo utilizzato da QGIS tramite GDAL.",
+      "averageGradeAlongTheWhole": "Pendenza media lungo tutto il profilo, non nel punto più ripido.",
+      "slopeGradeBetweenTheTwo": "Pendenza tra i due punti di quota altimetrica, dal dislivello alla distanza orizzontale.",
+      "33DEMGridThe": "3×3 Griglia DEM. La cella centrale è piatta, quindi non c'è direzione dell'aspetto.",
+      "33DEMGridShaded": "3×3 Griglia DEM, ombreggiata per elevazione. La freccia rossa dalla cella centrale punta {p0}° in senso orario da nord (rivolto verso {p1}) - la direzione in discesa.",
+      "terrainProfileTriangleWithHorizontal": "Triangolo del profilo del terreno con distanza orizzontale {p0} m e dislivello {p1} m. Trascinare il punto finale per modificare la distanza o l'elevazione finale. Il grado medio è {p2}%.",
+      "slopeTriangleWithHorizontalDistance": "Triangolo di pendenza con distanza orizzontale {p0} m e dislivello {p1} m. La pendenza è {p2}%.",
+      "slopeGradeIsAngle": "La pendenza della pendenza è {p0}%, angolo {p1}°.",
+      "enterElevationDataToCalculate": "Immettere i dati di elevazione per calcolare la pendenza.",
+      "calculatorResetEnterValuesTo": "Reimpostazione della calcolatrice. Immettere i valori per calcolare la pendenza.",
+      "qgisSlopeCalculatorCalculatorSlope": "Calcolatore di pendenza QGIS — CalculatorSlope",
+      "slopeGrade3": "Pendenza: {p0}%",
+      "copiedToClipboard": "Copiato negli appunti.",
+      "copyFailedSelectTheResults": "Copia non riuscita: seleziona i risultati manualmente.",
+      "graphTriangleRunLabel": "Distanza: {run}",
+      "graphTriangleRiseLabel": "Dislivello: {rise}",
+      "graphTriangleEndpointAriaDraggable": "Punto finale del triangolo alla distanza {run}, dislivello {rise}. Usa i tasti freccia per spostarlo.",
+      "graphTriangleEndpointAriaStatic": "Punto finale del triangolo a distanza {run}, dislivello {rise}",
+      "graphTriangleEndpointValueText": "distanza {run}, dislivello {rise}"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-qgis-slope",
+      "h2": "Cos'è la pendenza QGIS?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/qgis-slope-calculator-diagram.svg",
+          "alt": "Diagramma del Calcolatore di pendenza QGIS: 26% pendenza, 14.57° - pendenza del terreno dall'elevazione",
+          "caption": "Calcolatore di pendenza QGIS: pendenza 26%, 14.57°: pendenza del terreno dall'elevazione",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "In QGIS, la pendenza è una misura del terreno: quanto ripidamente il terreno sale o scende in ciascuna cella di un modello digitale di elevazione (DEM). Lo strumento pendenza di QGIS legge un raster DEM e produce un nuovo raster in cui ogni cella mantiene la pendenza in quella posizione, in gradi o percentuale. Il calcolo utilizza l’algoritmo Horn (1981), una finestra mobile 3×3 che confronta ciascuna cella con le sue otto vicine."
+        },
+        {
+          "type": "p",
+          "text": "Per due punti sul terreno, la pendenza è più semplice: il cambiamento di elevazione diviso per la distanza orizzontale tra di loro - la stessa idea di dislivello oltre la distanza della pendenza di una linea, applicata al terreno. Lungo un profilo, la pendenza media è il cambiamento di elevazione totale diviso per la distanza orizzontale totale. Questa pagina li calcola tutti e tre: due punti, la finestra 3×3 DEM e la media del profilo."
+        }
+      ]
+    },
+    {
+      "id": "how-qgis-calculates-slope",
+      "h2": "Come QGIS calcola la pendenza (metodo Horn)",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "QGIS elabora un DEM raster utilizzando un kernel 3×3 per calcolare le derivate direzionali dz/dx e dz/dy nella cella centrale. Data una finestra 3×3 con cella di dimensione L, QGIS calcola la pendenza come:"
+        },
+        {
+          "type": "formula",
+          "tex": "dz/dx = \\frac{(NE + 2 \\times E + SE) - (NW + 2 \\times W + SW)}{8 \\times L}"
+        },
+        {
+          "type": "formula",
+          "tex": "dz/dy = \\frac{(NW + 2 \\times N + NE) - (SW + 2 \\times S + SE)}{8 \\times L}"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{gradi di pendenza} = \\arctan\\left(\\sqrt{(dz/dx)^2 + (dz/dy)^2}\\right)"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{pendenza percentuale} = \\tan(\\text{gradi di pendenza}) \\times 100"
+        },
+        {
+          "type": "p",
+          "text": "L’esposizione — la direzione di discesa — è il rilevamento in senso orario da nord della direzione opposta al gradiente. Una cella pianeggiante ha una pendenza di 0° e nessuna esposizione."
+        },
+        {
+          "type": "h3",
+          "text": "Distanza dello strumento pendenza in QGIS"
+        },
+        {
+          "type": "p",
+          "text": "In QGIS, caricare il raster DEM, quindi aprire Raster &rarr; Analysis &rarr; Slope (o Processing &rarr; Toolbox &rarr; Slope). Seleziona il livello DEM, scegli i gradi (l'impostazione predefinita) o l'output percentuale, imposta il fattore Z - 1.0 per un sistema di coordinate proiettato, 111120 per uno geografico (latitudine e longitudine) - ed eseguilo. L'output è un raster di pendenza con un valore per ogni cella."
+        }
+      ]
+    },
+    {
+      "id": "slope-formula",
+      "h2": "Formula della pendenza per due punti di elevazione",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Tra due punti A e B, con est, nord e elevazione, la pendenza è la variazione di elevazione divisa per la distanza orizzontale:"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Distanza orizzontale} = \\sqrt{(E_B - E_A)^2 + (N_B - N_A)^2}"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Pendenza \\%} = \\frac{Z_B - Z_A}{\\text{Distanza orizzontale}} \\times 100"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Angolo} = \\arctan\\left(\\frac{Z_B - Z_A}{\\text{Distanza orizzontale}}\\right)"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Simbolo",
+            "Senso"
+          ],
+          "rows": [
+            [
+              "<em>E, N</em>",
+              "Est e Nord (coordinate orizzontali)"
+            ],
+            [
+              "<em>Z</em>",
+              "Elevazione"
+            ],
+            [
+              "<em>L</em>",
+              "Dimensioni della cella DEM, nella stessa unità dei prospetti"
+            ],
+            [
+              "<em>dz/dx, dz/dy</em>",
+              "Tasso di variazione di elevazione da ovest a est e da sud a nord (algoritmo di Horn)"
+            ],
+            [
+              "<em>Aspetto</em>",
+              "Direzione di discesa, come rilevamento in senso orario da nord"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slope-classification",
+      "h2": "Schemi di classificazione dei pendii",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Le classi di indagine del suolo dell'USDA, mostrate nei risultati, raggruppano le pendenze in base alla pendenza percentuale:"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Classe",
+            "Grado",
+            "Descrizione"
+          ],
+          "rows": [
+            [
+              "UN",
+              "0–3%",
+              "Quasi a livello"
+            ],
+            [
+              "B",
+              "3–8%",
+              "In leggera pendenza"
+            ],
+            [
+              "C",
+              "8–15%",
+              "Forte pendenza"
+            ],
+            [
+              "D",
+              "15–30%",
+              "Moderatamente ripido"
+            ],
+            [
+              "E",
+              "30–60%",
+              "Ripido"
+            ],
+            [
+              "F",
+              "60%+",
+              "Molto ripido"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Le linee guida della FAO utilizzano una scala simile per la mappatura globale del suolo e la capacità del territorio: livello 0–2%, fino a 30%+ ripida. Le classi sono una sintesi, non un giudizio tecnico o di sicurezza: la stabilità di un pendio dipende dal suolo, dall'acqua e dalla vegetazione, nonché dalla sua pendenza."
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "h2": "Come utilizzare il Calcolatore di pendenza QGIS",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Due punti di elevazione"
+        },
+        {
+          "type": "p",
+          "text": "Inserisci l’ascissa, l’ordinata e l’elevazione dei punti A e B. La calcolatrice restituisce la distanza orizzontale, la variazione di quota, la distanza 3D, il grado e l’angolo della pendenza e il rilevamento da A a B."
+        },
+        {
+          "type": "h3",
+          "text": "3×3 Griglia DEM"
+        },
+        {
+          "type": "p",
+          "text": "Inserisci i nove prospetti di una finestra DEM e la dimensione della cella. La calcolatrice applica l'algoritmo di Horn alla cella centrale e restituisce dz/dx, dz/dy, la pendenza e l'angolo, nonché l'aspetto. Il diagramma a griglia ombreggia le celle in base all'elevazione e disegna una freccia nella direzione dell'aspetto."
+        },
+        {
+          "type": "h3",
+          "text": "Profilo del terreno"
+        },
+        {
+          "type": "p",
+          "text": "Immettere le quote iniziali e finali e la distanza orizzontale. La calcolatrice restituisce il grado medio lungo il profilo. Trascinare l'estremità del triangolo per modificare la distanza o l'elevazione finale."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Esempi di calcolatori di pendenza QGIS",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ciascun esempio riportato di seguito mostra il calcolo completo. Seleziona &ldquo;Tprova questo esempio&rdquo; per caricarlo nella calcolatrice sopra."
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"example-list\">\n<article class=\"example-card\">\n<h3>Esempio 1 — Due punti di elevazione</h3>\n<p class=\"example-given\">\nDato: A = (0, 0, 50 m), B = (120, 160, 102 m).\n</p>\n<ol>\n<li>\nDistanza orizzontale = √(120² + 160²) = 200 m.\n</li>\n<li>\nDislivello = 102 − 50 = 52 m.\n</li>\n<li>\nPendenza = (52 / 200) × 100 = 26%. Angolo =\narctan(0.26) ≈ 14.57°.\n</li>\n<li>\nDirezione da A a B = atan2(120, 160) ≈ 36.87°,\noppure N 36.9° E.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nRisposta: pendenza 26%, angolo 14.57°, distanza 3D\n206.65 m, direzione N 36.9° E.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-qgis\ndata-mode=\"two-point\"\n>\nProva questo esempio\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Esempio 2 — 3×3 Griglia DEM (Horn)</h3>\n<p class=\"example-given\">\nDato: NW 100, N 102, NE 105, W 101, Centro 103, E 106,\nSW 102, S 104, SE 107; dimensione cella 10 m.\n</p>\n<ol>\n<li>\ndz/dx = ((105 + 2×106 + 107) − (100 + 2×101 + 102)) /\n(8 × 10) = 20 / 80 = 0.25.\n</li>\n<li>\ndz/dy = ((100 + 2×102 + 105) − (102 + 2×104 + 107)) /\n(8 × 10) = −8 / 80 = −0.1.\n</li>\n<li>\nPendenza = √(0.25² + (−0.1)²) ≈ 0.2693, quindi la pendenza è\ncirca 26.93% e l'angolo circa 15.07°.\n</li>\n<li>\nLa direzione in discesa è 248.2° da nord\n(rivolto verso ovest-ovest).\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nRisposta: dz/dx 0.25, dz/dy −0.1, pendenza 26.93%,\nangolo 15.07°, aspetto 248.2° (WSW).\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-qgis\ndata-mode=\"dem\"\n>\nProva questo esempio\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Esempio 3 — Profilo del terreno</h3>\n<p class=\"example-given\">\nDati: quota iniziale 120 m, quota finale 490 m,\ndistanza orizzontale 2000 m.\n</p>\n<ol>\n<li>\nDislivello = 490 − 120 = 370 m.\n</li>\n<li>\nGrado medio = (370 / 2000) × 100 = 18.5%.\n</li>\n<li>\nAngolo = arctan(0.185) ≈ 10.48°. 3D distanza ≈\n2033.94 m.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nRisposta: pendenza media 18.5%, angolo 10.48° — USDA\nclasse D, moderatamente ripido.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-qgis\ndata-mode=\"profile\"\n>\nProva questo esempio\n</button>\n</article>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Problemi comuni di pendenza QGIS",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Confusione del fattore Z.** Utilizzare 1.0 per un sistema di coordinate proiettato (UTM, State Plane). Utilizzare 111120 per un sistema di coordinate geografiche (EPSG:4326) per convertire i gradi in metri."
+        },
+        {
+          "type": "p",
+          "text": "**Effetti bordo.** La pendenza non può essere calcolata per la riga o colonna di celle più esterna: non hanno celle adiacenti su un lato."
+        },
+        {
+          "type": "p",
+          "text": "**La risoluzione conta.** I DEM più grossolani (90 m SRTM) sottostimano i pendii ripidi e non rilevano elementi stretti come creste e canaloni."
+        },
+        {
+          "type": "p",
+          "text": "**Aree piatte.** Le celle DEM perfettamente piatte producono una pendenza 0° e un aspetto indefinito: filtrali nell'analisi."
+        },
+        {
+          "type": "p",
+          "text": "**Gestione NoData.** Assicurati che i valori NoData siano impostati correttamente; altrimenti creano scogliere artificiali ai bordi dei dati."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Calcolatori correlati",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Calcolatore di pendenza",
+              "href": "/",
+              "description": "trova la pendenza esatta tra due punti, da un'equazione o da alza e distanza."
+            },
+            {
+              "name": "Calcolatore di pendenza da tabella e grafico",
+              "href": "/table-slope-calculator/",
+              "description": "trova la pendenza da una tabella di valori, controlla se i punti sono collineari e leggi le pendenze dell'intervallo."
+            },
+            {
+              "name": "Calcolatore di pendenza Desmos",
+              "href": "/desmos-slope-calculator/",
+              "description": "pendenza da due punti o un'equazione, con un grafico interattivo."
+            },
+            {
+              "name": "Tutti i calcolatori di pendenza",
+              "href": "/calculators/",
+              "description": "sfoglia tutti gli strumenti su questo sito web."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Domande frequenti",
+    "items": [
+      {
+        "question": "Quale algoritmo utilizza QGIS per il calcolo della pendenza?",
+        "answer": "QGIS utilizza l'algoritmo Horn (1981) tramite lo strumento di pendenza gdaldem di GDAL. Applica una finestra mobile 3×3 sul raster DEM, calcolando il tasso di variazione di elevazione nelle direzioni est-ovest e nord-sud per ciascuna cella. La pendenza è l'arcotangente del gradiente combinato. Lo stesso algoritmo è utilizzato da ArcGIS, GRASS GIS e dalla maggior parte dei software di analisi del terreno."
+      },
+      {
+        "question": "Qual è il fattore Z nell'analisi della pendenza QGIS?",
+        "answer": "Il fattore Z tiene conto delle differenze tra le unità orizzontali (XY) e verticali (Z). Se il tuo DEM è in un sistema di coordinate proiettato (metri sia per XY che per Z), utilizza un fattore Z pari a 1.0. Se il tuo sistema di coordinate è geografico (gradi per XY, metri per Z), utilizza 111120 per convertire i gradi in metri all'equatore. Per latitudini più elevate, regolare con 111120 × cos(latitude)."
+      },
+      {
+        "question": "Dovrei usare i gradi o la percentuale per l'output della pendenza?",
+        "answer": "Utilizza i gradi per la classificazione e la visualizzazione del terreno e la percentuale per i lavori di ingegneria. I gradi sono delimitati (0–90°), il che li rende più facili da colorare e classificare. La percentuale può superare 100% su pendii ripidi. Per l'edilizia, la progettazione stradale e la classificazione, la pendenza percentuale è lo standard del settore."
+      },
+      {
+        "question": "Quale risoluzione DEM dovrei utilizzare?",
+        "answer": "Utilizza la massima risoluzione disponibile per la tua area di studio. I dati SRTM 30 m sono adeguati per l'analisi del paesaggio regionale. Per la pianificazione del sito, utilizzare DEM derivati ​​da LiDAR (1–5 m). Per la classificazione delle costruzioni, utilizzare i dati relativi alla classificazione (sotto 1 m). Una risoluzione più elevata acquisisce più dettagli del terreno ma produce file più grandi e un'elaborazione più lenta, quindi adatta la risoluzione alle tue esigenze di analisi."
+      },
+      {
+        "question": "Qual è la differenza tra pendenza ed esposizione?",
+        "answer": "La pendenza misura la ripidità — quanto il terreno sale o scende — ed è espressa in gradi (0–90°) o in percentuale. L’esposizione misura la direzione — verso quale direzione è rivolta la pendenza — ed è espressa come rilevamento bussola (0–360°, con 0° = nord). Entrambe sono calcolate dalla stessa finestra DEM 3×3. L’esposizione non è definita per le aree pianeggianti, dove la pendenza è 0°."
+      },
+      {
+        "question": "Questa pagina esegue QGIS?",
+        "answer": "No. Questa è una pagina web, non QGIS, e non può aprire o elaborare file raster. Calcola gli stessi numeri prodotti dagli strumenti di pendenza di QGIS — il grado tra due punti di elevazione, la pendenza di Horn per una finestra DEM 3×3 e il grado medio lungo un profilo — così puoi controllare un risultato a mano o imparare il metodo prima di eseguire lo strumento vero in QGIS."
+      },
+      {
+        "question": "Perché non è possibile calcolare la pendenza sul bordo di un DEM?",
+        "answer": "L’algoritmo di Horn necessita di tutti gli otto vicini di una cella. La riga e la colonna più esterne di un raster non hanno vicini su un lato, quindi QGIS non può calcolare una pendenza in quel punto e quelle celle non ottengono alcun valore. Lo stesso vale per le celle accanto ai valori NoData."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Come utilizzare il Calcolatore di pendenza QGIS",
+    "steps": [
+      {
+        "name": "Due punti di elevazione",
+        "text": "Inserisci l’ascissa, l’ordinata e l’elevazione dei punti A e B. La calcolatrice restituisce la distanza orizzontale, la variazione di quota, la distanza 3D, il grado e l’angolo della pendenza e il rilevamento da A a B."
+      },
+      {
+        "name": "3×3 Griglia DEM",
+        "text": "Inserisci i nove prospetti di una finestra DEM e la dimensione della cella. La calcolatrice applica l'algoritmo di Horn alla cella centrale e restituisce dz/dx, dz/dy, la pendenza e l'angolo, nonché l'aspetto. Il diagramma a griglia ombreggia le celle in base all'elevazione e disegna una freccia nella direzione dell'aspetto."
+      },
+      {
+        "name": "Profilo del terreno",
+        "text": "Immettere le quote iniziali e finali e la distanza orizzontale. La calcolatrice restituisce il grado medio lungo il profilo. Trascinare l'estremità del triangolo per modificare la distanza o l'elevazione finale."
+      }
+    ]
+  },
+  "tryIt": "Prova questo esempio",
+  "breadcrumbs": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Calcolatore di pendenza QGIS"
+    }
+  ],
+  "authorNote": "<strong>Autore: James Smith</strong><br />\nI contenuti matematici di questa pagina seguono gli <a href=\"/editorial-policy/\">standard editoriali</a> di CalculatorSlope: le formule sono verificate, gli esempi sono ricavati dalla calcolatrice stessa e i casi particolari sono indicati chiaramente."
+}

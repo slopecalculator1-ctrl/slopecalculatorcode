@@ -1,0 +1,434 @@
+{
+  "slug": "parallel-perpendicular-line-calculator",
+  "title": "Calculadora de retas paralelas e perpendiculares – Guia 2027",
+  "description": "Encontre a reta paralela ou perpendicular a uma reta de referência passando por um ponto dado em 2027. Insira uma inclinação, uma equação ou dois pontos — com passos e gráfico.",
+  "h1": "Calculadora de retas paralelas e perpendiculares",
+  "lead": "A **Calculadora de retas paralelas e perpendiculares** encontra a reta paralela ou perpendicular a uma reta de referência que passa por um determinado ponto. Insira a linha de referência como uma inclinação, uma equação ou dois pontos.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Calculadora de linhas paralelas e perpendiculares",
+      "modeLabel": "Modo da calculadora",
+      "modeParallel": "Paralelo",
+      "modePerpendicular": "Perpendicular",
+      "refLabel": "Entrada de linha de referência",
+      "refSlopePoint": "Inclinação e Ponto",
+      "refEquationPoint": "Equação e Ponto",
+      "refTwoPoints": "Dois pontos",
+      "refSlopeLabel": "Inclinação de referência",
+      "refVerticalLabel": "Linha de referência vertical",
+      "inputHint": "Insira um número, decimal ou fração. Marque a caixa quando a linha de referência estiver vertical.",
+      "refPointLegend": "Ponto na linha de referência",
+      "refEqLabel": "Equação de referência",
+      "equationHint": "Insira uma equação como y = 2x + 1, 2x + 4y = 12 ou x = 4.",
+      "refFirstLegend": "Primeiro ponto na linha de referência",
+      "refSecondLegend": "Segundo ponto na linha de referência",
+      "twoPointsHint": "Insira dois pontos distintos na linha de referência.",
+      "throughLegend": "Aponte a nova linha que passa",
+      "calculateButton": "Calcular Linha",
+      "resetButton": "Redefinir",
+      "tryExampleButton": "Testar um exemplo",
+      "resultsHeading": "Resultado",
+      "resultEmptyInitial": "Insira a linha de referência e um ponto para calcular a nova linha.",
+      "resultLabel": "Nova linha",
+      "copyButton": "Copiar resultado",
+      "graphSummary": "Gráfico",
+      "detailsSummary": "Resultados detalhados",
+      "detailRefSlope": "Inclinação de referência",
+      "detailRefEquation": "Equação de referência",
+      "detailNewSlope": "Nova inclinação",
+      "detailNewEquation": "Nova equação",
+      "detailRelationship": "Relação",
+      "detailIntersection": "Interseção",
+      "stepsHeading": "Solução passo a passo",
+      "stepsEmpty": "As etapas de cálculo aparecerão aqui depois de calcular a linha.",
+      "graphAriaLabel": "Gráfico interativo de linhas paralelas e perpendiculares",
+      "graphTitle": "Gráfico de linhas paralelas e perpendiculares",
+      "graphDescription": "Gráfico interativo mostrando a linha de referência e a linha paralela ou perpendicular calculada. Arraste o ponto de passagem para mover a nova linha.",
+      "graphEmptyText": "Insira valores para desenhar as linhas."
+    },
+    "templates": {
+      "errorDegenerateAll": "Esta equação é satisfeita por todos os pontos, portanto não determina uma linha reta única.",
+      "errorDegenerateNone": "Esta equação não tem solução, portanto não representa uma linha reta.",
+      "errorNotUniqueLine": "Esta equação não representa uma única reta.",
+      "errorDistinctPoints": "Insira dois pontos distintos para determinar uma única reta.",
+      "errorEmpty": "Verifique as entradas acima — a nova linha ainda não pode ser calculada.",
+      "graphDescEmpty": "Nenhuma linha foi mostrada ainda. Insira valores válidos para desenhar a linha de referência e a nova linha.",
+      "graphDescCoincident": "Gráfico da linha de referência {ref} e da linha {mode} {new} até {point}. As linhas coincidem.",
+      "graphDescIntersection": "Gráfico da linha de referência {ref} e da linha {mode} {new} até {point}. Eles se cruzam em {intersection}.",
+      "graphDescParallel": "Gráfico da linha de referência {ref} e da linha {mode} {new} até {point}. As linhas são paralelas e nunca se cruzam.",
+      "graphModeParallel": "paralelo",
+      "graphModePerpendicular": "perpendicular",
+      "primarySubVertical": "Nova inclinação: indefinida (linha vertical)",
+      "primarySub": "Nova inclinação: {slope} (decimal {decimal})",
+      "primaryNoteCoincident": "Coincidente — a nova linha é a mesma linha que a linha de referência.",
+      "primaryNoteParallel": "Linhas paralelas — a mesma inclinação e as linhas nunca se cruzam.",
+      "primaryNotePerp": "Linhas perpendiculares — elas se encontram em ângulos retos em {point}.",
+      "detailSlopeUndefined": "Indefinida",
+      "relationshipCoincident": "Coincidente",
+      "relationshipParallel": "Paralelo",
+      "relationshipPerp": "Perpendicular",
+      "intersectionCoincident": "Infinitamente muitos (mesma linha)",
+      "intersectionNone": "Nenhum (linhas paralelas nunca se encontram)",
+      "statusResult": "Nova linha: {equation}.",
+      "statusReset": "Reinicialização da calculadora. Insira valores para calcular a linha paralela ou perpendicular.",
+      "copyTitle": "Calculadora de linhas paralelas e perpendiculares - CalculatorSlope",
+      "copyRef": "Linha de referência: {equation}",
+      "copyNewSlopeVertical": "Nova inclinação: Indefinida (linha vertical)",
+      "copyNewSlope": "Nova inclinação: {slope}",
+      "copyNewLine": "Nova linha: {equation}",
+      "copyThrough": "Ponto de passagem: {point}",
+      "copyRelationshipCoincident": "Relacionamento: Coincidente",
+      "copyIntersection": "Interseção: {point}",
+      "copyRelationshipParallel": "Relacionamento: Paralelo (sem interseção)",
+      "copySuccess": "Copiado para a área de transferência.",
+      "copyFailed": "Falha ao copiar — selecione os resultados manualmente.",
+      "graphRefLabel": "Referência: {equation}",
+      "graphNewLabel": "Novo: {equation}",
+      "graphIntersectionLabel": "Intersecção {point}",
+      "graphThroughAriaDraggable": "Ponto de passagem em {point}. Use as setas para movê-lo.",
+      "graphThroughAriaStatic": "Ponto de passagem em {point}",
+      "graphPointLabel": "P {point}",
+      "slopeTextUndefined": "indefinido (vertical)",
+      "stepTitleIdentifyRef": "Etapa 1: Identifique a linha de referência",
+      "stepIdentifyRefDetail": "A linha de referência é {equation}, com inclinação {slope}.",
+      "stepIdentifyRefResult": "Referência: {equation}",
+      "stepTitleParallelSlope": "Etapa 2: Encontre a inclinação paralela",
+      "stepTitlePerpendicularSlope": "Etapa 2: Encontre a inclinação perpendicular",
+      "formulaParallel": "m₂ = m₁",
+      "formulaPerpendicular": "m₂ = −1 / m₁",
+      "stepParallelDetail": "As linhas paralelas têm a mesma inclinação, portanto a nova inclinação é igual à inclinação de referência.",
+      "stepPerpVerticalDetail": "A linha de referência é vertical, então a linha perpendicular é horizontal com inclinação 0. O recíproco negativo não é aplicado a uma inclinação indefinida.",
+      "stepPerpZeroDetail": "A linha de referência é horizontal (inclinação 0), portanto a linha perpendicular é vertical com inclinação indefinida. O recíproco negativo não é aplicado a uma inclinação zero.",
+      "stepPerpDetail": "As inclinações perpendiculares são recíprocas negativas: m₂ = −1 / {slope} = {newSlope} e m₁ × m₂ = −1.",
+      "stepSlopeResult": "Nova inclinação = {slope}",
+      "stepTitlePointSlope": "Etapa 3: Use a forma ponto-inclinação através do ponto fornecido",
+      "formulaPointSlope": "y − y₁ = m₂(x − x₁)",
+      "stepPointSlopeVerticalSub": "A nova linha é vertical através de {point}.",
+      "stepPointSlopeSub": "e − {y} = {slope}(x − {x})",
+      "stepPointSlopeDetail": "A nova linha passa por {point}.",
+      "stepPointSlopeResult": "Nova linha: {equation}",
+      "stepTitleRelationship": "Etapa 4: indique o relacionamento",
+      "stepRelationshipCoincidentDetail": "O ponto passante está na linha de referência e as inclinações são iguais, então a nova linha coincide com a linha de referência - é a mesma linha, não um paralelo distinto.",
+      "stepRelationshipParallelDetail": "As duas retas têm a mesma inclinação, mas são distintas, portanto são paralelas e nunca se cruzam.",
+      "stepRelationshipPerpDetail": "As duas linhas se encontram em ângulos retos em {point}.",
+      "stepRelationshipCoincidentResult": "Linhas coincidentes",
+      "stepRelationshipParallelResult": "Linhas paralelas – sem interseção",
+      "stepRelationshipPerpResult": "Interseção: {point}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Diagrama da calculadora de linha paralela e perpendicular: linha paralela y = 2x − 2, inclinação perpendicular −1/2",
+          "caption": "Calculadora de linhas paralelas e perpendiculares - linha paralela y = 2x − 2, inclinação perpendicular −1/2",
+          "height": 300,
+          "src": "/images/parallel-perpendicular-line-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "**Linhas paralelas** correm na mesma direção e nunca se encontram. Elas têm a mesma inclinação: se uma linha tem inclinação m, toda linha paralela a ela também tem inclinação m. Linhas paralelas distintas têm interceptações diferentes; quando as interceptações também são iguais, as linhas coincidem - são a mesma linha, não duas linhas paralelas.",
+          "type": "p"
+        },
+        {
+          "text": "**Linhas perpendiculares** se encontram em ângulo reto (90°). Para linhas com inclinações finitas diferentes de zero, suas inclinações são recíprocas negativas: se uma linha tem inclinação m, uma linha perpendicular a ela tem inclinação −1/m, e as duas inclinações se multiplicam para −1. As linhas horizontais e verticais são os casos especiais: perpendicular a uma linha horizontal é vertical e perpendicular a uma linha vertical é horizontal.",
+          "type": "p"
+        }
+      ],
+      "h2": "O que são linhas paralelas e perpendiculares?",
+      "id": "what-is-parallel-perpendicular"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Para uma linha paralela, a inclinação permanece inalterada:",
+          "type": "p"
+        },
+        {
+          "tex": "m_2 = m_1",
+          "type": "formula"
+        },
+        {
+          "text": "Para uma linha perpendicular, com uma inclinação de referência finita diferente de zero:",
+          "type": "p"
+        },
+        {
+          "tex": "m_2 = -\\frac{1}{m_1} \\qquad m_1 m_2 = -1",
+          "type": "formula"
+        },
+        {
+          "text": "Uma vez conhecida a nova inclinação m₂, a nova linha que passa pelo ponto (x₁, y₁) vem da forma ponto-inclinação:",
+          "type": "p"
+        },
+        {
+          "tex": "y - y_1 = m_2(x - x_1)",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Símbolo",
+            "Significado"
+          ],
+          "rows": [
+            [
+              "<em>m₁</em>",
+              "Inclinação da linha de referência"
+            ],
+            [
+              "<em>m₂</em>",
+              "Inclinação da nova linha"
+            ],
+            [
+              "<em>x₁, y₁</em>",
+              "Aponte a nova linha que passa"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "O recíproco negativo se aplica apenas a inclinações finitas diferentes de zero. Nunca é aplicado a uma inclinação zero ou a uma inclinação indefinida: perpendicular à horizontal é vertical e perpendicular à vertical é horizontal.",
+          "type": "p"
+        }
+      ],
+      "h2": "Fórmulas de linhas paralelas e perpendiculares",
+      "id": "parallel-perpendicular-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Escolha Paralelo ou Perpendicular",
+          "type": "h3"
+        },
+        {
+          "text": "Use a guia Paralela para uma linha com a mesma inclinação ou a guia Perpendicular para uma linha em ângulo reto com a linha de referência.",
+          "type": "p"
+        },
+        {
+          "text": "Descreva a linha de referência",
+          "type": "h3"
+        },
+        {
+          "text": "Use Inclinação e Ponto quando você conhece a inclinação de referência e um ponto na linha; marque a caixa vertical quando a linha de referência for vertical. Use Equação e Ponto quando tiver uma equação como y = 2x + 1. Use Dois pontos quando tiver dois pontos na linha de referência.",
+          "type": "p"
+        },
+        {
+          "text": "Insira o ponto e calcule",
+          "type": "h3"
+        },
+        {
+          "text": "Insira o ponto pelo qual a nova linha passa e pressione Calcular Linha. A calculadora mostra a nova inclinação, a nova equação da reta, a relação e o ponto de intersecção quando as retas se encontram. Arraste o ponto no gráfico para mover a nova linha.",
+          "type": "p"
+        }
+      ],
+      "h2": "Como usar a calculadora de linhas paralelas e perpendiculares",
+      "id": "how-to-calculate"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Cada exemplo abaixo mostra o cálculo completo. Selecione &ldquo;Tente este exemplo&rdquo; para carregá-lo na calculadora acima.",
+          "type": "p"
+        },
+        {
+          "type": "example",
+          "title": "Exemplo 1 — Linha paralela",
+          "given": "Dado: linha de referência y = 2x + 1 e ponto (3, 4).",
+          "answer": "Resposta: y = 2x − 2. As linhas são paralelas e nunca se cruzam.",
+          "steps": [
+            "A inclinação de referência é 2, portanto a inclinação paralela também é 2.",
+            "Substitua na forma ponto-inclinação: y − 4 = 2(x − 3).",
+            "Simplifique: y = 2x − 2."
+          ],
+          "mode": "parallel",
+          "values": {},
+          "attrs": {
+            "ref": "slope-point",
+            "slope": "2",
+            "refx": "0",
+            "refy": "1",
+            "px": "3",
+            "py": "4"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Exemplo 2 — Reta perpendicular",
+          "given": "Dado: linha de referência y = 2x + 1 e ponto (3, 4).",
+          "answer": "Resposta: y = −1/2x + 11/2 (mostrado pela calculadora como y = −0.5x + 5.5). As linhas se encontram em (9/5, 23/5).",
+          "steps": [
+            "A inclinação de referência é 2, então a inclinação perpendicular é −1/2.",
+            "Substitua na forma ponto-inclinação: y − 4 = −1/2(x − 3).",
+            "Simplifique: y = −1/2x + 11/2."
+          ],
+          "mode": "perpendicular",
+          "values": {},
+          "attrs": {
+            "ref": "slope-point",
+            "slope": "2",
+            "refx": "0",
+            "refy": "1",
+            "px": "3",
+            "py": "4"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Exemplo 3 — Perpendicular a uma linha horizontal",
+          "given": "Dado: linha de referência y = 3 e ponto (2, 5).",
+          "answer": "Resposta: x = 2. As linhas se encontram em ângulos retos em (2, 3).",
+          "steps": [
+            "A inclinação de referência é 0, portanto a linha é horizontal.",
+            "A linha perpendicular é vertical através de x = 2."
+          ],
+          "mode": "perpendicular",
+          "values": {},
+          "attrs": {
+            "ref": "slope-point",
+            "slope": "0",
+            "refx": "0",
+            "refy": "3",
+            "px": "2",
+            "py": "5"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Exemplo 4 — Paralelo a uma linha vertical",
+          "given": "Dado: linha de referência x = 4 e ponto (1, 2).",
+          "answer": "Resposta: x = 1. As linhas são paralelas e nunca se cruzam.",
+          "steps": [
+            "A linha de referência é vertical, portanto sua inclinação é indefinida.",
+            "Uma linha paralela também é vertical, através de x = 1."
+          ],
+          "mode": "parallel",
+          "values": {},
+          "attrs": {
+            "ref": "slope-point",
+            "vertical": "true",
+            "refx": "4",
+            "refy": "0",
+            "px": "1",
+            "py": "2"
+          }
+        }
+      ],
+      "h2": "Exemplos de calculadoras de linhas paralelas e perpendiculares",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Paralelos distintos nunca se cruzam.** Linhas paralelas com interceptações diferentes permanecem separadas para sempre. A calculadora não informa nenhuma interseção para eles.",
+          "type": "p"
+        },
+        {
+          "text": "**Linhas coincidentes.** Quando o ponto passante está na reta de referência e o modo é Paralelo, a nova reta é a mesma reta da referência — a calculadora diz isso explicitamente em vez de chamá-la de paralela distinta.",
+          "type": "p"
+        },
+        {
+          "text": "**Linhas horizontais e verticais.** Perpendicular à horizontal é vertical e perpendicular à vertical é horizontal. O recíproco negativo nunca é aplicado a uma inclinação zero ou indefinida.",
+          "type": "p"
+        },
+        {
+          "text": "**Ângulos retos precisam de escala igual.** O gráfico usa escala igual em ambos os eixos, portanto, o marcador de ângulo reto para linhas perpendiculares é um ângulo reto verdadeiro — um gráfico esticado faria com que parecesse errado.",
+          "type": "p"
+        }
+      ],
+      "h2": "Casos especiais e limitações",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "encontre a inclinação de uma reta a partir de dois pontos, uma equação, ou elevação e percurso, com frações exatas e um gráfico.",
+              "href": "/",
+              "name": "Calculadora de inclinação"
+            },
+            {
+              "description": "encontre todas as formas de uma reta a partir de dois pontos.",
+              "href": "/line-equation-calculator/",
+              "name": "Calculadora de equação da reta"
+            },
+            {
+              "description": "escreva uma linha que passa por um ponto conhecido com uma inclinação conhecida.",
+              "href": "/point-slope-form-calculator/",
+              "name": "Calculadora da forma ponto-inclinação"
+            },
+            {
+              "description": "escreva uma linha como y = mx + b.",
+              "href": "/slope-intercept-form-calculator/",
+              "name": "Calculadora da forma inclinação-intercepto"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Calculadoras relacionadas",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Perguntas frequentes",
+    "items": [
+      {
+        "answer": "Use a mesma inclinação. As linhas paralelas têm inclinações iguais, portanto, se a linha de referência tiver inclinação m, a linha paralela que passa por um ponto (x₁, y₁) é y − y₁ = m(x − x₁). Por exemplo, a linha paralela a y = 2x + 1 através de (3, 4) é y = 2x − 2.",
+        "question": "Como você encontra uma linha paralela a uma determinada linha?"
+      },
+      {
+        "answer": "Use o inverso negativo da inclinação. Se a linha de referência tiver uma inclinação finita diferente de zero m, a inclinação perpendicular será −1/m. A reta perpendicular a y = 2x + 1 passando por (3, 4) tem inclinação −1/2 e equação y = −0.5x + 5.5.",
+        "question": "Como você encontra uma linha perpendicular a uma determinada linha?"
+      },
+      {
+        "answer": "Uma linha vertical. Uma linha horizontal tem inclinação 0, e o recíproco negativo não é aplicado a uma inclinação zero - a linha perpendicular é vertical, com inclinação indefinida. Por exemplo, a linha perpendicular a y = 3 através de (2, 5) é x = 2.",
+        "question": "O que é perpendicular a uma linha horizontal?"
+      },
+      {
+        "answer": "Uma linha horizontal. Uma reta vertical tem inclinação indefinida, portanto o recíproco negativo não é aplicado a ela - a reta perpendicular é horizontal, com inclinação 0. Por exemplo, a linha perpendicular a x = 4 através de (1, 2) é y = 2.",
+        "question": "O que é perpendicular a uma linha vertical?"
+      },
+      {
+        "answer": "Outra linha vertical. Uma linha paralela a x = 4 através de (1, 2) é x = 1: a coordenada x permanece constante e a inclinação permanece indefinida.",
+        "question": "O que é paralelo a uma linha vertical?"
+      },
+      {
+        "answer": "Retas paralelas distintas nunca se cruzam – elas têm a mesma inclinação, mas interceptações diferentes, portanto permanecem à mesma distância. A única exceção são as linhas coincidentes: quando a nova linha passa por um ponto na linha de referência com a mesma inclinação, é a mesma linha, não um paralelo distinto.",
+        "question": "As linhas paralelas alguma vez se cruzam?"
+      },
+      {
+        "answer": "As linhas perpendiculares sempre se cruzam exatamente em um ponto e se encontram em ângulo reto (90°). A calculadora mostra o ponto de intersecção e marca o ângulo reto no gráfico.",
+        "question": "Onde as linhas perpendiculares se cruzam?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Como usar a calculadora de linhas paralelas e perpendiculares",
+    "steps": [
+      {
+        "name": "Escolha Paralelo ou Perpendicular",
+        "text": "Use a guia Paralela para uma linha com a mesma inclinação ou a guia Perpendicular para uma linha em ângulo reto com a linha de referência."
+      },
+      {
+        "name": "Descreva a linha de referência",
+        "text": "Use Inclinação e Ponto quando você conhece a inclinação de referência e um ponto na linha; marque a caixa vertical quando a linha de referência for vertical. Use Equação e Ponto quando tiver uma equação como y = 2x + 1. Use Dois pontos quando tiver dois pontos na linha de referência."
+      },
+      {
+        "name": "Insira o ponto e calcule",
+        "text": "Insira o ponto pelo qual a nova linha passa e pressione Calcular Linha. A calculadora mostra a nova inclinação, a nova equação da reta, a relação e o ponto de intersecção quando as retas se encontram. Arraste o ponto no gráfico para mover a nova linha."
+      }
+    ]
+  },
+  "tryIt": "Teste este exemplo",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Início"
+    },
+    {
+      "label": "Calculadora de retas paralelas e perpendiculares"
+    }
+  ],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nO conteúdo matemático desta página segue o CalculatorSlope\n<a href=\"/editorial-policy/\">padrões editoriais</a>: as fórmulas são\nverificados, exemplos são trabalhados na própria calculadora e\ncasos especiais são declarados claramente."
+}

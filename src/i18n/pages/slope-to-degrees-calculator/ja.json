@@ -1,0 +1,410 @@
+{
+  "slug": "slope-to-degrees-calculator",
+  "title": "傾きを度に変換する計算機 – 角度と傾きの変換 2027",
+  "description": "2027年、傾きを度に、度を傾きに、または傾きパーセントを度に変換します。符号付き角度と傾斜角は別々に示され、ステップ付きです。",
+  "h1": "傾き角度計算機",
+  "lead": "**傾きを度に変換する計算機**は、傾きを度に、度を傾きに、または傾きパーセントを度に変換します — 符号付き角度と傾斜角は別々に示されます。",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "傾きを度に変換する計算機",
+      "modeLabel": "計算機モード",
+      "modeSlopeToDegrees": "傾きを度に",
+      "modeDegreesToSlope": "度を傾きに",
+      "modePercentToDegrees": "パーセントを度に",
+      "slopeLabel": "傾き",
+      "inputHint": "数値、小数、または分数を入力してください。",
+      "angleLabel": "角度（度）",
+      "angleHint": "角度を度単位で入力してください。90°（および90° + k · 180°）では正接が定義されず、直線は垂直になります。",
+      "sliderLabel": "角度を調整する",
+      "percentLabel": "傾きパーセント",
+      "percentHint": "傾きパーセントを数値で入力してください。例えば100%の場合は100です。",
+      "calculateButton": "度に変換",
+      "resetButton": "リセット",
+      "tryExampleButton": "例を試す",
+      "resultsHeading": "結果",
+      "resultEmptyInitial": "傾きを入力して度に変換します。",
+      "resultLabel": "符号付き角度",
+      "copyButton": "結果をコピー",
+      "graphSummary": "グラフ",
+      "detailsSummary": "詳細な結果",
+      "detailSlopeExact": "傾き（正確な分数）",
+      "detailSlopeDecimal": "傾き（小数）",
+      "detailSigned": "符号付き角度",
+      "detailInclination": "傾斜角",
+      "detailPercent": "傾きパーセント",
+      "stepsHeading": "ステップバイステップの解法",
+      "stepsEmpty": "傾きを変換すると、計算ステップがここに表示されます。",
+      "graphAriaLabel": "インタラクティブな傾き角度グラフ",
+      "graphTitle": "傾き角度グラフ",
+      "graphDescription": "傾き直線と水平線に対する角度を示すインタラクティブなグラフ。端点をドラッグして角度を変更するか、フォーカスされているときに矢印キーを使います。",
+      "graphVerticalTheta": "θ = 90°",
+      "graphUndefinedSlope": "未定義の傾き",
+      "graphOriginLabel": "O (0, 0)"
+    },
+    "templates": {
+      "errorSingular": "正接は90°（および90° + k · 180°）では定義されないため、この角度には有限の傾きがありません — 直線は垂直です。",
+      "errorTangentUndefined": "この角度では正接が定義されないため、直線は垂直で、有限の傾きがありません。",
+      "errorEmpty": "上の入力を確認してください — 角度はまだ計算できません。",
+      "graphDescEmpty": "角度はまだ表示されていません。有効な値を入力して、傾き直線とその角度を描いてください。",
+      "graphDescVertical": "垂直な直線のグラフ。傾斜角は90°で、傾きは未定義です。",
+      "graphDescLine": "傾き{slope}の直線のグラフ。符号付き角度は{signed}、傾斜角は{inclination}です。",
+      "primaryVertical": "未定義の傾き",
+      "primarySubVertical": "傾斜角: 90° — 直線は垂直です。",
+      "primaryNoteVertical": "垂直な直線には有限の傾きがないため、変換元の傾き角度がありません。",
+      "primarySub": "傾斜角: {inclination} · 傾き: {slope}",
+      "primaryNoteNegative": "負の傾き — 符号付き角度は負で、傾斜角は符号付き角度に180°を加えたものです。",
+      "primaryNoteZero": "水平な直線 — 傾きは0、角度は0°です。",
+      "primaryNotePositive": "正の傾き — 直線は左から右へ上昇します。",
+      "detailSlopeUndefined": "未定義",
+      "statusVertical": "直線は垂直です: 傾斜角90°、傾き未定義。",
+      "statusResult": "符号付き角度は{signed}、傾斜角は{inclination}です。",
+      "statusReset": "計算機がリセットされました。値を入力して、傾きと度の間で変換してください。",
+      "copyTitle": "傾きを度に変換する計算機 — CalculatorSlope",
+      "copySlope": "傾き: {slope}（正確）、小数{decimal}",
+      "copySlopeUndefined": "傾き: 未定義（垂直な直線）",
+      "copySigned": "符号付き角度: {angle}",
+      "copySignedEmpty": "符号付き角度: —",
+      "copyInclination": "傾斜角: {angle}",
+      "copyInclinationEmpty": "傾斜角: —",
+      "copySuccess": "クリップボードにコピーしました。",
+      "copyFailed": "コピーに失敗しました — 結果を手動で選択してください。",
+      "graphThetaLabel": "θ = {angle}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphEndpointAriaDraggable": "符号付き角度{angle}における直線の端点。矢印キーで角度を変更します。",
+      "graphEndpointAriaStatic": "符号付き角度{angle}における直線の端点",
+      "stepTitleIdentifySlope": "ステップ1: 傾きを特定する",
+      "stepIdentifySlopePercentDetail": "傾きパーセントは{percent}%のため、まず小数の傾きに変換します: {slope}。",
+      "stepIdentifySlopeDetail": "傾きは{slope}です。",
+      "stepIdentifySlopeResult": "傾き = {slope}",
+      "stepTitleAngleFormula": "ステップ2: 角度の公式を書く",
+      "angleFormula": "θ = arctan(m) × 180 / π",
+      "stepAngleFormulaDetail": "符号付き角度θは、傾きの逆正接をラジアンから度に変換したものです。",
+      "stepTitleSubstituteSigned": "ステップ3: 代入して符号付き角度を計算する",
+      "stepSubstituteSignedFormula": "θ = arctan({slope}) × 180 / π",
+      "stepSubstituteSignedDetail": "{source}の場合、arctan({slope})は符号付き角度{angle}を与えます。符号付き角度は、傾きが負のときに負になります。",
+      "stepSubstituteSignedResult": "符号付き角度 = {angle}",
+      "stepTitleInclination": "ステップ4: 傾斜角を求める",
+      "stepInclinationNegativeDetail": "傾斜角は正のx軸から[0°, 180°)の範囲で測られるため、負の符号付き角度に180°を加えます: {signed} + 180° = {inclination}。",
+      "stepInclinationPositiveDetail": "符号付き角度はすでに[0°, 90°]の範囲にあるため、傾斜角は同じです: {inclination}。",
+      "stepInclinationResult": "傾斜角 = {inclination}",
+      "sourcePercent": "傾きパーセント{percent}%（傾き{slope}）",
+      "sourceSlope": "傾き{slope}",
+      "stepTitleIdentifyAngle": "ステップ1: 角度を特定する",
+      "stepIdentifyAngleDetail": "角度は{angle}です。角度が90° + k · 180°ではないため、ここでは正接が定義されています。",
+      "stepIdentifyAngleResult": "角度 = {angle}",
+      "stepTitleSlopeFormula": "ステップ2: 傾きの公式を書く",
+      "slopeFormula": "m = tan(θ × π / 180)",
+      "stepSlopeFormulaDetail": "傾きは角度の正接であり、角度はまず度からラジアンに変換されます。",
+      "stepTitleSubstituteSlope": "ステップ3: 代入して結果を述べる",
+      "stepSubstituteSlopeFormula": "m = tan({angle})",
+      "stepSubstituteSlopeDetail": "tan({angle}) = {slope}（約{decimal}）のため、傾きは{slope}です。",
+      "stepSubstituteSlopeResult": "傾き = {slope}",
+      "stepTitleCheckConventions": "ステップ4: 2つの角度の慣習を確認する",
+      "stepCheckDetail": "同じ直線の符号付き角度は{signed}、傾斜角は{inclination}です。",
+      "stepCheckResult": "符号付き角度 = {signed}、傾斜角 = {inclination}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "傾きを度に変換する計算機の図: 傾き1は45° — 符号付き角度と傾斜角",
+          "caption": "傾きを度に変換する計算機 — 傾き1は45° — 符号付き角度と傾斜角",
+          "height": 300,
+          "src": "/images/slope-to-degrees-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "傾きを度に変換すると、直線の傾き — 垂直方向の変化と水平方向の変化の比率 — が、直線が水平線となす角度になります。変換では、傾きを度にする場合は逆正接を使い、度を傾きにする場合は正接を使います。",
+          "type": "p"
+        },
+        {
+          "text": "このページでは、すべての直線について2つの角度を示し、それらを分けておきます。**符号付き角度**はarctan(m)で、−90°から90°の範囲です。直線が左から右へ下がる場合に負になります。**傾斜角**は、正のx軸から[0°, 180°)の範囲で測った同じ直線です。下がる直線の場合、符号付き角度に180°を加えたものです。したがって、傾き−1の符号付き角度は−45°、傾斜角は135°です — 同じ直線の2つの表現であり、2つの異なる答えではありません。",
+          "type": "p"
+        }
+      ],
+      "h2": "傾きを度に変換するとは何ですか？",
+      "id": "what-is-slope-to-degrees"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "\\theta = \\arctan(m) \\times \\frac{180}{\\pi}",
+          "type": "formula"
+        },
+        {
+          "text": "角度から傾きに戻すには:",
+          "type": "p"
+        },
+        {
+          "tex": "m = \\tan\\left(\\theta \\times \\frac{\\pi}{180}\\right)",
+          "type": "formula"
+        },
+        {
+          "text": "傾きパーセント<em>p</em>からは、まず小数の傾きに変換します:",
+          "type": "p"
+        },
+        {
+          "tex": "\\theta = \\arctan\\left(\\frac{p}{100}\\right) \\times \\frac{180}{\\pi}",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "記号",
+            "意味"
+          ],
+          "rows": [
+            [
+              "<em>θ</em>",
+              "度単位の角度（特に断りのない限り符号付き角度）"
+            ],
+            [
+              "<em>m</em>",
+              "直線の傾き"
+            ],
+            [
+              "<em>p</em>",
+              "傾きパーセント"
+            ],
+            [
+              "<em>傾斜角</em>",
+              "正のx軸からの角度、[0°, 180°)の範囲"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "正接は90° + k · 180°では定義されないため、それらの角度には有限の傾きがありません: 直線は垂直で、傾斜角は90°、傾きは未定義です。",
+          "type": "p"
+        }
+      ],
+      "h2": "傾きを度に変換する公式",
+      "id": "slope-to-degrees-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "傾きを度に",
+          "type": "h3"
+        },
+        {
+          "text": "傾きを度にモードを選択し、傾きを入力してから、度に変換を押します。計算機は符号付き角度と傾斜角を示します。",
+          "type": "p"
+        },
+        {
+          "text": "度を傾きに",
+          "type": "h3"
+        },
+        {
+          "text": "度を傾きにモードを選択し、角度を度単位で入力するか、角度スライダーを動かします。計算機は、可能な場合は傾きを正確な分数で示し、小数値も併せて示します。90° + k · 180°の角度は、有限の傾きのない垂直な直線として報告されます。",
+          "type": "p"
+        },
+        {
+          "text": "パーセントを度に",
+          "type": "h3"
+        },
+        {
+          "text": "パーセントを度にモードを選択し、傾きパーセントを数値で入力します。例えば100%の場合は100です。計算機は100で割って小数の傾きを得、次に逆正接を取ります。",
+          "type": "p"
+        }
+      ],
+      "h2": "傾きを度に変換する計算機の使い方",
+      "id": "how-to-calculate"
+    },
+    {
+      "blocks": [
+        {
+          "text": "以下の各例は、完全な計算を示しています。上の計算機に読み込むには&ldquo;この例を試す&rdquo;を選択してください。",
+          "type": "p"
+        },
+        {
+          "type": "example",
+          "title": "例1 — 傾き1は45°",
+          "given": "与えられた条件: 傾きm = 1。",
+          "answer": "答え: 符号付き角度45°、傾斜角45°。",
+          "steps": [
+            "公式に代入する: θ = arctan(1) × 180 / π。",
+            "arctan(1) = 45°。"
+          ],
+          "mode": "slope-to-degrees",
+          "values": {},
+          "attrs": {
+            "slope": "1"
+          }
+        },
+        {
+          "type": "example",
+          "title": "例2 — 傾き0.5",
+          "given": "与えられた条件: 傾きm = 0.5。",
+          "answer": "答え: 符号付き角度 ≈ 26.57°、傾斜角 ≈ 26.57°。",
+          "steps": [
+            "公式に代入する: θ = arctan(0.5) × 180 / π。",
+            "arctan(0.5) ≈ 26.565°。"
+          ],
+          "mode": "slope-to-degrees",
+          "values": {},
+          "attrs": {
+            "slope": "0.5"
+          }
+        },
+        {
+          "type": "example",
+          "title": "例3 — 100%の傾きは45°",
+          "given": "与えられた条件: 傾きパーセント = 100%。",
+          "answer": "答え: 符号付き角度45°、傾斜角45°。",
+          "steps": [
+            "小数の傾きに変換する: 100 / 100 = 1。",
+            "代入する: θ = arctan(1) × 180 / π = 45°。"
+          ],
+          "mode": "percent-to-degrees",
+          "values": {
+            "percent": "100"
+          }
+        },
+        {
+          "type": "example",
+          "title": "例4 — 30°を傾きに",
+          "given": "与えられた条件: 角度θ = 30°。",
+          "answer": "答え: 傾き ≈ 0.57735。",
+          "steps": [
+            "公式に代入する: m = tan(30°)。",
+            "tan(30°) = 1/√3 ≈ 0.57735。"
+          ],
+          "mode": "degrees-to-slope",
+          "values": {},
+          "attrs": {
+            "angle": "30"
+          }
+        },
+        {
+          "type": "example",
+          "title": "例5 — 負の傾き、2つの角度",
+          "given": "与えられた条件: 傾きm = −1。",
+          "answer": "答え: 符号付き角度−45°、傾斜角135°。両方とも同じ下がる直線を表します。",
+          "steps": [
+            "公式に代入する: θ = arctan(−1) × 180 / π。",
+            "arctan(−1) = −45°のため、符号付き角度は−45°です。",
+            "傾斜角は符号付き角度に180°を加えたものです: −45° + 180° = 135°。"
+          ],
+          "mode": "slope-to-degrees",
+          "values": {},
+          "attrs": {
+            "slope": "-1"
+          }
+        }
+      ],
+      "h2": "傾きを度に変換する計算機の例",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**水平な直線。** 傾き0は、符号付き角度0°と傾斜角0°を与えます。",
+          "type": "p"
+        },
+        {
+          "text": "**垂直な直線。** 垂直な直線の傾斜角は90°で、傾きは未定義です。変換元の有限の傾きはなく、角度として90°（または270°、または任意の90° + k · 180°）を入力すると、誤解を招く大きな数値を示す代わりに、直線が垂直であることが報告されます。",
+          "type": "p"
+        },
+        {
+          "text": "**負の傾き。** 負の傾きは負の符号付き角度を与えます。傾斜角は符号付き角度に180°を加えたものであるため、[0°, 180°)の範囲にとどまります。角度を比較する前に、結果がどちらの慣習を使っているか必ず確認してください。",
+          "type": "p"
+        },
+        {
+          "text": "**丸め。** ほとんどの傾きは整数でない角度を与えます。結果は小数第2位まで丸められ、値が近似値である場合は≈で示されます。",
+          "type": "p"
+        }
+      ],
+      "h2": "特殊なケースと制限",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "2点、方程式、または上昇と水平距離から直線の傾きを求めます。正確な分数とグラフ付きです。",
+              "href": "/",
+              "name": "傾き計算機"
+            },
+            {
+              "description": "傾きをパーセントに変換するか、パーセントを小数の傾きに戻します。",
+              "href": "/slope-percentage-calculator/",
+              "name": "傾きパーセント計算機"
+            },
+            {
+              "description": "上昇と水平距離から傾き、上昇、または水平距離を求めます。",
+              "href": "/rise-over-run-calculator/",
+              "name": "上昇÷水平距離計算機"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "関連する計算機",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "よくある質問",
+    "items": [
+      {
+        "answer": "逆正接を使います: θ = arctan(m) × 180 / π。ここで、mは傾きです。例えば、傾き1はarctan(1) = 45°を与え、傾き0.5は約26.57°を与えます。",
+        "question": "傾きを度にどう変換しますか？"
+      },
+      {
+        "answer": "符号付き角度はarctan(m)で、−90°から90°の範囲です: 傾きが負のときに負になります。傾斜角は、正のx軸から[0°, 180°)の範囲で測った同じ直線です。負の傾きの場合、傾斜角は符号付き角度に180°を加えたものです — 例えば、傾き−1の符号付き角度は−45°、傾斜角は135°です。両方とも同じ直線を表します。",
+        "question": "符号付き角度と傾斜角の違いは何ですか？"
+      },
+      {
+        "answer": "正接を使います: m = tan(θ × π / 180)。ここで、θは度単位の角度です。例えば、30°はtan(30°) = 1/√3 ≈ 0.57735を与え、45°はtan(45°) = 1を与えます。",
+        "question": "度を傾きにどう変換しますか？"
+      },
+      {
+        "answer": "100%の傾きは小数の傾き1であり、arctan(1) = 45°です。一般に、まずパーセントを小数の傾きに変換し（100で割り）、次に逆正接を取ります。",
+        "question": "100%の傾きは何度ですか？"
+      },
+      {
+        "answer": "90°（および90° + k · 180°）では正接が定義されないため、有限の傾きがありません — 直線は垂直です。計算機は、誤解を招く大きな数値を示す代わりに、これを明示的に報告します。垂直な直線の傾斜角は90°で、傾きは未定義です。",
+        "question": "90度では何が起こりますか？"
+      },
+      {
+        "answer": "水平な直線の傾きは0のため、符号付き角度はarctan(0) = 0°、傾斜角は0°です。",
+        "question": "水平な直線の角度は何度ですか？"
+      },
+      {
+        "answer": "いいえ。傾きパーセントと度単位の角度は、急峻さを異なる尺度で測ります。100%の傾きは45°ですが、50%の傾きは50°ではなく約26.57°です。まずパーセントを小数の傾きに変換し、次に逆正接を使います。",
+        "question": "傾きパーセントは度単位の角度と同じですか？"
+      }
+    ]
+  },
+  "howto": {
+    "name": "傾きを度に変換する計算機の使い方",
+    "steps": [
+      {
+        "name": "傾きを度に",
+        "text": "傾きを度にモードを選択し、傾きを入力してから、度に変換を押します。計算機は符号付き角度と傾斜角を示します。"
+      },
+      {
+        "name": "度を傾きに",
+        "text": "度を傾きにモードを選択し、角度を度単位で入力するか、角度スライダーを動かします。計算機は、可能な場合は傾きを正確な分数で示し、小数値も併せて示します。90° + k · 180°の角度は、有限の傾きのない垂直な直線として報告されます。"
+      },
+      {
+        "name": "パーセントを度に",
+        "text": "パーセントを度にモードを選択し、傾きパーセントを数値で入力します。例えば100%の場合は100です。計算機は100で割って小数の傾きを得、次に逆正接を取ります。"
+      }
+    ]
+  },
+  "tryIt": "この例を試す",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "ホーム"
+    },
+    {
+      "label": "傾き角度計算機"
+    }
+  ],
+  "authorNote": "<strong>著者: James Smith</strong><br />\nこのページの数学コンテンツは、CalculatorSlopeの\n<a href=\"/editorial-policy/\">編集基準</a>に従っています。公式は\n検証され、例は計算機自体から作成され、\n特殊なケースは明確に述べられています。"
+}

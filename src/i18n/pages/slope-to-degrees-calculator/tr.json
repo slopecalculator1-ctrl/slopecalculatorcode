@@ -1,0 +1,410 @@
+{
+  "slug": "slope-to-degrees-calculator",
+  "title": "Eğim Derece Hesaplayıcı – Açı ve Eğim Dönüştür 2027",
+  "description": "2027 yılında eğimi dereceye, dereceyi eğime veya eğim yüzdesini dereceye dönüştürün. İşaretli açı ve eğim açısı ayrı ayrı, adımlarla gösterilir.",
+  "h1": "Eğim Derece Hesaplayıcı",
+  "lead": "**Eğim Derece Hesaplayıcı**, eğimi dereceye, dereceyi eğime veya eğim yüzdesini dereceye dönüştürür — işaretli açı ve eğim açısı ayrı ayrı gösterilir.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Eğim derece hesaplayıcı",
+      "modeLabel": "Hesaplayıcı modu",
+      "modeSlopeToDegrees": "Eğimi Dereceye",
+      "modeDegreesToSlope": "Dereceyi Eğime",
+      "modePercentToDegrees": "Yüzdeyi Dereceye",
+      "slopeLabel": "Eğim",
+      "inputHint": "Bir sayı, ondalık veya kesir girin.",
+      "angleLabel": "Açı (derece)",
+      "angleHint": "Derece cinsinden bir açı girin. 90°'de (ve 90° + k · 180°'de) tanjant tanımsızdır ve doğru dikeydir.",
+      "sliderLabel": "Açıyı ayarlayın",
+      "percentLabel": "Eğim yüzdesi",
+      "percentHint": "Eğim yüzdesini sayı olarak girin, örneğin %100 için 100.",
+      "calculateButton": "Dereceye Dönüştür",
+      "resetButton": "Sıfırla",
+      "tryExampleButton": "Örnek Dene",
+      "resultsHeading": "Sonuç",
+      "resultEmptyInitial": "Dereceye dönüştürmek için bir eğim girin.",
+      "resultLabel": "İşaretli açı",
+      "copyButton": "Sonucu Kopyala",
+      "graphSummary": "Grafik",
+      "detailsSummary": "Ayrıntılı sonuçlar",
+      "detailSlopeExact": "Eğim (tam kesir)",
+      "detailSlopeDecimal": "Eğim (ondalık)",
+      "detailSigned": "İşaretli açı",
+      "detailInclination": "Eğim açısı",
+      "detailPercent": "Eğim yüzdesi",
+      "stepsHeading": "Adım adım çözüm",
+      "stepsEmpty": "Hesaplama adımları, eğimi dönüştürdükten sonra burada görünür.",
+      "graphAriaLabel": "Etkileşimli eğim açısı grafiği",
+      "graphTitle": "Eğim açısı grafiği",
+      "graphDescription": "Eğim doğrusunu ve yatayla yaptığı açıyı gösteren etkileşimli grafik. Açıyı değiştirmek için uç noktayı sürükleyin veya odaklanmışken ok tuşlarını kullanın.",
+      "graphVerticalTheta": "θ = 90°",
+      "graphUndefinedSlope": "Tanımsız eğim",
+      "graphOriginLabel": "O (0, 0)"
+    },
+    "templates": {
+      "errorSingular": "Tanjant 90°'de (ve 90° + k · 180°'de) tanımsızdır, bu yüzden bu açının sonlu eğimi yoktur — doğru dikeydir.",
+      "errorTangentUndefined": "Tanjant bu açıda tanımsızdır, bu yüzden doğru dikeydir ve sonlu eğimi yoktur.",
+      "errorEmpty": "Yukarıdaki girdileri kontrol edin — açı henüz hesaplanamıyor.",
+      "graphDescEmpty": "Henüz açı gösterilmiyor. Eğim doğrusunu ve açısını çizmek için geçerli değerler girin.",
+      "graphDescVertical": "Dikey bir doğrunun grafiği. Eğim açısı 90° ve eğim tanımsızdır.",
+      "graphDescLine": "Eğimi {slope} olan doğrunun grafiği. İşaretli açı {signed} ve eğim açısı {inclination}.",
+      "primaryVertical": "Tanımsız eğim",
+      "primarySubVertical": "Eğim açısı: 90° — doğru dikeydir.",
+      "primaryNoteVertical": "Dikey bir doğrunun sonlu eğimi yoktur, bu yüzden dönüştürülecek eğim açısı yoktur.",
+      "primarySub": "Eğim açısı: {inclination} · Eğim: {slope}",
+      "primaryNoteNegative": "Negatif eğim — işaretli açı negatiftir ve eğim açısı, işaretli açı artı 180°'dir.",
+      "primaryNoteZero": "Yatay doğru — eğim 0 ve açı 0°'dir.",
+      "primaryNotePositive": "Pozitif eğim — doğru soldan sağa yükselir.",
+      "detailSlopeUndefined": "Tanımsız",
+      "statusVertical": "Doğru dikeydir: eğim açısı 90°, eğim tanımsız.",
+      "statusResult": "İşaretli açı {signed}, eğim açısı {inclination}.",
+      "statusReset": "Hesaplayıcı sıfırlandı. Eğim ile derece arasında dönüştürmek için değerler girin.",
+      "copyTitle": "Eğim Derece Hesaplayıcı — CalculatorSlope",
+      "copySlope": "Eğim: {slope} (tam), ondalık {decimal}",
+      "copySlopeUndefined": "Eğim: Tanımsız (dikey doğru)",
+      "copySigned": "İşaretli açı: {angle}",
+      "copySignedEmpty": "İşaretli açı: —",
+      "copyInclination": "Eğim açısı: {angle}",
+      "copyInclinationEmpty": "Eğim açısı: —",
+      "copySuccess": "Panoya kopyalandı.",
+      "copyFailed": "Kopyalama başarısız — sonuçları el ile seçin.",
+      "graphThetaLabel": "θ = {angle}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphEndpointAriaDraggable": "Doğru uç noktası işaretli açı {angle}'de. Açıyı değiştirmek için ok tuşlarını kullanın.",
+      "graphEndpointAriaStatic": "Doğru uç noktası işaretli açı {angle}'de",
+      "stepTitleIdentifySlope": "Adım 1: Eğimi belirleyin",
+      "stepIdentifySlopePercentDetail": "Eğim yüzdesi %{percent}, bu yüzden önce onu ondalık eğime dönüştürün: {slope}.",
+      "stepIdentifySlopeDetail": "Eğim {slope}.",
+      "stepIdentifySlopeResult": "Eğim = {slope}",
+      "stepTitleAngleFormula": "Adım 2: Açı formülünü yazın",
+      "angleFormula": "θ = arctan(m) × 180 / π",
+      "stepAngleFormulaDetail": "İşaretli açı θ, eğimin ters tanjantıdır ve radyandan dereceye dönüştürülür.",
+      "stepTitleSubstituteSigned": "Adım 3: Yerine koyun ve işaretli açıyı hesaplayın",
+      "stepSubstituteSignedFormula": "θ = arctan({slope}) × 180 / π",
+      "stepSubstituteSignedDetail": "{source} için arctan({slope}) işaretli açı {angle} verir. İşaretli açı, eğim negatifken negatiftir.",
+      "stepSubstituteSignedResult": "İşaretli açı = {angle}",
+      "stepTitleInclination": "Adım 4: Eğim açısını bulun",
+      "stepInclinationNegativeDetail": "Eğim açısı, pozitif x ekseninden [0°, 180°) aralığında ölçülür, bu yüzden negatif işaretli açıya 180° ekleyin: {signed} + 180° = {inclination}.",
+      "stepInclinationPositiveDetail": "İşaretli açı zaten [0°, 90°] aralığındadır, bu yüzden eğim açısı aynıdır: {inclination}.",
+      "stepInclinationResult": "Eğim açısı = {inclination}",
+      "sourcePercent": "%{percent} eğim yüzdesi (eğim {slope})",
+      "sourceSlope": "{slope} eğim",
+      "stepTitleIdentifyAngle": "Adım 1: Açıyı belirleyin",
+      "stepIdentifyAngleDetail": "Açı {angle}. Tanjant burada tanımlıdır, çünkü açı 90° + k · 180° değildir.",
+      "stepIdentifyAngleResult": "Açı = {angle}",
+      "stepTitleSlopeFormula": "Adım 2: Eğim formülünü yazın",
+      "slopeFormula": "m = tan(θ × π / 180)",
+      "stepSlopeFormulaDetail": "Eğim, açının tanjantıdır; açı önce dereceden radyana dönüştürülür.",
+      "stepTitleSubstituteSlope": "Adım 3: Yerine koyun ve sonucu belirtin",
+      "stepSubstituteSlopeFormula": "m = tan({angle})",
+      "stepSubstituteSlopeDetail": "tan({angle}) = {slope} (yaklaşık {decimal}), yani eğim {slope}.",
+      "stepSubstituteSlopeResult": "Eğim = {slope}",
+      "stepTitleCheckConventions": "Adım 4: İki açı kuralını kontrol edin",
+      "stepCheckDetail": "Aynı doğrunun işaretli açısı {signed} ve eğim açısı {inclination}.",
+      "stepCheckResult": "İşaretli açı = {signed}, Eğim açısı = {inclination}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Eğim Derece Hesaplayıcı diyagramı: eğim 1, 45°'dir — işaretli açı ve eğim açısı",
+          "caption": "Eğim Derece Hesaplayıcı — eğim 1, 45°'dir — işaretli açı ve eğim açısı",
+          "height": 300,
+          "src": "/images/slope-to-degrees-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "Eğimden dereceye dönüşüm, bir doğrunun eğimini — dikey değişimin yatay değişime oranı — doğrunun yatayla yaptığı açıya çevirir. Dönüşüm, eğimden dereceye için arktanjantı, dereceden eğime için tanjantı kullanır.",
+          "type": "p"
+        },
+        {
+          "text": "Bu sayfa her doğru için iki açı gösterir ve onları ayrı tutar. **İşaretli açı** arctan(m)'dir ve −90° ile 90° arasında değişir; doğru soldan sağa alçalırken negatiftir. **Eğim açısı**, aynı doğrunun pozitif x ekseninden [0°, 180°) aralığında ölçümüdür; alçalan bir doğru için işaretli açı artı 180°'dir. Bu yüzden −1 eğimin işaretli açısı −45° ve eğim açısı 135°'dir — aynı doğrunun iki tanımı, iki farklı cevap değil.",
+          "type": "p"
+        }
+      ],
+      "h2": "Eğimden Dereceye Dönüşüm Nedir?",
+      "id": "what-is-slope-to-degrees"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "\\theta = \\arctan(m) \\times \\frac{180}{\\pi}",
+          "type": "formula"
+        },
+        {
+          "text": "Açıdan tekrar eğime geçmek için:",
+          "type": "p"
+        },
+        {
+          "tex": "m = \\tan\\left(\\theta \\times \\frac{\\pi}{180}\\right)",
+          "type": "formula"
+        },
+        {
+          "text": "Eğim yüzdesi <em>p</em>'den önce ondalık eğime dönüştürün:",
+          "type": "p"
+        },
+        {
+          "tex": "\\theta = \\arctan\\left(\\frac{p}{100}\\right) \\times \\frac{180}{\\pi}",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Sembol",
+            "Anlamı"
+          ],
+          "rows": [
+            [
+              "<em>θ</em>",
+              "Derece cinsinden açı (aksi belirtilmedikçe işaretli açı)"
+            ],
+            [
+              "<em>m</em>",
+              "Doğrunun eğimi"
+            ],
+            [
+              "<em>p</em>",
+              "Eğim yüzdesi"
+            ],
+            [
+              "<em>Eğim açısı</em>",
+              "Pozitif x ekseninden açı, [0°, 180°) aralığında"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "Tanjant 90° + k · 180°'de tanımsızdır, bu yüzden bu açıların sonlu eğimi yoktur: doğru dikeydir, eğim açısı 90° ve eğimi tanımsızdır.",
+          "type": "p"
+        }
+      ],
+      "h2": "Eğimden Dereceye Formülü",
+      "id": "slope-to-degrees-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Eğimi Dereceye",
+          "type": "h3"
+        },
+        {
+          "text": "Eğimi Dereceye modunu seçin, eğimi girin, ardından Dereceye Dönüştür'e basın. Hesaplayıcı işaretli açıyı ve eğim açısını gösterir.",
+          "type": "p"
+        },
+        {
+          "text": "Dereceyi Eğime",
+          "type": "h3"
+        },
+        {
+          "text": "Dereceyi Eğime modunu seçin ve açıyı derece cinsinden girin veya açı kaydırıcısını hareket ettirin. Hesaplayıcı eğimi mümkünse tam kesir olarak, ondalık değeriyle birlikte gösterir. 90° + k · 180° açıları sonlu eğimi olmayan dikey doğrular olarak bildirilir.",
+          "type": "p"
+        },
+        {
+          "text": "Yüzdeyi Dereceye",
+          "type": "h3"
+        },
+        {
+          "text": "Yüzdeyi Dereceye modunu seçin ve eğim yüzdesini sayı olarak girin, örneğin %100 için 100. Hesaplayıcı ondalık eğimi elde etmek için 100'e böler, ardından arktanjantı alır.",
+          "type": "p"
+        }
+      ],
+      "h2": "Eğim Derece Hesaplayıcı Nasıl Kullanılır",
+      "id": "how-to-calculate"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Aşağıdaki her örnek tam hesaplamayı gösterir. Yukarıdaki hesaplayıcıya yüklemek için “Örnek Dene”yi seçin.",
+          "type": "p"
+        },
+        {
+          "type": "example",
+          "title": "Örnek 1 — Eğim 1, 45°'dir",
+          "given": "Verilen: eğim m = 1.",
+          "answer": "Cevap: işaretli açı 45°, eğim açısı 45°.",
+          "steps": [
+            "Formüle koyun: θ = arctan(1) × 180 / π.",
+            "arctan(1) = 45°."
+          ],
+          "mode": "slope-to-degrees",
+          "values": {},
+          "attrs": {
+            "slope": "1"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Örnek 2 — Eğim 0.5",
+          "given": "Verilen: eğim m = 0.5.",
+          "answer": "Cevap: işaretli açı ≈ 26.57°, eğim açısı ≈ 26.57°.",
+          "steps": [
+            "Formüle koyun: θ = arctan(0.5) × 180 / π.",
+            "arctan(0.5) ≈ 26.565°."
+          ],
+          "mode": "slope-to-degrees",
+          "values": {},
+          "attrs": {
+            "slope": "0.5"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Örnek 3 — %100 eğim 45°'dir",
+          "given": "Verilen: eğim yüzdesi = %100.",
+          "answer": "Cevap: işaretli açı 45°, eğim açısı 45°.",
+          "steps": [
+            "Ondalık eğime dönüştürün: 100 / 100 = 1.",
+            "Yerine koyun: θ = arctan(1) × 180 / π = 45°."
+          ],
+          "mode": "percent-to-degrees",
+          "values": {
+            "percent": "100"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Örnek 4 — 30°'den eğime",
+          "given": "Verilen: açı θ = 30°.",
+          "answer": "Cevap: eğim ≈ 0.57735.",
+          "steps": [
+            "Formüle koyun: m = tan(30°).",
+            "tan(30°) = 1/√3 ≈ 0.57735."
+          ],
+          "mode": "degrees-to-slope",
+          "values": {},
+          "attrs": {
+            "angle": "30"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Örnek 5 — Negatif eğim, iki açı",
+          "given": "Verilen: eğim m = −1.",
+          "answer": "Cevap: işaretli açı −45°, eğim açısı 135°. İkisi de aynı alçalan doğruyu tanımlar.",
+          "steps": [
+            "Formüle koyun: θ = arctan(−1) × 180 / π.",
+            "arctan(−1) = −45°, yani işaretli açı −45°'dir.",
+            "Eğim açısı, işaretli açı artı 180°'dir: −45° + 180° = 135°."
+          ],
+          "mode": "slope-to-degrees",
+          "values": {},
+          "attrs": {
+            "slope": "-1"
+          }
+        }
+      ],
+      "h2": "Eğim Derece Hesaplayıcı Örnekleri",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Yatay doğru.** 0 eğim, 0° işaretli açı ve 0° eğim açısı verir.",
+          "type": "p"
+        },
+        {
+          "text": "**Dikey doğru.** Dikey bir doğrunun eğim açısı 90° ve eğimi tanımsızdır. Dönüştürülecek sonlu eğim yoktur ve açı olarak 90° (veya 270° ya da herhangi bir 90° + k · 180°) girmek, yanıltıcı büyük bir sayı göstermek yerine doğruyu dikey olarak bildirir.",
+          "type": "p"
+        },
+        {
+          "text": "**Negatif eğimler.** Negatif eğim negatif işaretli açı verir. Eğim açısı, işaretli açı artı 180°'dir, bu yüzden [0°, 180°) aralığında kalır. Açıları karşılaştırmadan önce sonucun hangi kuralı kullandığını her zaman kontrol edin.",
+          "type": "p"
+        },
+        {
+          "text": "**Yuvarlama.** Çoğu eğim tam sayı olmayan açılar verir. Sonuçlar iki ondalık basamağa yuvarlanır ve değer yaklaşık olduğunda ≈ ile işaretlenir.",
+          "type": "p"
+        }
+      ],
+      "h2": "Özel Durumlar ve Sınırlamalar",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "iki noktadan, bir denklemden veya yükselme ve mesafeden, tam kesirler ve bir grafikle bir doğrunun eğimini bulun.",
+              "href": "/",
+              "name": "Eğim Hesaplayıcı"
+            },
+            {
+              "description": "bir eğimi yüzdeye dönüştürün veya bir yüzdeyi ondalık eğime geri dönüştürün.",
+              "href": "/slope-percentage-calculator/",
+              "name": "Eğim Yüzdesi Hesaplayıcı"
+            },
+            {
+              "description": "yükselme/mesafeden eğimi, yükselmeyi veya mesafeyi bulun.",
+              "href": "/rise-over-run-calculator/",
+              "name": "Yükselme/Mesafe Hesaplayıcı"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "İlgili Hesaplayıcılar",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Sıkça Sorulan Sorular",
+    "items": [
+      {
+        "answer": "Arktanjantı kullanın: θ = arctan(m) × 180 / π; burada m eğimdir. Örneğin, 1 eğim arctan(1) = 45° verir ve 0.5 eğim yaklaşık 26.57° verir.",
+        "question": "Eğim dereceye nasıl dönüştürülür?"
+      },
+      {
+        "answer": "İşaretli açı arctan(m)'dir ve −90° ile 90° arasında değişir: eğim negatifken negatiftir. Eğim açısı, aynı doğrunun pozitif x ekseninden [0°, 180°) aralığında ölçümüdür. Negatif eğim için eğim açısı, işaretli açı artı 180°'dir — örneğin, −1 eğimin işaretli açısı −45° ve eğim açısı 135°'dir. İkisi de aynı doğruyu tanımlar.",
+        "question": "İşaretli açı ile eğim açısı arasındaki fark nedir?"
+      },
+      {
+        "answer": "Tanjantı kullanın: m = tan(θ × π / 180); burada θ derece cinsinden açıdır. Örneğin, 30° tan(30°) = 1/√3 ≈ 0.57735 verir ve 45° tan(45°) = 1 verir.",
+        "question": "Derece eğime nasıl dönüştürülür?"
+      },
+      {
+        "answer": "%100 eğim 1 ondalık eğimdir ve arctan(1) = 45°'dir. Genel olarak, önce yüzdeyi ondalık eğime dönüştürün (100'e bölün), ardından arktanjantı alın.",
+        "question": "%100 eğim hangi açıdır?"
+      },
+      {
+        "answer": "90°'de (ve 90° + k · 180°'de) tanjant tanımsızdır, bu yüzden sonlu eğim yoktur — doğru dikeydir. Hesaplayıcı bunu, yanıltıcı büyük bir sayı göstermek yerine açıkça bildirir. Dikey bir doğrunun eğim açısı 90° ve eğimi tanımsızdır.",
+        "question": "90 derecede ne olur?"
+      },
+      {
+        "answer": "Yatay bir doğrunun eğimi 0'dır, bu yüzden işaretli açısı arctan(0) = 0° ve eğim açısı 0°'dir.",
+        "question": "Yatay bir doğrunun açısı nedir?"
+      },
+      {
+        "answer": "Hayır. Eğim yüzdesi ve derece cinsinden açı dikliği farklı ölçeklerde ölçer. %100 eğim 45°'dir, ancak %50 eğim yaklaşık 26.57°'dir, %50 değil. Önce yüzdeyi ondalık eğime dönüştürün, ardından arktanjantı kullanın.",
+        "question": "Eğim yüzdesi derece cinsinden açıyla aynı mıdır?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Eğim Derece Hesaplayıcı Nasıl Kullanılır",
+    "steps": [
+      {
+        "name": "Eğimi Dereceye",
+        "text": "Eğimi Dereceye modunu seçin, eğimi girin, ardından Dereceye Dönüştür'e basın. Hesaplayıcı işaretli açıyı ve eğim açısını gösterir."
+      },
+      {
+        "name": "Dereceyi Eğime",
+        "text": "Dereceyi Eğime modunu seçin ve açıyı derece cinsinden girin veya açı kaydırıcısını hareket ettirin. Hesaplayıcı eğimi mümkünse tam kesir olarak, ondalık değeriyle birlikte gösterir. 90° + k · 180° açıları sonlu eğimi olmayan dikey doğrular olarak bildirilir."
+      },
+      {
+        "name": "Yüzdeyi Dereceye",
+        "text": "Yüzdeyi Dereceye modunu seçin ve eğim yüzdesini sayı olarak girin, örneğin %100 için 100. Hesaplayıcı ondalık eğimi elde etmek için 100'e böler, ardından arktanjantı alır."
+      }
+    ]
+  },
+  "tryIt": "Örnek Dene",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Ana Sayfa"
+    },
+    {
+      "label": "Eğim Derece Hesaplayıcı"
+    }
+  ],
+  "authorNote": "<strong>Yazar: James Smith</strong><br />\nBu sayfadaki matematiksel içerik CalculatorSlope\n<a href=\"/editorial-policy/\">yayın standartlarına</a> uyar: formüller\ndoğrulanmıştır, örnekler hesaplayıcının kendisinden çalışılmıştır ve\nözel durumlar açıkça belirtilmiştir."
+}

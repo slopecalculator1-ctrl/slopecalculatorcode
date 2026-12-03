@@ -1,0 +1,355 @@
+{
+  "slug": "point-slope-form-calculator",
+  "title": "Kalkulator Bentuk Titik Cerun – Langkah, Bentuk & Graf 2027",
+  "description": "Cari bentuk titik-cerun y − y₁ = m(x − x₁) daripada titik dan cerun atau daripada dua titik pada 2027. Dapatkan bentuk pintasan cerun, bentuk piawai, dan langkah.",
+  "h1": "Kalkulator Bentuk Titik Cerun",
+  "lead": "**Kalkulator Bentuk Titik Cerun** menulis persamaan garis melalui titik yang diketahui dengan cerun yang diketahui. Masukkan titik dan cerun, atau dua titik, dan dapatkan bentuk titik-cerun dengan bentuk pintasan cerun dan bentuk piawai yang setara, langkah, dan graf.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Kalkulator bentuk titik-cerun",
+      "modeLabel": "Mod kalkulator",
+      "modePointSlope": "Titik & Cerun",
+      "modeTwoPoints": "Dua Titik",
+      "dragTip": "Petua: seret titik sauh pada graf, atau gunakan kekunci anak panah apabila ia difokuskan. Koordinat di bawah dikemas kini secara automatik.",
+      "pointLabel": "Titik",
+      "pointALabel": "Titik A",
+      "pointBLabel": "Titik B",
+      "slopeLabel": "Cerun (m)",
+      "slopeSliderLabel": "Laraskan cerun (m)",
+      "inputHint": "Masukkan nombor, perpuluhan, atau pecahan.",
+      "twoPointsHint": "Masukkan koordinat dua titik pada garis.",
+      "calculateButton": "Kira",
+      "resetButton": "Set Semula",
+      "tryExampleButton": "Cuba Contoh",
+      "resultsHeading": "Keputusan",
+      "resultEmptyInitial": "Masukkan titik dan cerun untuk mengira bentuk titik-cerun.",
+      "resultLabel": "Bentuk titik-cerun",
+      "copyButton": "Salin Keputusan",
+      "graphSummary": "Graf",
+      "zoomInButton": "Zum masuk",
+      "zoomOutButton": "Zum keluar",
+      "graphResetButton": "Set Semula Graf",
+      "detailsSummary": "Keputusan terperinci",
+      "detailSlope": "Cerun (m)",
+      "detailSlopeIntercept": "Bentuk pintasan cerun",
+      "detailStandard": "Bentuk piawai",
+      "detailYIntercept": "Pintasan-Y (b)",
+      "detailXIntercept": "Pintasan-X",
+      "detailClassification": "Pengelasan",
+      "stepsHeading": "Penyelesaian langkah demi langkah",
+      "stepsEmpty": "Langkah pengiraan akan muncul di sini selepas anda mengira bentuk titik-cerun.",
+      "graphTitle": "Graf garis",
+      "graphDescription": "Graf interaktif yang menunjukkan garis. Seret titik untuk mengubahnya, atau gunakan kekunci anak panah apabila titik difokuskan.",
+      "graphAriaLabel": "Graf koordinat interaktif",
+      "graphEmptyText": "Masukkan nilai untuk melukis garis."
+    },
+    "templates": {
+      "errorDistinctPoints": "Masukkan dua titik berbeza untuk menentukan garis yang unik.",
+      "errorEmpty": "Semak input di atas — bentuk titik-cerun belum dapat dikira.",
+      "graphDescEmpty": "Tiada graf dipaparkan lagi. Masukkan nilai yang sah untuk melukis garis.",
+      "graphDescVertical": "Graf garis menegak {equation} melalui titik sauh {anchor}. Ia tiada bentuk titik-cerun.",
+      "graphDescLine": "Graf garis melalui titik sauh {anchor} dengan cerun {slope}. Bentuk titik-cerunnya ialah {equation}.",
+      "noteVertical": "Garis menegak tiada cerun terhingga, jadi ia tiada bentuk titik-cerun. Garis ialah x = koordinat-x titik sauh.",
+      "noteHorizontal": "Garis mengufuk — cerun ialah 0.",
+      "noteNegative": "Cerun negatif — garis jatuh dari kiri ke kanan.",
+      "notePositive": "Cerun positif — garis naik dari kiri ke kanan.",
+      "classificationVertical": "Garis menegak",
+      "classificationZero": "Cerun sifar",
+      "classificationNegative": "Cerun negatif",
+      "classificationPositive": "Cerun positif",
+      "statusVertical": "Garis menegak {equation}. Ia tiada bentuk titik-cerun.",
+      "statusResult": "Bentuk titik-cerun ialah {equation}.",
+      "statusReset": "Kalkulator ditetapkan semula. Masukkan nilai untuk mengira bentuk titik-cerun.",
+      "copyTitle": "Kalkulator Bentuk Titik Cerun — CalculatorSlope",
+      "copyAnchor": "Titik sauh: {point}",
+      "copyPointSlope": "Bentuk titik-cerun: {equation}",
+      "copyLineNoForm": "Garis: {equation} (tiada bentuk titik-cerun)",
+      "copySlope": "Cerun: {slope}",
+      "copySlopeUndefined": "Cerun: tidak tertakrif",
+      "copySlopeIntercept": "Bentuk pintasan cerun: {form}",
+      "copySlopeInterceptEmpty": "Bentuk pintasan cerun: —",
+      "copyStandard": "Bentuk piawai: {equation}",
+      "copyYIntercept": "Pintasan-Y: {value}",
+      "copyYInterceptEmpty": "Pintasan-Y: —",
+      "copyXIntercept": "Pintasan-X: {value}",
+      "copyXInterceptEmpty": "Pintasan-X: —",
+      "copySuccess": "Disalin ke papan klip.",
+      "copyFailed": "Salinan gagal — pilih keputusan secara manual.",
+      "detailSlopeUndefined": "Tidak tertakrif",
+      "detailSlopeApprox": "{slope} (≈ {decimal})",
+      "detailXInterceptEvery": "Setiap titik pada garis",
+      "graphRunLabel": "Larian: {run}",
+      "graphRiseLabel": "Kenaikan: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphUndefinedSlope": "Cerun tidak tertakrif",
+      "graphYIntPrefix": "pintasan-y",
+      "graphXIntPrefix": "pintasan-x",
+      "graphPointAriaDraggable": "Titik {name} pada ({x}, {y}). Gunakan kekunci anak panah untuk mengalihkannya.",
+      "graphPointAriaStatic": "Titik {name} pada ({x}, {y})",
+      "stepTitleIdentifyPS": "Langkah {n}: Kenal pasti titik dan cerun",
+      "stepIdentifyPSDetail": "Garis melalui {point}, jadi x₁ = {x1} dan y₁ = {y1}. Cerun ialah m = {m}.",
+      "stepIdentifyPSResult": "Titik {point}, m = {m}",
+      "stepTitleWritePS": "Langkah {n}: Tulis bentuk titik-cerun",
+      "stepWritePSFormula": "y − y₁ = m(x − x₁)",
+      "stepWritePSDetail": "Bentuk titik-cerun dibina berdasarkan satu titik yang diketahui (x₁, y₁) dan cerun m.",
+      "stepWritePSResult": "y − y₁ = m(x − x₁)",
+      "stepTitleSubstitutePS": "Langkah {n}: Gantikan titik dan cerun",
+      "stepSubstitutePSDetail": "Gantikan x₁ dengan {x1}, y₁ dengan {y1} dan m dengan {m}.",
+      "stepTitleConvert": "Langkah {n}: Tukar kepada bentuk pintasan cerun",
+      "stepConvertDetail": "Tambah y₁ pada kedua-dua belah untuk menyelesaikan y, kemudian gabungkan sebutan tetap.",
+      "stepTitleStateResult": "Langkah {n}: Nyatakan keputusan",
+      "stepStateResultDetail": "Bentuk titik-cerun ialah {pointSlope}. Garis yang sama dalam bentuk pintasan cerun ialah {slopeIntercept}, dan dalam bentuk piawai ialah {standard}.",
+      "stepIdenticalDetail": "Dua titik yang sama tidak menentukan garis yang unik, jadi tiada bentuk titik-cerun untuk ditulis.",
+      "stepIdenticalResult": "Tiada garis unik",
+      "stepVerticalDetail": "Garis menegak tiada cerun terhingga, jadi ia tiada bentuk titik-cerun. Garis itu ialah {standard}.",
+      "stepVerticalResult": "Tiada bentuk titik-cerun",
+      "stepWritePSAnchorDetail": "Gunakan mana-mana titik sebagai sauh. Dengan titik A {pointA}: gantikan x₁ dengan {x1}, y₁ dengan {y1} dan m dengan {m}."
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Gambar rajah Kalkulator Bentuk Titik Cerun: y − 5 = 3(x − 2) melalui sauh (2, 5)",
+          "caption": "Kalkulator Bentuk Titik Cerun — y − 5 = 3(x − 2) melalui sauh (2, 5)",
+          "height": 300,
+          "src": "/images/point-slope-form-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "Bentuk titik-cerun menulis persamaan garis lurus berdasarkan satu titik yang terletak padanya. Jika garis melalui titik (x₁, y₁) dan mempunyai cerun m, bentuk titik-cerunnya ialah y − y₁ = m(x − x₁). Titik itu terletak pada garis mengikut binaan: gantikan x = x₁ dan bahagian kanan menjadi sifar, meninggalkan y = y₁.",
+          "type": "p"
+        },
+        {
+          "text": "Ia ialah bentuk semula jadi apabila anda tahu titik dan cerun tetapi bukan pintasan-y. Mencari pintasan dahulu ialah langkah tambahan; bentuk titik-cerun melangkaunya. Sebaik sahaja anda mempunyainya, satu penyusunan semula memberikan bentuk pintasan cerun, dan memindahkan sebutan memberikan bentuk piawai.",
+          "type": "p"
+        }
+      ],
+      "h2": "Apakah Bentuk Titik-Cerun?",
+      "id": "what-is-point-slope-form"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "y - y_1 = m(x - x_1)",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Simbol",
+            "Maksud"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Cerun garis"
+            ],
+            [
+              "<em>x&#8321;, y&#8321;</em>",
+              "Koordinat titik yang diketahui pada garis (sauh)"
+            ],
+            [
+              "<em>x, y</em>",
+              "Koordinat mana-mana titik lain pada garis"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "Cerun m mestilah nombor terhingga. Garis menegak tiada cerun terhingga, jadi ia tiada bentuk titik-cerun. Apabila titik sauh mempunyai koordinat negatif, penolakan menjadi penambahan: bagi titik (−2, 4), bentuknya ditulis y − 4 = m(x + 2), tidak sekali-kali dengan negatif berganda.",
+          "type": "p"
+        }
+      ],
+      "h2": "Formula Bentuk Titik-Cerun",
+      "id": "point-slope-form-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Daripada Titik dan Cerun",
+          "type": "h3"
+        },
+        {
+          "text": "Pilih mod Titik &amp; Cerun dan masukkan titik sauh dan cerun. Kalkulator menulis bentuk titik-cerun, kemudian bentuk pintasan cerun dan bentuk piawai. Seret titik sauh pada graf untuk menukar kedudukan garis, atau gunakan peluncur cerun untuk memutarkannya mengelilingi sauh.",
+          "type": "p"
+        },
+        {
+          "text": "Daripada Dua Titik",
+          "type": "h3"
+        },
+        {
+          "text": "Pilih mod Dua Titik dan masukkan kedua-dua titik. Kalkulator mencari cerun daripada kedua-dua titik dan menulis bentuk titik-cerun menggunakan titik pertama sebagai sauh. Mana-mana titik boleh digunakan — kedua-duanya memberikan garis yang sama.",
+          "type": "p"
+        }
+      ],
+      "h2": "Cara Menggunakan Kalkulator Bentuk Titik Cerun",
+      "id": "how-to-use"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Setiap contoh di bawah menunjukkan pengiraan penuh. Pilih &ldquo;Cuba Contoh Ini&rdquo; untuk memuatkannya ke dalam kalkulator di atas.",
+          "type": "p"
+        },
+        {
+          "answer": "Jawapan: y − 5 = 3(x − 2). Dalam bentuk pintasan cerun, y = 3x − 1.",
+          "given": "Diberi: titik (2, 5) dan cerun m = 3.",
+          "mode": "two-points",
+          "steps": [
+            "Gantikan ke dalam y − y₁ = m(x − x₁): y − 5 = 3(x − 2).",
+            "Selesaikan untuk y: y = 3(x − 2) + 5 = 3x − 6 + 5 = 3x − 1.",
+            "Bentuk piawai ialah 3x − y = 1."
+          ],
+          "title": "Contoh 1 — Titik dan cerun",
+          "type": "example",
+          "values": {
+            "x1": "2",
+            "x2": "3",
+            "y1": "5",
+            "y2": "8"
+          }
+        },
+        {
+          "answer": "Jawapan: y − 4 = −0.5(x + 2). Dalam bentuk pintasan cerun, y = −0.5x + 3.",
+          "given": "Diberi: titik (−2, 4) dan cerun m = −1/2.",
+          "mode": "two-points",
+          "steps": [
+            "Gantikan ke dalam y − y₁ = m(x − x₁): y − 4 = −1/2(x − (−2)).",
+            "Menolak −2 sama dengan menambah 2: y − 4 = −0.5(x + 2).",
+            "Selesaikan untuk y: y = −0.5(x + 2) + 4 = −0.5x − 1 + 4 = −0.5x + 3."
+          ],
+          "title": "Contoh 2 — Koordinat dan cerun negatif",
+          "type": "example",
+          "values": {
+            "x1": "-2",
+            "x2": "0",
+            "y1": "4",
+            "y2": "3"
+          }
+        },
+        {
+          "answer": "Jawapan: y − 4 = 2(x − 0). Dalam bentuk pintasan cerun, y = 2x + 4.",
+          "given": "Diberi: titik (0, 4) dan cerun m = 2.",
+          "mode": "two-points",
+          "steps": [
+            "Gantikan ke dalam y − y₁ = m(x − x₁): y − 4 = 2(x − 0).",
+            "Titik (0, 4) ialah pintasan-y, jadi b = 4.",
+            "Selesaikan untuk y: y = 2x + 4."
+          ],
+          "title": "Contoh 3 — Sauh pada paksi-y",
+          "type": "example",
+          "values": {
+            "x1": "0",
+            "x2": "1",
+            "y1": "4",
+            "y2": "6"
+          }
+        }
+      ],
+      "h2": "Contoh Kalkulator Bentuk Titik Cerun",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Cerun terhingga diperlukan.** Bentuk titik-cerun memerlukan cerun terhingga m. Garis menegak tiada cerun terhingga, jadi ia tiada bentuk titik-cerun; persamaannya ialah x = x₁.",
+          "type": "p"
+        },
+        {
+          "text": "**Titik yang sama.** Dua titik yang sama tidak menentukan garis yang unik, jadi tiada cerun dan tiada bentuk titik-cerun untuk ditulis.",
+          "type": "p"
+        },
+        {
+          "text": "**Garis mengufuk.** Garis mengufuk mempunyai cerun 0, jadi bentuk titik-cerunnya ialah y − y₁ = 0, yang dipermudahkan menjadi y = y₁.",
+          "type": "p"
+        },
+        {
+          "text": "**Koordinat negatif.** Menolak koordinat negatif ditulis sebagai penambahan — y + 2, bukan y − −2 — supaya bentuknya kekal mudah dibaca.",
+          "type": "p"
+        }
+      ],
+      "h2": "Kes Khas dan Batasan",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "cari cerun garis daripada dua titik, persamaan, atau kenaikan dan larian.",
+              "href": "/",
+              "name": "Kalkulator Cerun"
+            },
+            {
+              "description": "tulis garis sebagai y = mx + b.",
+              "href": "/slope-intercept-form-calculator/",
+              "name": "Kalkulator Bentuk Pintasan Cerun"
+            },
+            {
+              "description": "cari setiap bentuk garis daripada dua titik.",
+              "href": "/line-equation-calculator/",
+              "name": "Kalkulator Persamaan Garis"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Kalkulator Berkaitan",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Soalan Lazim",
+    "items": [
+      {
+        "answer": "Bentuk titik-cerun digunakan apabila anda tahu satu titik pada garis dan cerun, tetapi bukan pintasan-y. Ia membolehkan anda menulis persamaan garis serta-merta, tanpa mencari pintasan dahulu.",
+        "question": "Apakah kegunaan bentuk titik-cerun?"
+      },
+      {
+        "answer": "Selesaikan untuk y: tambah y₁ pada kedua-dua belah dan kembangkan. Contohnya, y − 5 = 3(x − 2) menjadi y = 3(x − 2) + 5 = 3x − 6 + 5 = 3x − 1. Bentuk pintasan cerun ialah y = 3x − 1.",
+        "question": "Bagaimanakah anda menukar bentuk titik-cerun kepada bentuk pintasan cerun?"
+      },
+      {
+        "answer": "Menolak nombor negatif menjadi penambahan: y − (−2) ditulis sebagai y + 2, dan (x − (−3)) ditulis sebagai (x + 3). Kalkulator menulis bentuk ini dengan cara ini, jadi anda tidak akan melihat negatif berganda yang mengelirukan.",
+        "question": "Bagaimana jika titik mempunyai koordinat negatif?"
+      },
+      {
+        "answer": "Tidak. Garis menegak tiada cerun terhingga, dan bentuk titik-cerun memerlukannya. Garis menegak melalui titik (x₁, y₁) ditulis sebagai x = x₁.",
+        "question": "Bolehkah anda menggunakan bentuk titik-cerun untuk garis menegak?"
+      },
+      {
+        "answer": "Mana-mana titik boleh digunakan sebagai sauh. Kedua-dua persamaan titik-cerun kelihatan berbeza — contohnya, y − 3 = 2(x − 1) dan y − 9 = 2(x − 4) — tetapi kedua-duanya dipermudahkan menjadi bentuk pintasan cerun yang sama, y = 2x + 1, kerana kedua-duanya menerangkan garis yang sama.",
+        "question": "Titik yang manakah anda gunakan apabila anda mempunyai dua titik?"
+      },
+      {
+        "answer": "Bentuk titik-cerun dibina berdasarkan titik yang diketahui dan cerun: y − y₁ = m(x − x₁). Bentuk pintasan cerun dibina berdasarkan cerun dan pintasan-y: y = mx + b. Bentuk titik-cerun ialah pilihan semula jadi apabila pintasan tidak diketahui; bentuk pintasan cerun ialah pilihan semula jadi apabila anda ingin membaca cerun dan pintasan secara langsung.",
+        "question": "Bagaimanakah bentuk titik-cerun berbeza daripada bentuk pintasan cerun?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Cara Menggunakan Kalkulator Bentuk Titik Cerun",
+    "steps": [
+      {
+        "name": "Daripada Titik dan Cerun",
+        "text": "Pilih mod Titik & Cerun dan masukkan titik sauh dan cerun. Kalkulator menulis bentuk titik-cerun, kemudian bentuk pintasan cerun dan bentuk piawai. Seret titik sauh pada graf untuk menukar kedudukan garis, atau gunakan peluncur cerun untuk memutarkannya mengelilingi sauh."
+      },
+      {
+        "name": "Daripada Dua Titik",
+        "text": "Pilih mod Dua Titik dan masukkan kedua-dua titik. Kalkulator mencari cerun daripada kedua-dua titik dan menulis bentuk titik-cerun menggunakan titik pertama sebagai sauh. Mana-mana titik boleh digunakan — kedua-duanya memberikan garis yang sama."
+      }
+    ]
+  },
+  "tryIt": "Cuba Contoh Ini",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Laman Utama"
+    },
+    {
+      "label": "Kalkulator Bentuk Titik Cerun"
+    }
+  ],
+  "authorNote": "<strong>Pengarang: James Smith</strong><br />\nKandungan matematik di halaman ini mengikut piawaian editorial CalculatorSlope: formula disahkan, contoh dikerjakan\ndaripada kalkulator itu sendiri, dan kes-kes khas dinyatakan dengan jelas.\nLihat <a href=\"/editorial-policy/\">Dasar Editorial</a> untuk mengetahui cara\nformula dan contoh disemak."
+}

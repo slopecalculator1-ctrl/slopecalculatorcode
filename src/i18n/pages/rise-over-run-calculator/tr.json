@@ -1,0 +1,400 @@
+{
+  "slug": "rise-over-run-calculator",
+  "title": "Yükselme/Mesafe Hesaplayıcı – Eğimi, Yükselmeyi veya Mesafeyi Bulun 2027",
+  "description": "2027'de yükselme/mesafeden eğimi, yükselmeyi veya mesafeyi bulun. Üçüncüyü bulmak için herhangi iki değeri girin; tam kesirler, adımlar ve etkileşimli bir üçgenle.",
+  "h1": "Yükselme/Mesafe Hesaplayıcı",
+  "lead": "**Yükselme/Mesafe Hesaplayıcı**, yükselme/mesafeden eğimi, yükselmeyi veya mesafeyi bulur. Üçüncüyü bulmak için herhangi iki değeri girin.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Yükselme/mesafe hesaplayıcı",
+      "modeLabel": "Hesaplayıcı modu",
+      "modeFindSlope": "Eğimi Bul",
+      "modeFindRise": "Yükselmeyi Bul",
+      "modeFindRun": "Mesafeyi Bul",
+      "riseLabel": "Yükselme (dikey değişim)",
+      "runLabel": "Mesafe (yatay değişim)",
+      "slopeLabel": "Eğim",
+      "inputHint": "Bir sayı, ondalık veya kesir girin.",
+      "findRiseHint": "Yükselmeyi bulmak için eğimi ve mesafeyi girin.",
+      "findRunHint": "Mesafeyi bulmak için yükselmeyi ve eğimi girin.",
+      "calculateButton": "Hesapla",
+      "resetButton": "Sıfırla",
+      "tryExampleButton": "Örnek Dene",
+      "resultsHeading": "Sonuç",
+      "resultEmptyInitial": "Eğimi bulmak için yükselmeyi ve mesafeyi girin.",
+      "resultLabel": "Eğim",
+      "copyButton": "Sonucu Kopyala",
+      "graphSummary": "Grafik",
+      "detailsSummary": "Ayrıntılı sonuçlar",
+      "detailSlopeExact": "Eğim (tam kesir)",
+      "detailSlopeDecimal": "Eğim (ondalık)",
+      "detailRise": "Yükselme",
+      "detailRun": "Mesafe",
+      "stepsHeading": "Adım adım çözüm",
+      "stepsEmpty": "Hesaplama adımları, hesapladıktan sonra burada görünecek.",
+      "graphTitle": "Yükselme/mesafe üçgeni",
+      "graphDescription": "Etkileşimli dik üçgen. Yükselmeyi ve mesafeyi değiştirmek için uç noktayı sürükleyin; eğim oranı onunla birlikte güncellenir.",
+      "graphOriginLabel": "O (0, 0)"
+    },
+    "templates": {
+      "errorBothZero": "Yükselme ve mesafe ikisi de sıfırdır; bu nedenle tek bir yön ve hesaplanacak eğim yoktur.",
+      "errorRunZero": "Eğim tanımsızdır; çünkü yatay değişim sıfırdır.",
+      "errorRunUndetermined": "Eğim 0 ve yükselme 0 olduğunda mesafe belirsizdir — sıfır olmayan her mesafe 0 eğim verir.",
+      "errorRunNoValid": "Eğim 0 olduğunda yükselme 0 olmalıdır. Sıfır olmayan bir yükselme için geçerli sonlu bir mesafe yoktur.",
+      "errorRunRiseZero": "Yükselme 0 ve eğim sıfır olmadığında geçerli sonlu bir mesafe yoktur — 0 mesafe yönü tanımsız bırakır.",
+      "errorEmpty": "Yukarıdaki girdileri kontrol edin — hesaplama henüz tamamlanamıyor.",
+      "graphDescEmpty": "Henüz üçgen gösterilmiyor. Yükselme/mesafe üçgenini çizmek için geçerli değerler girin.",
+      "graphDesc": "Yükselmesi {rise}, mesafesi {run} olan dik üçgen. Eğim {slope}'dir.",
+      "graphDescUndefined": "Yükselmesi {rise}, mesafesi {run} olan dik üçgen. Eğim tanımsızdır.",
+      "noteRunZeroRise": "Mesafe 0 olduğunda yükselme 0'dır — ama mesafe 0 iken yükselme 0 tek bir yön belirlemez.",
+      "primarySubDecimal": "Ondalık: {decimal}",
+      "primaryNoteNegative": "Negatif eğim — doğru soldan sağa alçalır.",
+      "primaryNoteZero": "Sıfır eğim — doğru yataydır.",
+      "primaryNotePositive": "Pozitif eğim — doğru soldan sağa yükselir.",
+      "primarySubSlopeRun": "Eğim: {slope} · Mesafe: {run}",
+      "primaryNoteRise": "Yükselme = eğim × mesafe = {slope} × {run}.",
+      "primarySubSlopeRise": "Eğim: {slope} · Yükselme: {rise}",
+      "primaryNoteRun": "Mesafe = yükselme / eğim = {rise} / {slope}.",
+      "detailSlopeUndefined": "Tanımsız",
+      "graphHypotenuse": "m = {slope}",
+      "graphHypotenuseUndefined": "Tanımsız eğim",
+      "statusSlope": "Eğim {slope}'dir.",
+      "statusRise": "Yükselme {rise}'dir.",
+      "statusRun": "Mesafe {run}'dir.",
+      "statusReset": "Hesaplayıcı sıfırlandı. Yükselmeyi, mesafeyi veya eğimi hesaplamak için değerler girin.",
+      "copyTitle": "Yükselme/Mesafe Hesaplayıcı — CalculatorSlope",
+      "copySlope": "Eğim: {slope} (tam), ondalık {decimal}",
+      "copySlopeUndefined": "Eğim: Tanımsız",
+      "copyRise": "Yükselme: {rise}",
+      "copyRiseEmpty": "Yükselme: —",
+      "copyRun": "Mesafe: {run}",
+      "copyRunEmpty": "Mesafe: —",
+      "copySuccess": "Panoya kopyalandı.",
+      "copyFailed": "Kopyalama başarısız — sonuçları el ile seçin.",
+      "graphRunLabel": "Mesafe: {run}",
+      "graphRiseLabel": "Yükselme: {rise}",
+      "graphEmptyText": "Eğim üçgenini çizmek için değerler girin.",
+      "graphEndpointAriaDraggable": "Üçgen uç noktası, mesafe {run}, yükselme {rise} konumunda. Taşımak için ok tuşlarını kullanın.",
+      "graphEndpointAriaStatic": "Üçgen uç noktası, mesafe {run}, yükselme {rise} konumunda",
+      "graphEndpointValueText": "mesafe {run}, yükselme {rise}",
+      "stepTitleIdentifyRiseRun": "Adım 1: Yükselmeyi ve mesafeyi belirleyin",
+      "stepIdentifyRiseRunDetail": "Yükselme {rise} ve mesafe {run}'dir.",
+      "stepIdentifyRiseRunResult": "Yükselme = {rise}, Mesafe = {run}",
+      "stepTitleSlopeFormula": "Adım 2: Yükselme/mesafe formülünü yazın",
+      "slopeFormula": "m = Yükselme / Mesafe",
+      "stepSlopeFormulaDetail": "Eğim, dikey değişimin yatay değişime bölünmesidir.",
+      "stepTitleSubstituteSlope": "Adım 3: Değerleri yerine koyun",
+      "stepSubstituteSlopeFormula": "m = {rise} / {run}",
+      "stepSubstituteSlopeDetail": "Yükselme yerine {rise}, Mesafe yerine {run} koyun.",
+      "stepTitleSimplifySlope": "Adım 4: Sadeleştirin ve sonucu belirtin",
+      "stepSimplifySlopeDetail": "{rise} / {run}, {slope} olarak sadeleşir; bu nedenle eğim {slope}'dir.",
+      "stepSimplifySlopeResult": "Eğim = {slope}",
+      "stepTitleIdentifySlopeRun": "Adım 1: Eğimi ve mesafeyi belirleyin",
+      "stepIdentifySlopeRunDetail": "Eğim {slope} ve mesafe {run}'dir.",
+      "stepIdentifySlopeRunResult": "Eğim = {slope}, Mesafe = {run}",
+      "stepTitleRiseFormula": "Adım 2: Yükselme formülünü yazın",
+      "riseFormula": "Yükselme = m × Mesafe",
+      "stepRiseFormulaDetail": "Yükselme/mesafe, m = Yükselme / Mesafe der; bu nedenle her iki tarafı mesafeyle çarpmak Yükselme = m × Mesafe verir.",
+      "stepTitleSubstituteRise": "Adım 3: Yerine koyun ve sonucu belirtin",
+      "stepSubstituteRiseFormula": "Yükselme = {slope} × {run}",
+      "stepSubstituteRiseDetail": "{slope} × {run} = {rise}; bu nedenle yükselme {rise}'dir.",
+      "stepSubstituteRiseResult": "Yükselme = {rise}",
+      "stepTitleIdentifyRiseSlope": "Adım 1: Yükselmeyi ve eğimi belirleyin",
+      "stepIdentifyRiseSlopeDetail": "Yükselme {rise} ve eğim {slope}'dir.",
+      "stepIdentifyRiseSlopeResult": "Yükselme = {rise}, Eğim = {slope}",
+      "stepTitleRunFormula": "Adım 2: Mesafe formülünü yazın",
+      "runFormula": "Mesafe = Yükselme / m",
+      "stepRunFormulaDetail": "Yükselme/mesafe, m = Yükselme / Mesafe der; bu nedenle yeniden düzenlemek Mesafe = Yükselme / m verir.",
+      "stepTitleSubstituteRun": "Adım 3: Yerine koyun ve sonucu belirtin",
+      "stepSubstituteRunFormula": "Mesafe = {rise} / {slope}",
+      "stepSubstituteRunDetail": "{rise} / {slope} = {run}; bu nedenle mesafe {run}'dir.",
+      "stepSubstituteRunResult": "Mesafe = {run}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Yükselme/Mesafe Hesaplayıcı şeması: eğim 3/4 — yükselme 3, mesafe 4",
+          "caption": "Yükselme/Mesafe Hesaplayıcı — eğim 3/4 — yükselme 3, mesafe 4",
+          "height": 300,
+          "src": "/images/rise-over-run-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "Yükselme/mesafe, bir doğrunun eğiminin iki değişimin oranı olarak ifade edilmesidir. **Yükselme** dikey değişimdir — doğrunun ne kadar yukarı veya aşağı gittiği — ve **mesafe** yatay değişimdir — ne kadar uzağa gittiği. Eğim, yükselmenin mesafeye bölünmesidir.",
+          "type": "p"
+        },
+        {
+          "text": "Aynı oran ters yönde de çalışır: eğimi ve mesafeyi biliyorsanız yükselme eğim çarpı mesafedir; yükselmeyi ve eğimi biliyorsanız mesafe yükselmenin eğime bölünmesidir. Bu hesaplayıcı üç yönü de çözer ve yanıltıcı bir sayı göstermek yerine geçerli yanıtı olmayan kombinasyonları reddeder.",
+          "type": "p"
+        }
+      ],
+      "h2": "Yükselme/Mesafe Nedir?",
+      "id": "what-is-rise-over-run"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "m = \\frac{\\text{Yükselme}}{\\text{Mesafe}}",
+          "type": "formula"
+        },
+        {
+          "text": "Yükselmeyi veya mesafeyi bulmak için yeniden düzenlenmiş:",
+          "type": "p"
+        },
+        {
+          "tex": "\\text{Yükselme} = m \\times \\text{Mesafe}",
+          "type": "formula"
+        },
+        {
+          "tex": "\\text{Mesafe} = \\frac{\\text{Yükselme}}{m}",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Sembol",
+            "Anlamı"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Doğrunun eğimi"
+            ],
+            [
+              "<em>Yükselme</em>",
+              "Dikey değişim"
+            ],
+            [
+              "<em>Mesafe</em>",
+              "Yatay değişim (eğimi bulurken sıfır olamaz)"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "Eğim bulurken mesafe sıfır olamaz: dikey bir doğrunun sonlu eğimi yoktur. Yükselme ve mesafe aynı birimi kullanmalıdır; çünkü eğim bir orandır ve birimler sadeleşir.",
+          "type": "p"
+        }
+      ],
+      "h2": "Yükselme/Mesafe Formülü",
+      "id": "rise-over-run-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Eğimi Bul",
+          "type": "h3"
+        },
+        {
+          "text": "Eğimi Bul modunu seçin, yükselmeyi ve mesafeyi girin, ardından Hesapla'ya basın. Hesaplayıcı yükselmeyi mesafeye böler ve kesri sadeleştirir.",
+          "type": "p"
+        },
+        {
+          "text": "Yükselmeyi Bul",
+          "type": "h3"
+        },
+        {
+          "text": "Yükselmeyi Bul modunu seçin ve eğimi ile mesafeyi girin. Hesaplayıcı yükselmeyi vermek için bunları çarpar.",
+          "type": "p"
+        },
+        {
+          "text": "Mesafeyi Bul",
+          "type": "h3"
+        },
+        {
+          "text": "Mesafeyi Bul modunu seçin ve yükselmeyi ile eğimi girin. Hesaplayıcı mesafeyi vermek için yükselmeyi eğime böler — ama yalnızca geçerli bir mesafe olduğunda.",
+          "type": "p"
+        }
+      ],
+      "h2": "Yükselme/Mesafe Hesaplayıcı Nasıl Kullanılır",
+      "id": "how-to-calculate"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Aşağıdaki her örnek tam hesaplamayı gösterir. Yukarıdaki hesaplayıcıya yüklemek için “Örnek Dene”yi seçin.",
+          "type": "p"
+        },
+        {
+          "type": "example",
+          "title": "Örnek 1 — Eğimi bulun",
+          "given": "Verilen: yükselme = 6 ve mesafe = 8.",
+          "answer": "Cevap: m = 3/4 = 0.75.",
+          "steps": [
+            "Formülde yerine koyun: m = 6 / 8.",
+            "Sadeleştirin: payı ve paydayı 2'ye bölün."
+          ],
+          "mode": "find-slope",
+          "values": {
+            "rise": "6",
+            "run": "8"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Örnek 2 — Yükselmeyi bulun",
+          "given": "Verilen: eğim m = 2 ve mesafe = 5.",
+          "answer": "Cevap: yükselme = 10.",
+          "steps": [
+            "Formülde yerine koyun: yükselme = 2 × 5.",
+            "Çarpın: 2 × 5 = 10."
+          ],
+          "mode": "find-rise",
+          "values": {},
+          "attrs": {
+            "slope-rise": "2",
+            "run-rise": "5"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Örnek 3 — Mesafeyi bulun",
+          "given": "Verilen: yükselme = 12 ve eğim m = 3.",
+          "answer": "Cevap: mesafe = 4.",
+          "steps": [
+            "Formülde yerine koyun: mesafe = 12 / 3.",
+            "Bölün: 12 / 3 = 4."
+          ],
+          "mode": "find-run",
+          "values": {},
+          "attrs": {
+            "rise-run": "12",
+            "slope-run": "3"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Örnek 4 — Sıfır mesafenin eğimi yoktur",
+          "given": "Verilen: yükselme = 7 ve mesafe = 0.",
+          "answer": "Cevap: eğim tanımsızdır. Doğru diktir.",
+          "steps": [
+            "Formülde yerine koyun: m = 7 / 0.",
+            "Sıfıra bölme tanımsızdır."
+          ],
+          "mode": "find-slope",
+          "values": {
+            "rise": "7",
+            "run": "0"
+          }
+        }
+      ],
+      "h2": "Yükselme/Mesafe Hesaplayıcı Örnekleri",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Sıfır mesafe.** 0 mesafe sonlu eğim vermez. Doğru diktir ve eğim tanımsızdır.",
+          "type": "p"
+        },
+        {
+          "text": "**Yükselme ve mesafe ikisi de sıfır.** Yükselme ve mesafe ikisi de 0 olduğunda tek bir yön ve hesaplanacak eğim yoktur.",
+          "type": "p"
+        },
+        {
+          "text": "**Sıfır eğimle mesafeyi bulma.** Eğim 0 ve yükselme 0 olduğunda mesafe belirsizdir — sıfır olmayan her mesafe 0 eğim verir. Eğim 0 ve yükselme sıfır olmadığında geçerli sonlu bir mesafe yoktur.",
+          "type": "p"
+        },
+        {
+          "text": "**Sıfır yükselmeyle mesafeyi bulma.** Yükselme 0 ve eğim sıfır olmadığında geçerli sonlu bir mesafe yoktur: 0 mesafe yönü tanımsız bırakır ve başka herhangi bir mesafe girilen eğimi değil 0 eğim verir.",
+          "type": "p"
+        },
+        {
+          "text": "**Negatif değerler.** Negatif bir yükselme veya negatif bir mesafe negatif eğim verir. Üçgen işaretli yönü çizer; bu nedenle alçalan bir doğru aşağı bakan bir bacak gösterir.",
+          "type": "p"
+        }
+      ],
+      "h2": "Özel Durumlar ve Sınırlamalar",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "iki noktadan, bir denklemden veya yükselme ve mesafeden, tam kesirler ve bir grafikle bir doğrunun eğimini bulun.",
+              "href": "/",
+              "name": "Eğim Hesaplayıcı"
+            },
+            {
+              "description": "bir eğimi yüzdeye dönüştürün veya bir yüzdeyi ondalık eğime geri dönüştürün.",
+              "href": "/slope-percentage-calculator/",
+              "name": "Eğim Yüzdesi Hesaplayıcı"
+            },
+            {
+              "description": "bir eğimi derece cinsinden açıya dönüştürün veya bir açıyı eğime dönüştürün.",
+              "href": "/slope-to-degrees-calculator/",
+              "name": "Eğim Derece Hesaplayıcı"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "İlgili Hesaplayıcılar",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Sıkça Sorulan Sorular",
+    "items": [
+      {
+        "answer": "Yükselme/mesafe, bir doğrunun eğiminin oran olarak yazılmasıdır: dikey değişimin (yükselme) yatay değişime (mesafe) bölünmesi. 6 yükselme ve 8 mesafe 6 / 8 = 3/4 eğim verir.",
+        "question": "Yükselme/mesafe nedir?"
+      },
+      {
+        "answer": "Yükselmeyi mesafeye bölün: m = yükselme / mesafe. Örneğin, 6 yükselme ve 8 mesafe m = 6 / 8 = 3/4 = 0.75 verir.",
+        "question": "Yükselme ve mesafeden eğim nasıl bulunur?"
+      },
+      {
+        "answer": "Eğimi mesafeyle çarpın: yükselme = m × mesafe. Örneğin, 2 eğim ve 5 mesafe 2 × 5 = 10 yükselme verir.",
+        "question": "Eğimi ve mesafeyi bilirken yükselme nasıl bulunur?"
+      },
+      {
+        "answer": "Yükselmeyi eğime bölün: mesafe = yükselme / m. Örneğin, 12 yükselme ve 3 eğim 12 / 3 = 4 mesafe verir.",
+        "question": "Yükselmeyi ve eğimi bilirken mesafe nasıl bulunur?"
+      },
+      {
+        "answer": "Sonlu eğim yoktur. Sıfır mesafe, doğrunun dikey olduğu anlamına gelir ve sıfıra bölme tanımsızdır; bu nedenle eğim tanımsızdır.",
+        "question": "Mesafe sıfır olduğunda ne olur?"
+      },
+      {
+        "answer": "Yalnızca bazen. Eğim 0 ve yükselme 0 olduğunda mesafe belirsizdir — sıfır olmayan her mesafe 0 eğim verir. Eğim 0 ve yükselme sıfır olmadığında geçerli sonlu bir mesafe hiç yoktur.",
+        "question": "Eğim sıfırken mesafe bulunabilir mi?"
+      },
+      {
+        "answer": "Negatif yükselme, x arttıkça doğrunun aşağı gittiği anlamına gelir; negatif mesafe, yatay değişimin ters yönde ölçüldüğü anlamına gelir. Her ikisi de eğimi negatif yapar ve bu sayfadaki üçgen işaretli yönü çizer.",
+        "question": "Negatif yükselme veya mesafe ne anlama gelir?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Yükselme/Mesafe Hesaplayıcı Nasıl Kullanılır",
+    "steps": [
+      {
+        "name": "Eğimi Bul",
+        "text": "Eğimi Bul modunu seçin, yükselmeyi ve mesafeyi girin, ardından Hesapla'ya basın. Hesaplayıcı yükselmeyi mesafeye böler ve kesri sadeleştirir."
+      },
+      {
+        "name": "Yükselmeyi Bul",
+        "text": "Yükselmeyi Bul modunu seçin ve eğimi ile mesafeyi girin. Hesaplayıcı yükselmeyi vermek için bunları çarpar."
+      },
+      {
+        "name": "Mesafeyi Bul",
+        "text": "Mesafeyi Bul modunu seçin ve yükselmeyi ile eğimi girin. Hesaplayıcı mesafeyi vermek için yükselmeyi eğime böler — ama yalnızca geçerli bir mesafe olduğunda."
+      }
+    ]
+  },
+  "tryIt": "Örnek Dene",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Ana Sayfa"
+    },
+    {
+      "label": "Yükselme/Mesafe Hesaplayıcı"
+    }
+  ],
+  "authorNote": "<strong>Yazar: James Smith</strong><br />\nBu sayfadaki matematiksel içerik CalculatorSlope\n<a href=\"/editorial-policy/\">yayın standartlarına</a> uyar: formüller\ndoğrulanmıştır, örnekler hesaplayıcının kendisinden çalışılmıştır ve\nözel durumlar açıkça belirtilmiştir."
+}

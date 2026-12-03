@@ -1,0 +1,400 @@
+{
+  "slug": "rise-over-run-calculator",
+  "title": "Calcolatore di pendenza (dislivello su distanza) – Pendenza, dislivello o distanza 2027",
+  "description": "Trova la pendenza, il dislivello o la distanza dal dislivello su distanza nel 2027. Inserisci due valori qualsiasi per trovare il terzo, con frazioni esatte, passaggi e un triangolo interattivo.",
+  "h1": "Calcolatore di pendenza (dislivello su distanza)",
+  "lead": "Il **Calcolatore di pendenza (dislivello su distanza)** trova la pendenza, l'dislivello o la distanza dal sollevamento alla distanza. Inserisci due valori qualsiasi per trovare il terzo.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Calcolatore del dislivello sulla distanza",
+      "modeLabel": "Modalità calcolatrice",
+      "modeFindSlope": "Trova pendenza",
+      "modeFindRise": "Trova il dislivello",
+      "modeFindRun": "Trova la distanza",
+      "riseLabel": "Dislivello (variazione verticale)",
+      "runLabel": "Distanza (variazione orizzontale)",
+      "slopeLabel": "Pendenza",
+      "inputHint": "Inserisci un numero, un decimale o una frazione.",
+      "findRiseHint": "Inserisci la pendenza e la distanza per trovare il dislivello.",
+      "findRunHint": "Inserisci il dislivello e la pendenza per trovare la distanza.",
+      "calculateButton": "Calcolare",
+      "resetButton": "Reset",
+      "tryExampleButton": "Prova un esempio",
+      "resultsHeading": "Risultato",
+      "resultEmptyInitial": "Inserisci il dislivello e la distanza per trovare la pendenza.",
+      "resultLabel": "Pendenza",
+      "copyButton": "Copia risultato",
+      "graphSummary": "Grafico",
+      "detailsSummary": "Risultati dettagliati",
+      "detailSlopeExact": "Pendenza (frazione esatta)",
+      "detailSlopeDecimal": "Pendenza (decimale)",
+      "detailRise": "Dislivello",
+      "detailRun": "Distanza",
+      "stepsHeading": "Soluzione passo dopo passo",
+      "stepsEmpty": "I passaggi del calcolo verranno visualizzati qui dopo il calcolo.",
+      "graphTitle": "Triangolo del dislivello sulla distanza",
+      "graphDescription": "Triangolo rettangolo interattivo. Trascina il punto finale per modificare l'dislivello e la distanza; il rapporto di pendenza si aggiorna con esso.",
+      "graphOriginLabel": "O (0, 0)"
+    },
+    "templates": {
+      "errorBothZero": "Dislivello e distanza sono entrambe pari a zero, quindi non esiste una direzione univoca né una pendenza da calcolare.",
+      "errorRunZero": "La pendenza non è definita perché la variazione orizzontale è zero.",
+      "errorRunUndetermined": "Con una pendenza di 0 e un dislivello di 0, la distanza è indeterminata: qualsiasi distanza diversa da zero dà una pendenza di 0.",
+      "errorRunNoValid": "Con una pendenza pari a 0 il dislivello deve essere pari a 0. Non esiste una distanza finita valida per un dislivello diverso da zero.",
+      "errorRunRiseZero": "Con un dislivello di 0 e una pendenza diversa da zero, non esiste una distanza finita valida: una distanza di 0 lascerebbe la direzione indefinita.",
+      "errorEmpty": "Controlla gli input sopra: il calcolo non può essere ancora completato.",
+      "graphDescEmpty": "Nessun triangolo è ancora mostrato. Immettere valori validi per disegnare il triangolo dislivello sopra distanza.",
+      "graphDesc": "Triangolo rettangolo con dislivello {rise} e distanza {run}. La pendenza è {slope}.",
+      "graphDescUndefined": "Triangolo rettangolo con dislivello {rise} e distanza {run}. La pendenza non è definita.",
+      "noteRunZeroRise": "Con una distanza 0, l'dislivello è 0, ma l'dislivello 0 con una distanza 0 non determina una direzione univoca.",
+      "primarySubDecimal": "Decimale: {decimal}",
+      "primaryNoteNegative": "Pendenza negativa: la linea cade da sinistra a destra.",
+      "primaryNoteZero": "Pendenza zero: la linea è orizzontale.",
+      "primaryNotePositive": "Pendenza positiva: la linea sale da sinistra a destra.",
+      "primarySubSlopeRun": "Pendenza: {slope} · Distanza: {run}",
+      "primaryNoteRise": "Dislivello = pendenza × distanza = {slope} × {run}.",
+      "primarySubSlopeRise": "Pendenza: {slope} · Dislivello: {rise}",
+      "primaryNoteRun": "Distanza = dislivello / pendenza = {rise} / {slope}.",
+      "detailSlopeUndefined": "Indefinito",
+      "graphHypotenuse": "m = {slope}",
+      "graphHypotenuseUndefined": "Pendenza non definita",
+      "statusSlope": "La pendenza è {slope}.",
+      "statusRise": "Il dislivello è {rise}.",
+      "statusRun": "La distanza è {run}.",
+      "statusReset": "Reimpostazione della calcolatrice. Immettere i valori per calcolare l'dislivello, la distanza o la pendenza.",
+      "copyTitle": "Calcolatore di pendenza (dislivello su distanza) — CalculatorSlope",
+      "copySlope": "Pendenza: {slope} (esatta), decimale {decimal}",
+      "copySlopeUndefined": "Pendenza: non definita",
+      "copyRise": "Dislivello: {rise}",
+      "copyRiseEmpty": "Dislivello: —",
+      "copyRun": "Distanza: {run}",
+      "copyRunEmpty": "Distanza: —",
+      "copySuccess": "Copiato negli appunti.",
+      "copyFailed": "Copia non riuscita: seleziona i risultati manualmente.",
+      "graphRunLabel": "Distanza: {run}",
+      "graphRiseLabel": "Dislivello: {rise}",
+      "graphEmptyText": "Immettere i valori per disegnare il triangolo di pendenza.",
+      "graphEndpointAriaDraggable": "Punto finale del triangolo alla distanza {run}, dislivello {rise}. Usa i tasti freccia per spostarlo.",
+      "graphEndpointAriaStatic": "Punto finale del triangolo a distanza {run}, dislivello {rise}",
+      "graphEndpointValueText": "distanza {run}, dislivello {rise}",
+      "stepTitleIdentifyRiseRun": "Passo 1: individua il dislivello e la distanza",
+      "stepIdentifyRiseRunDetail": "Il dislivello è {rise} e la distanza è {run}.",
+      "stepIdentifyRiseRunResult": "Dislivello = {rise}, Distanza = {run}",
+      "stepTitleSlopeFormula": "Passo 2: scrivi la formula del dislivello sulla distanza",
+      "slopeFormula": "m = Dislivello / Distanza",
+      "stepSlopeFormulaDetail": "La pendenza è la variazione verticale divisa per la variazione orizzontale.",
+      "stepTitleSubstituteSlope": "Passaggio 3: sostituire i valori",
+      "stepSubstituteSlopeFormula": "m = {rise} / {run}",
+      "stepSubstituteSlopeDetail": "Sostituisci il dislivello con {rise} e la distanza con {run}.",
+      "stepTitleSimplifySlope": "Passaggio 4: semplifica e indica il risultato",
+      "stepSimplifySlopeDetail": "{rise} / {run} si semplifica in {slope}, quindi la pendenza è {slope}.",
+      "stepSimplifySlopeResult": "Pendenza = {slope}",
+      "stepTitleIdentifySlopeRun": "Passaggio 1: Individuare la pendenza e il percorso",
+      "stepIdentifySlopeRunDetail": "La pendenza è {slope} e la distanza è {run}.",
+      "stepIdentifySlopeRunResult": "Pendenza = {slope}, Distanza = {run}",
+      "stepTitleRiseFormula": "Passo 2: scrivi la formula del dislivello",
+      "riseFormula": "Dislivello = m × Distanza",
+      "stepRiseFormulaDetail": "Il dislivello sulla distanza dà m = Dislivello / Distanza, quindi moltiplicando entrambi i lati per la distanza si ottiene Dislivello = m × Distanza.",
+      "stepTitleSubstituteRise": "Passaggio 3: sostituisci e dichiara il risultato",
+      "stepSubstituteRiseFormula": "Dislivello = {slope} × {run}",
+      "stepSubstituteRiseDetail": "{slope} × {run} = {rise}, quindi il dislivello è {rise}.",
+      "stepSubstituteRiseResult": "Dislivello = {rise}",
+      "stepTitleIdentifyRiseSlope": "Passo 1: individua il dislivello e la pendenza",
+      "stepIdentifyRiseSlopeDetail": "Il dislivello è {rise} e la pendenza è {slope}.",
+      "stepIdentifyRiseSlopeResult": "Dislivello = {rise}, Pendenza = {slope}",
+      "stepTitleRunFormula": "Passaggio 2: scrivere la formula di distanza",
+      "runFormula": "Distanza = Dislivello / m",
+      "stepRunFormulaDetail": "Il dislivello sulla distanza dà m = Dislivello / Distanza, quindi riorganizzando si ottiene Distanza = Dislivello / m.",
+      "stepTitleSubstituteRun": "Passaggio 3: sostituisci e dichiara il risultato",
+      "stepSubstituteRunFormula": "Distanza = {rise} / {slope}",
+      "stepSubstituteRunDetail": "{rise} / {slope} = {run}, quindi la distanza è {run}.",
+      "stepSubstituteRunResult": "Distanza = {run}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Diagramma del Calcolatore di pendenza (dislivello su distanza): pendenza 3/4 — dislivello 3, distanza 4",
+          "caption": "Calcolatore di pendenza (dislivello su distanza) — pendenza 3/4 — dislivello 3, distanza 4",
+          "height": 300,
+          "src": "/images/rise-over-run-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "Il dislivello rispetto alla distanza è la pendenza di una linea espressa come rapporto di due variazioni. L'**dislivello** è il cambiamento verticale – quanto la linea va verso l'alto o verso il basso – e la **distanza** è il cambiamento orizzontale – quanto lontano si estende. La pendenza è il dislivello divisa per la distanza.",
+          "type": "p"
+        },
+        {
+          "text": "Lo stesso rapporto funziona al contrario: se si conoscono la pendenza e il percorso, l'dislivello è pari al tempo di pendenza percorso; se conosci il dislivello e la pendenza, la distanza sarà il dislivello divisa per la pendenza. Questa calcolatrice risolve tutte e tre le direzioni e rifiuta le combinazioni che non hanno una risposta valida invece di mostrare un numero fuorviante.",
+          "type": "p"
+        }
+      ],
+      "h2": "Cos'è il Dislivello Over Distanza?",
+      "id": "what-is-rise-over-run"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "m = \\frac{\\text{Dislivello}}{\\text{Distanza}}",
+          "type": "formula"
+        },
+        {
+          "text": "Riorganizzato per trovare il dislivello o la distanza:",
+          "type": "p"
+        },
+        {
+          "tex": "\\text{Dislivello} = m \\times \\text{Distanza}",
+          "type": "formula"
+        },
+        {
+          "tex": "\\text{Distanza} = \\frac{\\text{Dislivello}}{m}",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Simbolo",
+            "Senso"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Pendenza della linea"
+            ],
+            [
+              "<em>Dislivello</em>",
+              "Cambiamento verticale"
+            ],
+            [
+              "<em>Distanza</em>",
+              "Variazione orizzontale (non può essere zero durante la ricerca della pendenza)"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "La distanza non può essere zero per trovare una pendenza: una retta verticale non ha una pendenza finita. Il dislivello e la distanza devono usare la stessa unità, perché la pendenza è un rapporto e le unità si annullano.",
+          "type": "p"
+        }
+      ],
+      "h2": "Formula del dislivello sulla distanza",
+      "id": "rise-over-run-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Trova la pendenza",
+          "type": "h3"
+        },
+        {
+          "text": "Scegliere la modalità Trova pendenza, inserire il dislivello e la distanza, quindi premere Calcola. La calcolatrice divide l'dislivello per la distanza e semplifica la frazione.",
+          "type": "p"
+        },
+        {
+          "text": "Trova il dislivello",
+          "type": "h3"
+        },
+        {
+          "text": "Scegli la modalità Trova Risalita e inserisci la pendenza e la distanza. La calcolatrice li moltiplica per dare l'dislivello.",
+          "type": "p"
+        },
+        {
+          "text": "Trova la distanza",
+          "type": "h3"
+        },
+        {
+          "text": "Scegli la modalità Trova Distanza e inserisci il dislivello e la pendenza. Il calcolatore divide l'dislivello per la pendenza per ottenere la distanza, ma solo quando esiste una distanza valida.",
+          "type": "p"
+        }
+      ],
+      "h2": "Come utilizzare il Calcolatore di pendenza (dislivello su distanza)",
+      "id": "how-to-calculate"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Ciascun esempio riportato di seguito mostra il calcolo completo. Seleziona &ldquo;Tprova questo esempio&rdquo; per caricarlo nella calcolatrice sopra.",
+          "type": "p"
+        },
+        {
+          "type": "example",
+          "title": "Esempio 1 — Trova la pendenza",
+          "given": "Dato: dislivello = 6 e distanza = 8.",
+          "answer": "Risposta: m = 3/4 = 0.75.",
+          "steps": [
+            "Sostituisci nella formula: m = 6 / 8.",
+            "Semplifica: dividi numeratore e denominatore per 2."
+          ],
+          "mode": "find-slope",
+          "values": {
+            "rise": "6",
+            "run": "8"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Esempio 2 — Trova il dislivello",
+          "given": "Dati: pendenza m = 2 e distanza = 5.",
+          "answer": "Risposta: dislivello = 10.",
+          "steps": [
+            "Sostituisci nella formula: dislivello = 2 × 5.",
+            "Moltiplicare: 2 × 5 = 10."
+          ],
+          "mode": "find-rise",
+          "values": {},
+          "attrs": {
+            "slope-rise": "2",
+            "run-rise": "5"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Esempio 3 — Trova la distanza",
+          "given": "Dati: innalzamento = 12 e pendenza m = 3.",
+          "answer": "Risposta: distanza = 4.",
+          "steps": [
+            "Sostituisci nella formula: distanza = 12 / 3.",
+            "Dividi: 12 / 3 = 4."
+          ],
+          "mode": "find-run",
+          "values": {},
+          "attrs": {
+            "rise-run": "12",
+            "slope-run": "3"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Esempio 4 — Una distanza zero non ha pendenza",
+          "given": "Dato: dislivello = 7 e distanza = 0.",
+          "answer": "Risposta: la pendenza non è definita. La linea è verticale.",
+          "steps": [
+            "Sostituisci nella formula: m = 7 / 0.",
+            "La divisione per zero non è definita."
+          ],
+          "mode": "find-slope",
+          "values": {
+            "rise": "7",
+            "run": "0"
+          }
+        }
+      ],
+      "h2": "Esempi del Calcolatore di pendenza (dislivello su distanza)",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Distanza pari a zero.** Una distanza di 0 non fornisce una pendenza finita. La linea è verticale e la pendenza non è definita.",
+          "type": "p"
+        },
+        {
+          "text": "**Dislivello e distanza sono entrambe pari a zero.** Quando il dislivello e la distanza sono entrambe 0, non esiste una direzione univoca né una pendenza da calcolare.",
+          "type": "p"
+        },
+        {
+          "text": "**Trovare la distanza con pendenza pari a zero.** Con una pendenza di 0 e un dislivello di 0, la distanza è indeterminata: qualsiasi distanza diversa da zero dà una pendenza di 0. Con una pendenza di 0 e un dislivello diverso da zero, non esiste una distanza finita valida.",
+          "type": "p"
+        },
+        {
+          "text": "**Trovare la distanza con un dislivello pari a zero.** Con un dislivello di 0 e una pendenza diversa da zero, non esiste una distanza finita valida: una distanza di 0 lascerebbe la direzione indefinita e qualsiasi altra distanza darebbe una pendenza di 0, non la pendenza immessa.",
+          "type": "p"
+        },
+        {
+          "text": "**Valori negativi.** Un dislivello o una distanza negativa danno una pendenza negativa. Il triangolo disegna la direzione del segno, quindi una linea cadente mostra una gamba rivolta verso il basso.",
+          "type": "p"
+        }
+      ],
+      "h2": "Casi particolari e limitazioni",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "trovare la pendenza di una linea da due punti, un'equazione o alza e distanza, con le frazioni esatte e un grafico.",
+              "href": "/",
+              "name": "Calcolatore di pendenza"
+            },
+            {
+              "description": "convertire una pendenza in una percentuale o una percentuale nuovamente in una pendenza decimale.",
+              "href": "/slope-percentage-calculator/",
+              "name": "Calcolatore di pendenza percentuale"
+            },
+            {
+              "description": "convertire una pendenza in un angolo in gradi o un angolo in una pendenza.",
+              "href": "/slope-to-degrees-calculator/",
+              "name": "Calcolatore di conversione da pendenza a gradi"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Calcolatori correlati",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Domande frequenti",
+    "items": [
+      {
+        "answer": "L'dislivello rispetto alla distanza è la pendenza di una linea scritta come un rapporto: la variazione verticale (dislivello) divisa per la variazione orizzontale (distanza). Un dislivello di 6 e una distanza di 8 danno una pendenza di 6 / 8 = 3/4.",
+        "question": "Cos’è il dislivello sulla distanza?"
+      },
+      {
+        "answer": "Dividere il dislivello per la distanza: m = dislivello/distanza. Ad esempio, un dislivello di 6 e una distanza di 8 danno m = 6 / 8 = 3/4 = 0.75.",
+        "question": "Come si trova la pendenza dal dislivello e dalla distanza?"
+      },
+      {
+        "answer": "Moltiplicare la pendenza per la distanza: dislivello = m × distanza. Ad esempio, una pendenza di 2 e una distanza di 5 danno un dislivello di 2 × 5 = 10.",
+        "question": "Come trovi il dislivello quando conosci la pendenza e il percorso?"
+      },
+      {
+        "answer": "Dividere l'dislivello per la pendenza: distanza = dislivello / m. Ad esempio, un dislivello di 12 e una pendenza di 3 danno una distanza di 12 / 3 = 4.",
+        "question": "Come trovi la distanza quando conosci il dislivello e la pendenza?"
+      },
+      {
+        "answer": "Non esiste una pendenza finita. Una distanza pari a zero significa che la linea è verticale e la divisione per zero non è definita, quindi la pendenza non è definita.",
+        "question": "Cosa succede quando la distanza è zero?"
+      },
+      {
+        "answer": "Solo qualche volta. Con una pendenza di 0 e un dislivello di 0, la distanza è indeterminata: qualsiasi distanza diversa da zero dà una pendenza di 0. Con una pendenza di 0 e un dislivello diverso da zero, non esiste alcuna distanza finita valida.",
+        "question": "Si può trovare la distanza quando la pendenza è zero?"
+      },
+      {
+        "answer": "Un dislivello negativo significa che la linea scende all’aumentare di x; una distanza negativa significa che la variazione orizzontale viene misurata nella direzione opposta. Entrambi rendono la pendenza negativa e il triangolo in questa pagina disegna la direzione con segno.",
+        "question": "Cosa significa un dislivello o una distanza negativi?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Come utilizzare il Calcolatore di pendenza (dislivello su distanza)",
+    "steps": [
+      {
+        "name": "Trova la pendenza",
+        "text": "Scegliere la modalità Trova pendenza, inserire il dislivello e la distanza, quindi premere Calcola. La calcolatrice divide l'dislivello per la distanza e semplifica la frazione."
+      },
+      {
+        "name": "Trova il dislivello",
+        "text": "Scegli la modalità Trova Risalita e inserisci la pendenza e la distanza. La calcolatrice li moltiplica per dare l'dislivello."
+      },
+      {
+        "name": "Trova la distanza",
+        "text": "Scegli la modalità Trova Distanza e inserisci il dislivello e la pendenza. Il calcolatore divide l'dislivello per la pendenza per ottenere la distanza, ma solo quando esiste una distanza valida."
+      }
+    ]
+  },
+  "tryIt": "Prova questo esempio",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Home"
+    },
+    {
+      "label": "Calcolatore di pendenza (dislivello su distanza)"
+    }
+  ],
+  "authorNote": "<strong>Autore: James Smith</strong><br />\nI contenuti matematici di questa pagina seguono gli <a href=\"/editorial-policy/\">standard editoriali</a> di CalculatorSlope: le formule sono verificate, gli esempi sono ricavati dalla calcolatrice stessa e i casi particolari sono indicati chiaramente."
+}

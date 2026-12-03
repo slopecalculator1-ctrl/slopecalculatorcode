@@ -1,0 +1,634 @@
+{
+  "slug": "slope-grade-calculator",
+  "title": "Calculadora de pendiente en porcentaje – Grado porcentual y ángulo 2027",
+  "description": "Calcula el grado porcentual a partir de la subida y el recorrido en 2027, o convierte un grado porcentual a un ángulo y una razón. Obtén el grado, la pendiente, el ángulo y la subida por cada 100 pies.",
+  "h1": "Calculadora de pendiente en porcentaje",
+  "lead": "La **Calculadora de pendiente** calcula la pendiente porcentual de una pendiente a partir de su elevación y recorrido, o convierte una pendiente porcentual en un ángulo y una proporción. Introduce las medidas y la calculadora le dará la pendiente, la pendiente y el ángulo.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Calculadora de pendiente",
+      "modeRiseRun": "Subida y recorrido",
+      "modePercent": "Grado porcentual",
+      "riseLabel": "Subida (cambio vertical)",
+      "inputHint": "Introduce un número, un decimal o una fracción.",
+      "runLabel": "Recorrido (cambio horizontal)",
+      "percentLabel": "Grado porcentual (%)",
+      "percent12Hint": "Introduce la pendiente porcentual, por ejemplo 12 para una pendiente de% 12.",
+      "calculateButton": "Calcular grado",
+      "modeLabel": "Modo de calculadora",
+      "resetButton": "Restablecer",
+      "tryExampleButton": "Probar un ejemplo",
+      "resultsHeading": "Resultado",
+      "copyButton": "Copiar resultado",
+      "graphSummary": "Gráfica",
+      "zoomInButton": "Acercar",
+      "zoomOutButton": "Alejar",
+      "graphResetButton": "Restablecer gráfica",
+      "detailsSummary": "Resultados detallados",
+      "stepsHeading": "Solución paso a paso",
+      "copyTitle": "Calculadora de pendiente — CalculatorSlope",
+      "resultEmptyInitial": "Introduce la subida y ejecute para calcular el grado porcentual.",
+      "stepsEmpty": "Los pasos del cálculo aparecerán aquí después de calcular el resultado.",
+      "graphTitle": "Gráfica de pendiente",
+      "graphDescription": "Gráfico interactivo que muestra la línea que pasa por los dos puntos. Arrastra un punto para cambiarlo o use las teclas de flecha cuando un punto esté enfocado.",
+      "graphAriaLabel": "Gráfica de coordenadas interactiva",
+      "graphUndefinedSlopeLabel": "Pendiente no definida",
+      "graphEmptyText": "Introduce dos puntos para trazar la recta."
+    },
+    "templates": {
+      "inFt": "{p0} pulgadas/pies",
+      "uphill": "cuesta arriba",
+      "downhill": "cuesta abajo",
+      "level": "nivelada",
+      "noLine": "sin recta",
+      "identifyTheRiseAndThe": "Identificar la subida y el recorrido.",
+      "riseRun": "Subida = {p0}, correr = {p1} ({p2}).",
+      "noUniqueLine": "Sin línea única",
+      "riseAndRunAreBoth": "Tanto la subida como el recorrido son cero, por lo que los dos puntos son iguales y no existe una única pendiente.",
+      "divideRiseByRun": "Dividir subida por recorrido",
+      "mRiseRun": "m = subir / correr",
+      "m0": "m = {p0} / 0",
+      "divisionByZeroIsNot": "La división por cero no está definida, por lo que la pendiente no está definida. La línea es vertical.",
+      "slopeUndefined": "Pendiente: indefinida",
+      "divideRiseByRunTo": "Divide subida por recorrido para obtener la pendiente.",
+      "m": "m = {p0} / {p1} = {p2}",
+      "asADecimalM": "Como decimal, m ≈ {p0}.",
+      "asADecimalM2": "Como decimal, m = {p0}.",
+      "slopeM": "Pendiente m = {p0}",
+      "convertTheSlopeToA": "Convertir la pendiente a una pendiente porcentual",
+      "gradeM100": "grado % = m × 100",
+      "grade100": "grado % = {p0} × 100 = {p1}",
+      "grade": "Grado: {p0}",
+      "convertTheSlopeToAn": "Convertir la pendiente a un ángulo",
+      "θArctanM": "θ = arctan(m)",
+      "θArctan": "θ = arctan({p0}) = {p1}",
+      "theSignedAngleIsThe": "El ángulo con signo es {p0}; la inclinación de la línea es {p1}.",
+      "angleSigned": "Ángulo: {p0} (firmado)",
+      "slopeM2": "Pendiente (m)",
+      "decimalSlope": "Pendiente decimal",
+      "percentGrade": "Grado porcentual",
+      "signedAngle": "Ángulo con signo",
+      "lineInclination": "Inclinación de la recta",
+      "ratio1N": "Razón (1:N)",
+      "ratioHV": "Razón (H:V)",
+      "inchesPerFoot": "Pulgadas por pie",
+      "millimetresPerMetre": "Milímetros por metro",
+      "mmM": "{p0} mm/m",
+      "undefined": "No definida",
+      "noLineIsDrawnRise": "No se dibuja ninguna línea: tanto la subida como el recorrido son cero, por lo que no existe una línea única.",
+      "graphOfTheVerticalRise": "Gráfica de la vertical {p0}: subida {p1} con recorrido cero. La pendiente no está definida.",
+      "graphOfTheAsA": "Gráfica del {p0} como un triángulo rectángulo con subida {p1} ",
+      "andRunTheSlopeIs": "y ejecute {p0}. La pendiente es {p1} ",
+      "gradeSignedAngle": "(grado {p0}, ángulo con signo {p1}).",
+      "riseAndRunAreBoth2": "La subida y el recorrido son ambos cero, por lo que no hay pendiente que calcular.",
+      "undefinedSlopeTheLineIs": "Pendiente indefinida: la línea es vertical. La pendiente no está definida porque el cambio horizontal es cero.",
+      "zeroSlopeTheSurfaceIs": "Pendiente cero: la superficie está nivelada.",
+      "gradeSignedAngleInclination": "Grado {p0}, {p1} (ángulo con signo {p2}, inclinación {p3}).",
+      "calculatorslope": "{p0} — CalculatorSlope",
+      "riseRun2": "Subida: {p0}, Recorrido: {p1}",
+      "slope": "Pendiente: {p0} ({p1})",
+      "slope2": "Pendiente: {p0}",
+      "signedAngle2": "Ángulo firmado: {p0}",
+      "ratio": "Razón: {p0}",
+      "slopeRatio": "Razón de pendiente",
+      "slopeLength": "Longitud de la pendiente",
+      "riseOverRun": "subida sobre recorrido",
+      "1Level": "1:∞ (nivel)",
+      "theSurfaceIsLevelThere": "La superficie está nivelada: no hay elevación en ningún recorrido, por lo que la razón no tiene N finito.",
+      "1UnitOfRiseFor": "Unidad de subida 1 por cada unidad de recorrido {p0} (grado {p1}, {p2}).",
+      "percentGradeConvertedToA": "pendiente porcentual convertida a pendiente",
+      "convertThePercentGradeTo": "Convertir el grado porcentual a una pendiente decimal",
+      "mPercent100": "m = porcentaje / 100",
+      "m100": "m = {p0} / 100 = {p1}",
+      "decimalSlopeM": "Pendiente decimal m = {p0}",
+      "expressTheSlopeAsA": "Expresar la pendiente como una razón.",
+      "a0GradeIsLevel": "Un grado 0% es nivelada: no hay subida en ninguna recorrido, por lo que la razón no tiene N finito.",
+      "ratio1Level": "Razón: 1:∞ (nivel)",
+      "1NWhereN1": "1:N, donde N = 1 / m",
+      "n1": "N = 1 / {p0} = {p1}",
+      "ratioLevelNoRise": "Razón: nivel (sin subida)",
+      "gradeRatio": "Grado {p0} = razón {p1} ({p2}).",
+      "a0GradeIsLevel2": "Un grado de 0% es nivelada, por lo que no hay subida para ninguna recorrido.",
+      "a90AngleIsA": "Un ángulo 90° es una línea vertical, por lo que no tiene una razón finita. Introduce un ángulo debajo de 90°.",
+      "thatAngleHasNoDefined": "Ese ángulo no tiene pendiente definida. Introduce un ángulo entre −90° y 90°.",
+      "angleConvertedToASlope": "ángulo convertido a pendiente",
+      "convertTheAngleToA": "Convertir el ángulo a una pendiente decimal.",
+      "mTanΘ": "m = tan(θ)",
+      "mTan": "m = tan({p0}°) = {p1}",
+      "a0AngleIsLevel": "Un ángulo 0° es nivelado: no hay elevación en ningún recorrido, por lo que la razón no tiene N finito.",
+      "ratioGrade": "{p0} = razón {p1} (grado {p2}).",
+      "a0AngleIsLevel2": "Un ángulo 0° está nivelado, por lo que no hay elevación para ninguna recorrido.",
+      "degrees": "Grados",
+      "decimalSlopeM2": "Pendiente decimal (m)",
+      "risePer100Ft": "Subida por 100 pies",
+      "ft": "{p0} pies",
+      "signedAngleInclinationDecimalSlope": "{p0} ángulo con signo (inclinación {p1}), pendiente decimal {p2}{p3}.",
+      "ratio2": ", razón {p0}",
+      "graphOfTheConvertedSlope": "Gráfica de la pendiente convertida como un triángulo rectángulo con elevación {p0} ",
+      "overARunOf1": "sobre un recorrido de 1. La pendiente es {p0} ",
+      "grade2": "(grado {p0}, {p1}).",
+      "slopeConversionCalculatorSlope": "Conversión de pendiente — CalculatorSlope",
+      "source": "Fuente: {p0}",
+      "degrees2": "Grados: {p0}",
+      "percentGrade2": "Grado porcentual: {p0}",
+      "decimalSlope2": "Pendiente decimal: {p0}",
+      "inchesPerFoot2": "Pulgadas por pie: {p0}",
+      "aZeroSlopeIsLevel": "Una pendiente cero es nivelada: no hay elevación en ningún recorrido, por lo que la razón no tiene N finito.",
+      "levelNoRise": "nivel (sin subida)",
+      "a90AngleIsA2": "Un ángulo 90° es una línea vertical, por lo que no tiene una pendiente finita para convertir. Introduce un ángulo debajo de 90°.",
+      "convertDegreesToADecimal": "Convertir grados a pendiente decimal",
+      "convertTheDecimalSlopeTo": "Convertir la pendiente decimal a una pendiente porcentual",
+      "convertTheDecimalSlopeTo2": "Convertir la pendiente decimal a un ángulo",
+      "angle": "Ángulo: {p0}",
+      "aRatioOf10": "Una razón de 1:0 significaría una subida vertical sin recorrido. Introduce un recorrido distinta de cero.",
+      "convertTheRatioToA": "Convertir la razón a una pendiente decimal",
+      "m1N": "m = 1 / N",
+      "m1": "m = 1 / {p0} = {p1}",
+      "m2": "m = {p0}",
+      "convertInchesPerFootTo": "Convertir pulgadas por pie a pendiente decimal",
+      "mInFt12": "m = (pulg/pies) / 12",
+      "m12": "m = {p0} / 12 = {p1}",
+      "grade3": "Grado",
+      "slopeGrade": "Grado de pendiente",
+      "elevationChangeOverHorizontalDistance": "cambio de elevación sobre la distancia horizontal",
+      "gradeSignedAngleInclinationFt": "Grado {p0} = ángulo con signo {p1} (inclinación {p2}){p3}, {p4} pies de elevación por 100 pies de recorrido.",
+      "readTheRisePer100": "Lee la subida por unidades de recorrido 100",
+      "risePer100Percent": "subida por 100 = porcentaje",
+      "meansUnitsOfRisePer": "{p0} significa unidades {p1} de subida por unidades 100 de recorrido.",
+      "risePer100FtFt": "Subida por 100 pies: {p0} pies",
+      "heightAndDistanceSlope": "Pendiente de altura y distancia",
+      "heightChangeOverHorizontalDistance": "cambio de altura sobre la distancia horizontal",
+      "findTheTrueSlopeLength": "Encuentra la verdadera longitud de la pendiente (hipotenusa)",
+      "lRise²Run²": "L = √(subir² + correr²)",
+      "l²²": "L = √({p0}² + {p1}²) = √{p2} = {p3}",
+      "slopeLength2": "Longitud de pendiente: {p0}",
+      "theHorizontalDistanceCannotBe": "La distancia horizontal no puede ser cero. Introduce una distancia distinta de cero.",
+      "multiplyTheSlopeByThe": "Multiplica la pendiente por la distancia horizontal.",
+      "heightMDistance": "altura = m distancia ×",
+      "height": "height = {p0} × {p1} = {p2}",
+      "heightChange": "Cambio de altura: {p0}",
+      "roofPitch": "Inclinación del techo",
+      "angle2": "Ángulo",
+      "rafterFactor": "factor de viga",
+      "pitchGradeDecimalSlopeRafter": "Paso {p0} = pendiente {p1}, pendiente decimal {p2}, factor de viga {p3}.",
+      "convertThePitchToA": "Convertir el tono a una pendiente decimal",
+      "mX12": "m = X / 12",
+      "findTheRafterFactor": "Encuentra el factor de viga",
+      "rafterFactor1M²": "factor de viga = √(1 + m²)",
+      "rafterFactor1²": "factor de viga = √(1 + {p0}²) = {p1}",
+      "multiplyTheHorizontalRunBy": "Multiplique el recorrido horizontal por el factor de la viga para obtener la longitud de la viga a lo largo de la pendiente.",
+      "rafterFactor2": "Factor de viga: {p0}",
+      "graphOfTheRoofSlope": "Gráfica de la pendiente del techo como un triángulo rectángulo con elevación {p0} ",
+      "overA12InchRun": "sobre un recorrido de 12 pulgadas (paso {p0}, {p1}).",
+      "roofPitchCalculatorSlope": "Inclinación del tejado — CalculatorSlope",
+      "pitch": "Paso: {p0}",
+      "theHorizontalRunCannotBe": "El recorrido horizontal no puede ser cero. Introduce un recorrido distinta de cero en pies.",
+      "rafterLength": "Longitud de la viga",
+      "forAPitchOverA": "Para un paso {p0} sobre un recorrido horizontal de {p1} pies: elevación total {p2} pies, ángulo {p3}.",
+      "horizontalRun": "Recorrido horizontal",
+      "totalRise": "Subida total",
+      "multiplyTheRunByThe": "Multiplica el recorrido por el factor de viga.",
+      "rafterLengthRunRafterFactor": "longitud de la viga = factor de viga ×",
+      "rafterLengthFt": "longitud de la viga = {p0} × {p1} = {p2} pies",
+      "rafterLengthFt2": "Longitud de la viga: {p0} pies",
+      "findTheTotalRise": "Encuentra la subida total",
+      "totalRiseRunM": "subida total = recorrido × m",
+      "totalRiseFt": "elevación total = {p0} × {p1} = {p2} pies",
+      "totalRiseFt2": "Subida total: {p0} pies",
+      "rampSlope": "Pendiente de rampa",
+      "rampLength": "Longitud de rampa",
+      "findTheRampLengthHypotenuse": "Encuentra la longitud de la rampa (hipotenusa)",
+      "l²²2": "L = √({p0}² + {p1}²) = {p2}",
+      "rampLength2": "Longitud de rampa: {p0}",
+      "enterAPositiveTotalRise": "Introduce una subida total positivo en pulgadas.",
+      "minimumHorizontalRun": "Recorrido horizontal mínima",
+      "atTheADAMaximumSlope": "Con la pendiente máxima ADA de 1:12 (8.33%, 4.76°), un {p0} en elevación necesita al menos {p1} en ({p2} pies) de recorrido horizontal.",
+      "in": "{p0} en",
+      "maximumSlope": "Pendiente máxima",
+      "inFt2": "{p0} en ({p1} pies)",
+      "rampSurfaceLength": "Longitud de la superficie de la rampa",
+      "runsNeeded": "Se necesitan recorridos",
+      "intermediateLandings": "Descansos intermedios",
+      "totalFootprintWithLandings": "Huella total con descansos",
+      "minimumClearWidth": "Ancho libre mínimo",
+      "36In": "36 en",
+      "maximumCrossSlope": "Pendiente transversal máxima",
+      "handrails": "Pasamanos",
+      "requiredOnBothSidesRise": "Requerido en ambos lados (elevación sobre 6 in)",
+      "notRequiredBy4058": "No requerido por §405.8 (aumenta 6 en o menos)",
+      "applyTheADAMaximumSlope": "Aplicar la pendiente máxima ADA de 1:12",
+      "minimumRunRise12": "recorrido mínimo = subida × 12",
+      "minimumRun12In": "recorrido mínima = {p0} × 12 = {p1} en",
+      "minimumRunInFt": "Recorrido mínima: {p0} pulgadas ({p1} pies)",
+      "splitTheRiseIntoRuns": "Divide la subida en rachas de como máximo 30 en",
+      "runsCeilRise30": "corre = ceil(rise / 30)",
+      "runsCeil30": "corre = ceil({p0} / 30) = {p1}",
+      "ada4056LimitsThe": "ADA §405.6 limita la subida de cualquier tramo a 30 pulgadas. Cada recorrido después de la primera necesita un descanso nivelado.",
+      "runIntermediateLanding": "{p0} tramo{p1}, {p2} descanso intermedio{p3}",
+      "findTheRampSurfaceLength": "Encuentra la longitud de la superficie de la rampa",
+      "l²²In": "L = √({p0}² + {p1}²) = {p2} en",
+      "surfaceLengthIn": "Longitud de la superficie: {p0} en",
+      "addTheLandingsToGet": "Agregue los descansos para obtener la huella total",
+      "footprintRunIntermediateTopBottom": "huella = recorrido + (intermedio + arriba + descansos inferiores) × 60 en",
+      "footprint60In": "huella = {p0} + {p1} × 60 = {p2} en",
+      "landingsAreAtLeast60": "Los descansos tienen al menos 60 pulgadas de largo (§405.7): uno en la parte superior, uno en la parte inferior y uno entre tramos.",
+      "totalFootprintInFt": "Huella total: {p0} pulgadas ({p1} pies)",
+      "graphOfTheADARamp": "Gráfica de la rampa ADA como un triángulo rectángulo con subida {p0} en ",
+      "overAMinimumRunOf": "sobre un recorrido mínima de {p0} en (pendiente 1:12, 8.33%, 4.76°).",
+      "adaRampCalculatorSlope": "Rampa ADA - CalculatorSlope",
+      "totalRiseIn": "Subida total: {p0} en",
+      "minimumRunAt112": "Recorrido mínima en 1:12: {p0} en ({p1} pies)",
+      "runsIntermediateLandings": "Tramos: {p0}, descansos intermedios: {p1}",
+      "totalFootprintWithLandingsIn": "Huella total con descansos: {p0} en",
+      "enterAPositiveAvailableRun": "Introduce un recorrido disponible positiva en pies.",
+      "maximumRiseAt112": "Subida máximo en 1:12",
+      "withFtOfRunAvailable": "Con {p0} pies de recorrido disponibles, la elevación más alta que se mantiene en o por debajo de la pendiente máxima ADA de 1:12 es {p1} en ({p2} pies).",
+      "availableRun": "Recorrido disponible",
+      "ftIn": "{p0} pies ({p1} pulgadas)",
+      "maximumRise": "Subida máxima",
+      "landingNeeded": "Descanso necesario",
+      "yesRiseOver30In": "Sí, la subida sobre 30 necesita un descanso intermedio",
+      "noRiseIs30In": "No, la subida es 30 en o menos",
+      "convertTheAvailableRunTo": "Convertir el recorrido disponible a pulgadas",
+      "ft12In": "{p0} pies × 12 = {p1} en",
+      "theRiseAndTheRun": "La subida y el recorrido deben estar en la misma unidad antes de dividirse.",
+      "maximumRiseRun12": "subida máxima = correr / 12",
+      "maximumRise12In": "subida máxima = {p0} / 12 = {p1} en",
+      "maximumRiseIn": "Subida máximo: {p0} en",
+      "checkThe30InchLimit": "Comprueba el límite de 30 pulgadas por tramo",
+      "oneRunAllowsAtMost": "un tramo permite como máximo 30 de subida (§405.6)",
+      "inIsOver30In": "{p0} in está sobre 30 in, por lo que la rampa necesita al menos un descanso intermedio.",
+      "inIsWithinThe30": "{p0} in está dentro del límite de 30 in, por lo que una sola recorrido es suficiente.",
+      "graphOfTheSteepestADA": "Gráfico de la rampa ADA más empinada que se ajusta al recorrido disponible: subida {p0} en ",
+      "overInOfRun1": "sobre {p0} en recorrido (pendiente 1:12, 8.33%).",
+      "availableRunFt": "Recorrido disponible: {p0} pies",
+      "maximumRiseAt1122": "Subida máxima en 1:12: {p0} en",
+      "enterAPositiveRiseIn": "Introduce una subida positivo en pulgadas.",
+      "enterAPositiveRunIn": "Introduce un recorrido positivo en pulgadas.",
+      "complianceCheck": "control de cumplimiento",
+      "compliant": "Obediente",
+      "notCompliant": "No conforme",
+      "thisRampSSlopeIs": "La pendiente de esta rampa es {p0} ({p1}), que está en o por debajo del máximo de la ADA de 1:12 (8.33%).",
+      "thisRampSSlopeIs2": "La pendiente de esta rampa es {p0} ({p1}), más pronunciada que el máximo de la ADA de 1:12 (8.33%). El recorrido es {p2} en resumen.",
+      "rise": "Subida",
+      "run": "Recorrido",
+      "actualSlope": "Pendiente real",
+      "actualAngle": "ángulo real",
+      "adaMaximumSlope": "Pendiente máxima ADA",
+      "minimumRunRequired": "Recorrido mínima requerida",
+      "verdict": "Veredicto",
+      "compliantWith4052Slope": "Cumple con §405.2 (solo pendiente)",
+      "notCompliantRunIsIn": "No conforme: el recorrido es {p0} en resumen",
+      "maximumRisePerRun": "Subida máximo por recorrido",
+      "30In4056": "30 en (§405.6)",
+      "36In4055": "36 en (§405.5)",
+      "calculateTheActualSlope": "Calcular la pendiente real",
+      "m3": "m = {p0} / {p1} = {p2} ({p3})",
+      "actualSlope2": "Pendiente real: {p0}",
+      "calculateTheMinimumRunThe": "Calcula el recorrido mínima que permite la ADA",
+      "minimumRunIn": "Recorrido mínima: {p0} en",
+      "compareTheActualRunWith": "Compare el recorrido real con la mínima",
+      "inInSoTheSlope": "{p0} en ≥ {p1} en, por lo que la pendiente está en o por debajo de 1:12.",
+      "inInSoTheSlope2": "{p0} en < {p1} en, por lo que la pendiente es más pronunciada que 1:12 en {p2} en el recorrido.",
+      "thisCheckCoversTheRunning": "Esta verificación cubre únicamente la pendiente de recorrido. El ancho, la pendiente transversal, los descansos, los pasamanos y la protección de los bordes también deben cumplir con ADA §405; consulta las normas ADA actuales.",
+      "verdictCompliantSlopeOnly": "Veredicto: conforme (solo pendiente)",
+      "verdictNotCompliant": "Veredicto: no conforme",
+      "graphOfTheCheckedRamp": "Gráfica de la rampa marcada como un triángulo rectángulo con elevación {p0} en ",
+      "overARunOfIn": "sobre una serie de {p0} en (grado {p1}).",
+      "adaRampComplianceCheckCalculatorSlope": "Verificación de cumplimiento de rampa ADA - CalculatorSlope",
+      "riseInRunIn": "Subida: {p0} en, Recorrido: {p1} en",
+      "actualSlope3": "Pendiente real: {p0} ({p1})",
+      "verdict2": "Veredicto: {p0}",
+      "compliantSlopeOnly": "Cumple (solo pendiente)",
+      "roadGrade": "Grado de la carretera",
+      "risePerMile": "Subida por milla",
+      "ftMi": "{p0} pies/mi",
+      "findTheRisePerMile": "Encuentra la subida por milla",
+      "risePerMileGrade5": "elevación por milla = pendiente × 5,280 pies",
+      "risePerMile5280": "subida por milla = {p0} × 5,280 = {p1} pies",
+      "risePerMileFtMi": "Subida por milla: {p0} pies/mi",
+      "graphOfTheRoadGrade": "Gráfica de la pendiente de la carretera como un triángulo rectángulo con elevación {p0} ",
+      "overARunOf12": "sobre un recorrido de 1 (grado {p0}, {p1}).",
+      "theDistanceCannotBeZero": "La distancia no puede ser cero. Introduce una distancia distinta de cero en pies.",
+      "drainageGrade": "Grado de drenaje",
+      "dropOverDistance": "caer en la distancia",
+      "falling": "descendente",
+      "fallPerFoot": "Caída por pie",
+      "fallPer10Ft": "Caída por 10 pies",
+      "graphOfTheDrainageFall": "Gráfica de la caída del drenaje como un triángulo rectángulo con una caída de {p0} en ",
+      "overFtGrade": "sobre {p0} pies (grado {p1}).",
+      "dropNeeded": "Se necesita caída",
+      "aGradeOverFtNeeds": "Un grado {p0} sobre {p1} pies necesita una caída de {p2} en ({p3} pies).",
+      "multiplyTheSlopeByThe2": "Multiplica la pendiente por la distancia en pies.",
+      "dropFtMDistanceFt": "caída (pies) = m distancia × (pies)",
+      "dropFt": "caída = {p0} × {p1} = {p2} pies",
+      "dropIn": "Soltar: {p0} en",
+      "thePipeLengthCannotBe": "La longitud de la tubería no puede ser cero. Introduce una longitud distinta de cero en pies.",
+      "pipeSlope": "Pendiente de tubería",
+      "pipeLengthAlongTheSlope": "Longitud de la tubería a lo largo de la pendiente.",
+      "dropOverPipeLength": "caída sobre la longitud de la tubería",
+      "graphOfThePipeFall": "Gráfica de la caída de la tubería como un triángulo rectángulo con una caída de {p0} en ",
+      "enterAPositivePipeRun": "Introduce un tramo de tubería positivo en pies.",
+      "totalDrop": "Caída total",
+      "commonGuidanceForAInch": "La guía común para una tubería de {p0} pulgadas es {p1} in/ft (grado {p2}). Más de {p3} pies es una caída total de {p4} pulgadas. Consulta el código de plomería local; esto es una guía, no un requisito del código.",
+      "takeTheCommonGuidanceFor": "Tome la guía común para este tamaño de tubería.",
+      "inchPipeInFtIs": "Tubería {p0} pulgadas: {p1} pulgadas/pies es la caída mínima comúnmente utilizada.",
+      "thisIsCommonGuidanceNot": "Esta es una guía común, no una cita de código. Los códigos de plomería varían según la jurisdicción; consulta el código local.",
+      "multiplyTheFallPerFoot": "Multiplica la caída por pie por el recorrido.",
+      "totalDropInFtRun": "caída total = (pulg/pies) recorrido × (pies)",
+      "totalDropIn": "caída total = {p0} × {p1} = {p2} en",
+      "totalDropIn2": "Caída total: {p0} en",
+      "convertTheFallToA": "Convertir la caída a un grado porcentual",
+      "gradeInFt12100": "grado % = (pulg/pies ÷ 12) × 100",
+      "grade12100": "grado % = ({p0} ÷ 12) × 100 = {p1}",
+      "landscapeGrade": "Grado de paisaje",
+      "feetAndInchesSlope": "Pendiente en pies y pulgadas",
+      "riseOverRunInInches": "subida sobre recorrido en pulgadas",
+      "riseTotal": "Subida (total)",
+      "in2": "{p0} ({p1} en)",
+      "runTotal": "Recorrido (total)",
+      "metricSlope": "pendiente métrica",
+      "slopeLengthM": "Longitud de pendiente (m)",
+      "riseOverRunInMetres": "subida sobre recorrido en metros",
+      "risePer100M": "Subida por 100 m",
+      "m4": "{p0}m",
+      "fallPer10M": "Caída por 10 m",
+      "mm": "{p0} mm",
+      "graphOfTheMetricSlope": "Gráfica de la pendiente métrica como un triángulo rectángulo con elevación {p0} m ",
+      "overARunOfM": "sobre un recorrido de {p0} m (calidad {p1}).",
+      "checkTheInputsAboveThe": "Revisa los valores de arriba: el resultado aún no se puede calcular.",
+      "noGraphIsShownYet": "Aún no se muestra ninguna gráfica. Introduce valores válidos para trazar la pendiente.",
+      "enterValuesToCalculateThe": "Introduce valores para calcular el resultado.",
+      "calculatorResetEnterValuesTo": "Calculadora restablecida. Introduce valores para calcular el resultado.",
+      "statusResult": "{label}: {value}.",
+      "copiedToClipboard": "Copiado al portapapeles.",
+      "copyFailedSelectTheResults": "No se pudo copiar; selecciona los resultados manualmente.",
+      "graphRunLabel": "Recorrido: {run}",
+      "graphRiseLabel": "Subida: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphPointAriaDraggable": "Apunte {point} a ({x}, {y}). Utiliza las teclas de flecha para moverlo.",
+      "graphPointAriaStatic": "Punto {point} en ({x}, {y})",
+      "graphPointValueText": "({x}, {y})",
+      "graphPointLabel": "{point} ({x}, {y})"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is",
+      "h2": "¿Qué es el grado porcentual?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/slope-grade-calculator-diagram.svg",
+          "alt": "Diagrama de la calculadora de pendiente: 12% de pendiente desde subida y bajada",
+          "caption": "Calculadora de pendiente: 12% de pendiente desde subida y bajada",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "La pendiente porcentual expresa una pendiente como la subida por unidades 100 de recorrido horizontal. Una pendiente de 5% aumenta 5 pies por cada 100 pies de distancia horizontal. Es la forma estándar de describir las pendientes de las carreteras, las pendientes de los caminos de entrada y la nivelación del sitio, porque le indica el cambio de elevación directamente: multiplique la pendiente por la distancia para obtener la elevación."
+        },
+        {
+          "type": "p",
+          "text": "La pendiente no es lo mismo que el ángulo en grados. La pendiente es la pendiente decimal multiplicada por 100, mientras que el ángulo es el arcotangente de la pendiente decimal. Una pendiente 100% es un ángulo 45° y una pendiente puede exceder 100%; una pendiente 150% es una pendiente 56.31°."
+        }
+      ]
+    },
+    {
+      "id": "formula",
+      "h2": "Fórmula de pendiente",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{grado \\%} = \\frac{\\text{subida}}{\\text{recorrido}} \\times 100"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Símbolo",
+            "Significado"
+          ],
+          "rows": [
+            [
+              "<em>grado %</em>",
+              "Grado porcentual: subida por cada 100 unidades de recorrido"
+            ],
+            [
+              "<em>subida</em>",
+              "Cambio vertical (cambio de elevación)"
+            ],
+            [
+              "<em>recorrido</em>",
+              "Cambio horizontal (distancia horizontal)"
+            ],
+            [
+              "<em>m</em>",
+              "Pendiente decimal, m = subida / recorrido"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Levantarse y correr deben estar en la misma unidad. El recorrido es la distancia horizontal, no la distancia medida a lo largo de la pendiente; usar la longitud de la pendiente en lugar de la distancia horizontal da una pendiente menor que la verdadera."
+        }
+      ]
+    },
+    {
+      "id": "how-to",
+      "h2": "Cómo utilizar la calculadora de pendiente",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "A partir de la subida y el recorrido"
+        },
+        {
+          "type": "p",
+          "text": "Elige el modo Subida y recorrido, introduce la subida y el recorrido en la misma unidad, luego pulsa Calcular pendiente. La calculadora divide la subida por el recorrido y lo multiplica por 100."
+        },
+        {
+          "type": "h3",
+          "text": "A partir de un grado porcentual"
+        },
+        {
+          "type": "p",
+          "text": "Elige el modo de grado porcentual e introduce el porcentaje. La calculadora lo convierte a la pendiente decimal, el ángulo, la razón y la elevación por 100 pies de recorrido."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Ejemplos de calculadora de pendiente",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cada ejemplo a continuación muestra el cálculo completo. Selecciona &ldquo;Try This Ejemplo&rdquo; para cargarlo en la calculadora de arriba."
+        },
+        {
+          "type": "example",
+          "title": "Ejemplo 1: una pendiente de acceso",
+          "given": "Dado: subida = 6 pies, recorrido = 50 pies.",
+          "steps": [
+            "Divide la subida por el recorrido: 6 / 50 = 0.12.",
+            "Multiplicar por 100: 0.12 × 100 = 12%.",
+            "Ángulo: arctan(0.12) = 6.84°.",
+            "Razón: 1 / 0.12 = 8.33, por lo que la razón es 1:8.33."
+          ],
+          "answer": "Respuesta: Grado 12% en 6.84°.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "50",
+            "y2": "6"
+          },
+          "mode": "rise-run"
+        },
+        {
+          "type": "example",
+          "title": "Ejemplo 2: un grado de% 25",
+          "given": "Dado: subir = 5, correr = 20.",
+          "steps": [
+            "Divide la subida por el recorrido: 5 / 20 = 0.25.",
+            "Multiplicar por 100: 0.25 × 100 = 25%.",
+            "Ángulo: arctan(0.25) = 14.04°.",
+            "Subida por 100 pies: 25 pies."
+          ],
+          "answer": "Respuesta: Grado 25% en 14.04°.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "20",
+            "y2": "5"
+          },
+          "mode": "rise-run"
+        },
+        {
+          "type": "example",
+          "title": "Ejemplo 3: desde un grado de% 12",
+          "given": "Dado: grado porcentual = 12%.",
+          "steps": [
+            "Convierta a pendiente decimal: m = 12 / 100 = 0.12.",
+            "Convertir a un ángulo: θ = arctan(0.12) = 6.84°.",
+            "Convierta a una proporción: N = 1 / 0.12 = 8.33, por lo que la proporción es 1:8.33.",
+            "Subida por 100 pies: 12 pies."
+          ],
+          "answer": "Respuesta: 12% = 6.84° = 1:8.33.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "100",
+            "y2": "12"
+          },
+          "mode": "rise-run"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Casos especiales y limitaciones",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cuando el recorrido es cero, la pendiente no está definida: una elevación vertical no tiene pendiente porcentual. Cuando la elevación es cero, la pendiente es 0% y la superficie está nivelada."
+        },
+        {
+          "type": "p",
+          "text": "Una subida negativa da una pendiente negativa, lo que significa cuesta abajo en el sentido de la marcha. La misma pendiente es +6% subiendo y −6% bajando."
+        },
+        {
+          "type": "p",
+          "text": "Esta calculadora informa únicamente sobre geometría. Las pendientes máximas para carreteras, accesos y rampas están establecidas por códigos locales y estándares de diseño, que varían; esta página no las establece como reglas."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Calculadoras relacionadas",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Calculadora de pendientes",
+              "href": "/",
+              "description": "encontrar la pendiente de una línea desde dos puntos, una ecuación o elevarse y correr."
+            },
+            {
+              "name": "Calculadora de porcentaje de pendiente",
+              "href": "/slope-percentage-calculator/",
+              "description": "convierta una pendiente a un porcentaje, o un porcentaje a una pendiente decimal."
+            },
+            {
+              "name": "Calculadora de pendiente a grados",
+              "href": "/slope-to-degrees-calculator/",
+              "description": "convertir una pendiente en un ángulo en grados, o un ángulo en una pendiente."
+            },
+            {
+              "name": "Calculadora de razón de pendiente",
+              "href": "/slope-ratio-calculator/",
+              "description": "trabajar con relaciones 1:N y H:V directamente."
+            },
+            {
+              "name": "Calculadora de conversión de pendientes",
+              "href": "/slope-conversion-calculator/",
+              "description": "convierta entre grados, porcentaje, proporción y pulgadas por pie."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Preguntas frecuentes",
+    "items": [
+      {
+        "question": "¿Qué significa grado en la construcción?",
+        "answer": "La pendiente porcentual es la subida por unidades 100 de recorrido horizontal. Una pendiente de 5% aumenta 5 pies por cada 100 pies de distancia horizontal. La palabra grado también se usa para la elevación de la superficie del terreno en sí; el contexto le dice qué significado se pretende."
+      },
+      {
+        "question": "¿Qué tan pronunciada es una pendiente de % 6?",
+        "answer": "Una pendiente de 6% aumenta 6 pies por cada 100 pies de distancia horizontal. Ese es un ángulo de 3.43° y aproximadamente ¾ pulgada por pie."
+      },
+      {
+        "question": "¿Puede un grado ser superior a 100%?",
+        "answer": "Sí. Una pendiente de% 150 significa que la subida es 1.5 multiplicado por el recorrido, que es un ángulo de 56.31°. La pendiente porcentual es una razón multiplicada por 100, por lo que no tiene límite superior debajo de la vertical."
+      },
+      {
+        "question": "¿Cuál es la diferencia entre grado y ángulo?",
+        "answer": "La pendiente es la pendiente decimal multiplicada por 100; el ángulo es el arcotangente de la pendiente decimal. Una pendiente 100% es un ángulo 45°. Son dos formas de escribir la misma pendiente."
+      },
+      {
+        "question": "¿Qué es un grado negativa?",
+        "answer": "Una pendiente negativa significa cuesta abajo en el sentido de la marcha. La misma pendiente es +6% subiendo y −6% bajando."
+      },
+      {
+        "question": "¿Cómo encuentras el grado de subir y correr?",
+        "answer": "Divide la subida por el recorrido y multiplica por 100, con ambas medidas en la misma unidad. Por ejemplo, una subida de pies 6 sobre un recorrido de pies 50 es (6/50) × 100 = 12%."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Cómo utilizar la calculadora de pendiente",
+    "steps": [
+      {
+        "name": "A partir de la subida y el recorrido",
+        "text": "Elige el modo Subida y recorrido, introduce la subida y el recorrido en la misma unidad, luego pulsa Calcular pendiente. La calculadora divide la subida por el recorrido y lo multiplica por 100."
+      },
+      {
+        "name": "A partir de un grado porcentual",
+        "text": "Elige el modo de grado porcentual e introduce el porcentaje. La calculadora lo convierte a la pendiente decimal, el ángulo, la razón y la elevación por 100 pies de recorrido."
+      }
+    ]
+  },
+  "tryIt": "Prueba este ejemplo",
+  "breadcrumbs": [
+    {
+      "label": "Inicio",
+      "href": "/"
+    },
+    {
+      "label": "Calculadora de pendiente en porcentaje"
+    }
+  ],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nEl contenido matemático de esta página sigue el CalculatorSlope\n<a href=\"/editorial-policy/\">estándares editoriales</a>: las fórmulas son\nverificado, los ejemplos se trabajan desde la propia calculadora, y\nLos casos especiales se indican claramente."
+}

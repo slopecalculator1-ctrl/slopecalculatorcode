@@ -1,0 +1,711 @@
+---
+/**
+ * PageRenderer.astro — renders a full translated calculator page from
+ * PageContent + chrome + locale.
+ *
+ * Structure reproduces the current EN pages exactly: CalculatorLayout
+ * wrapper (breadcrumbs + JSON-LD), container div, h1, lead, the
+ * calculator component, content sections, FAQ section, author note.
+ * Section markup/classes match the hand-written pages
+ * (content-section, reading, formula-box, var-table, example-list /
+ * example-card, figure.page-diagram, author-note, Faq,
+ * RelatedCalculators with heading=false, CalculatorSearch).
+ *
+ * Within a section, blocks render in JSON order: consecutive
+ * "reading" blocks (p, list, steps, formula, table, visual, h3,
+ * search, typeGrid, html) share one <div class="reading">,
+ * consecutive `example` blocks share one <div class="example-list">,
+ * and `related` / `relatedGroups` blocks render in place — so the
+ * homepage's closing "Browse all…" paragraph lands after the
+ * related groups, exactly as the hand-written page had it. The
+ * section h2 opens the first reading div (or its own reading div
+ * when a section has no reading blocks).
+ *
+ * JSON-LD is conditional so each page keeps exactly the blocks its
+ * hand-written version had: WebSite only when `includeWebSite` (the
+ * homepage), WebApplication only when the page has a calculator (and
+ * named `webAppName` when set, else the H1), BreadcrumbList only
+ * when `breadcrumbs` is non-empty, FAQPage only when `faqs` exists,
+ * HowTo only when `howto` exists. The directory therefore keeps its
+ * two blocks (WebPage + BreadcrumbList).
+ *
+ * Search and relatedGroups placement: a `search` block inside a
+ * section or `introBlocks` renders the CalculatorSearch box in place
+ * (homepage: inside the related-calculators section; directory:
+ * inside the intro reading block) and suppresses the default box
+ * after the lead. A `relatedGroups` block renders the page's
+ * relatedGroups in place as homepage-style groups (div.related-group
+ * with an h3, RelatedCalculators titleTag h4) and suppresses the
+ * page-level rendering after the sections. Page-level relatedGroups
+ * render in `relatedGroupsStyle`: "cards" (default, one
+ * content-section per group) or "list" (the /calculators/ directory:
+ * a <div id="<search.targetId>"> wrapping one content-section per
+ * group with a <ul class="directory-list">).
+ *
+ * Calculator components are mapped by slug below. Only
+ * slope-percentage-calculator and the homepage ("") are mapped in
+ * Phase 2; a page whose content carries calculator strings but has
+ * no mapped component throws at build time so it can never silently
+ * ship without its calculator. Pages with no calculator (e.g.
+ * /calculators/) omit `calculator` and render without one. Every
+ * mapped component also receives the page locale's shared-errors
+ * catalogue as the `errors` prop (components that do not use it
+ * ignore it).
+ */
+import CalculatorLayout from '../../layouts/CalculatorLayout.astro';
+import SlopeCalculator from '../calculators/SlopeCalculator.astro';
+import SlopePercentageCalculator from '../calculators/SlopePercentageCalculator.astro';
+import InterceptFormCalculator from '../calculators/InterceptFormCalculator.astro';
+import PointSlopeCalculator from '../calculators/PointSlopeCalculator.astro';
+import EquationOfLineCalculator from '../calculators/EquationOfLineCalculator.astro';
+import SlopeToDegreesCalculator from '../calculators/SlopeToDegreesCalculator.astro';
+import RiseOverRunCalculator from '../calculators/RiseOverRunCalculator.astro';
+import ParallelPerpendicularCalculator from '../calculators/ParallelPerpendicularCalculator.astro';
+import TableGraphCalculator from '../calculators/TableGraphCalculator.astro';
+import SlopeRatioCalculator from '../calculators/SlopeRatioCalculator.astro';
+import SlopeConversionCalculator from '../calculators/SlopeConversionCalculator.astro';
+import SlopeGradeCalculator from '../calculators/SlopeGradeCalculator.astro';
+import HeightDistanceSlopeCalculator from '../calculators/HeightDistanceSlopeCalculator.astro';
+import RoofPitchCalculator from '../calculators/RoofPitchCalculator.astro';
+import RampSlopeCalculator from '../calculators/RampSlopeCalculator.astro';
+import AdaRampCalculator from '../calculators/AdaRampCalculator.astro';
+import RoadSlopeCalculator from '../calculators/RoadSlopeCalculator.astro';
+import DrainageSlopeCalculator from '../calculators/DrainageSlopeCalculator.astro';
+import PipeSlopeCalculator from '../calculators/PipeSlopeCalculator.astro';
+import LandscapeSlopeCalculator from '../calculators/LandscapeSlopeCalculator.astro';
+import FeetInchesSlopeCalculator from '../calculators/FeetInchesSlopeCalculator.astro';
+import MetricSlopeCalculator from '../calculators/MetricSlopeCalculator.astro';
+import LinearRegressionCalculator from '../calculators/LinearRegressionCalculator.astro';
+import QgisSlopeCalculator from '../calculators/QgisSlopeCalculator.astro';
+import NumpySlopeCalculator from '../calculators/NumpySlopeCalculator.astro';
+import DesmosSlopeCalculator from '../calculators/DesmosSlopeCalculator.astro';
+import GolfSlopeCalculator from '../calculators/GolfSlopeCalculator.astro';
+import RateOfChangeCalculator from '../calculators/RateOfChangeCalculator.astro';
+import Formula from '../content/Formula.astro';
+import Faq from '../content/Faq.astro';
+import RelatedCalculators from '../content/RelatedCalculators.astro';
+import CalculatorSearch from '../content/CalculatorSearch.astro';
+import { SITE } from '../../config/site';
+import { localeInfo, LOCALES } from '../../i18n/locales.ts';
+import { pageHasLocale, localizePath } from '../../i18n/pages.ts';
+import { getErrors } from '../../i18n/errors.ts';
+import type { PageContent, ContentBlock } from '../../i18n/content.ts';
+import type { ChromeContent } from '../../i18n/content.ts';
+import type { AlternateLink } from '../seo/Seo.astro';
+
+export interface Props {
+	content: PageContent;
+	chrome: ChromeContent;
+	locale: string;
+	slug: string;
+}
+
+const { content, chrome, locale, slug } = Astro.props;
+const info = localeInfo(locale);
+const htmlLang = info.htmlLang;
+const isEnglish = locale === 'en';
+
+const basePath = slug === '' ? '/' : `/${slug}/`;
+const canonicalPath = isEnglish ? basePath : `/${locale}${basePath}`;
+const canonicalUrl = new URL(canonicalPath, SITE.origin).toString();
+const englishUrl = new URL(basePath, SITE.origin).toString();
+
+/** hreflang alternates for every locale where this page really exists
+ *  (NO English fallback: a locale with no JSON gets no hreflang),
+ *  plus x-default pointing at the unprefixed EN URL. */
+const alternates: AlternateLink[] = [
+	{ hreflang: 'x-default', href: englishUrl },
+	...LOCALES.filter((l) => pageHasLocale(slug, l.code)).map((l) => ({
+		hreflang: l.code,
+		href: new URL(l.code === 'en' ? basePath : `/${l.code}${basePath}`, SITE.origin).toString(),
+	})),
+];
+const ogLocaleAlternates = LOCALES.filter(
+	(l) => l.code !== locale && pageHasLocale(slug, l.code),
+).map((l) => l.ogLocale);
+
+const breadcrumbs = content.breadcrumbs.map((b) => ({
+	label: b.label,
+	href: b.href ? localizePath(b.href, locale, true) : undefined,
+}));
+
+const stripTags = (s: string) => s.replace(/<[^>]+>/g, '');
+
+const jsonLd: Record<string, unknown>[] = [];
+if (content.includeWebSite) {
+	jsonLd.push({
+		'@context': 'https://schema.org',
+		'@type': 'WebSite',
+		name: SITE.name,
+		url: `${SITE.origin}/`,
+		inLanguage: htmlLang,
+	});
+}
+jsonLd.push({
+	'@context': 'https://schema.org',
+	'@type': 'WebPage',
+	name: content.title,
+	url: canonicalUrl,
+	description: content.description,
+	inLanguage: htmlLang,
+	isPartOf: { '@type': 'WebSite', name: SITE.name, url: `${SITE.origin}/` },
+	author: { '@type': 'Person', name: SITE.author },
+});
+if (content.calculator) {
+	jsonLd.push({
+		'@context': 'https://schema.org',
+		'@type': 'WebApplication',
+		name: content.webAppName ?? content.h1,
+		applicationCategory: 'EducationalApplication',
+		operatingSystem: 'Any',
+		url: canonicalUrl,
+		description: content.description,
+		offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+		author: { '@type': 'Person', name: SITE.author },
+	});
+}
+if (breadcrumbs.length > 0) {
+	jsonLd.push({
+		'@context': 'https://schema.org',
+		'@type': 'BreadcrumbList',
+		itemListElement: breadcrumbs.map((b, i) => ({
+			'@type': 'ListItem',
+			position: i + 1,
+			name: b.label,
+			item: b.href
+				? new URL(b.href, SITE.origin).toString()
+				: canonicalUrl,
+		})),
+	});
+}
+if (content.faqs) {
+	jsonLd.push({
+		'@context': 'https://schema.org',
+		'@type': 'FAQPage',
+		mainEntity: content.faqs.items.map((f) => ({
+			'@type': 'Question',
+			name: f.question,
+			acceptedAnswer: { '@type': 'Answer', text: stripTags(f.answer) },
+		})),
+	});
+}
+if (content.howto) {
+	// NOTE: the hand-written pages emit HowTo with no @context; keep it
+	// that way so the EN render is byte-identical to the original.
+	jsonLd.push({
+		'@type': 'HowTo',
+		name: content.howto.name,
+		step: content.howto.steps.map((s) => ({
+			'@type': 'HowToStep',
+			name: s.name,
+			text: s.text,
+		})),
+	});
+}
+
+/** **bold** markers become <strong>; raw <a href> HTML passes through. */
+const rich = (text: string) =>
+	text.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+
+const isReadingBlock = (b: ContentBlock) =>
+	b.type !== 'example' && b.type !== 'related' && b.type !== 'relatedGroups';
+
+/** Calculator component per slug. Add each calculator here as its
+ *  component gains a `strings` prop; unmapped slugs throw. */
+const CALCULATORS: Record<string, any> = {
+	'': SlopeCalculator,
+	'slope-percentage-calculator': SlopePercentageCalculator,
+	'slope-intercept-form-calculator': InterceptFormCalculator,
+	'point-slope-form-calculator': PointSlopeCalculator,
+	'line-equation-calculator': EquationOfLineCalculator,
+	'slope-to-degrees-calculator': SlopeToDegreesCalculator,
+	'rise-over-run-calculator': RiseOverRunCalculator,
+	'parallel-perpendicular-line-calculator': ParallelPerpendicularCalculator,
+	'table-slope-calculator': TableGraphCalculator,
+	'average-rate-change-calculator': RateOfChangeCalculator,
+	'slope-ratio-calculator': SlopeRatioCalculator,
+	'slope-conversion-calculator': SlopeConversionCalculator,
+	'slope-grade-calculator': SlopeGradeCalculator,
+	'height-distance-slope-calculator': HeightDistanceSlopeCalculator,
+	'roof-pitch-calculator': RoofPitchCalculator,
+	'ramp-slope-calculator': RampSlopeCalculator,
+	'ada-ramp-calculator': AdaRampCalculator,
+	'road-slope-calculator': RoadSlopeCalculator,
+	'drainage-slope-calculator': DrainageSlopeCalculator,
+	'pipe-slope-calculator': PipeSlopeCalculator,
+	'landscape-slope-calculator': LandscapeSlopeCalculator,
+	'feet-inches-slope-calculator': FeetInchesSlopeCalculator,
+	'metric-slope-calculator': MetricSlopeCalculator,
+	'linear-regression-calculator': LinearRegressionCalculator,
+	'qgis-slope-calculator': QgisSlopeCalculator,
+	'numpy-slope-calculator': NumpySlopeCalculator,
+	'desmos-slope-calculator': DesmosSlopeCalculator,
+	'golf-slope-calculator': GolfSlopeCalculator,
+};
+const Calculator = CALCULATORS[slug];
+if (content.calculator && !Calculator) {
+	throw new Error(
+		`PageRenderer: no calculator component mapped for slug "${slug}" — map it in src/components/i18n/PageRenderer.astro`,
+	);
+}
+
+const search = content.search
+	? {
+			targetId: content.search.targetId,
+			label: content.search.label || chrome.search.label,
+			placeholder: content.search.placeholder || chrome.search.placeholder,
+			clearLabel: content.search.clearLabel || chrome.search.clearLabel,
+			countTemplate: content.search.countTemplate || chrome.search.countTemplate,
+			noResultsTemplate:
+				content.search.noResultsTemplate || chrome.search.noResultsTemplate,
+		}
+	: null;
+
+/** True when any section or the intro blocks place the search box (or
+ *  the related groups) in flow; the default after-lead / after-section
+ *  rendering is then suppressed. */
+const allBlocks: ContentBlock[] = [
+	...(content.introBlocks ?? []),
+	...content.sections.flatMap((s) => s.blocks),
+];
+const hasInlineSearch = allBlocks.some((b) => b.type === 'search');
+const hasInlineGroups = allBlocks.some((b) => b.type === 'relatedGroups');
+
+const errors = getErrors(locale);
+
+/** Leading `lead` intro blocks are second lead paragraphs: they render
+ *  as bare <p class="lead"> elements directly after the page lead,
+ *  outside any .reading div, exactly as the hand-written pages had
+ *  them. Any later intro blocks render in the reading div as before. */
+const introBlocks = content.introBlocks ?? [];
+let introLeadEnd = 0;
+while (introLeadEnd < introBlocks.length && introBlocks[introLeadEnd].type === 'lead') {
+	introLeadEnd++;
+}
+const introLeadBlocks = introBlocks.slice(0, introLeadEnd);
+const introRestBlocks = introBlocks.slice(introLeadEnd);
+---
+
+<CalculatorLayout
+	title={content.title}
+	description={content.description}
+	canonicalPath={canonicalPath}
+	ogImage="/og-image.png"
+	ogImageAlt={`${SITE.name} — ${content.h1}`}
+	jsonLd={jsonLd}
+	breadcrumbs={breadcrumbs}
+	locale={htmlLang}
+	dir={info.dir}
+	chrome={chrome}
+	alternates={alternates}
+	ogLocale={info.ogLocale}
+	ogLocaleAlternates={ogLocaleAlternates}
+	isTranslated={true}
+	pageSlug={slug}
+	breadcrumbLabel={chrome.breadcrumbLabel}
+>
+	<div class="container">
+		{
+			content.leadInReading ? (
+				<div class="reading">
+					<h1>{content.h1}</h1>
+					<p class="lead" set:html={rich(content.lead)} />
+					{(content.introBlocks ?? []).map((block) => {
+						if (block.type === 'p') return <p set:html={rich(block.text)} />;
+						if (block.type === 'lead')
+							return <p class="lead" set:html={rich(block.text)} />;
+						if (block.type === 'visual')
+							return (
+								<figure class="page-diagram">
+									<img
+										src={block.src}
+										alt={block.alt}
+										width={block.width}
+										height={block.height}
+										loading="lazy"
+									/>
+									{block.caption && <figcaption>{block.caption}</figcaption>}
+								</figure>
+							);
+						if (block.type === 'search' && search) return <CalculatorSearch {...search} />;
+						if (block.type === 'html') return <Fragment set:html={block.html} />;
+						return null;
+					})}
+				</div>
+			) : (
+				<>
+					<h1>{content.h1}</h1>
+					<p class="lead" set:html={rich(content.lead)} />
+					{introLeadBlocks.map((block) => {
+						if (block.type === 'lead')
+							return <p class="lead" set:html={rich(block.text)} />;
+						return null;
+					})}
+					{introRestBlocks.length > 0 && (
+						<div class="reading">
+							{introRestBlocks.map((block) => {
+								if (block.type === 'p') return <p set:html={rich(block.text)} />;
+								if (block.type === 'lead')
+									return <p class="lead" set:html={rich(block.text)} />;
+								if (block.type === 'visual')
+									return (
+										<figure class="page-diagram">
+											<img
+												src={block.src}
+												alt={block.alt}
+												width={block.width}
+												height={block.height}
+												loading="lazy"
+											/>
+											{block.caption && <figcaption>{block.caption}</figcaption>}
+										</figure>
+									);
+								if (block.type === 'search' && search)
+									return <CalculatorSearch {...search} />;
+								if (block.type === 'html') return <Fragment set:html={block.html} />;
+								return null;
+							})}
+						</div>
+					)}
+				</>
+			)
+		}
+
+		{search && !hasInlineSearch && <CalculatorSearch {...search} />}
+
+		{content.calculator && Calculator && <Calculator strings={content.calculator} errors={errors} />}
+
+		{
+			content.sections.map((section) => {
+				/** Chunk the section's blocks in JSON order (see the
+				 *  header comment): consecutive reading blocks share
+				 *  one .reading div, consecutive examples share one
+				 *  .example-list, related / relatedGroups render in
+				 *  place. */
+				type SectionChunk =
+					| { kind: 'reading'; blocks: ContentBlock[] }
+					| { kind: 'examples'; blocks: ContentBlock[] }
+					| { kind: 'block'; block: ContentBlock };
+				const chunks: SectionChunk[] = [];
+				let reading: ContentBlock[] = [];
+				let examples: ContentBlock[] = [];
+				const flushReading = () => {
+					if (reading.length > 0) {
+						chunks.push({ kind: 'reading', blocks: reading });
+						reading = [];
+					}
+				};
+				const flushExamples = () => {
+					if (examples.length > 0) {
+						chunks.push({ kind: 'examples', blocks: examples });
+						examples = [];
+					}
+				};
+				for (const block of section.blocks) {
+					if (isReadingBlock(block)) {
+						flushExamples();
+						reading.push(block);
+					} else if (block.type === 'example') {
+						flushReading();
+						examples.push(block);
+					} else {
+						flushReading();
+						flushExamples();
+						chunks.push({ kind: 'block', block });
+					}
+				}
+				flushReading();
+				flushExamples();
+				const firstReading = chunks.findIndex((c) => c.kind === 'reading');
+				/** h2 opens the first reading div when the section
+				 *  starts with reading blocks; otherwise it gets its
+				 *  own reading div first, as the old renderer did. */
+				const h2InReading = firstReading === 0;
+				return (
+					<section class="content-section" id={section.id}>
+						{!h2InReading && (
+							<div class="reading">
+								<h2>{section.h2}</h2>
+							</div>
+						)}
+						{chunks.map((chunk, ci) => {
+							if (chunk.kind === 'reading')
+								return (
+									<div class="reading">
+										{h2InReading && ci === 0 && <h2>{section.h2}</h2>}
+										{chunk.blocks.map((block) => {
+											if (block.type === 'p')
+												return <p set:html={rich(block.text)} />;
+											if (block.type === 'lead')
+												return <p class="lead" set:html={rich(block.text)} />;
+											if (block.type === 'h3')
+												return <h3 set:html={rich(block.text)} />;
+											if (block.type === 'list')
+												return (
+													<ul>
+														{block.items.map((item) => (
+															<li set:html={rich(item)} />
+														))}
+													</ul>
+												);
+											if (block.type === 'steps')
+												return (
+													<ol>
+														{block.items.map((item) => (
+															<li set:html={rich(item)} />
+														))}
+													</ol>
+												);
+											if (block.type === 'formula')
+												return (
+													<div class="formula-box">
+														<Formula tex={block.tex} />
+													</div>
+												);
+											if (block.type === 'table')
+												return (
+													<table class="var-table">
+														<thead>
+															<tr>
+																{block.headers.map((h) => (
+																	<th scope="col" set:html={rich(h)} />
+																))}
+															</tr>
+														</thead>
+														<tbody>
+															{block.rows.map((row) => (
+																<tr>
+																	{row.map((cell) => (
+																		<td set:html={rich(cell)} />
+																	))}
+																</tr>
+															))}
+														</tbody>
+													</table>
+												);
+											if (block.type === 'visual')
+												return (
+													<figure class="page-diagram">
+														<img
+															src={block.src}
+															alt={block.alt}
+															width={block.width}
+															height={block.height}
+															loading="lazy"
+														/>
+														{block.caption && <figcaption>{block.caption}</figcaption>}
+													</figure>
+												);
+											if (block.type === 'search' && search)
+												return <CalculatorSearch {...search} />;
+											if (block.type === 'typeGrid')
+												return (
+													<div class="type-grid">
+														{block.cards.map((card) => (
+															<article class="type-card">
+																<figure>
+																	<img
+																		src={card.src}
+																		alt={card.alt}
+																		width={card.width}
+																		height={card.height}
+																		loading="lazy"
+																	/>
+																</figure>
+																<h3>{card.heading}</h3>
+																<p set:html={rich(card.text)} />
+															</article>
+														))}
+													</div>
+												);
+											if (block.type === 'html')
+												return <Fragment set:html={block.html} />;
+											return null;
+										})}
+									</div>
+								);
+							if (chunk.kind === 'examples')
+								return (
+									<div class="example-list">
+										{chunk.blocks.map((block) =>
+											block.type === 'example' ? (
+												<article class="example-card">
+													<h3>{block.title}</h3>
+													<p class="example-given" set:html={rich(block.given)} />
+													<ol>
+														{block.steps.map((step) => (
+															<li set:html={rich(step)} />
+														))}
+													</ol>
+													<p>
+														<span
+															class="example-answer"
+															set:html={rich(block.answer)}
+														/>
+													</p>
+													<button
+														type="button"
+														class="btn btn-secondary"
+														data-try-example
+														data-mode={block.mode}
+														data-rise={block.values.rise}
+														data-run={block.values.run}
+														data-value={block.values.value}
+														data-num={block.values.num}
+														data-den={block.values.den}
+														data-percent={block.values.percent}
+														data-x1={block.values.x1}
+														data-y1={block.values.y1}
+														data-x2={block.values.x2}
+														data-y2={block.values.y2}
+														{...Object.fromEntries(
+															Object.entries(block.attrs ?? {}).map(
+																([k, v]) => [`data-${k}`, v],
+															),
+														)}
+													>
+														{content.tryIt}
+													</button>
+												</article>
+											) : null,
+										)}
+									</div>
+								);
+							const block = chunk.block;
+							if (block.type === 'related')
+								return (
+									<RelatedCalculators
+										entries={block.items.map((item) => ({
+											name: item.name,
+											href: localizePath(item.href, locale, true),
+											description: item.description,
+										}))}
+										heading={false}
+										useButtonTemplate={chrome.useButtonTemplate}
+									/>
+								);
+							if (block.type === 'relatedGroups')
+								return (content.relatedGroups ?? []).map((group) => (
+									<div class="related-group" data-search-group>
+										<h3>{group.heading}</h3>
+										<RelatedCalculators
+											entries={group.entries.map((item) => ({
+												name: item.name,
+												href: localizePath(item.href, locale, true),
+												description: item.description,
+											}))}
+											heading={false}
+											titleTag="h4"
+											useButtonTemplate={chrome.useButtonTemplate}
+										/>
+									</div>
+								));
+							return null;
+						})}
+					</section>
+				);
+			})
+		}
+
+		{
+			content.relatedGroups && !hasInlineGroups && content.relatedGroupsStyle === 'list' && (
+				<div id={search?.targetId ?? 'directory-groups'}>
+					{content.relatedGroups.map((group) => {
+						const groupId = group.heading.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+						return (
+							<section
+								class="content-section"
+								data-search-group
+								aria-labelledby={groupId}
+							>
+								<div class="reading">
+									<h2 id={groupId}>{group.heading}</h2>
+								</div>
+								<ul class="directory-list">
+									{group.entries.map((entry) => (
+										<li
+											data-search-item
+											data-search-text={`${entry.name} ${entry.description}`}
+										>
+											<a href={localizePath(entry.href, locale, true)}>{entry.name}</a>
+											<span> — {entry.description}</span>
+										</li>
+									))}
+								</ul>
+							</section>
+						);
+					})}
+				</div>
+			)
+		}
+
+		{
+			content.relatedGroups && !hasInlineGroups && content.relatedGroupsStyle !== 'list' && (
+				content.relatedGroups.map((group) => (
+					<section class="content-section">
+						<div class="reading">
+							<h2>{group.heading}</h2>
+						</div>
+						<RelatedCalculators
+							entries={group.entries.map((item) => ({
+								name: item.name,
+								href: localizePath(item.href, locale, true),
+								description: item.description,
+							}))}
+							heading={false}
+							titleTag="h4"
+							useButtonTemplate={chrome.useButtonTemplate}
+						/>
+					</section>
+				))
+			)
+		}
+
+		{
+			content.faqs && (
+				<section class="content-section" id="faq">
+					<div class="reading">
+						<h2>{content.faqs.heading}</h2>
+						<Faq items={content.faqs.items} />
+					</div>
+				</section>
+			)
+		}
+
+		<aside class="author-note" aria-label="Author">
+			<span class="author-avatar" aria-hidden="true">JS</span>
+			<p set:html={content.authorNote} />
+		</aside>
+	</div>
+</CalculatorLayout>
+
+<style>
+	.related-group {
+		margin-top: var(--space-6);
+	}
+	.related-group h3 {
+		margin-bottom: var(--space-2);
+	}
+	.directory-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.directory-list li {
+		padding: 10px 0;
+		border-bottom: 1px solid var(--border, #e2e8f0);
+		line-height: 1.6;
+	}
+	/* Guards: make sure the [hidden] attribute the search box sets is
+	 * never overridden by a display rule. */
+	.directory-list li[hidden],
+	section[data-search-group][hidden] {
+		display: none;
+	}
+	.directory-list li:last-child {
+		border-bottom: none;
+	}
+	.directory-list a {
+		font-weight: 600;
+	}
+</style>

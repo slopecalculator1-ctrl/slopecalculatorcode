@@ -1,0 +1,434 @@
+{
+  "slug": "parallel-perpendicular-line-calculator",
+  "title": "Paralel ve Dik Doğru Hesaplayıcı – 2027 Kılavuzu",
+  "description": "2027'de verilen bir noktadan geçen, referans doğruya paralel veya dik doğruyu bulun. Bir eğim, bir denklem veya iki nokta girin — adımlar ve grafikle.",
+  "h1": "Paralel ve Dik Doğru Hesaplayıcı",
+  "lead": "**Paralel ve Dik Doğru Hesaplayıcı**, verilen bir noktadan geçen, referans doğruya paralel veya dik doğruyu bulur. Referans doğruyu bir eğim, bir denklem veya iki nokta olarak girin.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Paralel ve dik doğru hesaplayıcı",
+      "modeLabel": "Hesaplayıcı modu",
+      "modeParallel": "Paralel",
+      "modePerpendicular": "Dik",
+      "refLabel": "Referans doğru girdisi",
+      "refSlopePoint": "Eğim ve Nokta",
+      "refEquationPoint": "Denklem ve Nokta",
+      "refTwoPoints": "İki Nokta",
+      "refSlopeLabel": "Referans eğim",
+      "refVerticalLabel": "Dikey referans doğru",
+      "inputHint": "Bir sayı, ondalık sayı veya kesir girin. Referans doğru dikey olduğunda kutuyu işaretleyin.",
+      "refPointLegend": "Referans doğru üzerindeki nokta",
+      "refEqLabel": "Referans denklem",
+      "equationHint": "y = 2x + 1, 2x + 4y = 12 veya x = 4 gibi bir denklem girin.",
+      "refFirstLegend": "Referans doğru üzerindeki ilk nokta",
+      "refSecondLegend": "Referans doğru üzerindeki ikinci nokta",
+      "twoPointsHint": "Referans doğru üzerinde iki farklı nokta girin.",
+      "throughLegend": "Yeni doğrunun geçtiği nokta",
+      "calculateButton": "Doğruyu Hesapla",
+      "resetButton": "Sıfırla",
+      "tryExampleButton": "Örnek Dene",
+      "resultsHeading": "Sonuç",
+      "resultEmptyInitial": "Yeni doğruyu hesaplamak için referans doğruyu ve bir noktayı girin.",
+      "resultLabel": "Yeni doğru",
+      "copyButton": "Sonucu Kopyala",
+      "graphSummary": "Grafik",
+      "detailsSummary": "Ayrıntılı sonuçlar",
+      "detailRefSlope": "Referans eğim",
+      "detailRefEquation": "Referans denklem",
+      "detailNewSlope": "Yeni eğim",
+      "detailNewEquation": "Yeni denklem",
+      "detailRelationship": "İlişki",
+      "detailIntersection": "Kesişim",
+      "stepsHeading": "Adım adım çözüm",
+      "stepsEmpty": "Hesaplama adımları, doğruyu hesapladıktan sonra burada görünür.",
+      "graphAriaLabel": "Etkileşimli paralel ve dik doğrular grafiği",
+      "graphTitle": "Paralel ve dik doğrular grafiği",
+      "graphDescription": "Referans doğruyu ve hesaplanan paralel veya dik doğruyu gösteren etkileşimli grafik. Yeni doğruyu taşımak için geçiş noktasını sürükleyin.",
+      "graphEmptyText": "Doğruları çizmek için değerler girin."
+    },
+    "templates": {
+      "errorDegenerateAll": "Bu denklem her nokta tarafından sağlanır, bu nedenle tek bir doğru belirlemez.",
+      "errorDegenerateNone": "Bu denklemin çözümü yoktur, bu nedenle bir doğruyu temsil etmez.",
+      "errorNotUniqueLine": "Bu denklem tek bir doğruyu temsil etmez.",
+      "errorDistinctPoints": "Tek bir doğru belirlemek için iki farklı nokta girin.",
+      "errorEmpty": "Yukarıdaki girdileri kontrol edin — yeni doğru henüz hesaplanamıyor.",
+      "graphDescEmpty": "Henüz doğru gösterilmiyor. Referans doğruyu ve yeni doğruyu çizmek için geçerli değerler girin.",
+      "graphDescCoincident": "Referans doğrunun {ref} ve {point} noktasından geçen {mode} doğrunun {new} grafiği. Doğrular çakışır.",
+      "graphDescIntersection": "Referans doğrunun {ref} ve {point} noktasından geçen {mode} doğrunun {new} grafiği. {intersection} noktasında kesişirler.",
+      "graphDescParallel": "Referans doğrunun {ref} ve {point} noktasından geçen {mode} doğrunun {new} grafiği. Doğrular paraleldir ve hiç kesişmez.",
+      "graphModeParallel": "paralel",
+      "graphModePerpendicular": "dik",
+      "primarySubVertical": "Yeni eğim: tanımsız (dikey doğru)",
+      "primarySub": "Yeni eğim: {slope} (ondalık {decimal})",
+      "primaryNoteCoincident": "Çakışık — yeni doğru, referans doğruyla aynı doğrudur.",
+      "primaryNoteParallel": "Paralel doğrular — aynı eğim ve doğrular hiç kesişmez.",
+      "primaryNotePerp": "Dik doğrular — {point} noktasında dik açıyla kesişirler.",
+      "detailSlopeUndefined": "Tanımsız",
+      "relationshipCoincident": "Çakışık",
+      "relationshipParallel": "Paralel",
+      "relationshipPerp": "Dik",
+      "intersectionCoincident": "Sonsuz sayıda (aynı doğru)",
+      "intersectionNone": "Yok (paralel doğrular hiç kesişmez)",
+      "statusResult": "Yeni doğru: {equation}.",
+      "statusReset": "Hesaplayıcı sıfırlandı. Paralel veya dik doğruyu hesaplamak için değerler girin.",
+      "copyTitle": "Paralel ve Dik Doğru Hesaplayıcı — CalculatorSlope",
+      "copyRef": "Referans doğru: {equation}",
+      "copyNewSlopeVertical": "Yeni eğim: Tanımsız (dikey doğru)",
+      "copyNewSlope": "Yeni eğim: {slope}",
+      "copyNewLine": "Yeni doğru: {equation}",
+      "copyThrough": "Geçiş noktası: {point}",
+      "copyRelationshipCoincident": "İlişki: Çakışık",
+      "copyIntersection": "Kesişim: {point}",
+      "copyRelationshipParallel": "İlişki: Paralel (kesişim yok)",
+      "copySuccess": "Panoya kopyalandı.",
+      "copyFailed": "Kopyalama başarısız — sonuçları el ile seçin.",
+      "graphRefLabel": "Referans: {equation}",
+      "graphNewLabel": "Yeni: {equation}",
+      "graphIntersectionLabel": "Kesişim {point}",
+      "graphThroughAriaDraggable": "{point} noktasındaki geçiş noktası. Taşımak için ok tuşlarını kullanın.",
+      "graphThroughAriaStatic": "{point} noktasındaki geçiş noktası",
+      "graphPointLabel": "P {point}",
+      "slopeTextUndefined": "tanımsız (dikey)",
+      "stepTitleIdentifyRef": "Adım 1: Referans doğruyu belirleyin",
+      "stepIdentifyRefDetail": "Referans doğru {equation}'dir, eğimi {slope}'dir.",
+      "stepIdentifyRefResult": "Referans: {equation}",
+      "stepTitleParallelSlope": "Adım 2: Paralel eğimi bulun",
+      "stepTitlePerpendicularSlope": "Adım 2: Dik eğimi bulun",
+      "formulaParallel": "m₂ = m₁",
+      "formulaPerpendicular": "m₂ = −1 / m₁",
+      "stepParallelDetail": "Paralel doğrular aynı eğime sahiptir; bu nedenle yeni eğim referans eğime eşittir.",
+      "stepPerpVerticalDetail": "Referans doğru dikeydir; bu nedenle dik doğru eğimi 0 olan yatay bir doğrudur. Negatif tersi, tanımsız bir eğime uygulanmaz.",
+      "stepPerpZeroDetail": "Referans doğru yataydır (eğim 0); bu nedenle dik doğru tanımsız eğimli dikey bir doğrudur. Negatif tersi, sıfır eğime uygulanmaz.",
+      "stepPerpDetail": "Dik eğimler negatif terslerdir: m₂ = −1 / {slope} = {newSlope} ve m₁ × m₂ = −1.",
+      "stepSlopeResult": "Yeni eğim = {slope}",
+      "stepTitlePointSlope": "Adım 3: Verilen noktadan geçen nokta-eğim biçimini kullanın",
+      "formulaPointSlope": "y − y₁ = m₂(x − x₁)",
+      "stepPointSlopeVerticalSub": "Yeni doğru {point} noktasından geçen dikey bir doğrudur.",
+      "stepPointSlopeSub": "y − {y} = {slope}(x − {x})",
+      "stepPointSlopeDetail": "Yeni doğru {point} noktasından geçer.",
+      "stepPointSlopeResult": "Yeni doğru: {equation}",
+      "stepTitleRelationship": "Adım 4: İlişkiyi belirtin",
+      "stepRelationshipCoincidentDetail": "Geçiş noktası referans doğru üzerinde yer alır ve eğimler eşittir; bu nedenle yeni doğru referans doğruyla çakışır — aynı doğrudur, ayrı bir paralel değildir.",
+      "stepRelationshipParallelDetail": "İki doğrunun eğimi aynıdır ama farklıdırlar; bu nedenle paraleldirler ve hiç kesişmezler.",
+      "stepRelationshipPerpDetail": "İki doğru {point} noktasında dik açıyla kesişir.",
+      "stepRelationshipCoincidentResult": "Çakışık doğrular",
+      "stepRelationshipParallelResult": "Paralel doğrular — kesişim yok",
+      "stepRelationshipPerpResult": "Kesişim: {point}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Paralel ve Dik Doğru Hesaplayıcı şeması: paralel doğru y = 2x − 2, dik eğim −1/2",
+          "caption": "Paralel ve Dik Doğru Hesaplayıcı — paralel doğru y = 2x − 2, dik eğim −1/2",
+          "height": 300,
+          "src": "/images/parallel-perpendicular-line-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "**Paralel doğrular** aynı yönde ilerler ve hiç kesişmez. Aynı eğime sahiptirler: bir doğrunun eğimi m ise, ona paralel her doğrunun eğimi de m'dir. Ayrı paralel doğruların kesim noktaları farklıdır; kesim noktaları da aynıysa doğrular çakışır — aynı doğrudur, iki paralel doğru değildir.",
+          "type": "p"
+        },
+        {
+          "text": "**Dik doğrular** dik açıyla (90°) kesişir. Sonlu sıfır olmayan eğimli doğrular için eğimleri negatif terslerdir: bir doğrunun eğimi m ise, ona dik doğrunun eğimi −1/m'dir ve iki eğim çarpıldığında −1 olur. Yatay ve dikey doğrular özel durumlardır: yatay doğruya dik olan dikeydir ve dikey doğruya dik olan yataydır.",
+          "type": "p"
+        }
+      ],
+      "h2": "Paralel ve Dik Doğrular Nedir?",
+      "id": "what-is-parallel-perpendicular"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Paralel bir doğru için eğim değişmez:",
+          "type": "p"
+        },
+        {
+          "tex": "m_2 = m_1",
+          "type": "formula"
+        },
+        {
+          "text": "Dik bir doğru için, sonlu sıfır olmayan bir referans eğimle:",
+          "type": "p"
+        },
+        {
+          "tex": "m_2 = -\\frac{1}{m_1} \\qquad m_1 m_2 = -1",
+          "type": "formula"
+        },
+        {
+          "text": "Yeni eğim m₂ bilindiğinde, (x₁, y₁) noktasından geçen yeni doğru nokta-eğim biçiminden gelir:",
+          "type": "p"
+        },
+        {
+          "tex": "y - y_1 = m_2(x - x_1)",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Sembol",
+            "Anlamı"
+          ],
+          "rows": [
+            [
+              "<em>m₁</em>",
+              "Referans doğrunun eğimi"
+            ],
+            [
+              "<em>m₂</em>",
+              "Yeni doğrunun eğimi"
+            ],
+            [
+              "<em>x₁, y₁</em>",
+              "Yeni doğrunun geçtiği nokta"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "Negatif tersi yalnızca sonlu sıfır olmayan eğimlere uygulanır. Sıfır eğime veya tanımsız eğime hiçbir zaman uygulanmaz: yataya dik olan dikeydir ve dikeye dik olan yataydır.",
+          "type": "p"
+        }
+      ],
+      "h2": "Paralel ve Dik Doğru Formülleri",
+      "id": "parallel-perpendicular-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Paralel veya Dik Seçin",
+          "type": "h3"
+        },
+        {
+          "text": "Aynı eğime sahip bir doğru için Paralel sekmesini veya referans doğruya dik açıyla bir doğru için Dik sekmesini kullanın.",
+          "type": "p"
+        },
+        {
+          "text": "Referans Doğruyu Tanımlayın",
+          "type": "h3"
+        },
+        {
+          "text": "Referans eğimi ve doğru üzerindeki bir noktayı biliyorsanız Eğim ve Nokta'yı kullanın; referans doğru dikey olduğunda dikey kutuyu işaretleyin. y = 2x + 1 gibi bir denkleminiz olduğunda Denklem ve Nokta'yı kullanın. Referans doğru üzerinde iki noktanız olduğunda İki Nokta'yı kullanın.",
+          "type": "p"
+        },
+        {
+          "text": "Noktayı Girin ve Hesaplayın",
+          "type": "h3"
+        },
+        {
+          "text": "Yeni doğrunun geçtiği noktayı girin, ardından Doğruyu Hesapla'ya basın. Hesaplayıcı yeni eğimi, yeni doğru denklemini, ilişkiyi ve doğrular kesiştiğinde kesişim noktasını gösterir. Yeni doğruyu taşımak için grafikteki noktayı sürükleyin.",
+          "type": "p"
+        }
+      ],
+      "h2": "Paralel ve Dik Doğru Hesaplayıcı Nasıl Kullanılır",
+      "id": "how-to-calculate"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Aşağıdaki her örnek tam hesaplamayı gösterir. Yukarıdaki hesaplayıcıya yüklemek için “Örnek Dene”yi seçin.",
+          "type": "p"
+        },
+        {
+          "type": "example",
+          "title": "Örnek 1 — Paralel doğru",
+          "given": "Verilen: referans doğru y = 2x + 1 ve nokta (3, 4).",
+          "answer": "Cevap: y = 2x − 2. Doğrular paraleldir ve hiç kesişmez.",
+          "steps": [
+            "Referans eğim 2'dir; bu nedenle paralel eğim de 2'dir.",
+            "Nokta-eğim biçiminde yerine koyun: y − 4 = 2(x − 3).",
+            "Sadeleştirin: y = 2x − 2."
+          ],
+          "mode": "parallel",
+          "values": {},
+          "attrs": {
+            "ref": "slope-point",
+            "slope": "2",
+            "refx": "0",
+            "refy": "1",
+            "px": "3",
+            "py": "4"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Örnek 2 — Dik doğru",
+          "given": "Verilen: referans doğru y = 2x + 1 ve nokta (3, 4).",
+          "answer": "Cevap: y = −1/2x + 11/2 (hesaplayıcıda y = −0.5x + 5.5 olarak gösterilir). Doğrular (9/5, 23/5) noktasında kesişir.",
+          "steps": [
+            "Referans eğim 2'dir; bu nedenle dik eğim −1/2'dir.",
+            "Nokta-eğim biçiminde yerine koyun: y − 4 = −1/2(x − 3).",
+            "Sadeleştirin: y = −1/2x + 11/2."
+          ],
+          "mode": "perpendicular",
+          "values": {},
+          "attrs": {
+            "ref": "slope-point",
+            "slope": "2",
+            "refx": "0",
+            "refy": "1",
+            "px": "3",
+            "py": "4"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Örnek 3 — Yatay doğruya dik",
+          "given": "Verilen: referans doğru y = 3 ve nokta (2, 5).",
+          "answer": "Cevap: x = 2. Doğrular (2, 3) noktasında dik açıyla kesişir.",
+          "steps": [
+            "Referans eğim 0'dır; bu nedenle doğru yataydır.",
+            "Dik doğru, x = 2'den geçen dikey bir doğrudur."
+          ],
+          "mode": "perpendicular",
+          "values": {},
+          "attrs": {
+            "ref": "slope-point",
+            "slope": "0",
+            "refx": "0",
+            "refy": "3",
+            "px": "2",
+            "py": "5"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Örnek 4 — Dikey doğruya paralel",
+          "given": "Verilen: referans doğru x = 4 ve nokta (1, 2).",
+          "answer": "Cevap: x = 1. Doğrular paraleldir ve hiç kesişmez.",
+          "steps": [
+            "Referans doğru dikeydir; bu nedenle eğimi tanımsızdır.",
+            "Paralel doğru da x = 1'den geçen dikey bir doğrudur."
+          ],
+          "mode": "parallel",
+          "values": {},
+          "attrs": {
+            "ref": "slope-point",
+            "vertical": "true",
+            "refx": "4",
+            "refy": "0",
+            "px": "1",
+            "py": "2"
+          }
+        }
+      ],
+      "h2": "Paralel ve Dik Doğru Hesaplayıcı Örnekleri",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Ayrı paraleller hiç kesişmez.** Farklı kesim noktalarına sahip paralel doğrular sonsuza dek ayrı kalır. Hesaplayıcı onlar için kesişim olmadığını bildirir.",
+          "type": "p"
+        },
+        {
+          "text": "**Çakışık doğrular.** Geçiş noktası referans doğru üzerinde yer aldığında ve mod Paralel olduğunda, yeni doğru referansla aynı doğrudur — hesaplayıcı bunu ayrı bir paralel olarak adlandırmak yerine açıkça söyler.",
+          "type": "p"
+        },
+        {
+          "text": "**Yatay ve dikey doğrular.** Yataya dik olan dikeydir ve dikeye dik olan yataydır. Negatif tersi sıfır veya tanımsız bir eğime hiçbir zaman uygulanmaz.",
+          "type": "p"
+        },
+        {
+          "text": "**Dik açılar eşit ölçek gerektirir.** Grafik her iki eksende de eşit ölçek kullanır; bu nedenle dik doğrular için dik açı işareti gerçek bir dik açıdır — gerilmiş bir grafik onu yanlış gösterir.",
+          "type": "p"
+        }
+      ],
+      "h2": "Özel Durumlar ve Sınırlamalar",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "iki noktadan, bir denklemden veya yükselme ve mesafeden, tam kesirler ve bir grafikle bir doğrunun eğimini bulun.",
+              "href": "/",
+              "name": "Eğim Hesaplayıcı"
+            },
+            {
+              "description": "iki noktadan bir doğrunun her biçimini bulun.",
+              "href": "/line-equation-calculator/",
+              "name": "Doğru Denklemi Hesaplayıcı"
+            },
+            {
+              "description": "bilinen eğimli, bilinen bir noktadan geçen bir doğru yazın.",
+              "href": "/point-slope-form-calculator/",
+              "name": "Nokta-Eğim Formu Hesaplayıcı"
+            },
+            {
+              "description": "bir doğruyu y = mx + b olarak yazın.",
+              "href": "/slope-intercept-form-calculator/",
+              "name": "Eğim-Kesim Formu Hesaplayıcı"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "İlgili Hesaplayıcılar",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Sıkça Sorulan Sorular",
+    "items": [
+      {
+        "answer": "Aynı eğimi kullanın. Paralel doğrular eşit eğime sahiptir; bu nedenle referans doğrunun eğimi m ise, (x₁, y₁) noktasından geçen paralel doğru y − y₁ = m(x − x₁)'dir. Örneğin, (3, 4) noktasından geçen, y = 2x + 1'e paralel doğru y = 2x − 2'dir.",
+        "question": "Verilen bir doğruya paralel bir doğru nasıl bulunur?"
+      },
+      {
+        "answer": "Eğimin negatif tersini kullanın. Referans doğrunun sonlu sıfır olmayan bir m eğimi varsa, dik eğim −1/m'dir. (3, 4) noktasından geçen, y = 2x + 1'e dik doğrunun eğimi −1/2 ve denklemi y = −0.5x + 5.5'tir.",
+        "question": "Verilen bir doğruya dik bir doğru nasıl bulunur?"
+      },
+      {
+        "answer": "Dikey bir doğru. Yatay bir doğrunun eğimi 0'dır ve negatif tersi sıfır eğime uygulanmaz — dik doğru tanımsız eğimli dikey bir doğrudur. Örneğin, (2, 5) noktasından geçen, y = 3'e dik doğru x = 2'dir.",
+        "question": "Yatay bir doğruya dik olan nedir?"
+      },
+      {
+        "answer": "Yatay bir doğru. Dikey bir doğrunun eğimi tanımsızdır; bu nedenle negatif tersi ona uygulanmaz — dik doğru eğimi 0 olan yatay bir doğrudur. Örneğin, (1, 2) noktasından geçen, x = 4'e dik doğru y = 2'dir.",
+        "question": "Dikey bir doğruya dik olan nedir?"
+      },
+      {
+        "answer": "Başka bir dikey doğru. (1, 2) noktasından geçen, x = 4'e paralel doğru x = 1'dir: x koordinatı sabit kalır ve eğim tanımsız kalır.",
+        "question": "Dikey bir doğruya paralel olan nedir?"
+      },
+      {
+        "answer": "Ayrı paralel doğrular hiç kesişmez — aynı eğime ama farklı kesim noktalarına sahiptirler; bu nedenle aynı mesafede kalırlar. Tek istisna çakışık doğrulardır: yeni doğru aynı eğimle referans doğru üzerindeki bir noktadan geçtiğinde aynı doğrudur, ayrı bir paralel değildir.",
+        "question": "Paralel doğrular hiç kesişir mi?"
+      },
+      {
+        "answer": "Dik doğrular her zaman tam olarak bir noktada kesişir ve dik açıyla (90°) buluşur. Hesaplayıcı kesişim noktasını gösterir ve grafikte dik açıyı işaretler.",
+        "question": "Dik doğrular nerede kesişir?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Paralel ve Dik Doğru Hesaplayıcı Nasıl Kullanılır",
+    "steps": [
+      {
+        "name": "Paralel veya Dik Seçin",
+        "text": "Aynı eğime sahip bir doğru için Paralel sekmesini veya referans doğruya dik açıyla bir doğru için Dik sekmesini kullanın."
+      },
+      {
+        "name": "Referans Doğruyu Tanımlayın",
+        "text": "Referans eğimi ve doğru üzerindeki bir noktayı biliyorsanız Eğim ve Nokta'yı kullanın; referans doğru dikey olduğunda dikey kutuyu işaretleyin. y = 2x + 1 gibi bir denkleminiz olduğunda Denklem ve Nokta'yı kullanın. Referans doğru üzerinde iki noktanız olduğunda İki Nokta'yı kullanın."
+      },
+      {
+        "name": "Noktayı Girin ve Hesaplayın",
+        "text": "Yeni doğrunun geçtiği noktayı girin, ardından Doğruyu Hesapla'ya basın. Hesaplayıcı yeni eğimi, yeni doğru denklemini, ilişkiyi ve doğrular kesiştiğinde kesişim noktasını gösterir. Yeni doğruyu taşımak için grafikteki noktayı sürükleyin."
+      }
+    ]
+  },
+  "tryIt": "Örnek Dene",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Ana Sayfa"
+    },
+    {
+      "label": "Paralel ve Dik Doğru Hesaplayıcı"
+    }
+  ],
+  "authorNote": "<strong>Yazar: James Smith</strong><br />\nBu sayfadaki matematiksel içerik CalculatorSlope\n<a href=\"/editorial-policy/\">yayın standartlarına</a> uyar: formüller\ndoğrulanmıştır, örnekler hesaplayıcının kendisinden çalışılmıştır ve\nözel durumlar açıkça belirtilmiştir."
+}

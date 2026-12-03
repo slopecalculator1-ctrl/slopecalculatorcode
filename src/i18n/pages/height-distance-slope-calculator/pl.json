@@ -1,0 +1,627 @@
+{
+  "slug": "height-distance-slope-calculator",
+  "title": "Kalkulator nachylenia wysokości i odległości – spadek procentowy 2027",
+  "description": "Znajdź nachylenie na podstawie zmiany wysokości i odległości poziomej w 2027 roku. Uzyskaj spadek procentowy, kąt, stosunek i prawdziwą długość nachylenia na podstawie zmiany wysokości.",
+  "h1": "Kalkulator nachylenia wysokości i odległości",
+  "lead": "**Kalkulator nachylenia wysokości i odległości** znajduje nachylenie na podstawie zmiany wysokości i odległości poziomej. Wpisz, o ile teren wznosi się lub opada oraz jak daleko od siebie znajdują się dwa punkty, a kalkulator poda spadek, kąt i prawdziwą długość nachylenia.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Kalkulator nachylenia wysokości i odległości",
+      "modeHeightDistance": "Wysokość i odległość",
+      "modeGradeDistance": "Spadek procentowy i odległość",
+      "heightLabel": "Zmiana wysokości",
+      "inputHint": "Wpisz liczbę, ułamek dziesiętny lub zwykły.",
+      "distanceLabel": "Odległość pozioma",
+      "percentLabel": "Spadek procentowy (%)",
+      "percentHint": "Wpisz spadek procentowy.",
+      "calculateButton": "Oblicz nachylenie",
+      "modeLabel": "Tryb kalkulatora",
+      "resetButton": "Resetuj",
+      "tryExampleButton": "Wypróbuj przykład",
+      "resultsHeading": "Wynik",
+      "copyButton": "Kopiuj wynik",
+      "graphSummary": "Wykres",
+      "zoomInButton": "Przybliż",
+      "zoomOutButton": "Oddal",
+      "graphResetButton": "Resetuj wykres",
+      "detailsSummary": "Szczegółowe wyniki",
+      "stepsHeading": "Rozwiązanie krok po kroku",
+      "copyTitle": "Kalkulator nachylenia wysokości i odległości — CalculatorSlope",
+      "resultEmptyInitial": "Wpisz zmianę wysokości i odległość poziomą, aby obliczyć nachylenie.",
+      "stepsEmpty": "Kroki obliczeń pojawią się tutaj po obliczeniu wyniku.",
+      "graphTitle": "Wykres nachylenia",
+      "graphDescription": "Interaktywny wykres przedstawiający prostą przechodzącą przez dwa punkty. Przeciągnij punkt, aby go zmienić, lub użyj klawiszy strzałek, gdy punkt jest zaznaczony.",
+      "graphAriaLabel": "Interaktywny wykres współrzędnych",
+      "graphUndefinedSlopeLabel": "Nachylenie nieokreślone",
+      "graphEmptyText": "Wpisz dwa punkty, aby narysować prostą."
+    },
+    "templates": {
+      "inFt": "{p0} in/ft",
+      "uphill": "pod górę",
+      "downhill": "w dół",
+      "level": "poziomo",
+      "noLine": "brak prostej",
+      "identifyTheRiseAndThe": "Określ wzrost i długość biegu",
+      "riseRun": "Wzrost = {p0}, bieg = {p1} ({p2}).",
+      "noUniqueLine": "Brak jednoznacznej prostej",
+      "riseAndRunAreBoth": "Wzrost i bieg są równe zero, więc oba punkty są takie same i nie istnieje jedno nachylenie.",
+      "divideRiseByRun": "Podziel wzrost przez bieg",
+      "mRiseRun": "m = wzrost / bieg",
+      "m0": "m = {p0} / 0",
+      "divisionByZeroIsNot": "Dzielenie przez zero jest nieokreślone, więc nachylenie jest nieokreślone. Prosta jest pionowa.",
+      "slopeUndefined": "Nachylenie: nieokreślone",
+      "divideRiseByRunTo": "Podziel wzrost przez bieg, aby otrzymać nachylenie",
+      "m": "m = {p0} / {p1} = {p2}",
+      "asADecimalM": "W postaci dziesiętnej m ≈ {p0}.",
+      "asADecimalM2": "W postaci dziesiętnej m = {p0}.",
+      "slopeM": "Nachylenie m = {p0}",
+      "convertTheSlopeToA": "Przelicz nachylenie na spadek procentowy",
+      "gradeM100": "spadek % = m × 100",
+      "grade100": "spadek % = {p0} × 100 = {p1}",
+      "grade": "Spadek: {p0}",
+      "convertTheSlopeToAn": "Przelicz nachylenie na kąt",
+      "θArctanM": "θ = arctan(m)",
+      "θArctan": "θ = arctan({p0}) = {p1}",
+      "theSignedAngleIsThe": "Kąt ze znakiem wynosi {p0}; nachylenie prostej wynosi {p1}.",
+      "angleSigned": "Kąt: {p0} (ze znakiem)",
+      "slopeM2": "Nachylenie (m)",
+      "decimalSlope": "Nachylenie dziesiętne",
+      "percentGrade": "Spadek procentowy",
+      "signedAngle": "Kąt ze znakiem",
+      "lineInclination": "Nachylenie prostej",
+      "ratio1N": "Stosunek (1:N)",
+      "ratioHV": "Stosunek (poz.:pion.)",
+      "inchesPerFoot": "Cale na stopę",
+      "millimetresPerMetre": "Milimetry na metr",
+      "mmM": "{p0} mm/m",
+      "undefined": "Nieokreślone",
+      "noLineIsDrawnRise": "Nie narysowano prostej: wzrost i bieg są równe zero, więc nie istnieje jednoznaczna prosta.",
+      "graphOfTheVerticalRise": "Wykres pionowego {p0}: wzrost {p1} przy zerowym biegu. Nachylenie jest nieokreślone.",
+      "graphOfTheAsA": "Wykres {p0} jako trójkąta prostokątnego o wzroście {p1} ",
+      "andRunTheSlopeIs": "i biegu {p0}. Nachylenie wynosi {p1} ",
+      "gradeSignedAngle": "({p0} spadek, {p1} kąt ze znakiem).",
+      "riseAndRunAreBoth2": "Wzrost i bieg są równe zero, więc nie ma nachylenia do obliczenia.",
+      "undefinedSlopeTheLineIs": "Nachylenie nieokreślone — prosta jest pionowa. Nachylenie jest nieokreślone, ponieważ zmiana pozioma wynosi zero.",
+      "zeroSlopeTheSurfaceIs": "Nachylenie zerowe — powierzchnia jest pozioma.",
+      "gradeSignedAngleInclination": "{p0} spadek, {p1} ({p2} kąt ze znakiem, {p3} nachylenie).",
+      "calculatorslope": "{p0} — CalculatorSlope",
+      "riseRun2": "Wzrost: {p0}, bieg: {p1}",
+      "slope": "Nachylenie: {p0} ({p1})",
+      "slope2": "Nachylenie: {p0}",
+      "signedAngle2": "Kąt ze znakiem: {p0}",
+      "ratio": "Stosunek: {p0}",
+      "slopeRatio": "Stosunek nachylenia",
+      "slopeLength": "Długość nachylenia",
+      "riseOverRun": "wzrost na bieg",
+      "1Level": "1:∞ (poziomo)",
+      "theSurfaceIsLevelThere": "Powierzchnia jest pozioma: nie ma wzrostu przy żadnym biegu, więc stosunek nie ma skończonego N.",
+      "1UnitOfRiseFor": "1 jednostka wzrostu na każde {p0} jednostek biegu ({p1} spadek, {p2}).",
+      "percentGradeConvertedToA": "spadek procentowy przeliczony na nachylenie",
+      "convertThePercentGradeTo": "Przelicz spadek procentowy na nachylenie dziesiętne",
+      "mPercent100": "m = procent / 100",
+      "m100": "m = {p0} / 100 = {p1}",
+      "decimalSlopeM": "Nachylenie dziesiętne m = {p0}",
+      "expressTheSlopeAsA": "Wyraź nachylenie jako stosunek",
+      "a0GradeIsLevel": "Spadek 0% oznacza poziom: nie ma wzrostu przy żadnym biegu, więc stosunek nie ma skończonego N.",
+      "ratio1Level": "Stosunek: 1:∞ (poziomo)",
+      "1NWhereN1": "1:N, gdzie N = 1 / m",
+      "n1": "N = 1 / {p0} = {p1}",
+      "ratioLevelNoRise": "Stosunek: poziomy (brak wzrostu)",
+      "gradeRatio": "Spadek {p0} = stosunek {p1} ({p2}).",
+      "a0GradeIsLevel2": "Spadek 0% oznacza poziom, więc nie ma wzrostu przy żadnym biegu.",
+      "a90AngleIsA": "Kąt 90° oznacza prostą pionową, więc nie ma skończonego stosunku. Wpisz kąt poniżej 90°.",
+      "thatAngleHasNoDefined": "Ten kąt nie ma określonego nachylenia. Wpisz kąt od −90° do 90°.",
+      "angleConvertedToASlope": "kąt przeliczony na nachylenie",
+      "convertTheAngleToA": "Przelicz kąt na nachylenie dziesiętne",
+      "mTanΘ": "m = tan(θ)",
+      "mTan": "m = tan({p0}°) = {p1}",
+      "a0AngleIsLevel": "Kąt 0° oznacza poziom: nie ma wzrostu przy żadnym biegu, więc stosunek nie ma skończonego N.",
+      "ratioGrade": "{p0} = stosunek {p1} (spadek {p2}).",
+      "a0AngleIsLevel2": "Kąt 0° oznacza poziom, więc nie ma wzrostu przy żadnym biegu.",
+      "degrees": "Stopnie",
+      "decimalSlopeM2": "Nachylenie dziesiętne (m)",
+      "risePer100Ft": "Wzrost na 100 stóp",
+      "ft": "{p0} ft",
+      "signedAngleInclinationDecimalSlope": "Kąt ze znakiem {p0} (nachylenie {p1}), nachylenie dziesiętne {p2}{p3}.",
+      "ratio2": ", stosunek {p0}",
+      "graphOfTheConvertedSlope": "Wykres przeliczonego nachylenia jako trójkąta prostokątnego o wzroście {p0} ",
+      "overARunOf1": "przy biegu 1. Nachylenie wynosi {p0} ",
+      "grade2": "({p0} spadek, {p1}).",
+      "slopeConversionCalculatorSlope": "Przeliczanie nachylenia — CalculatorSlope",
+      "source": "Źródło: {p0}",
+      "degrees2": "Stopnie: {p0}",
+      "percentGrade2": "Spadek procentowy: {p0}",
+      "decimalSlope2": "Nachylenie dziesiętne: {p0}",
+      "inchesPerFoot2": "Cale na stopę: {p0}",
+      "aZeroSlopeIsLevel": "Nachylenie zerowe oznacza poziom: nie ma wzrostu przy żadnym biegu, więc stosunek nie ma skończonego N.",
+      "levelNoRise": "poziomo (brak wzrostu)",
+      "a90AngleIsA2": "Kąt 90° oznacza prostą pionową, więc nie ma skończonego nachylenia do przeliczenia. Wpisz kąt poniżej 90°.",
+      "convertDegreesToADecimal": "Przelicz stopnie na nachylenie dziesiętne",
+      "convertTheDecimalSlopeTo": "Przelicz nachylenie dziesiętne na spadek procentowy",
+      "convertTheDecimalSlopeTo2": "Przelicz nachylenie dziesiętne na kąt",
+      "angle": "Kąt: {p0}",
+      "aRatioOf10": "Stosunek 1:0 oznaczałby pionowy wzrost bez biegu. Wpisz niezerowy bieg.",
+      "convertTheRatioToA": "Przelicz stosunek na nachylenie dziesiętne",
+      "m1N": "m = 1 / N",
+      "m1": "m = 1 / {p0} = {p1}",
+      "m2": "m = {p0}",
+      "convertInchesPerFootTo": "Przelicz cale na stopę na nachylenie dziesiętne",
+      "mInFt12": "m = (cale/stopa) / 12",
+      "m12": "m = {p0} / 12 = {p1}",
+      "grade3": "Spadek",
+      "slopeGrade": "Spadek nachylenia",
+      "elevationChangeOverHorizontalDistance": "zmiana wysokości na odległość poziomą",
+      "gradeSignedAngleInclinationFt": "Spadek {p0} = kąt ze znakiem {p1} (nachylenie {p2}){p3}, {p4} stopy wzrostu na 100 stóp biegu.",
+      "readTheRisePer100": "Odczytaj wzrost na 100 jednostek biegu",
+      "risePer100Percent": "wzrost na 100 = procent",
+      "meansUnitsOfRisePer": "{p0} oznacza {p1} jednostek wzrostu na 100 jednostek biegu.",
+      "risePer100FtFt": "Wzrost na 100 stóp: {p0} stopy",
+      "heightAndDistanceSlope": "Nachylenie wysokości i odległości",
+      "heightChangeOverHorizontalDistance": "zmiana wysokości na odległość poziomą",
+      "findTheTrueSlopeLength": "Znajdź prawdziwą długość nachylenia (przeciwprostokątną)",
+      "lRise²Run²": "L = √(wzrost² + bieg²)",
+      "l²²": "L = √({p0}² + {p1}²) = √{p2} = {p3}",
+      "slopeLength2": "Długość nachylenia: {p0}",
+      "theHorizontalDistanceCannotBe": "Odległość pozioma nie może wynosić zero. Wpisz niezerową odległość.",
+      "multiplyTheSlopeByThe": "Pomnóż nachylenie przez odległość poziomą",
+      "heightMDistance": "wysokość = m × odległość",
+      "height": "wysokość = {p0} × {p1} = {p2}",
+      "heightChange": "Zmiana wysokości: {p0}",
+      "roofPitch": "Nachylenie dachu",
+      "angle2": "Kąt",
+      "rafterFactor": "Współczynnik krokwi",
+      "pitchGradeDecimalSlopeRafter": "Nachylenie {p0} = spadek {p1}, nachylenie dziesiętne {p2}, współczynnik krokwi {p3}.",
+      "convertThePitchToA": "Przelicz nachylenie na nachylenie dziesiętne",
+      "mX12": "m = X / 12",
+      "findTheRafterFactor": "Znajdź współczynnik krokwi",
+      "rafterFactor1M²": "współczynnik krokwi = √(1 + m²)",
+      "rafterFactor1²": "współczynnik krokwi = √(1 + {p0}²) = {p1}",
+      "multiplyTheHorizontalRunBy": "Pomnóż poziomy bieg przez współczynnik krokwi, aby otrzymać długość krokwi wzdłuż nachylenia.",
+      "rafterFactor2": "Współczynnik krokwi: {p0}",
+      "graphOfTheRoofSlope": "Wykres nachylenia dachu jako trójkąta prostokątnego o wzroście {p0} ",
+      "overA12InchRun": "przy biegu 12 cali (nachylenie {p0}, {p1}).",
+      "roofPitchCalculatorSlope": "Nachylenie dachu — CalculatorSlope",
+      "pitch": "Nachylenie: {p0}",
+      "theHorizontalRunCannotBe": "Poziomy bieg nie może wynosić zero. Wpisz niezerowy bieg w stopach.",
+      "rafterLength": "Długość krokwi",
+      "forAPitchOverA": "Dla nachylenia {p0} przy poziomym biegu {p1} stóp: całkowity wzrost {p2} stopy, kąt {p3}.",
+      "horizontalRun": "Bieg poziomy",
+      "totalRise": "Całkowity wzrost",
+      "multiplyTheRunByThe": "Pomnóż bieg przez współczynnik krokwi",
+      "rafterLengthRunRafterFactor": "długość krokwi = bieg × współczynnik krokwi",
+      "rafterLengthFt": "długość krokwi = {p0} × {p1} = {p2} stopy",
+      "rafterLengthFt2": "Długość krokwi: {p0} stopy",
+      "findTheTotalRise": "Znajdź całkowity wzrost",
+      "totalRiseRunM": "całkowity wzrost = bieg × m",
+      "totalRiseFt": "całkowity wzrost = {p0} × {p1} = {p2} stopy",
+      "totalRiseFt2": "Całkowity wzrost: {p0} stopy",
+      "rampSlope": "Nachylenie rampy",
+      "rampLength": "Długość rampy",
+      "findTheRampLengthHypotenuse": "Znajdź długość rampy (przeciwprostokątną)",
+      "l²²2": "L = √({p0}² + {p1}²) = {p2}",
+      "rampLength2": "Długość rampy: {p0}",
+      "enterAPositiveTotalRise": "Wpisz dodatnią całkowitą wysokość w calach.",
+      "minimumHorizontalRun": "Minimalny bieg poziomy",
+      "atTheADAMaximumSlope": "Przy maksymalnym nachyleniu ADA 1:12 (8.33%, 4.76°) wzrost {p0} cali wymaga co najmniej {p1} cali ({p2} stopy) biegu poziomego.",
+      "in": "{p0} in",
+      "maximumSlope": "Maksymalne nachylenie",
+      "inFt2": "{p0} in ({p1} ft)",
+      "rampSurfaceLength": "Długość powierzchni rampy",
+      "runsNeeded": "Potrzebne biegi",
+      "intermediateLandings": "Spoczniki pośrednie",
+      "totalFootprintWithLandings": "Całkowita powierzchnia ze spocznikami",
+      "minimumClearWidth": "Minimalna szerokość w świetle",
+      "36In": "36 in",
+      "maximumCrossSlope": "Maksymalny spadek poprzeczny",
+      "handrails": "Poręcze",
+      "requiredOnBothSidesRise": "Wymagane po obu stronach (wzrost powyżej 6 cali)",
+      "notRequiredBy4058": "Niewymagane zgodnie z §405.8 (wzrost 6 cali lub mniej)",
+      "applyTheADAMaximumSlope": "Zastosuj maksymalne nachylenie ADA 1:12",
+      "minimumRunRise12": "minimalny bieg = wzrost × 12",
+      "minimumRun12In": "minimalny bieg = {p0} × 12 = {p1} cali",
+      "minimumRunInFt": "Minimalny bieg: {p0} cali ({p1} stopy)",
+      "splitTheRiseIntoRuns": "Podziel wzrost na biegi o wysokości co najwyżej 30 cali",
+      "runsCeilRise30": "biegi = ceil(wzrost / 30)",
+      "runsCeil30": "biegi = ceil({p0} / 30) = {p1}",
+      "ada4056LimitsThe": "ADA §405.6 ogranicza wzrost pojedynczego biegu do 30 cali. Każdy bieg po pierwszym wymaga poziomego spocznika.",
+      "runIntermediateLanding": "{p0} bieg{p1}, {p2} spocznik pośredni{p3}",
+      "findTheRampSurfaceLength": "Znajdź długość powierzchni rampy",
+      "l²²In": "L = √({p0}² + {p1}²) = {p2} cali",
+      "surfaceLengthIn": "Długość powierzchni: {p0} cali",
+      "addTheLandingsToGet": "Dodaj spoczniki, aby otrzymać całkowitą powierzchnię",
+      "footprintRunIntermediateTopBottom": "powierzchnia = bieg + (spoczniki pośrednie + górny + dolny) × 60 cali",
+      "footprint60In": "powierzchnia = {p0} + {p1} × 60 = {p2} cali",
+      "landingsAreAtLeast60": "Spoczniki mają co najmniej 60 cali długości (§405.7): jeden na górze, jeden na dole i jeden między biegami.",
+      "totalFootprintInFt": "Całkowita powierzchnia: {p0} cali ({p1} stopy)",
+      "graphOfTheADARamp": "Wykres rampy ADA jako trójkąta prostokątnego o wzroście {p0} cali ",
+      "overAMinimumRunOf": "przy minimalnym biegu {p0} cali (nachylenie 1:12, 8.33%, 4.76°).",
+      "adaRampCalculatorSlope": "Rampa ADA — CalculatorSlope",
+      "totalRiseIn": "Całkowity wzrost: {p0} cali",
+      "minimumRunAt112": "Minimalny bieg przy 1:12: {p0} cali ({p1} stopy)",
+      "runsIntermediateLandings": "Biegi: {p0}, spoczniki pośrednie: {p1}",
+      "totalFootprintWithLandingsIn": "Całkowita powierzchnia ze spocznikami: {p0} cali",
+      "enterAPositiveAvailableRun": "Wpisz dodatnią dostępną długość biegu w stopach.",
+      "maximumRiseAt112": "Maksymalny wzrost przy 1:12",
+      "withFtOfRunAvailable": "Przy dostępnym biegu {p0} stóp najwyższy wzrost, który mieści się w maksymalnym nachyleniu ADA 1:12 lub poniżej, wynosi {p1} cali ({p2} stopy).",
+      "availableRun": "Dostępny bieg",
+      "ftIn": "{p0} stopy ({p1} cali)",
+      "maximumRise": "Maksymalny wzrost",
+      "landingNeeded": "Potrzebny spocznik",
+      "yesRiseOver30In": "Tak — wzrost powyżej 30 cali wymaga spocznika pośredniego",
+      "noRiseIs30In": "Nie — wzrost wynosi 30 cali lub mniej",
+      "convertTheAvailableRunTo": "Przelicz dostępny bieg na cale",
+      "ft12In": "{p0} stopy × 12 = {p1} cali",
+      "theRiseAndTheRun": "Wzrost i bieg muszą być w tej samej jednostce przed dzieleniem.",
+      "maximumRiseRun12": "maksymalny wzrost = bieg / 12",
+      "maximumRise12In": "maksymalny wzrost = {p0} / 12 = {p1} cali",
+      "maximumRiseIn": "Maksymalny wzrost: {p0} cali",
+      "checkThe30InchLimit": "Sprawdź limit 30 cali na bieg",
+      "oneRunAllowsAtMost": "jeden bieg dopuszcza co najwyżej 30 cali wzrostu (§405.6)",
+      "inIsOver30In": "{p0} cali to więcej niż 30 cali, więc rampa potrzebuje co najmniej jednego spocznika pośredniego.",
+      "inIsWithinThe30": "{p0} cali mieści się w limicie 30 cali, więc wystarczy jeden bieg.",
+      "graphOfTheSteepestADA": "Wykres najbardziej stromej rampy ADA, która mieści się w dostępnym biegu: wzrost {p0} cali ",
+      "overInOfRun1": "przy biegu {p0} cali (nachylenie 1:12, 8.33%).",
+      "availableRunFt": "Dostępny bieg: {p0} stopy",
+      "maximumRiseAt1122": "Maksymalny wzrost przy 1:12: {p0} cali",
+      "enterAPositiveRiseIn": "Wpisz dodatnią wysokość w calach.",
+      "enterAPositiveRunIn": "Wpisz dodatni bieg w calach.",
+      "complianceCheck": "Kontrola zgodności",
+      "compliant": "Zgodne",
+      "notCompliant": "Niezgodne",
+      "thisRampSSlopeIs": "Nachylenie tej rampy wynosi {p0} ({p1}), czyli jest równe maksymalnemu nachyleniu ADA 1:12 (8.33%) lub mniejsze.",
+      "thisRampSSlopeIs2": "Nachylenie tej rampy wynosi {p0} ({p1}), czyli jest większe od maksymalnego nachylenia ADA 1:12 (8.33%). Bieg jest za krótki o {p2} cali.",
+      "rise": "Wzrost",
+      "run": "Bieg",
+      "actualSlope": "Rzeczywiste nachylenie",
+      "actualAngle": "Rzeczywisty kąt",
+      "adaMaximumSlope": "Maksymalne nachylenie ADA",
+      "minimumRunRequired": "Wymagany minimalny bieg",
+      "verdict": "Werdykt",
+      "compliantWith4052Slope": "Zgodne z §405.2 (tylko nachylenie)",
+      "notCompliantRunIsIn": "Niezgodne — bieg jest za krótki o {p0} cali",
+      "maximumRisePerRun": "Maksymalny wzrost na bieg",
+      "30In4056": "30 cali (§405.6)",
+      "36In4055": "36 cali (§405.5)",
+      "calculateTheActualSlope": "Oblicz rzeczywiste nachylenie",
+      "m3": "m = {p0} / {p1} = {p2} ({p3})",
+      "actualSlope2": "Rzeczywiste nachylenie: {p0}",
+      "calculateTheMinimumRunThe": "Oblicz minimalny bieg dopuszczony przez ADA",
+      "minimumRunIn": "Minimalny bieg: {p0} cali",
+      "compareTheActualRunWith": "Porównaj rzeczywisty bieg z minimalnym",
+      "inInSoTheSlope": "{p0} cali ≥ {p1} cali, więc nachylenie jest równe 1:12 lub mniejsze.",
+      "inInSoTheSlope2": "{p0} cali < {p1} cali, więc nachylenie jest większe niż 1:12 o {p2} cali biegu.",
+      "thisCheckCoversTheRunning": "Ta kontrola obejmuje tylko nachylenie biegu. Szerokość, spadek poprzeczny, spoczniki, poręcze i zabezpieczenia krawędzi również muszą spełniać ADA §405 — sprawdź aktualne standardy ADA.",
+      "verdictCompliantSlopeOnly": "Werdykt: zgodne (tylko nachylenie)",
+      "verdictNotCompliant": "Werdykt: niezgodne",
+      "graphOfTheCheckedRamp": "Wykres sprawdzonej rampy jako trójkąta prostokątnego o wzroście {p0} cali ",
+      "overARunOfIn": "przy biegu {p0} cali (spadek {p1}).",
+      "adaRampComplianceCheckCalculatorSlope": "Kontrola zgodności rampy ADA — CalculatorSlope",
+      "riseInRunIn": "Wzrost: {p0} cali, bieg: {p1} cali",
+      "actualSlope3": "Rzeczywiste nachylenie: {p0} ({p1})",
+      "verdict2": "Werdykt: {p0}",
+      "compliantSlopeOnly": "Zgodne (tylko nachylenie)",
+      "roadGrade": "Spadek drogi",
+      "risePerMile": "Wzrost na milę",
+      "ftMi": "{p0} ft/mi",
+      "findTheRisePerMile": "Znajdź wzrost na milę",
+      "risePerMileGrade5": "wzrost na milę = spadek × 5,280 stopy",
+      "risePerMile5280": "wzrost na milę = {p0} × 5,280 = {p1} stopy",
+      "risePerMileFtMi": "Wzrost na milę: {p0} ft/mi",
+      "graphOfTheRoadGrade": "Wykres spadku drogi jako trójkąta prostokątnego o wzroście {p0} ",
+      "overARunOf12": "przy biegu 1 (spadek {p0}, {p1}).",
+      "theDistanceCannotBeZero": "Odległość nie może wynosić zero. Wpisz niezerową odległość w stopach.",
+      "drainageGrade": "Spadek odwadniania",
+      "dropOverDistance": "spadek na odległość",
+      "falling": "opadający",
+      "fallPerFoot": "Spadek na stopę",
+      "fallPer10Ft": "Spadek na 10 stóp",
+      "graphOfTheDrainageFall": "Wykres spadku odwadniania jako trójkąta prostokątnego ze spadkiem {p0} cali ",
+      "overFtGrade": "na {p0} stóp (spadek {p1}).",
+      "dropNeeded": "Potrzebny spadek",
+      "aGradeOverFtNeeds": "Spadek {p0} na {p1} stóp wymaga spadku {p2} cali ({p3} stopy).",
+      "multiplyTheSlopeByThe2": "Pomnóż nachylenie przez odległość w stopach",
+      "dropFtMDistanceFt": "spadek (stopy) = m × odległość (stopy)",
+      "dropFt": "spadek = {p0} × {p1} = {p2} stopy",
+      "dropIn": "Spadek: {p0} cali",
+      "thePipeLengthCannotBe": "Długość rury nie może wynosić zero. Wpisz niezerową długość w stopach.",
+      "pipeSlope": "Nachylenie rury",
+      "pipeLengthAlongTheSlope": "Długość rury wzdłuż nachylenia",
+      "dropOverPipeLength": "spadek na długość rury",
+      "graphOfThePipeFall": "Wykres spadku rury jako trójkąta prostokątnego ze spadkiem {p0} cali ",
+      "enterAPositivePipeRun": "Wpisz dodatnią długość biegu rury w stopach.",
+      "totalDrop": "Całkowity spadek",
+      "commonGuidanceForAInch": "Typowe zalecenie dla rury {p0}-calowej to {p1} in/ft (spadek {p2}). Na {p3} stóp daje to całkowity spadek {p4} cali. Sprawdź lokalne przepisy hydrauliczne — to zalecenie, a nie wymóg przepisów.",
+      "takeTheCommonGuidanceFor": "Przyjmij typowe zalecenie dla tego rozmiaru rury",
+      "inchPipeInFtIs": "Rura {p0}-calowa: {p1} in/ft to powszechnie stosowany minimalny spadek.",
+      "thisIsCommonGuidanceNot": "To typowe zalecenie, a nie cytat z przepisów. Przepisy hydrauliczne różnią się w zależności od jurysdykcji — sprawdź lokalne przepisy.",
+      "multiplyTheFallPerFoot": "Pomnóż spadek na stopę przez bieg",
+      "totalDropInFtRun": "całkowity spadek = (cale/stopa) × bieg (stopy)",
+      "totalDropIn": "całkowity spadek = {p0} × {p1} = {p2} cali",
+      "totalDropIn2": "Całkowity spadek: {p0} cali",
+      "convertTheFallToA": "Przelicz spadek na spadek procentowy",
+      "gradeInFt12100": "spadek % = (cale/stopa ÷ 12) × 100",
+      "grade12100": "spadek % = ({p0} ÷ 12) × 100 = {p1}",
+      "landscapeGrade": "Spadek terenu",
+      "feetAndInchesSlope": "Nachylenie w stopach i calach",
+      "riseOverRunInInches": "wzrost na bieg w calach",
+      "riseTotal": "Wzrost (całkowity)",
+      "in2": "{p0} ({p1} cali)",
+      "runTotal": "Bieg (całkowity)",
+      "metricSlope": "Nachylenie metryczne",
+      "slopeLengthM": "Długość nachylenia (m)",
+      "riseOverRunInMetres": "wzrost na bieg w metrach",
+      "risePer100M": "Wzrost na 100 m",
+      "m4": "{p0} m",
+      "fallPer10M": "Spadek na 10 m",
+      "mm": "{p0} mm",
+      "graphOfTheMetricSlope": "Wykres nachylenia metrycznego jako trójkąta prostokątnego o wzroście {p0} m ",
+      "overARunOfM": "przy biegu {p0} m (spadek {p1}).",
+      "checkTheInputsAboveThe": "Sprawdź dane powyżej — wyniku nie można jeszcze obliczyć.",
+      "noGraphIsShownYet": "Nie pokazano jeszcze wykresu. Wpisz prawidłowe wartości, aby narysować nachylenie.",
+      "enterValuesToCalculateThe": "Wpisz wartości, aby obliczyć wynik.",
+      "calculatorResetEnterValuesTo": "Kalkulator zresetowany. Wpisz wartości, aby obliczyć wynik.",
+      "statusResult": "{label}: {value}.",
+      "copiedToClipboard": "Skopiowano do schowka.",
+      "copyFailedSelectTheResults": "Kopiowanie nie powiodło się — zaznacz wyniki ręcznie.",
+      "graphRunLabel": "Bieg: {run}",
+      "graphRiseLabel": "Wzrost: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphPointAriaDraggable": "Punkt {point} w ({x}, {y}). Użyj klawiszy strzałek, aby go przesunąć.",
+      "graphPointAriaStatic": "Punkt {point} w ({x}, {y})",
+      "graphPointValueText": "({x}, {y})",
+      "graphPointLabel": "{point} ({x}, {y})"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is",
+      "h2": "Czym jest nachylenie wysokości i odległości?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/height-distance-slope-calculator-diagram.svg",
+          "alt": "Schemat kalkulatora nachylenia wysokości i odległości: spadek 15% na podstawie zmiany wysokości i odległości",
+          "caption": "Kalkulator nachylenia wysokości i odległości — spadek 15% na podstawie zmiany wysokości i odległości",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Każde nachylenie tworzy trójkąt prostokątny: zmiana wysokości to jeden bok, odległość pozioma to drugi, a prawdziwa ścieżka wzdłuż terenu to przeciwprostokątna. Pomiar wysokości i odległości poziomej to najbardziej bezpośredni sposób znalezienia nachylenia — spadek to wysokość podzielona przez odległość, razy 100."
+        },
+        {
+          "type": "p",
+          "text": "Odległość pozioma to odległość na mapie, a nie odległość mierzona wzdłuż nachylenia. Mapy domyślnie pokazują odległości poziome, a nachylenie jest zdefiniowane przy użyciu biegu poziomego, więc użycie długości nachylenia jako biegu daje mniejszy spadek niż prawdziwy."
+        }
+      ]
+    },
+    {
+      "id": "formula",
+      "h2": "Wzory na wysokość i odległość",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{spadek \\%} = \\frac{\\text{wysokość}}{\\text{odległość}} \\times 100 \\quad \\text{i} \\quad L = \\sqrt{H^2 + D^2}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Symbol",
+            "Znaczenie"
+          ],
+          "rows": [
+            [
+              "<em>H</em>",
+              "Zmiana wysokości (wzrost) — różnica wysokości między dwoma punktami"
+            ],
+            [
+              "<em>D</em>",
+              "Odległość pozioma (bieg) — odległość na mapie między dwoma punktami"
+            ],
+            [
+              "<em>L</em>",
+              "Prawdziwa długość nachylenia — odległość wzdłuż terenu, przeciwprostokątna"
+            ],
+            [
+              "<em>spadek %</em>",
+              "Spadek procentowy — wysokość na 100 jednostek odległości"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Długość nachylenia wynika z twierdzenia Pitagorasa: przeciwprostokątnej trójkąta prostokątnego utworzonego przez wysokość i odległość. Dla łagodnych nachyleń poniżej 10% długość nachylenia jest dłuższa od odległości poziomej o mniej niż 0.5%; dla nachylenia 45° jest dłuższa o około 41%."
+        }
+      ]
+    },
+    {
+      "id": "how-to",
+      "h2": "Jak korzystać z kalkulatora nachylenia wysokości i odległości",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Na podstawie wysokości i odległości"
+        },
+        {
+          "type": "p",
+          "text": "Wybierz tryb Wysokość i odległość, wpisz zmianę wysokości i odległość poziomą w tej samej jednostce, a następnie naciśnij Oblicz nachylenie. Kalkulator poda spadek, kąt, stosunek i prawdziwą długość nachylenia."
+        },
+        {
+          "type": "h3",
+          "text": "Na podstawie spadku i odległości"
+        },
+        {
+          "type": "p",
+          "text": "Wybierz tryb Spadek i odległość, wpisz spadek procentowy i odległość poziomą. Kalkulator mnoży spadek przez odległość, aby znaleźć zmianę wysokości, a następnie podaje kąt i długość nachylenia."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Przykłady kalkulatora nachylenia wysokości i odległości",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Każdy przykład poniżej pokazuje pełne obliczenie. Wybierz „Wypróbuj przykład”, aby wczytać go do kalkulatora powyżej."
+        },
+        {
+          "type": "example",
+          "title": "Przykład 1 — Szlak turystyczny",
+          "given": "Dane: zmiana wysokości = 300 m, odległość pozioma = 2,000 m.",
+          "steps": [
+            "Spadek = (300 / 2,000) × 100 = 15%.",
+            "Kąt = arctan(300 / 2,000) = arctan(0.15) = 8.53°.",
+            "Długość nachylenia = √(300² + 2,000²) = √4,090,000 = 2,022.37 m."
+          ],
+          "answer": "Odpowiedź: spadek 15% przy 8.53°, przy prawdziwej długości szlaku 2,022.37 m.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "2000",
+            "y2": "300"
+          },
+          "mode": "height-distance"
+        },
+        {
+          "type": "example",
+          "title": "Przykład 2 — Wzrost 15 metrów na 100 metrów",
+          "given": "Dane: zmiana wysokości = 15 m, odległość pozioma = 100 m.",
+          "steps": [
+            "Spadek = (15 / 100) × 100 = 15%.",
+            "Kąt = arctan(0.15) = 8.53°.",
+            "Długość nachylenia = √(15² + 100²) = √10,225 = 101.12 m."
+          ],
+          "answer": "Odpowiedź: spadek 15% przy 8.53°, długość nachylenia 101.12 m.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "100",
+            "y2": "15"
+          },
+          "mode": "height-distance"
+        },
+        {
+          "type": "example",
+          "title": "Przykład 3 — Wysokość na podstawie spadku 15%",
+          "given": "Dane: spadek = 15%, odległość pozioma = 2,000 m.",
+          "steps": [
+            "Przelicz spadek na nachylenie dziesiętne: m = 15 / 100 = 0.15.",
+            "Pomnóż przez odległość: wysokość = 0.15 × 2,000 = 300 m.",
+            "Kąt = arctan(0.15) = 8.53°."
+          ],
+          "answer": "Odpowiedź: zmiana wysokości wynosi 300 m.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "2000",
+            "y2": "300"
+          },
+          "mode": "height-distance"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Przypadki szczególne i ograniczenia",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Odległość musi być pozioma. Jeśli masz tylko odległość zmierzoną wzdłuż nachylenia, odległość pozioma wynosi √(długość nachylenia² − wysokość²)."
+        },
+        {
+          "type": "p",
+          "text": "Zerowa odległość pozioma oznacza, że dwa punkty znajdują się bezpośrednio nad sobą: nachylenie jest nieokreślone, a nie nieskończone."
+        },
+        {
+          "type": "p",
+          "text": "Ujemna zmiana wysokości oznacza, że teren opada między punktami. Spadek jest ujemny, a długość nachylenia nadal jest przeciwprostokątną trójkąta."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Powiązane kalkulatory",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Kalkulator nachylenia",
+              "href": "/",
+              "description": "znajdź nachylenie prostej na podstawie dwóch punktów, równania albo wzrostu i biegu."
+            },
+            {
+              "name": "Kalkulator procentu nachylenia",
+              "href": "/slope-percentage-calculator/",
+              "description": "przelicz nachylenie na procent albo procent z powrotem na nachylenie dziesiętne."
+            },
+            {
+              "name": "Kalkulator nachylenia w stopniach",
+              "href": "/slope-to-degrees-calculator/",
+              "description": "przelicz nachylenie na kąt w stopniach albo kąt na nachylenie."
+            },
+            {
+              "name": "Kalkulator spadku nachylenia",
+              "href": "/slope-grade-calculator/",
+              "description": "pracuj bezpośrednio ze spadkiem procentowym."
+            },
+            {
+              "name": "Kalkulator nachylenia drogi",
+              "href": "/road-slope-calculator/",
+              "description": "pracuj ze spadkami dróg i wzrostem na milę."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Często zadawane pytania",
+    "items": [
+      {
+        "question": "Czym różni się wysokość od wysokości n.p.m.?",
+        "answer": "Wysokość n.p.m. jest mierzona od punktu odniesienia, zwykle poziomu morza, natomiast wysokość jest pomiarem względnym między dwoma punktami. Do obliczenia nachylenia potrzebna jest wysokość — różnica wysokości między dwoma punktami — a nie ich bezwzględne wysokości n.p.m."
+      },
+      {
+        "question": "Czy powinienem używać odległości poziomej czy odległości wzdłuż nachylenia?",
+        "answer": "Do obliczeń nachylenia zawsze używaj odległości poziomej (odległości na mapie). Nachylenie to wzrost na bieg, gdzie bieg jest poziomy. Jeśli masz tylko odległość wzdłuż nachylenia, składowa pozioma wynosi √(odległość wzdłuż nachylenia² − wysokość²)."
+      },
+      {
+        "question": "Dlaczego długość nachylenia jest większa niż odległość pozioma?",
+        "answer": "Długość nachylenia to przeciwprostokątna trójkąta prostokątnego utworzonego przez wysokość i odległość, więc zawsze jest dłuższa niż którykolwiek bok. Dla łagodnych nachyleń poniżej 10% różnica jest mniejsza niż 0.5%; dla nachylenia 45° wynosi około 41%."
+      },
+      {
+        "question": "Jak znaleźć wysokość na podstawie spadku?",
+        "answer": "Pomnóż nachylenie dziesiętne przez odległość: wysokość = (spadek / 100) × odległość. Na przykład spadek 15% na 2,000 m daje 0.15 × 2,000 = 300 m zmiany wysokości."
+      },
+      {
+        "question": "Czy zmiana wysokości może być ujemna?",
+        "answer": "Tak. Ujemna zmiana wysokości oznacza, że teren opada między punktami, a spadek jest ujemny. Długość nachylenia jest taka sama w obu przypadkach."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Jak korzystać z kalkulatora nachylenia wysokości i odległości",
+    "steps": [
+      {
+        "name": "Na podstawie wysokości i odległości",
+        "text": "Wybierz tryb Wysokość i odległość, wpisz zmianę wysokości i odległość poziomą w tej samej jednostce, a następnie naciśnij Oblicz nachylenie. Kalkulator poda spadek, kąt, stosunek i prawdziwą długość nachylenia."
+      },
+      {
+        "name": "Na podstawie spadku i odległości",
+        "text": "Wybierz tryb Spadek i odległość, wpisz spadek procentowy i odległość poziomą. Kalkulator mnoży spadek przez odległość, aby znaleźć zmianę wysokości, a następnie podaje kąt i długość nachylenia."
+      }
+    ]
+  },
+  "tryIt": "Wypróbuj przykład",
+  "breadcrumbs": [
+    {
+      "label": "Strona główna",
+      "href": "/"
+    },
+    {
+      "label": "Kalkulator nachylenia wysokości i odległości"
+    }
+  ],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nTreść matematyczna na tej stronie jest zgodna ze\n<a href=\"/editorial-policy/\">standardami redakcyjnymi CalculatorSlope</a>: wzory są\nzweryfikowane, przykłady są opracowane na podstawie samego kalkulatora, a\nprzypadki szczególne są podane wprost."
+}

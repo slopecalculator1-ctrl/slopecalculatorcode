@@ -1,0 +1,627 @@
+{
+  "slug": "height-distance-slope-calculator",
+  "title": "Calcolatore di pendenza da altezza e distanza – Grado percentuale 2027",
+  "description": "Trova la pendenza dalla variazione di altezza e dalla distanza orizzontale nel 2027. Ottieni il grado percentuale, l’angolo, il rapporto e la vera lunghezza della pendenza dalla variazione di quota.",
+  "h1": "Calcolatore di pendenza da altezza e distanza",
+  "lead": "Il **Calcolatore della pendenza della distanza dell'altezza &amp;** trova la pendenza da un cambiamento di altezza e una distanza orizzontale. Inserisci quanto si alza o scende il terreno e quanto sono distanti i due punti e il calcolatore ti fornirà la pendenza, l'angolo e la lunghezza effettiva della pendenza.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Calcolatore della pendenza dell'altezza e della distanza",
+      "modeHeightDistance": "Altezza e distanza",
+      "modeGradeDistance": "Grado e distanza",
+      "heightLabel": "Cambio di altezza",
+      "inputHint": "Inserisci un numero, un decimale o una frazione.",
+      "distanceLabel": "Distanza orizzontale",
+      "percentLabel": "Grado percentuale (%)",
+      "percentHint": "Inserisci il grado percentuale.",
+      "calculateButton": "Calcola la pendenza",
+      "modeLabel": "Modalità calcolatrice",
+      "resetButton": "Reset",
+      "tryExampleButton": "Prova un esempio",
+      "resultsHeading": "Risultato",
+      "copyButton": "Copia risultato",
+      "graphSummary": "Grafico",
+      "zoomInButton": "Ingrandisci",
+      "zoomOutButton": "Rimpicciolisci",
+      "graphResetButton": "Reimposta il grafico",
+      "detailsSummary": "Risultati dettagliati",
+      "stepsHeading": "Soluzione passo dopo passo",
+      "copyTitle": "Calcolatore della pendenza di altezza e distanza - CalculatorSlope",
+      "resultEmptyInitial": "Immettere la variazione di altezza e la distanza orizzontale per calcolare la pendenza.",
+      "stepsEmpty": "I passaggi del calcolo verranno visualizzati qui dopo aver calcolato il risultato.",
+      "graphTitle": "Grafico della pendenza",
+      "graphDescription": "Grafico interattivo che mostra la linea che passa per i due punti. Trascina un punto per modificarlo oppure utilizza i tasti freccia quando un punto è focalizzato.",
+      "graphAriaLabel": "Grafico delle coordinate interattivo",
+      "graphUndefinedSlopeLabel": "Pendenza non definita",
+      "graphEmptyText": "Immettere due punti per tracciare la linea."
+    },
+    "templates": {
+      "inFt": "{p0} in/ft",
+      "uphill": "dislivello",
+      "downhill": "discesa",
+      "level": "livello",
+      "noLine": "nessuna linea",
+      "identifyTheRiseAndThe": "Individua il dislivello e la distanza",
+      "riseRun": "Dislivello = {p0}, distanza = {p1} ({p2}).",
+      "noUniqueLine": "Nessuna linea unica",
+      "riseAndRunAreBoth": "Il dislivello e la distanza sono entrambe pari a zero, quindi i due punti sono gli stessi e non esiste un'unica pendenza.",
+      "divideRiseByRun": "Dividi il dislivello per la distanza",
+      "mRiseRun": "m = dislivello / distanza",
+      "m0": "m = {p0} / 0",
+      "divisionByZeroIsNot": "La divisione per zero non è definita, quindi la pendenza non è definita. La linea è verticale.",
+      "slopeUndefined": "Pendenza: indefinita",
+      "divideRiseByRunTo": "Dividi il dislivello per la distanza per ottenere la pendenza",
+      "m": "m = {p0} / {p1} = {p2}",
+      "asADecimalM": "Come decimale, m ≈ {p0}.",
+      "asADecimalM2": "Come decimale, m = {p0}.",
+      "slopeM": "Pendenza m = {p0}",
+      "convertTheSlopeToA": "Converti la pendenza in una percentuale",
+      "gradeM100": "pendenza % = m × 100",
+      "grade100": "grado % = {p0} × 100 = {p1}",
+      "grade": "Grado: {p0}",
+      "convertTheSlopeToAn": "Converti la pendenza in un angolo",
+      "θArctanM": "θ = arctan(m)",
+      "θArctan": "θ = arctan({p0}) = {p1}",
+      "theSignedAngleIsThe": "L'angolo con segno è {p0}; l'inclinazione della linea è {p1}.",
+      "angleSigned": "Angolo: {p0} (firmato)",
+      "slopeM2": "Pendenza (m)",
+      "decimalSlope": "Pendenza decimale",
+      "percentGrade": "Grado percentuale",
+      "signedAngle": "Angolo segnato",
+      "lineInclination": "Inclinazione della linea",
+      "ratio1N": "Rapporto (1:N)",
+      "ratioHV": "Rapporto (O:V)",
+      "inchesPerFoot": "Pollici per piede",
+      "millimetresPerMetre": "Millimetri per metro",
+      "mmM": "{p0} mm/m",
+      "undefined": "Indefinito",
+      "noLineIsDrawnRise": "Non viene tracciata alcuna linea: dislivello e distanza sono entrambe zero, quindi non esiste una linea unica.",
+      "graphOfTheVerticalRise": "Grafico della verticale {p0}: dislivello {p1} con distanza zero. La pendenza non è definita.",
+      "graphOfTheAsA": "Grafico di {p0} come triangolo rettangolo con dislivello {p1} ",
+      "andRunTheSlopeIs": "e distanza {p0}. La pendenza è {p1} ",
+      "gradeSignedAngle": "(Grado {p0}, angolo con segno {p1}).",
+      "riseAndRunAreBoth2": "Il dislivello e la distanza sono entrambe pari a zero, quindi non c'è alcuna pendenza da calcolare.",
+      "undefinedSlopeTheLineIs": "Pendenza non definita: la linea è verticale. La pendenza non è definita perché la variazione orizzontale è zero.",
+      "zeroSlopeTheSurfaceIs": "Pendenza zero: la superficie è piana.",
+      "gradeSignedAngleInclination": "Grado {p0}, {p1} (angolo con segno {p2}, inclinazione {p3}).",
+      "calculatorslope": "{p0}-CalculatorSlope",
+      "riseRun2": "Dislivello: {p0}, Distanza: {p1}",
+      "slope": "Pendenza: {p0} ({p1})",
+      "slope2": "Pendenza: {p0}",
+      "signedAngle2": "Angolo segnato: {p0}",
+      "ratio": "Rapporto: {p0}",
+      "slopeRatio": "Rapporto pendenza",
+      "slopeLength": "Lunghezza della pendenza",
+      "riseOverRun": "dislivello durante la distanza",
+      "1Level": "1:∞ (livello)",
+      "theSurfaceIsLevelThere": "La superficie è piana: non c'è dislivello per nessun percorso, quindi il rapporto non ha N finito.",
+      "1UnitOfRiseFor": "1 unità di dislivello per ogni {p0} unità di distanza (grado {p1}, {p2}).",
+      "percentGradeConvertedToA": "pendenza percentuale convertita in pendenza",
+      "convertThePercentGradeTo": "Converti la pendenza percentuale in una pendenza decimale",
+      "mPercent100": "m = percentuale / 100",
+      "m100": "m = {p0} / 100 = {p1}",
+      "decimalSlopeM": "Pendenza decimale m = {p0}",
+      "expressTheSlopeAsA": "Esprimi la pendenza come rapporto",
+      "a0GradeIsLevel": "Una pendenza 0% è livellata: non c'è dislivello per nessuna distanza, quindi il rapporto non ha N finito.",
+      "ratio1Level": "Rapporto: 1:∞ (livello)",
+      "1NWhereN1": "1:N, dove N = 1 / m",
+      "n1": "N = 1 / {p0} = {p1}",
+      "ratioLevelNoRise": "Rapporto: livello (nessun dislivello)",
+      "gradeRatio": "Grado {p0} = rapporto {p1} ({p2}).",
+      "a0GradeIsLevel2": "Una pendenza 0% è in piano, quindi non è previsto alcun dislivello per nessuna distanza.",
+      "a90AngleIsA": "Un angolo 90° è una linea verticale, quindi non ha rapporti finiti. Inserisci un angolo inferiore a 90°.",
+      "thatAngleHasNoDefined": "Quell'angolo non ha una pendenza definita. Inserisci un angolo compreso tra −90° e 90°.",
+      "angleConvertedToASlope": "angolo convertito in pendenza",
+      "convertTheAngleToA": "Converti l'angolo in una pendenza decimale",
+      "mTanΘ": "m = tan(θ)",
+      "mTan": "m = tan({p0}°) = {p1}",
+      "a0AngleIsLevel": "Un angolo 0° è piano: non c'è dislivello per nessun tratto, quindi il rapporto non ha N finito.",
+      "ratioGrade": "{p0} = rapporto {p1} (grado {p2}).",
+      "a0AngleIsLevel2": "Un angolo 0° è a livello, quindi non vi è alcun dislivello per nessuna distanza.",
+      "degrees": "Gradi",
+      "decimalSlopeM2": "Pendenza decimale (m)",
+      "risePer100Ft": "Dislivello per 100 ft",
+      "ft": "{p0} ft",
+      "signedAngleInclinationDecimalSlope": "{p0} angolo con segno (inclinazione {p1}), pendenza decimale {p2}{p3}.",
+      "ratio2": ", rapporto {p0}",
+      "graphOfTheConvertedSlope": "Grafico della pendenza convertita come triangolo rettangolo con dislivello {p0} ",
+      "overARunOf1": "su una distanza di 1. La pendenza è {p0} ",
+      "grade2": "(grado {p0}, {p1}).",
+      "slopeConversionCalculatorSlope": "Conversione pendenza — CalculatorSlope",
+      "source": "Fonte: {p0}",
+      "degrees2": "Gradi: {p0}",
+      "percentGrade2": "Grado percentuale: {p0}",
+      "decimalSlope2": "Pendenza decimale: {p0}",
+      "inchesPerFoot2": "Pollici per piede: {p0}",
+      "aZeroSlopeIsLevel": "Una pendenza zero è piana: non c'è dislivello per nessuna distanza, quindi il rapporto non ha N finito.",
+      "levelNoRise": "livello (nessun dislivello)",
+      "a90AngleIsA2": "Un angolo 90° è una linea verticale, quindi non ha una pendenza finita da convertire. Inserisci un angolo inferiore a 90°.",
+      "convertDegreesToADecimal": "Converti i gradi in una pendenza decimale",
+      "convertTheDecimalSlopeTo": "Converti la pendenza decimale in una percentuale",
+      "convertTheDecimalSlopeTo2": "Converti la pendenza decimale in un angolo",
+      "angle": "Angolo: {p0}",
+      "aRatioOf10": "Un rapporto di 1:0 significherebbe un dislivello verticale senza distanza. Immettere un'distanza diversa da zero.",
+      "convertTheRatioToA": "Converti il ​​rapporto in una pendenza decimale",
+      "m1N": "m = 1/N",
+      "m1": "m = 1 / {p0} = {p1}",
+      "m2": "m = {p0}",
+      "convertInchesPerFootTo": "Converti pollici per piede in una pendenza decimale",
+      "mInFt12": "m = (in/ft) / 12",
+      "m12": "m = {p0} / 12 = {p1}",
+      "grade3": "Grado",
+      "slopeGrade": "Grado di pendenza",
+      "elevationChangeOverHorizontalDistance": "variazione di elevazione sulla distanza orizzontale",
+      "gradeSignedAngleInclinationFt": "Grado {p0} = {p1} angolo con segno (inclinazione {p2}){p3}, {p4} piedi di dislivello per 100 piedi di distanza.",
+      "readTheRisePer100": "Leggi il dislivello per 100 unità di distanza",
+      "risePer100Percent": "dislivello per 100 = percentuale",
+      "meansUnitsOfRisePer": "{p0} significa {p1} unità di dislivello per 100 unità di distanza.",
+      "risePer100FtFt": "Dislivello per 100 ft: {p0} ft",
+      "heightAndDistanceSlope": "Pendenza in altezza e distanza",
+      "heightChangeOverHorizontalDistance": "variazione di altezza rispetto alla distanza orizzontale",
+      "findTheTrueSlopeLength": "Trova la vera lunghezza del pendio (ipotenusa)",
+      "lRise²Run²": "L = √(dislivello² + distanza²)",
+      "l²²": "L = √({p0}² + {p1}²) = √{p2} = {p3}",
+      "slopeLength2": "Lunghezza pendenza: {p0}",
+      "theHorizontalDistanceCannotBe": "La distanza orizzontale non può essere zero. Immettere una distanza diversa da zero.",
+      "multiplyTheSlopeByThe": "Moltiplicare la pendenza per la distanza orizzontale",
+      "heightMDistance": "altezza = m × distanza",
+      "height": "height = {p0} × {p1} = {p2}",
+      "heightChange": "Variazione di altezza: {p0}",
+      "roofPitch": "Inclinazione del tetto",
+      "angle2": "Angolo",
+      "rafterFactor": "Fattore travetto",
+      "pitchGradeDecimalSlopeRafter": "Passo {p0} = pendenza {p1}, pendenza decimale {p2}, fattore puntone {p3}.",
+      "convertThePitchToA": "Converti l'altezza in una pendenza decimale",
+      "mX12": "m = X/12",
+      "findTheRafterFactor": "Trova il fattore del travetto",
+      "rafterFactor1M²": "fattore del travetto = √(1 + m²)",
+      "rafterFactor1²": "fattore del travetto = √(1 + {p0}²) = {p1}",
+      "multiplyTheHorizontalRunBy": "Moltiplicare la distanza orizzontale per il fattore del travetto per ottenere la lunghezza del travetto lungo il pendio.",
+      "rafterFactor2": "Fattore travetto: {p0}",
+      "graphOfTheRoofSlope": "Grafico della pendenza del tetto come triangolo rettangolo con dislivello {p0} ",
+      "overA12InchRun": "su una distanza di 12 pollici (inclinazione {p0}, {p1}).",
+      "roofPitchCalculatorSlope": "Inclinazione del tetto — CalculatorSlope",
+      "pitch": "Intonazione: {p0}",
+      "theHorizontalRunCannotBe": "La distanza orizzontale non può essere zero. Inserisci una distanza diversa da zero in piedi.",
+      "rafterLength": "Lunghezza del travetto",
+      "forAPitchOverA": "Per un passo {p0} su una distanza orizzontale {p1} ft: dislivello totale {p2} ft, ​​angolo {p3}.",
+      "horizontalRun": "Distanza orizzontale",
+      "totalRise": "Dislivello totale",
+      "multiplyTheRunByThe": "Moltiplica la distanza per il fattore del travetto",
+      "rafterLengthRunRafterFactor": "lunghezza travetto = fattore del travetto ×",
+      "rafterLengthFt": "lunghezza travetto = {p0} × {p1} = {p2} ft",
+      "rafterLengthFt2": "Lunghezza travetto: {p0} ft",
+      "findTheTotalRise": "Trova il dislivello totale",
+      "totalRiseRunM": "dislivello totale = distanza × m",
+      "totalRiseFt": "dislivello totale = {p0} × {p1} = {p2} ft",
+      "totalRiseFt2": "Dislivello totale: {p0} ft",
+      "rampSlope": "Pendenza della rampa",
+      "rampLength": "Lunghezza della rampa",
+      "findTheRampLengthHypotenuse": "Trova la lunghezza della rampa (ipotenusa)",
+      "l²²2": "L = √({p0}² + {p1}²) = {p2}",
+      "rampLength2": "Lunghezza rampa: {p0}",
+      "enterAPositiveTotalRise": "Inserisci un dislivello totale positivo in pollici.",
+      "minimumHorizontalRun": "Distanza orizzontale minima",
+      "atTheADAMaximumSlope": "Alla pendenza massima ADA di 1:12 (8.33%, 4.76°), un {p0} in salita necessita di almeno {p1} in ({p2} piedi) di distanza orizzontale.",
+      "in": "{p0} pollici",
+      "maximumSlope": "Pendenza massima",
+      "inFt2": "{p0} pollici ({p1} piedi)",
+      "rampSurfaceLength": "Lunghezza della superficie della rampa",
+      "runsNeeded": "Sono necessarie tratti",
+      "intermediateLandings": "Pianerottoli intermedi",
+      "totalFootprintWithLandings": "Impronta totale con pianerottoli",
+      "minimumClearWidth": "Larghezza libera minima",
+      "36In": "36 pollici",
+      "maximumCrossSlope": "Pendenza trasversale massima",
+      "handrails": "Corrimano",
+      "requiredOnBothSidesRise": "Richiesto su entrambi i lati (dislivello su 6 in)",
+      "notRequiredBy4058": "Non richiesto da §405.8 (dislivello 6 pari o inferiore)",
+      "applyTheADAMaximumSlope": "Applicare la pendenza massima ADA di 1:12",
+      "minimumRunRise12": "distanza minima = dislivello × 12",
+      "minimumRun12In": "distanza minima = {p0} × 12 = {p1} pollici",
+      "minimumRunInFt": "Distanza minima: {p0} pollici ({p1} ft)",
+      "splitTheRiseIntoRuns": "Suddividi il dislivello in tratti di massimo 30 pollici",
+      "runsCeilRise30": "corre = ceil(dislivello / 30)",
+      "runsCeil30": "corre = ceil({p0} / 30) = {p1}",
+      "ada4056LimitsThe": "ADA §405.6 limita l'dislivello di ogni singola distanza a 30 pollici. Ogni distanza successiva alla prima richiede un pianerottolo in piano.",
+      "runIntermediateLanding": "Tratti: {p0}, pianerottoli intermedi: {p2}",
+      "findTheRampSurfaceLength": "Trova la lunghezza della superficie della rampa",
+      "l²²In": "L = √({p0}² + {p1}²) = {p2} in",
+      "surfaceLengthIn": "Lunghezza della superficie: {p0} pollici",
+      "addTheLandingsToGet": "Aggiungi i pianerottoli per ottenere l’ingombro totale",
+      "footprintRunIntermediateTopBottom": "ingombro = distanza + (pianerottoli intermedi + superiore + inferiore) × 60 pollici",
+      "footprint60In": "impronta = {p0} + {p1} × 60 = {p2} in",
+      "landingsAreAtLeast60": "I pianerottoli sono lunghi almeno 60 pollici (§405.7): uno in alto, uno in basso e uno tra i tratti.",
+      "totalFootprintInFt": "Impronta totale: {p0} pollici ({p1} piedi)",
+      "graphOfTheADARamp": "Grafico della rampa ADA come triangolo rettangolo con dislivello {p0} pollici ",
+      "overAMinimumRunOf": "su una distanza minima di {p0} pollici (pendenza 1:12, 8.33%, 4.76°).",
+      "adaRampCalculatorSlope": "Rampa ADA — CalculatorSlope",
+      "totalRiseIn": "Dislivello totale: {p0} pollici",
+      "minimumRunAt112": "Distanza minima a 1:12: {p0} pollici ({p1} ft)",
+      "runsIntermediateLandings": "Percorsi: {p0}, pianerottoli intermedi: {p1}",
+      "totalFootprintWithLandingsIn": "Impronta totale con pianerottoli: {p0} pollici",
+      "enterAPositiveAvailableRun": "Inserisci una distanza disponibile positiva in piedi.",
+      "maximumRiseAt112": "Dislivello massimo a 1:12",
+      "withFtOfRunAvailable": "Con {p0} ft di distanza disponibile, il dislivello massimo che resta pari o inferiore alla pendenza massima ADA di 1:12 è di {p1} pollici ({p2} ft).",
+      "availableRun": "Distanza disponibile",
+      "ftIn": "{p0} piedi ({p1} pollici)",
+      "maximumRise": "Dislivello massimo",
+      "landingNeeded": "Necessario l'pianerottolo",
+      "yesRiseOver30In": "Sì — un dislivello oltre 30 pollici richiede un pianerottolo intermedio",
+      "noRiseIs30In": "No — il dislivello è di 30 pollici o meno",
+      "convertTheAvailableRunTo": "Converti la distanza disponibile in pollici",
+      "ft12In": "{p0} ft × 12 = {p1} pollici",
+      "theRiseAndTheRun": "Il dislivello e la distanza devono essere nella stessa unità prima di dividersi.",
+      "maximumRiseRun12": "dislivello massimo = distanza / 12",
+      "maximumRise12In": "dislivello massimo = {p0} / 12 = {p1} pollici",
+      "maximumRiseIn": "Dislivello massimo: {p0} pollici",
+      "checkThe30InchLimit": "Controlla il limite di 30 pollici per tratto",
+      "oneRunAllowsAtMost": "un tratto consente al massimo 30 pollici di dislivello (§405.6)",
+      "inIsOver30In": "{p0} in è sopra 30 in, quindi la rampa necessita di almeno un pianerottolo intermedio.",
+      "inIsWithinThe30": "{p0} rientra nel limite 30, quindi è sufficiente una singola distanza.",
+      "graphOfTheSteepestADA": "Grafico della rampa ADA più ripida adatta alla distanza disponibile: dislivello {p0} in ",
+      "overInOfRun1": "su {p0} pollici di distanza (pendenza 1:12, 8.33%).",
+      "availableRunFt": "Distanza disponibile: {p0} ft",
+      "maximumRiseAt1122": "Dislivello massimo a 1:12: {p0} pollici",
+      "enterAPositiveRiseIn": "Inserisci un dislivello positivo in pollici.",
+      "enterAPositiveRunIn": "Inserisci una distanza positiva in pollici.",
+      "complianceCheck": "Controllo di conformità",
+      "compliant": "Compiacente",
+      "notCompliant": "Non conforme",
+      "thisRampSSlopeIs": "La pendenza di questa rampa è {p0} ({p1}), ovvero pari o inferiore al massimo ADA di 1:12 (8.33%).",
+      "thisRampSSlopeIs2": "La pendenza di questa rampa è {p0} ({p1}), più ripida del massimo ADA di 1:12 (8.33%). La distanza è {p2} in breve.",
+      "rise": "Dislivello",
+      "run": "Distanza",
+      "actualSlope": "Pendenza effettiva",
+      "actualAngle": "Angolo effettivo",
+      "adaMaximumSlope": "Pendenza massima ADA",
+      "minimumRunRequired": "Distanza minima richiesta",
+      "verdict": "Verdetto",
+      "compliantWith4052Slope": "Conforme a §405.2 (solo pendenza)",
+      "notCompliantRunIsIn": "Non conforme — la distanza è più corta di {p0} pollici",
+      "maximumRisePerRun": "Dislivello massimo per tratto",
+      "30In4056": "30 tra (§405.6)",
+      "36In4055": "36 tra (§405.5)",
+      "calculateTheActualSlope": "Calcolare la pendenza effettiva",
+      "m3": "m = {p0} / {p1} = {p2} ({p3})",
+      "actualSlope2": "Pendenza effettiva: {p0}",
+      "calculateTheMinimumRunThe": "Calcola la distanza minima consentita dall’ADA",
+      "minimumRunIn": "Distanza minima: {p0} pollici",
+      "compareTheActualRunWith": "Confronta la distanza effettiva con la minima",
+      "inInSoTheSlope": "{p0} in ≥ {p1} in, quindi la pendenza è pari o inferiore a 1:12.",
+      "inInSoTheSlope2": "{p0} in < {p1} in, quindi la pendenza è più ripida di 1:12 di {p2} in di distanza.",
+      "thisCheckCoversTheRunning": "Questo controllo riguarda solo la pendenza longitudinale. Larghezza, pendenza trasversale, pianerottoli, corrimano e protezione dei bordi devono anch’essi soddisfare l’ADA §405 — controlla gli Standard ADA vigenti.",
+      "verdictCompliantSlopeOnly": "Verdetto: conforme (solo pendenza)",
+      "verdictNotCompliant": "Verdetto: non conforme",
+      "graphOfTheCheckedRamp": "Grafico della rampa controllata come un triangolo rettangolo con dislivello {p0} in ",
+      "overARunOfIn": "su una distanza di {p0} pollici (grado {p1}).",
+      "adaRampComplianceCheckCalculatorSlope": "Controllo di conformità della rampa ADA: CalculatorSlope",
+      "riseInRunIn": "Dislivello: {p0} pollici, Distanza: {p1} pollici",
+      "actualSlope3": "Pendenza effettiva: {p0} ({p1})",
+      "verdict2": "Verdetto: {p0}",
+      "compliantSlopeOnly": "Conforme (solo pendenza)",
+      "roadGrade": "Grado stradale",
+      "risePerMile": "Dislivello per miglio",
+      "ftMi": "{p0} piedi/mi",
+      "findTheRisePerMile": "Trova il dislivello per miglio",
+      "risePerMileGrade5": "dislivello per miglio = pendenza × 5,280 ft",
+      "risePerMile5280": "dislivello per miglio = {p0} × 5,280 = {p1} ft",
+      "risePerMileFtMi": "Dislivello per miglio: {p0} ft/mi",
+      "graphOfTheRoadGrade": "Grafico del grado stradale come triangolo rettangolo con dislivello {p0} ",
+      "overARunOf12": "su una distanza di 1 (grado {p0}, {p1}).",
+      "theDistanceCannotBeZero": "La distanza non può essere zero. Inserisci una distanza diversa da zero in piedi.",
+      "drainageGrade": "Grado di drenaggio",
+      "dropOverDistance": "cadere a distanza",
+      "falling": "cadente",
+      "fallPerFoot": "Caduta per piede",
+      "fallPer10Ft": "Caduta per 10 ft",
+      "graphOfTheDrainageFall": "Grafico della caduta del drenaggio come un triangolo rettangolo con una caduta di {p0} all'interno ",
+      "overFtGrade": "oltre {p0} ft (grado {p1}).",
+      "dropNeeded": "Goccia necessaria",
+      "aGradeOverFtNeeds": "Un grado {p0} superiore a {p1} ft richiede una caduta di {p2} in ({p3} ft).",
+      "multiplyTheSlopeByThe2": "Moltiplicare la pendenza per la distanza in piedi",
+      "dropFtMDistanceFt": "dislivello (ft) = m × distanza (ft)",
+      "dropFt": "caduta = {p0} × {p1} = {p2} ft",
+      "dropIn": "Caduta: {p0} pollici",
+      "thePipeLengthCannotBe": "La lunghezza del tubo non può essere zero. Inserisci una lunghezza diversa da zero in piedi.",
+      "pipeSlope": "Pendenza del tubo",
+      "pipeLengthAlongTheSlope": "Lunghezza del tubo lungo il pendio",
+      "dropOverPipeLength": "caduta lungo la lunghezza del tubo",
+      "graphOfThePipeFall": "Grafico della caduta del tubo come un triangolo rettangolo con una caduta di {p0} all'interno ",
+      "enterAPositivePipeRun": "Inserisci un tratto di tubo positivo in piedi.",
+      "totalDrop": "Calo totale",
+      "commonGuidanceForAInch": "La guida comune per un tubo da {p0} pollici è {p1} in/ft (grado {p2}). Su {p3} ft si tratta di un calo totale di {p4} in. Controlla il codice idraulico locale — si tratta di una guida, non di un requisito del codice.",
+      "takeTheCommonGuidanceFor": "Seguire le linee guida comuni per questa dimensione di tubo",
+      "inchPipeInFtIs": "Tubo da {p0} pollici: {p1} in/ft è la caduta minima comunemente utilizzata.",
+      "thisIsCommonGuidanceNot": "Questa è una guida comune, non una citazione nel codice. I codici idraulici variano in base alla giurisdizione: controlla il codice locale.",
+      "multiplyTheFallPerFoot": "Moltiplica la caduta per piede per la distanza",
+      "totalDropInFtRun": "dislivello totale = (in/ft) × distanza (piedi)",
+      "totalDropIn": "caduta totale = {p0} × {p1} = {p2} pollici",
+      "totalDropIn2": "Dislivello totale: {p0} pollici",
+      "convertTheFallToA": "Converti la caduta in una percentuale",
+      "gradeInFt12100": "pendenza % = (in/ft ÷ 12) × 100",
+      "grade12100": "pendenza % = ({p0} ÷ 12) × 100 = {p1}",
+      "landscapeGrade": "Grado paesaggistico",
+      "feetAndInchesSlope": "Pendenza in piedi e pollici",
+      "riseOverRunInInches": "dislivello su distanza in pollici",
+      "riseTotal": "Dislivello (totale)",
+      "in2": "{p0} ({p1} pollici)",
+      "runTotal": "Distanza (totale)",
+      "metricSlope": "Pendenza metrica",
+      "slopeLengthM": "Lunghezza pista (m)",
+      "riseOverRunInMetres": "dislivello su distanza in metri",
+      "risePer100M": "Dislivello per 100 m",
+      "m4": "{p0}m",
+      "fallPer10M": "Caduta per 10 m",
+      "mm": "{p0} mm",
+      "graphOfTheMetricSlope": "Grafico della pendenza metrica come triangolo rettangolo con innalzamento {p0} m ",
+      "overARunOfM": "su una distanza di {p0} m (grado {p1}).",
+      "checkTheInputsAboveThe": "Controlla gli input sopra: il risultato non può ancora essere calcolato.",
+      "noGraphIsShownYet": "Nessun grafico è ancora mostrato. Immettere valori validi per disegnare la pendenza.",
+      "enterValuesToCalculateThe": "Immettere i valori per calcolare il risultato.",
+      "calculatorResetEnterValuesTo": "Reimpostazione della calcolatrice. Immettere i valori per calcolare il risultato.",
+      "statusResult": "{label}: {value}.",
+      "copiedToClipboard": "Copiato negli appunti.",
+      "copyFailedSelectTheResults": "Copia non riuscita: seleziona i risultati manualmente.",
+      "graphRunLabel": "Distanza: {run}",
+      "graphRiseLabel": "Dislivello: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphPointAriaDraggable": "Puntare {point} in ({x}, {y}). Usa i tasti freccia per spostarlo.",
+      "graphPointAriaStatic": "Punto {point} in ({x}, {y})",
+      "graphPointValueText": "({x}, {y})",
+      "graphPointLabel": "{point} ({x}, {y})"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is",
+      "h2": "Cos'è la pendenza dell'altezza e della distanza?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/height-distance-slope-calculator-diagram.svg",
+          "alt": "Diagramma del calcolatore della pendenza di altezza e distanza: pendenza 15% dal cambiamento di altezza e distanza",
+          "caption": "Calcolatore della pendenza di altezza e distanza: pendenza 15% dal cambiamento di altezza e distanza",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Ogni pendenza forma un triangolo rettangolo: il dislivello è da un lato, la distanza orizzontale dall'altro, e il vero percorso lungo il terreno è l'ipotenusa. Misurare l'altezza e la distanza orizzontale è il modo più diretto per trovare una pendenza: la pendenza è l'altezza divisa per la distanza, per 100."
+        },
+        {
+          "type": "p",
+          "text": "La distanza orizzontale è la distanza sulla mappa, non la distanza misurata lungo il pendio. Le mappe mostrano le distanze orizzontali per impostazione predefinita e la pendenza è definita con il percorso orizzontale, quindi utilizzando la lunghezza del pendio durante il percorso si ottiene una pendenza inferiore a quella reale."
+        }
+      ]
+    },
+    {
+      "id": "formula",
+      "h2": "Formule di altezza e distanza",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{grado \\%} = \\frac{\\text{altezza}}{\\text{distanza}} \\times 100 \\quad \\text{e} \\quad L = \\sqrt{H^2 + D^2}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Simbolo",
+            "Senso"
+          ],
+          "rows": [
+            [
+              "<em>H</em>",
+              "Variazione di altezza (dislivello): la differenza di elevazione tra i due punti"
+            ],
+            [
+              "<em>D</em>",
+              "Distanza orizzontale (distanza): la distanza sulla mappa tra i due punti"
+            ],
+            [
+              "<em>L</em>",
+              "Vera lunghezza del pendio: la distanza lungo il terreno, l'ipotenusa"
+            ],
+            [
+              "<em>grado %</em>",
+              "Pendenza percentuale: altezza per unità di distanza 100"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "La lunghezza del pendio deriva dal teorema di Pitagora: l'ipotenusa del triangolo rettangolo formato dall'altezza e dalla distanza. Per pendii dolci sotto 10%, la lunghezza del pendio è inferiore a 0.5% più lunga della distanza orizzontale; per una pendenza 45° è circa il 41% più lungo."
+        }
+      ]
+    },
+    {
+      "id": "how-to",
+      "h2": "Come utilizzare il Calcolatore di pendenza altezza e distanza",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Dall'altezza e dalla distanza"
+        },
+        {
+          "type": "p",
+          "text": "Scegliere la modalità Altezza e Distanza, inserire la variazione di altezza e la distanza orizzontale nella stessa unità, quindi premere Calcola pendenza. Il calcolatore fornisce la pendenza, l'angolo, il rapporto e la lunghezza effettiva della pendenza."
+        },
+        {
+          "type": "h3",
+          "text": "Da un grado e da una distanza"
+        },
+        {
+          "type": "p",
+          "text": "Scegli la modalità Pendenza e distanza, inserisci la pendenza percentuale e la distanza orizzontale. Il calcolatore moltiplica la pendenza per la distanza per trovare la variazione di altezza, quindi fornisce l'angolo e la lunghezza della pendenza."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Esempi di calcolatori di pendenza per altezza e distanza",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ciascun esempio riportato di seguito mostra il calcolo completo. Seleziona &ldquo;Tprova questo esempio&rdquo; per caricarlo nella calcolatrice sopra."
+        },
+        {
+          "type": "example",
+          "title": "Esempio 1 — Un sentiero escursionistico",
+          "given": "Dato: dislivello = 300 m, distanza orizzontale = 2,000 m.",
+          "steps": [
+            "Grado = (300 / 2,000) × 100 = 15%.",
+            "Angolo = arctan(300 / 2,000) = arctan(0.15) = 8.53°.",
+            "Lunghezza pendenza = √(300² + 2,000²) = √4,090,000 = 2,022.37 m."
+          ],
+          "answer": "Risposta: pendenza 15% a 8.53°, con una lunghezza effettiva del sentiero di 2,022.37 m.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "2000",
+            "y2": "300"
+          },
+          "mode": "height-distance"
+        },
+        {
+          "type": "example",
+          "title": "Esempio 2 — Un dislivello di 15 metri su 100 metri",
+          "given": "Dato: dislivello = 15 m, distanza orizzontale = 100 m.",
+          "steps": [
+            "Grado = (15 / 100) × 100 = 15%.",
+            "Angolo = arctan(0.15) = 8.53°.",
+            "Lunghezza pendenza = √(15² + 100²) = √10,225 = 101.12 m."
+          ],
+          "answer": "Risposta: pendenza 15% a 8.53°, lunghezza pendenza 101.12 m.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "100",
+            "y2": "15"
+          },
+          "mode": "height-distance"
+        },
+        {
+          "type": "example",
+          "title": "Esempio 3 — Altezza da una pendenza 15%.",
+          "given": "Dato: pendenza = 15%, distanza orizzontale = 2,000 m.",
+          "steps": [
+            "Convertire la pendenza in pendenza decimale: m = 15 / 100 = 0.15.",
+            "Moltiplicare per la distanza: altezza = 0.15 × 2,000 = 300 m.",
+            "Angolo = arctan(0.15) = 8.53°."
+          ],
+          "answer": "Risposta: il dislivello è di 300 m.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "2000",
+            "y2": "300"
+          },
+          "mode": "height-distance"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Casi particolari e limitazioni",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "La distanza deve essere orizzontale. Se si misura solo la distanza lungo la pendenza, la distanza orizzontale è √(lunghezza pendenza² − altezza²)."
+        },
+        {
+          "type": "p",
+          "text": "Una distanza orizzontale pari a zero significa che i due punti sono direttamente uno sopra l'altro: la pendenza è indefinita, non infinita."
+        },
+        {
+          "type": "p",
+          "text": "Una variazione di altezza negativa significa che il terreno cade tra i punti. Il grado è negativo e la lunghezza del pendio è ancora l'ipotenusa del triangolo."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Calcolatori correlati",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Calcolatore di pendenza",
+              "href": "/",
+              "description": "trovare la pendenza di una linea da due punti, un'equazione o dislivello e distanza."
+            },
+            {
+              "name": "Calcolatore di pendenza percentuale",
+              "href": "/slope-percentage-calculator/",
+              "description": "convertire una pendenza in una percentuale o una percentuale nuovamente in una pendenza decimale."
+            },
+            {
+              "name": "Calcolatore di conversione da pendenza a gradi",
+              "href": "/slope-to-degrees-calculator/",
+              "description": "convertire una pendenza in un angolo in gradi o un angolo in una pendenza."
+            },
+            {
+              "name": "Calcolatore di grado di pendenza",
+              "href": "/slope-grade-calculator/",
+              "description": "lavorare direttamente con il grado percentuale."
+            },
+            {
+              "name": "Calcolatore di pendenza stradale",
+              "href": "/road-slope-calculator/",
+              "description": "lavorare con i gradi stradali e il dislivello per miglio."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Domande frequenti",
+    "items": [
+      {
+        "question": "Qual è la differenza tra altezza ed elevazione?",
+        "answer": "L'altitudine è misurata da un dato di riferimento, solitamente il livello del mare, mentre l'altezza è una misura relativa tra due punti. Per il calcolo della pendenza è necessaria l'altezza, ovvero la differenza di elevazione tra i due punti, non le loro elevazioni assolute."
+      },
+      {
+        "question": "Dovrei usare la distanza orizzontale o la distanza inclinata?",
+        "answer": "Utilizzare sempre la distanza orizzontale (distanza sulla mappa) per i calcoli della pendenza. La pendenza è il dislivello rispetto alla distanza, dove la distanza è orizzontale. Se disponi solo della distanza inclinata, il componente orizzontale è √(distanza inclinata² − altezza²)."
+      },
+      {
+        "question": "Perché la lunghezza del pendio è maggiore della distanza orizzontale?",
+        "answer": "La lunghezza del pendio è l'ipotenusa del triangolo rettangolo formato da altezza e distanza, quindi è sempre più lunga di entrambi i lati. Per pendenze dolci inferiori al 10% la differenza è inferiore al 0.5%; per una pendenza 45° è circa 41%."
+      },
+      {
+        "question": "Come trovi l'altezza da un grado?",
+        "answer": "Moltiplicare la pendenza decimale per la distanza: altezza = (pendenza / 100) distanza ×. Ad esempio, una pendenza 15% su 2,000 m dà 0.15 × 2,000 = 300 m di dislivello."
+      },
+      {
+        "question": "La variazione di altezza può essere negativa?",
+        "answer": "SÌ. Una variazione di altezza negativa significa che il terreno cade tra i due punti e la pendenza è negativa. La lunghezza della pendenza è la stessa in entrambi i casi."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Come utilizzare il Calcolatore di pendenza altezza e distanza",
+    "steps": [
+      {
+        "name": "Dall'altezza e dalla distanza",
+        "text": "Scegliere la modalità Altezza e Distanza, inserire la variazione di altezza e la distanza orizzontale nella stessa unità, quindi premere Calcola pendenza. Il calcolatore fornisce la pendenza, l'angolo, il rapporto e la lunghezza effettiva della pendenza."
+      },
+      {
+        "name": "Da un grado e da una distanza",
+        "text": "Scegli la modalità Pendenza e distanza, inserisci la pendenza percentuale e la distanza orizzontale. Il calcolatore moltiplica la pendenza per la distanza per trovare la variazione di altezza, quindi fornisce l'angolo e la lunghezza della pendenza."
+      }
+    ]
+  },
+  "tryIt": "Prova questo esempio",
+  "breadcrumbs": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Calcolatore di pendenza da altezza e distanza"
+    }
+  ],
+  "authorNote": "<strong>Autore: James Smith</strong><br />\nI contenuti matematici di questa pagina seguono gli <a href=\"/editorial-policy/\">standard editoriali</a> di CalculatorSlope: le formule sono verificate, gli esempi sono ricavati dalla calcolatrice stessa e i casi particolari sono indicati chiaramente."
+}

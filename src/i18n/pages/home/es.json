@@ -1,0 +1,688 @@
+{
+  "slug": "",
+  "title": "Calculadora de pendientes con pasos y gráfica 2027 | CalculatorSlope",
+  "description": "Calcula la pendiente de una recta a partir de dos puntos, una ecuación o la subida y el recorrido. Obtén fracciones exactas, decimales, gráficas y soluciones paso a paso en 2027.",
+  "h1": "Calculadora de pendientes con pasos y gráfica",
+  "lead": "Encuentra la pendiente de una línea desde dos puntos, una ecuación, una gráfica o subida y recorrido. Obtén resultados instantáneos, gráficos interactivos y soluciones paso a paso.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "calculadora de pendiente",
+      "modeLabel": "Modo de calculadora",
+      "modeTwoPoints": "Dos puntos",
+      "modeEquation": "Ecuación",
+      "modeRiseRun": "Subida y recorrido",
+      "modeGraph": "Gráfica",
+      "modeTable": "Mesa",
+      "graphModeHint": "Consejo: arrastra los puntos en el gráfico o haz clic en el gráfico para mover el punto más cercano. Las coordenadas a continuación se actualizan automáticamente.",
+      "pointALegend": "Punto A",
+      "pointBLegend": "Punto B",
+      "x1Label": "X₁",
+      "y1Label": "Y₁",
+      "x2Label": "X₂",
+      "y2Label": "Y₂",
+      "inputHintPoints": "Introduce un número, un decimal o una fracción.",
+      "equationLabel": "ecuación lineal",
+      "equationHint": "Introduce una ecuación como y = 2x + 1, y = −1/2x + 3, 2x + 4y = 12 o x = 4.",
+      "riseLabel": "Subida (cambio vertical)",
+      "runLabel": "Recorrido (cambio horizontal)",
+      "tableHint": "Introduce pares de coordenadas en la tabla, luego elige qué dos filas usar como Punto A y Punto B.",
+      "tableHeaderA": "Punto A",
+      "tableHeaderB": "Punto B",
+      "tableHeaderX": "incógnita",
+      "tableHeaderY": "Y",
+      "tableRemoveHeader": "Quitar fila",
+      "addRowButton": "Agregar fila",
+      "calculateButton": "Calcular pendiente",
+      "resetButton": "Restablecer",
+      "tryExampleButton": "Probar un ejemplo",
+      "resultsHeading": "Resultado",
+      "resultEmptyInitial": "Introduce las coordenadas de dos puntos para calcular la pendiente.",
+      "resultLabel": "Pendiente",
+      "primaryUndefined": "No definida",
+      "copyButton": "Copiar resultado",
+      "graphSummary": "Gráfica",
+      "zoomInButton": "Acercar",
+      "zoomOutButton": "Alejar",
+      "graphResetButton": "Restablecer gráfica",
+      "detailsSummary": "Resultados detallados",
+      "detailExactSlope": "Pendiente exacta",
+      "detailDecimalSlope": "Pendiente decimal",
+      "detailClassification": "Clasificación",
+      "detailRise": "Subida",
+      "detailRun": "Recorrido",
+      "detailLineEquation": "Ecuación lineal",
+      "detailYIntercept": "Intersección con y",
+      "detailXIntercept": "Intersección con x",
+      "detailSlopePercentage": "Porcentaje de pendiente",
+      "detailSignedAngle": "Ángulo de pendiente firmado",
+      "stepsHeading": "Solución paso a paso",
+      "stepsEmpty": "Los pasos del cálculo aparecerán aquí después de calcular la pendiente.",
+      "classificationPositive": "Pendiente positiva",
+      "classificationNegative": "Pendiente negativa",
+      "classificationZero": "Pendiente cero",
+      "classificationUndefined": "Pendiente no definida",
+      "classificationIdentical": "Sin línea única",
+      "graphTitle": "Gráfica de pendiente",
+      "graphDescription": "Gráfico interactivo que muestra la línea que pasa por los dos puntos. Arrastra un punto para cambiarlo o use las teclas de flecha cuando un punto esté enfocado.",
+      "graphAriaLabel": "Gráfica de coordenadas interactiva",
+      "graphUndefinedSlopeLabel": "Pendiente no definida",
+      "graphEmptyText": "Introduce dos puntos para trazar la recta."
+    },
+    "templates": {
+      "step1Title": "Paso 1: Identificar los dos puntos",
+      "step1Detail": "Los dos puntos son A {pointA} y B {pointB}. El punto A da x₁ = {x1} e y₁ = {y1}; el punto B da x₂ = {x2} y y₂ = {y2}.",
+      "step1Result": "A {pointA}, B {pointB}",
+      "stepIdenticalTitle": "Paso 2: Comprobar si los puntos determinan una recta",
+      "stepIdenticalDetail": "Ambos puntos son {pointA}, por lo que x₂ − x₁ = 0 y y₂ − y₁ = 0. Dos puntos idénticos no determinan una línea única: infinitas líneas pasan por un solo punto, por lo que no hay una única pendiente que calcular.",
+      "stepIdenticalResult": "Sin línea única",
+      "step2Title": "Paso 2: Escribe la fórmula de la pendiente.",
+      "step2Formula": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "step2Detail": "La pendiente m es el cambio en y (la subida) dividido por el cambio en x (el recorrido).",
+      "step2Result": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "step3Title": "Paso 3: Sustituir las coordenadas",
+      "step3Substitution": "m = ({y2} − {y1}) / ({x2} − {x1})",
+      "step3Detail": "Reemplace y₂ con {y2}, y₁ con {y1}, x₂ con {x2} y x₁ con {x1}.",
+      "step3Result": "m = ({y2} − {y1}) / ({x2} − {x1})",
+      "step4Title": "Paso 4: Calcular la subida y el recorrido",
+      "step4Detail": "Subida = y₂ − y₁ = {y2} − {y1} = {rise}. Recorrido = x₂ − x₁ = {x2} − {x1} = {run}.",
+      "step4Result": "Subida = {rise}, Recorrido = {run}",
+      "step5UndefinedTitle": "Paso 5: Divide la subida por el recorrido",
+      "step5UndefinedDetail": "El recorrido es 0, por lo que la pendiente sería m = {rise} / 0. La división por cero no está definida, por lo que esta pendiente no se puede calcular como un número.",
+      "step5UndefinedResult": "m = indefinido",
+      "step6UndefinedTitle": "Paso 6: Indique el resultado",
+      "step6UndefinedDetail": "La línea que pasa por los dos puntos es vertical y una línea vertical tiene una pendiente indefinida.",
+      "step6UndefinedResult": "La pendiente no está definida",
+      "step5Title": "Paso 5: Simplifica la fracción",
+      "step5ZeroDetail": "La subida es 0, por lo que m = 0 / {run} = 0. Un numerador cero siempre da una pendiente de 0.",
+      "step5ZeroResult": "m = 0",
+      "step5GcdDetail": "Divide el numerador y el denominador por su máximo común divisor, {gcd}: {rise} / {run} = {slope}.",
+      "step5GcdResult": "m = {slope}",
+      "step5SimpleDetail": "La fracción {rise}/{run} ya se encuentra en su forma más simple.",
+      "step5SimpleResult": "m = {slope}",
+      "step5ExactDetail": "La pendiente ya está en su forma más simple como la fracción exacta {slope}.",
+      "step5ExactResult": "m = {slope}",
+      "step6Title": "Paso 6: Indique el resultado",
+      "step6Detail": "La pendiente de la recta que pasa por {pointA} y {pointB} es {slope}.",
+      "step6Result": "m = {slope}",
+      "step6ApproxDetail": "La pendiente de la línea que pasa por {pointA} y {pointB} es {slope}, que es aproximadamente {decimal} como decimal.",
+      "step6ApproxResult": "m = {slope} ≈ {decimal}",
+      "primaryDecimalExact": "Aproximación decimal: {decimal}",
+      "primaryDecimalApprox": "Aproximación decimal: ≈ {decimal}",
+      "primaryNotePositive": "Pendiente positiva: la recta sube de izquierda a derecha.",
+      "primaryNoteNegative": "Pendiente negativa: la recta baja de izquierda a derecha.",
+      "primaryNoteZero": "Pendiente cero: la línea es horizontal.",
+      "primaryNoteUndefined": "Pendiente indefinida: la línea es vertical. La pendiente no está definida porque el cambio horizontal es cero.",
+      "primaryNoteIdentical": "Los puntos son idénticos, por lo que no determinan una recta única.",
+      "errorEmpty": "Comprueba las entradas anteriores: la pendiente aún no se puede calcular.",
+      "errorDegenerateAll": "Esta ecuación la satisfacen todos los puntos, por lo que no determina una línea recta única.",
+      "errorDegenerateNone": "Esta ecuación no tiene solución, por lo que no representa una línea recta.",
+      "errorNoUniqueLine": "Esta ecuación no representa una única recta.",
+      "errorChooseTwoRows": "Elige dos filas de la tabla para calcular la pendiente.",
+      "graphDescEmpty": "Aún no se muestra ninguna gráfica. Introduce valores válidos para trazar la recta.",
+      "graphDescIdentical": "Ambos puntos son {pointA}, por lo que no se puede trazar una línea única.",
+      "graphDescUndefined": "Gráfica de la línea vertical que pasa por {pointA} y {pointB}. La pendiente no está definida.",
+      "graphDescLine": "Gráfica de la recta que pasa por {pointA} y {pointB}. La recta {direction} con pendiente {slope}.",
+      "directionPositive": "se eleva de izquierda a derecha",
+      "directionNegative": "cae de izquierda a derecha",
+      "directionZero": "es horizontal",
+      "graphRunLabel": "Recorrido: {run}",
+      "graphRiseLabel": "Subida: {rise}",
+      "graphPointAriaDraggable": "Apunte {point} a ({x}, {y}). Utiliza las teclas de flecha para moverlo.",
+      "graphPointAriaStatic": "Punto {point} en ({x}, {y})",
+      "statusIdentical": "No hay línea única: los puntos son idénticos.",
+      "statusUndefined": "La pendiente no está definida. La línea es vertical.",
+      "statusResult": "La pendiente es {slope}. {classification}.",
+      "statusReset": "Calculadora restablecida. Introduce valores para calcular la pendiente.",
+      "copyTitle": "Calculadora de pendiente — CalculatorSlope",
+      "copyPoints": "Puntos: A {pointA}, B {pointB}",
+      "copySlope": "Pendiente: {slope} (exacta), decimal {decimal}",
+      "copySlopeClassification": "Pendiente: {classification}",
+      "copyClassification": "Clasificación: {classification}",
+      "copyRiseRun": "Subida: {rise}, Recorrido: {run}",
+      "copyEquation": "Ecuación: {equation}",
+      "copyEquationEmpty": "Ecuación: -",
+      "copyYIntercept": "Intersección en Y: {value}",
+      "copyXIntercept": "Intercepción X: {value}",
+      "copyPercent": "Porcentaje de pendiente: {value}",
+      "copyAngle": "Ángulo de pendiente firmado: {value}",
+      "copySuccess": "Copiado al portapapeles.",
+      "copyFailed": "No se pudo copiar; selecciona los resultados manualmente.",
+      "tableRowAAria": "Utiliza la fila {row} como punto A",
+      "tableRowBAria": "Utiliza la fila {row} como punto B",
+      "tableRowXAria": "Fila {row} Valor X",
+      "tableRowYAria": "Valor de fila {row} Y",
+      "tableRemoveAria": "Eliminar fila {row}",
+      "tableRemoveButton": "Eliminar",
+      "intervalSlope": "Filas {a} → {b}: pendiente {slope}",
+      "intervalSlopeEmpty": "Filas {a} → {b}: —",
+      "intervalSlopesPrefix": "Pendientes de intervalo — {intervals}"
+    }
+  },
+  "webAppName": "Calculadora de pendientes",
+  "includeWebSite": true,
+  "sections": [
+    {
+      "id": "what-is-a-slope-calculator",
+      "h2": "¿Qué es una calculadora de pendiente?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/slope-calculator-diagram.svg",
+          "alt": "Diagrama de la calculadora de pendiente: m = 2 — la línea y = 2x − 1 hasta (2, 3) y (6, 11)",
+          "caption": "Calculadora de pendiente - m = 2 - la línea y = 2x − 1 hasta (2, 3) y (6, 11)",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Una **Calculadora de pendiente** encuentra la pendiente de una línea recta, un número que describe qué tan pronunciada es la línea y si sube o baja a medida que te mueves de izquierda a derecha. Dale a la calculadora dos puntos en la recta y te devolverá la pendiente como una fracción exacta y un decimal, junto con la ecuación de la recta&rsquo;s y un gráfico interactivo."
+        },
+        {
+          "type": "p",
+          "text": "La pendiente se utiliza en álgebra y geometría siempre que una relación de línea recta sea importante: encontrar la ecuación de una línea, comparar tasas de cambio o leer valores de una gráfica. Cuanto más pronunciada es la línea, mayor es la pendiente; una línea plana tiene pendiente cero y una línea vertical no tiene pendiente alguna."
+        }
+      ]
+    },
+    {
+      "id": "slope-formula",
+      "h2": "Fórmula de pendiente",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "m = \\frac{y_2 - y_1}{x_2 - x_1}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Símbolo",
+            "Significado"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Pendiente de la recta"
+            ],
+            [
+              "<em>x&#8321;, y&#8321;</em>",
+              "Coordenadas del primer punto."
+            ],
+            [
+              "<em>x&#8322;, y&#8322;</em>",
+              "Coordenadas del segundo punto."
+            ],
+            [
+              "<em>&Delta;y = y&#8322; &minus; y&#8321;</em>",
+              "Cambio vertical (subida)"
+            ],
+            [
+              "<em>&Delta;x = x&#8322; &minus; x&#8321;</em>",
+              "Cambio horizontal (recorrido)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "La pendiente es la razón entre el cambio vertical y el cambio horizontal. El denominador no puede ser cero: cuando x&#8322; = x&#8321;, los dos puntos comparten la misma coordenada x, la línea es vertical y la pendiente no está definida."
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "h2": "Cómo utilizar la calculadora de pendiente",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Calcular la pendiente desde dos puntos"
+        },
+        {
+          "type": "p",
+          "text": "Elige el modo Dos puntos, introduce las coordenadas del punto A y el punto B, luego pulsa Calcular pendiente. La calculadora muestra la fracción exacta, el valor decimal, la ecuación lineal y la gráfica."
+        },
+        {
+          "type": "h3",
+          "text": "Calcular la pendiente a partir de una ecuación"
+        },
+        {
+          "type": "p",
+          "text": "Elige el modo Ecuación e introduce una ecuación lineal, por ejemplo y = 2x + 1. La calculadora lee la pendiente de la ecuación y dibuja la línea correspondiente."
+        },
+        {
+          "type": "h3",
+          "text": "Calcular la pendiente con Subida y recorrido"
+        },
+        {
+          "type": "p",
+          "text": "Elige el modo Subida y recorrido e introduce la subida (cambio vertical) y el recorrido (cambio horizontal). La pendiente es de subida dividida por recorrido."
+        },
+        {
+          "type": "h3",
+          "text": "Calcular la pendiente a partir de un gráfico o una tabla"
+        },
+        {
+          "type": "p",
+          "text": "En el modo Gráfico, arrastra los dos puntos del gráfico o haz clic en el gráfico para mover el punto más cercano. En el modo Tabla, introduce pares de coordenadas en la tabla y elige dos filas para usar como puntos. Ambos modos actualizan el resultado, los pasos y el gráfico juntos."
+        }
+      ]
+    },
+    {
+      "id": "types-of-slope",
+      "h2": "Tipos de pendiente",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cada línea recta se divide en uno de cuatro tipos, determinados por el signo de su pendiente."
+        },
+        {
+          "type": "typeGrid",
+          "cards": [
+            {
+              "src": "/images/slope-calculator-positive-slope-graph.svg",
+              "alt": "Diagrama de la calculadora de pendiente: gráfico de una línea con pendiente positiva, que se eleva de izquierda a derecha",
+              "width": 320,
+              "height": 200,
+              "heading": "Pendiente Positiva",
+              "text": "Una recta con pendiente positiva sube de izquierda a derecha. A medida que x aumenta, y aumenta. La recta que pasa por (2, 3) y (6, 11) tiene una pendiente de 2."
+            },
+            {
+              "src": "/images/slope-calculator-negative-slope-graph.svg",
+              "alt": "Diagrama de la calculadora de pendiente: gráfico de una línea con pendiente negativa, que cae de izquierda a derecha",
+              "width": 320,
+              "height": 200,
+              "heading": "Pendiente negativa",
+              "text": "Una recta con pendiente negativa cae de izquierda a derecha. A medida que x aumenta, y disminuye. La recta que pasa por (1, 5) y (4, &minus;1) tiene una pendiente de &minus;2."
+            },
+            {
+              "src": "/images/slope-calculator-horizontal-line-zero-slope.svg",
+              "alt": "Diagrama de la calculadora de pendiente: gráfica de una línea horizontal con pendiente cero",
+              "width": 320,
+              "height": 200,
+              "heading": "Pendiente Cero",
+              "text": "Una recta horizontal tiene pendiente cero. El valor de y nunca cambia, por lo que la subida es 0 y 0 dividido por cualquier recorrido distinta de cero es 0. Los puntos (2, 4) y (7, 4) dan una pendiente de 0."
+            },
+            {
+              "src": "/images/slope-calculator-vertical-line-undefined-slope.svg",
+              "alt": "Diagrama de calculadora de pendiente: gráfico de una línea vertical con pendiente indefinida",
+              "width": 320,
+              "height": 200,
+              "heading": "Pendiente indefinida",
+              "text": "Una línea vertical tiene una pendiente indefinida. El valor de x nunca cambia, por lo que el recorrido es 0 y la división por cero no está definida. Los puntos (3, 1) y (3, 8) forman una línea vertical."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Ejemplos de calculadora de pendiente",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cada ejemplo a continuación muestra el cálculo completo. Selecciona &ldquo;Try This Ejemplo&rdquo; para cargarlo en la calculadora de arriba."
+        },
+        {
+          "type": "example",
+          "title": "Ejemplo 1: pendiente positiva",
+          "given": "Dado: A = (2, 3) y B = (6, 11).",
+          "steps": [
+            "Sustituya en la fórmula de la pendiente: m = (11 − 3) / (6 − 2).",
+            "Calcula la subida y el recorrido: subida = 8, recorrido = 4.",
+            "Simplifique: m = 8 / 4 = 2."
+          ],
+          "answer": "Respuesta: m = 2. La ecuación de la recta es y = 2x − 1.",
+          "mode": "two-points",
+          "values": {
+            "x1": "2",
+            "y1": "3",
+            "x2": "6",
+            "y2": "11"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Ejemplo 2: pendiente negativa",
+          "given": "Dado: A = (1, 5) y B = (4, −1).",
+          "steps": [
+            "Sustituya en la fórmula de la pendiente: m = (−1 − 5) / (4 − 1).",
+            "Calcula la subida y el recorrido: subida = −6, recorrido = 3.",
+            "Simplifique: m = −6 / 3 = −2."
+          ],
+          "answer": "Respuesta: m = −2. La línea cae de izquierda a derecha.",
+          "mode": "two-points",
+          "values": {
+            "x1": "1",
+            "y1": "5",
+            "x2": "4",
+            "y2": "-1"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Ejemplo 3: pendiente fraccionaria",
+          "given": "Dado: A = (1, 2) y B = (5, 5).",
+          "steps": [
+            "Sustituya en la fórmula de la pendiente: m = (5 − 2) / (5 − 1).",
+            "Calcula la subida y el recorrido: subida = 3, recorrido = 4.",
+            "La fracción 3 / 4 ya está en su forma más simple."
+          ],
+          "answer": "Respuesta: m = 3/4 = 0.75.",
+          "mode": "two-points",
+          "values": {
+            "x1": "1",
+            "y1": "2",
+            "x2": "5",
+            "y2": "5"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Ejemplo 4: línea horizontal",
+          "given": "Dado: A = (2, 4) y B = (7, 4).",
+          "steps": [
+            "Sustituya en la fórmula de la pendiente: m = (4 − 4) / (7 − 2).",
+            "La subida es 0 y el recorrido es 5.",
+            "Simplifique: m = 0 / 5 = 0."
+          ],
+          "answer": "Respuesta: m = 0. La línea es horizontal.",
+          "mode": "two-points",
+          "values": {
+            "x1": "2",
+            "y1": "4",
+            "x2": "7",
+            "y2": "4"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Ejemplo 5: línea vertical",
+          "given": "Dado: A = (3, 1) y B = (3, 8).",
+          "steps": [
+            "Sustituya en la fórmula de la pendiente: m = (8 − 1) / (3 − 3).",
+            "La subida es 7 y el recorrido es 0.",
+            "La división por cero no está definida, por lo que no hay pendiente."
+          ],
+          "answer": "Respuesta: la pendiente no está definida. La línea es vertical.",
+          "mode": "two-points",
+          "values": {
+            "x1": "3",
+            "y1": "1",
+            "x2": "3",
+            "y2": "8"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Ejemplo 6: puntos idénticos",
+          "given": "Dado: A = (2, 3) y B = (2, 3).",
+          "steps": [
+            "La subida es 3 − 3 = 0 y el recorrido es 2 − 2 = 0.",
+            "Dos puntos idénticos no determinan una recta única."
+          ],
+          "answer": "Respuesta: no hay pendiente que calcular. Los puntos no determinan una recta única.",
+          "mode": "two-points",
+          "values": {
+            "x1": "2",
+            "y1": "3",
+            "x2": "2",
+            "y2": "3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Calculadoras relacionadas",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cada calculadora en CalculatorSlope, agrupada según su finalidad. Cada herramienta es interactiva y muestra su funcionamiento paso a paso."
+        },
+        {
+          "type": "search"
+        },
+        {
+          "type": "relatedGroups"
+        },
+        {
+          "type": "p",
+          "text": "<a href=\"/calculators/\">Explore todas las calculadoras de pendientes</a> en una sola página."
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Preguntas frecuentes",
+    "items": [
+      {
+        "question": "¿Cómo encuentras la pendiente entre dos puntos?",
+        "answer": "Utiliza la fórmula m = (y₂ − y₁) / (x₂ − x₁). Resta las coordenadas y, resta las coordenadas x y luego divide. Por ejemplo, los puntos (2, 3) y (6, 11) dan (11 − 3) / (6 − 2) = 8 / 4 = 2."
+      },
+      {
+        "question": "¿Cuál es la fórmula de la pendiente?",
+        "answer": "La fórmula de la pendiente es m = (y₂ − y₁) / (x₂ − x₁), donde (x₁, y₁) y (x₂, y₂) son dos puntos de la recta. En palabras, la pendiente es la subida sobre el recorrido: el cambio vertical dividido por el cambio horizontal."
+      },
+      {
+        "question": "¿Puede una pendiente ser negativa?",
+        "answer": "Sí. Una pendiente negativa significa que la línea cae a medida que se mueve de izquierda a derecha. Por ejemplo, la línea que pasa por (1, 5) y (4, −1) tiene una pendiente de −2."
+      },
+      {
+        "question": "¿Cuál es la pendiente de una recta horizontal?",
+        "answer": "La pendiente de una recta horizontal es 0. Los valores de y son iguales, por lo que la subida es 0 y 0 dividido por cualquier recorrido distinta de cero es 0."
+      },
+      {
+        "question": "¿Por qué la pendiente de una recta vertical no está definida?",
+        "answer": "Una línea vertical tiene la misma coordenada x en cada punto, por lo que el cambio horizontal (recorrido) es 0. La pendiente es la subida dividida por el recorrido y la división por cero no está definida, por lo que una línea vertical no tiene pendiente."
+      },
+      {
+        "question": "¿Puedo calcular la pendiente usando fracciones y decimales?",
+        "answer": "Sí. Introduce fracciones como 1/2 o decimales como 0.75 en cualquier campo de coordenadas. La calculadora devuelve la fracción simplificada exacta junto con el valor decimal."
+      },
+      {
+        "question": "¿Cómo encuentro la pendiente de una ecuación lineal?",
+        "answer": "Si la ecuación se escribe como y = mx + b, la pendiente es m, el número multiplicado por x. Por ejemplo, y = 2x + 1 tiene una pendiente de 2. También puede cambiar esta calculadora al modo Ecuación e ingresar la ecuación directamente."
+      },
+      {
+        "question": "¿Qué sucede cuando ambos puntos de coordenadas son idénticos?",
+        "answer": "Dos puntos idénticos no determinan una línea única (infinidad de líneas pasan por un solo punto), por lo que no hay pendiente que calcular. La calculadora informa \"No hay una línea única\" en lugar de una pendiente."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Cómo utilizar la calculadora de pendiente",
+    "steps": [
+      {
+        "name": "Calcular la pendiente desde dos puntos",
+        "text": "Elige el modo Dos puntos, introduce las coordenadas del punto A y el punto B, luego pulsa Calcular pendiente. La calculadora muestra la fracción exacta, el valor decimal, la ecuación lineal y la gráfica."
+      },
+      {
+        "name": "Calcular la pendiente a partir de una ecuación",
+        "text": "Elige el modo Ecuación e introduce una ecuación lineal, por ejemplo y = 2x + 1. La calculadora lee la pendiente de la ecuación y dibuja la línea correspondiente."
+      },
+      {
+        "name": "Calcular la pendiente con Subida y recorrido",
+        "text": "Elige el modo Subida y recorrido e introduce la subida (cambio vertical) y el recorrido (cambio horizontal). La pendiente es de subida dividida por recorrido."
+      },
+      {
+        "name": "Calcular la pendiente a partir de un gráfico o una tabla",
+        "text": "En el modo Gráfico, arrastra los dos puntos del gráfico o haz clic en el gráfico para mover el punto más cercano. En el modo Tabla, introduce pares de coordenadas en la tabla y elige dos filas para usar como puntos. Ambos modos actualizan el resultado, los pasos y el gráfico juntos."
+      }
+    ]
+  },
+  "tryIt": "Prueba este ejemplo",
+  "breadcrumbs": [],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nEl contenido matemático de esta página sigue los estándares editoriales de CalculatorSlope: las fórmulas son\nverificado, los ejemplos se trabajan desde la propia calculadora, y\nLos casos especiales se indican claramente.",
+  "relatedGroups": [
+    {
+      "heading": "Matemáticas básicas",
+      "entries": [
+        {
+          "name": "Calculadora de forma pendiente-intersección",
+          "href": "/slope-intercept-form-calculator/",
+          "description": "Encuentra la pendiente y la intersección con el eje y de una recta en la forma y = mx + b."
+        },
+        {
+          "name": "Calculadora de forma punto-pendiente",
+          "href": "/point-slope-form-calculator/",
+          "description": "Escribe una recta en forma punto-pendiente desde un punto y una pendiente."
+        },
+        {
+          "name": "Calculadora de ecuación de una recta",
+          "href": "/line-equation-calculator/",
+          "description": "Encuentra la ecuación de una recta que parte de dos puntos, en forma pendiente-intersección, punto-pendiente y forma estándar."
+        },
+        {
+          "name": "Calculadora de rectas paralelas y perpendiculares",
+          "href": "/parallel-perpendicular-line-calculator/",
+          "description": "Encuentra una línea paralela o perpendicular a una línea dada que pasa por un punto."
+        },
+        {
+          "name": "Calculadora de pendiente a partir de una tabla",
+          "href": "/table-slope-calculator/",
+          "description": "Encuentra la pendiente a partir de una tabla de valores, con el gráfico al lado."
+        },
+        {
+          "name": "Calculadora de subida sobre recorrido",
+          "href": "/rise-over-run-calculator/",
+          "description": "Encuentra pendiente, elevación o recorrido a partir de los otros dos valores."
+        },
+        {
+          "name": "Calculadora de tasa de cambio",
+          "href": "/average-rate-change-calculator/",
+          "description": "Encuentra la tasa de cambio promedio de una función durante un intervalo."
+        }
+      ]
+    },
+    {
+      "heading": "Conversiones",
+      "entries": [
+        {
+          "name": "Calculadora de porcentaje de pendiente",
+          "href": "/slope-percentage-calculator/",
+          "description": "Convierta una pendiente en una pendiente porcentual y una pendiente porcentual nuevamente en una pendiente."
+        },
+        {
+          "name": "Calculadora de pendiente a grados",
+          "href": "/slope-to-degrees-calculator/",
+          "description": "Convierta una pendiente en un ángulo en grados y los grados nuevamente en una pendiente."
+        },
+        {
+          "name": "Calculadora de razón de pendiente",
+          "href": "/slope-ratio-calculator/",
+          "description": "Expresa una pendiente como una razón, como 1:12."
+        },
+        {
+          "name": "Calculadora de conversión de pendientes",
+          "href": "/slope-conversion-calculator/",
+          "description": "Convierte una pendiente entre porcentaje, grados, proporción y decimal."
+        },
+        {
+          "name": "Calculadora de pendiente en porcentaje",
+          "href": "/slope-grade-calculator/",
+          "description": "Encuentra la pendiente de una pendiente como porcentaje, desde subida hasta recorrido."
+        }
+      ]
+    },
+    {
+      "heading": "Construcción y edificación",
+      "entries": [
+        {
+          "name": "Calculadora de pendiente de tejado",
+          "href": "/roof-pitch-calculator/",
+          "description": "Encuentra la inclinación del techo desde la elevación y el recorrido, como una proporción o un ángulo."
+        },
+        {
+          "name": "Calculadora de pendiente de rampa",
+          "href": "/ramp-slope-calculator/",
+          "description": "Comprobar la pendiente de una rampa desde su subida y recorrido."
+        },
+        {
+          "name": "Calculadora de pendiente de carretera",
+          "href": "/road-slope-calculator/",
+          "description": "Encuentra la pendiente de un camino a partir de su subida y recorrido."
+        },
+        {
+          "name": "Calculadora de pendiente de drenaje",
+          "href": "/drainage-slope-calculator/",
+          "description": "Encuentra la pendiente necesaria para que drene el agua, según la caída y la distancia."
+        },
+        {
+          "name": "Calculadora de pendiente de tubería",
+          "href": "/pipe-slope-calculator/",
+          "description": "Encuentra la pendiente de un tramo de tubería a partir de su caída y distancia."
+        },
+        {
+          "name": "Calculadora de pendiente para paisajismo",
+          "href": "/landscape-slope-calculator/",
+          "description": "Encuentra la pendiente del terreno para paisajismo y nivelación."
+        }
+      ]
+    },
+    {
+      "heading": "Accesibilidad",
+      "entries": [
+        {
+          "name": "Calculadora de rampa ADA",
+          "href": "/ada-ramp-calculator/",
+          "description": "Comprueba una rampa con la pendiente máxima ADA de 1:12 (8.33%)."
+        }
+      ]
+    },
+    {
+      "heading": "Medición y unidades",
+      "entries": [
+        {
+          "name": "Calculadora de pendiente por altura y distancia",
+          "href": "/height-distance-slope-calculator/",
+          "description": "Encuentra la altura, la distancia o la pendiente a partir de los otros dos valores."
+        },
+        {
+          "name": "Calculadora de pendiente en pies y pulgadas",
+          "href": "/feet-inches-slope-calculator/",
+          "description": "Calcula la pendiente con entradas de pies y pulgadas."
+        },
+        {
+          "name": "Calculadora de pendiente métrica",
+          "href": "/metric-slope-calculator/",
+          "description": "Calcular la pendiente con unidades métricas."
+        }
+      ]
+    },
+    {
+      "heading": "Datos y especializadas",
+      "entries": [
+        {
+          "name": "Calculadora de regresión lineal",
+          "href": "/linear-regression-calculator/",
+          "description": "Ajuste la línea de mejor ajuste de mínimos cuadrados a un conjunto de puntos de datos, con R² y residuos."
+        },
+        {
+          "name": "Calculadora de pendiente NumPy",
+          "href": "/numpy-slope-calculator/",
+          "description": "Encuentra la pendiente a la manera NumPy, con código ejecutable np.polyfit para sus datos."
+        },
+        {
+          "name": "Calculadora de pendiente QGIS",
+          "href": "/qgis-slope-calculator/",
+          "description": "Calcula la pendiente del terreno a partir de datos de elevación, como lo hace QGIS."
+        },
+        {
+          "name": "Calculadora de pendiente Desmos",
+          "href": "/desmos-slope-calculator/",
+          "description": "Encuentra la pendiente a partir de puntos o ecuaciones, al estilo Desmos, con un gráfico que se puede arrastrar."
+        },
+        {
+          "name": "Calculadora de pendiente de golf",
+          "href": "/golf-slope-calculator/",
+          "description": "Calcula el diferencial de hándicap de golf o el hándicap del campo a partir de la clasificación de la pendiente."
+        }
+      ]
+    }
+  ],
+  "search": {
+    "label": "Buscar calculadoras",
+    "placeholder": "Buscar calculadoras…",
+    "clearLabel": "Limpiar búsqueda",
+    "countTemplate": "Mostrando {shown} de {total} calculadoras",
+    "noResultsTemplate": "Ninguna calculadora coincide con «{query}». Prueba con otra búsqueda.",
+    "targetId": "related-calculators"
+  }
+}

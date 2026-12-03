@@ -1,0 +1,688 @@
+{
+  "slug": "",
+  "title": "Adımlı ve Grafikli Eğim Hesaplayıcı 2027 | CalculatorSlope",
+  "description": "Bir doğrunun eğimini iki noktadan, bir denklemden veya yükselme ve mesafeden hesaplayın. 2027'de tam kesirler, ondalık sayılar, grafikler ve adım adım çözümler alın.",
+  "h1": "Adımlı ve Grafikli Eğim Hesaplayıcı",
+  "lead": "Bir doğrunun eğimini iki noktadan, bir denklemden, bir grafikten veya yükselme ve mesafeden bulun. Anında sonuçlar, etkileşimli grafikler ve adım adım çözümler alın.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Eğim hesaplayıcı",
+      "modeLabel": "Hesaplayıcı modu",
+      "modeTwoPoints": "İki Nokta",
+      "modeEquation": "Denklem",
+      "modeRiseRun": "Yükselme ve Mesafe",
+      "modeGraph": "Grafik",
+      "modeTable": "Tablo",
+      "graphModeHint": "İpucu: grafikteki noktaları sürükleyin veya en yakın noktayı taşımak için grafiğe tıklayın. Aşağıdaki koordinatlar otomatik olarak güncellenir.",
+      "pointALegend": "A Noktası",
+      "pointBLegend": "B Noktası",
+      "x1Label": "X₁",
+      "y1Label": "Y₁",
+      "x2Label": "X₂",
+      "y2Label": "Y₂",
+      "inputHintPoints": "Bir sayı, ondalık veya kesir girin.",
+      "equationLabel": "Doğrusal denklem",
+      "equationHint": "y = 2x + 1, y = −1/2x + 3, 2x + 4y = 12 veya x = 4 gibi bir denklem girin.",
+      "riseLabel": "Yükselme (dikey değişim)",
+      "runLabel": "Mesafe (yatay değişim)",
+      "tableHint": "Tabloya koordinat çiftleri girin, ardından A Noktası ve B Noktası olarak hangi iki satırın kullanılacağını seçin.",
+      "tableHeaderA": "A Noktası",
+      "tableHeaderB": "B Noktası",
+      "tableHeaderX": "X",
+      "tableHeaderY": "Y",
+      "tableRemoveHeader": "Satırı kaldır",
+      "addRowButton": "Satır ekle",
+      "calculateButton": "Eğimi Hesapla",
+      "resetButton": "Sıfırla",
+      "tryExampleButton": "Örnek Dene",
+      "resultsHeading": "Sonuç",
+      "resultEmptyInitial": "Eğimi hesaplamak için iki noktanın koordinatlarını girin.",
+      "resultLabel": "Eğim",
+      "primaryUndefined": "Tanımsız",
+      "copyButton": "Sonucu Kopyala",
+      "graphSummary": "Grafik",
+      "zoomInButton": "Yakınlaştır",
+      "zoomOutButton": "Uzaklaştır",
+      "graphResetButton": "Grafiği sıfırla",
+      "detailsSummary": "Ayrıntılı sonuçlar",
+      "detailExactSlope": "Tam eğim",
+      "detailDecimalSlope": "Ondalık eğim",
+      "detailClassification": "Sınıflandırma",
+      "detailRise": "Yükselme",
+      "detailRun": "Mesafe",
+      "detailLineEquation": "Doğru denklemi",
+      "detailYIntercept": "Y-kesim noktası",
+      "detailXIntercept": "X-kesim noktası",
+      "detailSlopePercentage": "Eğim yüzdesi",
+      "detailSignedAngle": "İşaretli eğim açısı",
+      "stepsHeading": "Adım adım çözüm",
+      "stepsEmpty": "Hesaplama adımları, eğimi hesapladıktan sonra burada görünecek.",
+      "classificationPositive": "Pozitif eğim",
+      "classificationNegative": "Negatif eğim",
+      "classificationZero": "Sıfır eğim",
+      "classificationUndefined": "Tanımsız eğim",
+      "classificationIdentical": "Tek bir doğru yok",
+      "graphTitle": "Eğim grafiği",
+      "graphDescription": "İki noktadan geçen doğruyu gösteren etkileşimli grafik. Bir noktayı değiştirmek için sürükleyin veya nokta odaktayken ok tuşlarını kullanın.",
+      "graphAriaLabel": "Etkileşimli koordinat grafiği",
+      "graphUndefinedSlopeLabel": "Tanımsız eğim",
+      "graphEmptyText": "Doğruyu çizmek için iki nokta girin."
+    },
+    "templates": {
+      "step1Title": "Adım 1: İki noktayı belirleyin",
+      "step1Detail": "İki nokta A {pointA} ve B {pointB}'dir. A noktası x₁ = {x1} ve y₁ = {y1} verir; B noktası x₂ = {x2} ve y₂ = {y2} verir.",
+      "step1Result": "A {pointA}, B {pointB}",
+      "stepIdenticalTitle": "Adım 2: Noktaların bir doğru belirleyip belirlemediğini kontrol edin",
+      "stepIdenticalDetail": "Her iki nokta da {pointA} olduğundan x₂ − x₁ = 0 ve y₂ − y₁ = 0 olur. İki özdeş nokta tek bir doğru belirlemez — bir noktadan sonsuz sayıda doğru geçer — bu nedenle hesaplanacak tek bir eğim yoktur.",
+      "stepIdenticalResult": "Tek bir doğru yok",
+      "step2Title": "Adım 2: Eğim formülünü yazın",
+      "step2Formula": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "step2Detail": "Eğim m, y'deki değişimin (yükselmenin) x'teki değişime (mesafeye) bölünmesidir.",
+      "step2Result": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "step3Title": "Adım 3: Koordinatları yerine koyun",
+      "step3Substitution": "m = ({y2} − {y1}) / ({x2} − {x1})",
+      "step3Detail": "y₂ yerine {y2}, y₁ yerine {y1}, x₂ yerine {x2} ve x₁ yerine {x1} koyun.",
+      "step3Result": "m = ({y2} − {y1}) / ({x2} − {x1})",
+      "step4Title": "Adım 4: Yükselmeyi ve mesafeyi hesaplayın",
+      "step4Detail": "Yükselme = y₂ − y₁ = {y2} − {y1} = {rise}. Mesafe = x₂ − x₁ = {x2} − {x1} = {run}.",
+      "step4Result": "Yükselme = {rise}, Mesafe = {run}",
+      "step5UndefinedTitle": "Adım 5: Yükselmeyi mesafeye bölün",
+      "step5UndefinedDetail": "Mesafe 0 olduğundan eğim m = {rise} / 0 olur. Sıfıra bölme tanımsızdır; bu nedenle bu eğim bir sayı olarak hesaplanamaz.",
+      "step5UndefinedResult": "m = tanımsız",
+      "step6UndefinedTitle": "Adım 6: Sonucu belirtin",
+      "step6UndefinedDetail": "İki noktadan geçen doğru diktir ve dik bir doğrunun eğimi tanımsızdır.",
+      "step6UndefinedResult": "Eğim tanımsızdır",
+      "step5Title": "Adım 5: Kesri sadeleştirin",
+      "step5ZeroDetail": "Yükselme 0 olduğundan m = 0 / {run} = 0 olur. Sıfır pay her zaman 0 eğim verir.",
+      "step5ZeroResult": "m = 0",
+      "step5GcdDetail": "Payı ve paydayı en büyük ortak bölenleri {gcd} ile bölün: {rise} / {run} = {slope}.",
+      "step5GcdResult": "m = {slope}",
+      "step5SimpleDetail": "{rise} / {run} kesri zaten en sade biçimindedir.",
+      "step5SimpleResult": "m = {slope}",
+      "step5ExactDetail": "Eğim, tam kesir {slope} olarak zaten en sade biçimindedir.",
+      "step5ExactResult": "m = {slope}",
+      "step6Title": "Adım 6: Sonucu belirtin",
+      "step6Detail": "{pointA} ve {pointB} noktalarından geçen doğrunun eğimi {slope}'dir.",
+      "step6Result": "m = {slope}",
+      "step6ApproxDetail": "{pointA} ve {pointB} noktalarından geçen doğrunun eğimi {slope}'dir; ondalık olarak yaklaşık {decimal}'dir.",
+      "step6ApproxResult": "m = {slope} ≈ {decimal}",
+      "primaryDecimalExact": "Ondalık yaklaşık: {decimal}",
+      "primaryDecimalApprox": "Ondalık yaklaşık: ≈ {decimal}",
+      "primaryNotePositive": "Pozitif eğim — doğru soldan sağa yükselir.",
+      "primaryNoteNegative": "Negatif eğim — doğru soldan sağa alçalır.",
+      "primaryNoteZero": "Sıfır eğim — doğru yataydır.",
+      "primaryNoteUndefined": "Tanımsız eğim — doğru diktir. Eğim tanımsızdır çünkü yatay değişim sıfırdır.",
+      "primaryNoteIdentical": "Noktalar özdeştir, bu nedenle tek bir doğru belirlemezler.",
+      "errorEmpty": "Yukarıdaki girdileri kontrol edin — eğim henüz hesaplanamaz.",
+      "errorDegenerateAll": "Bu denklem her nokta tarafından sağlanır, bu nedenle tek bir doğru belirlemez.",
+      "errorDegenerateNone": "Bu denklemin çözümü yoktur, bu nedenle bir doğruyu temsil etmez.",
+      "errorNoUniqueLine": "Bu denklem tek bir doğruyu temsil etmez.",
+      "errorChooseTwoRows": "Eğimi hesaplamak için iki tablo satırı seçin.",
+      "graphDescEmpty": "Henüz grafik gösterilmiyor. Doğruyu çizmek için geçerli değerler girin.",
+      "graphDescIdentical": "Her iki nokta da {pointA} olduğundan tek bir doğru çizilemez.",
+      "graphDescUndefined": "{pointA} ve {pointB} noktalarından geçen dik doğrunun grafiği. Eğim tanımsızdır.",
+      "graphDescLine": "{pointA} ve {pointB} noktalarından geçen doğrunun grafiği. Doğru {direction}, eğimi {slope}.",
+      "directionPositive": "soldan sağa yükselir",
+      "directionNegative": "soldan sağa alçalır",
+      "directionZero": "yataydır",
+      "graphRunLabel": "Mesafe: {run}",
+      "graphRiseLabel": "Yükselme: {rise}",
+      "graphPointAriaDraggable": "{point} noktası ({x}, {y}) konumunda. Taşımak için ok tuşlarını kullanın.",
+      "graphPointAriaStatic": "{point} noktası ({x}, {y}) konumunda",
+      "statusIdentical": "Tek bir doğru yok: noktalar özdeştir.",
+      "statusUndefined": "Eğim tanımsızdır. Doğru diktir.",
+      "statusResult": "Eğim {slope}. {classification}.",
+      "statusReset": "Hesaplayıcı sıfırlandı. Eğimi hesaplamak için değerler girin.",
+      "copyTitle": "Eğim Hesaplayıcı — CalculatorSlope",
+      "copyPoints": "Noktalar: A {pointA}, B {pointB}",
+      "copySlope": "Eğim: {slope} (tam), ondalık {decimal}",
+      "copySlopeClassification": "Eğim: {classification}",
+      "copyClassification": "Sınıflandırma: {classification}",
+      "copyRiseRun": "Yükselme: {rise}, Mesafe: {run}",
+      "copyEquation": "Denklem: {equation}",
+      "copyEquationEmpty": "Denklem: —",
+      "copyYIntercept": "Y-kesim noktası: {value}",
+      "copyXIntercept": "X-kesim noktası: {value}",
+      "copyPercent": "Eğim yüzdesi: {value}",
+      "copyAngle": "İşaretli eğim açısı: {value}",
+      "copySuccess": "Panoya kopyalandı.",
+      "copyFailed": "Kopyalama başarısız — sonuçları el ile seçin.",
+      "tableRowAAria": "{row}. satırı A Noktası olarak kullan",
+      "tableRowBAria": "{row}. satırı B Noktası olarak kullan",
+      "tableRowXAria": "{row}. satır X değeri",
+      "tableRowYAria": "{row}. satır Y değeri",
+      "tableRemoveAria": "{row}. satırı kaldır",
+      "tableRemoveButton": "Kaldır",
+      "intervalSlope": "{a} → {b} satırları: eğim {slope}",
+      "intervalSlopeEmpty": "{a} → {b} satırları: —",
+      "intervalSlopesPrefix": "Aralık eğimleri — {intervals}"
+    }
+  },
+  "webAppName": "Eğim Hesaplayıcı",
+  "includeWebSite": true,
+  "sections": [
+    {
+      "id": "what-is-a-slope-calculator",
+      "h2": "Eğim Hesaplayıcı Nedir?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/slope-calculator-diagram.svg",
+          "alt": "Eğim Hesaplayıcı şeması: m = 2 — (2, 3) ve (6, 11) noktalarından geçen y = 2x − 1 doğrusu",
+          "caption": "Eğim Hesaplayıcı — m = 2 — (2, 3) ve (6, 11) noktalarından geçen y = 2x − 1 doğrusu",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "**Eğim Hesaplayıcı**, bir doğrunun eğimini bulur — doğrunun ne kadar dik olduğunu ve soldan sağa giderken yükselip alçaldığını tanımlayan bir sayıdır. Hesaplayıcıya doğru üzerindeki iki noktayı verin; eğimi tam kesir ve ondalık olarak, doğrunun denklemiyle ve etkileşimli bir grafikle birlikte döndürür."
+        },
+        {
+          "type": "p",
+          "text": "Eğim, cebir ve geometride doğrusal bir ilişkinin önemli olduğu her yerde kullanılır: bir doğrunun denklemini bulmak, değişim hızlarını karşılaştırmak veya bir grafikten değerleri okumak. Doğru ne kadar dikse eğim o kadar büyük olur; düz bir doğrunun eğimi sıfırdır ve dik bir doğrunun hiç eğimi yoktur."
+        }
+      ]
+    },
+    {
+      "id": "slope-formula",
+      "h2": "Eğim Formülü",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "m = \\frac{y_2 - y_1}{x_2 - x_1}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Sembol",
+            "Anlamı"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Doğrunun eğimi"
+            ],
+            [
+              "<em>x&#8321;, y&#8321;</em>",
+              "İlk noktanın koordinatları"
+            ],
+            [
+              "<em>x&#8322;, y&#8322;</em>",
+              "İkinci noktanın koordinatları"
+            ],
+            [
+              "<em>&Delta;y = y&#8322; &minus; y&#8321;</em>",
+              "Dikey değişim (yükselme)"
+            ],
+            [
+              "<em>&Delta;x = x&#8322; &minus; x&#8321;</em>",
+              "Yatay değişim (mesafe)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Eğim, dikey değişimin yatay değişime oranıdır. Payda sıfır olamaz: x&#8322; = x&#8321; olduğunda iki nokta aynı x koordinatını paylaşır, doğru diktir ve eğim tanımsızdır."
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "h2": "Eğim Hesaplayıcı Nasıl Kullanılır",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "İki Noktadan Eğim Hesaplama"
+        },
+        {
+          "type": "p",
+          "text": "İki Nokta modunu seçin, A Noktası ve B Noktasının koordinatlarını girin, ardından Eğimi Hesapla'ya basın. Hesaplayıcı tam kesri, ondalık değeri, doğru denklemini ve grafiği gösterir."
+        },
+        {
+          "type": "h3",
+          "text": "Denklemden Eğim Hesaplama"
+        },
+        {
+          "type": "p",
+          "text": "Denklem modunu seçin ve doğrusal bir denklem girin, örneğin y = 2x + 1. Hesaplayıcı eğimi denklemden okur ve karşılık gelen doğruyu çizer."
+        },
+        {
+          "type": "h3",
+          "text": "Yükselme ve Mesafe ile Eğim Hesaplama"
+        },
+        {
+          "type": "p",
+          "text": "Yükselme ve Mesafe modunu seçin ve yükselmeyi (dikey değişim) ve mesafeyi (yatay değişim) girin. Eğim, yükselmenin mesafeye bölünmesidir."
+        },
+        {
+          "type": "h3",
+          "text": "Grafik veya Tablodan Eğim Hesaplama"
+        },
+        {
+          "type": "p",
+          "text": "Grafik modunda, grafikteki iki noktayı sürükleyin veya en yakın noktayı taşımak için grafiğe tıklayın. Tablo modunda, tabloya koordinat çiftleri girin ve nokta olarak kullanmak üzere iki satır seçin. Her iki mod da sonucu, adımları ve grafiği birlikte günceller."
+        }
+      ]
+    },
+    {
+      "id": "types-of-slope",
+      "h2": "Eğim Türleri",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Her doğru, eğiminin işaretine göre belirlenen dört türden birine girer."
+        },
+        {
+          "type": "typeGrid",
+          "cards": [
+            {
+              "src": "/images/slope-calculator-positive-slope-graph.svg",
+              "alt": "Eğim Hesaplayıcı şeması: pozitif eğimli, soldan sağa yükselen bir doğrunun grafiği",
+              "width": 320,
+              "height": 200,
+              "heading": "Pozitif Eğim",
+              "text": "Pozitif eğimli bir doğru soldan sağa yükselir. x arttıkça y artar. (2, 3) ve (6, 11) noktalarından geçen doğrunun eğimi 2'dir."
+            },
+            {
+              "src": "/images/slope-calculator-negative-slope-graph.svg",
+              "alt": "Eğim Hesaplayıcı şeması: negatif eğimli, soldan sağa alçalan bir doğrunun grafiği",
+              "width": 320,
+              "height": 200,
+              "heading": "Negatif Eğim",
+              "text": "Negatif eğimli bir doğru soldan sağa alçalır. x arttıkça y azalır. (1, 5) ve (4, &minus;1) noktalarından geçen doğrunun eğimi &minus;2'dir."
+            },
+            {
+              "src": "/images/slope-calculator-horizontal-line-zero-slope.svg",
+              "alt": "Eğim Hesaplayıcı şeması: sıfır eğimli yatay bir doğrunun grafiği",
+              "width": 320,
+              "height": 200,
+              "heading": "Sıfır Eğim",
+              "text": "Yatay bir doğrunun eğimi sıfırdır. y değeri hiç değişmez, bu nedenle yükselme 0'dır ve 0'ın sıfır olmayan herhangi bir mesafeye bölümü 0'dır. (2, 4) ve (7, 4) noktaları 0 eğim verir."
+            },
+            {
+              "src": "/images/slope-calculator-vertical-line-undefined-slope.svg",
+              "alt": "Eğim Hesaplayıcı şeması: tanımsız eğimli dik bir doğrunun grafiği",
+              "width": 320,
+              "height": 200,
+              "heading": "Tanımsız Eğim",
+              "text": "Dik bir doğrunun eğimi tanımsızdır. x değeri hiç değişmez, bu nedenle mesafe 0'dır ve sıfıra bölme tanımsızdır. (3, 1) ve (3, 8) noktaları dik bir doğru oluşturur."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Eğim Hesaplayıcı Örnekleri",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Aşağıdaki her örnek tam hesaplamayı gösterir. Yukarıdaki hesaplayıcıya yüklemek için “Örnek Dene”yi seçin."
+        },
+        {
+          "type": "example",
+          "title": "Örnek 1 — Pozitif eğim",
+          "given": "Verilen: A = (2, 3) ve B = (6, 11).",
+          "steps": [
+            "Eğim formülünde yerine koyun: m = (11 − 3) / (6 − 2).",
+            "Yükselmeyi ve mesafeyi hesaplayın: yükselme = 8, mesafe = 4.",
+            "Sadeleştirin: m = 8 / 4 = 2."
+          ],
+          "answer": "Cevap: m = 2. Doğrunun denklemi y = 2x − 1'dir.",
+          "mode": "two-points",
+          "values": {
+            "x1": "2",
+            "y1": "3",
+            "x2": "6",
+            "y2": "11"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Örnek 2 — Negatif eğim",
+          "given": "Verilen: A = (1, 5) ve B = (4, −1).",
+          "steps": [
+            "Eğim formülünde yerine koyun: m = (−1 − 5) / (4 − 1).",
+            "Yükselmeyi ve mesafeyi hesaplayın: yükselme = −6, mesafe = 3.",
+            "Sadeleştirin: m = −6 / 3 = −2."
+          ],
+          "answer": "Cevap: m = −2. Doğru soldan sağa alçalır.",
+          "mode": "two-points",
+          "values": {
+            "x1": "1",
+            "y1": "5",
+            "x2": "4",
+            "y2": "-1"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Örnek 3 — Kesirli eğim",
+          "given": "Verilen: A = (1, 2) ve B = (5, 5).",
+          "steps": [
+            "Eğim formülünde yerine koyun: m = (5 − 2) / (5 − 1).",
+            "Yükselmeyi ve mesafeyi hesaplayın: yükselme = 3, mesafe = 4.",
+            "3 / 4 kesri zaten en sade biçimindedir."
+          ],
+          "answer": "Cevap: m = 3/4 = 0.75.",
+          "mode": "two-points",
+          "values": {
+            "x1": "1",
+            "y1": "2",
+            "x2": "5",
+            "y2": "5"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Örnek 4 — Yatay doğru",
+          "given": "Verilen: A = (2, 4) ve B = (7, 4).",
+          "steps": [
+            "Eğim formülünde yerine koyun: m = (4 − 4) / (7 − 2).",
+            "Yükselme 0 ve mesafe 5'tir.",
+            "Sadeleştirin: m = 0 / 5 = 0."
+          ],
+          "answer": "Cevap: m = 0. Doğru yataydır.",
+          "mode": "two-points",
+          "values": {
+            "x1": "2",
+            "y1": "4",
+            "x2": "7",
+            "y2": "4"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Örnek 5 — Dikey doğru",
+          "given": "Verilen: A = (3, 1) ve B = (3, 8).",
+          "steps": [
+            "Eğim formülünde yerine koyun: m = (8 − 1) / (3 − 3).",
+            "Yükselme 7 ve mesafe 0'dır.",
+            "Sıfıra bölme tanımsızdır; bu nedenle eğim yoktur."
+          ],
+          "answer": "Cevap: eğim tanımsızdır. Doğru diktir.",
+          "mode": "two-points",
+          "values": {
+            "x1": "3",
+            "y1": "1",
+            "x2": "3",
+            "y2": "8"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Örnek 6 — Özdeş noktalar",
+          "given": "Verilen: A = (2, 3) ve B = (2, 3).",
+          "steps": [
+            "Yükselme 3 − 3 = 0 ve mesafe 2 − 2 = 0'dır.",
+            "İki özdeş nokta tek bir doğru belirlemez."
+          ],
+          "answer": "Cevap: hesaplanacak eğim yoktur. Noktalar tek bir doğru belirlemez.",
+          "mode": "two-points",
+          "values": {
+            "x1": "2",
+            "y1": "3",
+            "x2": "2",
+            "y2": "3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "İlgili Hesaplayıcılar",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "CalculatorSlope üzerindeki her hesaplayıcı, ne işe yaradığına göre gruplandırılmıştır. Her araç etkileşimlidir ve çalışmasını adım adım gösterir."
+        },
+        {
+          "type": "search"
+        },
+        {
+          "type": "relatedGroups"
+        },
+        {
+          "type": "p",
+          "text": "Tüm eğim hesaplayıcılarına <a href=\"/calculators/\">tek sayfadan göz atın</a>."
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Sıkça Sorulan Sorular",
+    "items": [
+      {
+        "question": "İki nokta arasındaki eğim nasıl bulunur?",
+        "answer": "m = (y₂ − y₁) / (x₂ − x₁) formülünü kullanın. y koordinatlarını çıkarın, x koordinatlarını çıkarın, ardından bölün. Örneğin, (2, 3) ve (6, 11) noktaları (11 − 3) / (6 − 2) = 8 / 4 = 2 verir."
+      },
+      {
+        "question": "Eğim formülü nedir?",
+        "answer": "Eğim formülü m = (y₂ − y₁) / (x₂ − x₁)'dir; burada (x₁, y₁) ve (x₂, y₂) doğru üzerindeki iki noktadır. Sözle, eğim yükselmenin mesafeye oranıdır: dikey değişimin yatay değişime bölümü."
+      },
+      {
+        "question": "Eğim negatif olabilir mi?",
+        "answer": "Evet. Negatif eğim, soldan sağa giderken doğrunun alçaldığı anlamına gelir. Örneğin, (1, 5) ve (4, −1) noktalarından geçen doğrunun eğimi −2'dir."
+      },
+      {
+        "question": "Yatay bir doğrunun eğimi nedir?",
+        "answer": "Yatay bir doğrunun eğimi 0'dır. y değerleri eşittir, bu nedenle yükselme 0'dır ve 0'ın sıfır olmayan herhangi bir mesafeye bölümü 0'dır."
+      },
+      {
+        "question": "Dikey bir doğrunun eğimi neden tanımsızdır?",
+        "answer": "Dikey bir doğru her noktada aynı x koordinatına sahiptir, bu nedenle yatay değişim (mesafe) 0'dır. Eğim, yükselmenin mesafeye bölünmesidir ve sıfıra bölme tanımsızdır; bu nedenle dik bir doğrunun eğimi yoktur."
+      },
+      {
+        "question": "Kesirler ve ondalık sayılar kullanarak eğim hesaplayabilir miyim?",
+        "answer": "Evet. Herhangi bir koordinat alanına 1/2 gibi kesirler veya 0.75 gibi ondalık sayılar girin. Hesaplayıcı, tam sadeleştirilmiş kesri ondalık değerle birlikte döndürür."
+      },
+      {
+        "question": "Doğrusal denklemden eğim nasıl bulunur?",
+        "answer": "Denklem y = mx + b biçiminde yazılmışsa, eğim m'dir; x ile çarpılan sayıdır. Örneğin, y = 2x + 1'in eğimi 2'dir. Ayrıca bu hesaplayıcıyı Denklem moduna geçirip denklemi doğrudan girebilirsiniz."
+      },
+      {
+        "question": "Her iki koordinat noktası da özdeş olduğunda ne olur?",
+        "answer": "İki özdeş nokta tek bir doğru belirlemez — bir noktadan sonsuz sayıda doğru geçer — bu nedenle hesaplanacak eğim yoktur. Hesaplayıcı, eğim yerine \"Tek doğru yok\" bildirir."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Eğim Hesaplayıcı Nasıl Kullanılır",
+    "steps": [
+      {
+        "name": "İki Noktadan Eğim Hesaplama",
+        "text": "İki Nokta modunu seçin, A Noktası ve B Noktasının koordinatlarını girin, ardından Eğimi Hesapla'ya basın. Hesaplayıcı tam kesri, ondalık değeri, doğru denklemini ve grafiği gösterir."
+      },
+      {
+        "name": "Denklemden Eğim Hesaplama",
+        "text": "Denklem modunu seçin ve doğrusal bir denklem girin, örneğin y = 2x + 1. Hesaplayıcı eğimi denklemden okur ve karşılık gelen doğruyu çizer."
+      },
+      {
+        "name": "Yükselme ve Mesafe ile Eğim Hesaplama",
+        "text": "Yükselme ve Mesafe modunu seçin ve yükselmeyi (dikey değişim) ve mesafeyi (yatay değişim) girin. Eğim, yükselmenin mesafeye bölünmesidir."
+      },
+      {
+        "name": "Grafik veya Tablodan Eğim Hesaplama",
+        "text": "Grafik modunda, grafikteki iki noktayı sürükleyin veya en yakın noktayı taşımak için grafiğe tıklayın. Tablo modunda, tabloya koordinat çiftleri girin ve nokta olarak kullanmak üzere iki satır seçin. Her iki mod da sonucu, adımları ve grafiği birlikte günceller."
+      }
+    ]
+  },
+  "tryIt": "Örnek Dene",
+  "breadcrumbs": [],
+  "authorNote": "<strong>Yazar: James Smith</strong><br />\nBu sayfadaki matematiksel içerik CalculatorSlope yayın standartlarına uyar: formüller\ndoğrulanmıştır, örnekler hesaplayıcının kendisinden çalışılmıştır ve\nözel durumlar açıkça belirtilmiştir.",
+  "relatedGroups": [
+    {
+      "heading": "Temel Matematik",
+      "entries": [
+        {
+          "name": "Eğim-Kesim Formu Hesaplayıcı",
+          "href": "/slope-intercept-form-calculator/",
+          "description": "y = mx + b biçimindeki bir doğrunun eğimini ve y-kesim noktasını bulun."
+        },
+        {
+          "name": "Nokta-Eğim Formu Hesaplayıcı",
+          "href": "/point-slope-form-calculator/",
+          "description": "Bir noktadan ve bir eğimden bir doğruyu nokta-eğim biçiminde yazın."
+        },
+        {
+          "name": "Doğru Denklemi Hesaplayıcı",
+          "href": "/line-equation-calculator/",
+          "description": "İki noktadan bir doğrunun denklemini, eğim-kesim, nokta-eğim ve standart biçimde bulun."
+        },
+        {
+          "name": "Paralel ve Dik Doğru Hesaplayıcı",
+          "href": "/parallel-perpendicular-line-calculator/",
+          "description": "Bir noktadan geçen, verilen bir doğruya paralel veya dik bir doğru bulun."
+        },
+        {
+          "name": "Tablodan Eğim Hesaplayıcı",
+          "href": "/table-slope-calculator/",
+          "description": "Bir değer tablosundan eğimi, yanındaki grafikle birlikte bulun."
+        },
+        {
+          "name": "Yükselme/Mesafe Hesaplayıcı",
+          "href": "/rise-over-run-calculator/",
+          "description": "Diğer iki değerden eğimi, yükselmeyi veya mesafeyi bulun."
+        },
+        {
+          "name": "Değişim Hızı Hesaplayıcı",
+          "href": "/average-rate-change-calculator/",
+          "description": "Bir fonksiyonun bir aralıktaki ortalama değişim hızını bulun."
+        }
+      ]
+    },
+    {
+      "heading": "Dönüştürmeler",
+      "entries": [
+        {
+          "name": "Eğim Yüzdesi Hesaplayıcı",
+          "href": "/slope-percentage-calculator/",
+          "description": "Bir eğimi yüzde eğime dönüştürün ve yüzde eğimi tekrar eğime dönüştürün."
+        },
+        {
+          "name": "Eğim Derece Hesaplayıcı",
+          "href": "/slope-to-degrees-calculator/",
+          "description": "Bir eğimi derece cinsinden açıya dönüştürün ve dereceyi tekrar eğime dönüştürün."
+        },
+        {
+          "name": "Eğim Oranı Hesaplayıcı",
+          "href": "/slope-ratio-calculator/",
+          "description": "Bir eğimi 1:12 gibi bir oran olarak ifade edin."
+        },
+        {
+          "name": "Eğim Dönüştürme Hesaplayıcı",
+          "href": "/slope-conversion-calculator/",
+          "description": "Bir eğimi yüzde, derece, oran ve ondalık arasında dönüştürün."
+        },
+        {
+          "name": "Yüzde Eğim Hesaplayıcı",
+          "href": "/slope-grade-calculator/",
+          "description": "Yükselme ve mesafeden bir eğimin yüzdesini bulun."
+        }
+      ]
+    },
+    {
+      "heading": "İnşaat ve Yapı",
+      "entries": [
+        {
+          "name": "Çatı Eğimi Hesaplayıcı",
+          "href": "/roof-pitch-calculator/",
+          "description": "Çatı eğimini yükselme ve mesafeden, oran veya açı olarak bulun."
+        },
+        {
+          "name": "Rampa Eğimi Hesaplayıcı",
+          "href": "/ramp-slope-calculator/",
+          "description": "Bir rampanın eğimini yükselme ve mesafesinden kontrol edin."
+        },
+        {
+          "name": "Yol Eğimi Hesaplayıcı",
+          "href": "/road-slope-calculator/",
+          "description": "Bir yolun eğimini yükselme ve mesafesinden bulun."
+        },
+        {
+          "name": "Drenaj Eğimi Hesaplayıcı",
+          "href": "/drainage-slope-calculator/",
+          "description": "Suyun akması için gereken eğimi, düşüş ve mesafeden bulun."
+        },
+        {
+          "name": "Boru Eğimi Hesaplayıcı",
+          "href": "/pipe-slope-calculator/",
+          "description": "Bir boru hattının eğimini, düşüş ve mesafesinden bulun."
+        },
+        {
+          "name": "Peyzaj Eğimi Hesaplayıcı",
+          "href": "/landscape-slope-calculator/",
+          "description": "Peyzaj ve tesviye için zeminin eğimini bulun."
+        }
+      ]
+    },
+    {
+      "heading": "Erişilebilirlik",
+      "entries": [
+        {
+          "name": "ADA Rampa Hesaplayıcı",
+          "href": "/ada-ramp-calculator/",
+          "description": "Bir rampayı 1:12 (%8.33) ADA maksimum eğimine göre kontrol edin."
+        }
+      ]
+    },
+    {
+      "heading": "Ölçüm ve Birimler",
+      "entries": [
+        {
+          "name": "Yükseklik ve Mesafe Eğim Hesaplayıcı",
+          "href": "/height-distance-slope-calculator/",
+          "description": "Diğer iki değerden yüksekliği, mesafeyi veya eğimi bulun."
+        },
+        {
+          "name": "Fit ve İnç Eğim Hesaplayıcı",
+          "href": "/feet-inches-slope-calculator/",
+          "description": "Fit ve inç girdileriyle eğim hesaplayın."
+        },
+        {
+          "name": "Metrik Eğim Hesaplayıcı",
+          "href": "/metric-slope-calculator/",
+          "description": "Metrik birimlerle eğim hesaplayın."
+        }
+      ]
+    },
+    {
+      "heading": "Veri ve Uzmanlaşmış",
+      "entries": [
+        {
+          "name": "Doğrusal Regresyon Hesaplayıcı",
+          "href": "/linear-regression-calculator/",
+          "description": "Bir veri noktası kümesine en küçük kareler en iyi uyum doğrusunu, R² ve artıklarla birlikte uydurun."
+        },
+        {
+          "name": "NumPy Eğim Hesaplayıcı",
+          "href": "/numpy-slope-calculator/",
+          "description": "Eğimi NumPy yöntemiyle bulun; verileriniz için çalıştırılabilir np.polyfit kodu ile."
+        },
+        {
+          "name": "QGIS Eğim Hesaplayıcı",
+          "href": "/qgis-slope-calculator/",
+          "description": "Arazi eğimini yükseklik verilerinden, QGIS'in yaptığı gibi hesaplayın."
+        },
+        {
+          "name": "Desmos Eğim Hesaplayıcı",
+          "href": "/desmos-slope-calculator/",
+          "description": "Eğimi noktalardan veya denklemlerden, Desmos yöntemiyle, sürüklenebilir grafikle bulun."
+        },
+        {
+          "name": "Golf Eğim Hesaplayıcı",
+          "href": "/golf-slope-calculator/",
+          "description": "Eğim derecesinden bir golf handikap farkı veya saha handikapı hesaplayın."
+        }
+      ]
+    }
+  ],
+  "search": {
+    "label": "Hesaplayıcı ara",
+    "placeholder": "Hesaplayıcı ara…",
+    "clearLabel": "Aramayı temizle",
+    "countTemplate": "{total} hesaplayıcıdan {shown} tanesi gösteriliyor",
+    "noResultsTemplate": "“{query}” ile eşleşen hesaplayıcı yok. Farklı bir arama deneyin.",
+    "targetId": "related-calculators"
+  }
+}

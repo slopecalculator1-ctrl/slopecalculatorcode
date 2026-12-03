@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+	title="Page Not Found | CalculatorSlope"
+	description="The page you are looking for does not exist on CalculatorSlope."
+	canonicalPath="/404/"
+	noindex={true}
+>
+	<div class="container">
+		<div class="not-found reading" style="margin-inline: auto;">
+			<h1>Page not found</h1>
+			<p>
+				The page you are looking for does not exist or has been moved.
+			</p>
+			<p>
+				<a class="btn btn-primary" href="/">Go to the Slope Calculator</a>
+			</p>
+		</div>
+	</div>
+</BaseLayout>

@@ -1,0 +1,386 @@
+{
+  "backToTop": "Наверх",
+  "breadcrumbHome": "Главная",
+  "breadcrumbLabel": "Хлебные крошки",
+  "footer": {
+    "allCalculators": "Все калькуляторы",
+    "browse": "Обзор",
+    "calculators": "Калькуляторы",
+    "company": "Компания",
+    "contact": "Контакты",
+    "copyright": "© {year} CalculatorSlope. Все права защищены.",
+    "description": "Бесплатные калькуляторы уклона с точными дробями, пошаговыми решениями и интерактивными графиками.",
+    "legal": "Правовая информация"
+  },
+  "footerCalculators": [
+    {
+      "group": "Основы математики",
+      "links": [
+        {
+          "label": "Калькулятор уклона",
+          "href": "/"
+        },
+        {
+          "label": "Калькулятор формы с угловым коэффициентом",
+          "href": "/slope-intercept-form-calculator/"
+        },
+        {
+          "label": "Калькулятор формы «точка — угловой коэффициент»",
+          "href": "/point-slope-form-calculator/"
+        },
+        {
+          "label": "Калькулятор уравнения прямой",
+          "href": "/line-equation-calculator/"
+        },
+        {
+          "label": "Калькулятор параллельных и перпендикулярных прямых",
+          "href": "/parallel-perpendicular-line-calculator/"
+        },
+        {
+          "label": "Калькулятор уклона по таблице",
+          "href": "/table-slope-calculator/"
+        },
+        {
+          "label": "Калькулятор «подъём на прогон»",
+          "href": "/rise-over-run-calculator/"
+        },
+        {
+          "label": "Калькулятор скорости изменения",
+          "href": "/average-rate-change-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Преобразования",
+      "links": [
+        {
+          "label": "Калькулятор уклона в процентах",
+          "href": "/slope-percentage-calculator/"
+        },
+        {
+          "label": "Калькулятор перевода уклона в градусы",
+          "href": "/slope-to-degrees-calculator/"
+        },
+        {
+          "label": "Калькулятор соотношения уклона",
+          "href": "/slope-ratio-calculator/"
+        },
+        {
+          "label": "Калькулятор преобразования уклона",
+          "href": "/slope-conversion-calculator/"
+        },
+        {
+          "label": "Калькулятор градиента уклона",
+          "href": "/slope-grade-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Строительство",
+      "links": [
+        {
+          "label": "Калькулятор уклона крыши",
+          "href": "/roof-pitch-calculator/"
+        },
+        {
+          "label": "Калькулятор уклона пандуса",
+          "href": "/ramp-slope-calculator/"
+        },
+        {
+          "label": "Калькулятор уклона дороги",
+          "href": "/road-slope-calculator/"
+        },
+        {
+          "label": "Калькулятор уклона дренажа",
+          "href": "/drainage-slope-calculator/"
+        },
+        {
+          "label": "Калькулятор уклона трубы",
+          "href": "/pipe-slope-calculator/"
+        },
+        {
+          "label": "Калькулятор уклона ландшафта",
+          "href": "/landscape-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Доступность",
+      "links": [
+        {
+          "label": "Калькулятор пандуса ADA",
+          "href": "/ada-ramp-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Измерения и единицы",
+      "links": [
+        {
+          "label": "Калькулятор уклона по высоте и расстоянию",
+          "href": "/height-distance-slope-calculator/"
+        },
+        {
+          "label": "Калькулятор уклона в футах и дюймах",
+          "href": "/feet-inches-slope-calculator/"
+        },
+        {
+          "label": "Калькулятор метрического уклона",
+          "href": "/metric-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Данные и специальные",
+      "links": [
+        {
+          "label": "Калькулятор линейной регрессии",
+          "href": "/linear-regression-calculator/"
+        },
+        {
+          "label": "Калькулятор уклона NumPy",
+          "href": "/numpy-slope-calculator/"
+        },
+        {
+          "label": "Калькулятор уклона QGIS",
+          "href": "/qgis-slope-calculator/"
+        },
+        {
+          "label": "Калькулятор уклона Desmos",
+          "href": "/desmos-slope-calculator/"
+        },
+        {
+          "label": "Калькулятор уклона в гольфе",
+          "href": "/golf-slope-calculator/"
+        }
+      ]
+    }
+  ],
+  "footerCompany": [
+    {
+      "label": "О нас",
+      "href": "/about/"
+    },
+    {
+      "label": "Редакционная политика",
+      "href": "/editorial-policy/"
+    },
+    {
+      "label": "Свяжитесь с нами",
+      "href": "/contact/"
+    }
+  ],
+  "footerLegal": [
+    {
+      "label": "Политика конфиденциальности",
+      "href": "/privacy-policy/"
+    },
+    {
+      "label": "Условия использования",
+      "href": "/terms-of-use/"
+    }
+  ],
+  "languageLabel": "Язык",
+  "mainNavLabel": "Основная навигация",
+  "nav": {
+    "about": "О сайте",
+    "calculators": "Калькуляторы",
+    "contact": "Свяжитесь с нами",
+    "home": "Главная",
+    "menu": "Меню"
+  },
+  "navGroups": [
+    {
+      "group": "Основы математики",
+      "links": [
+        {
+          "label": "Калькулятор уклона",
+          "href": "/"
+        },
+        {
+          "label": "Калькулятор уклона по двум точкам",
+          "href": "/"
+        },
+        {
+          "label": "Калькулятор уклона по координатам",
+          "href": "/"
+        },
+        {
+          "label": "Калькулятор уклона с графиком",
+          "href": "/"
+        },
+        {
+          "label": "Калькулятор линейного уклона",
+          "href": "/"
+        },
+        {
+          "label": "Калькулятор уклона в геометрии",
+          "href": "/"
+        },
+        {
+          "label": "Калькулятор отрицательного уклона",
+          "href": "/#types-of-slope"
+        },
+        {
+          "label": "Калькулятор формы с угловым коэффициентом",
+          "href": "/slope-intercept-form-calculator/"
+        },
+        {
+          "label": "Калькулятор формы «точка — угловой коэффициент»",
+          "href": "/point-slope-form-calculator/"
+        },
+        {
+          "label": "Калькулятор уравнения прямой",
+          "href": "/line-equation-calculator/"
+        },
+        {
+          "label": "Калькулятор параллельных и перпендикулярных прямых",
+          "href": "/parallel-perpendicular-line-calculator/"
+        },
+        {
+          "label": "Калькулятор уклона по таблице",
+          "href": "/table-slope-calculator/"
+        },
+        {
+          "label": "Калькулятор «подъём на прогон»",
+          "href": "/rise-over-run-calculator/"
+        },
+        {
+          "label": "Калькулятор скорости изменения",
+          "href": "/average-rate-change-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Преобразования",
+      "links": [
+        {
+          "label": "Калькулятор уклона в процентах",
+          "href": "/slope-percentage-calculator/"
+        },
+        {
+          "label": "Калькулятор перевода уклона в градусы",
+          "href": "/slope-to-degrees-calculator/"
+        },
+        {
+          "label": "Калькулятор соотношения уклона",
+          "href": "/slope-ratio-calculator/"
+        },
+        {
+          "label": "Калькулятор преобразования уклона",
+          "href": "/slope-conversion-calculator/"
+        },
+        {
+          "label": "Калькулятор градиента уклона",
+          "href": "/slope-grade-calculator/"
+        },
+        {
+          "label": "Калькулятор уклона в инженерии",
+          "href": "/slope-percentage-calculator/"
+        },
+        {
+          "label": "Калькулятор уклона в строительстве",
+          "href": "/slope-percentage-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Строительство",
+      "links": [
+        {
+          "label": "Калькулятор уклона крыши",
+          "href": "/roof-pitch-calculator/"
+        },
+        {
+          "label": "Калькулятор уклона пандуса",
+          "href": "/ramp-slope-calculator/"
+        },
+        {
+          "label": "Калькулятор уклона дороги",
+          "href": "/road-slope-calculator/"
+        },
+        {
+          "label": "Калькулятор уклона дренажа",
+          "href": "/drainage-slope-calculator/"
+        },
+        {
+          "label": "Калькулятор уклона трубы",
+          "href": "/pipe-slope-calculator/"
+        },
+        {
+          "label": "Калькулятор уклона ландшафта",
+          "href": "/landscape-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Доступность",
+      "links": [
+        {
+          "label": "Калькулятор пандуса ADA",
+          "href": "/ada-ramp-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Измерения и единицы",
+      "links": [
+        {
+          "label": "Калькулятор уклона по высоте и расстоянию",
+          "href": "/height-distance-slope-calculator/"
+        },
+        {
+          "label": "Калькулятор уклона в футах и дюймах",
+          "href": "/feet-inches-slope-calculator/"
+        },
+        {
+          "label": "Калькулятор метрического уклона",
+          "href": "/metric-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Данные и специальные",
+      "links": [
+        {
+          "label": "Калькулятор линейной регрессии",
+          "href": "/linear-regression-calculator/"
+        },
+        {
+          "label": "Калькулятор уклона NumPy",
+          "href": "/numpy-slope-calculator/"
+        },
+        {
+          "label": "Калькулятор уклона QGIS",
+          "href": "/qgis-slope-calculator/"
+        },
+        {
+          "label": "Калькулятор уклона Desmos",
+          "href": "/desmos-slope-calculator/"
+        },
+        {
+          "label": "Калькулятор уклона в гольфе",
+          "href": "/golf-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Обзор",
+      "links": [
+        {
+          "label": "Все калькуляторы",
+          "href": "/calculators/"
+        }
+      ]
+    }
+  ],
+  "search": {
+    "clearLabel": "Очистить поиск",
+    "countTemplate": "Показано {shown} из {total} калькуляторов",
+    "label": "Поиск калькуляторов",
+    "noResultsTemplate": "Нет калькуляторов, соответствующих запросу “{query}”. Попробуйте другой запрос.",
+    "placeholder": "Поиск калькуляторов…"
+  },
+  "skipLink": "Перейти к основному содержанию",
+  "useButtonTemplate": "Использовать {name}"
+}

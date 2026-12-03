@@ -1,0 +1,504 @@
+{
+  "slug": "qgis-slope-calculator",
+  "title": "Calculadora de inclinação QGIS – Terreno, MDE e perfil 2027",
+  "description": "Calcule a inclinação do terreno a partir de dados de elevação como o QGIS faz em 2027: elevação sobre distância horizontal, o algoritmo de Horn em uma grade MDE 3×3 ou um perfil.",
+  "h1": "Calculadora de inclinação QGIS",
+  "lead": "A **Calculadora de inclinação QGIS** calcula a inclinação do terreno a partir de dados de elevação da mesma forma que o QGIS: a partir de dois pontos de elevação, de uma grade DEM 3×3 com o algoritmo do Horn ou ao longo de um perfil de terreno.",
+  "introBlocks": [
+    {
+      "type": "lead",
+      "text": "Esta página da web **não executa QGIS**. Ele calcula os mesmos números que as ferramentas de inclinação do QGIS produzem a partir dos dados de elevação, para que você possa verificar o resultado manualmente ou aprender o método antes de executar a ferramenta real em um raster."
+    }
+  ],
+  "calculator": {
+    "ui": {
+      "graphTriangleTitle": "Triângulo percentual de inclinação",
+      "graphTriangleDescription": "Triângulo de inclinação interativo. Arraste o ponto final para alterar a elevação e o percurso; a porcentagem de inclinação é atualizada com ele.",
+      "graphTriangleOriginLabel": "O (0, 0)",
+      "graphTriangleEmptyText": "Insira valores para desenhar o triângulo de inclinação.",
+      "graphDemTitle": "Grade de elevação DEM 3×3",
+      "graphDemDescription": "Grade de nove células de elevação. As células mais escuras são mais altas. Uma seta da célula central mostra a direção do aspecto, a direção descendente.",
+      "graphDemAriaLabel": "Grade de elevação 3 por 3 DEM",
+      "graphDemEmptyText": "Insira nove elevações para desenhar a grade DEM.",
+      "calculatorHeading": "Calculadora de inclinação QGIS",
+      "modeLabel": "Modo da calculadora",
+      "modeTwoPoint": "Dois pontos de elevação",
+      "modeDem": "Grade DEM 3×3",
+      "modeProfile": "Perfil do terreno",
+      "hintTwoPoint": "Insira dois pontos de elevação com coordenadas, como faz a ferramenta de perfil QGIS. O leste e o norte usam a mesma unidade (geralmente metros); elevação usa a mesma unidade.",
+      "pointALegend": "Ponto A",
+      "pointBLegend": "Ponto B",
+      "eastingLabel": "Leste (X)",
+      "northingLabel": "Norte (Y)",
+      "elevationLabel": "Elevação (Z)",
+      "inputHint": "Insira um número, um decimal ou uma fração.",
+      "hintDem": "Insira uma grade de elevação DEM 3×3, conforme QGIS a lê em um raster. A inclinação é calculada para a célula central com o algoritmo Horn, usando seus oito vizinhos.",
+      "demNwLabel": "NO",
+      "demNLabel": "N",
+      "demNeLabel": "NE",
+      "demWLabel": "C",
+      "demCenterLabel": "Centro",
+      "demELabel": "E",
+      "demSwLabel": "SO",
+      "demSLabel": "S",
+      "demSeLabel": "SE",
+      "cellSizeLabel": "Tamanho da célula (m)",
+      "cellHint": "A distância do solo coberta por uma célula raster, na mesma unidade que as elevações.",
+      "hintProfile": "Insira as elevações inicial e final de um perfil de terreno e a distância horizontal entre elas.",
+      "startElevationLabel": "Elevação inicial (m)",
+      "endElevationLabel": "Elevação final (m)",
+      "horizontalDistanceLabel": "Distância horizontal (m)",
+      "calculateButton": "Calcular inclinação",
+      "resetButton": "Redefinir",
+      "tryExampleButton": "Testar um exemplo",
+      "resultsHeading": "Resultado",
+      "resultEmptyInitial": "Insira dados de elevação para calcular a inclinação.",
+      "resultLabel": "Grau de inclinação",
+      "copyButton": "Copiar resultado",
+      "graphSummary": "Gráfico",
+      "detailsSummary": "Resultados detalhados",
+      "stepsHeading": "Solução passo a passo",
+      "stepsEmpty": "As etapas do cálculo aparecerão aqui depois que você calcular a inclinação."
+    },
+    "templates": {
+      "nE": "N {p0}° E",
+      "sE": "S {p0}° E",
+      "sW": "S {p0}° W",
+      "nW": "N {p0}° W",
+      "aNearlyLevel03": "A — Quase nivelado (0 – 3%)",
+      "bGentlySloping38": "B — Suavemente inclinado (3 – 8%)",
+      "cStronglySloping815": "C — Fortemente inclinado (8 – 15%)",
+      "dModeratelySteep1530": "D — Moderadamente íngreme (15 – 30%)",
+      "eSteep3060": "E — Íngreme (30–60%)",
+      "fVerySteep60": "F — Muito íngreme (60%+)",
+      "theTwoPointsShareThe": "Os dois pontos compartilham o mesmo leste e norte, portanto não há distância horizontal nem inclinação para calcular.",
+      "step1FindTheHorizontal": "Etapa 1: Encontre a distância horizontal",
+      "horizontalDistanceΔE²ΔN²": "Distância horizontal = √(ΔE² + ΔN²)",
+      "horizontalDistance²²": "Distância horizontal = √({p0}² + {p1}²)",
+      "theEastingChangesByM": "O leste muda em {p0} m e o norte em {p1} m.",
+      "horizontalDistanceM": "Distância horizontal = {p0} m",
+      "step2FindTheElevation": "Etapa 2: Encontre a mudança de elevação",
+      "elevationChangeZ₂Z₁": "Mudança de elevação = Z₂ − Z₁",
+      "elevationChange": "Mudança de elevação = {p0} − {p1}",
+      "theElevationFallsFromA": "A elevação cai de A para B, então a inclinação é negativa (descida).",
+      "bothPointsHaveTheSame": "Ambos os pontos têm a mesma elevação, portanto o solo está nivelado entre eles.",
+      "theElevationRisesFromA": "A elevação sobe de A para B, então a inclinação é positiva (subindo).",
+      "elevationChangeM": "Mudança de elevação = {p0} m",
+      "step3DivideTheElevation": "Etapa 3: Divida a mudança de elevação pela distância horizontal",
+      "slopeElevationChangeHorizontalDistance": "Inclinação% = (mudança de elevação / distância horizontal) × 100",
+      "slope100": "Inclinação% = ({p0} / {p1}) × 100",
+      "theSlopeGradeIsThe": "A inclinação do declive é a elevação em relação ao percurso horizontal, expressa em percentagem. Não é um ângulo em graus.",
+      "slopeGrade": "Inclinação do declive = {p0}%",
+      "step4ConvertTheGrade": "Etapa 4: Converta a inclinação em um ângulo",
+      "angleArctanSlope100": "Ângulo = arctan(Slope % / 100)",
+      "angleArctan100": "Ângulo = arctan({p0} / 100)",
+      "theAngleIsTheArctangent": "O ângulo é o arco tangente da inclinação como um decimal.",
+      "angle": "Ângulo = {p0}°",
+      "horizontalDistance": "Distância horizontal",
+      "m": "{p0}m",
+      "elevationChange2": "Mudança de elevação",
+      "3dDistance": "Distância 3D",
+      "slopeGrade2": "Grau de inclinação",
+      "slopeAngle": "Ângulo de inclinação",
+      "directionBearing": "Direção (rolamento)",
+      "terrainClassUSDA": "Classe de terreno (USDA)",
+      "enterACellSizeGreater": "",
+      "step1ApplyHornS": "Passo 1: Aplicar a fórmula de Horn para dz/dx",
+      "dzDxNE2E": "dz/dx = ((NE + 2×E + SE) − (NW + 2×W + SW)) / (8 × tamanho da célula)",
+      "dzDx228": "dz/dx = (({p0} + 2×{p1} + {p2}) − ({p3} + 2×{p4} + {p5})) / (8 × {p6})",
+      "theEastColumnMinusThe": "A coluna leste menos a coluna oeste, ponderada de forma que as células ao lado do centro contem o dobro, fornece a taxa de mudança de elevação de oeste para leste.",
+      "dzDx": "dz/dx = {p0}",
+      "step2ApplyHornS": "Passo 2: Aplicar a fórmula de Horn para dz/dy",
+      "dzDyNW2N": "dz/dy = ((NW + 2×N + NE) − (SW + 2×S + SE)) / (8 × tamanho da célula)",
+      "dzDy228": "dz/dy = (({p0} + 2×{p1} + {p2}) − ({p3} + 2×{p4} + {p5})) / (8 × {p6})",
+      "theNorthRowMinusThe": "A linha norte menos a linha sul fornece a taxa de mudança de elevação de sul para norte.",
+      "dzDy": "dz/dy = {p0}",
+      "step3CombineTheTwo": "Passo 3: Combinar os dois gradientes",
+      "slopeDzDx²DzDy²": "Inclinação = √(dz/dx² + dz/dy²)",
+      "slope²²": "Inclinação = √({p0}² + {p1}²)",
+      "theSlopeIsTheMagnitude": "A inclinação é a magnitude do vetor gradiente: a taxa mais acentuada de mudança de elevação na célula central.",
+      "slope": "Inclinação = {p0}",
+      "step4ExpressTheSlope": "Etapa 4: Expresse a inclinação como uma porcentagem e um ângulo",
+      "slopeSlope100AngleArctan": "Inclinação % = Inclinação × 100; Ângulo = arctan(Slope)",
+      "percentGradeIsTheSlope": "O grau percentual é a inclinação vezes 100. O ângulo é o arco tangente da inclinação.",
+      "slopeAngle2": "Inclinação = {p0}%, Ângulo = {p1}°",
+      "step5FindTheAspect": "Etapa 5: Encontre o aspecto (direção descendente)",
+      "theCenterCellIsFlat": "A célula central é plana (ambos os gradientes são zero), portanto não há direção descendente e o aspecto é indefinido.",
+      "theDownhillDirectionIsOpposite": "A direção descendente é oposta ao gradiente. Aspecto = {p0}° no sentido horário a partir do norte, voltado para {p1}.",
+      "aspectIsUndefinedFlatCell": "O aspecto é indefinido (célula plana).",
+      "aspect": "Aspecto = {p0}° ({p1})",
+      "dzDxWestToEast": "dz/dx (oeste para leste)",
+      "dzDySouthToNorth": "dz/dy (sul para norte)",
+      "aspect2": "Aspecto",
+      "undefinedFlatCell": "Indefinido (célula plana)",
+      "facing": "{p0}° (voltado para {p1})",
+      "cellSize": "Tamanho da célula",
+      "enterAHorizontalDistanceGreater": "Insira uma distância horizontal maior que zero.",
+      "step1FindTheElevation": "Etapa 1: Encontre a mudança de elevação",
+      "theEndElevationIsLower": "A elevação final é mais baixa que a inicial, então o perfil desce.",
+      "startAndEndElevationsAre": "As elevações inicial e final são iguais, portanto o perfil está nivelado.",
+      "theEndElevationIsHigher": "A elevação final é mais alta que a inicial, então o perfil sobe.",
+      "step2DivideByThe": "Etapa 2: Divida pela distância horizontal",
+      "averageGradeElevationChangeHorizontal": "Grau média = (mudança de elevação / distância horizontal) × 100",
+      "averageGrade100": "Grau média = ({p0} / {p1}) × 100",
+      "thisIsTheAverageGrade": "Esta é o grau média ao longo de todo o perfil, não na parte mais íngreme dele.",
+      "averageGrade": "Grau média = {p0}%",
+      "step3ConvertTheGrade": "Etapa 3: Converta a inclinação em um ângulo",
+      "angleArctanAverageGrade100": "Ângulo = arctan(Average grade / 100)",
+      "theAngleIsTheArctangent2": "O ângulo é o arco tangente do grau como um decimal.",
+      "averageGrade2": "Grau média",
+      "cell": "Célula {p0}: {p1}",
+      "checkTheInputsAboveThe": "Verifique as informações acima — a inclinação ainda não pode ser calculada.",
+      "noGraphIsShownYet": "Nenhum gráfico é mostrado ainda. Insira valores válidos para desenhar o terreno.",
+      "slopeAngle3": "Ângulo de inclinação: {p0}°",
+      "horn1981SlopeForThe": "Inclinação Horn (1981) para a célula central da janela 3×3 DEM - o método que QGIS usa por meio de GDAL.",
+      "averageGradeAlongTheWhole": "Grau médio ao longo de todo o perfil, não no ponto mais íngreme.",
+      "slopeGradeBetweenTheTwo": "Grau de inclinação entre os dois pontos de elevação, desde a elevação até a distância horizontal.",
+      "33DEMGridThe": "Grade DEM 3×3. A célula central é plana, portanto não há direção de aspecto.",
+      "33DEMGridShaded": "Grade DEM 3×3, sombreada por elevação. A seta vermelha da célula central aponta {p0}° no sentido horário a partir do norte (voltado para {p1}) - a direção descendente.",
+      "terrainProfileTriangleWithHorizontal": "Triângulo de perfil de terreno com distância horizontal {p0} m e mudança de elevação {p1} m. Arraste o ponto final para alterar a distância ou a elevação final. O grau médio é {p2}%.",
+      "slopeTriangleWithHorizontalDistance": "Triângulo de inclinação com distância horizontal {p0} m e mudança de elevação {p1} m. A inclinação do declive é {p2}%.",
+      "slopeGradeIsAngle": "A inclinação da inclinação é {p0}%, ângulo {p1}°.",
+      "enterElevationDataToCalculate": "Insira dados de elevação para calcular a inclinação.",
+      "calculatorResetEnterValuesTo": "Calculadora redefinida. Insira valores para calcular a inclinação.",
+      "qgisSlopeCalculatorCalculatorSlope": "Calculadora de inclinação QGIS - CalculatorSlope",
+      "slopeGrade3": "Grau de inclinação: {p0}%",
+      "copiedToClipboard": "Copiado para a área de transferência.",
+      "copyFailedSelectTheResults": "Falha ao copiar — selecione os resultados manualmente.",
+      "graphTriangleRunLabel": "Execute: {run}",
+      "graphTriangleRiseLabel": "Elevação: {rise}",
+      "graphTriangleEndpointAriaDraggable": "Ponto final do triângulo no percurso {run}, subida {rise}. Use as setas para movê-lo.",
+      "graphTriangleEndpointAriaStatic": "Ponto final do triângulo no percurso {run}, subida {rise}",
+      "graphTriangleEndpointValueText": "execute {run}, suba {rise}"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-qgis-slope",
+      "h2": "O que é inclinação QGIS?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/qgis-slope-calculator-diagram.svg",
+          "alt": "Diagrama da calculadora de inclinação QGIS: inclinação 26%, 14.57° - inclinação do terreno a partir da elevação",
+          "caption": "Calculadora de inclinação QGIS - inclinação 26%, 14.57° - inclinação do terreno a partir da elevação",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "No QGIS, a inclinação é uma medida do terreno: quão íngreme o solo sobe ou desce em cada célula de um modelo digital de elevação (DEM). A ferramenta de inclinação do QGIS lê um raster DEM e produz um novo raster no qual cada célula mantém a inclinação naquele local, em graus ou porcentagem. O cálculo usa o algoritmo Horn (1981), uma janela móvel 3×3 que compara cada célula com seus oito vizinhos."
+        },
+        {
+          "type": "p",
+          "text": "Para dois pontos no terreno, a inclinação é mais simples: a mudança de elevação dividida pela distância horizontal entre eles — a mesma ideia de elevação que a inclinação de uma linha, aplicada ao terreno. Ao longo de um perfil, a inclinação média é a mudança total de elevação dividida pela distância horizontal total. Esta página calcula todos os três: dois pontos, a janela 3×3 DEM e a média do perfil."
+        }
+      ]
+    },
+    {
+      "id": "how-qgis-calculates-slope",
+      "h2": "Como QGIS calcula a inclinação (método Horn)",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "QGIS processa um DEM raster usando um kernel 3×3 para calcular as derivadas direcionais dz/dx e dz/dy na célula central. Dada uma janela 3×3 com tamanho de célula L, QGIS calcula a inclinação como:"
+        },
+        {
+          "type": "formula",
+          "tex": "dz/dx = \\frac{(NE + 2 \\times E + SE) - (NW + 2 \\times W + SW)}{8 \\times L}"
+        },
+        {
+          "type": "formula",
+          "tex": "dz/dy = \\frac{(NW + 2 \\times N + NE) - (SW + 2 \\times S + SE)}{8 \\times L}"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Graus de inclinação} = \\arctan\\left(\\sqrt{(dz/dx)^2 + (dz/dy)^2}\\right)"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Porcentagem de inclinação} = \\tan(\\text{Graus de inclinação}) \\times 100"
+        },
+        {
+          "type": "p",
+          "text": "O aspecto - a direção descendente - é o rumo no sentido horário a partir do norte da direção oposta ao gradiente. Uma célula plana tem inclinação 0° e nenhum aspecto."
+        },
+        {
+          "type": "h3",
+          "text": "Executando a ferramenta de inclinação em QGIS"
+        },
+        {
+          "type": "p",
+          "text": "Em QGIS, carregue o raster DEM e, em seguida, abra Raster &rarr; Analysis &rarr; Slope (ou Processing &rarr; Toolbox &rarr; Slope). Selecione a camada DEM, escolha graus (o padrão) ou porcentagem de saída, defina o fator Z – 1.0 para um sistema de coordenadas projetado, 111120 para um sistema geográfico (latitude e longitude) – e execute-o. A saída é um raster de inclinação com um valor para cada célula."
+        }
+      ]
+    },
+    {
+      "id": "slope-formula",
+      "h2": "Fórmula de Inclinação para Dois Pontos de Elevação",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Entre dois pontos A e B, com leste, norte e elevação, o grau de inclinação é a mudança de elevação dividida pela distância horizontal:"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Distância horizontal} = \\sqrt{(E_B - E_A)^2 + (N_B - N_A)^2}"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Porcentagem de inclinação} = \\frac{Z_B - Z_A}{\\text{Distância horizontal}} \\times 100"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Ângulo} = \\arctan\\left(\\frac{Z_B - Z_A}{\\text{Distância horizontal}}\\right)"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Símbolo",
+            "Significado"
+          ],
+          "rows": [
+            [
+              "<em>E, N</em>",
+              "Leste e norte (coordenadas horizontais)"
+            ],
+            [
+              "<em>Z</em>",
+              "Elevação"
+            ],
+            [
+              "<em>L</em>",
+              "Tamanho da célula DEM, na mesma unidade das elevações"
+            ],
+            [
+              "<em>dz/dx, dz/dy</em>",
+              "Taxa de mudança de elevação de oeste para leste e de sul para norte (algoritmo do Horn)"
+            ],
+            [
+              "<em>Aspect</em>",
+              "Direção de descida, como um rumo no sentido horário do norte"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slope-classification",
+      "h2": "Esquemas de classificação de taludes",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "As classes de pesquisa de solo do USDA, mostradas nos resultados, agrupam as encostas por grau percentual:"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Aula",
+            "Grau",
+            "Descrição"
+          ],
+          "rows": [
+            [
+              "UM",
+              "0–3%",
+              "Quase nivelado"
+            ],
+            [
+              "B",
+              "3–8%",
+              "Suavemente inclinado"
+            ],
+            [
+              "C",
+              "8–15%",
+              "Fortemente inclinado"
+            ],
+            [
+              "D",
+              "15–30%",
+              "Moderadamente íngreme"
+            ],
+            [
+              "E",
+              "30–60%",
+              "Íngreme"
+            ],
+            [
+              "F",
+              "60%+",
+              "Muito íngreme"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "As diretrizes da FAO usam uma escala semelhante para o mapeamento global do solo e a capacidade da terra: nível 0–2%, até 30%+ íngreme. As aulas são um resumo, não um julgamento de segurança ou de engenharia – a estabilidade de um talude depende do solo, da água e da vegetação, bem como do seu grau."
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "h2": "Como usar a calculadora de inclinação QGIS",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Dois pontos de elevação"
+        },
+        {
+          "type": "p",
+          "text": "Insira o leste, o norte e a elevação dos pontos A e B. A calculadora retorna a distância horizontal, a mudança de elevação, a distância 3D, o grau e o ângulo da inclinação e o rumo de A para B."
+        },
+        {
+          "type": "h3",
+          "text": "Grade DEM 3×3"
+        },
+        {
+          "type": "p",
+          "text": "Insira as nove elevações de uma janela DEM e o tamanho da célula. A calculadora aplica o algoritmo Horn à célula central e retorna dz/dx, dz/dy, a inclinação e o ângulo da inclinação e o aspecto. O diagrama de grade sombreia as células por elevação e desenha uma seta na direção do aspecto."
+        },
+        {
+          "type": "h3",
+          "text": "Perfil do terreno"
+        },
+        {
+          "type": "p",
+          "text": "Insira as elevações inicial e final e a distância horizontal. A calculadora retorna o grau média ao longo do perfil. Arraste a extremidade do triângulo para alterar a distância ou a elevação final."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Exemplos de calculadora de inclinação QGIS",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cada exemplo abaixo mostra o cálculo completo. Selecione &ldquo;Tente este exemplo&rdquo; para carregá-lo na calculadora acima."
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"example-list\">\n<article class=\"example-card\">\n<h3>Exemplo 1 — Dois pontos de elevação</h3>\n<p class=\"example-given\">\nDado: A = (0, 0, 50 m), B = (120, 160, 102 m).\n</p>\n<ol>\n<li>\nDistância horizontal = √(120² + 160²) = 200 m.\n</li>\n<li>\nMudança de elevação = 102 − 50 = 52 m.\n</li>\n<li>\nInclinação do declive = (52 / 200) × 100 = 26%. Ângulo =\narctan(0.26) ≈ 14.57°.\n</li>\n<li>\nRolamento de A para B = atan2(120, 160) ≈ 36.87°,\nou N 36.9° E.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nResposta: inclinação 26%, ângulo 14.57°, distância 3D\n206.65 m, rumo N 36.9° E.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-qgis\ndata-mode=\"two-point\"\n>\nExperimente este exemplo\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Exemplo 2 — grade DEM 3×3 (Horn)</h3>\n<p class=\"example-given\">\nDado: NW 100, N 102, NE 105, W 101, Centro 103, E 106,\nSW 102, S 104, SE 107; tamanho da célula 10 m.\n</p>\n<ol>\n<li>\ndz/dx = ((105 + 2×106 + 107) − (100 + 2×101 + 102)) /\n(8 × 10) = 20 / 80 = 0.25.\n</li>\n<li>\ndz/dy = ((100 + 2×102 + 105) − (102 + 2×104 + 107)) /\n(8 × 10) = −8 / 80 = −0.1.\n</li>\n<li>\nInclinação = √(0.25² + (−0.1)²) ≈ 0.2693, então o grau é\nsobre 26.93% e o ângulo sobre 15.07°.\n</li>\n<li>\nA direção de descida é 248.2° do norte\n(voltado para WSW).\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nResposta: dz/dx 0.25, dz/dy −0.1, inclinação 26.93%,\nângulo 15.07°, aspecto 248.2° (WSW).\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-qgis\ndata-mode=\"dem\"\n>\nExperimente este exemplo\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Exemplo 3 — Perfil do terreno</h3>\n<p class=\"example-given\">\nDado: elevação inicial 120 m, elevação final 490 m,\ndistância horizontal 2000 m.\n</p>\n<ol>\n<li>\nMudança de elevação = 490 − 120 = 370 m.\n</li>\n<li>\nGrau média = (370 / 2000) × 100 = 18.5%.\n</li>\n<li>\nÂngulo = arctan(0.185) ≈ 10.48°. Distância 3D ≈\n2033.94 m.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nResposta: grau médio 18.5%, ângulo 10.48° - USDA\nclasse D, moderadamente íngreme.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-qgis\ndata-mode=\"profile\"\n>\nExperimente este exemplo\n</button>\n</article>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Problemas comuns de inclinação do QGIS",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Confusão do fator Z.** Use 1.0 para um sistema de coordenadas projetado (UTM, State Plane). Use 111120 para um sistema de coordenadas geográficas (EPSG:4326) para converter graus em metros."
+        },
+        {
+          "type": "p",
+          "text": "**Efeitos de borda.** A inclinação não pode ser calculada para a linha ou coluna de células mais externas — elas não têm vizinhos em um lado."
+        },
+        {
+          "type": "p",
+          "text": "**A resolução é importante.** DEMs mais grosseiros (90 m SRTM) subestimam encostas íngremes e ignoram características estreitas, como cristas e ravinas."
+        },
+        {
+          "type": "p",
+          "text": "**Áreas planas.** Células DEM perfeitamente planas produzem uma inclinação 0° e um aspecto indefinido — filtre-os na análise."
+        },
+        {
+          "type": "p",
+          "text": "**Manuseio NoData.** Certifique-se de que os valores NoData estejam definidos corretamente; caso contrário, eles criam penhascos artificiais nas bordas dos dados."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Calculadoras relacionadas",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Calculadora de inclinação",
+              "href": "/",
+              "description": "encontre a inclinação exata entre dois pontos, a partir de uma equação ou de elevação e percurso."
+            },
+            {
+              "name": "Calculadora de inclinação a partir de tabela e gráfico",
+              "href": "/table-slope-calculator/",
+              "description": "encontre a inclinação em uma tabela de valores, verifique se os pontos são colineares e leia as inclinações do intervalo."
+            },
+            {
+              "name": "Calculadora de inclinação Desmos",
+              "href": "/desmos-slope-calculator/",
+              "description": "inclinação de dois pontos ou uma equação, com um gráfico interativo."
+            },
+            {
+              "name": "Todas as calculadoras de inclinação",
+              "href": "/calculators/",
+              "description": "navegue em todas as ferramentas deste site."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Perguntas frequentes",
+    "items": [
+      {
+        "question": "Qual algoritmo o QGIS usa para cálculo de inclinação?",
+        "answer": "QGIS usa o algoritmo Horn (1981) por meio da ferramenta de inclinação gdaldem do GDAL. Ele aplica uma janela móvel 3×3 sobre o raster DEM, calculando a taxa de mudança de elevação nas direções leste-oeste e norte-sul para cada célula. A inclinação é o arco tangente do gradiente combinado. O mesmo algoritmo é usado pelo ArcGIS, GRASS GIS e pela maioria dos softwares de análise de terreno."
+      },
+      {
+        "question": "Qual é o fator Z na análise de inclinação QGIS?",
+        "answer": "O fator Z leva em conta as diferenças entre as unidades horizontais (XY) e verticais (Z). Se o seu DEM estiver em um sistema de coordenadas projetadas (metros para XY e Z), use um fator Z de 1.0. Se o seu sistema de coordenadas for geográfico (graus para XY, metros para Z), use 111120 para converter graus em metros no equador. Para latitudes mais altas, ajuste com 111120 × cos(latitude)."
+      },
+      {
+        "question": "Devo usar graus ou porcentagem para saída de inclinação?",
+        "answer": "Use graus paro grau e visualização de terreno e porcentagem para trabalhos de engenharia. Os graus são limitados (0 – 90°), o que os torna mais fáceis de colorir e classificar. A porcentagem pode exceder 100% em encostas íngremes. Para construção, projeto de estradas e nivelamento, o grau percentual é o padrão da indústria."
+      },
+      {
+        "question": "Qual resolução DEM devo usar?",
+        "answer": "Use a resolução mais alta disponível para sua área de estudo. Os dados do SRTM 30 m são adequados para análise da paisagem regional. Para planejamento do local, use DEMs derivados de LiDAR (1 – 5 m). Paro grau de construção, use dados de levantamento de nível (em 1 m). Uma resolução mais alta captura mais detalhes do terreno, mas produz arquivos maiores e processamento mais lento, portanto, combine a resolução com suas necessidades de análise."
+      },
+      {
+        "question": "Qual é a diferença entre inclinação e aspecto?",
+        "answer": "A inclinação mede a inclinação – quanto o terreno sobe ou desce – e é expressa em graus (0–90°) ou porcentagem. O aspecto mede a direção - para que lado a encosta está voltada - e é expresso como uma orientação de bússola (0 – 360°, com 0° = norte). Ambos são calculados a partir da mesma janela 3×3 DEM. O aspecto é indefinido para áreas planas, onde a inclinação é 0°."
+      },
+      {
+        "question": "Esta página executa QGIS?",
+        "answer": "Não. Esta é uma página da web, não QGIS, e não pode abrir ou processar arquivos raster. Ele calcula os mesmos números que as ferramentas de inclinação do QGIS produzem - a inclinação entre dois pontos de elevação, a inclinação Horn para uma janela DEM 3×3 e a inclinação média ao longo de um perfil - para que você possa verificar um resultado manualmente ou aprender o método antes de executar a ferramenta real no QGIS."
+      },
+      {
+        "question": "Por que a inclinação não pode ser calculada na borda de um DEM?",
+        "answer": "O algoritmo Horn precisa de todos os oito vizinhos de uma célula. A linha e a coluna mais externas de um raster não têm vizinhos em um lado, então QGIS não pode calcular uma inclinação ali e essas células não recebem nenhum valor. O mesmo se aplica às células próximas aos valores NoData."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Como usar a calculadora de inclinação QGIS",
+    "steps": [
+      {
+        "name": "Dois pontos de elevação",
+        "text": "Insira o leste, o norte e a elevação dos pontos A e B. A calculadora retorna a distância horizontal, a mudança de elevação, a distância 3D, o grau e o ângulo da inclinação e o rumo de A para B."
+      },
+      {
+        "name": "Grade DEM 3×3",
+        "text": "Insira as nove elevações de uma janela DEM e o tamanho da célula. A calculadora aplica o algoritmo Horn à célula central e retorna dz/dx, dz/dy, a inclinação e o ângulo da inclinação e o aspecto. O diagrama de grade sombreia as células por elevação e desenha uma seta na direção do aspecto."
+      },
+      {
+        "name": "Perfil do terreno",
+        "text": "Insira as elevações inicial e final e a distância horizontal. A calculadora retorna o grau média ao longo do perfil. Arraste a extremidade do triângulo para alterar a distância ou a elevação final."
+      }
+    ]
+  },
+  "tryIt": "Teste este exemplo",
+  "breadcrumbs": [
+    {
+      "label": "Início",
+      "href": "/"
+    },
+    {
+      "label": "Calculadora de inclinação QGIS"
+    }
+  ],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nO conteúdo matemático desta página segue o CalculatorSlope\n<a href=\"/editorial-policy/\">padrões editoriais</a>: as fórmulas são\nverificados, exemplos são trabalhados na própria calculadora e\ncasos especiais são declarados claramente."
+}

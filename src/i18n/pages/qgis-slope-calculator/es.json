@@ -1,0 +1,504 @@
+{
+  "slug": "qgis-slope-calculator",
+  "title": "Calculadora de pendiente QGIS – Terreno, MDE y perfil 2027",
+  "description": "Calcula la pendiente del terreno a partir de datos de elevación como lo hace QGIS en 2027: subida sobre distancia horizontal, el algoritmo de Horn en una cuadrícula MDE de 3×3 o un perfil.",
+  "h1": "Calculadora de pendiente QGIS",
+  "lead": "La **Calculadora de pendiente QGIS** calcula la pendiente del terreno a partir de datos de elevación de la misma manera que lo hace QGIS: desde dos puntos de elevación, desde una cuadrícula DEM 3×3 con el algoritmo de Horn o a lo largo de un perfil de terreno.",
+  "introBlocks": [
+    {
+      "type": "lead",
+      "text": "Esta página web **no ejecuta QGIS**. Calcula los mismos números que producen las herramientas de pendiente de QGIS a partir de datos de elevación, por lo que puede verificar un resultado manualmente o aprender el método antes de ejecutar la herramienta real en un ráster."
+    }
+  ],
+  "calculator": {
+    "ui": {
+      "graphTriangleTitle": "Triángulo de porcentaje de pendiente",
+      "graphTriangleDescription": "Triángulo de pendiente interactivo. Arrastra el punto final para cambiar la subida y el recorrido; el porcentaje de pendiente se actualiza con él.",
+      "graphTriangleOriginLabel": "O (0, 0)",
+      "graphTriangleEmptyText": "Introduce valores para dibujar el triángulo de pendiente.",
+      "graphDemTitle": "3×3 Cuadrícula de elevación DEM",
+      "graphDemDescription": "Cuadrícula de nueve celdas de elevación. Las células más oscuras son más altas. Una flecha desde la celda central muestra la dirección de orientación, la dirección cuesta abajo.",
+      "graphDemAriaLabel": "3 por 3 DEM rejilla de elevación",
+      "graphDemEmptyText": "Introduce nueve elevaciones para dibujar la cuadrícula DEM.",
+      "calculatorHeading": "Calculadora de pendiente QGIS",
+      "modeLabel": "Modo de calculadora",
+      "modeTwoPoint": "Dos puntos de elevación",
+      "modeDem": "3×3 Cuadrícula DEM",
+      "modeProfile": "Perfil del terreno",
+      "hintTwoPoint": "Introduce dos puntos de elevación con coordenadas, como lo hace la herramienta de perfil QGIS. El este y el norte utilizan la misma unidad (normalmente metros); la elevación utiliza la misma unidad.",
+      "pointALegend": "Punto A",
+      "pointBLegend": "Punto B",
+      "eastingLabel": "Este (X)",
+      "northingLabel": "Norte (Y)",
+      "elevationLabel": "Elevación (Z)",
+      "inputHint": "Introduce un número, un decimal o una fracción.",
+      "hintDem": "Introduce una cuadrícula de elevación DEM 3×3, tal como QGIS la lee desde un ráster. La pendiente se calcula para la celda central con el algoritmo de Horn, utilizando sus ocho vecinos.",
+      "demNwLabel": "noroeste",
+      "demNLabel": "norte",
+      "demNeLabel": "nordeste",
+      "demWLabel": "W.",
+      "demCenterLabel": "Centro",
+      "demELabel": "mi",
+      "demSwLabel": "SUDOESTE",
+      "demSLabel": "S",
+      "demSeLabel": "SE",
+      "cellSizeLabel": "Tamaño de celda (m)",
+      "cellHint": "La distancia del suelo cubierta por una celda ráster, en la misma unidad que las elevaciones.",
+      "hintProfile": "Introduce las elevaciones inicial y final de un perfil de terreno y la distancia horizontal entre ellas.",
+      "startElevationLabel": "Elevación inicial (m)",
+      "endElevationLabel": "Elevación final (m)",
+      "horizontalDistanceLabel": "Distancia horizontal (m)",
+      "calculateButton": "Calcular pendiente",
+      "resetButton": "Restablecer",
+      "tryExampleButton": "Probar un ejemplo",
+      "resultsHeading": "Resultado",
+      "resultEmptyInitial": "Introduce datos de elevación para calcular la pendiente.",
+      "resultLabel": "Grado de pendiente",
+      "copyButton": "Copiar resultado",
+      "graphSummary": "Gráfica",
+      "detailsSummary": "Resultados detallados",
+      "stepsHeading": "Solución paso a paso",
+      "stepsEmpty": "Los pasos del cálculo aparecerán aquí después de calcular la pendiente."
+    },
+    "templates": {
+      "nE": "N {p0}° E",
+      "sE": "S {p0}° E",
+      "sW": "S {p0}° W",
+      "nW": "N {p0}° W",
+      "aNearlyLevel03": "A — Casi nivelado (0–3%)",
+      "bGentlySloping38": "B — Pendiente suave (3–8%)",
+      "cStronglySloping815": "C — Fuertemente inclinado (8 – 15%)",
+      "dModeratelySteep1530": "D — Moderadamente empinado (15 – 30%)",
+      "eSteep3060": "E — Empinado (30–60%)",
+      "fVerySteep60": "F — Muy empinado (60%+)",
+      "theTwoPointsShareThe": "Los dos puntos comparten el mismo este y norte, por lo que no hay distancia horizontal ni pendiente que calcular.",
+      "step1FindTheHorizontal": "Paso 1: Encuentra la distancia horizontal",
+      "horizontalDistanceΔE²ΔN²": "Distancia horizontal = √(ΔE² + ΔN²)",
+      "horizontalDistance²²": "Distancia horizontal = √({p0}² + {p1}²)",
+      "theEastingChangesByM": "El este cambia por {p0} my el norte por {p1} m.",
+      "horizontalDistanceM": "Distancia horizontal = {p0} m",
+      "step2FindTheElevation": "Paso 2: Encuentra el cambio de elevación",
+      "elevationChangeZ₂Z₁": "Cambio de elevación = Z₂ − Z₁",
+      "elevationChange": "Cambio de elevación = {p0} − {p1}",
+      "theElevationFallsFromA": "La elevación cae de A a B, por lo que la pendiente es negativa (cuesta abajo).",
+      "bothPointsHaveTheSame": "Ambos puntos tienen la misma elevación, por lo que el terreno está nivelado entre ellos.",
+      "theElevationRisesFromA": "La elevación aumenta de A a B, por lo que la pendiente es positiva (cuesta arriba).",
+      "elevationChangeM": "Cambio de elevación = {p0} m",
+      "step3DivideTheElevation": "Paso 3: Divide el cambio de elevación por la distancia horizontal",
+      "slopeElevationChangeHorizontalDistance": "Pendiente % = (Cambio de elevación / Distancia horizontal) × 100",
+      "slope100": "Pendiente % = ({p0} / {p1}) × 100",
+      "theSlopeGradeIsThe": "La pendiente es la subida sobre el recorrido horizontal, expresada como porcentaje. No es un ángulo en grados.",
+      "slopeGrade": "Grado de pendiente = {p0}%",
+      "step4ConvertTheGrade": "Paso 4: convierte la pendiente en un ángulo",
+      "angleArctanSlope100": "Ángulo = arctan(Slope % / 100)",
+      "angleArctan100": "Ángulo = arctan({p0} / 100)",
+      "theAngleIsTheArctangent": "El ángulo es el arcotangente de la pendiente en formato decimal.",
+      "angle": "Ángulo = {p0}°",
+      "horizontalDistance": "Distancia horizontal",
+      "m": "{p0}m",
+      "elevationChange2": "cambio de elevación",
+      "3dDistance": "Distancia 3D",
+      "slopeGrade2": "Grado de pendiente",
+      "slopeAngle": "Ángulo de pendiente",
+      "directionBearing": "Dirección (rumbo)",
+      "terrainClassUSDA": "Clase de terreno (USDA)",
+      "enterACellSizeGreater": "Introduce un tamaño de celda mayor que cero.",
+      "step1ApplyHornS": "Paso 1: Aplicar la fórmula de Horn para dz/dx",
+      "dzDxNE2E": "dz/dx = ((NE + 2×E + SE) − (NW + 2×W + SW)) / (8 × tamaño de celda)",
+      "dzDx228": "dz/dx = (({p0} + 2×{p1} + {p2}) − ({p3} + 2×{p4} + {p5})) / (8 × {p6})",
+      "theEastColumnMinusThe": "La columna este menos la columna oeste, ponderada de modo que las celdas al lado del centro cuenten el doble, proporciona la tasa de cambio de elevación de oeste a este.",
+      "dzDx": "dz/dx = {p0}",
+      "step2ApplyHornS": "Paso 2: Aplicar la fórmula de Horn para dz/dy",
+      "dzDyNW2N": "dz/dy = ((NW + 2×N + NE) − (SW + 2×S + SE)) / (8 × tamaño de celda)",
+      "dzDy228": "dz/dy = (({p0} + 2×{p1} + {p2}) − ({p3} + 2×{p4} + {p5})) / (8 × {p6})",
+      "theNorthRowMinusThe": "La fila norte menos la fila sur da la tasa de cambio de elevación de sur a norte.",
+      "dzDy": "dz/dy = {p0}",
+      "step3CombineTheTwo": "Paso 3: combina los dos degradados",
+      "slopeDzDx²DzDy²": "Pendiente = √(dz/dx² + dz/dy²)",
+      "slope²²": "Pendiente = √({p0}² + {p1}²)",
+      "theSlopeIsTheMagnitude": "La pendiente es la magnitud del vector gradiente: la tasa más pronunciada de cambio de elevación en la celda central.",
+      "slope": "Pendiente = {p0}",
+      "step4ExpressTheSlope": "Paso 4: expresa la pendiente como porcentaje y ángulo",
+      "slopeSlope100AngleArctan": "Pendiente % = Pendiente × 100; Ángulo = arctan(Slope)",
+      "percentGradeIsTheSlope": "La pendiente porcentual es la pendiente multiplicada por 100. El ángulo es el arcotangente de la pendiente.",
+      "slopeAngle2": "Pendiente = {p0}%, Ángulo = {p1}°",
+      "step5FindTheAspect": "Paso 5: Encuentra la orientación (dirección cuesta abajo)",
+      "theCenterCellIsFlat": "La celda central es plana (ambos gradientes son cero), por lo que no hay dirección cuesta abajo y el aspecto no está definido.",
+      "theDownhillDirectionIsOpposite": "La dirección de descenso es opuesta a la pendiente. Orientación = {p0}° en el sentido de las agujas del reloj desde el norte, que mira a {p1}.",
+      "aspectIsUndefinedFlatCell": "El aspecto no está definido (celda plana).",
+      "aspect": "Aspecto = {p0}° ({p1})",
+      "dzDxWestToEast": "dz/dx (de oeste a este)",
+      "dzDySouthToNorth": "dz/dy (de sur a norte)",
+      "aspect2": "Aspecto",
+      "undefinedFlatCell": "Indefinido (celda plana)",
+      "facing": "{p0}° (orientado a {p1})",
+      "cellSize": "Tamaño de celda",
+      "enterAHorizontalDistanceGreater": "Introduce una distancia horizontal mayor que cero.",
+      "step1FindTheElevation": "Paso 1: Encuentra el cambio de elevación",
+      "theEndElevationIsLower": "La elevación final es más baja que la inicial, por lo que el perfil desciende.",
+      "startAndEndElevationsAre": "Las elevaciones inicial y final son iguales, por lo que el perfil está nivelado.",
+      "theEndElevationIsHigher": "La elevación final es más alta que la inicial, por lo que el perfil sube.",
+      "step2DivideByThe": "Paso 2: Dividir por la distancia horizontal",
+      "averageGradeElevationChangeHorizontal": "Pendiente promedio = (Cambio de elevación / Distancia horizontal) × 100",
+      "averageGrade100": "Grado media = ({p0} / {p1}) × 100",
+      "thisIsTheAverageGrade": "Ésta es la pendiente media a lo largo de todo el perfil, no de la parte más pronunciada del mismo.",
+      "averageGrade": "Grado promedio = {p0}%",
+      "step3ConvertTheGrade": "Paso 3: convierte la pendiente en un ángulo",
+      "angleArctanAverageGrade100": "Ángulo = arctan(Average grade / 100)",
+      "theAngleIsTheArctangent2": "El ángulo es el arcotangente del grado como decimal.",
+      "averageGrade2": "Grado media",
+      "cell": "Celda {p0}: {p1}",
+      "checkTheInputsAboveThe": "Comprueba las entradas anteriores: la pendiente aún no se puede calcular.",
+      "noGraphIsShownYet": "Aún no se muestra ningún gráfico. Introduce valores válidos para dibujar el terreno.",
+      "slopeAngle3": "Ángulo de pendiente: {p0}°",
+      "horn1981SlopeForThe": "Pendiente Horn (1981) para la celda central de la ventana DEM 3×3: el método que utiliza QGIS a través de GDAL.",
+      "averageGradeAlongTheWhole": "Pendiente media en todo el perfil, no en el punto más pronunciado del mismo.",
+      "slopeGradeBetweenTheTwo": "Grado de pendiente entre los dos puntos de elevación, desde la subida hasta la distancia horizontal.",
+      "33DEMGridThe": "3×3 cuadrícula DEM. La celda central es plana, por lo que no hay dirección de aspecto.",
+      "33DEMGridShaded": "Cuadrícula DEM 3×3, sombreada por elevación. La flecha roja de la celda central apunta a {p0}° en el sentido de las agujas del reloj desde el norte (orientado a {p1}): la dirección cuesta abajo.",
+      "terrainProfileTriangleWithHorizontal": "Triángulo de perfil del terreno con distancia horizontal {p0} m y cambio de elevación {p1} m. Arrastra el punto final para cambiar la distancia o la elevación final. El grado medio es {p2}%.",
+      "slopeTriangleWithHorizontalDistance": "Triángulo de pendiente con distancia horizontal {p0} m y cambio de elevación {p1} m. La pendiente de la pendiente es {p2}%.",
+      "slopeGradeIsAngle": "La pendiente es {p0}%, ángulo {p1}°.",
+      "enterElevationDataToCalculate": "Introduce datos de elevación para calcular la pendiente.",
+      "calculatorResetEnterValuesTo": "Calculadora restablecida. Introduce valores para calcular la pendiente.",
+      "qgisSlopeCalculatorCalculatorSlope": "Calculadora de pendiente QGIS — CalculatorSlope",
+      "slopeGrade3": "Grado de pendiente: {p0}%",
+      "copiedToClipboard": "Copiado al portapapeles.",
+      "copyFailedSelectTheResults": "No se pudo copiar; selecciona los resultados manualmente.",
+      "graphTriangleRunLabel": "Recorrido: {run}",
+      "graphTriangleRiseLabel": "Subida: {rise}",
+      "graphTriangleEndpointAriaDraggable": "Punto final del triángulo en el recorrido {run}, subida {rise}. Utiliza las teclas de flecha para moverlo.",
+      "graphTriangleEndpointAriaStatic": "Punto final del triángulo en el recorrido {run}, subida {rise}",
+      "graphTriangleEndpointValueText": "corre {run}, sube {rise}"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-qgis-slope",
+      "h2": "¿Qué es la pendiente QGIS?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/qgis-slope-calculator-diagram.svg",
+          "alt": "Diagrama de la calculadora de pendiente QGIS: % de pendiente 26, 14.57° — pendiente del terreno desde la elevación",
+          "caption": "Calculadora de pendiente QGIS: % de pendiente 26, 14.57°: pendiente del terreno desde la elevación",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "En QGIS, la pendiente es una medida del terreno: qué tan pronunciado sube o baja el suelo en cada celda de un modelo de elevación digital (DEM). La herramienta de pendiente de QGIS lee un ráster DEM y produce un nuevo ráster en el que cada celda mantiene la pendiente en esa ubicación, en grados o porcentaje. El cálculo utiliza el algoritmo de Horn (1981), una ventana móvil 3×3 que compara cada celda con sus ocho vecinas."
+        },
+        {
+          "type": "p",
+          "text": "Para dos puntos en el terreno, la pendiente es más simple: el cambio de elevación dividido por la distancia horizontal entre ellos; la misma idea de elevación sobre recorrido que la pendiente de una línea, aplicada al terreno. A lo largo de un perfil, la pendiente promedio es el cambio de elevación total dividido por la distancia horizontal total. Esta página calcula los tres: dos puntos, la ventana DEM 3×3 y el promedio del perfil."
+        }
+      ]
+    },
+    {
+      "id": "how-qgis-calculates-slope",
+      "h2": "Cómo calcula QGIS la pendiente (método de Horn)",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "QGIS procesa un DEM ráster utilizando un núcleo 3×3 para calcular las derivadas direccionales dz/dx y dz/dy en la celda central. Dada una ventana 3×3 con tamaño de celda L, QGIS calcula la pendiente como:"
+        },
+        {
+          "type": "formula",
+          "tex": "dz/dx = \\frac{(NE + 2 \\times E + SE) - (NW + 2 \\times W + SW)}{8 \\times L}"
+        },
+        {
+          "type": "formula",
+          "tex": "dz/dy = \\frac{(NW + 2 \\times N + NE) - (SW + 2 \\times S + SE)}{8 \\times L}"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Grados de pendiente} = \\arctan\\left(\\sqrt{(dz/dx)^2 + (dz/dy)^2}\\right)"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Porcentaje de pendiente} = \\tan(\\text{Grados de pendiente}) \\times 100"
+        },
+        {
+          "type": "p",
+          "text": "La orientación (la dirección cuesta abajo) es el rumbo en el sentido de las agujas del reloj desde el norte de la dirección opuesta a la pendiente. Una celda plana tiene una pendiente de 0° y ninguna orientación."
+        },
+        {
+          "type": "h3",
+          "text": "Ejecutando la herramienta de pendiente en QGIS"
+        },
+        {
+          "type": "p",
+          "text": "En QGIS, cargue el ráster DEM y luego abra Raster &rarr; Analysis &rarr; Slope (o Processing &rarr; Toolbox &rarr; Slope). Selecciona la capa DEM, elige grados (el valor predeterminado) o porcentaje de salida, establezca el factor Z (1.0 para un sistema de coordenadas proyectadas, 111120 para uno geográfico (latitud y longitud)) y ejecútelo. El resultado es un ráster de pendiente con un valor para cada celda."
+        }
+      ]
+    },
+    {
+      "id": "slope-formula",
+      "h2": "Fórmula de pendiente para dos puntos de elevación",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Entre dos puntos A y B, con este, norte y elevación, la pendiente es el cambio de elevación dividido por la distancia horizontal:"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Distancia horizontal} = \\sqrt{(E_B - E_A)^2 + (N_B - N_A)^2}"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Pendiente \\%} = \\frac{Z_B - Z_A}{\\text{Distancia horizontal}} \\times 100"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Ángulo} = \\arctan\\left(\\frac{Z_B - Z_A}{\\text{Distancia horizontal}}\\right)"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Símbolo",
+            "Significado"
+          ],
+          "rows": [
+            [
+              "<em>E, N</em>",
+              "Este y norte (coordenadas horizontales)"
+            ],
+            [
+              "<em>Z</em>",
+              "Elevación"
+            ],
+            [
+              "<em>L</em>",
+              "Tamaño de celda DEM, en la misma unidad que las elevaciones."
+            ],
+            [
+              "<em>dz/dx, dz/dy</em>",
+              "Tasa de cambio de elevación de oeste a este y de sur a norte (algoritmo de Horn)"
+            ],
+            [
+              "<em>Aspecto</em>",
+              "Dirección cuesta abajo, como rumbo en el sentido de las agujas del reloj desde el norte"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slope-classification",
+      "h2": "Esquemas de clasificación de pendientes",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Las clases de estudio de suelos del USDA, que se muestran en los resultados, agrupan las pendientes por grado porcentual:"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Clase",
+            "Grado",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "A",
+              "0–3%",
+              "Casi nivelado"
+            ],
+            [
+              "B",
+              "3–8%",
+              "Suavemente inclinado"
+            ],
+            [
+              "do",
+              "8–15%",
+              "Fuertemente inclinado"
+            ],
+            [
+              "D",
+              "15–30%",
+              "Moderadamente empinado"
+            ],
+            [
+              "mi",
+              "30–60%",
+              "Empinado"
+            ],
+            [
+              "F",
+              "60%+",
+              "muy empinado"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Las directrices de la FAO utilizan una escala similar para el mapeo global de suelos y la capacidad de la tierra: nivel 0–2%, hasta 30%+ empinado. Las clases son un resumen, no un juicio de seguridad o ingeniería: la estabilidad de una pendiente depende del suelo, el agua y la vegetación, así como de su pendiente."
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "h2": "Cómo utilizar la calculadora de pendiente QGIS",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Dos puntos de elevación"
+        },
+        {
+          "type": "p",
+          "text": "Introduce el este, el norte y la elevación de los puntos A y B. La calculadora devuelve la distancia horizontal, el cambio de elevación, la distancia 3D, la pendiente y el ángulo de la pendiente y el rumbo de A a B."
+        },
+        {
+          "type": "h3",
+          "text": "3×3 cuadrícula DEM"
+        },
+        {
+          "type": "p",
+          "text": "Introduce las nueve elevaciones de una ventana DEM y el tamaño de celda. La calculadora aplica el algoritmo de Horn a la celda central y devuelve dz/dx, dz/dy, la pendiente y el ángulo de la pendiente, y la orientación. El diagrama de cuadrícula sombrea las celdas por elevación y dibuja una flecha en la dirección de orientación."
+        },
+        {
+          "type": "h3",
+          "text": "Perfil del terreno"
+        },
+        {
+          "type": "p",
+          "text": "Introduce las elevaciones inicial y final y la distancia horizontal. La calculadora devuelve el grado promedio a lo largo del perfil. Arrastra el punto final del triángulo para cambiar la distancia o la elevación final."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Ejemplos de calculadora de pendiente QGIS",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cada ejemplo a continuación muestra el cálculo completo. Selecciona &ldquo;Try This Ejemplo&rdquo; para cargarlo en la calculadora de arriba."
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"example-list\">\n<article class=\"example-card\">\n<h3>Ejemplo 1: dos puntos de elevación</h3>\n<p class=\"example-given\">\nDado: A = (0, 0, 50 m), B = (120, 160, 102 m).\n</p>\n<ol>\n<li>\nDistancia horizontal = √(120² + 160²) = 200 m.\n</li>\n<li>\nCambio de elevación = 102 − 50 = 52 m.\n</li>\n<li>\nGrado de pendiente = (52 / 200) × 100 = 26%. Ángulo =\narctan(0.26) ≈ 14.57°.\n</li>\n<li>\nOrientación de A a B = atan2(120, 160) ≈ 36.87°,\no N 36.9° E.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nRespuesta: grado de pendiente 26%, ángulo 14.57°, distancia 3D\n206.65 m, rumbo N 36.9° E.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-qgis\ndata-mode=\"two-point\"\n>\nPruebe este ejemplo\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Ejemplo 2 — 3×3 Cuadrícula DEM (Horn)</h3>\n<p class=\"example-given\">\nDado: NW 100, N 102, NE 105, W 101, Centro 103, E 106,\nSW 102, S 104, SE 107; tamaño de celda 10 m.\n</p>\n<ol>\n<li>\ndz/dx = ((105 + 2×106 + 107) − (100 + 2×101 + 102)) /\n(8 × 10) = 20 / 80 = 0.25.\n</li>\n<li>\ndz/dy = ((100 + 2×102 + 105) − (102 + 2×104 + 107)) /\n(8 × 10) = −8 / 80 = −0.1.\n</li>\n<li>\nPendiente = √(0.25² + (−0.1)²) ≈ 0.2693, por lo que la pendiente es\nsobre 26.93% y el ángulo sobre 15.07°.\n</li>\n<li>\nLa dirección de bajada es 248.2° desde el norte.\n(orientado al WSW).\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nRespuesta: dz/dx 0.25, dz/dy −0.1, grado de pendiente 26.93%,\nángulo 15.07°, aspecto 248.2° (WSW).\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-qgis\ndata-mode=\"dem\"\n>\nPruebe este ejemplo\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Ejemplo 3: perfil del terreno</h3>\n<p class=\"example-given\">\nDado: elevación inicial 120 m, elevación final 490 m,\ndistancia horizontal 2000 m.\n</p>\n<ol>\n<li>\nCambio de elevación = 490 − 120 = 370 m.\n</li>\n<li>\nGrado promedio = (370 / 2000) × 100 = 18.5%.\n</li>\n<li>\nÁngulo = arctan(0.185) ≈ 10.48°. 3D distancia ≈\n2033.94 m.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nRespuesta: grado promedio 18.5%, ángulo 10.48° — USDA\nClase D, moderadamente empinada.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-qgis\ndata-mode=\"profile\"\n>\nPruebe este ejemplo\n</button>\n</article>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Problemas comunes de pendiente de QGIS",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Confusión del factor Z.** Utiliza 1.0 para un sistema de coordenadas proyectadas (UTM, plano estatal). Utiliza 111120 para un sistema de coordenadas geográficas (EPSG:4326) para convertir grados a metros."
+        },
+        {
+          "type": "p",
+          "text": "**Efectos de borde.** La pendiente no se puede calcular para la fila o columna de celdas más externa: no tienen vecinos en un lado."
+        },
+        {
+          "type": "p",
+          "text": "**La resolución importa.** Los DEM más gruesos (90 m SRTM) subestiman las pendientes pronunciadas y pasan por alto características estrechas como crestas y barrancos."
+        },
+        {
+          "type": "p",
+          "text": "**Áreas planas.** Las celdas DEM perfectamente planas producen una pendiente 0° y un aspecto indefinido; fíltrelos en el análisis."
+        },
+        {
+          "type": "p",
+          "text": "**Manejo de NoData.** Asegúrese de que los valores de NoData estén configurados correctamente; de lo contrario, crean acantilados artificiales en los bordes de los datos."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Calculadoras relacionadas",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Calculadora de pendientes",
+              "href": "/",
+              "description": "encuentra la pendiente exacta entre dos puntos, a partir de una ecuación o de subir y correr."
+            },
+            {
+              "name": "Calculadora de pendiente a partir de tabla y gráfica",
+              "href": "/table-slope-calculator/",
+              "description": "encuentra la pendiente a partir de una tabla de valores, comprueba si los puntos son colineales y lee las pendientes de los intervalos."
+            },
+            {
+              "name": "Calculadora de pendiente Desmos",
+              "href": "/desmos-slope-calculator/",
+              "description": "pendiente desde dos puntos o una ecuación, con un gráfico interactivo."
+            },
+            {
+              "name": "Todas las calculadoras de pendientes",
+              "href": "/calculators/",
+              "description": "explore todas las herramientas de este sitio web."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Preguntas frecuentes",
+    "items": [
+      {
+        "question": "¿Qué algoritmo utiliza QGIS para el cálculo de la pendiente?",
+        "answer": "QGIS utiliza el algoritmo Horn (1981) a través de la herramienta de pendiente gdaldem de GDAL. Aplica una ventana móvil 3×3 sobre el ráster DEM, calculando la tasa de cambio de elevación en las direcciones este-oeste y norte-sur para cada celda. La pendiente es el arcotangente del gradiente combinado. ArcGIS, GRASS GIS y la mayoría del software de análisis del terreno utilizan el mismo algoritmo."
+      },
+      {
+        "question": "¿Qué es el factor Z en el análisis de pendiente QGIS?",
+        "answer": "El factor Z tiene en cuenta las diferencias entre unidades horizontales (XY) y verticales (Z). Si su DEM está en un sistema de coordenadas proyectadas (metros tanto para XY como para Z), use un factor Z de 1.0. Si su sistema de coordenadas es geográfico (grados para XY, metros para Z), use 111120 para convertir grados a metros en el ecuador. Para latitudes más altas, ajuste con 111120 × cos(latitude)."
+      },
+      {
+        "question": "¿Debo usar grados o porcentajes para la salida de pendiente?",
+        "answer": "Utiliza grados para clasificación y visualización del terreno y porcentajes para trabajos de ingeniería. Los grados están acotados (0–90°), lo que los hace más fáciles de colorear y clasificar. El porcentaje puede exceder 100% en pendientes pronunciadas. Para la construcción, el diseño de carreteras y la nivelación, la pendiente porcentual es el estándar de la industria."
+      },
+      {
+        "question": "¿Qué resolución DEM debo utilizar?",
+        "answer": "Utiliza la resolución más alta disponible para su área de estudio. Los datos de SRTM 30 m son adecuados para el análisis del paisaje regional. Para la planificación del sitio, utiliza DEM derivados de LiDAR (1–5 m). Para la nivelación de la construcción, utiliza datos topográficos (bajo 1 m). Una resolución más alta captura más detalles del terreno pero produce archivos más grandes y un procesamiento más lento, así que adapte la resolución a sus necesidades de análisis."
+      },
+      {
+        "question": "¿Cuál es la diferencia entre pendiente y aspecto?",
+        "answer": "La pendiente mide la pendiente (cuánto sube o baja el terreno) y se expresa en grados (0–90°) o porcentaje. La orientación mide la dirección (hacia dónde mira la pendiente) y se expresa como un rumbo de la brújula (0–360°, con 0° = norte). Ambos se calculan desde la misma ventana DEM 3×3. La orientación no está definida para áreas planas, donde la pendiente es 0°."
+      },
+      {
+        "question": "¿Esta página ejecuta QGIS?",
+        "answer": "No. Esta es una página web, no QGIS, y no puede abrir ni procesar archivos rasterizados. Calcula los mismos números que producen las herramientas de pendiente de QGIS (la pendiente entre dos puntos de elevación, la pendiente de Horn para una ventana DEM de 3×3 y la pendiente promedio a lo largo de un perfil) para que pueda verificar un resultado manualmente o aprender el método antes de ejecutar la herramienta real en QGIS."
+      },
+      {
+        "question": "¿Por qué no se puede calcular la pendiente en el borde de un DEM?",
+        "answer": "El algoritmo de Horn necesita los ocho vecinos de una celda. La fila y columna más externas de un ráster no tienen vecinas en un lado, por lo que QGIS no puede calcular una pendiente allí y esas celdas no obtienen ningún valor. Lo mismo se aplica a las celdas junto a los valores NoData."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Cómo utilizar la calculadora de pendiente QGIS",
+    "steps": [
+      {
+        "name": "Dos puntos de elevación",
+        "text": "Introduce el este, el norte y la elevación de los puntos A y B. La calculadora devuelve la distancia horizontal, el cambio de elevación, la distancia 3D, la pendiente y el ángulo de la pendiente y el rumbo de A a B."
+      },
+      {
+        "name": "3×3 cuadrícula DEM",
+        "text": "Introduce las nueve elevaciones de una ventana DEM y el tamaño de celda. La calculadora aplica el algoritmo de Horn a la celda central y devuelve dz/dx, dz/dy, la pendiente y el ángulo de la pendiente, y la orientación. El diagrama de cuadrícula sombrea las celdas por elevación y dibuja una flecha en la dirección de orientación."
+      },
+      {
+        "name": "Perfil del terreno",
+        "text": "Introduce las elevaciones inicial y final y la distancia horizontal. La calculadora devuelve el grado promedio a lo largo del perfil. Arrastra el punto final del triángulo para cambiar la distancia o la elevación final."
+      }
+    ]
+  },
+  "tryIt": "Prueba este ejemplo",
+  "breadcrumbs": [
+    {
+      "label": "Inicio",
+      "href": "/"
+    },
+    {
+      "label": "Calculadora de pendiente QGIS"
+    }
+  ],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nEl contenido matemático de esta página sigue el CalculatorSlope\n<a href=\"/editorial-policy/\">estándares editoriales</a>: las fórmulas son\nverificado, los ejemplos se trabajan desde la propia calculadora, y\nLos casos especiales se indican claramente."
+}

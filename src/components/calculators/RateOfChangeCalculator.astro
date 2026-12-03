@@ -1,0 +1,308 @@
+---
+/**
+ * RateOfChangeCalculator.astro — average rate of change calculator shell (P10).
+ * Static HTML rendered by Astro; interactivity is wired by
+ * src/lib/calculators/rateOfChangeCalculator.ts (single shared state;
+ * result, secant graph and steps all come from the same validated
+ * view model). Initial values are the worked example f(x) = x² over
+ * [1, 3] — calculated on load.
+ *
+ * i18n: all static labels come from the `strings` prop (defaults to
+ * EN_STRINGS); initial rendered result text is produced from the same
+ * templates with the worked-example values, so the no-JS render matches
+ * what init() computes. Strings reach the client script through the
+ * JSON script block below — never define:vars (Astro inlines
+ * define:vars scripts verbatim inside an IIFE, so the `import`
+ * statements inside them never run).
+ */
+import {
+	EN_STRINGS,
+	fillTemplate,
+	type RateOfChangeStrings,
+} from '../../lib/calculators/rateOfChangeCalculator.js';
+import { EN_ERRORS, type SharedErrors } from '../../i18n/errors.js';
+
+interface Props {
+	strings?: RateOfChangeStrings;
+	errors?: SharedErrors;
+}
+const { strings = EN_STRINGS, errors = EN_ERRORS } = Astro.props;
+
+const ui = (key: string): string => strings.ui[key] ?? EN_STRINGS.ui[key] ?? key;
+const tpl = (key: string, vars: Record<string, string> = {}): string =>
+	fillTemplate(strings.templates[key] ?? EN_STRINGS.templates[key] ?? key, vars);
+---
+
+<section class="calc-section" id="average-rate-change-calculator" aria-labelledby="calculator-heading">
+	<h2 id="calculator-heading" class="visually-hidden">{ui('heading')}</h2>
+
+	<div
+		class="mode-tabs"
+		role="tablist"
+		aria-label={ui('modeTabsLabel')}
+		id="mode-tabs"
+	>
+		<button
+			type="button"
+			role="tab"
+			id="tab-function"
+			aria-selected="true"
+			aria-controls="panel-function"
+			data-mode-tab="function"
+		>
+			{ui('functionTab')}
+		</button>
+		<button
+			type="button"
+			role="tab"
+			id="tab-two-points"
+			aria-selected="false"
+			aria-controls="panel-two-points"
+			data-mode-tab="two-points"
+			tabindex="-1"
+		>
+			{ui('twoPointsTab')}
+		</button>
+	</div>
+
+	<div class="calc-workspace">
+		<div class="calc-card" id="input-panel">
+			<!-- Function + Interval mode -->
+			<div data-mode-panel="function" id="panel-function">
+				<div class="field">
+					<label for="rc-fn">{ui('functionLabel')}</label>
+					<input
+						id="rc-fn"
+						name="rc-fn"
+						inputmode="text"
+						autocomplete="off"
+						value="x^2"
+						aria-describedby="function-hint"
+					/>
+					<p class="field-hint" id="function-hint">
+						{ui('functionHint')}
+					</p>
+				</div>
+				<div class="coord-grid">
+					<div class="field">
+						<label for="rc-a">{ui('aLabel')}</label>
+						<input
+							id="rc-a"
+							name="rc-a"
+							inputmode="decimal"
+							autocomplete="off"
+							value="1"
+							aria-describedby="input-format-hint"
+						/>
+					</div>
+					<div class="field">
+						<label for="rc-b">{ui('bLabel')}</label>
+						<input
+							id="rc-b"
+							name="rc-b"
+							inputmode="decimal"
+							autocomplete="off"
+							value="3"
+							aria-describedby="input-format-hint"
+						/>
+					</div>
+				</div>
+				<p class="field-hint" id="input-format-hint">
+					{ui('inputFormatHint')}
+				</p>
+			</div>
+
+			<!-- Two Points mode -->
+			<div data-mode-panel="two-points" id="panel-two-points" hidden>
+				<p class="field-hint">
+					{ui('twoPointsHint')}
+				</p>
+				<div class="coord-grid">
+					<fieldset class="point-group">
+						<legend>{ui('firstPointLegend')}</legend>
+						<div class="coord-grid">
+							<div class="field">
+								<label for="rc-x1">{ui('labelA')}</label>
+								<input
+									id="rc-x1"
+									name="rc-x1"
+									inputmode="decimal"
+									autocomplete="off"
+									value="0"
+									aria-describedby="input-format-hint"
+								/>
+							</div>
+							<div class="field">
+								<label for="rc-y1">{ui('labelFa')}</label>
+								<input
+									id="rc-y1"
+									name="rc-y1"
+									inputmode="decimal"
+									autocomplete="off"
+									value="3"
+									aria-describedby="input-format-hint"
+								/>
+							</div>
+						</div>
+					</fieldset>
+					<fieldset class="point-group">
+						<legend>{ui('secondPointLegend')}</legend>
+						<div class="coord-grid">
+							<div class="field">
+								<label for="rc-x2">{ui('labelB')}</label>
+								<input
+									id="rc-x2"
+									name="rc-x2"
+									inputmode="decimal"
+									autocomplete="off"
+									value="4"
+									aria-describedby="input-format-hint"
+								/>
+							</div>
+							<div class="field">
+								<label for="rc-y2">{ui('labelFb')}</label>
+								<input
+									id="rc-y2"
+									name="rc-y2"
+									inputmode="decimal"
+									autocomplete="off"
+									value="11"
+									aria-describedby="input-format-hint"
+								/>
+							</div>
+						</div>
+					</fieldset>
+				</div>
+			</div>
+
+			<div class="calc-actions">
+				<button type="button" class="btn btn-primary" id="calculate-btn">
+					{ui('calculate')}
+				</button>
+				<button type="button" class="btn btn-secondary" id="reset-btn">
+					{ui('reset')}
+				</button>
+				<button type="button" class="btn btn-ghost" id="try-example-btn">
+					{ui('tryExample')}
+				</button>
+			</div>
+
+			<div
+				id="calc-error"
+				class="validation-message"
+				role="alert"
+				hidden
+			></div>
+			<p id="result-status" class="visually-hidden" aria-live="polite"></p>
+		</div>
+
+		<div class="calc-card" id="results-panel" aria-labelledby="results-heading">
+			<h3 id="results-heading" class="visually-hidden">{ui('resultsHeading')}</h3>
+			<div id="result-empty" class="result-empty" hidden>
+				{ui('resultEmpty')}
+			</div>
+			<div id="result-content">
+				<p class="result-label">{ui('resultLabel')}</p>
+				<p class="result-primary" id="primary-slope">4</p>
+				<p class="text-small text-muted" id="primary-decimal" hidden>
+					{tpl('primaryDecimal', { value: '4' })}
+				</p>
+				<p class="result-note" id="primary-note">
+					{ui('primaryNote')}
+				</p>
+				<div class="calc-actions">
+					<button type="button" class="btn btn-secondary" id="copy-btn">
+						{ui('copyButton')}
+					</button>
+					<span
+						id="copy-feedback"
+						class="text-small text-muted"
+						role="status"
+						aria-live="polite"
+					></span>
+				</div>
+			</div>
+
+			<details id="graph-details" open>
+				<summary>{ui('graphSummary')}</summary>
+				<div class="graph-wrap">
+					<div id="graph-container"></div>
+				</div>
+				<div class="graph-controls">
+					<button type="button" class="btn btn-secondary" id="zoom-in">
+						{ui('zoomIn')}
+					</button>
+					<button type="button" class="btn btn-secondary" id="zoom-out">
+						{ui('zoomOut')}
+					</button>
+					<button type="button" class="btn btn-secondary" id="graph-reset">
+						{ui('graphReset')}
+					</button>
+				</div>
+				<p class="graph-desc" id="rc-graph-desc">
+					{tpl('graphDescFunction', { fn: 'x^2', ax: '1', ay: '1', bx: '3', by: '9', rate: '4' })}
+				</p>
+			</details>
+
+			<details id="details-details" open>
+				<summary>{ui('detailsSummary')}</summary>
+				<dl class="result-grid" id="result-grid">
+					<div class="result-item">
+						<dt>{ui('resFunctionLabel')}</dt>
+						<dd id="res-function">{tpl('resFunction', { fn: 'x^2' })}</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('resFaLabel')}</dt>
+						<dd id="res-fa">{tpl('resFa', { a: '1', fa: '1' })}</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('resFbLabel')}</dt>
+						<dd id="res-fb">{tpl('resFb', { b: '3', fb: '9' })}</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('resDeltaXLabel')}</dt>
+						<dd id="res-delta-x">2</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('resDeltaYLabel')}</dt>
+						<dd id="res-delta-y">8</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('resRateLabel')}</dt>
+						<dd id="res-rate">4</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('resRateDecimalLabel')}</dt>
+						<dd id="res-rate-decimal">4</dd>
+					</div>
+				</dl>
+			</details>
+		</div>
+	</div>
+
+	<section aria-labelledby="steps-heading" class="calc-card" id="steps-section">
+		<h2 id="steps-heading" class="visually-hidden">{ui('stepsHeading')}</h2>
+		<div id="steps-empty" class="result-empty" hidden>
+			{ui('stepsEmpty')}
+		</div>
+		<ol class="steps" id="steps-list"></ol>
+	</section>
+</section>
+
+<!-- Calculator strings for the client script (same object as the `strings` prop). Read by the module script below. NOT define:vars: Astro inlines define:vars scripts verbatim inside an IIFE, so the `import` inside the module script would never run. -->
+<script type="application/json" id="rate-of-change-strings" set:html={JSON.stringify(strings)} />
+<script type="application/json" id="rate-of-change-errors" set:html={JSON.stringify(errors)} />
+
+<script>
+	import { initRateOfChangeCalculator } from '../../lib/calculators/rateOfChangeCalculator.js';
+
+	const el = document.getElementById('rate-of-change-strings');
+	const strings = el ? JSON.parse(el.textContent ?? '{}') : undefined;
+	const errorsEl = document.getElementById('rate-of-change-errors');
+	const errors = errorsEl ? JSON.parse(errorsEl.textContent ?? '{}') : undefined;
+	initRateOfChangeCalculator(
+		document.getElementById('average-rate-change-calculator'),
+		strings,
+		errors,
+	);
+</script>

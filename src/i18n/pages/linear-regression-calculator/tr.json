@@ -1,0 +1,375 @@
+{
+  "slug": "linear-regression-calculator",
+  "title": "Doğrusal Regresyon Hesaplayıcı – En İyi Uyum Doğrusu ve R² 2027",
+  "description": "2027'de veri noktalarınızdan geçen en küçük kareler en iyi uyum doğrusunu hesaplayın. Eğimi, kesim noktasını, R²'yi, korelasyonu, standart hatayı, artıkları ve grafiği alın.",
+  "h1": "Doğrusal Regresyon Hesaplayıcı",
+  "lead": "**Doğrusal Regresyon Hesaplayıcı**, bir veri noktaları kümesinden geçen en küçük kareler en iyi uyum doğrusunu bulur. Eğimi, kesim noktasını, R²'yi, korelasyonu, standart hatayı ve artıkların gösterildiği etkileşimli bir saçılım grafiğini almak için noktalarınızı tabloya girin.",
+  "introBlocks": [
+    {
+      "type": "lead",
+      "text": "Bir regresyon doğrusu **en iyi uyumdur**, iki noktadan geçen tam bir doğru değildir. Noktalarınızın tümü tek bir doğru üzerinde yer almadığında, hiçbir tek doğru her noktadan geçmez — regresyon doğrusu, hepsine aynı anda en yakın gelen doğrudur."
+    }
+  ],
+  "calculator": {
+    "ui": {
+      "graphBestFitLabel": "En iyi uyum doğrusu",
+      "graphEmptyText": "Saçılım grafiğini çizmek için en az iki nokta girin.",
+      "calculatorHeading": "Doğrusal regresyon hesaplayıcı",
+      "tableHint": "Tabloya koordinat çiftleri girin. Hesaplayıcı, hepsinden geçen en küçük kareler en iyi uyum doğrusunu uydurur.",
+      "tablePointHeader": "Nokta",
+      "tableXHeader": "X",
+      "tableYHeader": "Y",
+      "tableRemoveHeader": "Satırı kaldır",
+      "addRowButton": "Satır ekle",
+      "inputHint": "Bir sayı, ondalık sayı veya kesir girin. En az iki nokta gereklidir ve x değerlerinin tümü eşit olamaz.",
+      "calculateButton": "Regresyonu Hesapla",
+      "resetButton": "Sıfırla",
+      "tryExampleButton": "Örnek Dene",
+      "resultsHeading": "Sonuç",
+      "resultEmptyInitial": "Regresyon doğrusunu hesaplamak için en az iki nokta girin.",
+      "copyButton": "Sonucu Kopyala",
+      "graphSummary": "Grafik",
+      "detailsSummary": "Ayrıntılı sonuçlar",
+      "detailSlope": "Eğim (tam)",
+      "detailIntercept": "Y-kesim noktası (tam)",
+      "detailEquation": "Regresyon denklemi",
+      "detailRSquared": "R²",
+      "detailCorrelation": "Korelasyon (r)",
+      "detailStdError": "Standart hata",
+      "detailPointsUsed": "Kullanılan noktalar",
+      "residualsHeading": "Tahmin edilen değerler ve artıklar",
+      "residualsPredictedHeader": "Tahmin edilen ŷ",
+      "residualsResidualHeader": "Artık (y − ŷ)",
+      "stepsHeading": "Adım adım çözüm",
+      "stepsEmpty": "Hesaplama adımları, regresyon doğrusunu hesapladıktan sonra burada görünür."
+    },
+    "templates": {
+      "theRegressionCannotBeCalculated": "Regresyon hesaplanamıyor.",
+      "step1CountThePoints": "Adım 1: Noktaları sayın ve toplamları toplayın",
+      "thereArePointsTheSums": "{p0} nokta vardır. En küçük kareler için gereken toplamlar Σx = {p1}, Σy = {p2}, Σxy = {p3} ve Σx² = {p4}'tür.",
+      "nΣxΣyΣxyΣx²": "N = {p0}, Σx = {p1}, Σy = {p2}, Σxy = {p3}, Σx² = {p4}",
+      "step2WriteTheLeast": "Adım 2: En küçük kareler eğim formülünü yazın",
+      "mNΣxyΣxΣyNΣx²Σx": "m = (NΣxy − ΣxΣy) / (NΣx² − (Σx)²)",
+      "theLeastSquaresSlopeIs": "En küçük kareler eğimi, noktalardan doğruya olan dikey mesafelerin kareleri toplamını olabildiğince küçük yapan değerdir.",
+      "step3SubstituteTheSums": "Adım 3: Toplamları yerine koyun",
+      "m²": "m = ({p0} × {p1} − {p2} × {p3}) / ({p4} × {p5} − ({p6})²)",
+      "replaceNΣxΣyΣxy": "N, Σx, Σy, Σxy ve Σx² yerine değerlerini koyun.",
+      "m": "m = {p0}",
+      "step4FindTheIntercept": "Adım 4: Ortalama noktasından kesim noktasını bulun",
+      "bȲMX": "b = ȳ − m·x̄",
+      "b": "b = {p0} − {p1} × {p2}",
+      "theBestFitLineAlways": "En iyi uyum doğrusu her zaman ortalama noktasından (x̄, ȳ) = ({p0}, {p1}) geçer.",
+      "b2": "b = {p0}",
+      "step5WriteTheRegression": "Adım 5: Regresyon denklemini yazın",
+      "substituteTheSlopeAndIntercept": "Eğimi ve kesim noktasını y = mx + b denkleminde yerine koyun.",
+      "step6MeasureTheFit": "Adım 6: Uyumu R² ile ölçün",
+      "r²1SSresSStot": "R² = 1 − SSres / SStot",
+      "allYValuesAreEqual": "Tüm y değerleri eşittir; bu nedenle doğrunun açıklayacağı y değişimi yoktur. R² burada tanımsızdır, 0 veya 1 değildir.",
+      "r²MeansAboutOfThe": "R² = {p0}, y'deki değişimin yaklaşık %{p1}'inin doğru tarafından açıklandığı anlamına gelir. Kalan değişim artıklardadır.",
+      "r²IsUndefinedAllY": "R² tanımsızdır (tüm y değerleri eşittir).",
+      "r²": "R² = {p0}",
+      "scatterPlotWithBestFit": "En iyi uyum doğrusuyla saçılım grafiği",
+      "scatterPlotOfTheData": "Veri noktalarının en küçük kareler en iyi uyum doğrusu ve kesikli artık parçalarıyla saçılım grafiği. Değiştirmek için bir noktayı sürükleyin veya bir nokta odaklandığında ok tuşlarını kullanın.",
+      "row": "Satır {p0}: {p1}",
+      "checkTheInputsAboveThe": "Yukarıdaki girdileri kontrol edin — regresyon henüz hesaplanamıyor.",
+      "noScatterPlotIsShown": "Henüz saçılım grafiği gösterilmiyor. Noktaları çizmek için geçerli değerler girin.",
+      "r²IsUndefinedHereAll": "R² burada tanımsızdır (tüm y değerleri eşittir).",
+      "r²AboutOfTheVariation": "R² = {p0} — y'deki değişimin yaklaşık %{p1}'i doğru tarafından açıklanır.",
+      "strongLinearFitThePoints": "Güçlü doğrusal uyum — noktalar en iyi uyum doğrusuna yakın yer alır.",
+      "moderateLinearFitThePoints": "Orta düzeyde doğrusal uyum — noktalar belirgin bir saçılımla bir doğruyu izler.",
+      "weakLinearFitAStraight": "Zayıf doğrusal uyum — düz bir doğru değişimin yalnızca bir kısmını açıklar.",
+      "theBestFitLineIs": "En iyi uyum doğrusu yataydır; çünkü her y değeri aynıdır.",
+      "undefined": "Tanımsız",
+      "undefinedNeedsMoreThan2": "Tanımsız (2'den fazla nokta gerekir)",
+      "p": "P{p0} {p1}",
+      "scatterPlotOfPointsWith": "En iyi uyum doğrusu {p1} ile {p0} noktanın saçılım grafiği. ",
+      "r²IsUndefinedBecauseAll": "R² tanımsızdır; çünkü tüm y değerleri eşittir.",
+      "r²2": "R² = {p0}.",
+      "dashedRedSegmentsShowEach": " Kesikli kırmızı parçalar her noktanın artığını, noktadan doğruya olan dikey mesafeyi gösterir.",
+      "bestFitLineSlopeIntercept": "En iyi uyum doğrusu: eğim {p0}, kesim noktası {p1}",
+      "r²IsUndefined": ". R² tanımsızdır.",
+      "r²3": ", R² {p0}.",
+      "p2": "P{p0}",
+      "pointXValue": "{p0}. nokta X değeri",
+      "pointYValue": "{p0}. nokta Y değeri",
+      "remove": "Kaldır",
+      "removePoint": "{p0}. noktayı kaldır",
+      "enterAtLeastTwoPoints": "Regresyon doğrusunu hesaplamak için en az iki nokta girin.",
+      "calculatorResetEnterValuesTo": "Hesaplayıcı sıfırlandı. Regresyon doğrusunu hesaplamak için değerler girin.",
+      "linearRegressionCalculatorCalculatorSlope": "Doğrusal Regresyon Hesaplayıcı — CalculatorSlope",
+      "points": "Noktalar: {p0}",
+      "bestFitLine": "En iyi uyum doğrusu: {p0}",
+      "slope": "Eğim: {p0}",
+      "intercept": "Kesim noktası: {p0}",
+      "r²UndefinedAllYValues": "R²: tanımsız (tüm y değerleri eşittir)",
+      "r²4": "R²: {p0}",
+      "correlationRUndefined": "Korelasyon r: tanımsız",
+      "correlationR": "Korelasyon r: {p0}",
+      "standardErrorUndefined": "Standart hata: tanımsız",
+      "standardError": "Standart hata: {p0}",
+      "copiedToClipboard": "Panoya kopyalandı.",
+      "copyFailedSelectTheResults": "Kopyalama başarısız — sonuçları el ile seçin.",
+      "graphPointAriaDraggable": "{n}. nokta ({x}, {y}) konumunda. Taşımak için ok tuşlarını kullanın.",
+      "graphPointAriaStatic": "{n}. nokta ({x}, {y}) konumunda",
+      "graphPointValueText": "({x}, {y})",
+      "graphPointLabel": "P{n} ({x}, {y})"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-linear-regression",
+      "h2": "Doğrusal Regresyon Nedir?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/linear-regression-calculator-diagram.svg",
+          "alt": "Doğrusal Regresyon Hesaplayıcı şeması: y = 2x + 1, R² = 1 — bir doğru üzerindeki noktalar",
+          "caption": "Doğrusal Regresyon Hesaplayıcı — y = 2x + 1, R² = 1 — bir doğru üzerindeki noktalar",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Doğrusal regresyon, bir veri noktaları kümesine (x, y) y = mx + b düz doğrusunu uydurur. Doğru, en küçük kareler yöntemiyle seçilir: noktalar ile doğru arasındaki dikey mesafelerin — artıkların — kareleri toplamını en aza indirir. Sonuç, y'nin x ile tüm veri kümesinde nasıl değiştiğini en iyi özetleyen tek düz doğrudur."
+        },
+        {
+          "type": "p",
+          "text": "Eğim m, x'teki her bir birimlik artışta y'nin ne kadar değiştiğini söyler. Kesim noktası b, doğrunun y eksenini kestiği y değeridir. R², belirleme katsayısı, doğrunun y'deki değişimin ne kadarını açıkladığını söyler: R² = 1 mükemmel bir uyumdur ve daha düşük değerler doğrunun etrafında daha fazla saçılım anlamına gelir."
+        },
+        {
+          "type": "p",
+          "text": "Doğrusal regresyon, doğrusal bir ilişkinin yararlı bir özet olduğu her yerde kullanılır: eğilim analizi, aletlerin kalibrasyonu ve basit tahmin. Verilerdeki örüntüyü tanımlar; tek başına x'in y'ye neden olduğunu kanıtlamaz."
+        }
+      ]
+    },
+    {
+      "id": "linear-regression-formula",
+      "h2": "Doğrusal Regresyon Formülü",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "En küçük kareler eğimi ve kesim noktası, veriler üzerindeki dört toplamdan hesaplanır:"
+        },
+        {
+          "type": "formula",
+          "tex": "m = \\frac{N\\sum xy - \\sum x \\sum y}{N\\sum x^2 - (\\sum x)^2}"
+        },
+        {
+          "type": "formula",
+          "tex": "b = \\bar{y} - m\\bar{x}"
+        },
+        {
+          "type": "formula",
+          "tex": "R^2 = 1 - \\frac{SS_{res}}{SS_{tot}}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Sembol",
+            "Anlamı"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Regresyon eğimi (en iyi uyum eğimi)"
+            ],
+            [
+              "<em>b</em>",
+              "En iyi uyum doğrusunun y-kesim noktası"
+            ],
+            [
+              "<em>N</em>",
+              "Veri noktası sayısı"
+            ],
+            [
+              "<em>&Sigma;x, &Sigma;y, &Sigma;xy, &Sigma;x&sup2;</em>",
+              "Tüm noktalar üzerindeki toplamlar"
+            ],
+            [
+              "<em>x&#772;, &#375;</em>",
+              "x değerlerinin ortalaması ve y değerlerinin ortalaması"
+            ],
+            [
+              "<em>SS<sub>res</sub></em>",
+              "Artıkların kareleri toplamı (gerçek y eksi tahmin edilen y)"
+            ],
+            [
+              "<em>SS<sub>tot</sub></em>",
+              "y ortalamasından farkların kareleri toplamı"
+            ],
+            [
+              "<em>R&sup2;</em>",
+              "Belirleme katsayısı, 0 ile 1 arasında (tüm y değerleri eşit olduğunda tanımsız)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "En iyi uyum doğrusu her zaman ortalama noktasından (x&#772;, &#375;) geçer. Korelasyon katsayısı r, R²'nin işaretli kareköküdür: eğimle aynı işarete sahiptir ve −1 ile +1 arasında değişir."
+        }
+      ]
+    },
+    {
+      "id": "how-to-calculate",
+      "h2": "Doğrusal Regresyon Hesaplayıcı Nasıl Kullanılır",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Veri noktalarını girin"
+        },
+        {
+          "type": "p",
+          "text": "Her nokta için bir satır ekleyin ve x ile y değerlerini girin. En az iki noktaya ihtiyacınız vardır ve x değerlerinin tümü eşit olamaz. Daha fazla nokta için Satır ekle'yi, bir satırı çıkarmak için Kaldır'ı kullanın."
+        },
+        {
+          "type": "h3",
+          "text": "En iyi uyum doğrusunu okuyun"
+        },
+        {
+          "type": "p",
+          "text": "Regresyonu Hesapla'ya basın. Hesaplayıcı eğimi ve kesim noktasını mümkün olduğunda tam kesirler olarak, regresyon denklemini, R²'yi, korelasyonu ve tahminin standart hatasını gösterir."
+        },
+        {
+          "type": "h3",
+          "text": "Saçılım grafiğini ve artıkları kontrol edin"
+        },
+        {
+          "type": "p",
+          "text": "Saçılım grafiği noktaları, en iyi uyum doğrusunu ve her artık için kesikli kırmızı bir parça — noktadan doğruya olan dikey mesafe — çizer. Doğrunun ve R²'nin nasıl tepki verdiğini görmek için grafikte bir noktayı sürükleyin. Artıklar tablosu her nokta için tahmin edilen değeri ve artığı listeler."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Doğrusal Regresyon Hesaplayıcı Örnekleri",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Aşağıdaki her örnek tam hesaplamayı gösterir. Yukarıdaki hesaplayıcıya yüklemek için “Örnek Dene”yi seçin."
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"example-list\">\n<article class=\"example-card\">\n<h3>Örnek 1 — Bir doğru üzerindeki noktalar</h3>\n<p class=\"example-given\">\nVerilen: (1, 3), (3, 7), (5, 11).\n</p>\n<ol>\n<li>\nToplamlar N = 3, &Sigma;x = 9, &Sigma;y = 21,\n&Sigma;xy = 79, &Sigma;x&sup2; = 35.\n</li>\n<li>\nEğim formülüne koyun: m = (3 × 79 − 9 ×\n21) / (3 × 35 − 9&sup2;) = 48 / 24 = 2.\n</li>\n<li>\nKesim noktası b = 7 − 2 × 3 = 1. Her nokta tam olarak\ndoğru üzerindedir, bu yüzden R² = 1.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nCevap: y = 2x + 1, eğim 2, kesim noktası 1, R² = 1.\nRegresyon doğrusu, noktalardan geçen tam doğrudur.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-regression\ndata-points=\"1,3;3,7;5,11\"\n>\nÖrnek Dene\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Örnek 2 — Dağınık noktalar</h3>\n<p class=\"example-given\">\nVerilen: (1, 2), (2, 4), (3, 5), (4, 4), (5, 5).\n</p>\n<ol>\n<li>\nToplamlar N = 5, &Sigma;x = 15, &Sigma;y = 20,\n&Sigma;xy = 66, &Sigma;x&sup2; = 55.\n</li>\n<li>\nEğim formülüne koyun: m = (5 × 66 − 15 ×\n20) / (5 × 55 − 15&sup2;) = 30 / 50 = 3/5.\n</li>\n<li>\nKesim noktası b = 4 − (3/5) × 3 = 11/5 = 2.2, yani\ndoğru y = (3/5)x + 11/5.\n</li>\n<li>\nArtıklar −4/5, 3/5, 1, −3/5, −1/5'tir; bu da\nR² = 3/5 = 0.6 verir.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nCevap: y = (3/5)x + 11/5, eğim 0.6, kesim noktası 2.2,\nR² = 0.6, r ≈ 0.7746. Tek bir doğru beş noktanın tümünden\ngeçmez — bu en iyi uyumdur.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-regression\ndata-points=\"1,2;2,4;3,5;4,4;5,5\"\n>\nÖrnek Dene\n</button>\n</article>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Özel Durumlar ve Sınırlamalar",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**İki nokta.** Tam olarak iki noktayla regresyon doğrusu onlardan geçen tam doğrudur ve R² = 1'dir. İki noktayla standart hata tanımsızdır; çünkü bir doğru uydurulduktan sonra geriye serbestlik derecesi kalmaz."
+        },
+        {
+          "type": "p",
+          "text": "**Tüm y eşit.** En iyi uyum doğrusu eğimi 0 olan yatay bir doğrudur. R² tanımsızdır, 0 veya 1 değildir; çünkü açıklanacak y değişimi yoktur."
+        },
+        {
+          "type": "p",
+          "text": "**Tüm x eşit.** Noktalar dik bir doğru üzerinde yer alır. Tek bir en küçük kareler doğrusu yoktur ve hesaplayıcı bir eğim göstermek yerine bunu söyler."
+        },
+        {
+          "type": "p",
+          "text": "**Doğrusal olmayan veriler.** Düz bir doğru, eğri veriler için yanlış modeldir ve R² düşük olur. Regresyon, ilişkinin yaklaşık olarak doğrusal olduğunu varsayar; düşük bir R², doğruya güvenmeden önce saçılım grafiğine bakmak için bir işarettir."
+        },
+        {
+          "type": "p",
+          "text": "**Aykırı değerler.** Diğerlerinden uzak tek bir nokta doğruyu kendine doğru çekebilir; çünkü en küçük kareler büyük artıkları ağır biçimde cezalandırır. Artıklar tablosunda alışılmadık derecede büyük artıkları olan noktaları kontrol edin."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "İlgili Hesaplayıcılar",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Eğim Hesaplayıcı",
+              "href": "/",
+              "description": "iki nokta arasında, bir denklemden veya yükselme ve mesafeden tam eğimi bulun."
+            },
+            {
+              "name": "Tablo ve Grafik Eğim Hesaplayıcı",
+              "href": "/table-slope-calculator/",
+              "description": "bir değer tablosundan eğimi bulun, noktaların doğrusal olup olmadığını kontrol edin ve aralık eğimlerini okuyun."
+            },
+            {
+              "name": "NumPy Eğim Hesaplayıcı",
+              "href": "/numpy-slope-calculator/",
+              "description": "çalıştırılabilir Python koduyla, np.polyfit ile aynı en küçük kareler uyumu."
+            },
+            {
+              "name": "Tüm Eğim Hesaplayıcıları",
+              "href": "/calculators/",
+              "description": "bu sitedeki tüm araçlara göz atın."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Sıkça Sorulan Sorular",
+    "items": [
+      {
+        "question": "Eğim ile doğrusal regresyon eğimi arasındaki fark nedir?",
+        "answer": "İki noktalı eğim, iki belirli nokta arasındaki tam eğimi verir. Regresyon eğimi, tüm bir veri kümesi için en iyi genel eğimi verir. Tam olarak iki noktayla her iki yöntem de aynı sonucu verir. Tümünün tek bir doğru üzerinde yer almadığı üç veya daha fazla noktayla regresyon, tüm noktalardaki toplam kare hatayı en aza indiren eğimi bulur."
+      },
+      {
+        "question": "R² uyum hakkında ne söyler?",
+        "answer": "R², uydurulan doğrunun açıkladığı y değişiminin oranıdır. R² = 1, her noktanın tam olarak doğru üzerinde yer aldığı anlamına gelir. R² = 0.6, doğrunun değişimin yaklaşık %60'ını açıkladığı anlamına gelir. Düşük bir R², eğimin yanlış olduğu anlamına gelmez — düz bir doğrunun verileri yalnızca kısmen tanımladığı ve başka değişkenlerin veya eğri bir ilişkinin söz konusu olabileceği anlamına gelir."
+      },
+      {
+        "question": "r ile R² arasındaki fark nedir?",
+        "answer": "r (korelasyon katsayısı) −1 ile +1 arasında değişir ve doğrusal ilişkinin yönünü ve gücünü gösterir. R² 0 ile 1 arasında değişir ve yalnızca açıklanan varyans oranını gösterir. R² = r². r = −0.9 korelasyonu (güçlü negatif) R² = 0.81 verir; bu nedenle R² yön bilgisini kaybeder."
+      },
+      {
+        "question": "Tüm y değerleri eşit olduğunda R² neden tanımsızdır?",
+        "answer": "Her y değeri aynı olduğunda, doğrunun açıklayacağı y değişimi yoktur — toplam kareler toplamı sıfırdır ve R² sıfıra bölmeyi gerektirir. Hesaplayıcı bu durumda R²'yi 0 veya 1 değeri uydurmak yerine tanımsız olarak bildirir. En iyi uyum doğrusu eğimi 0 olan yatay bir doğrudur."
+      },
+      {
+        "question": "Doğrusal regresyonla gelecek değerleri tahmin edebilir miyim?",
+        "answer": "Evet, dikkatle. Tahmin edilen bir y elde etmek için gelecekteki bir x değerini y = mx + b denkleminde yerine koyun. Verilerinizin aralığı içindeki tahminler (enterpolasyon), dışındakilerden (ekstrapolasyon) daha güvenilirdir. Standart hata, tahminlerin gerçek değerlerden tipik olarak ne kadar uzakta kaldığı hakkında bir fikir verir."
+      },
+      {
+        "question": "Tüm x değerleri eşit olduğunda ne olur?",
+        "answer": "Noktalar dik bir doğru üzerinde yer alır ve onlardan geçen tek bir en küçük kareler doğrusu yoktur — eğim sıfıra bölmeyi gerektirir. Hesaplayıcı, yanıltıcı bir eğim göstermek yerine noktalara uyan tek bir doğru olmadığını bildirir."
+      },
+      {
+        "question": "Tahminin standart hatası nedir?",
+        "answer": "Standart hata, veri noktalarının regresyon doğrusundan tipik uzaklığıdır; y ile aynı birimlerdedir. 0.89 standart hata, tahminlerin tipik olarak yaklaşık 0.89 y birimi saptığı anlamına gelir. Artıkların kareleri toplamının (N − 2)'ye bölünmesinin karekökü olarak hesaplanır; bu nedenle ikiden fazla nokta gerekir."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Doğrusal Regresyon Hesaplayıcı Nasıl Kullanılır",
+    "steps": [
+      {
+        "name": "Veri noktalarını girin",
+        "text": "Her nokta için bir satır ekleyin ve x ile y değerlerini girin. En az iki noktaya ihtiyacınız vardır ve x değerlerinin tümü eşit olamaz. Daha fazla nokta için Satır ekle'yi, bir satırı çıkarmak için Kaldır'ı kullanın."
+      },
+      {
+        "name": "En iyi uyum doğrusunu okuyun",
+        "text": "Regresyonu Hesapla'ya basın. Hesaplayıcı eğimi ve kesim noktasını mümkün olduğunda tam kesirler olarak, regresyon denklemini, R²'yi, korelasyonu ve tahminin standart hatasını gösterir."
+      },
+      {
+        "name": "Saçılım grafiğini ve artıkları kontrol edin",
+        "text": "Saçılım grafiği noktaları, en iyi uyum doğrusunu ve her artık için kesikli kırmızı bir parça — noktadan doğruya olan dikey mesafe — çizer. Doğrunun ve R²'nin nasıl tepki verdiğini görmek için grafikte bir noktayı sürükleyin. Artıklar tablosu her nokta için tahmin edilen değeri ve artığı listeler."
+      }
+    ]
+  },
+  "tryIt": "Örnek Dene",
+  "breadcrumbs": [
+    {
+      "label": "Ana Sayfa",
+      "href": "/"
+    },
+    {
+      "label": "Doğrusal Regresyon Hesaplayıcı"
+    }
+  ],
+  "authorNote": "<strong>Yazar: James Smith</strong><br />\nBu sayfadaki matematiksel içerik CalculatorSlope\n<a href=\"/editorial-policy/\">yayın standartlarına</a> uyar: formüller\ndoğrulanmıştır, örnekler hesaplayıcının kendisinden çalışılmıştır ve\nözel durumlar açıkça belirtilmiştir."
+}

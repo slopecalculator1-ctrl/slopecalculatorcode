@@ -1,0 +1,375 @@
+{
+  "slug": "linear-regression-calculator",
+  "title": "Kalkulator Regresi Linear – Garis Best-Fit & R² 2027",
+  "description": "Hitung garis best-fit kuadrat terkecil melalui titik data Anda pada 2027. Dapatkan kemiringan, intercept, R², korelasi, galat baku, residual, dan plot.",
+  "h1": "Kalkulator Regresi Linear",
+  "lead": "**Kalkulator Regresi Linear** menemukan garis best-fit kuadrat terkecil melalui sekumpulan titik data. Masukkan titik Anda dalam tabel untuk mendapatkan kemiringan, intercept, R², korelasi, galat baku, dan plot sebar interaktif dengan residual yang ditampilkan.",
+  "introBlocks": [
+    {
+      "type": "lead",
+      "text": "Garis regresi adalah **best fit**, bukan garis eksak melalui dua titik. Ketika titik Anda tidak semuanya terletak pada satu garis lurus, tidak ada satu garis pun yang melewati setiap titik — garis regresi adalah garis yang paling dekat dengan semuanya sekaligus."
+    }
+  ],
+  "calculator": {
+    "ui": {
+      "graphBestFitLabel": "Garis best-fit",
+      "graphEmptyText": "Masukkan setidaknya dua titik untuk menggambar plot sebar.",
+      "calculatorHeading": "Kalkulator regresi linear",
+      "tableHint": "Masukkan pasangan koordinat dalam tabel. Kalkulator memasang garis best-fit kuadrat terkecil melalui semuanya.",
+      "tablePointHeader": "Titik",
+      "tableXHeader": "X",
+      "tableYHeader": "Y",
+      "tableRemoveHeader": "Hapus baris",
+      "addRowButton": "Tambah baris",
+      "inputHint": "Masukkan angka, desimal, atau pecahan. Setidaknya dua titik diperlukan, dan nilai x tidak boleh semuanya sama.",
+      "calculateButton": "Hitung Regresi",
+      "resetButton": "Atur Ulang",
+      "tryExampleButton": "Coba Contoh",
+      "resultsHeading": "Hasil",
+      "resultEmptyInitial": "Masukkan setidaknya dua titik untuk menghitung garis regresi.",
+      "copyButton": "Salin Hasil",
+      "graphSummary": "Grafik",
+      "detailsSummary": "Hasil terperinci",
+      "detailSlope": "Kemiringan (eksak)",
+      "detailIntercept": "Perpotongan-Y (eksak)",
+      "detailEquation": "Persamaan regresi",
+      "detailRSquared": "R²",
+      "detailCorrelation": "Korelasi (r)",
+      "detailStdError": "Galat baku",
+      "detailPointsUsed": "Titik yang digunakan",
+      "residualsHeading": "Nilai prediksi dan residual",
+      "residualsPredictedHeader": "ŷ prediksi",
+      "residualsResidualHeader": "Residual (y − ŷ)",
+      "stepsHeading": "Solusi langkah demi langkah",
+      "stepsEmpty": "Langkah perhitungan akan muncul di sini setelah Anda menghitung garis regresi."
+    },
+    "templates": {
+      "theRegressionCannotBeCalculated": "Regresi tidak dapat dihitung.",
+      "step1CountThePoints": "Langkah 1: Hitung titik dan jumlahkan totalnya",
+      "thereArePointsTheSums": "Ada {p0} titik. Jumlah yang diperlukan untuk kuadrat terkecil adalah Σx = {p1}, Σy = {p2}, Σxy = {p3}, dan Σx² = {p4}.",
+      "nΣxΣyΣxyΣx²": "N = {p0}, Σx = {p1}, Σy = {p2}, Σxy = {p3}, Σx² = {p4}",
+      "step2WriteTheLeast": "Langkah 2: Tulis rumus kemiringan kuadrat terkecil",
+      "mNΣxyΣxΣyNΣx²Σx": "m = (NΣxy − ΣxΣy) / (NΣx² − (Σx)²)",
+      "theLeastSquaresSlopeIs": "Kemiringan kuadrat terkecil adalah nilai yang membuat jumlah jarak vertikal kuadrat dari titik ke garis sekecil mungkin.",
+      "step3SubstituteTheSums": "Langkah 3: Substitusikan jumlahnya",
+      "m²": "m = ({p0} × {p1} − {p2} × {p3}) / ({p4} × {p5} − ({p6})²)",
+      "replaceNΣxΣyΣxy": "Ganti N, Σx, Σy, Σxy, dan Σx² dengan nilainya.",
+      "m": "m = {p0}",
+      "step4FindTheIntercept": "Langkah 4: Cari intercept melalui titik rata-rata",
+      "bȲMX": "b = ȳ − m·x̄",
+      "b": "b = {p0} − {p1} × {p2}",
+      "theBestFitLineAlways": "Garis best-fit selalu melewati titik rata-rata (x̄, ȳ) = ({p0}, {p1}).",
+      "b2": "b = {p0}",
+      "step5WriteTheRegression": "Langkah 5: Tulis persamaan regresi",
+      "substituteTheSlopeAndIntercept": "Substitusikan kemiringan dan intercept ke dalam y = mx + b.",
+      "step6MeasureTheFit": "Langkah 6: Ukur kecocokan dengan R²",
+      "r²1SSresSStot": "R² = 1 − SSres / SStot",
+      "allYValuesAreEqual": "Semua nilai y sama, jadi tidak ada variasi dalam y yang dapat dijelaskan garis. R² tidak terdefinisi di sini, bukan 0 atau 1.",
+      "r²MeansAboutOfThe": "R² = {p0} berarti sekitar {p1}% variasi dalam y dijelaskan oleh garis. Variasi yang tersisa ada dalam residual.",
+      "r²IsUndefinedAllY": "R² tidak terdefinisi (semua nilai y sama).",
+      "r²": "R² = {p0}",
+      "scatterPlotWithBestFit": "Plot sebar dengan garis best-fit",
+      "scatterPlotOfTheData": "Plot sebar titik data dengan garis best-fit kuadrat terkecil dan segmen residual putus-putus. Seret sebuah titik untuk mengubahnya, atau gunakan tombol panah saat sebuah titik difokuskan.",
+      "row": "Baris {p0}: {p1}",
+      "checkTheInputsAboveThe": "Periksa input di atas — regresi belum dapat dihitung.",
+      "noScatterPlotIsShown": "Belum ada plot sebar yang ditampilkan. Masukkan nilai yang valid untuk menggambar titik-titik.",
+      "r²IsUndefinedHereAll": "R² tidak terdefinisi di sini (semua nilai y sama).",
+      "r²AboutOfTheVariation": "R² = {p0} — sekitar {p1}% variasi dalam y dijelaskan oleh garis.",
+      "strongLinearFitThePoints": "Kecocokan linear kuat — titik-titik terletak dekat dengan garis best-fit.",
+      "moderateLinearFitThePoints": "Kecocokan linear sedang — titik-titik mengikuti sebuah garis, dengan sebaran yang terlihat.",
+      "weakLinearFitAStraight": "Kecocokan linear lemah — garis lurus hanya menjelaskan sebagian variasi.",
+      "theBestFitLineIs": "Garis best-fit horizontal karena setiap nilai y sama.",
+      "undefined": "Tidak terdefinisi",
+      "undefinedNeedsMoreThan2": "Tidak terdefinisi (membutuhkan lebih dari 2 titik)",
+      "p": "P{p0} {p1}",
+      "scatterPlotOfPointsWith": "Plot sebar {p0} titik dengan garis best-fit {p1}.",
+      "r²IsUndefinedBecauseAll": "R² tidak terdefinisi karena semua nilai y sama.",
+      "r²2": "R² = {p0}.",
+      "dashedRedSegmentsShowEach": "Segmen merah putus-putus menunjukkan residual setiap titik, jarak vertikal dari titik ke garis.",
+      "bestFitLineSlopeIntercept": "Garis best-fit: kemiringan {p0}, intercept {p1}",
+      "r²IsUndefined": ". R² tidak terdefinisi.",
+      "r²3": ", R² {p0}.",
+      "p2": "P{p0}",
+      "pointXValue": "Nilai X Titik {p0}",
+      "pointYValue": "Nilai Y Titik {p0}",
+      "remove": "Hapus",
+      "removePoint": "Hapus titik {p0}",
+      "enterAtLeastTwoPoints": "Masukkan setidaknya dua titik untuk menghitung garis regresi.",
+      "calculatorResetEnterValuesTo": "Kalkulator direset. Masukkan nilai untuk menghitung garis regresi.",
+      "linearRegressionCalculatorCalculatorSlope": "Kalkulator Regresi Linear — CalculatorSlope",
+      "points": "Titik: {p0}",
+      "bestFitLine": "Garis best-fit: {p0}",
+      "slope": "Kemiringan: {p0}",
+      "intercept": "Intercept: {p0}",
+      "r²UndefinedAllYValues": "R²: tidak terdefinisi (semua nilai y sama)",
+      "r²4": "R²: {p0}",
+      "correlationRUndefined": "Korelasi r: tidak terdefinisi",
+      "correlationR": "Korelasi r: {p0}",
+      "standardErrorUndefined": "Galat baku: tidak terdefinisi",
+      "standardError": "Galat baku: {p0}",
+      "copiedToClipboard": "Disalin ke papan klip.",
+      "copyFailedSelectTheResults": "Penyalinan gagal — pilih hasilnya secara manual.",
+      "graphPointAriaDraggable": "Titik {n} di ({x}, {y}). Gunakan tombol panah untuk memindahkannya.",
+      "graphPointAriaStatic": "Titik {n} di ({x}, {y})",
+      "graphPointValueText": "({x}, {y})",
+      "graphPointLabel": "P{n} ({x}, {y})"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-linear-regression",
+      "h2": "Apa Itu Regresi Linear?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/linear-regression-calculator-diagram.svg",
+          "alt": "Diagram Kalkulator Regresi Linear: y = 2x + 1, R² = 1 — titik pada garis lurus",
+          "caption": "Kalkulator Regresi Linear — y = 2x + 1, R² = 1 — titik pada garis lurus",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Regresi linear memasang garis lurus, y = mx + b, pada sekumpulan titik data (x, y). Garis dipilih dengan metode kuadrat terkecil: garis meminimalkan jumlah jarak vertikal kuadrat — residual — antara titik dan garis. Hasilnya adalah satu garis lurus yang paling baik merangkum bagaimana y berubah dengan x di seluruh dataset."
+        },
+        {
+          "type": "p",
+          "text": "Kemiringan m memberi tahu Anda seberapa banyak y berubah untuk setiap kenaikan satu satuan dalam x. Intercept b adalah nilai y tempat garis memotong sumbu-y. R², koefisien determinasi, memberi tahu Anda seberapa banyak variasi dalam y yang dijelaskan garis: R² = 1 adalah kecocokan sempurna, dan nilai yang lebih rendah berarti lebih banyak sebaran di sekitar garis."
+        },
+        {
+          "type": "p",
+          "text": "Regresi linear digunakan di mana pun hubungan garis lurus adalah ringkasan yang berguna: analisis tren, kalibrasi instrumen, dan prediksi sederhana. Regresi menggambarkan pola dalam data; regresi sendiri tidak membuktikan bahwa x menyebabkan y."
+        }
+      ]
+    },
+    {
+      "id": "linear-regression-formula",
+      "h2": "Rumus Regresi Linear",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Kemiringan dan intercept kuadrat terkecil dihitung dari empat jumlah atas data:"
+        },
+        {
+          "type": "formula",
+          "tex": "m = \\frac{N\\sum xy - \\sum x \\sum y}{N\\sum x^2 - (\\sum x)^2}"
+        },
+        {
+          "type": "formula",
+          "tex": "b = \\bar{y} - m\\bar{x}"
+        },
+        {
+          "type": "formula",
+          "tex": "R^2 = 1 - \\frac{SS_{res}}{SS_{tot}}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Simbol",
+            "Arti"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Kemiringan regresi (kemiringan best-fit)"
+            ],
+            [
+              "<em>b</em>",
+              "Perpotongan-Y garis best-fit"
+            ],
+            [
+              "<em>N</em>",
+              "Jumlah titik data"
+            ],
+            [
+              "<em>&Sigma;x, &Sigma;y, &Sigma;xy, &Sigma;x&sup2;</em>",
+              "Jumlah atas semua titik"
+            ],
+            [
+              "<em>x&#772;, &#375;</em>",
+              "Rata-rata nilai x dan rata-rata nilai y"
+            ],
+            [
+              "<em>SS<sub>res</sub></em>",
+              "Jumlah residual kuadrat (y aktual dikurangi y prediksi)"
+            ],
+            [
+              "<em>SS<sub>tot</sub></em>",
+              "Jumlah selisih kuadrat dari rata-rata y"
+            ],
+            [
+              "<em>R&sup2;</em>",
+              "Koefisien determinasi, dari 0 hingga 1 (tidak terdefinisi ketika semua nilai y sama)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Garis best-fit selalu melewati titik rata-rata (x&#772;, &#375;). Koefisien korelasi r adalah akar kuadrat bertanda dari R²: ia memiliki tanda yang sama dengan kemiringan dan berkisar dari −1 hingga +1."
+        }
+      ]
+    },
+    {
+      "id": "how-to-calculate",
+      "h2": "Cara Menggunakan Kalkulator Regresi Linear",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Masukkan titik data"
+        },
+        {
+          "type": "p",
+          "text": "Tambahkan satu baris untuk setiap titik dan masukkan nilai x dan y-nya. Anda membutuhkan setidaknya dua titik, dan nilai x tidak boleh semuanya sama. Gunakan Tambah baris untuk titik lebih banyak dan Hapus untuk membuang satu baris."
+        },
+        {
+          "type": "h3",
+          "text": "Baca garis best-fit"
+        },
+        {
+          "type": "p",
+          "text": "Tekan Hitung Regresi. Kalkulator menunjukkan kemiringan dan intercept sebagai pecahan eksak di mana mungkin, persamaan regresi, R², korelasi, dan galat baku estimasi."
+        },
+        {
+          "type": "h3",
+          "text": "Periksa plot sebar dan residual"
+        },
+        {
+          "type": "p",
+          "text": "Plot sebar menggambar titik-titik, garis best-fit, dan segmen merah putus-putus untuk setiap residual — jarak vertikal dari sebuah titik ke garis. Seret sebuah titik pada grafik untuk melihat bagaimana garis dan R² merespons. Tabel residual mencantumkan nilai prediksi dan residual untuk setiap titik."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Contoh Kalkulator Regresi Linear",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Setiap contoh di bawah menunjukkan perhitungan lengkap. Pilih &ldquo;Coba Contoh Ini&rdquo; untuk memuatnya ke kalkulator di atas."
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"example-list\">\n<article class=\"example-card\">\n<h3>Contoh 1 — Titik pada garis lurus</h3>\n<p class=\"example-given\">\nDiketahui: (1, 3), (3, 7), (5, 11).\n</p>\n<ol>\n<li>\nJumlahnya adalah N = 3, &Sigma;x = 9, &Sigma;y = 21,\n&Sigma;xy = 79, &Sigma;x&sup2; = 35.\n</li>\n<li>\nSubstitusikan ke dalam rumus kemiringan: m = (3 × 79 − 9 ×\n21) / (3 × 35 − 9&sup2;) = 48 / 24 = 2.\n</li>\n<li>\nInterceptnya adalah b = 7 − 2 × 3 = 1. Setiap titik terletak\ntepat pada garis, jadi R² = 1.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nJawaban: y = 2x + 1, kemiringan 2, intercept 1, R² = 1. Garis\nregresi adalah garis eksak melalui titik-titik itu.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-regression\ndata-points=\"1,3;3,7;5,11\"\n>\nCoba Contoh Ini\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Contoh 2 — Titik-titik tersebar</h3>\n<p class=\"example-given\">\nDiketahui: (1, 2), (2, 4), (3, 5), (4, 4), (5, 5).\n</p>\n<ol>\n<li>\nJumlahnya adalah N = 5, &Sigma;x = 15, &Sigma;y = 20,\n&Sigma;xy = 66, &Sigma;x&sup2; = 55.\n</li>\n<li>\nSubstitusikan ke dalam rumus kemiringan: m = (5 × 66 − 15 ×\n20) / (5 × 55 − 15&sup2;) = 30 / 50 = 3/5.\n</li>\n<li>\nInterceptnya adalah b = 4 − (3/5) × 3 = 11/5 = 2.2, jadi\ngarisnya adalah y = (3/5)x + 11/5.\n</li>\n<li>\nResidualnya adalah −4/5, 3/5, 1, −3/5, −1/5, sehingga\nR² = 3/5 = 0.6.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nJawaban: y = (3/5)x + 11/5, kemiringan 0.6, intercept 2.2,\nR² = 0.6, r ≈ 0.7746. Tidak ada satu garis pun yang melewati\nkelima titik — ini adalah best fit.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-regression\ndata-points=\"1,2;2,4;3,5;4,4;5,5\"\n>\nCoba Contoh Ini\n</button>\n</article>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Kasus Khusus dan Batasan",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Dua titik.** Dengan tepat dua titik, garis regresi adalah garis eksak yang melewatinya, dan R² = 1. Galat baku tidak terdefinisi dengan dua titik, karena tidak ada derajat kebebasan yang tersisa setelah memasang sebuah garis."
+        },
+        {
+          "type": "p",
+          "text": "**Semua y sama.** Garis best-fit horizontal dengan kemiringan 0. R² tidak terdefinisi, bukan 0 atau 1, karena tidak ada variasi dalam y yang perlu dijelaskan."
+        },
+        {
+          "type": "p",
+          "text": "**Semua x sama.** Titik-titik terletak pada garis vertikal. Tidak ada garis kuadrat terkecil yang unik, dan kalkulator mengatakannya alih-alih menampilkan kemiringan."
+        },
+        {
+          "type": "p",
+          "text": "**Data non-linear.** Garis lurus adalah model yang salah untuk data melengkung, dan R² akan rendah. Regresi mengasumsikan hubungannya kira-kira linear; R² yang rendah adalah tanda untuk melihat plot sebar sebelum mempercayai garis."
+        },
+        {
+          "type": "p",
+          "text": "**Outlier.** Satu titik yang jauh dari yang lain dapat menarik garis ke arahnya, karena kuadrat terkecil menghukum residual besar dengan berat. Periksa tabel residual untuk titik dengan residual yang luar biasa besar."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Kalkulator Terkait",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Kalkulator Kemiringan",
+              "href": "/",
+              "description": "menemukan kemiringan eksak antara dua titik, dari persamaan, atau dari kenaikan dan jarak datar."
+            },
+            {
+              "name": "Kalkulator Kemiringan dari Tabel & Grafik",
+              "href": "/table-slope-calculator/",
+              "description": "temukan kemiringan dari tabel nilai, periksa apakah titik-titik itu kolinear, dan baca kemiringan interval."
+            },
+            {
+              "name": "Kalkulator Kemiringan NumPy",
+              "href": "/numpy-slope-calculator/",
+              "description": "pemasangan kuadrat terkecil yang sama seperti np.polyfit, dengan kode Python yang dapat dijalankan."
+            },
+            {
+              "name": "Semua Kalkulator Kemiringan",
+              "href": "/calculators/",
+              "description": "menjelajahi setiap alat di situs web ini."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Pertanyaan yang Sering Diajukan",
+    "items": [
+      {
+        "question": "Apa perbedaan antara kemiringan dan kemiringan regresi linear?",
+        "answer": "Kemiringan dua titik memberikan kemiringan eksak antara dua titik tertentu. Kemiringan regresi memberikan kemiringan keseluruhan terbaik untuk seluruh dataset. Dengan tepat dua titik, kedua metode memberikan hasil yang sama. Dengan tiga titik atau lebih yang tidak semuanya terletak pada satu garis, regresi menemukan kemiringan yang meminimalkan total galat kuadrat di semua titik."
+      },
+      {
+        "question": "Apa yang dikatakan R² tentang kecocokan?",
+        "answer": "R² adalah proporsi variasi dalam y yang dijelaskan oleh garis yang dipasang. R² = 1 berarti setiap titik terletak tepat pada garis. R² = 0.6 berarti garis menjelaskan sekitar 60% variasi. R² yang rendah tidak berarti kemiringannya salah — itu berarti garis lurus hanya sebagian menggambarkan data, dan variabel lain atau hubungan melengkung mungkin terlibat."
+      },
+      {
+        "question": "Apa perbedaan antara r dan R²?",
+        "answer": "r (koefisien korelasi) berkisar dari −1 hingga +1 dan menunjukkan arah dan kekuatan hubungan linear. R² berkisar dari 0 hingga 1 dan hanya menunjukkan proporsi varians yang dijelaskan. R² = r². Korelasi r = −0.9 (negatif kuat) memberikan R² = 0.81, jadi R² kehilangan informasi arah."
+      },
+      {
+        "question": "Mengapa R² tidak terdefinisi ketika semua nilai y sama?",
+        "answer": "Ketika setiap nilai y sama, tidak ada variasi dalam y yang dapat dijelaskan garis — jumlah kuadrat total adalah nol, dan R² akan memerlukan pembagian dengan nol. Kalkulator melaporkan R² sebagai tidak terdefinisi dalam kasus itu, alih-alih menciptakan nilai 0 atau 1. Garis best-fit horizontal, dengan kemiringan 0."
+      },
+      {
+        "question": "Bisakah saya memprediksi nilai masa depan dengan regresi linear?",
+        "answer": "Ya, dengan hati-hati. Substitusikan nilai x masa depan ke dalam persamaan y = mx + b untuk mendapatkan y prediksi. Prediksi di dalam rentang data Anda (interpolasi) lebih andal daripada prediksi di luarnya (ekstrapolasi). Galat baku memberikan gambaran seberapa jauh prediksi biasanya meleset dari nilai sebenarnya."
+      },
+      {
+        "question": "Apa yang terjadi ketika semua nilai x sama?",
+        "answer": "Titik-titik terletak pada garis vertikal, dan tidak ada garis kuadrat terkecil yang unik yang melewatinya — kemiringan akan memerlukan pembagian dengan nol. Kalkulator melaporkan bahwa tidak ada garis unik yang cocok dengan titik-titik itu, alih-alih menampilkan kemiringan yang menyesatkan."
+      },
+      {
+        "question": "Apa itu galat baku estimasi?",
+        "answer": "Galat baku adalah jarak khas titik data dari garis regresi, dalam satuan yang sama dengan y. Galat baku 0.89 berarti prediksi biasanya meleset sekitar 0.89 satuan-y. Galat baku dihitung sebagai akar kuadrat dari jumlah residual kuadrat dibagi (N − 2), jadi membutuhkan lebih dari dua titik."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Cara Menggunakan Kalkulator Regresi Linear",
+    "steps": [
+      {
+        "name": "Masukkan titik data",
+        "text": "Tambahkan satu baris untuk setiap titik dan masukkan nilai x dan y-nya. Anda membutuhkan setidaknya dua titik, dan nilai x tidak boleh semuanya sama. Gunakan Tambah baris untuk titik lebih banyak dan Hapus untuk membuang satu baris."
+      },
+      {
+        "name": "Baca garis best-fit",
+        "text": "Tekan Hitung Regresi. Kalkulator menunjukkan kemiringan dan intercept sebagai pecahan eksak di mana mungkin, persamaan regresi, R², korelasi, dan galat baku estimasi."
+      },
+      {
+        "name": "Periksa plot sebar dan residual",
+        "text": "Plot sebar menggambar titik-titik, garis best-fit, dan segmen merah putus-putus untuk setiap residual — jarak vertikal dari sebuah titik ke garis. Seret sebuah titik pada grafik untuk melihat bagaimana garis dan R² merespons. Tabel residual mencantumkan nilai prediksi dan residual untuk setiap titik."
+      }
+    ]
+  },
+  "tryIt": "Coba Contoh Ini",
+  "breadcrumbs": [
+    {
+      "label": "Beranda",
+      "href": "/"
+    },
+    {
+      "label": "Kalkulator Regresi Linear"
+    }
+  ],
+  "authorNote": "<strong>Penulis: James Smith</strong><br />\nKonten matematika di halaman ini mengikuti CalculatorSlope\n<a href=\"/editorial-policy/\">standar editorial</a>: rumus\ndiverifikasi, contoh dikerjakan dari kalkulator itu sendiri, dan\nkasus-kasus khusus dinyatakan dengan jelas."
+}

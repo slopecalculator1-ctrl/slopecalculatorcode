@@ -1,0 +1,414 @@
+{
+  "slug": "slope-percentage-calculator",
+  "title": "Calcolatore di pendenza percentuale – Converti la pendenza in % 2027",
+  "description": "Converti una pendenza in percentuale da dislivello e distanza, un decimale o una frazione nel 2027 — oppure converti una pendenza percentuale in un decimale. Frazioni esatte.",
+  "h1": "Calcolatore di pendenza percentuale",
+  "lead": "Il **Calcolatore di pendenza percentuale** converte una pendenza in una percentuale da dislivello e distanza, un decimale o una frazione oppure riconverte una percentuale di pendenza in una pendenza decimale.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Calcolatore della percentuale di pendenza",
+      "modeLabel": "Modalità calcolatrice",
+      "modeRiseRun": "Dislivello e distanza",
+      "modeDecimal": "Pendenza decimale",
+      "modeFractional": "Pendenza in frazione",
+      "modePercentToDecimal": "Percentuale su decimale",
+      "riseLabel": "Dislivello (variazione verticale)",
+      "runLabel": "Distanza (variazione orizzontale)",
+      "decimalLabel": "Pendenza (decimale)",
+      "numeratorLabel": "Numeratore",
+      "denominatorLabel": "Denominatore",
+      "percentLabel": "Percentuale di pendenza",
+      "inputHintRiseRun": "Inserisci un numero, un decimale o una frazione. Usa la stessa unità per il dislivello e la distanza.",
+      "inputHintDecimal": "Immettere la pendenza come decimale, ad esempio 0.5 o -0.4.",
+      "inputHintFractional": "Inserisci la pendenza come frazione, ad esempio 3 su 2.",
+      "inputHintPercent": "Immettere la percentuale di pendenza come numero, ad esempio 25 per 25%.",
+      "calculateButton": "Calcola la percentuale",
+      "resetButton": "Reset",
+      "tryExampleButton": "Prova un esempio",
+      "resultsHeading": "Risultato",
+      "resultLabel": "Percentuale di pendenza",
+      "copyButton": "Copia risultato",
+      "graphSummary": "Grafico",
+      "detailsSummary": "Risultati dettagliati",
+      "detailSlopeExact": "Pendenza (frazione esatta)",
+      "detailSlopeDecimal": "Pendenza (decimale)",
+      "detailSlopePercent": "Percentuale di pendenza",
+      "detailRise": "Dislivello",
+      "detailRun": "Distanza",
+      "stepsHeading": "Soluzione passo dopo passo",
+      "stepsEmpty": "I passaggi del calcolo verranno visualizzati qui dopo aver calcolato la percentuale di pendenza.",
+      "resultEmptyInitial": "Immettere l'dislivello e la distanza per calcolare la percentuale di pendenza.",
+      "graphTitle": "Triangolo percentuale di pendenza",
+      "graphDescription": "Triangolo di pendenza interattivo. Trascina il punto finale per modificare l'dislivello e la distanza; la percentuale di pendenza si aggiorna con essa.",
+      "graphOriginLabel": "O (0, 0)",
+      "graphEmptyText": "Immettere i valori per disegnare il triangolo di pendenza."
+    },
+    "templates": {
+      "errorRunZero": "La pendenza non è definita perché la variazione orizzontale è zero.",
+      "errorDenominatorZero": "Il denominatore di una frazione non può essere zero.",
+      "errorEmpty": "Controlla gli input sopra: la percentuale di pendenza non può ancora essere calcolata.",
+      "graphDescEmpty": "Nessun triangolo è ancora mostrato. Immettere valori validi per disegnare il triangolo di pendenza.",
+      "primarySubDecimal": "Pendenza decimale: {slope} ({decimal})",
+      "primarySubPercentToDecimal": "Pendenza decimale: {slope}",
+      "noteNegative": "Percentuale di pendenza negativa: la linea cade da sinistra a destra.",
+      "noteZero": "Percentuale di pendenza zero: la linea è orizzontale.",
+      "notePositive": "Percentuale di pendenza positiva: la linea sale da sinistra a destra.",
+      "graphDescRiseRun": "Triangolo di pendenza con dislivello {rise} e distanza {run}. La percentuale di pendenza è {percent}.",
+      "graphDescSlope": "Triangolo di pendenza per una pendenza di {slope}, disegnato con distanza 1 e dislivello {slope}. La percentuale di pendenza è {percent}.",
+      "graphRunLabel": "Distanza: {run}",
+      "graphRiseLabel": "Dislivello: {rise}",
+      "graphEndpointAriaDraggable": "Punto finale del triangolo alla distanza {run}, dislivello {rise}. Usa i tasti freccia per spostarlo.",
+      "graphEndpointAriaStatic": "Punto finale del triangolo a distanza {run}, dislivello {rise}",
+      "graphEndpointValueText": "distanza {run}, dislivello {rise}",
+      "statusResult": "La percentuale di pendenza è {percent}.",
+      "statusReset": "Reimpostazione della calcolatrice. Immettere i valori per calcolare la percentuale di pendenza.",
+      "copyTitle": "Calcolatore della percentuale di pendenza — CalculatorSlope",
+      "copyPercent": "Percentuale pendenza: {percent}",
+      "copySlope": "Pendenza: {slope} (esatta), decimale {decimal}",
+      "copyRiseRun": "Dislivello: {rise}, Distanza: {run}",
+      "copyRiseRunEmpty": "Dislivello/Distanza: —",
+      "copySuccess": "Copiato negli appunti.",
+      "copyFailed": "Copia non riuscita: seleziona i risultati manualmente.",
+      "stepRiseRun1Title": "Passo 1: individua il dislivello e la distanza",
+      "stepRiseRun1Detail": "L'dislivello è {rise} e la distanza è {run}. Entrambi devono utilizzare la stessa unità di lunghezza.",
+      "stepRiseRun1Result": "Dislivello = {rise}, Distanza = {run}",
+      "stepRiseRun2Title": "Passaggio 2: scrivere la formula della percentuale di pendenza",
+      "stepRiseRun2Formula": "Pendenza % = (Dislivello / Distanza) × 100",
+      "stepRiseRun2Detail": "La percentuale di pendenza è la pendenza (dislivello divisa per distanza) moltiplicata per 100.",
+      "stepRiseRun3Title": "Passaggio 3: sostituire i valori",
+      "stepRiseRun3Substitution": "Pendenza % = ({rise} / {run}) × 100",
+      "stepRiseRun3Detail": "Sostituisci il dislivello con {rise} e la distanza con {run}.",
+      "stepRiseRun4Title": "Passo 4: dividi il dislivello per la distanza",
+      "stepRiseRun4Detail": "La pendenza è {rise} / {run} = {slope}.",
+      "stepRiseRun4Result": "Pendenza = {slope}",
+      "stepRiseRun5Title": "Passaggio 5: moltiplica per 100 e indica il risultato",
+      "stepRiseRun5Detail": "{slope} × 100 = {percent}, quindi la percentuale di pendenza è {percentDisplay}.",
+      "stepRiseRun5Result": "Pendenza % = {percentDisplay}",
+      "stepSlope1Title": "Passaggio 1: Individuare la pendenza",
+      "stepSlope1Detail": "La pendenza è {slope}.",
+      "stepSlope1Result": "Pendenza = {slope}",
+      "stepSlope2Title": "Passaggio 2: scrivere la formula della percentuale di pendenza",
+      "stepSlope2Formula": "Pendenza % = m × 100",
+      "stepSlope2Detail": "La percentuale di pendenza è la pendenza moltiplicata per 100.",
+      "stepSlope3Title": "Passaggio 3: sostituisci e dichiara il risultato",
+      "stepSlope3Substitution": "Pendenza % = {slope} × 100",
+      "stepSlope3Detail": "{slope} × 100 = {percent}, quindi la percentuale di pendenza è {percentDisplay}.",
+      "stepSlope3Result": "Pendenza % = {percentDisplay}",
+      "stepPercent1Title": "Passaggio 1: identificare la percentuale di pendenza",
+      "stepPercent1Detail": "La percentuale di pendenza è {percentDisplay}.",
+      "stepPercent1Result": "Pendenza % = {percentDisplay}",
+      "stepPercent2Title": "Passaggio 2: scrivere la formula di conversione",
+      "stepPercent2Formula": "Pendenza (decimale) = Pendenza % / 100",
+      "stepPercent2Detail": "Per riconvertire una percentuale in una pendenza decimale, dividere per 100.",
+      "stepPercent2Result": "Pendenza = Pendenza % / 100",
+      "stepPercent3Title": "Passaggio 3: sostituisci e dichiara il risultato",
+      "stepPercent3Substitution": "Pendenza = {percent} / 100",
+      "stepPercent3Detail": "{percent} / 100 = {slope}, quindi la pendenza decimale è {slope}.",
+      "stepPercent3Result": "Pendenza = {slope}"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-slope-percentage",
+      "h2": "Cos'è una percentuale di pendenza?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/slope-percentage-calculator-diagram.svg",
+          "alt": "Diagramma del Calcolatore di pendenza percentuale: 25% — dislivello 5, distanza 20",
+          "caption": "Calcolatore di pendenza percentuale — 25% — dislivello 5, distanza 20",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Una percentuale di pendenza esprime la pendenza di una retta come percentuale. È la pendenza — il dislivello diviso per la distanza — moltiplicata per 100. Una percentuale di pendenza del 25% significa che la retta sale di 25 unità per ogni 100 unità percorse orizzontalmente."
+        },
+        {
+          "type": "p",
+          "text": "Le percentuali di pendenza sono un modo compatto per descrivere la pendenza: 0% è piatto, 100% aumenta esattamente quanto corre e i valori superiori a 100% aumentano più di quanto corrono. Una percentuale di pendenza negativa descrive una linea che cade da sinistra a destra. Una percentuale di pendenza non è un angolo in gradi: i due misurano la pendenza su scale diverse."
+        }
+      ]
+    },
+    {
+      "id": "slope-percentage-formula",
+      "h2": "Formula percentuale della pendenza",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{Pendenza \\%} = \\frac{\\text{Dislivello}}{\\text{Distanza}} \\times 100"
+        },
+        {
+          "type": "p",
+          "text": "Da una pendenza decimale <em>m</em>, la formula è più semplice:"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Pendenza \\%} = m \\times 100"
+        },
+        {
+          "type": "p",
+          "text": "E per tornare da una percentuale a una pendenza decimale:"
+        },
+        {
+          "type": "formula",
+          "tex": "m = \\frac{\\text{Pendenza \\%}}{100}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Simbolo",
+            "Senso"
+          ],
+          "rows": [
+            [
+              "<em>Pendenza %</em>",
+              "Percentuale di pendenza"
+            ],
+            [
+              "<em>Dislivello</em>",
+              "Cambiamento verticale"
+            ],
+            [
+              "<em>Distanza</em>",
+              "Modifica orizzontale (non può essere zero)"
+            ],
+            [
+              "<em>m</em>",
+              "Pendenza in decimale (dislivello / distanza)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Il dislivello e la distanza devono usare la stessa unità di lunghezza, perché la percentuale è un rapporto: le unità si annullano. La distanza non può essere zero: una retta verticale non ha una percentuale di pendenza finita."
+        }
+      ]
+    },
+    {
+      "id": "how-to-calculate",
+      "h2": "Come utilizzare il Calcolatore di pendenza percentuale",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Dal dislivello e dalla distanza"
+        },
+        {
+          "type": "p",
+          "text": "Scegli la modalità Dislivello e distanza, inserisci il dislivello e la distanza, quindi premi Calcola percentuale. La calcolatrice divide il dislivello per la distanza e moltiplica per 100."
+        },
+        {
+          "type": "h3",
+          "text": "Da una pendenza decimale"
+        },
+        {
+          "type": "p",
+          "text": "Scegli la modalità Pendenza decimale e inserisci la pendenza, ad esempio 0.5 o −0.4. La calcolatrice lo moltiplica per 100."
+        },
+        {
+          "type": "h3",
+          "text": "Da una pendenza frazionaria"
+        },
+        {
+          "type": "p",
+          "text": "Scegli la modalità Pendenza frazione e inserisci il numeratore e il denominatore, ad esempio 3 su 2. La calcolatrice converte la frazione in una pendenza e la moltiplica per 100."
+        },
+        {
+          "type": "h3",
+          "text": "Dalla percentuale al decimale"
+        },
+        {
+          "type": "p",
+          "text": "Scegli la modalità Percentuale su decimale e inserisci la percentuale come numero, ad esempio 25 per 25%. La calcolatrice divide per 100 per ottenere la pendenza decimale."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Esempi di calcolatori percentuali di pendenza",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ciascun esempio riportato di seguito mostra il calcolo completo. Seleziona &ldquo;Tprova questo esempio&rdquo; per caricarlo nella calcolatrice sopra."
+        },
+        {
+          "type": "example",
+          "title": "Esempio 1 — Dislivello 5, distanza 20",
+          "given": "Dato: dislivello = 5 e distanza = 20.",
+          "steps": [
+            "Sostituisci nella formula: Pendenza % = (5 / 20) × 100.",
+            "Dividi: 5 / 20 = 1/4 = 0.25.",
+            "Moltiplicare per 100: 0.25 × 100 = 25."
+          ],
+          "answer": "Risposta: 25%. La pendenza decimale è 0.25.",
+          "mode": "rise-run",
+          "values": {
+            "rise": "5",
+            "run": "20"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Esempio 2 — Pendenza negativa",
+          "given": "Dato: pendenza = −0.4.",
+          "steps": [
+            "Sostituisci nella formula: Pendenza % = −0.4 × 100.",
+            "Moltiplicare: −0.4 × 100 = −40."
+          ],
+          "answer": "Risposta: −40%. La linea cade da sinistra a destra.",
+          "mode": "decimal",
+          "values": {
+            "value": "-0.4"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Esempio 3 — Più di 100%",
+          "given": "Dato: pendenza = 3/2.",
+          "steps": [
+            "Sostituisci nella formula: Pendenza % = (3/2) × 100.",
+            "Converti: 3/2 = 1.5.",
+            "Moltiplicare: 1.5 × 100 = 150."
+          ],
+          "answer": "Risposta: 150%. L'dislivello è maggiore della distanza, quindi la percentuale supera 100%.",
+          "mode": "fractional",
+          "values": {
+            "num": "3",
+            "den": "2"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Esempio 4: percentuale che torna a un decimale",
+          "given": "Dato: percentuale di pendenza = 25%.",
+          "steps": [
+            "Sostituisci nella formula: pendenza = 25 / 100.",
+            "Dividi: 25 / 100 = 1/4 = 0.25."
+          ],
+          "answer": "Risposta: la pendenza decimale è 0.25.",
+          "mode": "percent-to-decimal",
+          "values": {
+            "percent": "25"
+          }
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Casi particolari e limitazioni",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Dislivello pari a zero.** Un dislivello di 0 con una distanza diversa da zero fornisce una percentuale di pendenza di 0%: la linea è orizzontale."
+        },
+        {
+          "type": "p",
+          "text": "**Distanza zero.** Una distanza di 0 significa che la linea è verticale. La divisione per zero non è definita, quindi non esiste una percentuale di pendenza finita; la calcolatrice lo segnala invece di mostrare un numero."
+        },
+        {
+          "type": "p",
+          "text": "**Valori negativi.** Una dislivello o una distanza negativa danno una percentuale di pendenza negativa. Il segno ti dice se la linea sale o scende da sinistra a destra."
+        },
+        {
+          "type": "p",
+          "text": "**Percentuali superiori a 100%.** Una percentuale di pendenza può superare 100% ogni volta che il dislivello è maggiore della distanza. Questo è normale per le linee ripide e non è un errore."
+        },
+        {
+          "type": "p",
+          "text": "**La percentuale non è un angolo.** Una percentuale di pendenza e un angolo in gradi sono misure diverse di pendenza. La conversione tra di loro richiede l'arcotangente, non uno scambio diretto da percentuale a gradi."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Calcolatori correlati",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Calcolatore di pendenza",
+              "href": "/",
+              "description": "trovare la pendenza di una linea da due punti, un'equazione o alza e distanza, con le frazioni esatte e un grafico."
+            },
+            {
+              "name": "Calcolatore di conversione da pendenza a gradi",
+              "href": "/slope-to-degrees-calculator/",
+              "description": "convertire una pendenza in un angolo in gradi o un angolo in una pendenza."
+            },
+            {
+              "name": "Calcolatore di pendenza (dislivello su distanza)",
+              "href": "/rise-over-run-calculator/",
+              "description": "trova la pendenza, il dislivello o la distanza dal dislivello sulla distanza."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Domande frequenti",
+    "items": [
+      {
+        "question": "Come si converte una pendenza in percentuale?",
+        "answer": "Moltiplicare la pendenza per 100. La pendenza viene divisa per la distanza, quindi la percentuale di pendenza è (dislivello/distanza) × 100. Ad esempio, un dislivello di 5 e una distanza di 20 danno una pendenza di 5 / 20 = 1/4 = 0.25 e 0.25 × 100 = 25%."
+      },
+      {
+        "question": "Una percentuale di pendenza può essere superiore a 100%?",
+        "answer": "SÌ. Una percentuale di pendenza superiore al 100% significa semplicemente che il dislivello è maggiore della distanza. Un dislivello di 3 e una distanza di 2 danno una pendenza di 3/2 = 1.5, che è una percentuale di pendenza di 150%."
+      },
+      {
+        "question": "Una percentuale di pendenza può essere negativa?",
+        "answer": "SÌ. Una pendenza negativa dà una percentuale di pendenza negativa. Una pendenza di −0.4 è una percentuale di pendenza di −40% e descrive una linea che cade da sinistra a destra."
+      },
+      {
+        "question": "Qual è la percentuale di pendenza quando il dislivello è zero?",
+        "answer": "È 0%, purché la distanza non sia zero. Un dislivello di 0 significa che la linea è orizzontale e 0 diviso per qualsiasi tratto diverso da zero è 0, quindi la percentuale di pendenza è 0%."
+      },
+      {
+        "question": "Cosa succede quando la distanza è zero?",
+        "answer": "Non esiste una percentuale di pendenza finita. Una distanza pari a zero significa che la linea è verticale e la divisione per zero non è definita, quindi la pendenza, e quindi la percentuale di pendenza, non è definita."
+      },
+      {
+        "question": "Una percentuale di pendenza è uguale a un angolo in gradi?",
+        "answer": "No. Una percentuale di pendenza e un angolo in gradi misurano la pendenza in modi diversi. Una pendenza 100% è un angolo 45°, ma una pendenza 50% è circa 26.57°, non 50°. Utilizza il calcolatore da pendenza a gradi <a href=\"/slope-to-degrees-calculator/\"></a> per convertire tra pendenze e angoli."
+      },
+      {
+        "question": "Come si riconverte una percentuale di pendenza in un numero decimale?",
+        "answer": "Dividi la percentuale per 100. Una percentuale di pendenza di 25% è una pendenza decimale di 25 / 100 = 0.25 e una percentuale di pendenza di 150% è una pendenza decimale di 1.5."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Come utilizzare il Calcolatore di pendenza percentuale",
+    "steps": [
+      {
+        "name": "Dal dislivello e dalla distanza",
+        "text": "Scegli la modalità Alza e distanza, inserisci l'dislivello e la distanza, quindi premi Calcola percentuale. La calcolatrice divide l'dislivello per la distanza e moltiplica per 100."
+      },
+      {
+        "name": "Da una pendenza decimale",
+        "text": "Scegli la modalità Pendenza decimale e inserisci la pendenza, ad esempio 0.5 o −0.4. La calcolatrice lo moltiplica per 100."
+      },
+      {
+        "name": "Da una pendenza frazionaria",
+        "text": "Scegli la modalità Pendenza frazione e inserisci il numeratore e il denominatore, ad esempio 3 su 2. La calcolatrice converte la frazione in una pendenza e la moltiplica per 100."
+      },
+      {
+        "name": "Dalla percentuale al decimale",
+        "text": "Scegli la modalità Percentuale su decimale e inserisci la percentuale come numero, ad esempio 25 per 25%. La calcolatrice divide per 100 per ottenere la pendenza decimale."
+      }
+    ]
+  },
+  "tryIt": "Prova questo esempio",
+  "breadcrumbs": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Calcolatore di pendenza percentuale"
+    }
+  ],
+  "authorNote": "<strong>Autore: James Smith</strong><br />\nI contenuti matematici di questa pagina seguono gli <a href=\"/editorial-policy/\">standard editoriali</a> di CalculatorSlope: le formule sono verificate, gli esempi sono ricavati dalla calcolatrice stessa e i casi particolari sono indicati chiaramente."
+}

@@ -1,0 +1,366 @@
+{
+  "slug": "golf-slope-calculator",
+  "title": "Kalkulator Kemiringan Golf – Diferensial Handicap 2027",
+  "description": "Hitung diferensial handicap golf dan handicap lapangan Anda dari rating kemiringan USGA pada 2027. Masukkan skor, rating lapangan, dan rating kemiringan 55–155 Anda.",
+  "h1": "Kalkulator Kemiringan Golf",
+  "lead": "**Kalkulator Kemiringan Golf** menghitung diferensial handicap golf dan handicap lapangan Anda dari rating kemiringan USGA.",
+  "introBlocks": [
+    {
+      "type": "lead",
+      "text": "Pertama, perbedaan penting: **rating kemiringan** golf adalah **konsep yang berbeda** dari kemiringan geometris sebuah garis. Rating kemiringan (55–155) adalah rating kesulitan untuk lapangan golf — seberapa lebih sulit lapangan itu dimainkan oleh pegolf bogey dibandingkan pegolf scratch. Rating ini bukan kenaikan atas jarak datar, dan tidak diukur dalam derajat atau persen."
+    }
+  ],
+  "calculator": {
+    "ui": {
+      "graphGaugeTitle": "Skala rating kemiringan",
+      "graphGaugeDescription": "Skala horizontal dari rating kemiringan 55 (sangat mudah) hingga 155 (sangat sulit). Rating standar 113 ditandai. Seret penanda atau gunakan tombol panah untuk mengubah rating kemiringan.",
+      "graphGaugeAriaLabel": "Skala rating kemiringan dari 55 hingga 155",
+      "graphGaugeStandardLabel": "113 — standar",
+      "graphGaugeBandEasier": "Lebih mudah",
+      "graphGaugeBandAverage": "Rata-rata",
+      "graphGaugeBandHarder": "Lebih sulit",
+      "graphGaugeEmptyText": "Masukkan rating kemiringan dari 55 hingga 155.",
+      "graphGaugeVeryEasy": "Sangat Mudah",
+      "graphGaugeBelowAverage": "Di Bawah Rata-rata",
+      "graphGaugeAverage": "Rata-rata",
+      "graphGaugeAboveAverage": "Di Atas Rata-rata",
+      "graphGaugeVeryDifficult": "Sangat Sulit",
+      "calculatorHeading": "Kalkulator kemiringan golf",
+      "modeLabel": "Mode kalkulator",
+      "modeDifferential": "Diferensial Handicap",
+      "modeCourseHandicap": "Handicap Lapangan",
+      "hintDifferential": "Masukkan skor kotor yang disesuaikan Anda untuk putaran, rating lapangan, dan rating kemiringan lapangan (55–155).",
+      "scoreLabel": "Skor kotor yang disesuaikan",
+      "ratingLabel": "Rating lapangan",
+      "slopeLabel": "Rating kemiringan (55–155)",
+      "inputHint": "Masukkan angka atau desimal. Rating kemiringan harus antara 55 dan 155.",
+      "hintCourseHandicap": "Masukkan indeks handicap dan rating kemiringan lapangan, rating lapangan, dan par untuk menemukan handicap lapangan Anda.",
+      "handicapIndexLabel": "Indeks handicap",
+      "parLabel": "Par",
+      "calculateButton": "Hitung",
+      "resetButton": "Atur Ulang",
+      "tryExampleButton": "Coba Contoh",
+      "resultsHeading": "Hasil",
+      "resultEmptyInitial": "Masukkan skor, rating lapangan, dan rating kemiringan Anda.",
+      "resultLabel": "Diferensial handicap",
+      "copyButton": "Salin Hasil",
+      "detailsSummary": "Hasil terperinci",
+      "stepsHeading": "Solusi langkah demi langkah",
+      "stepsEmpty": "Langkah perhitungan akan muncul di sini setelah Anda menghitung."
+    },
+    "templates": {
+      "enterASlopeRatingFrom": "Masukkan rating kemiringan dari 55 hingga 155.",
+      "enterAnAdjustedGrossScore": "Masukkan skor kotor yang disesuaikan lebih besar dari nol.",
+      "step1SubtractTheCourse": "Langkah 1: Kurangi rating lapangan dari skor",
+      "scoreCourseRating": "Skor − Rating lapangan",
+      "theCourseRatingIsThe": "Rating lapangan adalah skor yang diharapkan dibuat oleh pegolf scratch di lapangan itu. Selisih menunjukkan seberapa jauh di atas atau di bawah standar itu putaran tersebut.",
+      "scoreCourseRating2": "Skor − Rating lapangan = {p0}",
+      "step2MultiplyBy113": "Langkah 2: Kalikan dengan 113",
+      "scoreCourseRating113": "(Skor − Rating lapangan) × 113",
+      "113IsTheSlopeRating": "113 adalah rating kemiringan lapangan yang kesulitannya standar. Mengalikan dengan 113 menormalkan selisih sehingga putaran di lapangan dengan kesulitan berbeda dapat dibandingkan.",
+      "step3DivideByThe": "Langkah 3: Bagikan dengan rating kemiringan",
+      "differentialScoreCourseRating113": "Diferensial = (Skor − Rating lapangan) × 113 / Rating kemiringan",
+      "dividingByTheCourseS": "Membagikan dengan rating kemiringan lapangan {p0} menyesuaikan seberapa lebih sulit lapangan dimainkan oleh pegolf bogey dibandingkan pegolf scratch.",
+      "differential": "Diferensial = {p0}",
+      "step4RoundToOne": "Langkah 4: Bulatkan ke satu tempat desimal",
+      "handicapDifferentialsAreRoundedTo": "Diferensial handicap dibulatkan ke persepuluh terdekat, seperti yang dilakukan USGA saat mencatatnya.",
+      "handicapDifferential": "Diferensial handicap = {p0}",
+      "unroundedValueFromAScore": "Nilai tanpa pembulatan: {p0} — dari skor {p1}, rating lapangan {p2}, dan rating kemiringan {p3}.",
+      "adjustedGrossScore": "Skor kotor yang disesuaikan",
+      "courseRating": "Rating lapangan",
+      "slopeRating": "Rating kemiringan",
+      "handicapDifferential2": "Diferensial handicap",
+      "unroundedDifferential": "Diferensial tanpa pembulatan",
+      "step1ScaleTheHandicap": "Langkah 1: Skalakan indeks handicap menurut rating kemiringan",
+      "handicapIndexSlopeRating113": "Indeks handicap × (Rating kemiringan / 113)",
+      "113IsTheSlopeRating2": "113 adalah rating kemiringan lapangan yang kesulitannya standar. Rating kemiringan di atas 113 menaikkan handicap lapangan; di bawah 113 menurunkannya.",
+      "step2AddTheDifference": "Langkah 2: Tambahkan selisih antara rating lapangan dan par",
+      "courseHandicapHandicapIndexSlope": "Handicap lapangan = Indeks handicap × (Rating kemiringan / 113) + (Rating lapangan − Par)",
+      "theCourseRatingMinusPar": "Rating lapangan dikurangi par menyesuaikan lapangan yang dimainkan lebih sulit atau lebih mudah daripada par bagi pegolf scratch.",
+      "courseHandicap": "Handicap lapangan = {p0}",
+      "step3RoundToThe": "Langkah 3: Bulatkan ke bilangan bulat terdekat",
+      "courseHandicapsAreWholeNumbers": "Handicap lapangan adalah bilangan bulat, jadi hasil dibulatkan ke integer terdekat.",
+      "unroundedValueFromAHandicap": "Nilai tanpa pembulatan: {p0} — dari indeks handicap {p1}, rating kemiringan {p2}, rating lapangan {p3}, dan par {p4}.",
+      "handicapIndex": "Indeks handicap",
+      "par": "Par",
+      "courseRatingPar": "Rating lapangan − Par",
+      "courseHandicapUnrounded": "Handicap lapangan (tanpa pembulatan)",
+      "courseHandicap2": "Handicap lapangan",
+      "checkTheInputsAboveThe": "Periksa input di atas — hasilnya belum dapat dihitung.",
+      "noGaugeIsShownYet": "Belum ada pengukur yang ditampilkan. Masukkan rating kemiringan yang valid dari 55 hingga 155.",
+      "lowerIsBetterADifferential": "Lebih rendah lebih baik: diferensial mendekati 0 berarti putaran mendekati skor yang diharapkan dibuat oleh pegolf scratch.",
+      "yourCourseHandicapIsThe": "Handicap lapangan Anda adalah jumlah pukulan yang Anda terima di lapangan ini.",
+      "slopeRatingScaleFrom55": "Skala rating kemiringan dari 55 hingga 155. Penanda berada di {p0} ({p1}). Rating standar 113 ditandai dengan garis putus-putus. Seret penanda atau gunakan tombol panah untuk mengubah rating kemiringan.",
+      "handicapDifferentialIs": "Diferensial handicap adalah {p0}.",
+      "courseHandicapIs": "Handicap lapangan adalah {p0}.",
+      "enterYourScoreCourseRating": "Masukkan skor, rating lapangan, dan rating kemiringan Anda.",
+      "calculatorResetEnterValuesTo": "Kalkulator direset. Masukkan nilai untuk menghitung.",
+      "golfSlopeCalculatorCalculatorSlope": "Kalkulator Kemiringan Golf — CalculatorSlope",
+      "handicapDifferential3": "Diferensial handicap: {p0}",
+      "courseHandicap3": "Handicap lapangan: {p0}",
+      "copiedToClipboard": "Disalin ke papan klip.",
+      "copyFailedSelectTheResults": "Penyalinan gagal — pilih hasilnya secara manual.",
+      "graphGaugeMarkerAria": "Rating kemiringan {value}, {label}. Gunakan tombol panah untuk mengubahnya.",
+      "graphGaugeMarkerValueText": "{value}, {label}"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-golf-slope",
+      "h2": "Apa Itu Rating Kemiringan Golf?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/golf-slope-calculator-diagram.svg",
+          "alt": "Diagram Kalkulator Kemiringan Golf: diferensial handicap 11.3 — (85 − 72) × 113 / 130",
+          "caption": "Kalkulator Kemiringan Golf — diferensial handicap 11.3 — (85 − 72) × 113 / 130",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Rating kemiringan golf mengukur kesulitan relatif lapangan bagi pegolf bogey (pemain dengan handicap sekitar 20) dibandingkan dengan pegolf scratch (pemain dengan handicap 0). USGA menilai setiap lapangan dari 55 (minimum) hingga 155, dengan 113 sebagai standar untuk lapangan yang kesulitannya rata-rata. Rating kemiringan yang lebih tinggi berarti lapangan menghukum pemain dengan handicap lebih tinggi lebih berat: rintangan, panjang, dan hazard membuat pegolf bogey kehilangan lebih banyak pukulan daripada pegolf scratch."
+        },
+        {
+          "type": "p",
+          "text": "Rating kemiringan digunakan dalam dua rumus Sistem Handicap Dunia. Diferensial handicap menyesuaikan skor satu putaran dengan kesulitan lapangan tempat putaran itu dimainkan, sehingga putaran di lapangan berbeda dapat dibandingkan. Handicap lapangan mengonversi Indeks Handicap Anda menjadi jumlah pukulan yang Anda terima di satu lapangan tertentu."
+        }
+      ]
+    },
+    {
+      "id": "golf-slope-formula",
+      "h2": "Rumus Rating Kemiringan USGA",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Diferensial handicap untuk satu putaran adalah:"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Diferensial} = \\frac{(\\text{Skor kotor yang disesuaikan} - \\text{Rating lapangan}) \\times 113}{\\text{Rating kemiringan}}"
+        },
+        {
+          "type": "p",
+          "text": "Handicap lapangan untuk sebuah lapangan adalah:"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Handicap lapangan} = \\text{Indeks handicap} \\times \\frac{\\text{Rating kemiringan}}{113} + (\\text{Rating lapangan} - \\text{Par})"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Simbol",
+            "Arti"
+          ],
+          "rows": [
+            [
+              "<em>Skor kotor yang disesuaikan</em>",
+              "Skor Anda untuk putaran, setelah penyesuaian kontrol pukulan yang adil untuk lubang yang sangat tinggi"
+            ],
+            [
+              "<em>Rating lapangan</em>",
+              "Skor yang diharapkan dibuat oleh pegolf scratch di lapangan (biasanya sekitar 68–74)"
+            ],
+            [
+              "<em>Rating kemiringan</em>",
+              "Kesulitan lapangan bagi pegolf bogey versus pegolf scratch, dari 55 hingga 155 (standar 113)"
+            ],
+            [
+              "<em>Indeks handicap</em>",
+              "Nomor handicap portabel Anda, berdasarkan diferensial terbaik Anda"
+            ],
+            [
+              "<em>Par</em>",
+              "Par lapangan (biasanya 70–72)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Diferensial dibulatkan ke satu tempat desimal, dan handicap lapangan dibulatkan ke bilangan bulat terdekat."
+        }
+      ]
+    },
+    {
+      "id": "slope-rating-table",
+      "h2": "Rating Kemiringan USGA Dijelaskan",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Rating kemiringan",
+            "Kesulitan",
+            "Deskripsi"
+          ],
+          "rows": [
+            [
+              "55 (minimum)",
+              "Sangat Mudah",
+              "Lapangan eksekutif datar, hazard minimal"
+            ],
+            [
+              "90–100",
+              "Di Bawah Rata-rata",
+              "Lapangan kota yang memaafkan"
+            ],
+            [
+              "113",
+              "Rata-rata",
+              "Standar USGA (lapangan netral)"
+            ],
+            [
+              "120–135",
+              "Di Atas Rata-rata",
+              "Lapangan klub yang menantang"
+            ],
+            [
+              "140–155",
+              "Sangat Sulit",
+              "Lapangan kejuaraan / turnamen"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "h2": "Cara Menggunakan Kalkulator Kemiringan Golf",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Diferensial handicap"
+        },
+        {
+          "type": "p",
+          "text": "Masukkan skor kotor yang disesuaikan Anda untuk putaran, rating lapangan, dan rating kemiringan. Kalkulator mengembalikan diferensial handicap Anda untuk putaran itu, dibulatkan ke satu tempat desimal. Indeks Handicap Anda didasarkan pada 8 terbaik dari 20 diferensial terbaru Anda."
+        },
+        {
+          "type": "h3",
+          "text": "Handicap lapangan"
+        },
+        {
+          "type": "p",
+          "text": "Masukkan indeks handicap dan rating kemiringan lapangan, rating lapangan, dan par. Kalkulator mengembalikan handicap lapangan Anda — jumlah pukulan yang Anda terima di lapangan itu, dibulatkan ke bilangan bulat terdekat."
+        },
+        {
+          "type": "h3",
+          "text": "Skala rating kemiringan"
+        },
+        {
+          "type": "p",
+          "text": "Pengukur menunjukkan di mana rating kemiringan lapangan berada pada skala 55–155, dengan standar 113 ditandai. Seret penanda, atau gunakan tombol panah saat penanda difokuskan, untuk mengubah rating kemiringan dan melihat hasil diperbarui."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Contoh Kalkulator Kemiringan Golf",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Setiap contoh di bawah menunjukkan perhitungan lengkap. Pilih &ldquo;Coba Contoh Ini&rdquo; untuk memuatnya ke kalkulator di atas."
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"example-list\">\n<article class=\"example-card\">\n<h3>Contoh 1 — Diferensial handicap</h3>\n<p class=\"example-given\">\nDiketahui: skor kotor yang disesuaikan 85, rating lapangan 72.0,\nrating kemiringan 130.\n</p>\n<ol>\n<li>\nKurangi rating lapangan: 85 − 72.0 = 13.\n</li>\n<li>\nKalikan dengan 113: 13 × 113 = 1469.\n</li>\n<li>\nBagikan dengan rating kemiringan: 1469 / 130 = 11.3.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nJawaban: diferensial handicap 11.3. Putaran dimainkan\nsekitar 11 pukulan di atas standar scratch, disesuaikan\ndengan kesulitan lapangan.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-golf\ndata-mode=\"differential\"\ndata-score=\"85\"\ndata-rating=\"72.0\"\ndata-slope=\"130\"\n>\nCoba Contoh Ini\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Contoh 2 — Handicap lapangan</h3>\n<p class=\"example-given\">\nDiketahui: indeks handicap 18.2, rating kemiringan 130,\nrating lapangan 72.0, par 72.\n</p>\n<ol>\n<li>\nSkalakan indeks: 18.2 × (130 / 113) ≈ 20.94.\n</li>\n<li>\nTambahkan rating lapangan dikurangi par: 72.0 − 72 = 0.\n</li>\n<li>\nBulatkan ke bilangan bulat terdekat: 21.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nJawaban: handicap lapangan 21. Di lapangan ini, pemain\ndengan indeks 18.2 menerima 21 pukulan.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-golf\ndata-mode=\"course-handicap\"\ndata-hi=\"18.2\"\ndata-slope=\"130\"\ndata-rating=\"72.0\"\ndata-par=\"72\"\n>\nCoba Contoh Ini\n</button>\n</article>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Kasus Khusus dan Batasan",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Rentang rating kemiringan.** Rating kemiringan berkisar dari 55 hingga 155. Nilai di luar rentang itu bukan rating kemiringan USGA yang valid, dan kalkulator tidak akan menerimanya."
+        },
+        {
+          "type": "p",
+          "text": "**Skor di bawah rating lapangan.** Skor di bawah rating lapangan memberikan diferensial negatif. Itu putaran yang bagus: pemain mengalahkan standar scratch."
+        },
+        {
+          "type": "p",
+          "text": "**Skor kotor yang disesuaikan.** Skor yang dimasukkan haruslah skor kotor yang disesuaikan, dengan penyesuaian kontrol pukulan yang adil diterapkan pada lubang yang sangat tinggi. Skor yang tidak disesuaikan memberikan diferensial yang terlalu tinggi."
+        },
+        {
+          "type": "p",
+          "text": "**Indeks Handicap tidak dihitung di sini.** Indeks Handicap Anda didasarkan pada 8 terbaik dari 20 diferensial terbaru Anda, dengan penyesuaian lebih lanjut di bawah Sistem Handicap Dunia. Kalkulator ini hanya menghitung diferensial tunggal dan handicap lapangan."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Kalkulator Terkait",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Kalkulator Kemiringan",
+              "href": "/",
+              "description": "kemiringan geometris sebuah garis: konsep yang berbeda dari rating kemiringan golf."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Pertanyaan yang Sering Diajukan",
+    "items": [
+      {
+        "question": "Apa arti rating kemiringan dalam golf?",
+        "answer": "Rating kemiringan (55–155) mengukur seberapa lebih sulit lapangan bagi pegolf bogey dibandingkan pegolf scratch. Rating yang lebih tinggi berarti lapangan menghukum pemain dengan handicap lebih tinggi secara tidak proporsional. Standarnya adalah 113. Rating ini digunakan untuk mengonversi Indeks Handicap Anda menjadi Handicap Lapangan untuk lapangan tertentu. Ini adalah rating kesulitan, bukan kemiringan geometris tanah."
+      },
+      {
+        "question": "Apa perbedaan antara rating lapangan dan rating kemiringan?",
+        "answer": "Rating Lapangan adalah skor yang diharapkan dibuat oleh pegolf scratch (biasanya sekitar 68–74). Rating Kemiringan (55–155) mengukur kesulitan relatif bagi pegolf bogey versus pegolf scratch. Lapangan dengan rating 72.5 dan kemiringan 135 lebih sulit bagi pemain dengan handicap tinggi daripada lapangan dengan rating 72.5 dan kemiringan 110, meskipun pegolf scratch akan mencetak skor yang serupa di keduanya."
+      },
+      {
+        "question": "Apa itu diferensial handicap?",
+        "answer": "Diferensial handicap mengukur seberapa baik Anda bermain dalam satu putaran, disesuaikan dengan kesulitan lapangan. Diferensial adalah (skor kotor yang disesuaikan − rating lapangan) × 113 / rating kemiringan. Indeks Handicap Anda didasarkan pada 8 terbaik dari 20 diferensial terbaru Anda. Diferensial yang lebih rendah lebih baik."
+      },
+      {
+        "question": "Apa rating kemiringan yang bagus?",
+        "answer": "Tidak ada rating kemiringan yang bagus atau buruk — rating itu menggambarkan lapangan, bukan pemain. Rating mendekati 113 adalah rata-rata. Di bawah 100 memaafkan, 120–135 menantang, dan 140–155 sangat sulit. Handicap lapangan Anda naik di lapangan dengan rating kemiringan lebih tinggi karena lapangan diharapkan dimainkan lebih sulit untuk Anda."
+      },
+      {
+        "question": "Mengapa 113 adalah rating kemiringan standar?",
+        "answer": "113 adalah rating kemiringan yang ditetapkan USGA untuk lapangan yang kesulitannya standar, dan itu adalah titik acuan dalam rumus handicap. Lapangan yang dinilai 113 dimainkan tepat seperti yang disarankan rating lapangannya bagi pegolf scratch maupun bogey, jadi 113 saling meniadakan dari rumus diferensial untuk lapangan seperti itu."
+      },
+      {
+        "question": "Bagaimana handicap lapangan berbeda dari indeks handicap?",
+        "answer": "Indeks Handicap Anda adalah nomor portabel yang mengikuti Anda dari lapangan ke lapangan. Handicap Lapangan Anda adalah jumlah pukulan yang Anda terima di satu lapangan tertentu, dihitung dari indeks Anda dan rating kemiringan, rating lapangan, dan par lapangan itu. Indeks yang sama memberikan handicap lapangan yang berbeda di lapangan yang berbeda."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Cara Menggunakan Kalkulator Kemiringan Golf",
+    "steps": [
+      {
+        "name": "Diferensial handicap",
+        "text": "Masukkan skor kotor yang disesuaikan Anda untuk putaran, rating lapangan, dan rating kemiringan. Kalkulator mengembalikan diferensial handicap Anda untuk putaran itu, dibulatkan ke satu tempat desimal. Indeks Handicap Anda didasarkan pada 8 terbaik dari 20 diferensial terbaru Anda."
+      },
+      {
+        "name": "Handicap lapangan",
+        "text": "Masukkan indeks handicap dan rating kemiringan lapangan, rating lapangan, dan par. Kalkulator mengembalikan handicap lapangan Anda — jumlah pukulan yang Anda terima di lapangan itu, dibulatkan ke bilangan bulat terdekat."
+      },
+      {
+        "name": "Skala rating kemiringan",
+        "text": "Pengukur menunjukkan di mana rating kemiringan lapangan berada pada skala 55–155, dengan standar 113 ditandai. Seret penanda, atau gunakan tombol panah saat penanda difokuskan, untuk mengubah rating kemiringan dan melihat hasil diperbarui."
+      }
+    ]
+  },
+  "tryIt": "Coba Contoh Ini",
+  "breadcrumbs": [
+    {
+      "label": "Beranda",
+      "href": "/"
+    },
+    {
+      "label": "Kalkulator Kemiringan Golf"
+    }
+  ],
+  "authorNote": "<strong>Penulis: James Smith</strong><br />\nKonten matematika di halaman ini mengikuti CalculatorSlope\n<a href=\"/editorial-policy/\">standar editorial</a>: rumus\ndiverifikasi, contoh dikerjakan dari kalkulator itu sendiri, dan\nkasus-kasus khusus dinyatakan dengan jelas."
+}

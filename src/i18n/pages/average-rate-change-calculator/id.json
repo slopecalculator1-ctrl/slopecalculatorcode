@@ -1,0 +1,321 @@
+{
+  "slug": "average-rate-change-calculator",
+  "title": "Kalkulator Laju Perubahan Rata-Rata – Langkah & Grafik 2027",
+  "description": "Hitung laju perubahan rata-rata suatu fungsi selama interval, atau antara dua titik, pada 2027. Lihat f(a), f(b), Δx, Δy, garis sekan, dan langkah.",
+  "h1": "Kalkulator Laju Perubahan Rata-Rata",
+  "lead": "**Kalkulator Laju Perubahan Rata-Rata** menemukan laju perubahan rata-rata suatu fungsi selama interval, atau antara dua titik. Lihat nilai fungsi pada kedua titik ujung, perubahan dalam x dan f(x), garis sekan, dan pengerjaan langkah demi langkah yang lengkap.",
+  "calculator": {
+    "ui": {
+      "heading": "Kalkulator laju perubahan rata-rata",
+      "modeTabsLabel": "Mode kalkulator",
+      "functionTab": "Fungsi + Interval",
+      "twoPointsTab": "Dua Titik",
+      "functionLabel": "Fungsi f(x)",
+      "functionHint": "Masukkan fungsi x, misalnya x^2, 2x + 3, sin(x), atau sqrt(x). Didukung: + − × ÷ ^, tanda kurung, sin, cos, tan, sqrt, abs, log, ln, exp, pi, e.",
+      "aLabel": "a (awal interval)",
+      "bLabel": "b (akhir interval)",
+      "labelA": "a",
+      "labelFa": "f(a)",
+      "labelB": "b",
+      "labelFb": "f(b)",
+      "inputFormatHint": "Masukkan angka, desimal, atau pecahan. Titik ujung harus berbeda, dan fungsi harus terdefinisi pada keduanya.",
+      "twoPointsHint": "Masukkan nilai-x dari kedua titik ujung dan nilai fungsi pada titik-titik itu. Laju rata-rata adalah perubahan nilai fungsi dibagi perubahan x.",
+      "firstPointLegend": "Titik pertama (a, f(a))",
+      "secondPointLegend": "Titik kedua (b, f(b))",
+      "calculate": "Hitung Laju Perubahan",
+      "reset": "Atur Ulang",
+      "tryExample": "Coba Contoh",
+      "resultsHeading": "Hasil",
+      "resultEmpty": "Masukkan fungsi dan interval untuk menghitung laju perubahan rata-rata.",
+      "resultLabel": "Laju perubahan rata-rata",
+      "primaryNote": "Laju perubahan rata-rata selama interval — kemiringan garis sekan, bukan laju sesaat.",
+      "copyButton": "Salin Hasil",
+      "graphSummary": "Grafik",
+      "zoomIn": "Perbesar",
+      "zoomOut": "Perkecil",
+      "graphReset": "Atur Ulang Grafik",
+      "detailsSummary": "Hasil terperinci",
+      "resFunctionLabel": "Fungsi",
+      "resFaLabel": "f(a)",
+      "resFbLabel": "f(b)",
+      "resDeltaXLabel": "Perubahan x (Δx)",
+      "resDeltaYLabel": "Perubahan f(x) (Δy)",
+      "resRateLabel": "Laju perubahan rata-rata",
+      "resRateDecimalLabel": "Laju rata-rata (desimal)",
+      "stepsHeading": "Solusi langkah demi langkah",
+      "stepsEmpty": "Langkah perhitungan akan muncul di sini setelah Anda menghitung laju perubahan rata-rata.",
+      "copySuccess": "Disalin ke papan klip.",
+      "copyFailed": "Penyalinan gagal — pilih hasilnya secara manual.",
+      "copyTitle": "Kalkulator Laju Perubahan Rata-Rata — CalculatorSlope",
+      "errorEmpty": "Periksa input di atas — laju rata-rata belum dapat dihitung.",
+      "graphDescEmpty": "Belum ada grafik yang ditampilkan. Masukkan nilai yang valid untuk menggambar fungsi.",
+      "statusReset": "Kalkulator diatur ulang. Masukkan nilai untuk menghitung laju perubahan rata-rata.",
+      "graphAriaLabel": "Grafik fungsi interaktif",
+      "graphTitle": "Grafik fungsi",
+      "graphDescription": "Grafik interaktif yang menampilkan fungsi dan garis sekan melalui kedua titik ujung interval. Seret titik ujung sepanjang kurva untuk mengubah interval, atau gunakan tombol panah saat titik difokuskan.",
+      "graphRateLabel": "Laju rata-rata = {rate}",
+      "graphEndpointAriaDraggable": "Titik ujung {tag} di ({x}, {y}). Gunakan tombol panah untuk memindahkannya sepanjang kurva.",
+      "graphEndpointAriaStatic": "Titik ujung {tag} di ({x}, {y})",
+      "graphEmptyText": "Masukkan fungsi dan interval untuk menggambar grafik."
+    },
+    "templates": {
+      "errorEndpointsEqual": "Titik ujung interval harus berbeda.",
+      "errorFunctionUndefined": "Fungsi tidak terdefinisi pada satu atau kedua titik ujung interval.",
+      "errorEndpointA": "Titik ujung a: {error}",
+      "errorEndpointB": "Titik ujung b: {error}",
+      "stepNumberedTitle": "Langkah {n}: {title}",
+      "stepTitleIdentifyPoints": "Identifikasi kedua titik",
+      "stepIdentifyPointsDetail": "Interval berjalan dari a = {a} ke b = {b}, dengan f(a) = {fa} dan f(b) = {fb}. Kedua titik adalah ({a}, {fa}) dan ({b}, {fb}).",
+      "stepTitleRateFormula": "Tulis rumus laju perubahan rata-rata",
+      "rateFormula": "Laju perubahan rata-rata = [f(b) − f(a)] / (b − a)",
+      "stepRateFormulaDetail": "Laju perubahan rata-rata adalah perubahan nilai fungsi dibagi perubahan x.",
+      "stepTitleSubstitute": "Substitusikan nilai",
+      "stepSubstituteSub": "[f(b) − f(a)] / (b − a) = ({fb} − {fa}) / ({b} − {a}).",
+      "stepSubstituteDetail": "Ganti f(a) dan f(b) dengan nilai fungsi pada titik ujung.",
+      "stepTitleChanges": "Hitung perubahan",
+      "stepChangesSub": "Δy = f(b) − f(a) = {deltaY}; Δx = b − a = {deltaX}.",
+      "stepChangesDetail": "Δy adalah perubahan nilai fungsi; Δx adalah panjang interval.",
+      "stepTitleDivide": "Bagi dan nyatakan hasil",
+      "stepDivideSub": "Laju rata-rata = Δy / Δx = {deltaY} / {deltaX} = {rate}.",
+      "stepDivideDetail": "Ini adalah laju perubahan rata-rata selama interval — kemiringan garis sekan — bukan laju perubahan sesaat pada satu titik.",
+      "stepDivideResult": "Laju perubahan rata-rata = {rate}.",
+      "stepTitleIdentifyFunction": "Identifikasi fungsi dan interval",
+      "stepIdentifyFunctionDetail": "Fungsinya adalah f(x) = {fn}, dan intervalnya adalah [{a}, {b}].",
+      "stepTitleEvaluate": "Evaluasi fungsi pada titik ujung",
+      "stepEvaluateSub": "f({a}) = {fa}; f({b}) = {fb}.",
+      "stepEvaluateDetail": "Kedua titik ujung harus berada dalam domain fungsi; jika tidak, laju rata-rata tidak dapat dihitung.",
+      "stepSubstituteFunctionDetail": "Ganti f(a) dan f(b) dengan nilai yang ditemukan pada Langkah 2.",
+      "primaryDecimal": "Perkiraan desimal: {value}",
+      "graphDescFunction": "Grafik f(x) = {fn} dengan garis sekan melalui ({ax}, {ay}) dan ({bx}, {by}). Laju perubahan rata-ratanya adalah {rate}.",
+      "graphDescTwoPoints": "Grafik titik-titik ({ax}, {ay}) dan ({bx}, {by}) dengan garis sekan di antara mereka. Laju perubahan rata-ratanya adalah {rate}.",
+      "resFunction": "f(x) = {fn}",
+      "resFa": "f({a}) = {fa}",
+      "resFb": "f({b}) = {fb}",
+      "statusRate": "Laju perubahan rata-rata adalah {rate}.",
+      "copyFunction": "Fungsi: f(x) = {fn}",
+      "copyModeTwoPoints": "Mode: Dua Titik",
+      "copyInterval": "Interval: [{a}, {b}]",
+      "copyValues": "f(a) = {fa}, f(b) = {fb}",
+      "copyDeltas": "Δx = {dx}, Δy = {dy}",
+      "copyRate": "Laju perubahan rata-rata: {rate}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Diagram Kalkulator Laju Perubahan Rata-Rata: laju perubahan rata-rata 4 selama [1, 3] untuk f(x) = x²",
+          "caption": "Kalkulator Laju Perubahan Rata-Rata — laju perubahan rata-rata 4 selama [1, 3] untuk f(x) = x²",
+          "height": 300,
+          "src": "/images/average-rate-change-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "Laju perubahan rata-rata suatu fungsi selama interval memberi tahu Anda seberapa cepat nilai fungsi berubah, rata-rata, saat x bergerak dari satu ujung interval ke ujung lainnya. Laju itu adalah perubahan nilai fungsi dibagi perubahan x — gagasan yang sama seperti kemiringan, diterapkan pada fungsi selama interval alih-alih garis lurus antara dua titik.",
+          "type": "p"
+        },
+        {
+          "text": "Pada grafik, laju perubahan rata-rata adalah kemiringan garis sekan: garis lurus yang menghubungkan kedua titik (a, f(a)) dan (b, f(b)) pada kurva. Laju rata-rata positif berarti fungsi naik secara keseluruhan selama interval; yang negatif berarti fungsi turun; nol berarti fungsi berakhir pada nilai yang sama seperti saat dimulai.",
+          "type": "p"
+        }
+      ],
+      "h2": "Apa Itu Laju Perubahan Rata-Rata?",
+      "id": "what-is-average-rate-of-change"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "\\text{Laju perubahan rata-rata} = \\frac{f(b) - f(a)}{b - a}",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Simbol",
+            "Arti"
+          ],
+          "rows": [
+            [
+              "<em>f(x)</em>",
+              "Fungsi yang laju perubahannya diukur"
+            ],
+            [
+              "<em>a</em>",
+              "Awal interval (nilai-x pertama)"
+            ],
+            [
+              "<em>b</em>",
+              "Akhir interval (nilai-x kedua)"
+            ],
+            [
+              "<em>f(a), f(b)</em>",
+              "Nilai fungsi pada titik ujung"
+            ],
+            [
+              "<em>&Delta;y = f(b) &minus; f(a)</em>",
+              "Perubahan nilai fungsi"
+            ],
+            [
+              "<em>&Delta;x = b &minus; a</em>",
+              "Panjang interval (tidak boleh nol)"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "Titik ujung harus berbeda (a &ne; b), dan fungsi harus terdefinisi dan berhingga pada kedua titik ujung. Hasilnya adalah rata-rata selama seluruh interval: hasil itu tidak mengatakan apa-apa tentang bagaimana fungsi berperilaku di tengah.",
+          "type": "p"
+        }
+      ],
+      "h2": "Rumus Laju Perubahan Rata-Rata",
+      "id": "average-rate-of-change-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Dari Fungsi dan Interval",
+          "type": "h3"
+        },
+        {
+          "text": "Pilih mode Fungsi + Interval, masukkan fungsi — misalnya x^2 atau 2x + 3 — lalu masukkan titik ujung a dan b dan tekan Hitung Laju Perubahan. Kalkulator mengevaluasi f(a) dan f(b), mensubstitusikannya ke dalam rumus, dan menampilkan perubahan &Delta;x dan &Delta;y di samping garis sekan pada grafik. Seret salah satu titik ujung sepanjang kurva untuk mengubah interval, atau edit titik ujung secara langsung.",
+          "type": "p"
+        },
+        {
+          "text": "Dari Dua Titik",
+          "type": "h3"
+        },
+        {
+          "text": "Pilih mode Dua Titik dan masukkan a dan f(a) untuk titik pertama, lalu b dan f(b) untuk titik kedua. Laju rata-ratanya adalah (f(b) &minus; f(a)) / (b &minus; a) — kemiringan antara kedua titik. Gunakan mode ini ketika Anda sudah mengetahui nilai fungsi dan tidak perlu memasukkan fungsi itu sendiri.",
+          "type": "p"
+        }
+      ],
+      "h2": "Cara Menggunakan Kalkulator Laju Perubahan Rata-Rata",
+      "id": "how-to-calculate-average-rate-of-change"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Setiap contoh di bawah menunjukkan perhitungan lengkap. Pilih &ldquo;Coba Contoh Ini&rdquo; untuk memuatnya ke kalkulator di atas.",
+          "type": "p"
+        },
+        {
+          "html": "<div class=\"example-list\"><article class=\"example-card\"><h3>Contoh 1 — Fungsi kuadrat</h3><p class=\"example-given\">Diketahui: f(x) = x&sup2;, selama interval [1, 3].</p><ol><li>Evaluasi pada titik ujung: f(1) = 1&sup2; = 1; f(3) = 3&sup2; = 9.</li><li>Substitusikan ke dalam rumus: [f(3) &minus; f(1)] / (3 &minus; 1) = (9 &minus; 1) / (3 &minus; 1).</li><li>Hitung perubahan: &Delta;y = 8, &Delta;x = 2.</li><li>Bagi: 8 / 2 = 4.</li></ol><p><span class=\"example-answer\">Jawaban: laju perubahan rata-rata adalah 4.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-rate-example=\"quadratic\">Coba Contoh Ini</button></article><article class=\"example-card\"><h3>Contoh 2 — Fungsi linear, laju konstan</h3><p class=\"example-given\">Diketahui: f(x) = 2x + 3, selama interval [0, 4].</p><ol><li>Evaluasi pada titik ujung: f(0) = 3; f(4) = 2 &times; 4 + 3 = 11.</li><li>Substitusikan ke dalam rumus: [f(4) &minus; f(0)] / (4 &minus; 0) = (11 &minus; 3) / (4 &minus; 0).</li><li>Hitung perubahan: &Delta;y = 8, &Delta;x = 4.</li><li>Bagi: 8 / 4 = 2.</li></ol><p><span class=\"example-answer\">Jawaban: laju perubahan rata-rata adalah 2. Fungsi linear memiliki laju rata-rata yang sama selama setiap interval.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-rate-example=\"linear\">Coba Contoh Ini</button></article><article class=\"example-card\"><h3>Contoh 3 — Dua titik</h3><p class=\"example-given\">Diketahui: titik (0, 3) dan (4, 11).</p><ol><li>Perubahan nilai fungsi adalah &Delta;y = 11 &minus; 3 = 8.</li><li>Perubahan x adalah &Delta;x = 4 &minus; 0 = 4.</li><li>Bagi: laju rata-rata = &Delta;y / &Delta;x = 8 / 4 = 2.</li></ol><p><span class=\"example-answer\">Jawaban: laju perubahan rata-rata adalah 2.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-rate-example=\"two-points\">Coba Contoh Ini</button></article></div>",
+          "type": "html"
+        }
+      ],
+      "h2": "Contoh Kalkulator Laju Perubahan Rata-Rata",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Laju perubahan rata-rata diukur selama interval, dan grafiknya adalah garis sekan melalui kedua titik ujung. Laju perubahan sesaat — turunan — diukur pada satu titik, dan grafiknya adalah garis singgung pada titik itu. Keduanya hanya sama ketika fungsinya linear, atau dalam limit saat interval menyusut menjadi titik. Kalkulator ini hanya menemukan laju rata-rata; kalkulator tidak menghitung turunan.",
+          "type": "p"
+        }
+      ],
+      "h2": "Laju Rata-Rata vs Laju Sesaat",
+      "id": "average-vs-instantaneous"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Titik ujung yang sama.** Ketika a = b, interval memiliki panjang nol dan rumus membagi dengan nol. Titik ujung harus berbeda.",
+          "type": "p"
+        },
+        {
+          "text": "**Tidak terdefinisi pada titik ujung.** Jika f tidak terdefinisi atau tidak berhingga pada a atau b — misalnya 1/x pada x = 0, atau sqrt(x) pada x negatif — laju rata-rata tidak dapat dihitung selama interval itu. Pilih titik ujung di dalam domain fungsi.",
+          "type": "p"
+        },
+        {
+          "text": "**Diskontinuitas di dalam interval.** Laju rata-rata tetap terdefinisi ketika fungsi terdefinisi pada kedua titik ujung, bahkan jika fungsi melompat di antaranya — tetapi angka tunggal itu hanya mengatakan sangat sedikit tentang perilaku di dalam interval. Grafik memutus kurva pada celah alih-alih menghubungkannya.",
+          "type": "p"
+        },
+        {
+          "text": "**Pembulatan.** Nilai fungsi dihitung dalam aritmetika titik mengambang. Hasil yang tidak dapat ditulis secara eksak dalam beberapa desimal ditandai dengan &asymp; sehingga nilai yang dibulatkan tidak pernah disajikan sebagai eksak.",
+          "type": "p"
+        }
+      ],
+      "h2": "Kasus Khusus dan Batasan",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "temukan kemiringan dari dua titik, persamaan, atau kenaikan atas jarak datar, dengan grafik interaktif dan solusi langkah demi langkah.",
+              "href": "/",
+              "name": "Kalkulator Kemiringan"
+            },
+            {
+              "description": "temukan kemiringan dari tabel nilai, periksa apakah titik-titik itu kolinear, dan baca kemiringan interval.",
+              "href": "/table-slope-calculator/",
+              "name": "Kalkulator Kemiringan dari Tabel & Grafik"
+            },
+            {
+              "description": "temukan setiap bentuk garis dari dua titik.",
+              "href": "/line-equation-calculator/",
+              "name": "Kalkulator Persamaan Garis"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Kalkulator Terkait",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Pertanyaan yang Sering Diajukan",
+    "items": [
+      {
+        "answer": "Laju perubahan rata-rata suatu fungsi f selama interval [a, b] adalah [f(b) − f(a)] / (b − a): perubahan nilai fungsi dibagi perubahan x. Laju itu adalah kemiringan garis sekan yang menghubungkan titik-titik (a, f(a)) dan (b, f(b)) pada grafik fungsi.",
+        "question": "Apa itu laju perubahan rata-rata?"
+      },
+      {
+        "answer": "Laju perubahan rata-rata menggambarkan seluruh interval: laju itu adalah kemiringan garis sekan antara kedua titik ujung. Laju perubahan sesaat (turunan) menggambarkan satu titik: laju itu adalah kemiringan garis singgung pada titik itu. Saat interval menyusut menuju titik, laju rata-rata mendekati laju sesaat, tetapi keduanya bukan hal yang sama.",
+        "question": "Apa perbedaan laju perubahan rata-rata dengan laju perubahan sesaat?"
+      },
+      {
+        "answer": "Laju rata-rata tidak dapat dihitung, karena f(a) atau f(b) tidak ada. Misalnya, f(x) = 1/x tidak terdefinisi pada x = 0, dan f(x) = sqrt(x) tidak terdefinisi untuk x negatif. Pilih interval yang kedua titik ujungnya berada di dalam domain fungsi.",
+        "question": "Apa yang terjadi ketika fungsi tidak terdefinisi pada titik ujung?"
+      },
+      {
+        "answer": "Ya. Laju rata-rata negatif berarti fungsi menurun selama interval secara keseluruhan; laju rata-rata nol berarti f(b) = f(a), sehingga fungsi berakhir di tempat dimulainya — meskipun fungsi naik dan turun di antaranya.",
+        "question": "Bisakah laju perubahan rata-rata menjadi negatif atau nol?"
+      },
+      {
+        "answer": "Untuk fungsi linear seperti f(x) = 2x + 3, grafiknya adalah garis lurus dengan kemiringan 2, sehingga garis sekan antara dua titik mana pun adalah garis yang sama. Laju rata-ratanya adalah 2 selama setiap interval, yang juga merupakan kemiringan fungsi.",
+        "question": "Mengapa laju rata-rata fungsi linear selalu sama?"
+      },
+      {
+        "answer": "Ketika a = b, rumus menjadi [f(a) − f(a)] / (a − a) = 0 / 0, yang tidak terdefinisi. Titik ujung interval harus berbeda. Kalkulator melaporkan hal ini sebagai kesalahan alih-alih menampilkan angka.",
+        "question": "Apa yang terjadi ketika kedua titik ujung sama?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Cara Menggunakan Kalkulator Laju Perubahan Rata-Rata",
+    "steps": [
+      {
+        "name": "Dari Fungsi dan Interval",
+        "text": "Pilih mode Fungsi + Interval, masukkan fungsi — misalnya x^2 atau 2x + 3 — lalu masukkan titik ujung a dan b dan tekan Hitung Laju Perubahan. Kalkulator mengevaluasi f(a) dan f(b), mensubstitusikannya ke dalam rumus, dan menampilkan perubahan &Delta;x dan &Delta;y di samping garis sekan pada grafik. Seret salah satu titik ujung sepanjang kurva untuk mengubah interval, atau edit titik ujung secara langsung."
+      },
+      {
+        "name": "Dari Dua Titik",
+        "text": "Pilih mode Dua Titik dan masukkan a dan f(a) untuk titik pertama, lalu b dan f(b) untuk titik kedua. Laju rata-ratanya adalah (f(b) &minus; f(a)) / (b &minus; a) — kemiringan antara kedua titik. Gunakan mode ini ketika Anda sudah mengetahui nilai fungsi dan tidak perlu memasukkan fungsi itu sendiri."
+      }
+    ]
+  },
+  "tryIt": "Coba Contoh Ini",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Beranda"
+    },
+    {
+      "label": "Kalkulator Laju Perubahan Rata-Rata"
+    }
+  ],
+  "authorNote": "<strong>Penulis: James Smith</strong><br />\nKonten matematika di halaman ini mengikuti standar editorial CalculatorSlope: rumus diverifikasi, contoh dihitung dari kalkulator itu sendiri, dan kasus khusus dinyatakan secara jelas."
+}

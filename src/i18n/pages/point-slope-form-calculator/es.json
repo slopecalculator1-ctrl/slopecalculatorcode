@@ -1,0 +1,355 @@
+{
+  "slug": "point-slope-form-calculator",
+  "title": "Calculadora de forma punto-pendiente – Pasos, formas y gráfica 2027",
+  "description": "Halla la forma punto-pendiente y − y₁ = m(x − x₁) a partir de un punto y una pendiente o de dos puntos en 2027. Obtén la forma pendiente-intersección, la forma estándar y los pasos.",
+  "h1": "Calculadora de forma punto-pendiente",
+  "lead": "La **Calculadora de forma de pendiente de punto** escribe la ecuación de una línea que pasa por un punto conocido con una pendiente conocida. Introduce un punto y una pendiente, o dos puntos, y obtén la forma punto-pendiente con las formas equivalentes pendiente-intersección y estándar, pasos y una gráfica.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Calculadora de forma de pendiente de punto",
+      "modeLabel": "Modo de calculadora",
+      "modePointSlope": "Punto y pendiente",
+      "modeTwoPoints": "Dos puntos",
+      "dragTip": "Consejo: arrastra el punto de ancla en el gráfico o utiliza las teclas de flecha cuando esté enfocado. Las coordenadas a continuación se actualizan automáticamente.",
+      "pointLabel": "Punto",
+      "pointALabel": "Punto A",
+      "pointBLabel": "Punto B",
+      "slopeLabel": "Pendiente (m)",
+      "slopeSliderLabel": "Ajustar pendiente (m)",
+      "inputHint": "Introduce un número, un decimal o una fracción.",
+      "twoPointsHint": "Introduce las coordenadas de dos puntos en la línea.",
+      "calculateButton": "Calcular",
+      "resetButton": "Restablecer",
+      "tryExampleButton": "Probar un ejemplo",
+      "resultsHeading": "Resultado",
+      "resultEmptyInitial": "Introduce un punto y una pendiente para calcular la forma punto-pendiente.",
+      "resultLabel": "Forma punto-pendiente",
+      "copyButton": "Copiar resultado",
+      "graphSummary": "Gráfica",
+      "zoomInButton": "Acercar",
+      "zoomOutButton": "Alejar",
+      "graphResetButton": "Restablecer gráfica",
+      "detailsSummary": "Resultados detallados",
+      "detailSlope": "Pendiente (m)",
+      "detailSlopeIntercept": "Forma pendiente-intersección",
+      "detailStandard": "Forma estándar",
+      "detailYIntercept": "Intersección con y (b)",
+      "detailXIntercept": "Intersección con x",
+      "detailClassification": "Clasificación",
+      "stepsHeading": "Solución paso a paso",
+      "stepsEmpty": "Los pasos de cálculo aparecerán aquí después de calcular la forma punto-pendiente.",
+      "graphTitle": "Gráfico de líneas",
+      "graphDescription": "Gráfico interactivo que muestra la línea. Arrastra un punto para cambiarlo o use las teclas de flecha cuando un punto esté enfocado.",
+      "graphAriaLabel": "Gráfica de coordenadas interactiva",
+      "graphEmptyText": "Introduce valores para dibujar la línea."
+    },
+    "templates": {
+      "errorDistinctPoints": "Introduce dos puntos distintos para determinar una única recta.",
+      "errorEmpty": "Comprueba las entradas anteriores: la forma punto-pendiente aún no se puede calcular.",
+      "graphDescEmpty": "Aún no se muestra ninguna gráfica. Introduce valores válidos para trazar la recta.",
+      "graphDescVertical": "Gráfica de la línea vertical {equation} que pasa por el punto de anclaje {anchor}. No tiene forma punto-pendiente.",
+      "graphDescLine": "Gráfica de la recta que pasa por el punto de anclaje {anchor} con pendiente {slope}. Su forma punto-pendiente es {equation}.",
+      "noteVertical": "Una recta vertical no tiene pendiente finita, por lo que no tiene forma punto-pendiente. La línea es x = la coordenada x del punto de anclaje.",
+      "noteHorizontal": "Línea horizontal: la pendiente es 0.",
+      "noteNegative": "Pendiente negativa: la recta baja de izquierda a derecha.",
+      "notePositive": "Pendiente positiva: la recta sube de izquierda a derecha.",
+      "classificationVertical": "linea vertical",
+      "classificationZero": "Pendiente cero",
+      "classificationNegative": "Pendiente negativa",
+      "classificationPositive": "Pendiente positiva",
+      "statusVertical": "Línea vertical {equation}. No tiene forma punto-pendiente.",
+      "statusResult": "La forma punto-pendiente es {equation}.",
+      "statusReset": "Reinicio de la calculadora. Introduce valores para calcular la forma punto-pendiente.",
+      "copyTitle": "Calculadora de forma de pendiente de punto — CalculatorSlope",
+      "copyAnchor": "Punto de anclaje: {point}",
+      "copyPointSlope": "Forma punto-pendiente: {equation}",
+      "copyLineNoForm": "Línea: {equation} (sin forma punto-pendiente)",
+      "copySlope": "Pendiente: {slope}",
+      "copySlopeUndefined": "Pendiente: indefinida",
+      "copySlopeIntercept": "Forma pendiente-intersección: {form}",
+      "copySlopeInterceptEmpty": "Forma pendiente-intersección: —",
+      "copyStandard": "Forma estándar: {equation}",
+      "copyYIntercept": "Intersección en Y: {value}",
+      "copyYInterceptEmpty": "Intersección en Y: -",
+      "copyXIntercept": "Intercepción X: {value}",
+      "copyXInterceptEmpty": "Intercepción X: -",
+      "copySuccess": "Copiado al portapapeles.",
+      "copyFailed": "No se pudo copiar; selecciona los resultados manualmente.",
+      "detailSlopeUndefined": "No definida",
+      "detailSlopeApprox": "{slope} (≈ {decimal})",
+      "detailXInterceptEvery": "Cada punto de la recta",
+      "graphRunLabel": "Recorrido: {run}",
+      "graphRiseLabel": "Subida: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphUndefinedSlope": "Pendiente no definida",
+      "graphYIntPrefix": "y-int",
+      "graphXIntPrefix": "x-int",
+      "graphPointAriaDraggable": "Apunte {name} a ({x}, {y}). Utiliza las teclas de flecha para moverlo.",
+      "graphPointAriaStatic": "Punto {name} en ({x}, {y})",
+      "stepTitleIdentifyPS": "Paso {n}: Identificar el punto y la pendiente",
+      "stepIdentifyPSDetail": "La línea pasa por {point}, por lo que x₁ = {x1} e y₁ = {y1}. La pendiente es m = {m}.",
+      "stepIdentifyPSResult": "Punto {point}, m = {m}",
+      "stepTitleWritePS": "Paso {n}: Escribe la forma punto-pendiente",
+      "stepWritePSFormula": "y − y₁ = m(x − x₁)",
+      "stepWritePSDetail": "La forma punto-pendiente se construye alrededor de un punto conocido (x₁, y₁) y la pendiente m.",
+      "stepWritePSResult": "y − y₁ = m(x − x₁)",
+      "stepTitleSubstitutePS": "Paso {n}: Sustituir el punto y la pendiente",
+      "stepSubstitutePSDetail": "Reemplace x₁ con {x1}, y₁ con {y1} y m con {m}.",
+      "stepTitleConvert": "Paso {n}: Convertir a forma pendiente-intersección",
+      "stepConvertDetail": "Suma y₁ a ambos lados para resolver y, luego combina los términos constantes.",
+      "stepTitleStateResult": "Paso {n}: Indique el resultado",
+      "stepStateResultDetail": "La forma punto-pendiente es {pointSlope}. La misma recta en forma pendiente-intersección es {slopeIntercept}, y en forma estándar es {standard}.",
+      "stepIdenticalDetail": "Dos puntos idénticos no determinan una recta única, por lo que no existe una forma punto-pendiente para escribir.",
+      "stepIdenticalResult": "Sin línea única",
+      "stepVerticalDetail": "Una recta vertical no tiene pendiente finita, por lo que no tiene forma punto-pendiente. La línea es {standard}.",
+      "stepVerticalResult": "Sin forma punto-pendiente",
+      "stepWritePSAnchorDetail": "Utiliza cualquiera de los puntos como ancla. Con el punto A {pointA}: sustituir x₁ por {x1}, y₁ por {y1} y m por {m}."
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Diagrama de la calculadora de forma de pendiente de punto: y − 5 = 3(x − 2) a través del ancla (2, 5)",
+          "caption": "Calculadora de forma de pendiente de punto: y − 5 = 3(x − 2) a través del ancla (2, 5)",
+          "height": 300,
+          "src": "/images/point-slope-form-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "La forma punto-pendiente escribe la ecuación de una línea recta alrededor de un punto que se encuentra sobre ella. Si la recta pasa por el punto (x₁, y₁) y tiene pendiente m, su forma punto-pendiente es y − y₁ = m(x − x₁). El punto está en la recta por construcción: sustituye x = x₁ y el lado derecho se vuelve cero, dejando y = y₁.",
+          "type": "p"
+        },
+        {
+          "text": "Es la forma natural cuando conoces un punto y una pendiente pero no la intersección con el eje y. Encontrar primero la intersección sería un paso adicional; La forma punto-pendiente lo omite. Una vez que lo tienes, un solo reordenamiento da la forma pendiente-intersección, y al mover los términos se obtiene la forma estándar.",
+          "type": "p"
+        }
+      ],
+      "h2": "¿Qué es la forma punto-pendiente?",
+      "id": "what-is-point-slope-form"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "y - y_1 = m(x - x_1)",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Símbolo",
+            "Significado"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Pendiente de la recta"
+            ],
+            [
+              "<em>x&#8321;, y&#8321;</em>",
+              "Coordenadas de un punto conocido en la línea (el ancla)"
+            ],
+            [
+              "<em>x, y</em>",
+              "Coordenadas de cualquier otro punto de la recta."
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "La pendiente m debe ser un número finito. Una recta vertical no tiene pendiente finita, por lo que no tiene forma punto-pendiente. Cuando el punto de anclaje tiene coordenadas negativas, la resta se convierte en suma: para el punto (−2, 4), la forma se escribe y − 4 = m(x + 2), nunca con doble negativo.",
+          "type": "p"
+        }
+      ],
+      "h2": "Fórmula de forma punto-pendiente",
+      "id": "point-slope-form-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "A partir de un punto y una pendiente",
+          "type": "h3"
+        },
+        {
+          "text": "Elige el modo Pendiente Punto &amp; e introduce el punto de anclaje y la pendiente. La calculadora escribe la forma punto-pendiente, luego la forma pendiente-intersección y la forma estándar. Arrastra el punto de ancla en el gráfico para reposicionar la línea o use el control deslizante de pendiente para girarla alrededor del ancla.",
+          "type": "p"
+        },
+        {
+          "text": "A partir de dos puntos",
+          "type": "h3"
+        },
+        {
+          "text": "Elige el modo Dos puntos e introduce ambos puntos. La calculadora encuentra la pendiente de los dos puntos y escribe la forma punto-pendiente usando el primer punto como ancla. Cualquiera de los dos puntos funcionaría: ambos dan la misma línea.",
+          "type": "p"
+        }
+      ],
+      "h2": "Cómo utilizar la calculadora de forma de pendiente de punto",
+      "id": "how-to-use"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Cada ejemplo a continuación muestra el cálculo completo. Selecciona &ldquo;Try This Ejemplo&rdquo; para cargarlo en la calculadora de arriba.",
+          "type": "p"
+        },
+        {
+          "answer": "Respuesta: y − 5 = 3(x − 2). En forma pendiente-intersección, y = 3x − 1.",
+          "given": "Dado: punto (2, 5) y pendiente m = 3.",
+          "mode": "two-points",
+          "steps": [
+            "Sustituir en y − y₁ = m(x − x₁): y − 5 = 3(x − 2).",
+            "Resuelva para y: y = 3(x − 2) + 5 = 3x − 6 + 5 = 3x − 1.",
+            "La forma estándar es 3x − y = 1."
+          ],
+          "title": "Ejemplo 1: punto y pendiente",
+          "type": "example",
+          "values": {
+            "x1": "2",
+            "x2": "3",
+            "y1": "5",
+            "y2": "8"
+          }
+        },
+        {
+          "answer": "Respuesta: y − 4 = −0.5(x + 2). En forma pendiente-intersección, y = −0.5x + 3.",
+          "given": "Dado: punto (−2, 4) y pendiente m = −1/2.",
+          "mode": "two-points",
+          "steps": [
+            "Sustituir en y − y₁ = m(x − x₁): y − 4 = −1/2(x − (−2)).",
+            "Restar −2 es lo mismo que sumar 2: y − 4 = −0.5(x + 2).",
+            "Resuelva para y: y = −0.5(x + 2) + 4 = −0.5x − 1 + 4 = −0.5x + 3."
+          ],
+          "title": "Ejemplo 2: coordenadas negativas y pendiente",
+          "type": "example",
+          "values": {
+            "x1": "-2",
+            "x2": "0",
+            "y1": "4",
+            "y2": "3"
+          }
+        },
+        {
+          "answer": "Respuesta: y − 4 = 2(x − 0). En forma pendiente-intersección, y = 2x + 4.",
+          "given": "Dado: punto (0, 4) y pendiente m = 2.",
+          "mode": "two-points",
+          "steps": [
+            "Sustituir en y − y₁ = m(x − x₁): y − 4 = 2(x − 0).",
+            "El punto (0, 4) es la intersección con el eje y, por lo que b = 4.",
+            "Resuelva para y: y = 2x + 4."
+          ],
+          "title": "Ejemplo 3: anclaje en el eje y",
+          "type": "example",
+          "values": {
+            "x1": "0",
+            "x2": "1",
+            "y1": "4",
+            "y2": "6"
+          }
+        }
+      ],
+      "h2": "Ejemplos de calculadora de forma de pendiente de punto",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Se requiere pendiente finita.** La forma punto-pendiente necesita una pendiente finita m. Una recta vertical no tiene pendiente finita, por lo que no tiene forma punto-pendiente; su ecuación es x = x₁.",
+          "type": "p"
+        },
+        {
+          "text": "**Puntos idénticos.** Dos puntos idénticos no determinan una línea única, por lo que no hay pendiente ni forma punto-pendiente para escribir.",
+          "type": "p"
+        },
+        {
+          "text": "**Líneas horizontales.** Una línea horizontal tiene una pendiente de 0, por lo que su forma punto-pendiente es y − y₁ = 0, que se simplifica a y = y₁.",
+          "type": "p"
+        },
+        {
+          "text": "**Coordenadas negativas.** Restar una coordenada negativa se escribe como suma (y + 2, no y − −2), por lo que el formulario sigue siendo legible.",
+          "type": "p"
+        }
+      ],
+      "h2": "Casos especiales y limitaciones",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "encontrar la pendiente de una línea desde dos puntos, una ecuación o elevarse y correr.",
+              "href": "/",
+              "name": "Calculadora de pendientes"
+            },
+            {
+              "description": "Escribe una línea como y = mx + b.",
+              "href": "/slope-intercept-form-calculator/",
+              "name": "Calculadora de forma pendiente-intersección"
+            },
+            {
+              "description": "halla todas las formas de una recta a partir de dos puntos.",
+              "href": "/line-equation-calculator/",
+              "name": "Calculadora de ecuación de una recta"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Calculadoras relacionadas",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Preguntas frecuentes",
+    "items": [
+      {
+        "answer": "La forma punto-pendiente se utiliza cuando conoces un punto en una recta y su pendiente, pero no la intersección con el eje y. Te permite escribir la ecuación de la recta de una vez, sin encontrar primero la intersección.",
+        "question": "¿Para qué se utiliza la forma punto-pendiente?"
+      },
+      {
+        "answer": "Resuelve para y: suma y₁ a ambos lados y expande. Por ejemplo, y − 5 = 3(x − 2) se convierte en y = 3(x − 2) + 5 = 3x − 6 + 5 = 3x − 1. La forma pendiente-intersección es y = 3x − 1.",
+        "question": "¿Cómo se convierte la forma punto-pendiente a forma pendiente-intersección?"
+      },
+      {
+        "answer": "Restar un número negativo se convierte en suma: y − (−2) se escribe como y + 2, y (x − (−3)) se escribe como (x + 3). La calculadora escribe el formulario de esta manera, para que nunca veas un doble negativo confuso.",
+        "question": "¿Qué pasa si el punto tiene coordenadas negativas?"
+      },
+      {
+        "answer": "No. Una línea vertical no tiene pendiente finita y la forma punto-pendiente requiere una. Una línea vertical que pasa por el punto (x₁, y₁) se escribe como x = x₁.",
+        "question": "¿Puedes usar la forma punto-pendiente para una línea vertical?"
+      },
+      {
+        "answer": "Cualquiera de los puntos funciona como ancla. Las dos ecuaciones punto-pendiente se ven diferentes, por ejemplo, y − 3 = 2(x − 1) e y − 9 = 2(x − 4), pero ambas se simplifican a la misma forma pendiente-intersección, y = 2x + 1, porque describen la misma recta.",
+        "question": "¿Qué punto usas cuando tienes dos puntos?"
+      },
+      {
+        "answer": "La forma punto-pendiente se construye alrededor de un punto conocido y una pendiente: y − y₁ = m(x − x₁). La forma pendiente-intersección se construye alrededor de la pendiente y la intersección con el eje y: y = mx + b. La forma punto-pendiente es la elección natural cuando se desconoce la intersección; La forma pendiente-intersección es la elección natural cuando se desea leer la pendiente e interceptarla directamente.",
+        "question": "¿En qué se diferencia la forma punto-pendiente de la forma pendiente-intersección?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Cómo utilizar la calculadora de forma de pendiente de punto",
+    "steps": [
+      {
+        "name": "A partir de un punto y una pendiente",
+        "text": "Elige el modo Punto y pendiente e introduce el punto de anclaje y la pendiente. La calculadora escribe la forma punto-pendiente, luego la forma pendiente-intersección y la forma estándar. Arrastra el punto de ancla en el gráfico para reposicionar la línea o use el control deslizante de pendiente para girarla alrededor del ancla."
+      },
+      {
+        "name": "A partir de dos puntos",
+        "text": "Elige el modo Dos puntos e introduce ambos puntos. La calculadora encuentra la pendiente de los dos puntos y escribe la forma punto-pendiente usando el primer punto como ancla. Cualquiera de los dos puntos funcionaría: ambos dan la misma línea."
+      }
+    ]
+  },
+  "tryIt": "Prueba este ejemplo",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Inicio"
+    },
+    {
+      "label": "Calculadora de forma punto-pendiente"
+    }
+  ],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nEl contenido matemático de esta página sigue el CalculatorSlope\nEstándares editoriales: se verifican fórmulas, se trabajan ejemplos\ndesde la propia calculadora, y los casos especiales se indican claramente.\nConsulta la Política editorial <a href=\"/editorial-policy/\"></a> para saber cómo\nSe comprueban fórmulas y ejemplos."
+}

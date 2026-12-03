@@ -1,0 +1,374 @@
+{
+  "slug": "table-slope-calculator",
+  "title": "Kalkulator Cerun daripada Jadual & Graf – Langkah & Semakan 2027",
+  "description": "Cari cerun daripada jadual nilai atau graf pada 2027. Lihat cerun antara baris berturut-turut, semak sama ada titik-titik itu kolinear, dan dapatkan langkah.",
+  "h1": "Kalkulator Cerun daripada Jadual & Graf",
+  "lead": "**Kalkulator Cerun daripada Jadual & Graf** mencari cerun daripada jadual nilai x dan y, atau daripada titik pada graf. Lihat cerun antara setiap pasangan baris berturut-turut, semak sama ada titik-titik itu kolinear, dan dapatkan penyelesaian langkah demi langkah.",
+  "calculator": {
+    "ui": {
+      "heading": "Kalkulator cerun daripada jadual",
+      "modeTabsLabel": "Mod kalkulator",
+      "tableTab": "Input jadual",
+      "graphTab": "Input graf",
+      "tableHint": "Masukkan pasangan koordinat dalam jadual, kemudian pilih dua baris yang hendak digunakan sebagai Titik A dan Titik B. Kalkulator menunjukkan cerun antara setiap pasangan baris berturut-turut.",
+      "removeRowHidden": "Buang baris",
+      "addRow": "Tambah baris",
+      "graphHint": "Petua: seret mana-mana titik pada graf, klik titik untuk memilihnya, atau klik ruang kosong untuk menambah titik. Koordinat di bawah ialah dua titik yang dipilih, dan ia kekal segerak dengan jadual.",
+      "pointALegend": "Titik A (dipilih)",
+      "pointBLegend": "Titik B (dipilih)",
+      "pointAHeader": "Titik A",
+      "pointBHeader": "Titik B",
+      "xLabel": "X",
+      "yLabel": "Y",
+      "inputFormatHint": "Masukkan nombor, perpuluhan, atau pecahan.",
+      "calculate": "Kira Cerun",
+      "reset": "Set Semula",
+      "tryExample": "Cuba Contoh",
+      "resultEmpty": "Masukkan sekurang-kurangnya dua titik dalam jadual untuk mencari cerun.",
+      "resultLabel": "Cerun",
+      "primaryNoteConstant": "Cerun malar — setiap cerun selang adalah sama, jadi titik-titik terletak pada satu garis lurus.",
+      "resultsHeading": "Keputusan",
+      "copyButton": "Salin Keputusan",
+      "graphSummary": "Graf",
+      "zoomIn": "Zum masuk",
+      "zoomOut": "Zum keluar",
+      "graphReset": "Set Semula Graf",
+      "detailsSummary": "Keputusan terperinci",
+      "resClassificationLabel": "Pengelasan",
+      "resIntervalsLabel": "Cerun selang",
+      "resSelectedLabel": "Cerun antara titik yang dipilih",
+      "resEquationLabel": "Persamaan garis",
+      "resYInterceptLabel": "Pintasan-Y",
+      "stepsHeading": "Penyelesaian langkah demi langkah",
+      "stepsEmpty": "Langkah pengiraan akan muncul di sini selepas anda mengira cerun.",
+      "copySuccess": "Disalin ke papan klip.",
+      "copyFailed": "Salinan gagal — pilih keputusan secara manual.",
+      "copyTitle": "Kalkulator Cerun daripada Jadual & Graf — CalculatorSlope",
+      "classificationConstant": "Cerun malar (kolinear)",
+      "classificationNonconstant": "Cerun tidak malar (tidak kolinear)",
+      "classificationVertical": "Selang menegak",
+      "classificationIdentical": "Titik yang sama",
+      "errorEmpty": "Semak input di atas — cerun belum dapat dikira.",
+      "graphDescEmpty": "Tiada graf ditunjukkan lagi. Masukkan nilai yang sah untuk melukis titik-titik.",
+      "statusReset": "Kalkulator ditetapkan semula. Masukkan nilai untuk mencari cerun.",
+      "removeButton": "Buang",
+      "graphAriaLabel": "Graf koordinat interaktif jadual",
+      "graphTitle": "Graf jadual",
+      "graphDescription": "Graf interaktif yang menunjukkan setiap titik daripada jadual. Seret titik untuk mengubahnya, klik titik untuk memilihnya, atau klik ruang kosong untuk menambah titik. Gunakan kekunci anak panah apabila titik difokuskan.",
+      "graphRunLabel": "Larian: {run}",
+      "graphRiseLabel": "Kenaikan: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphUndefinedSlope": "Cerun tidak tertakrif",
+      "graphPointAriaDraggable": "Baris {n} pada ({x}, {y}){selected}. Gunakan kekunci anak panah untuk mengalihkannya, Enter untuk memilihnya.",
+      "graphPointAriaStatic": "Baris {n} pada ({x}, {y})",
+      "graphPointSelectedSuffix": ", dipilih sebagai Titik {tag}",
+      "graphEmptyText": "Masukkan titik dalam jadual untuk melukisnya."
+    },
+    "templates": {
+      "stepNumberedTitle": "Langkah {n}: {title}",
+      "errorRowBoth": "Baris {n}: masukkan nilai X dan nilai Y.",
+      "errorRowX": "Baris {n} (X): {error}",
+      "errorRowY": "Baris {n} (Y): {error}",
+      "errorEmptyTable": "Jadual kosong. Masukkan sekurang-kurangnya dua titik.",
+      "errorTooFewPoints": "Masukkan sekurang-kurangnya dua titik untuk mencari cerun.",
+      "stepTitleReadPoints": "Baca titik-titik daripada jadual",
+      "stepReadDetail": "Jadual mengandungi titik-titik {points}.",
+      "intervalIdentical": "Baris {a} → {b}: {from} dan {to} ialah titik yang sama, jadi tiada cerun.",
+      "intervalVertical": "Baris {a} → {b}: m = ({y2} − {y1}) / ({x2} − {x1}) = {rise} / 0 — tidak tertakrif.",
+      "intervalSlope": "Baris {a} → {b}: m = ({y2} − {y1}) / ({x2} − {x1}) = {rise} / {run} = {slope}.",
+      "stepTitleIntervals": "Cari cerun antara setiap pasangan baris berturut-turut",
+      "intervalsFormula": "mᵢ = (yᵢ₊₁ − yᵢ) / (xᵢ₊₁ − xᵢ)",
+      "stepTitleCompare": "Bandingkan cerun selang",
+      "stepCompareConstantDetail": "Setiap cerun selang ialah {slope}, jadi titik-titik terletak pada satu garis lurus.",
+      "stepCompareConstantResult": "Cerun malar: m = {slope}.",
+      "stepTitleEquation": "Cari persamaan garis",
+      "equationFormula": "y = mx + b",
+      "equationSubstitution": "b = y₁ − m·x₁ = {y} − {slope} × {x} = {b}.",
+      "equationDetail": "Pintasan-y diperoleh daripada mana-mana titik pada garis.",
+      "equationResultFallback": "y = {slope}x + {b}",
+      "stepCompareNonconstantDetail": "Cerun selang ialah {values}, jadi titik-titik tidak terletak pada satu garis lurus.",
+      "stepCompareNoSlopeResult": "Tiada cerun malar tunggal.",
+      "stepCompareVerticalDetail": "Sekurang-kurangnya satu selang menegak: dua baris berkongsi nilai x yang sama dengan nilai y yang berbeza, jadi selang itu tiada cerun.",
+      "stepCompareIdenticalDetail": "Dua baris berturut-turut mengandungi titik yang sama, jadi pasangan itu tiada cerun dan tidak menentukan arah.",
+      "stepTitleSelected": "Cerun antara titik yang dipilih",
+      "stepSelectedIdenticalDetail": "Titik yang dipilih {a} dan {b} adalah sama, jadi ia tidak menentukan garis yang unik.",
+      "stepSelectedIdenticalResult": "Tiada garis yang unik.",
+      "selectedFormula": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "stepSelectedUndefinedSub": "m = ({y2} − {y1}) / ({x2} − {x1}) = {rise} / 0.",
+      "stepSelectedUndefinedDetail": "Larian ialah sifar, jadi pembahagian dengan sifar tidak tertakrif dan cerun tidak tertakrif.",
+      "stepSelectedUndefinedResult": "Cerun antara titik yang dipilih: tidak tertakrif.",
+      "stepSelectedSub": "m = ({y2} − {y1}) / ({x2} − {x1}) = {rise} / {run} = {slope}.",
+      "stepSelectedDetail": "Titik yang dipilih ialah {a} dan {b}.",
+      "stepSelectedResult": "Cerun antara titik yang dipilih: m = {slope}.",
+      "primaryDecimalExact": "Anggaran perpuluhan: {value}",
+      "primaryDecimalApprox": "Anggaran perpuluhan: ≈ {value}",
+      "primaryNoteNonconstant": "Cerun tidak malar — cerun selang berbeza, jadi titik-titik tidak terletak pada satu garis lurus.",
+      "primaryNoteVertical": "Cerun tidak tertakrif — sekurang-kurangnya satu selang menegak. Cerun tidak tertakrif kerana perubahan mengufuk ialah sifar.",
+      "primaryNoteIdentical": "Dua baris mengandungi titik yang sama, jadi ia tidak menentukan garis yang unik.",
+      "primaryNoSingleSlope": "Tiada cerun tunggal",
+      "primaryUndefined": "Tidak tertakrif",
+      "primaryNoUniqueLine": "Tiada garis unik",
+      "intervalNoSlope": "Baris {a} → {b}: tiada cerun",
+      "intervalUndefined": "Baris {a} → {b}: tidak tertakrif",
+      "intervalSlopeDetail": "Baris {a} → {b}: {slope}",
+      "resSelectedWithClassification": "{slope} ({classification})",
+      "radioAriaA": "Gunakan baris {n} sebagai Titik A",
+      "radioAriaB": "Gunakan baris {n} sebagai Titik B",
+      "inputAriaX": "Nilai X baris {n}",
+      "inputAriaY": "Nilai Y baris {n}",
+      "removeAria": "Buang baris {n}",
+      "intervalSlopeWithLabel": "Baris {a} → {b}: cerun {slope}",
+      "intervalLabelPrefix": "Cerun selang — ",
+      "statusConstant": "Cerun malar ialah {slope}. Titik-titik itu kolinear.",
+      "statusNonconstant": "Cerun selang berbeza. Tiada cerun malar tunggal.",
+      "statusVertical": "Cerun tidak tertakrif. Sekurang-kurangnya satu selang menegak.",
+      "statusIdentical": "Tiada garis yang unik: dua baris mengandungi titik yang sama.",
+      "copyPoints": "Titik: {points}",
+      "copyClassification": "Pengelasan: {classification}",
+      "copyIntervalSlope": "Baris selang {a} → {b}: {slope}",
+      "copyIntervalIdentical": "Baris selang {a} → {b}: tiada cerun (titik yang sama)",
+      "copyIntervalUndefined": "Baris selang {a} → {b}: tidak tertakrif (menegak)",
+      "copyConstantSlope": "Cerun malar: {slope}",
+      "copyConstantSlopeNone": "Cerun malar: tiada",
+      "copySelectedSlope": "Cerun antara titik yang dipilih: {slope}",
+      "copySelectedClassification": "Cerun antara titik yang dipilih: {classification}",
+      "copyEquation": "Persamaan: {equation}",
+      "copyEquationEmpty": "Persamaan: —",
+      "graphDescConstant": "Graf titik jadual {points}. Titik-titik itu kolinear dengan cerun malar {slope}.",
+      "graphDescNonconstant": "Graf titik jadual {points}. Titik-titik itu tidak kolinear, jadi tiada satu garis lurus yang sepadan dengannya.",
+      "graphDescVertical": "Graf titik jadual {points}. Sekurang-kurangnya satu selang menegak, jadi cerunnya tidak tertakrif.",
+      "graphDescIdentical": "Graf titik jadual {points}. Dua baris mengandungi titik yang sama, jadi tiada garis unik yang ditentukan."
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Gambar rajah Kalkulator Cerun daripada Jadual & Graf: cerun 2 — titik kolinear daripada jadual",
+          "caption": "Kalkulator Cerun daripada Jadual & Graf — cerun 2 — titik kolinear daripada jadual",
+          "height": 300,
+          "src": "/images/table-slope-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "Jadual nilai menyenaraikan pasangan koordinat x dan y, biasanya disusun mengikut x. Cerun daripada jadual diperoleh dengan membandingkan baris berturut-turut: bagi setiap pasangan baris, cerun antara mereka ialah perubahan y dibahagi dengan perubahan x. Apabila setiap cerun selang adalah sama, titik-titik terletak pada satu garis lurus, dan nilai yang dikongsi itu ialah cerun garis.",
+          "type": "p"
+        },
+        {
+          "text": "Apabila cerun selang berbeza, titik-titik tidak membentuk garis lurus. Tiada cerun tunggal untuk keseluruhan jadual dalam hal itu — tetapi cerun antara mana-mana dua titik yang dipilih masih nombor yang bermakna: ia ialah kadar perubahan purata antara kedua-dua titik itu.",
+          "type": "p"
+        }
+      ],
+      "h2": "Apakah Cerun daripada Jadual?",
+      "id": "what-is-slope-from-a-table"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Cerun antara baris berturut-turut i dan i + 1 ialah:",
+          "type": "p"
+        },
+        {
+          "tex": "m_i = \\frac{y_{i+1} - y_i}{x_{i+1} - x_i}",
+          "type": "formula"
+        },
+        {
+          "text": "Cerun antara mana-mana dua titik yang dipilih ialah formula cerun biasa:",
+          "type": "p"
+        },
+        {
+          "tex": "m = \\frac{y_2 - y_1}{x_2 - x_1}",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Simbol",
+            "Maksud"
+          ],
+          "rows": [
+            [
+              "<em>m&#8322;</em>",
+              "Cerun selang antara baris i dan i + 1"
+            ],
+            [
+              "<em>x&#8322;, y&#8322;</em>",
+              "Koordinat dalam baris i jadual"
+            ],
+            [
+              "<em>x<sub>i+1</sub>, y<sub>i+1</sub></em>",
+              "Koordinat dalam baris seterusnya"
+            ],
+            [
+              "<em>y<sub>i+1</sub> &minus; y<sub>i</sub></em>",
+              "Perubahan menegak (kenaikan) sepanjang selang"
+            ],
+            [
+              "<em>x<sub>i+1</sub> &minus; x<sub>i</sub></em>",
+              "Perubahan mengufuk (larian) sepanjang selang"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "Jadual adalah kolinear apabila setiap cerun selang tertakrif dan sama. Kemudian cerun sepunya m dan mana-mana baris memberikan persamaan garis y = mx + b, dengan b = y &minus; m&middot;x. Jadual dengan selang menegak (x yang sama, y yang berbeza) mempunyai cerun yang tidak tertakrif bagi selang itu, dan baris yang sama tiada cerun langsung.",
+          "type": "p"
+        }
+      ],
+      "h2": "Formula Cerun daripada Jadual",
+      "id": "slope-from-a-table-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Masukkan titik anda dalam jadual di atas, satu pasangan setiap baris, mengikut turutan. Kalkulator mengira cerun antara setiap pasangan baris berturut-turut dan membandingkannya:",
+          "type": "p"
+        },
+        {
+          "items": [
+            "**Masukkan baris.** Taip nilai x dan nilai y dalam setiap baris. Gunakan Tambah baris untuk lebih banyak titik, atau Buang untuk membuang baris. Pecahan dan perpuluhan diterima.",
+            "**Baca cerun selang.** Setiap pasangan berturut-turut memberikan satu cerun selang, ditunjukkan di bawah jadual dan dalam penyelesaian langkah demi langkah.",
+            "**Bandingkan.** Jika semua cerun selang sama, jadual adalah kolinear dan nilai itu ialah cerun garis. Jika ia berbeza, tiada cerun malar tunggal.",
+            "**Pilih dua titik.** Gunakan butang radio Titik A dan Titik B untuk memilih mana-mana dua baris. Kalkulator menunjukkan cerun, kenaikan, dan larian antara tepat dua titik itu, dan graf menyerlahkannya."
+          ],
+          "type": "steps"
+        }
+      ],
+      "h2": "Cara Menggunakan Kalkulator Cerun daripada Jadual & Graf",
+      "id": "how-to-find-slope-from-a-table"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Beralih ke mod Graf untuk bekerja terus dengan titik yang diplot. Seret mana-mana titik untuk mengalihkannya — jadual dikemas kini agar sepadan. Klik titik untuk memilihnya sebagai Titik A, dan klik satu lagi untuk memilihnya sebagai Titik B; graf melukis segmen antara mereka dengan segi tiga kenaikan dan larian, dan kalkulator menunjukkan cerun. Klik ruang kosong pada graf untuk menambah titik baharu ke jadual.",
+          "type": "p"
+        },
+        {
+          "text": "Setiap titik dalam jadual diplot. Titik-titik disambung mengikut turutan baris supaya anda dapat melihat bentuk data, tetapi graf hanya melukis garis lurus penuh melalui titik yang dipilih apabila jadual kolinear. Titik yang tidak kolinear tidak pernah ditunjukkan sebagai satu garis yang tepat.",
+          "type": "p"
+        }
+      ],
+      "h2": "Cara Mencari Cerun daripada Graf",
+      "id": "how-to-find-slope-from-a-graph"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Setiap contoh di bawah menunjukkan pengiraan penuh. Pilih &ldquo;Cuba Contoh Ini&rdquo; untuk memuatkannya ke dalam kalkulator di atas.",
+          "type": "p"
+        },
+        {
+          "html": "<div class=\"example-list\"><article class=\"example-card\"><h3>Contoh 1 — Jadual kolinear</h3><p class=\"example-given\">Diberi: jadual (1, 3), (3, 7), (5, 11).</p><ol><li>Cerun selang: m&#8321; = (7 &minus; 3) / (3 &minus; 1) = 4 / 2 = 2; m&#8322; = (11 &minus; 7) / (5 &minus; 3) = 4 / 2 = 2.</li><li>Kedua-dua cerun selang ialah 2, jadi titik-titik itu kolinear.</li><li>Pintasan-y ialah b = 3 &minus; 2 &times; 1 = 1, jadi garis ialah y = 2x + 1.</li></ol><p><span class=\"example-answer\">Jawapan: m = 2. Persamaan garis ialah y = 2x + 1.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-table-example=\"collinear\">Cuba Contoh Ini</button></article><article class=\"example-card\"><h3>Contoh 2 — Jadual tidak kolinear</h3><p class=\"example-given\">Diberi: jadual (1, 3), (3, 7), (5, 12).</p><ol><li>Cerun selang: m&#8321; = (7 &minus; 3) / (3 &minus; 1) = 4 / 2 = 2; m&#8322; = (12 &minus; 7) / (5 &minus; 3) = 5 / 2.</li><li>Cerun selang 2 dan 5/2 tidak sama, jadi titik-titik tidak terletak pada satu garis lurus.</li><li>Cerun antara titik pertama dan terakhir ialah (12 &minus; 3) / (5 &minus; 1) = 9 / 4, tetapi itu hanya cerun segmen yang menghubungkannya.</li></ol><p><span class=\"example-answer\">Jawapan: tiada cerun malar tunggal. Cerun selang ialah 2 dan 5/2.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-table-example=\"noncollinear\">Cuba Contoh Ini</button></article><article class=\"example-card\"><h3>Contoh 3 — Jadual malar, cerun sifar</h3><p class=\"example-given\">Diberi: jadual (0, 5), (2, 5), (4, 5).</p><ol><li>Cerun selang: m&#8321; = (5 &minus; 5) / (2 &minus; 0) = 0 / 2 = 0; m&#8322; = (5 &minus; 5) / (4 &minus; 2) = 0 / 2 = 0.</li><li>Kedua-dua cerun selang ialah 0, jadi titik-titik itu kolinear pada garis mengufuk.</li></ol><p><span class=\"example-answer\">Jawapan: m = 0. Garis ialah y = 5.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-table-example=\"constant-zero\">Cuba Contoh Ini</button></article></div>",
+          "type": "html"
+        }
+      ],
+      "h2": "Contoh Kalkulator Cerun daripada Jadual & Graf",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Jadual tidak kolinear.** Apabila cerun selang berbeza, jadual tidak menerangkan satu garis lurus, dan tiada cerun tunggal. Kalkulator melaporkan ini dengan jelas dan masih memberikan cerun antara mana-mana dua titik yang dipilih.",
+          "type": "p"
+        },
+        {
+          "text": "**Selang menegak.** Dua baris dengan nilai x yang sama dan nilai y yang berbeza membentuk selang menegak yang cerunnya tidak tertakrif. Jadual yang mengandungi satu tidak mempunyai cerun malar tunggal.",
+          "type": "p"
+        },
+        {
+          "text": "**Baris yang sama.** Dua baris dengan x yang sama dan y yang sama ialah satu titik, bukan arah. Ia tiada cerun, dan ia tidak menentukan garis dengan sendirinya.",
+          "type": "p"
+        },
+        {
+          "text": "**Tiada garis regresi.** Kalkulator ini melaporkan cerun tepat antara titik yang anda masukkan. Ia tidak memadankan garis paling sesuai (regresi) melalui titik yang bertaburan, kerana garis regresi ialah anggaran, bukan cerun tepat data.",
+          "type": "p"
+        },
+        {
+          "text": "**Turutan baris penting.** Cerun selang dikira antara baris berturut-turut mengikut turutan yang ditunjukkan. Menyusun semula baris mengubah pasangan yang dibandingkan, jadi kekalkan jadual mengikut turutan nilai diberikan.",
+          "type": "p"
+        }
+      ],
+      "h2": "Kes Khas dan Batasan",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "cari cerun daripada dua titik, persamaan, atau kenaikan atas larian, dengan graf interaktif dan penyelesaian langkah demi langkah.",
+              "href": "/",
+              "name": "Kalkulator Cerun"
+            },
+            {
+              "description": "cari setiap bentuk garis daripada dua titik.",
+              "href": "/line-equation-calculator/",
+              "name": "Kalkulator Persamaan Garis"
+            },
+            {
+              "description": "cari kadar perubahan purata fungsi sepanjang selang, atau antara dua titik.",
+              "href": "/average-rate-change-calculator/",
+              "name": "Kalkulator Kadar Perubahan Purata"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Kalkulator Berkaitan",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Soalan Lazim",
+    "items": [
+      {
+        "answer": "Kira cerun antara setiap pasangan baris berturut-turut: m = (y₂ − y₁) / (x₂ − x₁) untuk baris 1 dan 2, kemudian baris 2 dan 3, dan seterusnya. Jika setiap cerun selang adalah sama, nilai itu ialah cerun garis melalui jadual. Jika cerun selang berbeza, titik-titik tidak terletak pada satu garis lurus.",
+        "question": "Bagaimanakah anda mencari cerun daripada jadual?"
+      },
+      {
+        "answer": "Ia bermakna titik-titik tidak kolinear — ia tidak terletak pada satu garis lurus — jadi tiada cerun malar tunggal untuk keseluruhan jadual. Anda masih boleh mencari cerun antara mana-mana dua titik yang dipilih, tetapi cerun itu hanya menerangkan segmen antara kedua-dua titik itu.",
+        "question": "Apakah maksudnya jika cerun selang berbeza?"
+      },
+      {
+        "answer": "Ya, apabila jadual kolinear. Setelah anda tahu cerun malar m, cari pintasan-y daripada mana-mana baris dengan b = y − m·x, kemudian tulis y = mx + b. Contohnya, jadual (1, 3), (3, 7), (5, 11) mempunyai cerun 2 dan b = 3 − 2 × 1 = 1, jadi persamaan ialah y = 2x + 1.",
+        "question": "Bolehkah saya mencari persamaan garis daripada jadual?"
+      },
+      {
+        "answer": "Selang itu menegak: larian ialah sifar, jadi cerunnya tidak tertakrif. Jadual yang mengandungi selang menegak tiada cerun malar tunggal, kerana pembahagian dengan sifar tidak tertakrif.",
+        "question": "Apakah yang berlaku apabila dua baris mempunyai nilai x yang sama?"
+      },
+      {
+        "answer": "Dua baris yang sama ialah titik yang sama, jadi ia tiada cerun dan tidak menentukan arah. Kalkulator melaporkan bahawa tiada garis unik untuk pasangan itu bukannya menunjukkan cerun.",
+        "question": "Apakah yang berlaku apabila dua baris adalah sama?"
+      },
+      {
+        "answer": "Pilih dua titik pada garis dan gunakan kenaikan atas larian: cerun = (perubahan y) / (perubahan x). Dalam mod Graf di atas, seret titik pada graf atau klik titik untuk memilihnya, dan kalkulator menunjukkan kenaikan, larian, dan cerun antara dua titik yang dipilih.",
+        "question": "Bagaimanakah saya mencari cerun daripada graf?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Cara Menggunakan Kalkulator Cerun daripada Jadual & Graf",
+    "steps": [
+      {
+        "name": "Cara Mencari Cerun daripada Jadual",
+        "text": "Masukkan titik anda dalam jadual di atas, satu pasangan setiap baris, mengikut turutan. Kalkulator mengira cerun antara setiap pasangan baris berturut-turut dan membandingkannya:"
+      },
+      {
+        "name": "Cara Mencari Cerun daripada Graf",
+        "text": "Beralih ke mod Graf untuk bekerja terus dengan titik yang diplot. Seret mana-mana titik untuk mengalihkannya — jadual dikemas kini agar sepadan. Klik titik untuk memilihnya sebagai Titik A, dan klik satu lagi untuk memilihnya sebagai Titik B; graf melukis segmen antara mereka dengan segi tiga kenaikan dan larian, dan kalkulator menunjukkan cerun. Klik ruang kosong pada graf untuk menambah titik baharu ke jadual."
+      }
+    ]
+  },
+  "tryIt": "Cuba Contoh Ini",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Laman Utama"
+    },
+    {
+      "label": "Kalkulator Cerun daripada Jadual & Graf"
+    }
+  ],
+  "authorNote": "<strong>Pengarang: James Smith</strong><br />\nKandungan matematik di halaman ini mengikut piawaian editorial CalculatorSlope: formula disahkan, contoh dikira daripada kalkulator itu sendiri, dan kes istimewa dinyatakan dengan jelas."
+}

@@ -1,0 +1,655 @@
+{
+  "slug": "slope-ratio-calculator",
+  "title": "Eğim Oranı Hesaplayıcı – 1:N, Yüzde ve Açı 2027",
+  "description": "2027 yılında eğimi oran (1:N), yüzde eğim ve açı arasında dönüştürün. Tam oranı ve eğimi almak için yükselme ve mesafe, yüzde eğim veya açı girin.",
+  "h1": "Eğim Oranı Hesaplayıcı",
+  "lead": "**Eğim Oranı Hesaplayıcı**, bir eğimi oran, yüzde eğim ve açı arasında dönüştürür. Yükselme ve mesafeyi, yüzde eğimi veya açıyı girin — hesaplayıcı 1:N oranını, H:V oranını, ondalık eğimi ve açıyı verir.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Eğim oranı hesaplayıcı",
+      "modeRiseRun": "Yükselme ve Mesafe",
+      "modePercent": "Yüzde Eğim",
+      "modeAngle": "Açı",
+      "riseLabel": "Yükselme (dikey değişim)",
+      "runLabel": "Mesafe (yatay değişim)",
+      "riseRunHint": "Bir sayı, ondalık sayı veya kesir girin. Yükselme ve mesafe için aynı birimi kullanın.",
+      "percentLabel": "Yüzde eğim (%)",
+      "percentExampleHint": "Yüzde eğimi girin, örneğin %8.33 eğim için 8.33.",
+      "angleLabel": "Açı (derece)",
+      "angleHint": "Derece cinsinden işaretli açıyı, −90° ile 90° arasında girin.",
+      "calculateButton": "Oranı Hesapla",
+      "modeLabel": "Hesaplayıcı modu",
+      "resetButton": "Sıfırla",
+      "tryExampleButton": "Örnek Dene",
+      "resultsHeading": "Sonuç",
+      "copyButton": "Sonucu Kopyala",
+      "graphSummary": "Grafik",
+      "zoomInButton": "Yakınlaştır",
+      "zoomOutButton": "Uzaklaştır",
+      "graphResetButton": "Grafiği sıfırla",
+      "detailsSummary": "Ayrıntılı sonuçlar",
+      "stepsHeading": "Adım adım çözüm",
+      "copyTitle": "Eğim Oranı Hesaplayıcı — CalculatorSlope",
+      "resultEmptyInitial": "Eğim oranını hesaplamak için yükselme ve mesafeyi girin.",
+      "stepsEmpty": "Hesaplama adımları, oranı hesapladıktan sonra burada görünür.",
+      "graphTitle": "Eğim grafiği",
+      "graphDescription": "İki noktadan geçen doğruyu gösteren etkileşimli grafik. Bir noktayı değiştirmek için sürükleyin veya nokta odaktayken ok tuşlarını kullanın.",
+      "graphAriaLabel": "Etkileşimli koordinat grafiği",
+      "graphUndefinedSlopeLabel": "Tanımsız eğim",
+      "graphEmptyText": "Doğruyu çizmek için iki nokta girin."
+    },
+    "templates": {
+      "inFt": "{p0} in/ft",
+      "uphill": "yokuş yukarı",
+      "downhill": "yokuş aşağı",
+      "level": "düz",
+      "noLine": "doğru yok",
+      "identifyTheRiseAndThe": "Yükselmeyi ve mesafeyi belirleyin",
+      "riseRun": "Yükselme = {p0}, mesafe = {p1} ({p2}).",
+      "noUniqueLine": "Tek bir doğru yok",
+      "riseAndRunAreBoth": "Yükselme ve mesafe ikisi de sıfır olduğundan iki nokta aynıdır ve tek bir eğim yoktur.",
+      "divideRiseByRun": "Yükselmeyi mesafeye bölün",
+      "mRiseRun": "m = yükselme / mesafe",
+      "m0": "m = {p0} / 0",
+      "divisionByZeroIsNot": "Sıfıra bölme tanımsızdır, bu nedenle eğim tanımsızdır. Doğru diktir.",
+      "slopeUndefined": "Eğim: tanımsız",
+      "divideRiseByRunTo": "Eğimi bulmak için yükselmeyi mesafeye bölün",
+      "m": "m = {p0} / {p1} = {p2}",
+      "asADecimalM": "Ondalık olarak m ≈ {p0}.",
+      "asADecimalM2": "Ondalık olarak m = {p0}.",
+      "slopeM": "Eğim m = {p0}",
+      "convertTheSlopeToA": "Eğimi yüzde eğime dönüştürün",
+      "gradeM100": "eğim % = m × 100",
+      "grade100": "eğim % = {p0} × 100 = {p1}",
+      "grade": "Eğim: {p0}",
+      "convertTheSlopeToAn": "Eğimi açıya dönüştürün",
+      "θArctanM": "θ = arctan(m)",
+      "θArctan": "θ = arctan({p0}) = {p1}",
+      "theSignedAngleIsThe": "İşaretli açı {p0}; doğrunun eğim açısı {p1}.",
+      "angleSigned": "Açı: {p0} (işaretli)",
+      "slopeM2": "Eğim (m)",
+      "decimalSlope": "Ondalık eğim",
+      "percentGrade": "Yüzde eğim",
+      "signedAngle": "İşaretli açı",
+      "lineInclination": "Doğru eğimi",
+      "ratio1N": "Oran (1:N)",
+      "ratioHV": "Oran (Y:D)",
+      "inchesPerFoot": "Fit başına inç",
+      "millimetresPerMetre": "Metre başına milimetre",
+      "mmM": "{p0} mm/m",
+      "undefined": "Tanımsız",
+      "noLineIsDrawnRise": "Doğru çizilmedi: yükselme ve mesafe ikisi de sıfır olduğundan tek bir doğru yoktur.",
+      "graphOfTheVerticalRise": "{p0} dikey grafiği: yükselme {p1}, mesafe sıfır. Eğim tanımsızdır.",
+      "graphOfTheAsA": "{p0} grafiği, yükselmesi {p1} olan bir dik üçgen olarak ",
+      "andRunTheSlopeIs": "ve mesafesi {p0}. Eğim {p1} ",
+      "gradeSignedAngle": "({p0} eğim, {p1} işaretli açı).",
+      "riseAndRunAreBoth2": "Yükselme ve mesafe ikisi de sıfır olduğundan hesaplanacak eğim yok.",
+      "undefinedSlopeTheLineIs": "Tanımsız eğim — doğru diktir. Eğim tanımsızdır çünkü yatay değişim sıfırdır.",
+      "zeroSlopeTheSurfaceIs": "Sıfır eğim — yüzey düzdür.",
+      "gradeSignedAngleInclination": "{p0} eğim, {p1} ({p2} işaretli açı, {p3} eğim).",
+      "calculatorslope": "{p0} — CalculatorSlope",
+      "riseRun2": "Yükselme: {p0}, Mesafe: {p1}",
+      "slope": "Eğim: {p0} ({p1})",
+      "slope2": "Eğim: {p0}",
+      "signedAngle2": "İşaretli açı: {p0}",
+      "ratio": "Oran: {p0}",
+      "slopeRatio": "Eğim oranı",
+      "slopeLength": "Eğim uzunluğu",
+      "riseOverRun": "yükselmenin mesafeye oranı",
+      "1Level": "1:∞ (düz)",
+      "theSurfaceIsLevelThere": "Yüzey düzdür: hiçbir mesafede yükselme yoktur, bu nedenle oranın sonlu bir N değeri yoktur.",
+      "1UnitOfRiseFor": "Her {p0} birim mesafe için 1 birim yükselme ({p1} eğim, {p2}).",
+      "percentGradeConvertedToA": "yüzde eğimin eğime dönüştürülmesi",
+      "convertThePercentGradeTo": "Yüzde eğimi ondalık eğime dönüştürün",
+      "mPercent100": "m = yüzde / 100",
+      "m100": "m = {p0} / 100 = {p1}",
+      "decimalSlopeM": "Ondalık eğim m = {p0}",
+      "expressTheSlopeAsA": "Eğimi oran olarak ifade edin",
+      "a0GradeIsLevel": "%0 eğim düzdür: hiçbir mesafede yükselme yoktur, bu nedenle oranın sonlu bir N değeri yoktur.",
+      "ratio1Level": "Oran: 1:∞ (düz)",
+      "1NWhereN1": "1:N, burada N = 1 / m",
+      "n1": "N = 1 / {p0} = {p1}",
+      "ratioLevelNoRise": "Oran: düz (yükselme yok)",
+      "gradeRatio": "{p0} eğim = {p1} oranı ({p2}).",
+      "a0GradeIsLevel2": "%0 eğim düzdür, bu nedenle hiçbir mesafede yükselme yoktur.",
+      "a90AngleIsA": "90° açı dikey bir doğrudur, bu nedenle sonlu bir oranı yoktur. 90° altında bir açı girin.",
+      "thatAngleHasNoDefined": "Bu açının tanımlı bir eğimi yoktur. −90° ile 90° arasında bir açı girin.",
+      "angleConvertedToASlope": "açının eğime dönüştürülmesi",
+      "convertTheAngleToA": "Açıyı ondalık eğime dönüştürün",
+      "mTanΘ": "m = tan(θ)",
+      "mTan": "m = tan({p0}°) = {p1}",
+      "a0AngleIsLevel": "0° açı düzdür: hiçbir mesafede yükselme yoktur, bu nedenle oranın sonlu bir N değeri yoktur.",
+      "ratioGrade": "{p0} = {p1} oranı ({p2} eğim).",
+      "a0AngleIsLevel2": "0° açı düzdür, bu nedenle hiçbir mesafede yükselme yoktur.",
+      "degrees": "Derece",
+      "decimalSlopeM2": "Ondalık eğim (m)",
+      "risePer100Ft": "100 fit başına yükselme",
+      "ft": "{p0} ft",
+      "signedAngleInclinationDecimalSlope": "{p0} işaretli açı ({p1} eğim), ondalık eğim {p2}{p3}.",
+      "ratio2": ", oran {p0}",
+      "graphOfTheConvertedSlope": "Dönüştürülen eğimin grafiği, yükselmesi {p0} olan bir dik üçgen olarak ",
+      "overARunOf1": "1 mesafe üzerinde. Eğim {p0} ",
+      "grade2": "({p0} eğim, {p1}).",
+      "slopeConversionCalculatorSlope": "Eğim dönüştürme — CalculatorSlope",
+      "source": "Kaynak: {p0}",
+      "degrees2": "Derece: {p0}",
+      "percentGrade2": "Yüzde eğim: {p0}",
+      "decimalSlope2": "Ondalık eğim: {p0}",
+      "inchesPerFoot2": "Fit başına inç: {p0}",
+      "aZeroSlopeIsLevel": "Sıfır eğim düzdür: hiçbir mesafede yükselme yoktur, bu nedenle oranın sonlu bir N değeri yoktur.",
+      "levelNoRise": "düz (yükselme yok)",
+      "a90AngleIsA2": "90° açı dikey bir doğrudur, bu nedenle dönüştürülecek sonlu bir eğimi yoktur. 90° altında bir açı girin.",
+      "convertDegreesToADecimal": "Dereceyi ondalık eğime dönüştürün",
+      "convertTheDecimalSlopeTo": "Ondalık eğimi yüzde eğime dönüştürün",
+      "convertTheDecimalSlopeTo2": "Ondalık eğimi açıya dönüştürün",
+      "angle": "Açı: {p0}",
+      "aRatioOf10": "1:0 oranı, mesafesiz dikey bir yükselme anlamına gelir. Sıfırdan farklı bir mesafe girin.",
+      "convertTheRatioToA": "Oranı ondalık eğime dönüştürün",
+      "m1N": "m = 1 / N",
+      "m1": "m = 1 / {p0} = {p1}",
+      "m2": "m = {p0}",
+      "convertInchesPerFootTo": "Fit başına inçi ondalık eğime dönüştürün",
+      "mInFt12": "m = (in/ft) / 12",
+      "m12": "m = {p0} / 12 = {p1}",
+      "grade3": "Eğim",
+      "slopeGrade": "Eğim yüzdesi",
+      "elevationChangeOverHorizontalDistance": "yatay mesafe başına yükseklik değişimi",
+      "gradeSignedAngleInclinationFt": "{p0} eğim = {p1} işaretli açı ({p2} eğim){p3}, 100 fit mesafe başına {p4} fit yükselme.",
+      "readTheRisePer100": "100 birim mesafe başına yükselmeyi okuyun",
+      "risePer100Percent": "100 başına yükselme = yüzde",
+      "meansUnitsOfRisePer": "{p0}, 100 birim mesafe başına {p1} birim yükselme anlamına gelir.",
+      "risePer100FtFt": "100 fit başına yükselme: {p0} fit",
+      "heightAndDistanceSlope": "Yükseklik ve mesafe eğimi",
+      "heightChangeOverHorizontalDistance": "yatay mesafe başına yükseklik değişimi",
+      "findTheTrueSlopeLength": "Gerçek eğim uzunluğunu (hipotenüs) bulun",
+      "lRise²Run²": "L = √(yükselme² + mesafe²)",
+      "l²²": "L = √({p0}² + {p1}²) = √{p2} = {p3}",
+      "slopeLength2": "Eğim uzunluğu: {p0}",
+      "theHorizontalDistanceCannotBe": "Yatay mesafe sıfır olamaz. Sıfırdan farklı bir mesafe girin.",
+      "multiplyTheSlopeByThe": "Eğimi yatay mesafeyle çarpın",
+      "heightMDistance": "yükseklik = m × mesafe",
+      "height": "yükseklik = {p0} × {p1} = {p2}",
+      "heightChange": "Yükseklik değişimi: {p0}",
+      "roofPitch": "Çatı eğimi",
+      "angle2": "Açı",
+      "rafterFactor": "Kiriş katsayısı",
+      "pitchGradeDecimalSlopeRafter": "{p0} çatı eğimi = {p1} eğim, ondalık eğim {p2}, kiriş katsayısı {p3}.",
+      "convertThePitchToA": "Çatı eğimini ondalık eğime dönüştürün",
+      "mX12": "m = X / 12",
+      "findTheRafterFactor": "Kiriş katsayısını bulun",
+      "rafterFactor1M²": "kiriş katsayısı = √(1 + m²)",
+      "rafterFactor1²": "kiriş katsayısı = √(1 + {p0}²) = {p1}",
+      "multiplyTheHorizontalRunBy": "Eğim boyunca kiriş uzunluğunu bulmak için yatay mesafeyi kiriş katsayısıyla çarpın.",
+      "rafterFactor2": "Kiriş katsayısı: {p0}",
+      "graphOfTheRoofSlope": "Çatı eğiminin grafiği, yükselmesi {p0} olan bir dik üçgen olarak ",
+      "overA12InchRun": "12 inçlik bir mesafe üzerinde ({p0} çatı eğimi, {p1}).",
+      "roofPitchCalculatorSlope": "Çatı eğimi — CalculatorSlope",
+      "pitch": "Eğim: {p0}",
+      "theHorizontalRunCannotBe": "Yatay mesafe sıfır olamaz. Fit cinsinden sıfırdan farklı bir mesafe girin.",
+      "rafterLength": "Kiriş uzunluğu",
+      "forAPitchOverA": "{p0} çatı eğimi ve {p1} fit yatay mesafe için: toplam yükselme {p2} fit, açı {p3}.",
+      "horizontalRun": "Yatay mesafe",
+      "totalRise": "Toplam yükselme",
+      "multiplyTheRunByThe": "Mesafeyi kiriş katsayısıyla çarpın",
+      "rafterLengthRunRafterFactor": "kiriş uzunluğu = mesafe × kiriş katsayısı",
+      "rafterLengthFt": "kiriş uzunluğu = {p0} × {p1} = {p2} fit",
+      "rafterLengthFt2": "Kiriş uzunluğu: {p0} fit",
+      "findTheTotalRise": "Toplam yükselmeyi bulun",
+      "totalRiseRunM": "toplam yükselme = mesafe × m",
+      "totalRiseFt": "toplam yükselme = {p0} × {p1} = {p2} fit",
+      "totalRiseFt2": "Toplam yükselme: {p0} fit",
+      "rampSlope": "Rampa eğimi",
+      "rampLength": "Rampa uzunluğu",
+      "findTheRampLengthHypotenuse": "Rampa uzunluğunu (hipotenüs) bulun",
+      "l²²2": "L = √({p0}² + {p1}²) = {p2}",
+      "rampLength2": "Rampa uzunluğu: {p0}",
+      "enterAPositiveTotalRise": "İnç cinsinden pozitif bir toplam yükselme girin.",
+      "minimumHorizontalRun": "Minimum yatay mesafe",
+      "atTheADAMaximumSlope": "1:12 (%8.33, 4.76°) ADA maksimum eğiminde, {p0} inç yükselme için en az {p1} inç ({p2} fit) yatay mesafe gerekir.",
+      "in": "{p0} in",
+      "maximumSlope": "Maksimum eğim",
+      "inFt2": "{p0} in ({p1} ft)",
+      "rampSurfaceLength": "Rampa yüzey uzunluğu",
+      "runsNeeded": "Gerekli koşu sayısı",
+      "intermediateLandings": "Ara sahanlıklar",
+      "totalFootprintWithLandings": "Sahanlıklı toplam alan",
+      "minimumClearWidth": "Minimum net genişlik",
+      "36In": "36 in",
+      "maximumCrossSlope": "Maksimum enine eğim",
+      "handrails": "Korkuluklar",
+      "requiredOnBothSidesRise": "Her iki tarafta da gerekli (6 inç üzeri yükselme)",
+      "notRequiredBy4058": "§405.8'e göre gerekli değil (6 inç veya daha az yükselme)",
+      "applyTheADAMaximumSlope": "1:12 ADA maksimum eğimini uygulayın",
+      "minimumRunRise12": "minimum mesafe = yükselme × 12",
+      "minimumRun12In": "minimum mesafe = {p0} × 12 = {p1} inç",
+      "minimumRunInFt": "Minimum mesafe: {p0} inç ({p1} fit)",
+      "splitTheRiseIntoRuns": "Yükselmeyi en fazla 30 inçlik koşulara bölün",
+      "runsCeilRise30": "koşu = ceil(yükselme / 30)",
+      "runsCeil30": "koşu = ceil({p0} / 30) = {p1}",
+      "ada4056LimitsThe": "ADA §405.6, tek bir koşunun yükselmesini 30 inçle sınırlar. İlk koşudan sonraki her koşu için düz bir sahanlık gerekir.",
+      "runIntermediateLanding": "{p0} koşu{p1}, {p2} ara sahanlık{p3}",
+      "findTheRampSurfaceLength": "Rampa yüzey uzunluğunu bulun",
+      "l²²In": "L = √({p0}² + {p1}²) = {p2} inç",
+      "surfaceLengthIn": "Yüzey uzunluğu: {p0} inç",
+      "addTheLandingsToGet": "Toplam alanı bulmak için sahanlıkları ekleyin",
+      "footprintRunIntermediateTopBottom": "alan = mesafe + (ara + üst + alt sahanlıklar) × 60 inç",
+      "footprint60In": "alan = {p0} + {p1} × 60 = {p2} inç",
+      "landingsAreAtLeast60": "Sahanlıklar en az 60 inç uzunluğundadır (§405.7): biri üstte, biri altta ve biri koşular arasında.",
+      "totalFootprintInFt": "Toplam alan: {p0} inç ({p1} fit)",
+      "graphOfTheADARamp": "ADA rampasının grafiği, yükselmesi {p0} inç olan bir dik üçgen olarak ",
+      "overAMinimumRunOf": "minimum {p0} inç mesafe üzerinde (1:12 eğim, %8.33, 4.76°).",
+      "adaRampCalculatorSlope": "ADA rampası — CalculatorSlope",
+      "totalRiseIn": "Toplam yükselme: {p0} inç",
+      "minimumRunAt112": "1:12'de minimum mesafe: {p0} inç ({p1} fit)",
+      "runsIntermediateLandings": "Koşu: {p0}, ara sahanlık: {p1}",
+      "totalFootprintWithLandingsIn": "Sahanlıklı toplam alan: {p0} inç",
+      "enterAPositiveAvailableRun": "Fit cinsinden pozitif bir mevcut mesafe girin.",
+      "maximumRiseAt112": "1:12'de maksimum yükselme",
+      "withFtOfRunAvailable": "{p0} fit mesafe mevcutken, 1:12 ADA maksimum eğiminde veya altında kalan en yüksek yükselme {p1} inç ({p2} fit).",
+      "availableRun": "Mevcut mesafe",
+      "ftIn": "{p0} fit ({p1} inç)",
+      "maximumRise": "Maksimum yükselme",
+      "landingNeeded": "Sahanlık gerekli",
+      "yesRiseOver30In": "Evet — 30 inç üzeri yükselme ara sahanlık gerektirir",
+      "noRiseIs30In": "Hayır — yükselme 30 inç veya daha az",
+      "convertTheAvailableRunTo": "Mevcut mesafeyi inçe dönüştürün",
+      "ft12In": "{p0} fit × 12 = {p1} inç",
+      "theRiseAndTheRun": "Bölmeden önce yükselme ve mesafe aynı birimde olmalıdır.",
+      "maximumRiseRun12": "maksimum yükselme = mesafe / 12",
+      "maximumRise12In": "maksimum yükselme = {p0} / 12 = {p1} inç",
+      "maximumRiseIn": "Maksimum yükselme: {p0} inç",
+      "checkThe30InchLimit": "Koşu başına 30 inç sınırını kontrol edin",
+      "oneRunAllowsAtMost": "bir koşu en fazla 30 inç yükselmeye izin verir (§405.6)",
+      "inIsOver30In": "{p0} inç, 30 inçten fazladır, bu nedenle rampanın en az bir ara sahanlığa ihtiyacı vardır.",
+      "inIsWithinThe30": "{p0} inç, 30 inç sınırındadır, bu nedenle tek koşu yeterlidir.",
+      "graphOfTheSteepestADA": "Mevcut mesafeye sığan en dik ADA rampasının grafiği: yükselme {p0} inç ",
+      "overInOfRun1": "{p0} inç mesafe üzerinde (1:12 eğim, %8.33).",
+      "availableRunFt": "Mevcut mesafe: {p0} fit",
+      "maximumRiseAt1122": "1:12'de maksimum yükselme: {p0} inç",
+      "enterAPositiveRiseIn": "İnç cinsinden pozitif bir yükselme girin.",
+      "enterAPositiveRunIn": "İnç cinsinden pozitif bir mesafe girin.",
+      "complianceCheck": "Uygunluk kontrolü",
+      "compliant": "Uygun",
+      "notCompliant": "Uygun değil",
+      "thisRampSSlopeIs": "Bu rampanın eğimi {p0} ({p1}), yani 1:12 (%8.33) ADA maksimumuna eşit veya altındadır.",
+      "thisRampSSlopeIs2": "Bu rampanın eğimi {p0} ({p1}), 1:12 (%8.33) ADA maksimumundan daha diktir. Mesafe {p2} inç eksiktir.",
+      "rise": "Yükselme",
+      "run": "Mesafe",
+      "actualSlope": "Gerçek eğim",
+      "actualAngle": "Gerçek açı",
+      "adaMaximumSlope": "ADA maksimum eğimi",
+      "minimumRunRequired": "Gerekli minimum mesafe",
+      "verdict": "Karar",
+      "compliantWith4052Slope": "§405.2'ye uygun (yalnızca eğim)",
+      "notCompliantRunIsIn": "Uygun değil — mesafe {p0} inç eksik",
+      "maximumRisePerRun": "Koşu başına maksimum yükselme",
+      "30In4056": "30 inç (§405.6)",
+      "36In4055": "36 inç (§405.5)",
+      "calculateTheActualSlope": "Gerçek eğimi hesaplayın",
+      "m3": "m = {p0} / {p1} = {p2} ({p3})",
+      "actualSlope2": "Gerçek eğim: {p0}",
+      "calculateTheMinimumRunThe": "ADA'nın izin verdiği minimum mesafeyi hesaplayın",
+      "minimumRunIn": "Minimum mesafe: {p0} inç",
+      "compareTheActualRunWith": "Gerçek mesafeyi minimum mesafeyle karşılaştırın",
+      "inInSoTheSlope": "{p0} inç ≥ {p1} inç, bu nedenle eğim 1:12'ye eşit veya altındadır.",
+      "inInSoTheSlope2": "{p0} inç < {p1} inç, bu nedenle eğim 1:12'den {p2} inç mesafe kadar daha diktir.",
+      "thisCheckCoversTheRunning": "Bu kontrol yalnızca çalışma eğimini kapsar. Genişlik, enine eğim, sahanlıklar, korkuluklar ve kenar koruması da ADA §405'e uymalıdır — güncel ADA Standartlarını kontrol edin.",
+      "verdictCompliantSlopeOnly": "Karar: uygun (yalnızca eğim)",
+      "verdictNotCompliant": "Karar: uygun değil",
+      "graphOfTheCheckedRamp": "Kontrol edilen rampanın grafiği, yükselmesi {p0} inç olan bir dik üçgen olarak ",
+      "overARunOfIn": "{p0} inç mesafe üzerinde ({p1} eğim).",
+      "adaRampComplianceCheckCalculatorSlope": "ADA rampa uygunluk kontrolü — CalculatorSlope",
+      "riseInRunIn": "Yükselme: {p0} inç, Mesafe: {p1} inç",
+      "actualSlope3": "Gerçek eğim: {p0} ({p1})",
+      "verdict2": "Karar: {p0}",
+      "compliantSlopeOnly": "Uygun (yalnızca eğim)",
+      "roadGrade": "Yol eğimi",
+      "risePerMile": "Mil başına yükselme",
+      "ftMi": "{p0} ft/mi",
+      "findTheRisePerMile": "Mil başına yükselmeyi bulun",
+      "risePerMileGrade5": "mil başına yükselme = eğim × 5,280 fit",
+      "risePerMile5280": "mil başına yükselme = {p0} × 5,280 = {p1} fit",
+      "risePerMileFtMi": "Mil başına yükselme: {p0} ft/mi",
+      "graphOfTheRoadGrade": "Yol eğiminin grafiği, yükselmesi {p0} olan bir dik üçgen olarak ",
+      "overARunOf12": "1 mesafe üzerinde ({p0} eğim, {p1}).",
+      "theDistanceCannotBeZero": "Mesafe sıfır olamaz. Fit cinsinden sıfırdan farklı bir mesafe girin.",
+      "drainageGrade": "Drenaj eğimi",
+      "dropOverDistance": "mesafe başına düşüş",
+      "falling": "alçalan",
+      "fallPerFoot": "Fit başına düşüş",
+      "fallPer10Ft": "10 fit başına düşüş",
+      "graphOfTheDrainageFall": "Drenaj düşüşünün grafiği, düşüşü {p0} inç olan bir dik üçgen olarak ",
+      "overFtGrade": "{p0} fit üzerinde ({p1} eğim).",
+      "dropNeeded": "Gerekli düşüş",
+      "aGradeOverFtNeeds": "{p0} eğim, {p1} fit üzerinde {p2} inç ({p3} fit) düşüş gerektirir.",
+      "multiplyTheSlopeByThe2": "Eğimi fit cinsinden mesafeyle çarpın",
+      "dropFtMDistanceFt": "düşüş (fit) = m × mesafe (fit)",
+      "dropFt": "düşüş = {p0} × {p1} = {p2} fit",
+      "dropIn": "Düşüş: {p0} inç",
+      "thePipeLengthCannotBe": "Boru uzunluğu sıfır olamaz. Fit cinsinden sıfırdan farklı bir uzunluk girin.",
+      "pipeSlope": "Boru eğimi",
+      "pipeLengthAlongTheSlope": "Eğim boyunca boru uzunluğu",
+      "dropOverPipeLength": "boru uzunluğu başına düşüş",
+      "graphOfThePipeFall": "Boru düşüşünün grafiği, düşüşü {p0} inç olan bir dik üçgen olarak ",
+      "enterAPositivePipeRun": "Fit cinsinden pozitif bir boru mesafesi girin.",
+      "totalDrop": "Toplam düşüş",
+      "commonGuidanceForAInch": "{p0} inçlik bir boru için yaygın öneri {p1} in/ft ({p2} eğim). {p3} fit üzerinde bu, toplam {p4} inç düşüş demektir. Yerel sıhhi tesisat yönetmeliğini kontrol edin — bu bir öneridir, yönetmelik gereği değildir.",
+      "takeTheCommonGuidanceFor": "Bu boru boyutu için yaygın öneriyi alın",
+      "inchPipeInFtIs": "{p0} inçlik boru: {p1} in/ft, yaygın olarak kullanılan minimum düşüştür.",
+      "thisIsCommonGuidanceNot": "Bu yaygın bir öneridir, yönetmelik alıntısı değildir. Sıhhi tesisat yönetmelikleri yetki alanına göre değişir — yerel yönetmeliği kontrol edin.",
+      "multiplyTheFallPerFoot": "Fit başına düşüşü mesafeyle çarpın",
+      "totalDropInFtRun": "toplam düşüş = (in/ft) × mesafe (fit)",
+      "totalDropIn": "toplam düşüş = {p0} × {p1} = {p2} inç",
+      "totalDropIn2": "Toplam düşüş: {p0} inç",
+      "convertTheFallToA": "Düşüşü yüzde eğime dönüştürün",
+      "gradeInFt12100": "eğim % = (in/ft ÷ 12) × 100",
+      "grade12100": "eğim % = ({p0} ÷ 12) × 100 = {p1}",
+      "landscapeGrade": "Peyzaj eğimi",
+      "feetAndInchesSlope": "Fit ve inç eğimi",
+      "riseOverRunInInches": "inç cinsinden mesafe başına yükselme",
+      "riseTotal": "Yükselme (toplam)",
+      "in2": "{p0} ({p1} inç)",
+      "runTotal": "Mesafe (toplam)",
+      "metricSlope": "Metrik eğim",
+      "slopeLengthM": "Eğim uzunluğu (m)",
+      "riseOverRunInMetres": "metre cinsinden mesafe başına yükselme",
+      "risePer100M": "100 m başına yükselme",
+      "m4": "{p0} m",
+      "fallPer10M": "10 m başına düşüş",
+      "mm": "{p0} mm",
+      "graphOfTheMetricSlope": "Metrik eğimin grafiği, yükselmesi {p0} m olan bir dik üçgen olarak ",
+      "overARunOfM": "{p0} m mesafe üzerinde ({p1} eğim).",
+      "checkTheInputsAboveThe": "Yukarıdaki girdileri kontrol edin — sonuç henüz hesaplanamaz.",
+      "noGraphIsShownYet": "Henüz grafik gösterilmiyor. Eğimi çizmek için geçerli değerler girin.",
+      "enterValuesToCalculateThe": "Sonucu hesaplamak için değerler girin.",
+      "calculatorResetEnterValuesTo": "Hesaplayıcı sıfırlandı. Sonucu hesaplamak için değerler girin.",
+      "statusResult": "{label}: {value}.",
+      "copiedToClipboard": "Panoya kopyalandı.",
+      "copyFailedSelectTheResults": "Kopyalama başarısız — sonuçları el ile seçin.",
+      "graphRunLabel": "Mesafe: {run}",
+      "graphRiseLabel": "Yükselme: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphPointAriaDraggable": "{point} noktası ({x}, {y}) konumunda. Taşımak için ok tuşlarını kullanın.",
+      "graphPointAriaStatic": "{point} noktası ({x}, {y}) konumunda",
+      "graphPointValueText": "({x}, {y})",
+      "graphPointLabel": "{point} ({x}, {y})"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-a-slope-ratio",
+      "h2": "Eğim Oranı Nedir?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/slope-ratio-calculator-diagram.svg",
+          "alt": "Eğim Oranı Hesaplayıcı diyagramı: 1:12 — oran olarak ADA azami eğimi",
+          "caption": "Eğim Oranı Hesaplayıcı — 1:12 — oran olarak ADA azami eğimi",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Eğim oranı, bir eğimin dikey değişimini (yükselme) yatay değişimiyle (mesafe) karşılaştırır. 1:N olarak yazılır; burada 1 bir birim yükselmeyi, N ise bu yükselme için mesafenin birim sayısını temsil eder. 1:12 oranı, yüzeyin yatay olarak ilerlediği her 12 birim için 1 birim yükseldiği anlamına gelir."
+        },
+        {
+          "type": "p",
+          "text": "Oranlar inşaat, rampa ve tesviye planlarında yaygındır çünkü doğrudan şerit metreden okunurlar: 1:12 rampası her 12 inç mesafede 1 inç yükselir. Aynı eğim, yatay mesafe önce olmak üzere H:V oranı olarak da yazılabilir — 12:1, 12 yatay 1 dikey anlamına gelir; 1:12 ile aynı eğimdir."
+        }
+      ]
+    },
+    {
+      "id": "slope-ratio-formula",
+      "h2": "Eğim Oranı Formülü",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "1:N \\quad \\text{burada} \\quad N = \\frac{\\text{mesafe}}{\\text{yükselme}}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Sembol",
+            "Anlamı"
+          ],
+          "rows": [
+            [
+              "<em>1:N</em>",
+              "Eğim oranı — her N birim mesafe için 1 birim yükselme"
+            ],
+            [
+              "<em>yükselme</em>",
+              "Dikey değişim"
+            ],
+            [
+              "<em>mesafe</em>",
+              "Yatay değişim"
+            ],
+            [
+              "<em>m</em>",
+              "Ondalık eğim, m = yükselme / mesafe"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Oran, yüzde eğim ve açı aynı eğimi tanımlar. Yüzde eğim m × 100'dür ve açı arctan(m)'dir. 1:2 oranı 26.57°'de %50 eğimdir; 1:12 oranı 4.76°'de %8.33 eğimdir."
+        }
+      ]
+    },
+    {
+      "id": "how-to-calculate-a-slope-ratio",
+      "h2": "Eğim Oranı Hesaplayıcı Nasıl Kullanılır",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Yükselme ve Mesafeden"
+        },
+        {
+          "type": "p",
+          "text": "Yükselme &amp; Mesafe modunu seçin, yükselme ve mesafeyi aynı birimde girin, ardından Oranı Hesapla'ya basın. N'yi elde etmek için mesafeyi yükselmeye bölün: yükselme 1 ve mesafe 12 için N = 12 / 1 = 12, yani oran 1:12'dir."
+        },
+        {
+          "type": "h3",
+          "text": "Yüzde Eğimden"
+        },
+        {
+          "type": "p",
+          "text": "Yüzde Eğim modunu seçin ve yüzdeyi girin. Hesaplayıcı ondalık eğimi elde etmek için 100'e böler, ardından o eğime bölünen 1'i alır. %50 eğim 0.5 ondalık eğim ve 1:2 oranı verir."
+        },
+        {
+          "type": "h3",
+          "text": "Açıdan"
+        },
+        {
+          "type": "p",
+          "text": "Açı modunu seçin ve açıyı derece cinsinden girin. Hesaplayıcı ondalık eğimi elde etmek için açının tanjantını alır, ardından o eğime bölünen 1'i alır. 26.57° açı 0.5 ondalık eğim ve 1:2 oranı verir."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Eğim Oranı Hesaplayıcı Örnekleri",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Aşağıdaki her örnek tam hesaplamayı gösterir. Yukarıdaki hesaplayıcıya yüklemek için “Örnek Dene”yi seçin."
+        },
+        {
+          "type": "example",
+          "title": "Örnek 1 — ADA rampa oranı, 1:12",
+          "given": "Verilen: yükselme = 1, mesafe = 12.",
+          "steps": [
+            "Mesafeyi yükselmeye bölün: N = 12 / 1 = 12.",
+            "Oran 1:12'dir.",
+            "Ondalık eğim: m = 1 / 12 = 0.0833.",
+            "Yüzde eğim: 0.0833 × 100 = %8.33.",
+            "Açı: arctan(0.0833) = 4.76°."
+          ],
+          "answer": "Cevap: 1:12, 4.76°'de %8.33 eğimdir.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "12",
+            "y2": "1"
+          },
+          "mode": "rise-run"
+        },
+        {
+          "type": "example",
+          "title": "Örnek 2 — 2:1 dolgu eğimi 1:N olarak",
+          "given": "Verilen: yükselme = 1, mesafe = 2.",
+          "steps": [
+            "Mesafeyi yükselmeye bölün: N = 2 / 1 = 2.",
+            "Oran 1:2'dir; bu, H:V gösteriminde 2:1 ile aynı eğimdir.",
+            "Ondalık eğim: m = 1 / 2 = 0.5.",
+            "Yüzde eğim: 0.5 × 100 = %50.",
+            "Açı: arctan(0.5) = 26.57°."
+          ],
+          "answer": "Cevap: 1:2 (2:1 H:V), 26.57°'de %50 eğim.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "2",
+            "y2": "1"
+          },
+          "mode": "rise-run"
+        },
+        {
+          "type": "example",
+          "title": "Örnek 3 — %25 eğimden",
+          "given": "Verilen: yüzde eğim = %25.",
+          "steps": [
+            "Yüzdeyi ondalık eğime dönüştürün: m = 25 / 100 = 0.25.",
+            "Eğime bölünen 1'i alın: N = 1 / 0.25 = 4.",
+            "Oran 1:4'tür.",
+            "Açı: arctan(0.25) = 14.04°."
+          ],
+          "answer": "Cevap: 1:4, 14.04°'de %25 eğim.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "4",
+            "y2": "1"
+          },
+          "mode": "rise-run"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Özel Durumlar ve Sınırlamalar",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Düz bir yüzey (yükselme = 0) %0 eğime ve 0° açıya sahiptir, ancak sonlu 1:N oranı yoktur — mesafe yükselme olmadan herhangi bir uzunlukta olabilir. Hesaplayıcı bunu 1:∞ (düz) olarak bildirir."
+        },
+        {
+          "type": "p",
+          "text": "Dikey bir yüzeyin (mesafe = 0) hiç oranı yoktur: sıfıra bölme tanımlı değildir, eğim tanımsızdır ve eğim açısı 90°'dir. 90° (veya −90°) açı aynı nedenle orana dönüştürülemez."
+        },
+        {
+          "type": "p",
+          "text": "Negatif yükselme negatif yüzde eğim ve negatif işaretli açı verir. Oran büyüklüklerden gösterilir: −1:12 yokuş aşağı eğim, ters yönde 1:12 yokuş yukarı eğimle aynı dikliktedir."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "İlgili Hesaplayıcılar",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Eğim Hesaplayıcı",
+              "href": "/",
+              "description": "iki noktadan, bir denklemden veya yükselme ve mesafeden bir doğrunun eğimini bulun."
+            },
+            {
+              "name": "Eğim Yüzdesi Hesaplayıcı",
+              "href": "/slope-percentage-calculator/",
+              "description": "bir eğimi yüzdeye dönüştürün veya bir yüzdeyi ondalık eğime geri dönüştürün."
+            },
+            {
+              "name": "Eğim Derece Hesaplayıcı",
+              "href": "/slope-to-degrees-calculator/",
+              "description": "bir eğimi derece cinsinden açıya dönüştürün veya bir açıyı eğime dönüştürün."
+            },
+            {
+              "name": "Eğim Dönüştürme Hesaplayıcı",
+              "href": "/slope-conversion-calculator/",
+              "description": "derece, yüzde, oran, ondalık eğim ve fit başına inç arasında dönüştürün."
+            },
+            {
+              "name": "Yüzde Eğim Hesaplayıcı",
+              "href": "/slope-grade-calculator/",
+              "description": "yüzde eğimle doğrudan çalışın."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Sıkça Sorulan Sorular",
+    "items": [
+      {
+        "question": "1:12 eğim oranı ne anlama gelir?",
+        "answer": "1:12 oranı, her 12 birim yatay mesafe için 1 birim yükselme anlamına gelir. %8.33 eğime, 4.76° açıya ve 0.0833 ondalık eğime eşittir. Yeni bir ADA tekerlekli sandalye rampası için izin verilen azami eğimdir."
+      },
+      {
+        "question": "1:N oranı ile H:V oranı arasındaki fark nedir?",
+        "answer": "İkisi de aynı eğimi tanımlar. 1:N oranı önce 1 birim yükselmeyi, sonra mesafeyi verir (1:12, 12 mesafe başına 1 yükselme demektir). H:V oranı önce yatay mesafeyi, sonra dikeyi verir (12:1, 1 dikeye karşılık 12 yatay demektir). 1:12 oranı ile 12:1 H:V oranı aynı eğimdir."
+      },
+      {
+        "question": "Yüzde eğim orana nasıl dönüştürülür?",
+        "answer": "Ondalık eğimi elde etmek için yüzdeyi 100'e bölün, ardından o eğime bölünen 1'i alın. Örneğin, %50, 0.5 ondalık eğim verir ve 1 / 0.5 = 2, yani oran 1:2'dir."
+      },
+      {
+        "question": "Açı eğim oranına nasıl dönüştürülür?",
+        "answer": "Ondalık eğimi elde etmek için açının tanjantını alın, ardından o eğime bölünen 1'i alın. Örneğin, 26.57° tan(26.57°) = 0.5 verir ve 1 / 0.5 = 2, yani oran 1:2'dir."
+      },
+      {
+        "question": "Hangisi daha diktir, 1:6 mı 1:12 mi?",
+        "answer": "1:6 daha diktir. 1:N oranında daha küçük N daha dik eğim demektir: 1:6 %16.67 eğimken 1:12 %8.33 eğimdir. Aynı yükselme için mesafe ne kadar büyükse eğim o kadar yumuşaktır."
+      },
+      {
+        "question": "Düz bir yüzeyin oranı nedir?",
+        "answer": "Düz bir yüzeyin yükseltisi sıfırdır, bu yüzden sonlu 1:N oranı yoktur — mesafe yükselme olmadan herhangi bir uzunlukta olabilir. Hesaplayıcı bunu %0 eğim ve 0° açıyla 1:∞ (düz) olarak bildirir."
+      },
+      {
+        "question": "Dikey bir yüzeyin oranı nedir?",
+        "answer": "Dikey bir yüzeyin mesafesi sıfırdır, bu yüzden sıfıra bölme tanımlı değildir ve oran yoktur. Eğim tanımsızdır ve eğim açısı 90°'dir."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Eğim Oranı Hesaplayıcı Nasıl Kullanılır",
+    "steps": [
+      {
+        "name": "Yükselme ve Mesafeden",
+        "text": "Yükselme & Mesafe modunu seçin, yükselme ve mesafeyi aynı birimde girin, ardından Oranı Hesapla'ya basın. N'yi elde etmek için mesafeyi yükselmeye bölün: yükselme 1 ve mesafe 12 için N = 12 / 1 = 12, yani oran 1:12'dir."
+      },
+      {
+        "name": "Yüzde Eğimden",
+        "text": "Yüzde Eğim modunu seçin ve yüzdeyi girin. Hesaplayıcı ondalık eğimi elde etmek için 100'e böler, ardından o eğime bölünen 1'i alır. %50 eğim 0.5 ondalık eğim ve 1:2 oranı verir."
+      },
+      {
+        "name": "Açıdan",
+        "text": "Açı modunu seçin ve açıyı derece cinsinden girin. Hesaplayıcı ondalık eğimi elde etmek için açının tanjantını alır, ardından o eğime bölünen 1'i alır. 26.57° açı 0.5 ondalık eğim ve 1:2 oranı verir."
+      }
+    ]
+  },
+  "tryIt": "Örnek Dene",
+  "breadcrumbs": [
+    {
+      "label": "Ana Sayfa",
+      "href": "/"
+    },
+    {
+      "label": "Eğim Oranı Hesaplayıcı"
+    }
+  ],
+  "authorNote": "<strong>Yazar: James Smith</strong><br />\nBu sayfadaki matematiksel içerik CalculatorSlope\n<a href=\"/editorial-policy/\">yayın standartlarına</a> uyar: formüller\ndoğrulanmıştır, örnekler hesaplayıcının kendisinden çalışılmıştır ve\nözel durumlar açıkça belirtilmiştir."
+}

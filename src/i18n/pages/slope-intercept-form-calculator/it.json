@@ -1,0 +1,477 @@
+{
+  "slug": "slope-intercept-form-calculator",
+  "title": "Calcolatore della forma pendenza-intercetta (y = mx + b) – Passaggi 2027",
+  "description": "Trova la forma pendenza-intercetta y = mx + b da una pendenza e un’intercetta, una pendenza e un punto, due punti o un’equazione in forma standard nel 2027, con passaggi.",
+  "h1": "Calcolatore della forma pendenza-intercetta",
+  "lead": "Il **Calcolatore della forma pendenza-intercetta** scrive qualsiasi linea retta come y = mx + b. Inserisci una pendenza e un'intercetta y, una pendenza e un punto, due punti o un'equazione in forma standard e ottieni la forma pendenza-intercetta con le intercetta, i passaggi e un grafico.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Calcolatore della forma pendenza-intercetta",
+      "modeLabel": "Modalità calcolatrice",
+      "modeSlopeIntercept": "Pendenza e intercetta",
+      "modeSlopePoint": "Pendenza e punto",
+      "modeTwoPoints": "Due punti",
+      "modeConvert": "Converti equazione",
+      "modeYIntercept": "Trova l’intercetta",
+      "slopeLabel": "Pendenza (m)",
+      "yInterceptLabel": "Intercetta Y (b)",
+      "slopeSliderLabel": "Regola pendenza (m)",
+      "yInterceptSliderLabel": "Regolare l'intercetta y (b)",
+      "inputHint": "Inserisci un numero, un decimale o una frazione.",
+      "slopePointHint": "Immettere la pendenza e un punto sulla linea.",
+      "twoPointsHint": "Immettere le coordinate di due punti sulla linea.",
+      "pointALabel": "Punto A",
+      "pointBLabel": "Punto B",
+      "convertLabel": "Equazione lineare",
+      "convertHint": "Inserisci un'equazione come y = 2x + 1, 2x + 4y = 12 o x = 4.",
+      "yintHint": "Inserisci un'equazione come y = 2x + 1 o 2x + 4y = 12 per trovare la sua intercetta y.",
+      "calculateButton": "Calcolare",
+      "resetButton": "Reset",
+      "tryExampleButton": "Prova un esempio",
+      "resultsHeading": "Risultato",
+      "resultEmptyInitial": "Immettere una pendenza e un'intercetta y per calcolare la forma dell'intercetta pendenza.",
+      "resultLabel": "Forma pendenza-intercetta",
+      "copyButton": "Copia risultato",
+      "graphSummary": "Grafico",
+      "zoomInButton": "Ingrandisci",
+      "zoomOutButton": "Rimpicciolisci",
+      "graphResetButton": "Reimposta il grafico",
+      "detailsSummary": "Risultati dettagliati",
+      "detailSlope": "Pendenza (m)",
+      "detailYIntercept": "Intercetta Y (b)",
+      "detailXIntercept": "Intercetta X",
+      "detailStandard": "Forma standard",
+      "detailPointSlope": "Forma punto-pendenza",
+      "detailClassification": "Classificazione",
+      "stepsHeading": "Soluzione passo dopo passo",
+      "stepsEmpty": "I passaggi del calcolo verranno visualizzati qui dopo aver calcolato la forma pendenza-intercetta.",
+      "graphTitle": "Grafico a linee",
+      "graphDescription": "Grafico interattivo che mostra la linea. Trascina un punto per modificarlo oppure utilizza i tasti freccia quando un punto è focalizzato.",
+      "graphAriaLabel": "Grafico delle coordinate interattivo",
+      "graphEmptyText": "Immettere i valori per tracciare la linea."
+    },
+    "templates": {
+      "errorDistinctPoints": "Inserisci due punti distinti per determinare una linea univoca.",
+      "errorDegenerateAll": "Questa equazione è soddisfatta da ogni punto, quindi non determina un'unica retta.",
+      "errorDegenerateNone": "Questa equazione non ha soluzione, quindi non rappresenta una linea retta.",
+      "errorNoUniqueLine": "Questa equazione non rappresenta una linea retta unica.",
+      "errorEmpty": "Controlla gli input sopra: la forma pendenza-intercetta non può ancora essere calcolata.",
+      "graphDescEmpty": "Nessun grafico è ancora mostrato. Immettere valori validi per tracciare la linea.",
+      "graphDescLine": "Grafico della retta {equation}. Incrocia l'asse y in (0, {yInt}) e l'asse x in ({xInt}, 0).",
+      "graphDescLineNoXInt": "Grafico della retta {equation}. Attraversa l'asse y in (0, {yInt}).",
+      "graphDescVertical": "Grafico della linea verticale {equation}. Non può essere scritto come y = mx + b.",
+      "noteNoYIntercept": "Una linea verticale non attraversa mai l'asse y, quindi non ha intercetta y.",
+      "noteVertical": "Una linea verticale non può essere scritta nella forma con intercetta di pendenza, perché la sua pendenza non è definita.",
+      "noteHorizontal": "Linea orizzontale: la pendenza è 0.",
+      "noteNegative": "Pendenza negativa: la linea cade da sinistra a destra.",
+      "notePositive": "Pendenza positiva: la linea sale da sinistra a destra.",
+      "classificationVertical": "Linea verticale",
+      "classificationZero": "Pendenza nulla",
+      "classificationNegative": "Pendenza negativa",
+      "classificationPositive": "Pendenza positiva",
+      "primaryNoYIntercept": "Nessuna intercetta y",
+      "statusNoYIntercept": "Nessuna intercetta y: la linea è verticale.",
+      "statusVertical": "Linea verticale {equation}. Non ha forma di intercetta di pendenza.",
+      "statusResult": "La forma dell'intercettazione della pendenza è {equation}.",
+      "statusReset": "Reimpostazione della calcolatrice. Immettere i valori per calcolare la forma pendenza-intercetta.",
+      "copyTitle": "Calcolatore della forma pendenza-intercetta — CalculatorSlope",
+      "copySlopeIntercept": "Forma dell'intercettazione della pendenza: {equation}",
+      "copyLineNoForm": "Linea: {equation} (nessuna forma di intercettazione della pendenza)",
+      "copySlope": "Pendenza: {slope}",
+      "copySlopeUndefined": "Pendenza: indefinita",
+      "copyYIntercept": "Intercetta Y: {value}",
+      "copyYInterceptEmpty": "Intercetta Y: —",
+      "copyXIntercept": "Intercetta X: {value}",
+      "copyXInterceptEmpty": "Intercetta X: —",
+      "copyStandard": "Forma standard: {equation}",
+      "copyPointSlope": "Forma punto-pendenza: {form}",
+      "copyPointSlopeEmpty": "Forma della pendenza puntuale: —",
+      "copySuccess": "Copiato negli appunti.",
+      "copyFailed": "Copia non riuscita: seleziona i risultati manualmente.",
+      "detailSlopeUndefined": "Indefinito",
+      "detailSlopeApprox": "{slope} (≈ {decimal})",
+      "detailXInterceptEvery": "Ogni punto della linea",
+      "graphRunLabel": "Distanza: {run}",
+      "graphRiseLabel": "Dislivello: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphUndefinedSlope": "Pendenza non definita",
+      "graphYIntPrefix": "y-int",
+      "graphXIntPrefix": "x-int",
+      "graphPointAriaDraggable": "Puntare {name} in ({x}, {y}). Usa i tasti freccia per spostarlo.",
+      "graphPointAriaStatic": "Punto {name} in ({x}, {y})",
+      "stepTitleFindXInt": "Passaggio {n}: trova l'intercetta x",
+      "stepXInterceptInfiniteDetail": "La linea è y = 0, l'asse x stesso, quindi ogni punto sulla linea è un'intercetta x. Non esiste un singolo valore di intercetta x.",
+      "stepXInterceptInfiniteResult": "Infinite intercette x",
+      "stepXInterceptNoneDetail": "La linea è orizzontale e non attraversa mai l'asse x, quindi non ha intercetta x.",
+      "stepXInterceptNoneResult": "Nessuna intercetta x",
+      "stepXInterceptFormula": "x = −b/m",
+      "stepXInterceptSubstitution": "x = {negB} / {m} = {xInt}",
+      "stepXInterceptDetail": "L'intercetta x è dove y = 0. Imposta y = 0 in y = mx + b e risolvi rispetto a x.",
+      "stepXInterceptResult": "intercetta x = {xInt}",
+      "stepTitleStateResult": "Passaggio {n}: indicare il risultato",
+      "stepStateResultDetail": "La forma pendenza-intercetta è {equation}. La pendenza è {m}, quindi la linea {classification}.",
+      "stepClassificationHorizontal": "orizzontale",
+      "stepClassificationFalls": "cade da sinistra a destra",
+      "stepClassificationRises": "sale da sinistra a destra",
+      "stepTitleIdentifySI": "Passaggio 1: identificare la pendenza e l'intercetta y",
+      "stepIdentifySIDetail": "La pendenza è m = {m} e l'intercetta y è b = {b}. La linea attraversa l'asse y in (0, {b}).",
+      "stepIdentifySIResult": "m = {m}, b = {b}",
+      "stepTitleWriteForm": "Passo {n}: Scrivi la forma pendenza-intercetta",
+      "stepWriteFormFormula": "y = mx + b",
+      "stepWriteFormDetail": "In y = mx + b, m è la pendenza e b è l'intercetta y.",
+      "stepWriteFormResult": "y = mx + b",
+      "stepTitleSubstitute": "Passaggio 3: sostituire m e b",
+      "stepSubstituteDetail": "Sostituisci m con {m} e b con {b}.",
+      "stepTitleIdentifySP": "Passaggio 1: identificare la pendenza e il punto",
+      "stepIdentifySPDetail": "La pendenza è m = {m} e la retta passa per {point}, quindi x₁ = {x1} e y₁ = {y1}.",
+      "stepIdentifySPResult": "m = {m}, punto {point}",
+      "stepTitleFindB": "Passaggio {n}: trova l'intercetta y",
+      "stepFindBFormula": "b = y₁ − mx₁",
+      "stepFindBSubstitution": "b = {y1} − {m} × {x1} = {y1} − {mx1} = {b}",
+      "stepFindBDetail": "L'intercetta y b è il valore di y quando x = 0. Sostituisci il punto noto in y = mx + b e risolvi b.",
+      "stepFindBResult": "b = {b}",
+      "stepTwoPointsFindBDetail": "Sostituisci il primo punto in y = mx + b e risolvi per b.",
+      "stepIdenticalDetail": "Due punti identici non determinano una linea unica, quindi non esiste una forma pendenza-intercetta da scrivere.",
+      "stepIdenticalResult": "Nessuna linea unica",
+      "stepVerticalDetail": "Una linea verticale non può essere scritta come y = mx + b, perché la sua pendenza non è definita. La linea è {standard}.",
+      "stepVerticalResult": "Nessuna forma pendenza-intercetta",
+      "stepTitleCheck": "Passaggio 1: controlla l'equazione",
+      "stepCheckDetail": "Questa equazione non rappresenta una linea retta unica, quindi non è possibile trovare la forma pendenza-intercetta.",
+      "stepCheckResult": "Nessuna linea unica",
+      "stepTitleIdentifyLine": "Passaggio 1: identificare la linea",
+      "stepIdentifyLineDetail": "L'equazione descrive la linea verticale {standard}. Una linea verticale ha una pendenza indefinita.",
+      "stepIdentifyLineDetailYInt": "L'equazione descrive la linea verticale {standard}.",
+      "stepWriteFormVerticalDetail": "Una linea verticale non può essere scritta come y = mx + b, perché quella forma richiede una pendenza definita. La linea è {standard}.",
+      "stepWriteFormVerticalResult": "Nessuna forma pendenza-intercetta",
+      "stepTitleRead": "Passaggio 1: leggere la pendenza e l'intercetta y",
+      "stepReadDetail": "L'equazione è già nella forma pendenza-intercetta, quindi la pendenza è m = {m} e l'intercetta su y è b = {b}.",
+      "stepReadDetailPlain": "La pendenza è m = {m} e l'intercetta y è b = {b}.",
+      "stepTitleIdentifyABC": "Passaggio 1: identificare A, B e C",
+      "stepIdentifyABCDetail": "Nella forma standard Ax + By = C, A = {a}, B = {b} e C = {c}.",
+      "stepIdentifyABCResult": "A = {a}, B = {b}, C = {c}",
+      "stepTitleFindSlopeB": "Passaggio 2: trova la pendenza e l'intercetta y",
+      "stepFindSlopeBFormula": "m = −A / B, b = C / B (B ≠ 0)",
+      "stepFindSlopeBSubstitution": "m = −({a}) / {b} = {m}; b = {c} / {b} = {bVal}",
+      "stepFindSlopeBDetail": "Risolvi Ax + By = C per y: By = −Ax + C, quindi dividi per B.",
+      "stepFindSlopeBResult": "m = {m}, b = {bVal}",
+      "stepCheckYIntDetail": "Questa equazione non rappresenta una linea retta unica, quindi non è necessario trovare l'intercetta y.",
+      "stepFindYIntVerticalDetail": "Una linea verticale non attraversa mai l'asse y, quindi non ha intercetta y. La sua intercetta x è {xInt}.",
+      "stepFindYIntVerticalResult": "Nessuna intercetta y",
+      "stepTitleIdentifyBC": "Passaggio 1: identificare B e C",
+      "stepIdentifyBCDetail": "Nella forma standard Ax + By = C, B = {b} e C = {c}.",
+      "stepIdentifyBCResult": "B = {b}, C = {c}",
+      "stepTitleSolveYInt": "Passaggio 2: risolvi per l'intercetta y",
+      "stepSolveYIntFormula": "b = C / B (B ≠ 0)",
+      "stepSolveYIntSubstitution": "b = {c} / {b} = {bVal}",
+      "stepSolveYIntDetail": "L'intercetta y è il valore di y quando x = 0. Impostando x = 0 in Ax + By = C si ottiene By = C, quindi b = C / B.",
+      "stepSolveYIntResult": "b = {bVal}",
+      "stepStateYIntDetail": "La linea attraversa l'asse y in (0, {b}).",
+      "stepStateYIntResult": "intercetta y = {b}",
+      "stepTitleReadYInt": "Passaggio 1: leggere l'intercetta y",
+      "stepReadYIntDetail": "L'equazione è nella forma pendenza-intercetta, quindi l'intercetta y è il termine costante: b = {b}.",
+      "stepReadYIntResult": "b = {b}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Diagramma del calcolatore della forma pendenza-intercetta: y = 3x + 1 — pendenza 3, intercetta y 1",
+          "caption": "Calcolatore della forma pendenza-intercetta — y = 3x + 1 — pendenza 3, intercetta y 1",
+          "height": 300,
+          "src": "/images/slope-intercept-form-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "La forma pendenza-intercetta scrive l'equazione di una linea retta come y = mx + b. Il numero m è la pendenza: indica quanto è ripida la linea e se sale o scende da sinistra a destra. Il numero b è l'intercetta y: la linea attraversa l'asse y nel punto (0, b).",
+          "type": "p"
+        },
+        {
+          "text": "È la forma più diretta per leggere una riga dalla sua equazione. Quando vedi y = 3x + 1, sai subito che la pendenza è 3 e la linea attraversa l'asse y in (0, 1) - non sono necessari calcoli. Ogni linea retta tranne una linea verticale può essere scritta nella forma con intercetta di pendenza.",
+          "type": "p"
+        }
+      ],
+      "h2": "Che cos'è la forma di intercettazione della pendenza?",
+      "id": "what-is-slope-intercept-form"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "y = mx + b",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Simbolo",
+            "Senso"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Pendenza della linea"
+            ],
+            [
+              "<em>b</em>",
+              "Intercetta Y: il valore y nel punto in cui la linea incrocia l'asse y"
+            ],
+            [
+              "<em>x</em>",
+              "Coordinata orizzontale di un punto sulla linea"
+            ],
+            [
+              "<em>y</em>",
+              "Coordinata verticale di un punto sulla linea"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "Quando la pendenza e un punto sono noti, l'intercetta y deriva da b = y₁ − mx₁. Quando sono noti due punti, la pendenza deriva prima da m = (y₂ − y₁) / (x₂ − x₁), quindi b segue dalla stessa formula.",
+          "type": "p"
+        },
+        {
+          "tex": "b = y_1 - mx_1",
+          "type": "formula"
+        },
+        {
+          "text": "Da un'equazione in forma standard Ax + By = C con B ≠ 0, la pendenza e l'intercetta sono m = −A / B e b = C / B.",
+          "type": "p"
+        },
+        {
+          "tex": "m = -\\frac{A}{B}, \\quad b = \\frac{C}{B} \\quad (B \\neq 0)",
+          "type": "formula"
+        }
+      ],
+      "h2": "Formula della forma pendenza-intercetta",
+      "id": "slope-intercept-form-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Da una pendenza e un’intercetta Y",
+          "type": "h3"
+        },
+        {
+          "text": "Scegli la modalità Pendenza e intercetta e inserisci m e b. La calcolatrice scrive subito y = mx + b. Trascina i cursori per vedere la retta ruotare intorno all’intercetta y al variare di m, e spostarsi su o giù al variare di b.",
+          "type": "p"
+        },
+        {
+          "text": "Da una pendenza e un punto",
+          "type": "h3"
+        },
+        {
+          "text": "Scegliere la modalità Pendenza &amp; Punto e inserire la pendenza e un punto sulla linea. La calcolatrice trova b = y₁ − mx₁ e quindi scrive l'equazione.",
+          "type": "p"
+        },
+        {
+          "text": "Da due punti",
+          "type": "h3"
+        },
+        {
+          "text": "Scegli la modalità Due Punti e inserisci entrambi i punti. La calcolatrice trova la pendenza dai due punti, quindi l'intercetta y, quindi l'equazione.",
+          "type": "p"
+        },
+        {
+          "text": "Convertire un'equazione",
+          "type": "h3"
+        },
+        {
+          "text": "Scegli la modalità Converti equazione e inserisci un'equazione lineare in qualsiasi forma accettata, ad esempio 2x + 4y = 12. La calcolatrice lo riscrive come y = mx + b e mostra la pendenza e le intercetta.",
+          "type": "p"
+        },
+        {
+          "text": "Trova l'intercetta Y",
+          "type": "h3"
+        },
+        {
+          "text": "Scegli la modalità Trova intercetta Y e inserisci un'equazione lineare. La calcolatrice restituisce b - il valore di y nel punto in cui la linea incrocia l'asse y - con la lavorazione mostrata.",
+          "type": "p"
+        }
+      ],
+      "h2": "Come utilizzare il Calcolatore della forma pendenza-intercetta",
+      "id": "how-to-use"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Ciascun esempio riportato di seguito mostra il calcolo completo. Seleziona &ldquo;Tprova questo esempio&rdquo; per caricarlo nella calcolatrice sopra.",
+          "type": "p"
+        },
+        {
+          "answer": "Risposta: y = 3x + 1. L'intercetta y è 1 e l'intercetta x è −1/3.",
+          "given": "Dati: pendenza m = 3 e il punto (2, 7).",
+          "mode": "two-points",
+          "steps": [
+            "Trova l'intercetta y: b = y₁ − mx₁ = 7 − 3 × 2 = 7 − 6 = 1.",
+            "Sostituisci m = 3 e b = 1 in y = mx + b.",
+            "L'intercetta x è −b / m = −1 / 3."
+          ],
+          "title": "Esempio 1 — Pendenza e un punto",
+          "type": "example",
+          "values": {
+            "x1": "2",
+            "x2": "0",
+            "y1": "7",
+            "y2": "1"
+          }
+        },
+        {
+          "answer": "Risposta: y = −0.5x + 3. La pendenza è −1/2 e l'intercetta y è 3.",
+          "given": "Dato: 2x + 4y = 12.",
+          "mode": "two-points",
+          "steps": [
+            "Identificare A = 2, B = 4 e C = 12.",
+            "Trovare la pendenza: m = −A / B = −2 / 4 = −1/2.",
+            "Trova l'intercetta y: b = C / B = 12 / 4 = 3."
+          ],
+          "title": "Esempio 2 — Converti un'equazione in forma standard",
+          "type": "example",
+          "values": {
+            "x1": "0",
+            "x2": "6",
+            "y1": "3",
+            "y2": "0"
+          }
+        },
+        {
+          "answer": "Risposta: y = −0.5x. La retta passa per l'origine.",
+          "given": "Dati: pendenza m = −1/2 e intercetta y b = 0.",
+          "mode": "two-points",
+          "steps": [
+            "Sostituisci m = −1/2 e b = 0 in y = mx + b.",
+            "L'equazione è y = −0.5x.",
+            "La retta passa per l'origine (0, 0)."
+          ],
+          "title": "Esempio 3 — Linea passante per l'origine",
+          "type": "example",
+          "values": {
+            "x1": "0",
+            "x2": "2",
+            "y1": "0",
+            "y2": "-1"
+          }
+        }
+      ],
+      "h2": "Esempi di calcolatori della forma pendenza-intercetta",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Linee verticali.** Una linea verticale ha una pendenza indefinita, quindi non può essere scritta come y = mx + b. La sua equazione è x = a, dove a è la coordinata x condivisa. Il calcolatore riporta questo invece del forma pendenza-intercetta.",
+          "type": "p"
+        },
+        {
+          "text": "**Linee orizzontali.** Una linea orizzontale ha una pendenza di 0, quindi la sua forma di intercettazione della pendenza è y = b. Non ha intercetta x a meno che b = 0.",
+          "type": "p"
+        },
+        {
+          "text": "**Intercetta X.** Quando la pendenza non è zero, l'intercetta x è −b / m. La linea y = 0 è l'asse x stesso, quindi ogni punto su di essa è un'intercetta x; una linea orizzontale diversa da zero non ha alcuna intercetta x.",
+          "type": "p"
+        },
+        {
+          "text": "**Equazioni degeneri.** Un'equazione come 0x + 0y = 0 è soddisfatta da ogni punto e 0x + 0y = 5 non ha alcuna soluzione. Nessuno dei due determina una linea retta unica, quindi nessuno dei due ha una forma di intercettazione della pendenza.",
+          "type": "p"
+        }
+      ],
+      "h2": "Casi particolari e limitazioni",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "trovare la pendenza di una linea da due punti, un'equazione o dislivello e distanza.",
+              "href": "/",
+              "name": "Calcolatore di pendenza"
+            },
+            {
+              "description": "scrivere una retta passante per un punto noto con pendenza nota.",
+              "href": "/point-slope-form-calculator/",
+              "name": "Calcolatore della forma punto-pendenza"
+            },
+            {
+              "description": "trovare ogni forma di retta partendo da due punti.",
+              "href": "/line-equation-calculator/",
+              "name": "Calcolatore dell’equazione di una retta"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Calcolatori correlati",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Domande frequenti",
+    "items": [
+      {
+        "answer": "La forma pendenza-intercetta è y = mx + b, dove m è la pendenza della linea e b è l'intercetta y. La linea attraversa l'asse y in (0, b). È il modo più diretto per leggere la pendenza e l'intercetta y da un'equazione.",
+        "question": "Qual è la forma dell'intercetta inclinata di una retta?"
+      },
+      {
+        "answer": "Utilizzare b = y₁ − mx₁. Sostituisci la pendenza e il punto in y = mx + b e risolvi per b. Ad esempio, con una pendenza di 3 e il punto (2, 7): b = 7 − 3 × 2 = 7 − 6 = 1, quindi la linea è y = 3x + 1.",
+        "question": "Come trovi b quando conosci la pendenza e un punto?"
+      },
+      {
+        "answer": "Quando B non è zero, la pendenza è m = −A / B e l'intercetta y è b = C / B. Ad esempio, 2x + 4y = 12 dà m = −2 / 4 = −1/2 e b = 12 / 4 = 3, quindi la forma pendenza-intercetta è y = −0.5x + 3.",
+        "question": "Come si converte la forma standard Ax + By = C nella forma pendenza-intercetta?"
+      },
+      {
+        "answer": "Una linea verticale ha una pendenza indefinita, perché la variazione orizzontale tra due qualsiasi dei suoi punti è zero e la divisione per zero non è definita. La forma pendenza-intercetta richiede una pendenza definita, quindi una linea verticale viene invece scritta come x = a, dove a è la coordinata x condivisa.",
+        "question": "Perché una linea verticale non può essere scritta come y = mx + b?"
+      },
+      {
+        "answer": "Quando la pendenza non è zero, l’intercetta x è x = −b / m. Per y = 3x + 1, l’intercetta x è −1/3. Una retta orizzontale diversa da y = 0 non ha intercetta x e la retta y = 0 ha infinite intercette x perché è l’asse x stesso.",
+        "question": "Qual è l'intercetta x di y = mx + b?"
+      },
+      {
+        "answer": "Una linea orizzontale ha una pendenza di 0, quindi la sua forma di intercettazione della pendenza è y = b, dove b è l'altezza della linea. Ad esempio, la linea che passa attraverso (0, 5) e (3, 5) è y = 5.",
+        "question": "Come appare la forma dell'intercetta inclinata di una linea orizzontale?"
+      },
+      {
+        "answer": "Se l'equazione è già nella forma y = mx + b, l'intercetta y è il termine costante b. Se è nella forma standard Ax + By = C, l'intercetta y è b = C / B. È inoltre possibile utilizzare la modalità Trova intercetta Y di questa calcolatrice e immettere direttamente l'equazione.",
+        "question": "Come si trova l'intercetta y di un'equazione?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Come utilizzare il Calcolatore della forma pendenza-intercetta",
+    "steps": [
+      {
+        "name": "Da una pendenza e un’intercetta Y",
+        "text": "Scegli la modalità Pendenza e Intercetta e inserisci m e b. La calcolatrice scrive y = mx + b contemporaneamente. Trascina i cursori per vedere la linea ruotare attorno all'intercetta y quando m cambia e spostarti verso l'alto o verso il basso quando b cambia."
+      },
+      {
+        "name": "Da una pendenza e un punto",
+        "text": "Scegli la modalità Pendenza e punto e inserisci la pendenza e un punto sulla linea. La calcolatrice trova b = y₁ − mx₁ e quindi scrive l'equazione."
+      },
+      {
+        "name": "Da due punti",
+        "text": "Scegli la modalità Due Punti e inserisci entrambi i punti. La calcolatrice trova la pendenza dai due punti, quindi l'intercetta y, quindi l'equazione."
+      },
+      {
+        "name": "Convertire un'equazione",
+        "text": "Scegli la modalità Converti equazione e inserisci un'equazione lineare in qualsiasi forma accettata, ad esempio 2x + 4y = 12. La calcolatrice lo riscrive come y = mx + b e mostra la pendenza e le intercetta."
+      },
+      {
+        "name": "Trova l'intercetta Y",
+        "text": "Scegli la modalità Trova intercetta Y e inserisci un'equazione lineare. La calcolatrice restituisce b - il valore di y nel punto in cui la linea incrocia l'asse y - con la lavorazione mostrata."
+      }
+    ]
+  },
+  "tryIt": "Prova questo esempio",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Home"
+    },
+    {
+      "label": "Calcolatore della forma pendenza-intercetta"
+    }
+  ],
+  "authorNote": "<strong>Autore: James Smith</strong><br />\nI contenuti matematici di questa pagina seguono gli standard editoriali di CalculatorSlope: le formule sono verificate, gli esempi sono ricavati dalla calcolatrice stessa e i casi particolari sono indicati chiaramente.\nConsulta la <a href=\"/editorial-policy/\">Politica editoriale</a> per sapere come vengono controllate formule ed esempi."
+}

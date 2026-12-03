@@ -1,0 +1,17 @@
+---
+/**
+ * Slope Percentage Calculator — EN thin shell (Phase 1 worked example).
+ * All content comes from src/i18n/pages/slope-percentage-calculator/en.json
+ * via getPageContent(); all chrome from src/i18n/chrome/en.json.
+ * Rendering lives in src/components/i18n/PageRenderer.astro.
+ */
+import PageRenderer from '../../components/i18n/PageRenderer.astro';
+import { getEnglishContent } from '../../i18n/pages.ts';
+import { getChrome } from '../../i18n/chrome.ts';
+
+const slug = 'slope-percentage-calculator';
+const content = getEnglishContent(slug);
+const chrome = getChrome('en');
+---
+
+<PageRenderer content={content} chrome={chrome} locale="en" slug={slug} />

@@ -1,0 +1,477 @@
+{
+  "slug": "slope-intercept-form-calculator",
+  "title": "Kalkulator postaci kierunkowej prostej (y = mx + b) – kroki 2027",
+  "description": "Znajdź postać kierunkową y = mx + b na podstawie nachylenia i przecięcia, nachylenia i punktu, dwóch punktów lub równania w postaci ogólnej w 2027 roku, z krokami.",
+  "h1": "Kalkulator postaci kierunkowej prostej",
+  "lead": "**Kalkulator postaci kierunkowej prostej** zapisuje każdą prostą jako y = mx + b. Wprowadź nachylenie i przecięcie z osią y, nachylenie i punkt, dwa punkty lub równanie w postaci ogólnej, a otrzymasz postać kierunkową wraz z przecięciami, krokami i wykresem.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Kalkulator postaci kierunkowej prostej",
+      "modeLabel": "Tryb kalkulatora",
+      "modeSlopeIntercept": "Nachylenie i przecięcie",
+      "modeSlopePoint": "Nachylenie i punkt",
+      "modeTwoPoints": "Dwa punkty",
+      "modeConvert": "Przelicz równanie",
+      "modeYIntercept": "Znajdź przecięcie z osią Y",
+      "slopeLabel": "Nachylenie (m)",
+      "yInterceptLabel": "Przecięcie z osią y (b)",
+      "slopeSliderLabel": "Dostosuj nachylenie (m)",
+      "yInterceptSliderLabel": "Dostosuj przecięcie z osią y (b)",
+      "inputHint": "Wpisz liczbę, ułamek dziesiętny lub zwykły.",
+      "slopePointHint": "Wprowadź nachylenie i jeden punkt na prostej.",
+      "twoPointsHint": "Wpisz współrzędne dwóch punktów na prostej.",
+      "pointALabel": "Punkt A",
+      "pointBLabel": "Punkt B",
+      "convertLabel": "Równanie liniowe",
+      "convertHint": "Wpisz równanie, na przykład y = 2x + 1, 2x + 4y = 12 albo x = 4.",
+      "yintHint": "Wprowadź równanie, na przykład y = 2x + 1 lub 2x + 4y = 12, aby znaleźć jego przecięcie z osią y.",
+      "calculateButton": "Oblicz",
+      "resetButton": "Resetuj",
+      "tryExampleButton": "Wypróbuj przykład",
+      "resultsHeading": "Wynik",
+      "resultEmptyInitial": "Wprowadź nachylenie i przecięcie z osią y, aby obliczyć postać kierunkową.",
+      "resultLabel": "Postać kierunkowa",
+      "copyButton": "Kopiuj wynik",
+      "graphSummary": "Wykres",
+      "zoomInButton": "Przybliż",
+      "zoomOutButton": "Oddal",
+      "graphResetButton": "Resetuj wykres",
+      "detailsSummary": "Szczegółowe wyniki",
+      "detailSlope": "Nachylenie (m)",
+      "detailYIntercept": "Przecięcie z osią y (b)",
+      "detailXIntercept": "Przecięcie z osią x",
+      "detailStandard": "Postać ogólna",
+      "detailPointSlope": "Postać punktowo-kierunkowa",
+      "detailClassification": "Klasyfikacja",
+      "stepsHeading": "Rozwiązanie krok po kroku",
+      "stepsEmpty": "Kroki obliczeń pojawią się tutaj po obliczeniu postaci kierunkowej.",
+      "graphTitle": "Wykres prostej",
+      "graphDescription": "Interaktywny wykres przedstawiający prostą. Przeciągnij punkt, aby go zmienić, albo użyj klawiszy strzałek, gdy punkt jest zaznaczony.",
+      "graphAriaLabel": "Interaktywny wykres współrzędnych",
+      "graphEmptyText": "Wpisz wartości, aby narysować prostą."
+    },
+    "templates": {
+      "errorDistinctPoints": "Wpisz dwa różne punkty, aby wyznaczyć jednoznaczną prostą.",
+      "errorDegenerateAll": "To równanie spełnia każdy punkt, więc nie wyznacza jednoznacznej prostej.",
+      "errorDegenerateNone": "To równanie nie ma rozwiązania, więc nie przedstawia prostej.",
+      "errorNoUniqueLine": "To równanie nie przedstawia jednoznacznej prostej.",
+      "errorEmpty": "Sprawdź powyższe dane — postaci kierunkowej nie można jeszcze obliczyć.",
+      "graphDescEmpty": "Nie pokazano jeszcze wykresu. Wpisz prawidłowe wartości, aby narysować prostą.",
+      "graphDescLine": "Wykres prostej {equation}. Przecina oś y w punkcie (0, {yInt}), a oś x w punkcie ({xInt}, 0).",
+      "graphDescLineNoXInt": "Wykres prostej {equation}. Przecina oś y w punkcie (0, {yInt}).",
+      "graphDescVertical": "Wykres prostej pionowej {equation}. Nie można jej zapisać jako y = mx + b.",
+      "noteNoYIntercept": "Prosta pionowa nigdy nie przecina osi y, więc nie ma przecięcia z osią y.",
+      "noteVertical": "Prostej pionowej nie można zapisać w postaci kierunkowej, ponieważ jej nachylenie jest nieokreślone.",
+      "noteHorizontal": "Prosta pozioma — nachylenie wynosi 0.",
+      "noteNegative": "Nachylenie ujemne — prosta opada od lewej do prawej.",
+      "notePositive": "Nachylenie dodatnie — prosta wznosi się od lewej do prawej.",
+      "classificationVertical": "Prosta pionowa",
+      "classificationZero": "Nachylenie zerowe",
+      "classificationNegative": "Nachylenie ujemne",
+      "classificationPositive": "Nachylenie dodatnie",
+      "primaryNoYIntercept": "Brak przecięcia z osią y",
+      "statusNoYIntercept": "Brak przecięcia z osią y: prosta jest pionowa.",
+      "statusVertical": "Prosta pionowa {equation}. Nie ma postaci kierunkowej.",
+      "statusResult": "Postać kierunkowa to {equation}.",
+      "statusReset": "Kalkulator zresetowany. Wprowadź wartości, aby obliczyć postać kierunkową.",
+      "copyTitle": "Kalkulator postaci kierunkowej prostej — CalculatorSlope",
+      "copySlopeIntercept": "Postać kierunkowa: {equation}",
+      "copyLineNoForm": "Prosta: {equation} (brak postaci kierunkowej)",
+      "copySlope": "Nachylenie: {slope}",
+      "copySlopeUndefined": "Nachylenie: nieokreślone",
+      "copyYIntercept": "Przecięcie z osią y: {value}",
+      "copyYInterceptEmpty": "Przecięcie z osią y: —",
+      "copyXIntercept": "Przecięcie z osią x: {value}",
+      "copyXInterceptEmpty": "Przecięcie z osią x: —",
+      "copyStandard": "Postać standardowa: {equation}",
+      "copyPointSlope": "Postać punktowo-kierunkowa: {form}",
+      "copyPointSlopeEmpty": "Postać punktowo-kierunkowa: —",
+      "copySuccess": "Skopiowano do schowka.",
+      "copyFailed": "Kopiowanie nie powiodło się — zaznacz wyniki ręcznie.",
+      "detailSlopeUndefined": "Nieokreślone",
+      "detailSlopeApprox": "{slope} (≈ {decimal})",
+      "detailXInterceptEvery": "Każdy punkt na prostej",
+      "graphRunLabel": "Bieg: {run}",
+      "graphRiseLabel": "Wzrost: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphUndefinedSlope": "Nachylenie nieokreślone",
+      "graphYIntPrefix": "y-int",
+      "graphXIntPrefix": "x-int",
+      "graphPointAriaDraggable": "Punkt {name} w ({x}, {y}). Użyj klawiszy strzałek, aby go przesunąć.",
+      "graphPointAriaStatic": "Punkt {name} w ({x}, {y})",
+      "stepTitleFindXInt": "Krok {n}: Znajdź przecięcie z osią x",
+      "stepXInterceptInfiniteDetail": "Prosta to y = 0, sama oś x, więc każdy punkt na prostej jest przecięciem z osią x. Nie ma jednej wartości przecięcia z osią x.",
+      "stepXInterceptInfiniteResult": "Nieskończenie wiele przecięć z osią x",
+      "stepXInterceptNoneDetail": "Prosta jest pozioma i nigdy nie przecina osi x, więc nie ma przecięcia z osią x.",
+      "stepXInterceptNoneResult": "Brak przecięcia z osią x",
+      "stepXInterceptFormula": "x = −b / m",
+      "stepXInterceptSubstitution": "x = {negB} / {m} = {xInt}",
+      "stepXInterceptDetail": "Przecięcie z osią x to miejsce, gdzie y = 0. Podstaw y = 0 do y = mx + b i rozwiąż dla x.",
+      "stepXInterceptResult": "przecięcie z osią x = {xInt}",
+      "stepTitleStateResult": "Krok {n}: Podaj wynik",
+      "stepStateResultDetail": "Postać kierunkowa to {equation}. Nachylenie wynosi {m}, więc prosta jest {classification}.",
+      "stepClassificationHorizontal": "pozioma",
+      "stepClassificationFalls": "opada od lewej do prawej",
+      "stepClassificationRises": "wznosi się od lewej do prawej",
+      "stepTitleIdentifySI": "Krok 1: Zidentyfikuj nachylenie i przecięcie z osią y",
+      "stepIdentifySIDetail": "Nachylenie wynosi m = {m}, a przecięcie z osią y to b = {b}. Prosta przecina oś y w punkcie (0, {b}).",
+      "stepIdentifySIResult": "m = {m}, b = {b}",
+      "stepTitleWriteForm": "Krok {n}: Zapisz postać kierunkową",
+      "stepWriteFormFormula": "y = mx + b",
+      "stepWriteFormDetail": "W y = mx + b, m to nachylenie, a b to przecięcie z osią y.",
+      "stepWriteFormResult": "y = mx + b",
+      "stepTitleSubstitute": "Krok 3: Podstaw m i b",
+      "stepSubstituteDetail": "Zastąp m przez {m}, a b przez {b}.",
+      "stepTitleIdentifySP": "Krok 1: Zidentyfikuj nachylenie i punkt",
+      "stepIdentifySPDetail": "Nachylenie wynosi m = {m}, a prosta przechodzi przez {point}, więc x₁ = {x1} i y₁ = {y1}.",
+      "stepIdentifySPResult": "m = {m}, punkt {point}",
+      "stepTitleFindB": "Krok {n}: Znajdź przecięcie z osią y",
+      "stepFindBFormula": "b = y₁ − mx₁",
+      "stepFindBSubstitution": "b = {y1} − {m} × {x1} = {y1} − {mx1} = {b}",
+      "stepFindBDetail": "Przecięcie z osią y b to wartość y, gdy x = 0. Podstaw znany punkt do y = mx + b i rozwiąż dla b.",
+      "stepFindBResult": "b = {b}",
+      "stepTwoPointsFindBDetail": "Podstaw pierwszy punkt do y = mx + b i rozwiąż względem b.",
+      "stepIdenticalDetail": "Dwa identyczne punkty nie wyznaczają jednej prostej, więc nie ma postaci kierunkowej do zapisania.",
+      "stepIdenticalResult": "Brak jednoznacznej prostej",
+      "stepVerticalDetail": "Prostej pionowej nie można zapisać jako y = mx + b, ponieważ jej nachylenie jest nieokreślone. Prosta to {standard}.",
+      "stepVerticalResult": "Brak postaci kierunkowej",
+      "stepTitleCheck": "Krok 1: Sprawdź równanie",
+      "stepCheckDetail": "To równanie nie przedstawia jednej prostej, więc nie ma postaci kierunkowej do znalezienia.",
+      "stepCheckResult": "Brak jednoznacznej prostej",
+      "stepTitleIdentifyLine": "Krok 1: Zidentyfikuj prostą",
+      "stepIdentifyLineDetail": "Równanie opisuje prostą pionową {standard}. Prosta pionowa ma nieokreślone nachylenie.",
+      "stepIdentifyLineDetailYInt": "Równanie opisuje prostą pionową {standard}.",
+      "stepWriteFormVerticalDetail": "Prostej pionowej nie można zapisać jako y = mx + b, ponieważ ta postać wymaga określonego nachylenia. Prosta to {standard}.",
+      "stepWriteFormVerticalResult": "Brak postaci kierunkowej",
+      "stepTitleRead": "Krok 1: Odczytaj nachylenie i przecięcie z osią y",
+      "stepReadDetail": "Równanie jest już w postaci kierunkowej, więc nachylenie wynosi m = {m}, a przecięcie z osią y to b = {b}.",
+      "stepReadDetailPlain": "Nachylenie wynosi m = {m}, a przecięcie z osią y to b = {b}.",
+      "stepTitleIdentifyABC": "Krok 1: Zidentyfikuj A, B i C",
+      "stepIdentifyABCDetail": "W postaci ogólnej Ax + By = C, A = {a}, B = {b} i C = {c}.",
+      "stepIdentifyABCResult": "A = {a}, B = {b}, C = {c}",
+      "stepTitleFindSlopeB": "Krok 2: Znajdź nachylenie i przecięcie z osią y",
+      "stepFindSlopeBFormula": "m = −A / B,  b = C / B  (B ≠ 0)",
+      "stepFindSlopeBSubstitution": "m = −({a}) / {b} = {m}; b = {c} / {b} = {bVal}",
+      "stepFindSlopeBDetail": "Rozwiąż Ax + By = C względem y: By = −Ax + C, a następnie podziel przez B.",
+      "stepFindSlopeBResult": "m = {m}, b = {bVal}",
+      "stepCheckYIntDetail": "To równanie nie przedstawia jednej prostej, więc nie ma przecięcia z osią y do znalezienia.",
+      "stepFindYIntVerticalDetail": "Prosta pionowa nigdy nie przecina osi y, więc nie ma przecięcia z osią y. Jej przecięcie z osią x to {xInt}.",
+      "stepFindYIntVerticalResult": "Brak przecięcia z osią y",
+      "stepTitleIdentifyBC": "Krok 1: Zidentyfikuj B i C",
+      "stepIdentifyBCDetail": "W postaci ogólnej Ax + By = C, B = {b} i C = {c}.",
+      "stepIdentifyBCResult": "B = {b}, C = {c}",
+      "stepTitleSolveYInt": "Krok 2: Rozwiąż dla przecięcia z osią y",
+      "stepSolveYIntFormula": "b = C / B  (B ≠ 0)",
+      "stepSolveYIntSubstitution": "b = {c} / {b} = {bVal}",
+      "stepSolveYIntDetail": "Przecięcie z osią y to wartość y, gdy x = 0. Podstawienie x = 0 do Ax + By = C daje By = C, więc b = C / B.",
+      "stepSolveYIntResult": "b = {bVal}",
+      "stepStateYIntDetail": "Prosta przecina oś y w punkcie (0, {b}).",
+      "stepStateYIntResult": "przecięcie z osią y = {b}",
+      "stepTitleReadYInt": "Krok 1: Odczytaj przecięcie z osią y",
+      "stepReadYIntDetail": "Równanie jest w postaci kierunkowej, więc przecięcie z osią y to wyraz stały: b = {b}.",
+      "stepReadYIntResult": "b = {b}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Diagram kalkulatora postaci kierunkowej prostej: y = 3x + 1 — nachylenie 3, przecięcie z osią y 1",
+          "caption": "Kalkulator postaci kierunkowej prostej — y = 3x + 1 — nachylenie 3, przecięcie z osią y 1",
+          "height": 300,
+          "src": "/images/slope-intercept-form-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "Postać kierunkowa zapisuje równanie prostej jako y = mx + b. Liczba m to nachylenie: mówi, jak stroma jest prosta i czy wznosi się, czy opada od lewej do prawej. Liczba b to przecięcie z osią y: prosta przecina oś y w punkcie (0, b).",
+          "type": "p"
+        },
+        {
+          "text": "To najbardziej bezpośrednia postać do odczytania prostej z jej równania. Gdy widzisz y = 3x + 1, od razu wiesz, że nachylenie wynosi 3, a prosta przecina oś y w punkcie (0, 1) — bez żadnych obliczeń. Każdą prostą z wyjątkiem prostej pionowej można zapisać w postaci kierunkowej.",
+          "type": "p"
+        }
+      ],
+      "h2": "Czym jest postać kierunkowa?",
+      "id": "what-is-slope-intercept-form"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "y = mx + b",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Symbol",
+            "Znaczenie"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Nachylenie prostej"
+            ],
+            [
+              "<em>b</em>",
+              "Przecięcie z osią y — wartość y, w której prosta przecina oś y"
+            ],
+            [
+              "<em>x</em>",
+              "Współrzędna pozioma punktu na prostej"
+            ],
+            [
+              "<em>y</em>",
+              "Współrzędna pionowa punktu na prostej"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "Gdy znane są nachylenie i punkt, przecięcie z osią y wynika ze wzoru b = y₁ − mx₁. Gdy znane są dwa punkty, nachylenie wynika najpierw ze wzoru m = (y₂ − y₁) / (x₂ − x₁), a następnie b wynika z tego samego wzoru.",
+          "type": "p"
+        },
+        {
+          "tex": "b = y_1 - mx_1",
+          "type": "formula"
+        },
+        {
+          "text": "Z równania w postaci ogólnej Ax + By = C przy B ≠ 0, nachylenie i przecięcie wynoszą m = −A / B i b = C / B.",
+          "type": "p"
+        },
+        {
+          "tex": "m = -\\frac{A}{B}, \\quad b = \\frac{C}{B} \\quad (B \\neq 0)",
+          "type": "formula"
+        }
+      ],
+      "h2": "Wzór na postać kierunkową",
+      "id": "slope-intercept-form-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Na podstawie nachylenia i przecięcia z osią Y",
+          "type": "h3"
+        },
+        {
+          "text": "Wybierz tryb Nachylenie &amp; przecięcie i wprowadź m i b. Kalkulator od razu zapisuje y = mx + b. Przeciągnij suwaki, aby zobaczyć, jak prosta obraca się wokół przecięcia z osią y, gdy zmienia się m, oraz przesuwa się w górę lub w dół, gdy zmienia się b.",
+          "type": "p"
+        },
+        {
+          "text": "Na podstawie nachylenia i punktu",
+          "type": "h3"
+        },
+        {
+          "text": "Wybierz tryb Nachylenie &amp; punkt i wprowadź nachylenie oraz jeden punkt na prostej. Kalkulator znajduje b = y₁ − mx₁, a następnie zapisuje równanie.",
+          "type": "p"
+        },
+        {
+          "text": "Na podstawie dwóch punktów",
+          "type": "h3"
+        },
+        {
+          "text": "Wybierz tryb Dwa punkty i wprowadź oba punkty. Kalkulator znajduje nachylenie na podstawie dwóch punktów, następnie przecięcie z osią y, a potem równanie.",
+          "type": "p"
+        },
+        {
+          "text": "Przelicz równanie",
+          "type": "h3"
+        },
+        {
+          "text": "Wybierz tryb Przelicz równanie i wprowadź równanie liniowe w dowolnej akceptowanej postaci, na przykład 2x + 4y = 12. Kalkulator przepisuje je jako y = mx + b i pokazuje nachylenie oraz przecięcia.",
+          "type": "p"
+        },
+        {
+          "text": "Znajdź przecięcie z osią Y",
+          "type": "h3"
+        },
+        {
+          "text": "Wybierz tryb Znajdź przecięcie z osią Y i wprowadź równanie liniowe. Kalkulator zwraca b — wartość y, w której prosta przecina oś y — wraz z pokazanym rozwiązaniem.",
+          "type": "p"
+        }
+      ],
+      "h2": "Jak korzystać z kalkulatora postaci kierunkowej prostej",
+      "id": "how-to-use"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Każdy przykład poniżej pokazuje pełne obliczenie. Wybierz „Wypróbuj przykład”, aby wczytać go do kalkulatora powyżej.",
+          "type": "p"
+        },
+        {
+          "answer": "Odpowiedź: y = 3x + 1. Przecięcie z osią y wynosi 1, a przecięcie z osią x to −1/3.",
+          "given": "Dane: nachylenie m = 3 i punkt (2, 7).",
+          "mode": "two-points",
+          "steps": [
+            "Znajdź przecięcie z osią y: b = y₁ − mx₁ = 7 − 3 × 2 = 7 − 6 = 1.",
+            "Podstaw m = 3 i b = 1 do y = mx + b.",
+            "Przecięcie z osią x wynosi −b / m = −1 / 3."
+          ],
+          "title": "Przykład 1 — Nachylenie i punkt",
+          "type": "example",
+          "values": {
+            "x1": "2",
+            "x2": "0",
+            "y1": "7",
+            "y2": "1"
+          }
+        },
+        {
+          "answer": "Odpowiedź: y = −0.5x + 3. Nachylenie wynosi −1/2, a przecięcie z osią y to 3.",
+          "given": "Dane: 2x + 4y = 12.",
+          "mode": "two-points",
+          "steps": [
+            "Zidentyfikuj A = 2, B = 4 i C = 12.",
+            "Znajdź nachylenie: m = −A / B = −2 / 4 = −1/2.",
+            "Znajdź przecięcie z osią y: b = C / B = 12 / 4 = 3."
+          ],
+          "title": "Przykład 2 — Przelicz równanie w postaci ogólnej",
+          "type": "example",
+          "values": {
+            "x1": "0",
+            "x2": "6",
+            "y1": "3",
+            "y2": "0"
+          }
+        },
+        {
+          "answer": "Odpowiedź: y = −0.5x. Prosta przechodzi przez początek układu współrzędnych.",
+          "given": "Dane: nachylenie m = −1/2 i przecięcie z osią y b = 0.",
+          "mode": "two-points",
+          "steps": [
+            "Podstaw m = −1/2 i b = 0 do y = mx + b.",
+            "Równanie to y = −0.5x.",
+            "Prosta przechodzi przez początek układu współrzędnych (0, 0)."
+          ],
+          "title": "Przykład 3 — Prosta przechodząca przez początek układu współrzędnych",
+          "type": "example",
+          "values": {
+            "x1": "0",
+            "x2": "2",
+            "y1": "0",
+            "y2": "-1"
+          }
+        }
+      ],
+      "h2": "Przykłady kalkulatora postaci kierunkowej prostej",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Proste pionowe.** Prosta pionowa ma nieokreślone nachylenie, więc nie można jej zapisać jako y = mx + b. Jej równanie to x = a, gdzie a to wspólna współrzędna x. Kalkulator zgłasza to zamiast postaci kierunkowej.",
+          "type": "p"
+        },
+        {
+          "text": "**Proste poziome.** Prosta pozioma ma nachylenie 0, więc jej postać kierunkowa to y = b. Nie ma przecięcia z osią x, chyba że b = 0.",
+          "type": "p"
+        },
+        {
+          "text": "**Przecięcia z osią x.** Gdy nachylenie nie jest zerowe, przecięcie z osią x wynosi −b / m. Prosta y = 0 to sama oś x, więc każdy punkt na niej jest przecięciem z osią x; niezerowa prosta pozioma w ogóle nie ma przecięcia z osią x.",
+          "type": "p"
+        },
+        {
+          "text": "**Równania zdegenerowane.** Równanie takie jak 0x + 0y = 0 jest spełnione przez każdy punkt, a 0x + 0y = 5 nie ma w ogóle rozwiązania. Żadne z nich nie wyznacza jednej prostej, więc żadne nie ma postaci kierunkowej.",
+          "type": "p"
+        }
+      ],
+      "h2": "Przypadki szczególne i ograniczenia",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "znajdź nachylenie prostej na podstawie dwóch punktów, równania albo wzrostu i biegu.",
+              "href": "/",
+              "name": "Kalkulator nachylenia"
+            },
+            {
+              "description": "zapisz prostą przechodzącą przez znany punkt o znanym nachyleniu.",
+              "href": "/point-slope-form-calculator/",
+              "name": "Kalkulator postaci punktowo-kierunkowej prostej"
+            },
+            {
+              "description": "znajdź każdą postać prostej na podstawie dwóch punktów.",
+              "href": "/line-equation-calculator/",
+              "name": "Kalkulator równania prostej"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Powiązane kalkulatory",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Często zadawane pytania",
+    "items": [
+      {
+        "answer": "Postać kierunkowa to y = mx + b, gdzie m to nachylenie prostej, a b to przecięcie z osią y. Prosta przecina oś y w punkcie (0, b). To najbardziej bezpośredni sposób odczytania nachylenia i przecięcia z osią y z równania.",
+        "question": "Czym jest postać kierunkowa prostej?"
+      },
+      {
+        "answer": "Użyj b = y₁ − mx₁. Podstaw nachylenie i punkt do y = mx + b i rozwiąż dla b. Na przykład przy nachyleniu 3 i punkcie (2, 7): b = 7 − 3 × 2 = 7 − 6 = 1, więc prosta to y = 3x + 1.",
+        "question": "Jak znaleźć b, gdy znasz nachylenie i punkt?"
+      },
+      {
+        "answer": "Gdy B nie jest zerowe, nachylenie wynosi m = −A / B, a przecięcie z osią y to b = C / B. Na przykład 2x + 4y = 12 daje m = −2 / 4 = −1/2 i b = 12 / 4 = 3, więc postać kierunkowa to y = −0.5x + 3.",
+        "question": "Jak przeliczyć postać ogólną Ax + By = C na postać kierunkową?"
+      },
+      {
+        "answer": "Prosta pionowa ma nieokreślone nachylenie, ponieważ zmiana pozioma między dowolnymi dwoma jej punktami wynosi zero, a dzielenie przez zero nie jest zdefiniowane. Postać kierunkowa wymaga określonego nachylenia, więc prostą pionową zapisuje się zamiast tego jako x = a, gdzie a to wspólna współrzędna x.",
+        "question": "Dlaczego prostej pionowej nie można zapisać jako y = mx + b?"
+      },
+      {
+        "answer": "Gdy nachylenie nie jest zerowe, przecięcie z osią x wynosi x = −b / m. Dla y = 3x + 1 przecięcie z osią x wynosi −1/3. Prosta pozioma inna niż y = 0 nie ma przecięcia z osią x, a prosta y = 0 ma nieskończenie wiele przecięć z osią x, ponieważ jest samą osią x.",
+        "question": "Jakie jest przecięcie z osią x dla y = mx + b?"
+      },
+      {
+        "answer": "Prosta pozioma ma nachylenie 0, więc jej postać kierunkowa to y = b, gdzie b to wysokość prostej. Na przykład prosta przechodząca przez (0, 5) i (3, 5) to y = 5.",
+        "question": "Jak wygląda postać kierunkowa prostej poziomej?"
+      },
+      {
+        "answer": "Jeśli równanie jest już w postaci y = mx + b, przecięcie z osią y to stały wyraz b. Jeśli jest w postaci ogólnej Ax + By = C, przecięcie z osią y wynosi b = C / B. Możesz też użyć trybu Znajdź przecięcie z osią Y tego kalkulatora i wprowadzić równanie bezpośrednio.",
+        "question": "Jak znaleźć przecięcie z osią y na podstawie równania?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Jak korzystać z kalkulatora postaci kierunkowej prostej",
+    "steps": [
+      {
+        "name": "Na podstawie nachylenia i przecięcia z osią Y",
+        "text": "Wybierz tryb Nachylenie & przecięcie i wprowadź m i b. Kalkulator od razu zapisuje y = mx + b. Przeciągnij suwaki, aby zobaczyć, jak prosta obraca się wokół przecięcia z osią y, gdy zmienia się m, oraz przesuwa się w górę lub w dół, gdy zmienia się b."
+      },
+      {
+        "name": "Na podstawie nachylenia i punktu",
+        "text": "Wybierz tryb Nachylenie & punkt i wprowadź nachylenie oraz jeden punkt na prostej. Kalkulator znajduje b = y₁ − mx₁, a następnie zapisuje równanie."
+      },
+      {
+        "name": "Na podstawie dwóch punktów",
+        "text": "Wybierz tryb Dwa punkty i wprowadź oba punkty. Kalkulator znajduje nachylenie na podstawie dwóch punktów, następnie przecięcie z osią y, a potem równanie."
+      },
+      {
+        "name": "Przelicz równanie",
+        "text": "Wybierz tryb Przelicz równanie i wprowadź równanie liniowe w dowolnej akceptowanej postaci, na przykład 2x + 4y = 12. Kalkulator przepisuje je jako y = mx + b i pokazuje nachylenie oraz przecięcia."
+      },
+      {
+        "name": "Znajdź przecięcie z osią Y",
+        "text": "Wybierz tryb Znajdź przecięcie z osią Y i wprowadź równanie liniowe. Kalkulator zwraca b — wartość y, w której prosta przecina oś y — wraz z pokazanym rozwiązaniem."
+      }
+    ]
+  },
+  "tryIt": "Wypróbuj przykład",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Strona główna"
+    },
+    {
+      "label": "Kalkulator postaci kierunkowej prostej"
+    }
+  ],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nTreść matematyczna na tej stronie jest zgodna ze standardami redakcyjnymi CalculatorSlope:\nwzory są zweryfikowane, przykłady są opracowane na podstawie samego kalkulatora, a\nprzypadki szczególne są podane wprost.\nZobacz <a href=\"/editorial-policy/\">Politykę redakcyjną</a>, aby dowiedzieć się, jak\nwzory i przykłady są sprawdzane."
+}

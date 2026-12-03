@@ -1,0 +1,25 @@
+---
+/**
+ * Non-English homepages: /<locale>/.
+ * getStaticPaths emits ONLY locales where the homepage JSON exists
+ * (src/i18n/pages/home/<locale>.json). No homepage locale exists yet,
+ * so this route builds zero pages for now — that is correct and
+ * expected. Do NOT add an English fallback here.
+ */
+import PageRenderer from '../../components/i18n/PageRenderer.astro';
+import { getPageContent, pageHasLocale } from '../../i18n/pages.ts';
+import { getChrome } from '../../i18n/chrome.ts';
+import { LOCALE_CODES } from '../../i18n/locales.ts';
+
+export function getStaticPaths() {
+	return LOCALE_CODES.filter((code) => code !== 'en' && pageHasLocale('', code)).map(
+		(locale) => ({ params: { locale } }),
+	);
+}
+
+const { locale } = Astro.params as { locale: string };
+const content = getPageContent('', locale)!;
+const chrome = getChrome(locale);
+---
+
+<PageRenderer content={content} chrome={chrome} locale={locale} slug="" />

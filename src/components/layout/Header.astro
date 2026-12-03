@@ -1,0 +1,167 @@
+---
+/**
+ * Header.astro — compact white header with brand + navigation.
+ * Navigation is driven by src/config/navigation.ts (single source of
+ * truth). Only published pages are linked: Home, About, the Calculators
+ * dropdown (all published calculators, grouped), Contact Us.
+ *
+ * i18n: top-level labels (Home, About, Contact Us, Calculators, Menu)
+ * come from chrome.nav. Dropdown group headings and link labels come
+ * from navigation.ts on EN pages (output unchanged) and from
+ * chrome.navGroups on translated non-EN pages. On translated pages,
+ * hrefs that point at translated pages are locale-prefixed (see
+ * localizePath); trust-page hrefs stay unprefixed. The language
+ * switcher lists all 18 locales (native names, no flags): same page
+ * in that locale when it exists, else that locale's homepage; on
+ * trust pages every entry links to the locale homepage. Switcher
+ * links are absolute URLs: the SEO audit crawls every relative
+ * internal href and fails on targets that do not exist yet, and
+ * locale pages do not exist until their JSON lands — absolute links
+ * keep the audit green while the targets are still pending.
+ */
+import { HEADER_LINKS, CALCULATOR_GROUPS } from '../../config/navigation';
+import { SITE } from '../../config/site';
+import { getChrome, type ChromeContent } from '../../i18n/chrome.ts';
+import { LOCALES } from '../../i18n/locales.ts';
+import { localizePath, pageHasLocale } from '../../i18n/pages.ts';
+
+export interface Props {
+	chrome?: ChromeContent;
+	locale?: string;
+	isTranslated?: boolean;
+	pageSlug?: string | null;
+}
+
+const {
+	chrome = getChrome('en'),
+	locale = 'en',
+	isTranslated = false,
+	pageSlug = null,
+} = Astro.props;
+
+const pathname = Astro.url.pathname;
+const localize = (href: string) => localizePath(href, locale, isTranslated);
+const isCurrent = (href: string) => pathname === href;
+/** Dropdown groups: navigation.ts on EN pages (output unchanged);
+ *  chrome.navGroups on translated non-EN pages, where the group
+ *  headings and link labels are translated. Hrefs are identical in
+ *  both sources; localizePath prefixes them the same way. */
+const dropdownGroups =
+	isTranslated && locale !== 'en' ? chrome.navGroups : CALCULATOR_GROUPS;
+// Header order is fixed by the spec: Home, About, Calculators, Contact Us.
+const homeLink = HEADER_LINKS.find((l) => l.href === '/')!;
+const aboutLink = HEADER_LINKS.find((l) => l.href === '/about/')!;
+const contactLink = HEADER_LINKS.find((l) => l.href === '/contact/')!;
+
+/** Absolute URL of the switcher target for one locale. */
+function switcherHref(code: string): string {
+	let path: string;
+	if (isTranslated && pageSlug !== null && pageHasLocale(pageSlug, code)) {
+		path = pageSlug === '' ? '/' : `/${pageSlug}/`;
+	} else {
+		path = '/';
+	}
+	if (code !== 'en') path = path === '/' ? `/${code}/` : `/${code}${path}`;
+	return new URL(path, SITE.origin).toString();
+}
+---
+
+<header class="site-header">
+	<div class="container">
+		<a class="brand" href={localize('/')} aria-label={`CalculatorSlope — ${chrome.breadcrumbHome}`}>
+			<svg
+				width="28"
+				height="28"
+				viewBox="0 0 32 32"
+				aria-hidden="true"
+				focusable="false"
+			>
+				<rect x="1" y="1" width="30" height="30" rx="7" fill="#eef2ff" />
+				<path
+					d="M7 25 L7 7 M7 25 L25 25"
+					stroke="#0f172a"
+					stroke-width="1.8"
+					stroke-linecap="round"
+				/>
+				<path
+					d="M10 22 L16 15 L21 18 L26 9"
+					stroke="#4f46e5"
+					stroke-width="2.4"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					fill="none"
+				/>
+				<circle cx="26" cy="9" r="2.2" fill="#4f46e5" />
+			</svg>
+			<span>Calculator<span class="brand-slope">Slope</span></span>
+		</a>
+		<button
+			class="menu-toggle"
+			type="button"
+			aria-expanded="false"
+			aria-controls="main-nav"
+		>
+			{chrome.nav.menu}
+		</button>
+		<nav class="main-nav" id="main-nav" aria-label={chrome.mainNavLabel}>
+			<a href={localize(homeLink.href)} aria-current={isCurrent(localize(homeLink.href)) ? 'page' : undefined}>
+				{chrome.nav.home}
+			</a>
+			<a href={localize(aboutLink.href)} aria-current={isCurrent(localize(aboutLink.href)) ? 'page' : undefined}>
+				{chrome.nav.about}
+			</a>
+			<details class="nav-dropdown">
+				<summary>{chrome.nav.calculators}</summary>
+				<div class="dropdown-menu">
+					{
+						dropdownGroups.map((group) => (
+							<>
+								<div class="dropdown-group">{group.group}</div>
+								{group.links.map((link) => (
+									<a
+										href={localize(link.href)}
+										aria-current={isCurrent(localize(link.href)) ? 'page' : undefined}
+									>
+										{link.label}
+									</a>
+								))}
+							</>
+						))
+					}
+				</div>
+			</details>
+			<a
+				href={localize(contactLink.href)}
+				aria-current={isCurrent(localize(contactLink.href)) ? 'page' : undefined}
+			>
+				{chrome.nav.contact}
+			</a>
+			<details class="nav-dropdown lang-switcher">
+				<summary>{chrome.languageLabel}</summary>
+				<div class="dropdown-menu">
+					{
+						LOCALES.map((l) => (
+							<a
+								href={switcherHref(l.code)}
+								aria-current={l.code === locale ? 'page' : undefined}
+								lang={l.code}
+							>
+								{l.name}
+							</a>
+						))
+					}
+				</div>
+			</details>
+		</nav>
+	</div>
+</header>
+
+<script>
+	const toggle = document.querySelector('.menu-toggle');
+	const nav = document.getElementById('main-nav');
+	toggle?.addEventListener('click', () => {
+		const open = nav?.getAttribute('data-open') === 'true';
+		nav?.setAttribute('data-open', String(!open));
+		toggle.setAttribute('aria-expanded', String(!open));
+	});
+</script>

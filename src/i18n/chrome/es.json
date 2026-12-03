@@ -1,0 +1,386 @@
+{
+  "backToTop": "Volver arriba",
+  "breadcrumbHome": "Inicio",
+  "breadcrumbLabel": "Migas de pan",
+  "footer": {
+    "allCalculators": "Todas las calculadoras",
+    "browse": "Explorar",
+    "calculators": "Calculadoras",
+    "company": "Empresa",
+    "contact": "Contacto",
+    "copyright": "© {year} CalculatorSlope. Todos los derechos reservados.",
+    "description": "Calculadoras de pendientes gratuitas con fracciones exactas, soluciones paso a paso y gráficas interactivas.",
+    "legal": "Legal"
+  },
+  "footerCalculators": [
+    {
+      "group": "Matemáticas básicas",
+      "links": [
+        {
+          "label": "Calculadora de pendientes",
+          "href": "/"
+        },
+        {
+          "label": "Calculadora de forma pendiente-intersección",
+          "href": "/slope-intercept-form-calculator/"
+        },
+        {
+          "label": "Calculadora de forma punto-pendiente",
+          "href": "/point-slope-form-calculator/"
+        },
+        {
+          "label": "Calculadora de ecuación de una recta",
+          "href": "/line-equation-calculator/"
+        },
+        {
+          "label": "Calculadora de rectas paralelas y perpendiculares",
+          "href": "/parallel-perpendicular-line-calculator/"
+        },
+        {
+          "label": "Calculadora de pendiente a partir de una tabla",
+          "href": "/table-slope-calculator/"
+        },
+        {
+          "label": "Calculadora de subida sobre recorrido",
+          "href": "/rise-over-run-calculator/"
+        },
+        {
+          "label": "Calculadora de tasa de cambio",
+          "href": "/average-rate-change-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Conversiones",
+      "links": [
+        {
+          "label": "Calculadora de porcentaje de pendiente",
+          "href": "/slope-percentage-calculator/"
+        },
+        {
+          "label": "Calculadora de pendiente a grados",
+          "href": "/slope-to-degrees-calculator/"
+        },
+        {
+          "label": "Calculadora de razón de pendiente",
+          "href": "/slope-ratio-calculator/"
+        },
+        {
+          "label": "Calculadora de conversión de pendientes",
+          "href": "/slope-conversion-calculator/"
+        },
+        {
+          "label": "Calculadora de pendiente en porcentaje",
+          "href": "/slope-grade-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Construcción y edificación",
+      "links": [
+        {
+          "label": "Calculadora de pendiente de tejado",
+          "href": "/roof-pitch-calculator/"
+        },
+        {
+          "label": "Calculadora de pendiente de rampa",
+          "href": "/ramp-slope-calculator/"
+        },
+        {
+          "label": "Calculadora de pendiente de carretera",
+          "href": "/road-slope-calculator/"
+        },
+        {
+          "label": "Calculadora de pendiente de drenaje",
+          "href": "/drainage-slope-calculator/"
+        },
+        {
+          "label": "Calculadora de pendiente de tubería",
+          "href": "/pipe-slope-calculator/"
+        },
+        {
+          "label": "Calculadora de pendiente para paisajismo",
+          "href": "/landscape-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Accesibilidad",
+      "links": [
+        {
+          "label": "Calculadora de rampa ADA",
+          "href": "/ada-ramp-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Medición y unidades",
+      "links": [
+        {
+          "label": "Calculadora de pendiente por altura y distancia",
+          "href": "/height-distance-slope-calculator/"
+        },
+        {
+          "label": "Calculadora de pendiente en pies y pulgadas",
+          "href": "/feet-inches-slope-calculator/"
+        },
+        {
+          "label": "Calculadora de pendiente métrica",
+          "href": "/metric-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Datos y especializadas",
+      "links": [
+        {
+          "label": "Calculadora de regresión lineal",
+          "href": "/linear-regression-calculator/"
+        },
+        {
+          "label": "Calculadora de pendiente NumPy",
+          "href": "/numpy-slope-calculator/"
+        },
+        {
+          "label": "Calculadora de pendiente QGIS",
+          "href": "/qgis-slope-calculator/"
+        },
+        {
+          "label": "Calculadora de pendiente Desmos",
+          "href": "/desmos-slope-calculator/"
+        },
+        {
+          "label": "Calculadora de pendiente de golf",
+          "href": "/golf-slope-calculator/"
+        }
+      ]
+    }
+  ],
+  "footerCompany": [
+    {
+      "label": "Sobre nosotros",
+      "href": "/about/"
+    },
+    {
+      "label": "Política editorial",
+      "href": "/editorial-policy/"
+    },
+    {
+      "label": "Contáctanos",
+      "href": "/contact/"
+    }
+  ],
+  "footerLegal": [
+    {
+      "label": "Política de privacidad",
+      "href": "/privacy-policy/"
+    },
+    {
+      "label": "Términos de uso",
+      "href": "/terms-of-use/"
+    }
+  ],
+  "languageLabel": "Idioma",
+  "mainNavLabel": "Navegación principal",
+  "nav": {
+    "about": "Acerca de",
+    "calculators": "Calculadoras",
+    "contact": "Contáctanos",
+    "home": "Inicio",
+    "menu": "Menú"
+  },
+  "navGroups": [
+    {
+      "group": "Matemáticas básicas",
+      "links": [
+        {
+          "label": "Calculadora de pendientes",
+          "href": "/"
+        },
+        {
+          "label": "Calculadora de pendiente de dos puntos",
+          "href": "/"
+        },
+        {
+          "label": "Calculadora de pendiente a partir de coordenadas",
+          "href": "/"
+        },
+        {
+          "label": "Calculadora de pendiente con gráfica",
+          "href": "/"
+        },
+        {
+          "label": "Calculadora de pendiente lineal",
+          "href": "/"
+        },
+        {
+          "label": "Calculadora de pendiente de geometría",
+          "href": "/"
+        },
+        {
+          "label": "Calculadora de pendiente negativa",
+          "href": "/#types-of-slope"
+        },
+        {
+          "label": "Calculadora de forma pendiente-intersección",
+          "href": "/slope-intercept-form-calculator/"
+        },
+        {
+          "label": "Calculadora de forma punto-pendiente",
+          "href": "/point-slope-form-calculator/"
+        },
+        {
+          "label": "Calculadora de ecuación de una recta",
+          "href": "/line-equation-calculator/"
+        },
+        {
+          "label": "Calculadora de rectas paralelas y perpendiculares",
+          "href": "/parallel-perpendicular-line-calculator/"
+        },
+        {
+          "label": "Calculadora de pendiente a partir de una tabla",
+          "href": "/table-slope-calculator/"
+        },
+        {
+          "label": "Calculadora de subida sobre recorrido",
+          "href": "/rise-over-run-calculator/"
+        },
+        {
+          "label": "Calculadora de tasa de cambio",
+          "href": "/average-rate-change-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Conversiones",
+      "links": [
+        {
+          "label": "Calculadora de porcentaje de pendiente",
+          "href": "/slope-percentage-calculator/"
+        },
+        {
+          "label": "Calculadora de pendiente a grados",
+          "href": "/slope-to-degrees-calculator/"
+        },
+        {
+          "label": "Calculadora de razón de pendiente",
+          "href": "/slope-ratio-calculator/"
+        },
+        {
+          "label": "Calculadora de conversión de pendientes",
+          "href": "/slope-conversion-calculator/"
+        },
+        {
+          "label": "Calculadora de pendiente en porcentaje",
+          "href": "/slope-grade-calculator/"
+        },
+        {
+          "label": "Calculadora de pendiente para ingeniería",
+          "href": "/slope-percentage-calculator/"
+        },
+        {
+          "label": "Calculadora de pendiente para construcción",
+          "href": "/slope-percentage-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Construcción y edificación",
+      "links": [
+        {
+          "label": "Calculadora de pendiente de tejado",
+          "href": "/roof-pitch-calculator/"
+        },
+        {
+          "label": "Calculadora de pendiente de rampa",
+          "href": "/ramp-slope-calculator/"
+        },
+        {
+          "label": "Calculadora de pendiente de carretera",
+          "href": "/road-slope-calculator/"
+        },
+        {
+          "label": "Calculadora de pendiente de drenaje",
+          "href": "/drainage-slope-calculator/"
+        },
+        {
+          "label": "Calculadora de pendiente de tubería",
+          "href": "/pipe-slope-calculator/"
+        },
+        {
+          "label": "Calculadora de pendiente para paisajismo",
+          "href": "/landscape-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Accesibilidad",
+      "links": [
+        {
+          "label": "Calculadora de rampa ADA",
+          "href": "/ada-ramp-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Medición y unidades",
+      "links": [
+        {
+          "label": "Calculadora de pendiente por altura y distancia",
+          "href": "/height-distance-slope-calculator/"
+        },
+        {
+          "label": "Calculadora de pendiente en pies y pulgadas",
+          "href": "/feet-inches-slope-calculator/"
+        },
+        {
+          "label": "Calculadora de pendiente métrica",
+          "href": "/metric-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Datos y especializadas",
+      "links": [
+        {
+          "label": "Calculadora de regresión lineal",
+          "href": "/linear-regression-calculator/"
+        },
+        {
+          "label": "Calculadora de pendiente NumPy",
+          "href": "/numpy-slope-calculator/"
+        },
+        {
+          "label": "Calculadora de pendiente QGIS",
+          "href": "/qgis-slope-calculator/"
+        },
+        {
+          "label": "Calculadora de pendiente Desmos",
+          "href": "/desmos-slope-calculator/"
+        },
+        {
+          "label": "Calculadora de pendiente de golf",
+          "href": "/golf-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Explorar",
+      "links": [
+        {
+          "label": "Todas las calculadoras",
+          "href": "/calculators/"
+        }
+      ]
+    }
+  ],
+  "search": {
+    "clearLabel": "Limpiar búsqueda",
+    "countTemplate": "Mostrando {shown} de {total} calculadoras",
+    "label": "Buscar calculadoras",
+    "noResultsTemplate": "Ninguna calculadora coincide con «{query}». Prueba con otra búsqueda.",
+    "placeholder": "Buscar calculadoras…"
+  },
+  "skipLink": "Saltar al contenido principal",
+  "useButtonTemplate": "Usar {name}"
+}

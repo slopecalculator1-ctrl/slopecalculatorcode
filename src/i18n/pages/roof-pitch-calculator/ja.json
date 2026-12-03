@@ -1,0 +1,646 @@
+{
+  "slug": "roof-pitch-calculator",
+  "title": "屋根勾配計算機 – X/12ピッチ、垂木、角度 2027",
+  "description": "2027年、屋根勾配（X/12）を角度、パーセント勾配、傾きに変換します。勾配と水平な水平距離から垂木の長さと総上昇を計算します。",
+  "h1": "屋根勾配計算機",
+  "lead": "**屋根勾配計算機**は、屋根勾配を角度とパーセント勾配に変換するか、勾配と水平な水平距離から垂木の長さを求めます。勾配をX/12として入力すると、計算機は角度、勾配、垂木係数を示します。",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "屋根勾配計算機",
+      "modePitch": "勾配（X/12）",
+      "modeRafter": "垂木の長さ",
+      "pitchXLabel": "水平距離12インチあたりの上昇（X）",
+      "pitchExampleHint": "X/12勾配のXを入力してください — 例えば、6/12勾配の場合は6です。",
+      "pitchHint": "X/12勾配のXを入力してください。",
+      "runFtLabel": "水平な水平距離（フィート）",
+      "runFtHint": "水平な水平距離をフィート単位で入力してください。",
+      "calculateButton": "勾配を計算",
+      "modeLabel": "計算機モード",
+      "resetButton": "リセット",
+      "tryExampleButton": "例を試す",
+      "resultsHeading": "結果",
+      "copyButton": "結果をコピー",
+      "graphSummary": "グラフ",
+      "zoomInButton": "拡大",
+      "zoomOutButton": "縮小",
+      "graphResetButton": "グラフをリセット",
+      "detailsSummary": "詳細な結果",
+      "stepsHeading": "ステップバイステップの解法",
+      "copyTitle": "屋根勾配計算機 — CalculatorSlope",
+      "resultEmptyInitial": "屋根勾配を入力して角度と勾配を計算してください。",
+      "stepsEmpty": "計算ステップは、結果を計算した後にここに表示されます。",
+      "graphTitle": "傾きグラフ",
+      "graphDescription": "2点を通る直線を示すインタラクティブなグラフ。点をドラッグして変更するか、点にフォーカスした状態で矢印キーを使用してください。",
+      "graphAriaLabel": "インタラクティブな座標グラフ",
+      "graphUndefinedSlopeLabel": "未定義の傾き",
+      "graphEmptyText": "2点を入力して直線を描きます。"
+    },
+    "templates": {
+      "inFt": "{p0} in/ft",
+      "uphill": "上り",
+      "downhill": "下り",
+      "level": "水平",
+      "noLine": "直線なし",
+      "identifyTheRiseAndThe": "上昇と水平距離を確認する",
+      "riseRun": "上昇 = {p0}、水平距離 = {p1}（{p2}）。",
+      "noUniqueLine": "一意の直線なし",
+      "riseAndRunAreBoth": "上昇と水平距離が両方ともゼロのため、2点は同じ点であり、1つの傾きは存在しません。",
+      "divideRiseByRun": "上昇を水平距離で割る",
+      "mRiseRun": "m = 上昇 / 水平距離",
+      "m0": "m = {p0} / 0",
+      "divisionByZeroIsNot": "ゼロによる除算は定義されていないため、傾きは未定義です。直線は垂直です。",
+      "slopeUndefined": "傾き: 未定義",
+      "divideRiseByRunTo": "上昇を水平距離で割って傾きを求める",
+      "m": "m = {p0} / {p1} = {p2}",
+      "asADecimalM": "小数では、m ≈ {p0}。",
+      "asADecimalM2": "小数では、m = {p0}。",
+      "slopeM": "傾き m = {p0}",
+      "convertTheSlopeToA": "傾きをパーセント勾配に変換する",
+      "gradeM100": "勾配% = m × 100",
+      "grade100": "勾配% = {p0} × 100 = {p1}",
+      "grade": "勾配: {p0}",
+      "convertTheSlopeToAn": "傾きを角度に変換する",
+      "θArctanM": "θ = arctan(m)",
+      "θArctan": "θ = arctan({p0}) = {p1}",
+      "theSignedAngleIsThe": "符号付き角度は{p0}、直線の傾斜角は{p1}です。",
+      "angleSigned": "角度: {p0}（符号付き）",
+      "slopeM2": "傾き (m)",
+      "decimalSlope": "小数の傾き",
+      "percentGrade": "パーセント勾配",
+      "signedAngle": "符号付き角度",
+      "lineInclination": "直線の傾斜角",
+      "ratio1N": "比率 (1:N)",
+      "ratioHV": "比率（水平:垂直）",
+      "inchesPerFoot": "1フィートあたりのインチ",
+      "millimetresPerMetre": "1メートルあたりのミリメートル",
+      "mmM": "{p0} mm/m",
+      "undefined": "未定義",
+      "noLineIsDrawnRise": "直線は描かれていません。上昇と水平距離が両方ともゼロのため、一意の直線は存在しません。",
+      "graphOfTheVerticalRise": "垂直な{p0}のグラフ: 上昇{p1}、水平距離はゼロ。傾きは未定義です。",
+      "graphOfTheAsA": "{p0}を直角三角形で表したグラフ: 上昇{p1}、",
+      "andRunTheSlopeIs": "水平距離{p0}。傾きは{p1}",
+      "gradeSignedAngle": "（{p0}勾配、{p1}符号付き角度）。",
+      "riseAndRunAreBoth2": "上昇と水平距離が両方ともゼロのため、計算する傾きはありません。",
+      "undefinedSlopeTheLineIs": "未定義の傾き — 直線は垂直です。水平方向の変化がゼロのため、傾きは未定義です。",
+      "zeroSlopeTheSurfaceIs": "傾きゼロ — 表面は水平です。",
+      "gradeSignedAngleInclination": "{p0}勾配、{p1}（{p2}符号付き角度、{p3}傾斜角）。",
+      "calculatorslope": "{p0} — CalculatorSlope",
+      "riseRun2": "上昇: {p0}、水平距離: {p1}",
+      "slope": "傾き: {p0}（{p1}）",
+      "slope2": "傾き: {p0}",
+      "signedAngle2": "符号付き角度: {p0}",
+      "ratio": "比率: {p0}",
+      "slopeRatio": "傾きの比率",
+      "slopeLength": "傾斜長",
+      "riseOverRun": "上昇 / 水平距離",
+      "1Level": "1:∞（水平）",
+      "theSurfaceIsLevelThere": "表面は水平です。いかなる水平距離に対しても上昇がないため、比率には有限のNが存在しません。",
+      "1UnitOfRiseFor": "{p0}単位の水平距離ごとに1単位の上昇（{p1}勾配、{p2}）。",
+      "percentGradeConvertedToA": "パーセント勾配を傾きに変換",
+      "convertThePercentGradeTo": "パーセント勾配を小数の傾きに変換する",
+      "mPercent100": "m = パーセント / 100",
+      "m100": "m = {p0} / 100 = {p1}",
+      "decimalSlopeM": "小数の傾き m = {p0}",
+      "expressTheSlopeAsA": "傾きを比率で表す",
+      "a0GradeIsLevel": "0%の勾配は水平です。いかなる水平距離に対しても上昇がないため、比率には有限のNが存在しません。",
+      "ratio1Level": "比率: 1:∞（水平）",
+      "1NWhereN1": "1:N（ただし N = 1 / m）",
+      "n1": "N = 1 / {p0} = {p1}",
+      "ratioLevelNoRise": "比率: 水平（上昇なし）",
+      "gradeRatio": "{p0}勾配 = {p1}比率（{p2}）。",
+      "a0GradeIsLevel2": "0%の勾配は水平であるため、いかなる水平距離に対しても上昇はありません。",
+      "a90AngleIsA": "90°の角度は垂直な直線であり、有限の比率はありません。90°未満の角度を入力してください。",
+      "thatAngleHasNoDefined": "その角度には定義された傾きがありません。−90°から90°の間の角度を入力してください。",
+      "angleConvertedToASlope": "角度を傾きに変換",
+      "convertTheAngleToA": "角度を小数の傾きに変換する",
+      "mTanΘ": "m = tan(θ)",
+      "mTan": "m = tan({p0}°) = {p1}",
+      "a0AngleIsLevel": "0°の角度は水平です。いかなる水平距離に対しても上昇がないため、比率には有限のNが存在しません。",
+      "ratioGrade": "{p0} = {p1}比率（{p2}勾配）。",
+      "a0AngleIsLevel2": "0°の角度は水平であるため、いかなる水平距離に対しても上昇はありません。",
+      "degrees": "度",
+      "decimalSlopeM2": "小数の傾き (m)",
+      "risePer100Ft": "100フィートあたりの上昇",
+      "ft": "{p0} ft",
+      "signedAngleInclinationDecimalSlope": "{p0}符号付き角度（{p1}傾斜角）、小数の傾き{p2}{p3}。",
+      "ratio2": "、比率{p0}",
+      "graphOfTheConvertedSlope": "変換した傾きを直角三角形で表したグラフ: 上昇{p0}、",
+      "overARunOf1": "水平距離1。傾きは{p0}",
+      "grade2": "（{p0}勾配、{p1}）。",
+      "slopeConversionCalculatorSlope": "傾き変換 — CalculatorSlope",
+      "source": "入力: {p0}",
+      "degrees2": "角度: {p0}",
+      "percentGrade2": "パーセント勾配: {p0}",
+      "decimalSlope2": "小数の傾き: {p0}",
+      "inchesPerFoot2": "1フィートあたりのインチ: {p0}",
+      "aZeroSlopeIsLevel": "傾きゼロは水平です。いかなる水平距離に対しても上昇がないため、比率には有限のNが存在しません。",
+      "levelNoRise": "水平（上昇なし）",
+      "a90AngleIsA2": "90°の角度は垂直な直線であり、変換する有限の傾きはありません。90°未満の角度を入力してください。",
+      "convertDegreesToADecimal": "角度を小数の傾きに変換する",
+      "convertTheDecimalSlopeTo": "小数の傾きをパーセント勾配に変換する",
+      "convertTheDecimalSlopeTo2": "小数の傾きを角度に変換する",
+      "angle": "角度: {p0}",
+      "aRatioOf10": "比率1:0は、水平距離なしの垂直な上昇を意味します。ゼロでない水平距離を入力してください。",
+      "convertTheRatioToA": "比率を小数の傾きに変換する",
+      "m1N": "m = 1 / N",
+      "m1": "m = 1 / {p0} = {p1}",
+      "m2": "m = {p0}",
+      "convertInchesPerFootTo": "1フィートあたりのインチを小数の傾きに変換する",
+      "mInFt12": "m = (in/ft) / 12",
+      "m12": "m = {p0} / 12 = {p1}",
+      "grade3": "勾配",
+      "slopeGrade": "傾きの勾配",
+      "elevationChangeOverHorizontalDistance": "水平距離に対する標高変化",
+      "gradeSignedAngleInclinationFt": "{p0}勾配 = {p1}符号付き角度（{p2}傾斜角）{p3}、100フィートの水平距離あたり{p4}フィートの上昇。",
+      "readTheRisePer100": "100単位の水平距離あたりの上昇を読み取る",
+      "risePer100Percent": "100あたりの上昇 = パーセント",
+      "meansUnitsOfRisePer": "{p0}は、100単位の水平距離あたり{p1}単位の上昇を意味します。",
+      "risePer100FtFt": "100フィートあたりの上昇: {p0}フィート",
+      "heightAndDistanceSlope": "高さと距離の傾き",
+      "heightChangeOverHorizontalDistance": "水平距離に対する高さの変化",
+      "findTheTrueSlopeLength": "真の傾斜長（斜辺）を求める",
+      "lRise²Run²": "L = √(上昇² + 水平距離²)",
+      "l²²": "L = √({p0}² + {p1}²) = √{p2} = {p3}",
+      "slopeLength2": "傾斜長: {p0}",
+      "theHorizontalDistanceCannotBe": "水平距離をゼロにすることはできません。ゼロでない距離を入力してください。",
+      "multiplyTheSlopeByThe": "傾きに水平距離を掛ける",
+      "heightMDistance": "高さ = m × 距離",
+      "height": "高さ = {p0} × {p1} = {p2}",
+      "heightChange": "高さの変化: {p0}",
+      "roofPitch": "屋根勾配",
+      "angle2": "角度",
+      "rafterFactor": "垂木係数",
+      "pitchGradeDecimalSlopeRafter": "{p0}ピッチ = {p1}勾配、小数の傾き{p2}、垂木係数{p3}。",
+      "convertThePitchToA": "ピッチを小数の傾きに変換する",
+      "mX12": "m = X / 12",
+      "findTheRafterFactor": "垂木係数を求める",
+      "rafterFactor1M²": "垂木係数 = √(1 + m²)",
+      "rafterFactor1²": "垂木係数 = √(1 + {p0}²) = {p1}",
+      "multiplyTheHorizontalRunBy": "水平距離に垂木係数を掛けると、傾きに沿った垂木の長さが得られます。",
+      "rafterFactor2": "垂木係数: {p0}",
+      "graphOfTheRoofSlope": "屋根の傾きを直角三角形で表したグラフ: 上昇{p0}、",
+      "overA12InchRun": "12インチの水平距離（{p0}ピッチ、{p1}）。",
+      "roofPitchCalculatorSlope": "屋根勾配 — CalculatorSlope",
+      "pitch": "ピッチ: {p0}",
+      "theHorizontalRunCannotBe": "水平距離をゼロにすることはできません。フィート単位でゼロでない水平距離を入力してください。",
+      "rafterLength": "垂木の長さ",
+      "forAPitchOverA": "{p0}ピッチ、{p1}フィートの水平距離の場合: 合計の上昇{p2}フィート、角度{p3}。",
+      "horizontalRun": "水平距離",
+      "totalRise": "合計の上昇",
+      "multiplyTheRunByThe": "水平距離に垂木係数を掛ける",
+      "rafterLengthRunRafterFactor": "垂木の長さ = 水平距離 × 垂木係数",
+      "rafterLengthFt": "垂木の長さ = {p0} × {p1} = {p2}フィート",
+      "rafterLengthFt2": "垂木の長さ: {p0}フィート",
+      "findTheTotalRise": "合計の上昇を求める",
+      "totalRiseRunM": "合計の上昇 = 水平距離 × m",
+      "totalRiseFt": "合計の上昇 = {p0} × {p1} = {p2}フィート",
+      "totalRiseFt2": "合計の上昇: {p0}フィート",
+      "rampSlope": "ランプ勾配",
+      "rampLength": "ランプの長さ",
+      "findTheRampLengthHypotenuse": "ランプの長さ（斜辺）を求める",
+      "l²²2": "L = √({p0}² + {p1}²) = {p2}",
+      "rampLength2": "ランプの長さ: {p0}",
+      "enterAPositiveTotalRise": "正の合計の上昇をインチ単位で入力してください。",
+      "minimumHorizontalRun": "最小の水平距離",
+      "atTheADAMaximumSlope": "ADAの最大勾配1:12（8.33%、4.76°）では、{p0}インチの上昇には少なくとも{p1}インチ（{p2}フィート）の水平距離が必要です。",
+      "in": "{p0}インチ",
+      "maximumSlope": "最大勾配",
+      "inFt2": "{p0}インチ（{p1}フィート）",
+      "rampSurfaceLength": "ランプ表面の長さ",
+      "runsNeeded": "必要な区間の数",
+      "intermediateLandings": "中間の踊り場",
+      "totalFootprintWithLandings": "踊り場を含む全体の設置面積",
+      "minimumClearWidth": "最小の有効幅",
+      "36In": "36インチ",
+      "maximumCrossSlope": "最大の横断勾配",
+      "handrails": "手すり",
+      "requiredOnBothSidesRise": "両側に必要（上昇が6インチを超える場合）",
+      "notRequiredBy4058": "§405.8では不要（上昇が6インチ以下の場合）",
+      "applyTheADAMaximumSlope": "ADAの最大勾配1:12を適用する",
+      "minimumRunRise12": "最小の水平距離 = 上昇 × 12",
+      "minimumRun12In": "最小の水平距離 = {p0} × 12 = {p1}インチ",
+      "minimumRunInFt": "最小の水平距離: {p0}インチ（{p1}フィート）",
+      "splitTheRiseIntoRuns": "上昇を最大30インチの区間に分ける",
+      "runsCeilRise30": "区間の数 = ceil(上昇 / 30)",
+      "runsCeil30": "区間の数 = ceil({p0} / 30) = {p1}",
+      "ada4056LimitsThe": "ADA §405.6では、1つの区間の上昇は最大30インチに制限されています。最初の区間の後の各区間には、水平な踊り場が必要です。",
+      "runIntermediateLanding": "{p0}区間{p1}、中間の踊り場{p2}か所{p3}",
+      "findTheRampSurfaceLength": "ランプ表面の長さを求める",
+      "l²²In": "L = √({p0}² + {p1}²) = {p2}インチ",
+      "surfaceLengthIn": "表面の長さ: {p0}インチ",
+      "addTheLandingsToGet": "踊り場を加えて全体の設置面積を求める",
+      "footprintRunIntermediateTopBottom": "設置面積 = 水平距離 + （中間 + 上部 + 下部の踊り場）× 60インチ",
+      "footprint60In": "設置面積 = {p0} + {p1} × 60 = {p2}インチ",
+      "landingsAreAtLeast60": "踊り場は少なくとも60インチの長さが必要です（§405.7）。上部に1か所、下部に1か所、区間の間に1か所です。",
+      "totalFootprintInFt": "全体の設置面積: {p0}インチ（{p1}フィート）",
+      "graphOfTheADARamp": "ADAランプを直角三角形で表したグラフ: 上昇{p0}インチ、",
+      "overAMinimumRunOf": "最小の水平距離{p0}インチ（1:12の勾配、8.33%、4.76°）。",
+      "adaRampCalculatorSlope": "ADAランプ — CalculatorSlope",
+      "totalRiseIn": "合計の上昇: {p0}インチ",
+      "minimumRunAt112": "1:12での最小の水平距離: {p0}インチ（{p1}フィート）",
+      "runsIntermediateLandings": "区間: {p0}、中間の踊り場: {p1}",
+      "totalFootprintWithLandingsIn": "踊り場を含む全体の設置面積: {p0}インチ",
+      "enterAPositiveAvailableRun": "正の利用可能な水平距離をフィート単位で入力してください。",
+      "maximumRiseAt112": "1:12での最大の上昇",
+      "withFtOfRunAvailable": "{p0}フィートの水平距離がある場合、ADAの最大勾配1:12以下に収まる最大の上昇は{p1}インチ（{p2}フィート）です。",
+      "availableRun": "利用可能な水平距離",
+      "ftIn": "{p0}フィート（{p1}インチ）",
+      "maximumRise": "最大の上昇",
+      "landingNeeded": "踊り場が必要",
+      "yesRiseOver30In": "はい — 上昇が30インチを超える場合は中間の踊り場が必要です",
+      "noRiseIs30In": "いいえ — 上昇は30インチ以下です",
+      "convertTheAvailableRunTo": "利用可能な水平距離をインチに変換する",
+      "ft12In": "{p0}フィート × 12 = {p1}インチ",
+      "theRiseAndTheRun": "除算する前に、上昇と水平距離は同じ単位でなければなりません。",
+      "maximumRiseRun12": "最大の上昇 = 水平距離 / 12",
+      "maximumRise12In": "最大の上昇 = {p0} / 12 = {p1}インチ",
+      "maximumRiseIn": "最大の上昇: {p0}インチ",
+      "checkThe30InchLimit": "1区間あたり30インチの制限を確認する",
+      "oneRunAllowsAtMost": "1つの区間では最大30インチの上昇が認められます（§405.6）",
+      "inIsOver30In": "{p0}インチは30インチを超えているため、ランプには少なくとも1か所の中間の踊り場が必要です。",
+      "inIsWithinThe30": "{p0}インチは30インチの制限内であるため、1つの区間で十分です。",
+      "graphOfTheSteepestADA": "利用可能な水平距離に収まる最も急なADAランプのグラフ: 上昇{p0}インチ、",
+      "overInOfRun1": "水平距離{p0}インチ（1:12の勾配、8.33%）。",
+      "availableRunFt": "利用可能な水平距離: {p0}フィート",
+      "maximumRiseAt1122": "1:12での最大の上昇: {p0}インチ",
+      "enterAPositiveRiseIn": "正の上昇をインチ単位で入力してください。",
+      "enterAPositiveRunIn": "正の水平距離をインチ単位で入力してください。",
+      "complianceCheck": "適合チェック",
+      "compliant": "適合",
+      "notCompliant": "不適合",
+      "thisRampSSlopeIs": "このランプの勾配は{p0}（{p1}）で、ADAの最大値1:12（8.33%）以下です。",
+      "thisRampSSlopeIs2": "このランプの勾配は{p0}（{p1}）で、ADAの最大値1:12（8.33%）より急です。水平距離が{p2}インチ不足しています。",
+      "rise": "上昇",
+      "run": "水平距離",
+      "actualSlope": "実際の勾配",
+      "actualAngle": "実際の角度",
+      "adaMaximumSlope": "ADAの最大勾配",
+      "minimumRunRequired": "必要な最小の水平距離",
+      "verdict": "判定",
+      "compliantWith4052Slope": "§405.2に適合（勾配のみ）",
+      "notCompliantRunIsIn": "不適合 — 水平距離が{p0}インチ不足",
+      "maximumRisePerRun": "1区間あたりの最大の上昇",
+      "30In4056": "30インチ（§405.6）",
+      "36In4055": "36インチ（§405.5）",
+      "calculateTheActualSlope": "実際の勾配を計算する",
+      "m3": "m = {p0} / {p1} = {p2} ({p3})",
+      "actualSlope2": "実際の勾配: {p0}",
+      "calculateTheMinimumRunThe": "ADAが認める最小の水平距離を計算する",
+      "minimumRunIn": "最小の水平距離: {p0}インチ",
+      "compareTheActualRunWith": "実際の水平距離と最小値を比較する",
+      "inInSoTheSlope": "{p0}インチ ≥ {p1}インチのため、勾配は1:12以下です。",
+      "inInSoTheSlope2": "{p0}インチ < {p1}インチのため、勾配は1:12より急で、水平距離が{p2}インチ不足しています。",
+      "thisCheckCoversTheRunning": "このチェックは走行勾配のみを対象としています。幅、横断勾配、踊り場、手すり、縁の保護もADA §405を満たす必要があります。最新のADA基準を確認してください。",
+      "verdictCompliantSlopeOnly": "判定: 適合（勾配のみ）",
+      "verdictNotCompliant": "判定: 不適合",
+      "graphOfTheCheckedRamp": "チェックしたランプを直角三角形で表したグラフ: 上昇{p0}インチ、",
+      "overARunOfIn": "水平距離{p0}インチ（{p1}勾配）。",
+      "adaRampComplianceCheckCalculatorSlope": "ADAランプ適合チェック — CalculatorSlope",
+      "riseInRunIn": "上昇: {p0}インチ、水平距離: {p1}インチ",
+      "actualSlope3": "実際の勾配: {p0}（{p1}）",
+      "verdict2": "判定: {p0}",
+      "compliantSlopeOnly": "適合（勾配のみ）",
+      "roadGrade": "道路勾配",
+      "risePerMile": "1マイルあたりの上昇",
+      "ftMi": "{p0} ft/mi",
+      "findTheRisePerMile": "1マイルあたりの上昇を求める",
+      "risePerMileGrade5": "1マイルあたりの上昇 = 勾配 × 5,280フィート",
+      "risePerMile5280": "1マイルあたりの上昇 = {p0} × 5,280 = {p1}フィート",
+      "risePerMileFtMi": "1マイルあたりの上昇: {p0} ft/mi",
+      "graphOfTheRoadGrade": "道路勾配を直角三角形で表したグラフ: 上昇{p0}、",
+      "overARunOf12": "水平距離1（{p0}勾配、{p1}）。",
+      "theDistanceCannotBeZero": "距離をゼロにすることはできません。フィート単位でゼロでない距離を入力してください。",
+      "drainageGrade": "排水勾配",
+      "dropOverDistance": "距離に対する落差",
+      "falling": "下降",
+      "fallPerFoot": "1フィートあたりの落差",
+      "fallPer10Ft": "10フィートあたりの落差",
+      "graphOfTheDrainageFall": "排水の落差を直角三角形で表したグラフ: 落差{p0}インチ、",
+      "overFtGrade": "{p0}フィート（{p1}勾配）。",
+      "dropNeeded": "必要な落差",
+      "aGradeOverFtNeeds": "{p0}勾配で{p1}フィートの距離には、{p2}インチ（{p3}フィート）の落差が必要です。",
+      "multiplyTheSlopeByThe2": "傾きにフィート単位の距離を掛ける",
+      "dropFtMDistanceFt": "落差（フィート） = m × 距離（フィート）",
+      "dropFt": "落差 = {p0} × {p1} = {p2}フィート",
+      "dropIn": "落差: {p0}インチ",
+      "thePipeLengthCannotBe": "パイプの長さをゼロにすることはできません。フィート単位でゼロでない長さを入力してください。",
+      "pipeSlope": "パイプ勾配",
+      "pipeLengthAlongTheSlope": "勾配に沿ったパイプの長さ",
+      "dropOverPipeLength": "パイプの長さに対する落差",
+      "graphOfThePipeFall": "パイプの落差を直角三角形で表したグラフ: 落差{p0}インチ、",
+      "enterAPositivePipeRun": "正のパイプの水平距離をフィート単位で入力してください。",
+      "totalDrop": "合計の落差",
+      "commonGuidanceForAInch": "{p0}インチのパイプの一般的な目安は{p1} in/ft（{p2}勾配）です。{p3}フィートでは合計の落差は{p4}インチになります。地域の配管規定を確認してください。これは目安であり、規定の要件ではありません。",
+      "takeTheCommonGuidanceFor": "このパイプサイズの一般的な目安を採用する",
+      "inchPipeInFtIs": "{p0}インチのパイプ: {p1} in/ftが一般的に使用される最小の落差です。",
+      "thisIsCommonGuidanceNot": "これは一般的な目安であり、規定の引用ではありません。配管規定は管轄区域によって異なります。地域の規定を確認してください。",
+      "multiplyTheFallPerFoot": "1フィートあたりの落差に水平距離を掛ける",
+      "totalDropInFtRun": "合計の落差 = （in/ft）× 水平距離（フィート）",
+      "totalDropIn": "合計の落差 = {p0} × {p1} = {p2}インチ",
+      "totalDropIn2": "合計の落差: {p0}インチ",
+      "convertTheFallToA": "落差をパーセント勾配に変換する",
+      "gradeInFt12100": "勾配% = （in/ft ÷ 12）× 100",
+      "grade12100": "勾配% = （{p0} ÷ 12）× 100 = {p1}",
+      "landscapeGrade": "造園勾配",
+      "feetAndInchesSlope": "フィートとインチの傾き",
+      "riseOverRunInInches": "インチ単位の上昇 / 水平距離",
+      "riseTotal": "上昇（合計）",
+      "in2": "{p0}（{p1}インチ）",
+      "runTotal": "水平距離（合計）",
+      "metricSlope": "メートル法の傾き",
+      "slopeLengthM": "傾斜長 (m)",
+      "riseOverRunInMetres": "メートル単位の上昇 / 水平距離",
+      "risePer100M": "100メートルあたりの上昇",
+      "m4": "{p0} m",
+      "fallPer10M": "10メートルあたりの落差",
+      "mm": "{p0} mm",
+      "graphOfTheMetricSlope": "メートル法の傾きを直角三角形で表したグラフ: 上昇{p0} m、",
+      "overARunOfM": "水平距離{p0} m（{p1}勾配）。",
+      "checkTheInputsAboveThe": "上の入力を確認してください — 結果はまだ計算できません。",
+      "noGraphIsShownYet": "グラフはまだ表示されていません。有効な値を入力して傾きを描きます。",
+      "enterValuesToCalculateThe": "値を入力して結果を計算してください。",
+      "calculatorResetEnterValuesTo": "計算機がリセットされました。値を入力して結果を計算してください。",
+      "statusResult": "{label}: {value}。",
+      "copiedToClipboard": "クリップボードにコピーしました。",
+      "copyFailedSelectTheResults": "コピーに失敗しました — 結果を手動で選択してください。",
+      "graphRunLabel": "水平距離: {run}",
+      "graphRiseLabel": "上昇: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphPointAriaDraggable": "点{point}（{x}, {y}）。矢印キーを使って移動してください。",
+      "graphPointAriaStatic": "点{point}（{x}, {y}）",
+      "graphPointValueText": "({x}, {y})",
+      "graphPointLabel": "{point}（{x}, {y}）"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is",
+      "h2": "屋根勾配とは何ですか？",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/roof-pitch-calculator-diagram.svg",
+          "alt": "屋根勾配計算機の図: 26.57° — 6/12勾配は50%の勾配です",
+          "caption": "屋根勾配計算機 — 26.57° — 6/12勾配は50%の勾配です",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "屋根勾配はX/12と書かれます。水平な水平距離12インチあたりXインチの上昇です。6/12勾配は、12インチの水平距離で6インチ上昇します。水準器と巻尺から直接読み取れるため、米国で屋根の急峻さを表す標準的な方法です。"
+        },
+        {
+          "type": "p",
+          "text": "勾配は、上昇と水平距離の形における傾きと同じです。6/12勾配の小数の傾きは6/12 = 0.5で、50%の勾配、角度26.57°です。垂木係数√(1 + m²)は、水平な水平距離を傾きに沿った垂木の長さに変換します。"
+        }
+      ]
+    },
+    {
+      "id": "formula",
+      "h2": "屋根勾配の公式",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "m = \\frac{X}{12} \\quad \\text{および} \\quad \\theta = \\arctan\\left(\\frac{X}{12}\\right) \\quad \\text{および} \\quad \\text{垂木係数} = \\sqrt{1 + m^2}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "記号",
+            "意味"
+          ],
+          "rows": [
+            [
+              "<em>X</em>",
+              "水平距離12インチあたりの上昇（インチ） — 勾配の分子"
+            ],
+            [
+              "<em>m</em>",
+              "小数の傾き、m = X / 12"
+            ],
+            [
+              "<em>θ</em>",
+              "屋根の角度（度）"
+            ],
+            [
+              "<em>垂木係数</em>",
+              "水平な水平距離を垂木の長さに変換するための乗数"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "垂木の長さは、水平な水平距離×垂木係数で、総上昇は水平距離×小数の傾きです。両方とも同じ直角三角形から得られます。水平距離が1辺、上昇がもう1辺、垂木が斜辺です。"
+        }
+      ]
+    },
+    {
+      "id": "how-to",
+      "h2": "屋根勾配計算機の使い方",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "勾配から"
+        },
+        {
+          "type": "p",
+          "text": "勾配モードを選択し、X/12勾配のXを入力してから、勾配を計算を押します。計算機は角度、パーセント勾配、小数の傾き、垂木係数を示します。"
+        },
+        {
+          "type": "h3",
+          "text": "垂木の長さを求める"
+        },
+        {
+          "type": "p",
+          "text": "垂木の長さモードを選択し、勾配と水平な水平距離をフィート単位で入力します。計算機は、垂木の長さのために水平距離に垂木係数を掛け、総上昇のために小数の傾きを掛けます。"
+        },
+        {
+          "type": "h3",
+          "text": "地面から勾配を測る"
+        },
+        {
+          "type": "p",
+          "text": "垂直な切妻の高さと建物の水平な半幅を測り、高さを半幅で割って12を掛けます。例えば、20フィートの半幅に対する10フィートの切妻は(10/20) × 12 = 6/12です。"
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "屋根勾配計算機の例",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "以下の各例は、完全な計算を示しています。上の計算機に読み込むには&ldquo;この例を試す&rdquo;を選択してください。"
+        },
+        {
+          "type": "example",
+          "title": "例1 — 6/12勾配",
+          "given": "与えられた条件: 勾配 = 6/12。",
+          "steps": [
+            "小数の傾き: m = 6 / 12 = 0.5。",
+            "角度: θ = arctan(0.5) = 26.57°。",
+            "パーセント勾配: 0.5 × 100 = 50%。",
+            "垂木係数: √(1 + 0.5²) = √1.25 = 1.118。"
+          ],
+          "answer": "答え: 6/12 = 26.57° = 50%、垂木係数1.118。",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "12",
+            "y2": "6"
+          },
+          "mode": "pitch"
+        },
+        {
+          "type": "example",
+          "title": "例2 — 7/12勾配の垂木の長さ",
+          "given": "与えられた条件: 勾配 = 7/12、水平な水平距離 = 16 ft。",
+          "steps": [
+            "小数の傾き: m = 7 / 12 = 0.5833。",
+            "垂木係数: √(1 + 0.5833²) = √1.3403 = 1.158。",
+            "垂木の長さ: 16 × 1.158 = 18.52 ft。",
+            "総上昇: 16 × 0.5833 = 9.33 ft。"
+          ],
+          "answer": "答え: 垂木の長さ18.52 ft、総上昇9.33 ft。",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "16",
+            "y2": "9.33"
+          },
+          "mode": "pitch"
+        },
+        {
+          "type": "example",
+          "title": "例3 — 3/12勾配",
+          "given": "与えられた条件: 勾配 = 3/12。",
+          "steps": [
+            "小数の傾き: m = 3 / 12 = 0.25。",
+            "角度: θ = arctan(0.25) = 14.04°。",
+            "パーセント勾配: 0.25 × 100 = 25%。",
+            "垂木係数: √(1 + 0.25²) = √1.0625 = 1.031。"
+          ],
+          "answer": "答え: 3/12 = 14.04° = 25%、垂木係数1.031。",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "12",
+            "y2": "3"
+          },
+          "mode": "pitch"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "特殊なケースと制限",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "0/12の勾配は平らな屋根です。0°、0%の勾配です。12/12を超える勾配も可能です — 24/12勾配は63.43°の角度です — しかし、角度は90°に近づき、決して到達しません。"
+        },
+        {
+          "type": "p",
+          "text": "この計算機による垂木の長さは、与えられた水平な水平距離に対する傾きに沿った長さです。庇は含まれていません。完全な垂木のためには、庇の長さ×垂木係数を加えてください。"
+        },
+        {
+          "type": "p",
+          "text": "現代の使い方では、X/12表記において勾配と傾きは同じ意味です。歴史的には、勾配は上昇を全スパンで割ったものを意味し、傾きは片側の水平距離あたりの上昇を意味しました。"
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "関連する計算機",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "傾き計算機",
+              "href": "/",
+              "description": "2点、方程式、または上昇と水平距離から直線の傾きを求めます。"
+            },
+            {
+              "name": "傾き角度計算機",
+              "href": "/slope-to-degrees-calculator/",
+              "description": "傾きを度単位の角度に変換するか、角度を傾きに変換します。"
+            },
+            {
+              "name": "傾きパーセント計算機",
+              "href": "/slope-percentage-calculator/",
+              "description": "傾きをパーセントに変換するか、パーセントを小数の傾きに戻します。"
+            },
+            {
+              "name": "傾き変換計算機",
+              "href": "/slope-conversion-calculator/",
+              "description": "度、パーセント、比率、1フィートあたりのインチの間で変換します。"
+            },
+            {
+              "name": "傾き比率計算機",
+              "href": "/slope-ratio-calculator/",
+              "description": "1:NとH:Vの比率を直接扱います。"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "よくある質問",
+    "items": [
+      {
+        "question": "6/12勾配とはどういう意味ですか？",
+        "answer": "6/12勾配は、屋根が水平な水平距離12インチごとに6インチ上昇することを意味します。26.57°の角度、50%の勾配、小数の傾き0.5に等しくなります。"
+      },
+      {
+        "question": "屋根勾配を度にどう変換しますか？",
+        "answer": "小数の勾配の逆正接を取ります。角度 = arctan(X/12)。例えば、6/12はarctan(0.5) = 26.57°を与えます。"
+      },
+      {
+        "question": "垂木の長さはどう求めますか？",
+        "answer": "水平な水平距離に垂木係数√(1 + m²)を掛けます。ここで、mは小数の傾きです。16フィートの水平距離での7/12勾配の場合: 16 × 1.158 = 18.52フィートです。"
+      },
+      {
+        "question": "垂木係数とは何ですか？",
+        "answer": "垂木係数は、水平な水平距離を傾きに沿った垂木の長さに変換する乗数です。√(1 + m²)です。6/12勾配の場合、1.118であるため、12フィートの水平距離には13.42フィートの垂木が必要です。"
+      },
+      {
+        "question": "屋根勾配は屋根の傾きと同じですか？",
+        "answer": "現代の使い方では、はい — X/12表記は両方の用語で同じ意味です。歴史的には、勾配は上昇を全スパンで割ったものを指し、傾きは片側の水平距離あたりの上昇でした。"
+      },
+      {
+        "question": "45°の屋根はどの勾配ですか？",
+        "answer": "12/12勾配です。水平距離12インチあたり12インチの上昇、小数の傾き1、100%の勾配です。"
+      }
+    ]
+  },
+  "howto": {
+    "name": "屋根勾配計算機の使い方",
+    "steps": [
+      {
+        "name": "勾配から",
+        "text": "勾配モードを選択し、X/12勾配のXを入力してから、勾配を計算を押します。計算機は角度、パーセント勾配、小数の傾き、垂木係数を示します。"
+      },
+      {
+        "name": "垂木の長さを求める",
+        "text": "垂木の長さモードを選択し、勾配と水平な水平距離をフィート単位で入力します。計算機は、垂木の長さのために水平距離に垂木係数を掛け、総上昇のために小数の傾きを掛けます。"
+      },
+      {
+        "name": "地面から勾配を測る",
+        "text": "垂直な切妻の高さと建物の水平な半幅を測り、高さを半幅で割って12を掛けます。例えば、20フィートの半幅に対する10フィートの切妻は(10/20) × 12 = 6/12です。"
+      }
+    ]
+  },
+  "tryIt": "この例を試す",
+  "breadcrumbs": [
+    {
+      "label": "ホーム",
+      "href": "/"
+    },
+    {
+      "label": "屋根勾配計算機"
+    }
+  ],
+  "authorNote": "<strong>著者: James Smith</strong><br />\nこのページの数学コンテンツは、CalculatorSlopeの\n<a href=\"/editorial-policy/\">編集基準</a>に従っています。公式は\n検証され、例は計算機自体から作成され、\n特殊なケースは明確に述べられています。"
+}

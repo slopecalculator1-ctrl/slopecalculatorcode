@@ -1,0 +1,386 @@
+{
+  "backToTop": "Kembali ke atas",
+  "breadcrumbHome": "Laman Utama",
+  "breadcrumbLabel": "Breadcrumb",
+  "footer": {
+    "allCalculators": "Semua Kalkulator",
+    "browse": "Layari",
+    "calculators": "Kalkulator",
+    "company": "Syarikat",
+    "contact": "Hubungi",
+    "copyright": "© {year} CalculatorSlope. Hak cipta terpelihara.",
+    "description": "Kalkulator cerun percuma dengan pecahan tepat, penyelesaian langkah demi langkah, dan graf interaktif.",
+    "legal": "Perundangan"
+  },
+  "footerCalculators": [
+    {
+      "group": "Matematik Teras",
+      "links": [
+        {
+          "href": "/",
+          "label": "Kalkulator Cerun"
+        },
+        {
+          "href": "/slope-intercept-form-calculator/",
+          "label": "Kalkulator Bentuk Pintasan Cerun"
+        },
+        {
+          "href": "/point-slope-form-calculator/",
+          "label": "Kalkulator Bentuk Titik Cerun"
+        },
+        {
+          "href": "/line-equation-calculator/",
+          "label": "Kalkulator Persamaan Garis"
+        },
+        {
+          "href": "/parallel-perpendicular-line-calculator/",
+          "label": "Kalkulator Garis Selari dan Serenjang"
+        },
+        {
+          "href": "/table-slope-calculator/",
+          "label": "Kalkulator Cerun daripada Jadual"
+        },
+        {
+          "href": "/rise-over-run-calculator/",
+          "label": "Kalkulator Kenaikan per Larian"
+        },
+        {
+          "href": "/average-rate-change-calculator/",
+          "label": "Kalkulator Kadar Perubahan"
+        }
+      ]
+    },
+    {
+      "group": "Penukaran",
+      "links": [
+        {
+          "href": "/slope-percentage-calculator/",
+          "label": "Kalkulator Peratusan Cerun"
+        },
+        {
+          "href": "/slope-to-degrees-calculator/",
+          "label": "Kalkulator Cerun ke Darjah"
+        },
+        {
+          "href": "/slope-ratio-calculator/",
+          "label": "Kalkulator Nisbah Cerun"
+        },
+        {
+          "href": "/slope-conversion-calculator/",
+          "label": "Kalkulator Penukaran Cerun"
+        },
+        {
+          "href": "/slope-grade-calculator/",
+          "label": "Kalkulator Gred Cerun"
+        }
+      ]
+    },
+    {
+      "group": "Pembinaan & Bangunan",
+      "links": [
+        {
+          "href": "/roof-pitch-calculator/",
+          "label": "Kalkulator Kecerunan Bumbung"
+        },
+        {
+          "href": "/ramp-slope-calculator/",
+          "label": "Kalkulator Cerun Tanjakan"
+        },
+        {
+          "href": "/road-slope-calculator/",
+          "label": "Kalkulator Cerun Jalan"
+        },
+        {
+          "href": "/drainage-slope-calculator/",
+          "label": "Kalkulator Cerun Saliran"
+        },
+        {
+          "href": "/pipe-slope-calculator/",
+          "label": "Kalkulator Cerun Paip"
+        },
+        {
+          "href": "/landscape-slope-calculator/",
+          "label": "Kalkulator Cerun Landskap"
+        }
+      ]
+    },
+    {
+      "group": "Kebolehcapaian",
+      "links": [
+        {
+          "href": "/ada-ramp-calculator/",
+          "label": "Kalkulator Tanjakan ADA"
+        }
+      ]
+    },
+    {
+      "group": "Pengukuran & Unit",
+      "links": [
+        {
+          "href": "/height-distance-slope-calculator/",
+          "label": "Kalkulator Cerun Ketinggian & Jarak"
+        },
+        {
+          "href": "/feet-inches-slope-calculator/",
+          "label": "Kalkulator Cerun Kaki & Inci"
+        },
+        {
+          "href": "/metric-slope-calculator/",
+          "label": "Kalkulator Cerun Metrik"
+        }
+      ]
+    },
+    {
+      "group": "Data & Khusus",
+      "links": [
+        {
+          "href": "/linear-regression-calculator/",
+          "label": "Kalkulator Regresi Linear"
+        },
+        {
+          "href": "/numpy-slope-calculator/",
+          "label": "Kalkulator Cerun NumPy"
+        },
+        {
+          "href": "/qgis-slope-calculator/",
+          "label": "Kalkulator Cerun QGIS"
+        },
+        {
+          "href": "/desmos-slope-calculator/",
+          "label": "Kalkulator Cerun Desmos"
+        },
+        {
+          "href": "/golf-slope-calculator/",
+          "label": "Kalkulator Cerun Golf"
+        }
+      ]
+    }
+  ],
+  "footerCompany": [
+    {
+      "href": "/about/",
+      "label": "Tentang Kami"
+    },
+    {
+      "href": "/editorial-policy/",
+      "label": "Dasar Editorial"
+    },
+    {
+      "href": "/contact/",
+      "label": "Hubungi Kami"
+    }
+  ],
+  "footerLegal": [
+    {
+      "href": "/privacy-policy/",
+      "label": "Dasar Privasi"
+    },
+    {
+      "href": "/terms-of-use/",
+      "label": "Syarat Penggunaan"
+    }
+  ],
+  "languageLabel": "Bahasa",
+  "mainNavLabel": "Navigasi utama",
+  "nav": {
+    "about": "Tentang",
+    "calculators": "Kalkulator",
+    "contact": "Hubungi Kami",
+    "home": "Laman Utama",
+    "menu": "Menu"
+  },
+  "navGroups": [
+    {
+      "group": "Matematik Teras",
+      "links": [
+        {
+          "href": "/",
+          "label": "Kalkulator Cerun"
+        },
+        {
+          "href": "/",
+          "label": "Kalkulator Cerun Dua Titik"
+        },
+        {
+          "href": "/",
+          "label": "Kalkulator Cerun daripada Koordinat"
+        },
+        {
+          "href": "/",
+          "label": "Kalkulator Cerun dengan Graf"
+        },
+        {
+          "href": "/",
+          "label": "Kalkulator Cerun Linear"
+        },
+        {
+          "href": "/",
+          "label": "Kalkulator Cerun Geometri"
+        },
+        {
+          "href": "/#types-of-slope",
+          "label": "Kalkulator Cerun Negatif"
+        },
+        {
+          "href": "/slope-intercept-form-calculator/",
+          "label": "Kalkulator Bentuk Pintasan Cerun"
+        },
+        {
+          "href": "/point-slope-form-calculator/",
+          "label": "Kalkulator Bentuk Titik Cerun"
+        },
+        {
+          "href": "/line-equation-calculator/",
+          "label": "Kalkulator Persamaan Garis"
+        },
+        {
+          "href": "/parallel-perpendicular-line-calculator/",
+          "label": "Kalkulator Garis Selari dan Serenjang"
+        },
+        {
+          "href": "/table-slope-calculator/",
+          "label": "Kalkulator Cerun daripada Jadual"
+        },
+        {
+          "href": "/rise-over-run-calculator/",
+          "label": "Kalkulator Kenaikan per Larian"
+        },
+        {
+          "href": "/average-rate-change-calculator/",
+          "label": "Kalkulator Kadar Perubahan"
+        }
+      ]
+    },
+    {
+      "group": "Penukaran",
+      "links": [
+        {
+          "href": "/slope-percentage-calculator/",
+          "label": "Kalkulator Peratusan Cerun"
+        },
+        {
+          "href": "/slope-to-degrees-calculator/",
+          "label": "Kalkulator Cerun ke Darjah"
+        },
+        {
+          "href": "/slope-ratio-calculator/",
+          "label": "Kalkulator Nisbah Cerun"
+        },
+        {
+          "href": "/slope-conversion-calculator/",
+          "label": "Kalkulator Penukaran Cerun"
+        },
+        {
+          "href": "/slope-grade-calculator/",
+          "label": "Kalkulator Gred Cerun"
+        },
+        {
+          "href": "/slope-percentage-calculator/",
+          "label": "Kalkulator Cerun Kejuruteraan"
+        },
+        {
+          "href": "/slope-percentage-calculator/",
+          "label": "Kalkulator Cerun Pembinaan"
+        }
+      ]
+    },
+    {
+      "group": "Pembinaan & Bangunan",
+      "links": [
+        {
+          "href": "/roof-pitch-calculator/",
+          "label": "Kalkulator Kecerunan Bumbung"
+        },
+        {
+          "href": "/ramp-slope-calculator/",
+          "label": "Kalkulator Cerun Tanjakan"
+        },
+        {
+          "href": "/road-slope-calculator/",
+          "label": "Kalkulator Cerun Jalan"
+        },
+        {
+          "href": "/drainage-slope-calculator/",
+          "label": "Kalkulator Cerun Saliran"
+        },
+        {
+          "href": "/pipe-slope-calculator/",
+          "label": "Kalkulator Cerun Paip"
+        },
+        {
+          "href": "/landscape-slope-calculator/",
+          "label": "Kalkulator Cerun Landskap"
+        }
+      ]
+    },
+    {
+      "group": "Kebolehcapaian",
+      "links": [
+        {
+          "href": "/ada-ramp-calculator/",
+          "label": "Kalkulator Tanjakan ADA"
+        }
+      ]
+    },
+    {
+      "group": "Pengukuran & Unit",
+      "links": [
+        {
+          "href": "/height-distance-slope-calculator/",
+          "label": "Kalkulator Cerun Ketinggian & Jarak"
+        },
+        {
+          "href": "/feet-inches-slope-calculator/",
+          "label": "Kalkulator Cerun Kaki & Inci"
+        },
+        {
+          "href": "/metric-slope-calculator/",
+          "label": "Kalkulator Cerun Metrik"
+        }
+      ]
+    },
+    {
+      "group": "Data & Khusus",
+      "links": [
+        {
+          "href": "/linear-regression-calculator/",
+          "label": "Kalkulator Regresi Linear"
+        },
+        {
+          "href": "/numpy-slope-calculator/",
+          "label": "Kalkulator Cerun NumPy"
+        },
+        {
+          "href": "/qgis-slope-calculator/",
+          "label": "Kalkulator Cerun QGIS"
+        },
+        {
+          "href": "/desmos-slope-calculator/",
+          "label": "Kalkulator Cerun Desmos"
+        },
+        {
+          "href": "/golf-slope-calculator/",
+          "label": "Kalkulator Cerun Golf"
+        }
+      ]
+    },
+    {
+      "group": "Layari",
+      "links": [
+        {
+          "href": "/calculators/",
+          "label": "Semua Kalkulator"
+        }
+      ]
+    }
+  ],
+  "search": {
+    "clearLabel": "Kosongkan carian",
+    "countTemplate": "Menunjukkan {shown} daripada {total} kalkulator",
+    "label": "Cari kalkulator",
+    "noResultsTemplate": "Tiada kalkulator sepadan dengan “{query}”. Cuba carian lain.",
+    "placeholder": "Cari kalkulator…"
+  },
+  "skipLink": "Langkau ke kandungan utama",
+  "useButtonTemplate": "Gunakan {name}"
+}

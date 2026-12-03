@@ -1,0 +1,477 @@
+{
+  "slug": "slope-intercept-form-calculator",
+  "title": "Eğim-Kesim Formu Hesaplayıcı (y = mx + b) – Adımlar 2027",
+  "description": "2027 yılında eğim ve kesim noktasından, eğim ve noktadan, iki noktadan veya standart biçimde bir denklemden y = mx + b eğim-kesim biçimini adımlarla bulun.",
+  "h1": "Eğim-Kesim Formu Hesaplayıcı",
+  "lead": "**Eğim-Kesim Formu Hesaplayıcı** her doğruyu y = mx + b olarak yazar. Bir eğim ve y-kesim noktası, bir eğim ve bir nokta, iki nokta veya standart biçimde bir denklem girin; kesim noktaları, adımlar ve grafikle birlikte eğim-kesim biçimini alın.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Eğim-kesim formu hesaplayıcı",
+      "modeLabel": "Hesaplayıcı modu",
+      "modeSlopeIntercept": "Eğim ve Kesim Noktası",
+      "modeSlopePoint": "Eğim ve Nokta",
+      "modeTwoPoints": "İki Nokta",
+      "modeConvert": "Denklemi Dönüştür",
+      "modeYIntercept": "Y-Kesim Noktasını Bul",
+      "slopeLabel": "Eğim (m)",
+      "yInterceptLabel": "Y-kesim noktası (b)",
+      "slopeSliderLabel": "Eğimi ayarla (m)",
+      "yInterceptSliderLabel": "y-kesim noktasını ayarla (b)",
+      "inputHint": "Bir sayı, ondalık veya kesir girin.",
+      "slopePointHint": "Eğimi ve doğru üzerindeki bir noktayı girin.",
+      "twoPointsHint": "Doğru üzerindeki iki noktanın koordinatlarını girin.",
+      "pointALabel": "A Noktası",
+      "pointBLabel": "B Noktası",
+      "convertLabel": "Doğrusal denklem",
+      "convertHint": "y = 2x + 1, 2x + 4y = 12 veya x = 4 gibi bir denklem girin.",
+      "yintHint": "y-kesim noktasını bulmak için y = 2x + 1 veya 2x + 4y = 12 gibi bir denklem girin.",
+      "calculateButton": "Hesapla",
+      "resetButton": "Sıfırla",
+      "tryExampleButton": "Örnek Dene",
+      "resultsHeading": "Sonuç",
+      "resultEmptyInitial": "Eğim-kesim biçimini hesaplamak için bir eğim ve y-kesim noktası girin.",
+      "resultLabel": "Eğim-kesim biçimi",
+      "copyButton": "Sonucu Kopyala",
+      "graphSummary": "Grafik",
+      "zoomInButton": "Yakınlaştır",
+      "zoomOutButton": "Uzaklaştır",
+      "graphResetButton": "Grafiği sıfırla",
+      "detailsSummary": "Ayrıntılı sonuçlar",
+      "detailSlope": "Eğim (m)",
+      "detailYIntercept": "Y-kesim noktası (b)",
+      "detailXIntercept": "X-kesim noktası",
+      "detailStandard": "Standart biçim",
+      "detailPointSlope": "Nokta-eğim biçimi",
+      "detailClassification": "Sınıflandırma",
+      "stepsHeading": "Adım adım çözüm",
+      "stepsEmpty": "Hesaplama adımları, eğim-kesim biçimini hesapladıktan sonra burada görünür.",
+      "graphTitle": "Doğru grafiği",
+      "graphDescription": "Doğruyu gösteren etkileşimli grafik. Değiştirmek için bir noktayı sürükleyin veya bir nokta odaklandığında ok tuşlarını kullanın.",
+      "graphAriaLabel": "Etkileşimli koordinat grafiği",
+      "graphEmptyText": "Doğruyu çizmek için değerler girin."
+    },
+    "templates": {
+      "errorDistinctPoints": "Tek bir doğru belirlemek için iki farklı nokta girin.",
+      "errorDegenerateAll": "Bu denklem her nokta tarafından sağlanır, bu nedenle tek bir doğru belirlemez.",
+      "errorDegenerateNone": "Bu denklemin çözümü yoktur, bu nedenle bir doğruyu temsil etmez.",
+      "errorNoUniqueLine": "Bu denklem tek bir doğruyu temsil etmez.",
+      "errorEmpty": "Yukarıdaki girdileri kontrol edin — eğim-kesim biçimi henüz hesaplanamıyor.",
+      "graphDescEmpty": "Henüz grafik gösterilmiyor. Doğruyu çizmek için geçerli değerler girin.",
+      "graphDescLine": "{equation} doğrusunun grafiği. y eksenini (0, {yInt}) noktasında, x eksenini ({xInt}, 0) noktasında keser.",
+      "graphDescLineNoXInt": "{equation} doğrusunun grafiği. y eksenini (0, {yInt}) noktasında keser.",
+      "graphDescVertical": "{equation} dikey doğrusunun grafiği. y = mx + b olarak yazılamaz.",
+      "noteNoYIntercept": "Dikey bir doğru y eksenini asla kesmez, bu yüzden y-kesim noktası yoktur.",
+      "noteVertical": "Dikey bir doğru eğim-kesim biçiminde yazılamaz, çünkü eğimi tanımsızdır.",
+      "noteHorizontal": "Yatay doğru — eğim 0'dır.",
+      "noteNegative": "Negatif eğim — doğru soldan sağa alçalır.",
+      "notePositive": "Pozitif eğim — doğru soldan sağa yükselir.",
+      "classificationVertical": "Dik doğru",
+      "classificationZero": "Sıfır eğim",
+      "classificationNegative": "Negatif eğim",
+      "classificationPositive": "Pozitif eğim",
+      "primaryNoYIntercept": "y-kesim noktası yok",
+      "statusNoYIntercept": "y-kesim noktası yok: doğru dikeydir.",
+      "statusVertical": "Dikey doğru {equation}. Eğim-kesim biçimi yoktur.",
+      "statusResult": "Eğim-kesim biçimi {equation}.",
+      "statusReset": "Hesaplayıcı sıfırlandı. Eğim-kesim biçimini hesaplamak için değerler girin.",
+      "copyTitle": "Eğim-Kesim Formu Hesaplayıcı — CalculatorSlope",
+      "copySlopeIntercept": "Eğim-kesim biçimi: {equation}",
+      "copyLineNoForm": "Doğru: {equation} (eğim-kesim biçimi yok)",
+      "copySlope": "Eğim: {slope}",
+      "copySlopeUndefined": "Eğim: tanımsız",
+      "copyYIntercept": "Y-kesim noktası: {value}",
+      "copyYInterceptEmpty": "Y-kesim noktası: —",
+      "copyXIntercept": "X-kesim noktası: {value}",
+      "copyXInterceptEmpty": "X-kesim noktası: —",
+      "copyStandard": "Standart biçim: {equation}",
+      "copyPointSlope": "Nokta-eğim biçimi: {form}",
+      "copyPointSlopeEmpty": "Nokta-eğim biçimi: —",
+      "copySuccess": "Panoya kopyalandı.",
+      "copyFailed": "Kopyalama başarısız — sonuçları el ile seçin.",
+      "detailSlopeUndefined": "Tanımsız",
+      "detailSlopeApprox": "{slope} (≈ {decimal})",
+      "detailXInterceptEvery": "Doğru üzerindeki her nokta",
+      "graphRunLabel": "Mesafe: {run}",
+      "graphRiseLabel": "Yükselme: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphUndefinedSlope": "Tanımsız eğim",
+      "graphYIntPrefix": "y-kes",
+      "graphXIntPrefix": "x-kes",
+      "graphPointAriaDraggable": "{name} noktası ({x}, {y}) konumunda. Taşımak için ok tuşlarını kullanın.",
+      "graphPointAriaStatic": "{name} noktası ({x}, {y}) konumunda",
+      "stepTitleFindXInt": "Adım {n}: x-kesim noktasını bulun",
+      "stepXInterceptInfiniteDetail": "Doğru y = 0, yani x ekseninin kendisidir, bu yüzden doğrunun her noktası bir x-kesim noktasıdır. Tek bir x-kesim noktası değeri yoktur.",
+      "stepXInterceptInfiniteResult": "Sonsuz sayıda x-kesim noktası",
+      "stepXInterceptNoneDetail": "Doğru yataydır ve x eksenini asla kesmez, bu yüzden x-kesim noktası yoktur.",
+      "stepXInterceptNoneResult": "x-kesim noktası yok",
+      "stepXInterceptFormula": "x = −b / m",
+      "stepXInterceptSubstitution": "x = {negB} / {m} = {xInt}",
+      "stepXInterceptDetail": "x-kesim noktası, y = 0 olduğu yerdir. y = mx + b'de y = 0 koyun ve x için çözün.",
+      "stepXInterceptResult": "x-kesim noktası = {xInt}",
+      "stepTitleStateResult": "Adım {n}: Sonucu belirtin",
+      "stepStateResultDetail": "Eğim-kesim biçimi {equation}. Eğim {m}, yani doğru {classification}.",
+      "stepClassificationHorizontal": "yatay",
+      "stepClassificationFalls": "soldan sağa alçalır",
+      "stepClassificationRises": "soldan sağa yükselir",
+      "stepTitleIdentifySI": "Adım 1: Eğimi ve y-kesim noktasını belirleyin",
+      "stepIdentifySIDetail": "Eğim m = {m} ve y-kesim noktası b = {b}. Doğru y eksenini (0, {b}) noktasında keser.",
+      "stepIdentifySIResult": "m = {m}, b = {b}",
+      "stepTitleWriteForm": "Adım {n}: Eğim-kesim biçimini yazın",
+      "stepWriteFormFormula": "y = mx + b",
+      "stepWriteFormDetail": "y = mx + b'de m eğim, b ise y-kesim noktasıdır.",
+      "stepWriteFormResult": "y = mx + b",
+      "stepTitleSubstitute": "Adım 3: m ve b'yi yerine koyun",
+      "stepSubstituteDetail": "m yerine {m}, b yerine {b} koyun.",
+      "stepTitleIdentifySP": "Adım 1: Eğimi ve noktayı belirleyin",
+      "stepIdentifySPDetail": "Eğim m = {m} ve doğru {point} noktasından geçiyor, yani x₁ = {x1} ve y₁ = {y1}.",
+      "stepIdentifySPResult": "m = {m}, nokta {point}",
+      "stepTitleFindB": "Adım {n}: Y-kesim noktasını bulun",
+      "stepFindBFormula": "b = y₁ − mx₁",
+      "stepFindBSubstitution": "b = {y1} − {m} × {x1} = {y1} − {mx1} = {b}",
+      "stepFindBDetail": "y-kesim noktası b, x = 0 iken y'nin değeridir. Bilinen noktayı y = mx + b'ye koyun ve b için çözün.",
+      "stepFindBResult": "b = {b}",
+      "stepTwoPointsFindBDetail": "İlk noktayı y = mx + b denkleminde yerine koyun ve b'yi çözün.",
+      "stepIdenticalDetail": "İki özdeş nokta benzersiz bir doğru belirlemez, bu yüzden yazılacak eğim-kesim biçimi yoktur.",
+      "stepIdenticalResult": "Tek bir doğru yok",
+      "stepVerticalDetail": "Dikey bir doğru y = mx + b olarak yazılamaz, çünkü eğimi tanımsızdır. Doğru {standard}.",
+      "stepVerticalResult": "Eğim-kesim biçimi yok",
+      "stepTitleCheck": "Adım 1: Denklemi kontrol edin",
+      "stepCheckDetail": "Bu denklem benzersiz bir doğruyu temsil etmez, bu yüzden bulunacak eğim-kesim biçimi yoktur.",
+      "stepCheckResult": "Tek bir doğru yok",
+      "stepTitleIdentifyLine": "Adım 1: Doğruyu belirleyin",
+      "stepIdentifyLineDetail": "Denklem {standard} dikey doğrusunu tanımlar. Dikey bir doğrunun eğimi tanımsızdır.",
+      "stepIdentifyLineDetailYInt": "Denklem {standard} dikey doğrusunu tanımlar.",
+      "stepWriteFormVerticalDetail": "Dikey bir doğru y = mx + b olarak yazılamaz, çünkü bu biçim tanımlı bir eğim gerektirir. Doğru {standard}.",
+      "stepWriteFormVerticalResult": "Eğim-kesim biçimi yok",
+      "stepTitleRead": "Adım 1: Eğimi ve y-kesim noktasını okuyun",
+      "stepReadDetail": "Denklem zaten eğim-kesim biçimindedir, bu yüzden eğim m = {m} ve y-kesim noktası b = {b}.",
+      "stepReadDetailPlain": "Eğim m = {m} ve y-kesim noktası b = {b}.",
+      "stepTitleIdentifyABC": "Adım 1: A, B ve C'yi belirleyin",
+      "stepIdentifyABCDetail": "Standart biçim Ax + By = C'de A = {a}, B = {b} ve C = {c}.",
+      "stepIdentifyABCResult": "A = {a}, B = {b}, C = {c}",
+      "stepTitleFindSlopeB": "Adım 2: Eğimi ve y-kesim noktasını bulun",
+      "stepFindSlopeBFormula": "m = −A / B,  b = C / B  (B ≠ 0)",
+      "stepFindSlopeBSubstitution": "m = −({a}) / {b} = {m}; b = {c} / {b} = {bVal}",
+      "stepFindSlopeBDetail": "Ax + By = C'yi y için çözün: By = −Ax + C, ardından B'ye bölün.",
+      "stepFindSlopeBResult": "m = {m}, b = {bVal}",
+      "stepCheckYIntDetail": "Bu denklem benzersiz bir doğruyu temsil etmez, bu yüzden bulunacak y-kesim noktası yoktur.",
+      "stepFindYIntVerticalDetail": "Dikey bir doğru y eksenini asla kesmez, bu yüzden y-kesim noktası yoktur. x-kesim noktası {xInt}.",
+      "stepFindYIntVerticalResult": "y-kesim noktası yok",
+      "stepTitleIdentifyBC": "Adım 1: B ve C'yi belirleyin",
+      "stepIdentifyBCDetail": "Standart biçim Ax + By = C'de B = {b} ve C = {c}.",
+      "stepIdentifyBCResult": "B = {b}, C = {c}",
+      "stepTitleSolveYInt": "Adım 2: y-kesim noktası için çözün",
+      "stepSolveYIntFormula": "b = C / B  (B ≠ 0)",
+      "stepSolveYIntSubstitution": "b = {c} / {b} = {bVal}",
+      "stepSolveYIntDetail": "y-kesim noktası, x = 0 iken y'nin değeridir. Ax + By = C'de x = 0 koymak By = C verir, yani b = C / B.",
+      "stepSolveYIntResult": "b = {bVal}",
+      "stepStateYIntDetail": "Doğru y eksenini (0, {b}) noktasında keser.",
+      "stepStateYIntResult": "y-kesim noktası = {b}",
+      "stepTitleReadYInt": "Adım 1: y-kesim noktasını okuyun",
+      "stepReadYIntDetail": "Denklem eğim-kesim biçimindedir, bu yüzden y-kesim noktası sabit terimdir: b = {b}.",
+      "stepReadYIntResult": "b = {b}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Eğim-Kesim Formu Hesaplayıcı diyagramı: y = 3x + 1 — eğim 3, y-kesim noktası 1",
+          "caption": "Eğim-Kesim Formu Hesaplayıcı — y = 3x + 1 — eğim 3, y-kesim noktası 1",
+          "height": 300,
+          "src": "/images/slope-intercept-form-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "Eğim-kesim biçimi, bir doğrunun denklemini y = mx + b olarak yazar. m sayısı eğimdir: doğrunun ne kadar dik olduğunu ve soldan sağa yükselip alçaldığını söyler. b sayısı y-kesim noktasıdır: doğru y eksenini (0, b) noktasında keser.",
+          "type": "p"
+        },
+        {
+          "text": "Bir doğruyu denkleminden okumanın en doğrudan biçimidir. y = 3x + 1 gördüğünüzde, eğimin 3 olduğunu ve doğrunun y eksenini (0, 1) noktasında kestiğini hemen anlarsınız — hesap gerekmez. Dikey bir doğru hariç her doğru eğim-kesim biçiminde yazılabilir.",
+          "type": "p"
+        }
+      ],
+      "h2": "Eğim-Kesim Biçimi Nedir?",
+      "id": "what-is-slope-intercept-form"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "y = mx + b",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Sembol",
+            "Anlamı"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Doğrunun eğimi"
+            ],
+            [
+              "<em>b</em>",
+              "y-kesim noktası — doğrunun y eksenini kestiği y değeri"
+            ],
+            [
+              "<em>x</em>",
+              "Doğru üzerindeki bir noktanın yatay koordinatı"
+            ],
+            [
+              "<em>y</em>",
+              "Doğru üzerindeki bir noktanın dikey koordinatı"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "Eğim ve bir nokta bilindiğinde, y-kesim noktası b = y₁ − mx₁ formülünden gelir. İki nokta bilindiğinde, eğim önce m = (y₂ − y₁) / (x₂ − x₁) formülünden gelir, ardından b aynı formülden gelir.",
+          "type": "p"
+        },
+        {
+          "tex": "b = y_1 - mx_1",
+          "type": "formula"
+        },
+        {
+          "text": "B ≠ 0 olan standart biçimli Ax + By = C denkleminden, eğim ve kesim noktası m = −A / B ve b = C / B'dir.",
+          "type": "p"
+        },
+        {
+          "tex": "m = -\\frac{A}{B}, \\quad b = \\frac{C}{B} \\quad (B \\neq 0)",
+          "type": "formula"
+        }
+      ],
+      "h2": "Eğim-Kesim Biçimi Formülü",
+      "id": "slope-intercept-form-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Eğim ve Y-Kesim Noktasından",
+          "type": "h3"
+        },
+        {
+          "text": "Eğim &amp; Kesim Noktası modunu seçin ve m ile b'yi girin. Hesaplayıcı y = mx + b'yi hemen yazar. m değiştikçe doğrunun y-kesim noktası etrafında döndüğünü, b değiştikçe yukarı veya aşağı hareket ettiğini görmek için kaydırıcıları sürükleyin.",
+          "type": "p"
+        },
+        {
+          "text": "Eğim ve Noktadan",
+          "type": "h3"
+        },
+        {
+          "text": "Eğim &amp; Nokta modunu seçin ve eğimi ile doğru üzerindeki bir noktayı girin. Hesaplayıcı b = y₁ − mx₁'i bulur ve ardından denklemi yazar.",
+          "type": "p"
+        },
+        {
+          "text": "İki Noktadan",
+          "type": "h3"
+        },
+        {
+          "text": "İki Nokta modunu seçin ve her iki noktayı girin. Hesaplayıcı eğimi iki noktadan bulur, ardından y-kesim noktasını, sonra denklemi.",
+          "type": "p"
+        },
+        {
+          "text": "Denklemi Dönüştürün",
+          "type": "h3"
+        },
+        {
+          "text": "Denklemi Dönüştür modunu seçin ve herhangi bir kabul edilen biçimde doğrusal bir denklem girin, örneğin 2x + 4y = 12. Hesaplayıcı bunu y = mx + b olarak yeniden yazar ve eğimi ile kesim noktalarını gösterir.",
+          "type": "p"
+        },
+        {
+          "text": "Y-Kesim Noktasını Bulun",
+          "type": "h3"
+        },
+        {
+          "text": "Y-Kesim Noktasını Bul modunu seçin ve doğrusal bir denklem girin. Hesaplayıcı, işlem gösterilerek b'yi — doğrunun y eksenini kestiği y değerini — döndürür.",
+          "type": "p"
+        }
+      ],
+      "h2": "Eğim-Kesim Formu Hesaplayıcı Nasıl Kullanılır",
+      "id": "how-to-use"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Aşağıdaki her örnek tam hesaplamayı gösterir. Yukarıdaki hesaplayıcıya yüklemek için “Örnek Dene”yi seçin.",
+          "type": "p"
+        },
+        {
+          "answer": "Cevap: y = 3x + 1. y-kesim noktası 1 ve x-kesim noktası −1/3'tür.",
+          "given": "Verilen: eğim m = 3 ve nokta (2, 7).",
+          "mode": "two-points",
+          "steps": [
+            "y-kesim noktasını bulun: b = y₁ − mx₁ = 7 − 3 × 2 = 7 − 6 = 1.",
+            "m = 3 ve b = 1'i y = mx + b'ye koyun.",
+            "x-kesim noktası −b / m = −1 / 3'tür."
+          ],
+          "title": "Örnek 1 — Eğim ve bir nokta",
+          "type": "example",
+          "values": {
+            "x1": "2",
+            "x2": "0",
+            "y1": "7",
+            "y2": "1"
+          }
+        },
+        {
+          "answer": "Cevap: y = −0.5x + 3. Eğim −1/2 ve y-kesim noktası 3'tür.",
+          "given": "Verilen: 2x + 4y = 12.",
+          "mode": "two-points",
+          "steps": [
+            "A = 2, B = 4 ve C = 12'yi belirleyin.",
+            "Eğimi bulun: m = −A / B = −2 / 4 = −1/2.",
+            "y-kesim noktasını bulun: b = C / B = 12 / 4 = 3."
+          ],
+          "title": "Örnek 2 — Standart biçimli denklemi dönüştürün",
+          "type": "example",
+          "values": {
+            "x1": "0",
+            "x2": "6",
+            "y1": "3",
+            "y2": "0"
+          }
+        },
+        {
+          "answer": "Cevap: y = −0.5x. Doğru orijinden geçer.",
+          "given": "Verilen: eğim m = −1/2 ve y-kesim noktası b = 0.",
+          "mode": "two-points",
+          "steps": [
+            "m = −1/2 ve b = 0'ı y = mx + b'ye koyun.",
+            "Denklem y = −0.5x'tir.",
+            "Doğru orijinden (0, 0) geçer."
+          ],
+          "title": "Örnek 3 — Orijinden geçen doğru",
+          "type": "example",
+          "values": {
+            "x1": "0",
+            "x2": "2",
+            "y1": "0",
+            "y2": "-1"
+          }
+        }
+      ],
+      "h2": "Eğim-Kesim Formu Hesaplayıcı Örnekleri",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Dikey doğrular.** Dikey bir doğrunun eğimi tanımsızdır, bu yüzden y = mx + b olarak yazılamaz. Denklemi x = a'dır; burada a ortak x koordinatıdır. Hesaplayıcı eğim-kesim biçimi yerine bunu bildirir.",
+          "type": "p"
+        },
+        {
+          "text": "**Yatay doğrular.** Yatay bir doğrunun eğimi 0'dır, bu yüzden eğim-kesim biçimi y = b'dir. b = 0 olmadıkça x-kesim noktası yoktur.",
+          "type": "p"
+        },
+        {
+          "text": "**x-kesim noktaları.** Eğim sıfır değilse, x-kesim noktası −b / m'dir. y = 0 doğrusu x ekseninin kendisidir, bu yüzden üzerindeki her nokta bir x-kesim noktasıdır; sıfırdan farklı yatay bir doğrunun hiç x-kesim noktası yoktur.",
+          "type": "p"
+        },
+        {
+          "text": "**Dejenere denklemler.** 0x + 0y = 0 gibi bir denklem her nokta tarafından sağlanır ve 0x + 0y = 5'in hiç çözümü yoktur. Hiçbiri benzersiz bir doğru belirlemez, bu yüzden hiçbirinin eğim-kesim biçimi yoktur.",
+          "type": "p"
+        }
+      ],
+      "h2": "Özel Durumlar ve Sınırlamalar",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "iki noktadan, bir denklemden veya yükselme ve mesafeden bir doğrunun eğimini bulun.",
+              "href": "/",
+              "name": "Eğim Hesaplayıcı"
+            },
+            {
+              "description": "bilinen eğimli, bilinen bir noktadan geçen bir doğru yazın.",
+              "href": "/point-slope-form-calculator/",
+              "name": "Nokta-Eğim Formu Hesaplayıcı"
+            },
+            {
+              "description": "iki noktadan bir doğrunun her biçimini bulun.",
+              "href": "/line-equation-calculator/",
+              "name": "Doğru Denklemi Hesaplayıcı"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "İlgili Hesaplayıcılar",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Sıkça Sorulan Sorular",
+    "items": [
+      {
+        "answer": "Eğim-kesim biçimi y = mx + b'dir; burada m doğrunun eğimi, b ise y-kesim noktasıdır. Doğru y eksenini (0, b) noktasında keser. Bir denklemden eğimi ve y-kesim noktasını okumanın en doğrudan yoludur.",
+        "question": "Bir doğrunun eğim-kesim biçimi nedir?"
+      },
+      {
+        "answer": "b = y₁ − mx₁ kullanın. Eğimi ve noktayı y = mx + b'ye koyun ve b için çözün. Örneğin, eğim 3 ve nokta (2, 7) ile: b = 7 − 3 × 2 = 7 − 6 = 1, yani doğru y = 3x + 1'dir.",
+        "question": "Eğimi ve bir noktayı bildiğinizde b'yi nasıl bulursunuz?"
+      },
+      {
+        "answer": "B sıfır değilken, eğim m = −A / B ve y-kesim noktası b = C / B'dir. Örneğin, 2x + 4y = 12, m = −2 / 4 = −1/2 ve b = 12 / 4 = 3 verir, yani eğim-kesim biçimi y = −0.5x + 3'tür.",
+        "question": "Standart biçim Ax + By = C eğim-kesim biçimine nasıl dönüştürülür?"
+      },
+      {
+        "answer": "Dikey bir doğrunun eğimi tanımsızdır, çünkü iki noktası arasındaki yatay değişim sıfırdır ve sıfıra bölme tanımlı değildir. Eğim-kesim biçimi tanımlı bir eğim gerektirir, bu yüzden dikey bir doğru bunun yerine x = a olarak yazılır; burada a ortak x koordinatıdır.",
+        "question": "Dikey bir doğru neden y = mx + b olarak yazılamaz?"
+      },
+      {
+        "answer": "Eğim sıfır değilse, x-kesim noktası x = −b / m'dir. y = 3x + 1 için x-kesim noktası −1/3'tür. y = 0 dışındaki yatay bir doğrunun x-kesim noktası yoktur ve y = 0 doğrusunun sonsuz sayıda x-kesim noktası vardır, çünkü o x ekseninin kendisidir.",
+        "question": "y = mx + b'nin x-kesim noktası nedir?"
+      },
+      {
+        "answer": "Yatay bir doğrunun eğimi 0'dır, bu yüzden eğim-kesim biçimi y = b'dir; burada b doğrunun yüksekliğidir. Örneğin, (0, 5) ve (3, 5) noktalarından geçen doğru y = 5'tir.",
+        "question": "Yatay bir doğrunun eğim-kesim biçimi nasıldır?"
+      },
+      {
+        "answer": "Denklem zaten y = mx + b biçimindeyse, y-kesim noktası sabit terim b'dir. Standart biçim Ax + By = C ise, y-kesim noktası b = C / B'dir. Bu hesaplayıcının Y-Kesim Noktasını Bul modunu kullanıp denklemi doğrudan da girebilirsiniz.",
+        "question": "Bir denklemden y-kesim noktası nasıl bulunur?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Eğim-Kesim Formu Hesaplayıcı Nasıl Kullanılır",
+    "steps": [
+      {
+        "name": "Eğim ve Y-Kesim Noktasından",
+        "text": "Eğim & Kesim Noktası modunu seçin ve m ile b'yi girin. Hesaplayıcı y = mx + b'yi hemen yazar. m değiştikçe doğrunun y-kesim noktası etrafında döndüğünü, b değiştikçe yukarı veya aşağı hareket ettiğini görmek için kaydırıcıları sürükleyin."
+      },
+      {
+        "name": "Eğim ve Noktadan",
+        "text": "Eğim & Nokta modunu seçin ve eğimi ile doğru üzerindeki bir noktayı girin. Hesaplayıcı b = y₁ − mx₁'i bulur ve ardından denklemi yazar."
+      },
+      {
+        "name": "İki Noktadan",
+        "text": "İki Nokta modunu seçin ve her iki noktayı girin. Hesaplayıcı eğimi iki noktadan bulur, ardından y-kesim noktasını, sonra denklemi."
+      },
+      {
+        "name": "Denklemi Dönüştürün",
+        "text": "Denklemi Dönüştür modunu seçin ve herhangi bir kabul edilen biçimde doğrusal bir denklem girin, örneğin 2x + 4y = 12. Hesaplayıcı bunu y = mx + b olarak yeniden yazar ve eğimi ile kesim noktalarını gösterir."
+      },
+      {
+        "name": "Y-Kesim Noktasını Bulun",
+        "text": "Y-Kesim Noktasını Bul modunu seçin ve doğrusal bir denklem girin. Hesaplayıcı, işlem gösterilerek b'yi — doğrunun y eksenini kestiği y değerini — döndürür."
+      }
+    ]
+  },
+  "tryIt": "Örnek Dene",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Ana Sayfa"
+    },
+    {
+      "label": "Eğim-Kesim Formu Hesaplayıcı"
+    }
+  ],
+  "authorNote": "<strong>Yazar: James Smith</strong><br />\nBu sayfadaki matematiksel içerik CalculatorSlope yayın standartlarına uyar:\nformüller doğrulanmıştır, örnekler hesaplayıcının kendisinden çalışılmıştır ve\nözel durumlar açıkça belirtilmiştir.\nFormüllerin ve örneklerin nasıl denetlendiğini öğrenmek için <a href=\"/editorial-policy/\">Yayın Politikası</a> sayfasına bakın."
+}

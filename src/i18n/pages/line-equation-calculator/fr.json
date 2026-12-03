@@ -1,0 +1,412 @@
+{
+  "slug": "line-equation-calculator",
+  "title": "Calculateur d’équation de droite – Les quatre formes 2027",
+  "description": "Trouvez l’équation d’une droite à partir de deux points ou d’un point et d’une pente en 2027. Obtenez les formes pente-ordonnée à l’origine, point-pente, standard et générale avec les étapes.",
+  "h1": "Calculateur d’équation de droite",
+  "lead": "Le **Calculateur d'équation d'une droite** trouve l'équation de la droite passant par deux points ou passant par un point avec une pente connue. Obtenez toutes les formes de la même ligne (pente à l'origine, point-pente, standard et générale) avec des étapes et un graphique interactif.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Calculatrice d'équation d'une droite",
+      "modeLabel": "Mode calculatrice",
+      "modeTwoPoints": "Deux points",
+      "modePointSlope": "Point et pente",
+      "dragTip": "Astuce : faites glisser les points sur le graphique ou utilisez les touches fléchées lorsqu'un point est mis au point. Les coordonnées ci-dessous se mettent à jour automatiquement.",
+      "pointALabel": "Point A",
+      "pointBLabel": "Point B",
+      "pointLabel": "Indiquer",
+      "slopeLabel": "Pente (m)",
+      "inputHint": "Entrez un nombre, un nombre décimal ou une fraction.",
+      "pointSlopeHint": "Entrez un point sur la ligne et la pente.",
+      "calculateButton": "Calculer",
+      "resetButton": "Réinitialiser",
+      "tryExampleButton": "Essayez un exemple",
+      "resultsHeading": "Résultat",
+      "resultEmptyInitial": "Entrez les coordonnées de deux points pour calculer l'équation de la droite.",
+      "resultLabel": "Équation de la droite",
+      "copyButton": "Copier le résultat",
+      "graphSummary": "Graphique",
+      "zoomInButton": "Zoomer",
+      "zoomOutButton": "Zoom arrière",
+      "graphResetButton": "Réinitialiser le graphique",
+      "detailsSummary": "Résultats détaillés",
+      "detailSlope": "Pente (m)",
+      "detailSlopeIntercept": "Forme pente-ordonnée à l’origine",
+      "detailPointSlope": "Forme point-pente",
+      "detailStandard": "Forme standard",
+      "detailGeneral": "Forme général",
+      "detailYIntercept": "Interception Y (b)",
+      "detailXIntercept": "Interception X",
+      "detailClassification": "Classification",
+      "stepsHeading": "Solution étape par étape",
+      "stepsEmpty": "Les étapes de calcul apparaîtront ici après avoir calculé l’équation de la droite.",
+      "graphTitle": "Graphique linéaire",
+      "graphDescription": "Graphique interactif montrant la ligne. Faites glisser un point pour le modifier ou utilisez les touches fléchées lorsqu'un point est mis au point.",
+      "graphAriaLabel": "Graphique de coordonnées interactif",
+      "graphEmptyText": "Entrez des valeurs pour tracer la ligne."
+    },
+    "templates": {
+      "errorDistinctPoints": "Entrez deux points distincts pour déterminer une ligne unique.",
+      "errorEmpty": "Vérifiez les entrées ci-dessus - l'équation de la droite ne peut pas encore être calculée.",
+      "graphDescEmpty": "Aucun graphique n'est encore affiché. Entrez des valeurs valides pour tracer la ligne.",
+      "graphDescVertical": "Graphique de la ligne verticale {equation} passant par {pointA} et {pointB}. La pente n'est pas définie.",
+      "graphDescLine": "Graphique de la ligne passant par {pointA} et {pointB}. Son équation est {equation}.",
+      "noteVertical": "Ligne verticale : la pente n'est pas définie, il n'y a donc pas d'pente-ordonnée à l’origine ou de forme point-pente.",
+      "noteHorizontal": "Ligne horizontale — la pente est 0.",
+      "noteNegative": "Pente négative — la ligne tombe de gauche à droite.",
+      "notePositive": "Pente positive — la ligne monte de gauche à droite.",
+      "classificationVertical": "Ligne verticale",
+      "classificationZero": "Pente nulle",
+      "classificationNegative": "Pente négative",
+      "classificationPositive": "Pente positive",
+      "statusVertical": "Ligne verticale {equation}. La pente n'est pas définie.",
+      "statusResult": "L'équation de la droite est {equation}.",
+      "statusReset": "Réinitialisation de la calculatrice. Entrez des valeurs pour calculer l'équation de la droite.",
+      "copyTitle": "Calculateur d'équation d'une droite - CalculatorSlope",
+      "copyPoints": "Points : A {pointA}, B {pointB}",
+      "copySlope": "Pente : {slope}",
+      "copySlopeUndefined": "Pente : indéfinie",
+      "copySlopeIntercept": "Forme d'pente-ordonnée à l’origine : {form}",
+      "copySlopeInterceptEmpty": "Forme d'pente-ordonnée à l’origine : -",
+      "copyPointSlope": "Forme point-pente : {form}",
+      "copyPointSlopeEmpty": "Forme point-pente : —",
+      "copyStandard": "Forme standard : {equation}",
+      "copyGeneral": "Forme générale : {equation}",
+      "copyYIntercept": "Interception Y : {value}",
+      "copyYInterceptEmpty": "Interception Y : –",
+      "copyXIntercept": "Interception X : {value}",
+      "copyXInterceptEmpty": "Interception X : –",
+      "copySuccess": "Copié dans le presse-papiers.",
+      "copyFailed": "Échec de la copie : sélectionnez les résultats manuellement.",
+      "detailSlopeUndefined": "Indéfini",
+      "detailSlopeApprox": "{slope} (≈ {decimal})",
+      "detailXInterceptEvery": "Chaque point sur la ligne",
+      "graphRunLabel": "Course : {run}",
+      "graphRiseLabel": "Montée : {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphUndefinedSlope": "Pente indéfinie",
+      "graphYIntPrefix": "y-int",
+      "graphXIntPrefix": "x-int",
+      "graphPointAriaDraggable": "Pointez {name} sur ({x}, {y}). Utilisez les touches fléchées pour le déplacer.",
+      "graphPointAriaStatic": "Pointez {name} sur ({x}, {y})",
+      "stepTitleFindB": "Étape {n} : trouver l'ordonnée à l'origine",
+      "stepFindBFormula": "b = y₁ − mx₁",
+      "stepFindBSubstitution": "b = {y1} − {m} × {x1} = {y1} − {mx1} = {b}",
+      "stepFindBDetail": "Remplacez le premier point par y = mx + b et résolvez b.",
+      "stepFindBResult": "b = {b}",
+      "stepTitleGeneralForm": "Étape {n} : Rédiger les formes standards et généraux",
+      "stepGeneralFormFormula": "(y₁ − y₂)x + (x₂ − x₁)y = x₂y₁ − x₁y₂",
+      "stepGeneralFormSubstitution": "({y1} − {y2})x + ({x2} − {x1})y = {x2} × {y1} − {x1} × {y2}",
+      "stepGeneralFormSubstitutionRaw": "({y1} − {y2})x + ({x2} − {x1})y = {x2} × {y1} − {x1} × {y2} — c'est-à-dire {raw}",
+      "stepGeneralFormDetail": "La forme générale découle directement de ces deux points. La simplification donne la forme standard Ax + By = C.",
+      "stepTitleStateResult": "Étape {n} : énoncer le résultat",
+      "stepStateResultDetail": "Toutes ces formes décrivent la même ligne : pente à l’origine {slopeIntercept}, point-pente {pointSlope} et forme standard {standard}.",
+      "stepTitleIdentifyPS": "Etape {n} : Identifier le point et la pente",
+      "stepIdentifyPSDetail": "La droite passe par {point}, donc x₁ = {x1} et y₁ = {y1}. La pente est m = {m}.",
+      "stepIdentifyPSResult": "Point {point}, m = {m}",
+      "stepTitleWriteSI": "Étape {n} : Écrivez la forme d'origine de la pente",
+      "stepWriteSIFormula": "y = mx + b",
+      "stepWriteSIDetail": "Remplacez m par {m} et b par {b}.",
+      "stepTitleWritePS": "Étape {n} : Écrire la forme point-pente",
+      "stepWritePSFormula": "y − y₁ = m(x − x₁)",
+      "stepWritePSDetailTwoPoints": "Utilisez le point A {point} comme ancre.",
+      "stepWritePSDetailPoint": "Utilisez {point} comme point d'ancrage.",
+      "stepTitleWriteEquation": "Étape {n} : Écrire l'équation de la droite",
+      "stepIdenticalDetail": "Deux points identiques ne déterminent pas une droite unique, il n’y a donc pas d’équation à écrire.",
+      "stepIdenticalResult": "Pas de ligne unique",
+      "stepVerticalStateDetail": "Une ligne verticale n’a pas de pente, elle n’a donc pas de forme pente-ordonnée à l’origine ou de forme point-pente. Son équation est {standard}."
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Équation d'un diagramme de calcul de ligne : y = 2x + 1 via (1, 3) et (4, 9)",
+          "caption": "Calculateur d'équation d'une ligne - y = 2x + 1 via (1, 3) et (4, 9)",
+          "height": 300,
+          "src": "/images/line-equation-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "L'équation d'une droite est une équation dont les solutions sont exactement les points de cette droite. Un point se trouve sur la droite lorsque ses coordonnées satisfont à l’équation, et aucun autre point ne le fait. Deux points distincts déterminent exactement une droite, donc deux points suffisent pour trouver son équation.",
+          "type": "p"
+        },
+        {
+          "text": "Une ligne peut être écrite sous plusieurs formes. La forme d'origine de la pente montre la pente et l'ordonnée à l'origine. La forme Point-pente affiche un point et la pente. La forme standard et la forme générale utilisent des coefficients entiers. Ils semblent différents, mais ils décrivent la même ligne : tout point qui satisfait une forme les satisfait toutes.",
+          "type": "p"
+        }
+      ],
+      "h2": "Quelle est l’équation d’une droite ?",
+      "id": "what-is-the-equation-of-a-line"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Tout commence par la pente entre les deux points :",
+          "type": "p"
+        },
+        {
+          "tex": "m = \\frac{y_2 - y_1}{x_2 - x_1}",
+          "type": "formula"
+        },
+        {
+          "text": "Ensuite, l'ordonnée à l'origine vient du premier point :",
+          "type": "p"
+        },
+        {
+          "tex": "b = y_1 - mx_1",
+          "type": "formula"
+        },
+        {
+          "text": "Avec m et b connus, la droite peut être écrite sous forme d'ordonnée à l'origine de la pente et sous forme point-pente :",
+          "type": "p"
+        },
+        {
+          "tex": "y = mx + b",
+          "type": "formula"
+        },
+        {
+          "tex": "y - y_1 = m(x - x_1)",
+          "type": "formula"
+        },
+        {
+          "text": "La forme standard utilise des coefficients entiers, Ax + By = C :",
+          "type": "p"
+        },
+        {
+          "tex": "Ax + By = C",
+          "type": "formula"
+        },
+        {
+          "text": "La forme générale est construite directement à partir des deux points, et elle fonctionne également pour les lignes verticales, car elle ne se divise jamais par le changement horizontal :",
+          "type": "p"
+        },
+        {
+          "tex": "(y_1 - y_2)x + (x_2 - x_1)y = x_2y_1 - x_1y_2",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Symbole",
+            "Signification"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Pente de la ligne"
+            ],
+            [
+              "<em>b</em>",
+              "Interception Y"
+            ],
+            [
+              "<em>x&#8321;, y&#8321;</em>",
+              "Coordonnées du premier point"
+            ],
+            [
+              "<em>x&#8322;, y&#8322;</em>",
+              "Coordonnées du deuxième point"
+            ],
+            [
+              "<em>A, B, C</em>",
+              "Coefficients entiers de la forme standard"
+            ]
+          ],
+          "type": "table"
+        }
+      ],
+      "h2": "Formules d'équation d'une droite",
+      "id": "equation-of-a-line-formulas"
+    },
+    {
+      "blocks": [
+        {
+          "text": "À partir de deux points",
+          "type": "h3"
+        },
+        {
+          "text": "Choisissez le mode Deux points et entrez les deux points. La calculatrice trouve la pente, puis l'ordonnée à l'origine, puis écrit la ligne sous la forme pente à l'origine, point-pente, standard et générale. Faites glisser l'un des points du graphique pour modifier la ligne et regardez les quatre formes se mettre à jour ensemble.",
+          "type": "p"
+        },
+        {
+          "text": "A partir d'un point et d'une pente",
+          "type": "h3"
+        },
+        {
+          "text": "Choisissez le mode Point & Pente et entrez un point et la pente. La calculatrice trouve l'ordonnée à l'origine de b = y₁ − mx₁ et écrit les quatre mêmes formes.",
+          "type": "p"
+        }
+      ],
+      "h2": "Comment utiliser le Calculateur d’équation de droite",
+      "id": "how-to-use"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Chaque exemple ci-dessous montre le calcul complet. Sélectionnez &ldquo;Try This Sample&rdquo; pour le charger dans la calculatrice ci-dessus.",
+          "type": "p"
+        },
+        {
+          "answer": "Réponse : y = 2x + 1, y − 3 = 2(x − 1) et 2x − y = −1 — toutes sur la même ligne.",
+          "given": "Étant donné : (1, 3) et (4, 9).",
+          "mode": "two-points",
+          "steps": [
+            "Trouvez la pente : m = (9 − 3) / (4 − 1) = 6 / 3 = 2.",
+            "Trouvez l'ordonnée à l'origine : b = 3 − 2 × 1 = 1.",
+            "Forme d'origine de la pente : y = 2x + 1.",
+            "Forme point-pente : y − 3 = 2(x − 1).",
+            "Forme standard et générale : 2x − y = −1."
+          ],
+          "title": "Exemple 1 — Deux points, les quatre formes",
+          "type": "example",
+          "values": {
+            "x1": "1",
+            "x2": "4",
+            "y1": "3",
+            "y2": "9"
+          }
+        },
+        {
+          "answer": "Réponse : x = 4. La pente n'est pas définie.",
+          "given": "Étant donné : (4, 1) et (4, 7).",
+          "mode": "two-points",
+          "steps": [
+            "Les coordonnées x sont égales, donc la course est 0 et la pente n'est pas définie.",
+            "La ligne est verticale, elle n’a donc pas de forme pente-ordonnée à l’origine ou de forme point-pente.",
+            "La forme générale donne x = 4."
+          ],
+          "title": "Exemple 2 — Ligne verticale",
+          "type": "example",
+          "values": {
+            "x1": "4",
+            "x2": "4",
+            "y1": "1",
+            "y2": "7"
+          }
+        },
+        {
+          "answer": "Réponse : y = 5. La pente est 0 et la ligne est horizontale.",
+          "given": "Étant donné : (0, 5) et (3, 5).",
+          "mode": "two-points",
+          "steps": [
+            "Trouvez la pente : m = (5 − 5) / (3 − 0) = 0 / 3 = 0.",
+            "Trouvez l'ordonnée à l'origine : b = 5 − 0 × 0 = 5.",
+            "La forme d'origine de la pente est y = 0x + 5, ce qui se simplifie en y = 5."
+          ],
+          "title": "Exemple 3 — Ligne horizontale",
+          "type": "example",
+          "values": {
+            "x1": "0",
+            "x2": "3",
+            "y1": "5",
+            "y2": "5"
+          }
+        }
+      ],
+      "h2": "Exemples de Calculateur d’équation de droite",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Lignes verticales.** Lorsque les deux points partagent la même coordonnée x, la pente n'est pas définie et la ligne est x = a. Il n’existe pas de forme pente-ordonnée à l’origine ou de forme point-pente, mais les formes standard et généraux fonctionnent toujours.",
+          "type": "p"
+        },
+        {
+          "text": "**Lignes horizontales.** Lorsque les deux points partagent la même coordonnée y, la pente est 0 et la ligne est y = b. Il n'a pas d'abscisse à l'origine à moins que b = 0, auquel cas la ligne est l'axe des x lui-même.",
+          "type": "p"
+        },
+        {
+          "text": "**Points identiques.** Deux points identiques ne déterminent pas une ligne unique, il n'y a donc pas d'équation à trouver.",
+          "type": "p"
+        }
+      ],
+      "h2": "Cas particuliers et limitations",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "trouver la pente d’une droite à partir de deux points, d’une équation, ou de la montée et de la course.",
+              "href": "/",
+              "name": "Calculateur de pente"
+            },
+            {
+              "description": "écrire une ligne passant par un point connu avec une pente connue.",
+              "href": "/point-slope-form-calculator/",
+              "name": "Calculateur de forme point-pente"
+            },
+            {
+              "description": "écrivez une ligne sous la forme y = mx + b.",
+              "href": "/slope-intercept-form-calculator/",
+              "name": "Calculateur de forme pente-ordonnée à l’origine"
+            },
+            {
+              "description": "trouver une ligne parallèle ou perpendiculaire à une ligne donnée passant par un point.",
+              "href": "/parallel-perpendicular-line-calculator/",
+              "name": "Calculateur de droites parallèles et perpendiculaires"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Calculatrices associées",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Questions fréquentes",
+    "items": [
+      {
+        "answer": "Trouvez d’abord la pente avec m = (y₂ − y₁) / (x₂ − x₁). Trouvez ensuite l'ordonnée à l'origine avec b = y₁ − mx₁. L'équation est y = mx + b. Par exemple, les points (1, 3) et (4, 9) donnent m = 2 et b = 1, donc l'équation est y = 2x + 1.",
+        "question": "Comment trouver l’équation d’une droite à partir de deux points ?"
+      },
+      {
+        "answer": "La même ligne peut être écrite sous forme d'pente-ordonnée à l’origine (y = mx + b), sous forme de point-pente (y − y₁ = m(x − x₁)), sous forme standard (Ax + By = C) et sous forme générale ((y₁ − y₂)x + (x₂ − x₁)y = x₂y₁ − x₁y₂). Chaque forme affiche la même ligne sous un angle différent : la forme pente à l'origine montre la pente et l'origine, la forme point-pente montre un point et la pente, et les formes standard et généraux utilisent des coefficients entiers.",
+        "question": "Quelles sont les différentes formes de l’équation d’une droite ?"
+      },
+      {
+        "answer": "Une ligne verticale a l’équation x = a, où a est la coordonnée x partagée par chaque point de la ligne. Par exemple, les points (4, 1) et (4, 7) donnent la droite x = 4. Une ligne verticale n’a pas de pente, elle n’a donc pas de forme pente-ordonnée à l’origine ou de forme point-pente.",
+        "question": "Comment trouver l’équation d’une droite verticale ?"
+      },
+      {
+        "answer": "La forme générale construite à partir de deux points (x₁, y₁) et (x₂, y₂) est (y₁ − y₂)x + (x₂ − x₁)y = x₂y₁ − x₁y₂. Cela fonctionne pour chaque ligne, y compris les lignes verticales, car il ne se divise jamais par le changement horizontal. Après simplification, cela correspond à la forme standard Ax + By = C.",
+        "question": "Quelle est la forme générale d’une ligne ?"
+      },
+      {
+        "answer": "Oui. Les formes sont des réarrangements les uns des autres, et non des lignes différentes. Pour les points (1, 3) et (4, 9), y = 2x + 1, y − 3 = 2(x − 1) et 2x − y = −1 décrivent tous la même droite : tout point qui en satisfait un les satisfait tous.",
+        "question": "Est-ce que tous les formes décrivent la même ligne ?"
+      },
+      {
+        "answer": "Deux points identiques ne déterminent pas une ligne unique – une infinité de lignes passent par un seul point – il n’y a donc pas d’équation à trouver. La calculatrice signale que les points ne déterminent pas une ligne unique.",
+        "question": "Et si les deux points étaient identiques ?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Comment utiliser le Calculateur d’équation de droite",
+    "steps": [
+      {
+        "name": "À partir de deux points",
+        "text": "Choisissez le mode Deux points et entrez les deux points. La calculatrice trouve la pente, puis l'ordonnée à l'origine, puis écrit la ligne sous la forme pente à l'origine, point-pente, standard et générale. Faites glisser l'un des points du graphique pour modifier la ligne et regardez les quatre formes se mettre à jour ensemble."
+      },
+      {
+        "name": "A partir d'un point et d'une pente",
+        "text": "Choisissez le mode Point & Pente et entrez un point et la pente. La calculatrice trouve l'ordonnée à l'origine de b = y₁ − mx₁ et écrit les quatre mêmes formes."
+      }
+    ]
+  },
+  "tryIt": "Essayer cet exemple",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Accueil"
+    },
+    {
+      "label": "Calculateur d’équation de droite"
+    }
+  ],
+  "authorNote": "<strong>Auteur : James Smith</strong><br />\nLe contenu mathématique de cette page suit les normes éditoriales de CalculatorSlope : les formules sont vérifiées, les exemples sont tirés de la calculatrice elle-même et les cas particuliers sont indiqués clairement.\nConsultez la <a href=\"/editorial-policy/\">politique éditoriale</a> pour savoir comment les formules et les exemples sont vérifiés."
+}

@@ -1,0 +1,375 @@
+{
+  "slug": "linear-regression-calculator",
+  "title": "直線回帰計算機 – 最適適合直線とR² 2027",
+  "description": "2027年、データ点を通る最小二乗法の最適適合直線を計算します。傾き、切片、R²、相関、標準誤差、残差、プロットを取得します。",
+  "h1": "直線回帰計算機",
+  "lead": "**直線回帰計算機**は、データ点の集合を通る最小二乗法の最適適合直線を求めます。表に点を入力すると、傾き、切片、R²、相関、標準誤差、残差を示すインタラクティブな散布図が得られます。",
+  "introBlocks": [
+    {
+      "type": "lead",
+      "text": "回帰直線は**最適適合**であり、2点を通る正確な直線ではありません。点がすべて1本の直線上にない場合、すべての点を通る直線は存在しません — 回帰直線は、すべての点に一度に最も近づく直線です。"
+    }
+  ],
+  "calculator": {
+    "ui": {
+      "graphBestFitLabel": "最適適合直線",
+      "graphEmptyText": "散布図を描くには、少なくとも2点を入力してください。",
+      "calculatorHeading": "直線回帰計算機",
+      "tableHint": "表に座標ペアを入力してください。計算機は、それらすべてを通る最小二乗法の最適適合直線を当てはめます。",
+      "tablePointHeader": "点",
+      "tableXHeader": "X",
+      "tableYHeader": "Y",
+      "tableRemoveHeader": "行を削除",
+      "addRowButton": "行を追加",
+      "inputHint": "数値、小数、または分数を入力してください。少なくとも2点が必要で、x値はすべて等しくてはなりません。",
+      "calculateButton": "回帰を計算",
+      "resetButton": "リセット",
+      "tryExampleButton": "例を試す",
+      "resultsHeading": "結果",
+      "resultEmptyInitial": "回帰直線を計算するには、少なくとも2点を入力してください。",
+      "copyButton": "結果をコピー",
+      "graphSummary": "グラフ",
+      "detailsSummary": "詳細な結果",
+      "detailSlope": "傾き（正確）",
+      "detailIntercept": "y切片（正確）",
+      "detailEquation": "回帰方程式",
+      "detailRSquared": "R²",
+      "detailCorrelation": "相関 (r)",
+      "detailStdError": "標準誤差",
+      "detailPointsUsed": "使用した点",
+      "residualsHeading": "予測値と残差",
+      "residualsPredictedHeader": "予測値 ŷ",
+      "residualsResidualHeader": "残差 (y − ŷ)",
+      "stepsHeading": "ステップバイステップの解法",
+      "stepsEmpty": "計算ステップは、回帰直線を計算した後にここに表示されます。"
+    },
+    "templates": {
+      "theRegressionCannotBeCalculated": "回帰を計算できません。",
+      "step1CountThePoints": "ステップ1: 点を数え、合計を加算する",
+      "thereArePointsTheSums": "{p0}点あります。最小二乗法に必要な合計はΣx = {p1}、Σy = {p2}、Σxy = {p3}、Σx² = {p4}です。",
+      "nΣxΣyΣxyΣx²": "N = {p0}、Σx = {p1}、Σy = {p2}、Σxy = {p3}、Σx² = {p4}",
+      "step2WriteTheLeast": "ステップ2: 最小二乗法の傾きの公式を書く",
+      "mNΣxyΣxΣyNΣx²Σx": "m = (NΣxy − ΣxΣy) / (NΣx² − (Σx)²)",
+      "theLeastSquaresSlopeIs": "最小二乗法の傾きは、点から直線までの垂直距離の二乗和をできるだけ小さくする値です。",
+      "step3SubstituteTheSums": "ステップ3: 合計を代入する",
+      "m²": "m = ({p0} × {p1} − {p2} × {p3}) / ({p4} × {p5} − ({p6})²)",
+      "replaceNΣxΣyΣxy": "N、Σx、Σy、Σxy、Σx²をその値に置き換えます。",
+      "m": "m = {p0}",
+      "step4FindTheIntercept": "ステップ4: 平均点を通して切片を求める",
+      "bȲMX": "b = ȳ − m·x̄",
+      "b": "b = {p0} − {p1} × {p2}",
+      "theBestFitLineAlways": "最適適合直線は常に平均点(x̄, ȳ) = ({p0}, {p1})を通ります。",
+      "b2": "b = {p0}",
+      "step5WriteTheRegression": "ステップ5: 回帰方程式を書く",
+      "substituteTheSlopeAndIntercept": "傾きと切片をy = mx + bに代入します。",
+      "step6MeasureTheFit": "ステップ6: R²で適合度を測る",
+      "r²1SSresSStot": "R² = 1 − SSres / SStot",
+      "allYValuesAreEqual": "すべてのy値が等しいため、直線が説明するyの変動はありません。R²はここでは未定義であり、0でも1でもありません。",
+      "r²MeansAboutOfThe": "R² = {p0}は、yの変動の約{p1}%が直線によって説明されることを意味します。残りの変動は残差にあります。",
+      "r²IsUndefinedAllY": "R²は未定義です（すべてのy値が等しい）。",
+      "r²": "R² = {p0}",
+      "scatterPlotWithBestFit": "最適適合直線付き散布図",
+      "scatterPlotOfTheData": "データ点と最小二乗法の最適適合直線、破線の残差セグメントを示す散布図。点をドラッグして変更するか、点にフォーカスした状態で矢印キーを使ってください。",
+      "row": "行{p0}: {p1}",
+      "checkTheInputsAboveThe": "上の入力を確認してください — 回帰はまだ計算できません。",
+      "noScatterPlotIsShown": "散布図はまだ表示されていません。有効な値を入力して点を描いてください。",
+      "r²IsUndefinedHereAll": "R²はここでは未定義です（すべてのy値が等しい）。",
+      "r²AboutOfTheVariation": "R² = {p0} — yの変動の約{p1}%が直線によって説明されます。",
+      "strongLinearFitThePoints": "強い線形適合 — 点は最適適合直線の近くにあります。",
+      "moderateLinearFitThePoints": "中程度の線形適合 — 点は直線に沿っていますが、ばらつきが目立ちます。",
+      "weakLinearFitAStraight": "弱い線形適合 — 直線は変動の一部しか説明しません。",
+      "theBestFitLineIs": "すべてのy値が同じであるため、最適適合直線は水平です。",
+      "undefined": "未定義",
+      "undefinedNeedsMoreThan2": "未定義（2点より多く必要）",
+      "p": "P{p0} {p1}",
+      "scatterPlotOfPointsWith": "{p0}点の散布図と最適適合直線{p1}。",
+      "r²IsUndefinedBecauseAll": "R²は未定義です。すべてのy値が等しいためです。",
+      "r²2": "R² = {p0}。",
+      "dashedRedSegmentsShowEach": "赤い破線のセグメントは各点の残差、点から直線までの垂直距離を示します。",
+      "bestFitLineSlopeIntercept": "最適適合直線: 傾き{p0}、切片{p1}",
+      "r²IsUndefined": "。R²は未定義です。",
+      "r²3": "、R²{p0}。",
+      "p2": "P{p0}",
+      "pointXValue": "点{p0}のX値",
+      "pointYValue": "点{p0}のY値",
+      "remove": "削除",
+      "removePoint": "点{p0}を削除",
+      "enterAtLeastTwoPoints": "回帰直線を計算するには、少なくとも2点を入力してください。",
+      "calculatorResetEnterValuesTo": "計算機がリセットされました。値を入力して回帰直線を計算してください。",
+      "linearRegressionCalculatorCalculatorSlope": "直線回帰計算機 — CalculatorSlope",
+      "points": "点: {p0}",
+      "bestFitLine": "最適適合直線: {p0}",
+      "slope": "傾き: {p0}",
+      "intercept": "切片: {p0}",
+      "r²UndefinedAllYValues": "R²: 未定義（すべてのy値が等しい）",
+      "r²4": "R²: {p0}",
+      "correlationRUndefined": "相関係数r: 未定義",
+      "correlationR": "相関係数r: {p0}",
+      "standardErrorUndefined": "標準誤差: 未定義",
+      "standardError": "標準誤差: {p0}",
+      "copiedToClipboard": "クリップボードにコピーしました。",
+      "copyFailedSelectTheResults": "コピーに失敗しました — 結果を手動で選択してください。",
+      "graphPointAriaDraggable": "点{n}（{x}, {y}）。矢印キーを使って移動してください。",
+      "graphPointAriaStatic": "点{n}（{x}, {y}）",
+      "graphPointValueText": "({x}, {y})",
+      "graphPointLabel": "P{n} ({x}, {y})"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-linear-regression",
+      "h2": "直線回帰とは何ですか？",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/linear-regression-calculator-diagram.svg",
+          "alt": "直線回帰計算機の図: y = 2x + 1、R² = 1 — 直線上の点",
+          "caption": "直線回帰計算機 — y = 2x + 1、R² = 1 — 直線上の点",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "直線回帰は、データ点(x, y)の集合に直線y = mx + bを当てはめます。直線は最小二乗法で選ばれます。点と直線の間の垂直距離の二乗和 — 残差 — を最小化します。その結果は、データセット全体にわたってyがxとともにどのように変化するかを最もよく要約する、1本の直線です。"
+        },
+        {
+          "type": "p",
+          "text": "傾きmは、xが1単位増加するごとにyがどれだけ変化するかを示します。切片bは、直線がy軸と交わるy値です。R²、決定係数は、直線がyの変動のどれだけを説明するかを示します。R² = 1は完全な適合で、値が低いほど直線の周りのばらつきが大きいことを意味します。"
+        },
+        {
+          "type": "p",
+          "text": "直線回帰は、直線関係が有用な要約となるあらゆる場所で使われます。傾向分析、機器の校正、単純な予測です。データのパターンを説明しますが、それ自体でxがyを引き起こすことを証明するものではありません。"
+        }
+      ]
+    },
+    {
+      "id": "linear-regression-formula",
+      "h2": "直線回帰の公式",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "最小二乗法の傾きと切片は、データに対する4つの合計から計算されます:"
+        },
+        {
+          "type": "formula",
+          "tex": "m = \\frac{N\\sum xy - \\sum x \\sum y}{N\\sum x^2 - (\\sum x)^2}"
+        },
+        {
+          "type": "formula",
+          "tex": "b = \\bar{y} - m\\bar{x}"
+        },
+        {
+          "type": "formula",
+          "tex": "R^2 = 1 - \\frac{SS_{res}}{SS_{tot}}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "記号",
+            "意味"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "回帰傾き（最適適合傾き）"
+            ],
+            [
+              "<em>b</em>",
+              "最適適合直線のy切片"
+            ],
+            [
+              "<em>N</em>",
+              "データ点の数"
+            ],
+            [
+              "<em>&Sigma;x, &Sigma;y, &Sigma;xy, &Sigma;x&sup2;</em>",
+              "すべての点に対する合計"
+            ],
+            [
+              "<em>x&#772;, &#375;</em>",
+              "x値の平均とy値の平均"
+            ],
+            [
+              "<em>SS<sub>res</sub></em>",
+              "残差の二乗和（実際のy − 予測されたy）"
+            ],
+            [
+              "<em>SS<sub>tot</sub></em>",
+              "yの平均からの差の二乗和"
+            ],
+            [
+              "<em>R&sup2;</em>",
+              "決定係数、0から1まで（すべてのy値が等しい場合は未定義）"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "最適適合直線は常に平均点(x&#772;, &#375;)を通ります。相関係数rはR²の符号付き平方根です。傾きと同じ符号を持ち、−1から+1の範囲です。"
+        }
+      ]
+    },
+    {
+      "id": "how-to-calculate",
+      "h2": "直線回帰計算機の使い方",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "データ点を入力する"
+        },
+        {
+          "type": "p",
+          "text": "各点ごとに行を追加し、そのx値とy値を入力します。少なくとも2点が必要で、x値はすべて等しくてはなりません。さらに点を追加するには行を追加を使い、行を削除するには削除を使います。"
+        },
+        {
+          "type": "h3",
+          "text": "最適適合直線を読む"
+        },
+        {
+          "type": "p",
+          "text": "回帰を計算を押します。計算機は、可能な場合は正確な分数で傾きと切片、回帰方程式、R²、相関、推定値の標準誤差を示します。"
+        },
+        {
+          "type": "h3",
+          "text": "散布図と残差を確認する"
+        },
+        {
+          "type": "p",
+          "text": "散布図は点、最適適合直線、各残差（点から直線までの垂直距離）に対する赤い破線のセグメントを描きます。グラフ上の点をドラッグすると、直線とR²がどう反応するかを確認できます。残差表には、すべての点の予測値と残差が記載されています。"
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "直線回帰計算機の例",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "以下の各例は、完全な計算を示しています。上の計算機に読み込むには&ldquo;この例を試す&rdquo;を選択してください。"
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"example-list\">\n<article class=\"example-card\">\n<h3>例1 — 直線上の点</h3>\n<p class=\"example-given\">\n与えられた条件: (1, 3)、(3, 7)、(5, 11)。\n</p>\n<ol>\n<li>\n合計はN = 3、Σx = 9、Σy = 21、\nΣxy = 79、Σx² = 35です。\n</li>\n<li>\n傾きの公式に代入する: m = (3 × 79 − 9 ×\n21) / (3 × 35 − 9²) = 48 / 24 = 2。\n</li>\n<li>\n切片はb = 7 − 2 × 3 = 1です。すべての点が\nちょうど直線上にあるため、R² = 1です。\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\n答え: y = 2x + 1、傾き2、切片1、R² = 1。\n回帰直線は、点を通る正確な直線です。\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-regression\ndata-points=\"1,3;3,7;5,11\"\n>\nこの例を試す\n</button>\n</article>\n<article class=\"example-card\">\n<h3>例2 — 散らばった点</h3>\n<p class=\"example-given\">\n与えられた条件: (1, 2)、(2, 4)、(3, 5)、(4, 4)、(5, 5)。\n</p>\n<ol>\n<li>\n合計はN = 5、Σx = 15、Σy = 20、\nΣxy = 66、Σx² = 55です。\n</li>\n<li>\n傾きの公式に代入する: m = (5 × 66 − 15 ×\n20) / (5 × 55 − 15²) = 30 / 50 = 3/5。\n</li>\n<li>\n切片はb = 4 − (3/5) × 3 = 11/5 = 2.2なので、\n直線はy = (3/5)x + 11/5です。\n</li>\n<li>\n残差は−4/5、3/5、1、−3/5、−1/5で、\nR² = 3/5 = 0.6になります。\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\n答え: y = (3/5)x + 11/5、傾き0.6、切片2.2、\nR² = 0.6、r ≈ 0.7746。1本の直線は5つの点すべてを\n通りません — これが最適適合です。\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-regression\ndata-points=\"1,2;2,4;3,5;4,4;5,5\"\n>\nこの例を試す\n</button>\n</article>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "特殊なケースと制限",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**2点。** ちょうど2点の場合、回帰直線はそれらを通る正確な直線であり、R² = 1です。直線を当てはめた後に残る自由度がないため、標準誤差は2点では未定義です。"
+        },
+        {
+          "type": "p",
+          "text": "**すべてのyが等しい。** 最適適合直線は傾き0の水平な直線です。R²は未定義であり、0でも1でもありません。説明するyの変動がないためです。"
+        },
+        {
+          "type": "p",
+          "text": "**すべてのxが等しい。** 点は垂直な直線上にあります。一意の最小二乗直線は存在せず、計算機は傾きを示す代わりにそのことを述べます。"
+        },
+        {
+          "type": "p",
+          "text": "**非線形データ。** 直線は曲がったデータには間違ったモデルであり、R²は低くなります。回帰は関係がほぼ線形であることを前提としています。R²が低いことは、直線を信頼する前に散布図を見るべきサインです。"
+        },
+        {
+          "type": "p",
+          "text": "**外れ値。** 他の点から遠く離れた1つの点は、直線を自分の方へ引っ張ることがあります。最小二乗法は大きな残差を大きく罰するためです。残差表で、異常に大きな残差を持つ点を確認してください。"
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "関連する計算機",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "傾き計算機",
+              "href": "/",
+              "description": "2点間、方程式、または上昇と水平距離から正確な傾きを求めます。"
+            },
+            {
+              "name": "表とグラフによる傾き計算機",
+              "href": "/table-slope-calculator/",
+              "description": "値の表から傾きを求め、点が同一直線上にあるかを確認し、区間の傾きを読み取ります。"
+            },
+            {
+              "name": "NumPy傾き計算機",
+              "href": "/numpy-slope-calculator/",
+              "description": "np.polyfitと同じ最小二乗適合で、実行可能なPythonコード付き。"
+            },
+            {
+              "name": "すべての傾き計算機",
+              "href": "/calculators/",
+              "description": "このウェブサイトのすべてのツールを閲覧します。"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "よくある質問",
+    "items": [
+      {
+        "question": "傾きと直線回帰の傾きの違いは何ですか？",
+        "answer": "2点の傾きは、2つの特定の点の間の正確な傾きを与えます。回帰の傾きは、データセット全体に対する最適な全体の傾きを与えます。ちょうど2点の場合、両方の方法は同じ結果を与えます。すべてが1本の直線上にない3点以上の場合、回帰はすべての点にわたる二乗誤差の合計を最小化する傾きを求めます。"
+      },
+      {
+        "question": "R²は適合度について何を教えてくれますか？",
+        "answer": "R²は、適合した直線が説明するyの変動の割合です。R² = 1は、すべての点がちょうど直線上にあることを意味します。R² = 0.6は、直線が変動の約60%を説明することを意味します。R²が低いことは、傾きが間違っていることを意味しません — 直線がデータの一部しか説明せず、他の変数や曲がった関係が関与している可能性があることを意味します。"
+      },
+      {
+        "question": "rとR²の違いは何ですか？",
+        "answer": "r（相関係数）は−1から+1の範囲で、線形関係の方向と強さを示します。R²は0から1の範囲で、説明された分散の割合のみを示します。R² = r²です。r = −0.9（強い負の相関）の相関はR² = 0.81を与え、R²は方向の情報を失います。"
+      },
+      {
+        "question": "なぜすべてのy値が等しい場合、R²は未定義なのですか？",
+        "answer": "すべてのy値が同じ場合、直線が説明するyの変動はありません — 全平方和はゼロであり、R²はゼロによる除算が必要になります。計算機は、その場合に0や1の値をでっち上げるのではなく、R²を未定義として報告します。最適適合直線は傾き0の水平な直線です。"
+      },
+      {
+        "question": "直線回帰で将来の値を予測できますか？",
+        "answer": "はい、注意して。将来のx値を方程式y = mx + bに代入して、予測されるyを得ます。データの範囲内での予測（内挿）は、範囲外での予測（外挿）よりも信頼できます。標準誤差は、予測が通常実際の値からどれだけ外れるかの目安を与えます。"
+      },
+      {
+        "question": "すべてのx値が等しい場合、どうなりますか？",
+        "answer": "点は垂直な直線上にあり、それらを通る一意の最小二乗直線はありません — 傾きはゼロによる除算が必要になります。計算機は、誤解を招く傾きを示す代わりに、点に適合する一意の直線がないことを報告します。"
+      },
+      {
+        "question": "推定値の標準誤差とは何ですか？",
+        "answer": "標準誤差は、データ点から回帰直線までの典型的な距離で、yと同じ単位です。標準誤差0.89は、予測が通常約0.89 y単位外れることを意味します。残差の二乗和を(N − 2)で割った値の平方根として計算されるため、2点より多く必要です。"
+      }
+    ]
+  },
+  "howto": {
+    "name": "直線回帰計算機の使い方",
+    "steps": [
+      {
+        "name": "データ点を入力する",
+        "text": "各点ごとに行を追加し、そのx値とy値を入力します。少なくとも2点が必要で、x値はすべて等しくてはなりません。さらに点を追加するには行を追加を使い、行を削除するには削除を使います。"
+      },
+      {
+        "name": "最適適合直線を読む",
+        "text": "回帰を計算を押します。計算機は、可能な場合は正確な分数で傾きと切片、回帰方程式、R²、相関、推定値の標準誤差を示します。"
+      },
+      {
+        "name": "散布図と残差を確認する",
+        "text": "散布図は点、最適適合直線、各残差（点から直線までの垂直距離）に対する赤い破線のセグメントを描きます。グラフ上の点をドラッグすると、直線とR²がどう反応するかを確認できます。残差表には、すべての点の予測値と残差が記載されています。"
+      }
+    ]
+  },
+  "tryIt": "この例を試す",
+  "breadcrumbs": [
+    {
+      "label": "ホーム",
+      "href": "/"
+    },
+    {
+      "label": "直線回帰計算機"
+    }
+  ],
+  "authorNote": "<strong>著者: James Smith</strong><br />\nこのページの数学コンテンツは、CalculatorSlopeの\n<a href=\"/editorial-policy/\">編集基準</a>に従っています。公式は\n検証され、例は計算機自体から作成され、\n特殊なケースは明確に述べられています。"
+}

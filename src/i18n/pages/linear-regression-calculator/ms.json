@@ -1,0 +1,375 @@
+{
+  "slug": "linear-regression-calculator",
+  "title": "Kalkulator Regresi Linear – Garis Padanan Terbaik & R² 2027",
+  "description": "Kira garis padanan terbaik kuasa dua terkecil melalui titik data anda pada 2027. Dapatkan cerun, pintasan, R², korelasi, ralat piawai, baki dan plot.",
+  "h1": "Kalkulator Regresi Linear",
+  "lead": "**Kalkulator Regresi Linear** mencari garis padanan terbaik kuasa dua terkecil melalui satu set titik data. Masukkan titik anda dalam jadual untuk mendapatkan cerun, pintasan, R², korelasi, ralat piawai dan plot serakan interaktif dengan baki ditunjukkan.",
+  "introBlocks": [
+    {
+      "type": "lead",
+      "text": "Garis regresi ialah **padanan terbaik**, bukan garis tepat melalui dua titik. Apabila titik anda tidak semuanya terletak pada satu garis lurus, tiada satu garis pun melalui setiap titik — garis regresi ialah garis yang paling hampir dengan kesemuanya sekali gus."
+    }
+  ],
+  "calculator": {
+    "ui": {
+      "graphBestFitLabel": "Garis padanan terbaik",
+      "graphEmptyText": "Masukkan sekurang-kurangnya dua titik untuk melukis plot serakan.",
+      "calculatorHeading": "Kalkulator regresi linear",
+      "tableHint": "Masukkan pasangan koordinat dalam jadual. Kalkulator memadankan garis padanan terbaik kuasa dua terkecil melalui kesemuanya.",
+      "tablePointHeader": "Titik",
+      "tableXHeader": "X",
+      "tableYHeader": "Y",
+      "tableRemoveHeader": "Buang baris",
+      "addRowButton": "Tambah baris",
+      "inputHint": "Masukkan nombor, perpuluhan atau pecahan. Sekurang-kurangnya dua titik diperlukan, dan nilai x tidak boleh semuanya sama.",
+      "calculateButton": "Kira Regresi",
+      "resetButton": "Set Semula",
+      "tryExampleButton": "Cuba Contoh",
+      "resultsHeading": "Keputusan",
+      "resultEmptyInitial": "Masukkan sekurang-kurangnya dua titik untuk mengira garis regresi.",
+      "copyButton": "Salin Keputusan",
+      "graphSummary": "Graf",
+      "detailsSummary": "Keputusan terperinci",
+      "detailSlope": "Cerun (tepat)",
+      "detailIntercept": "Pintasan-Y (tepat)",
+      "detailEquation": "Persamaan regresi",
+      "detailRSquared": "R²",
+      "detailCorrelation": "Korelasi (r)",
+      "detailStdError": "Ralat piawai",
+      "detailPointsUsed": "Titik digunakan",
+      "residualsHeading": "Nilai diramal dan baki",
+      "residualsPredictedHeader": "ŷ diramal",
+      "residualsResidualHeader": "Baki (y − ŷ)",
+      "stepsHeading": "Penyelesaian langkah demi langkah",
+      "stepsEmpty": "Langkah pengiraan akan muncul di sini selepas anda mengira garis regresi."
+    },
+    "templates": {
+      "theRegressionCannotBeCalculated": "Regresi tidak dapat dikira.",
+      "step1CountThePoints": "Langkah 1: Kira titik dan jumlahkan hasil tambah",
+      "thereArePointsTheSums": "Terdapat {p0} titik. Hasil tambah yang diperlukan untuk kuasa dua terkecil ialah Σx = {p1}, Σy = {p2}, Σxy = {p3}, dan Σx² = {p4}.",
+      "nΣxΣyΣxyΣx²": "N = {p0}, Σx = {p1}, Σy = {p2}, Σxy = {p3}, Σx² = {p4}",
+      "step2WriteTheLeast": "Langkah 2: Tulis formula cerun kuasa dua terkecil",
+      "mNΣxyΣxΣyNΣx²Σx": "m = (NΣxy − ΣxΣy) / (NΣx² − (Σx)²)",
+      "theLeastSquaresSlopeIs": "Cerun kuasa dua terkecil ialah nilai yang menjadikan jumlah jarak menegak kuasa dua dari titik ke garis sekecil mungkin.",
+      "step3SubstituteTheSums": "Langkah 3: Gantikan hasil tambah",
+      "m²": "m = ({p0} × {p1} − {p2} × {p3}) / ({p4} × {p5} − ({p6})²)",
+      "replaceNΣxΣyΣxy": "Gantikan N, Σx, Σy, Σxy, dan Σx² dengan nilai masing-masing.",
+      "m": "m = {p0}",
+      "step4FindTheIntercept": "Langkah 4: Cari pintasan melalui titik min",
+      "bȲMX": "b = ȳ − m·x̄",
+      "b": "b = {p0} − {p1} × {p2}",
+      "theBestFitLineAlways": "Garis padanan terbaik sentiasa melalui titik min (x̄, ȳ) = ({p0}, {p1}).",
+      "b2": "b = {p0}",
+      "step5WriteTheRegression": "Langkah 5: Tulis persamaan regresi",
+      "substituteTheSlopeAndIntercept": "Gantikan cerun dan pintasan ke dalam y = mx + b.",
+      "step6MeasureTheFit": "Langkah 6: Ukur padanan dengan R²",
+      "r²1SSresSStot": "R² = 1 − SSres / SStot",
+      "allYValuesAreEqual": "Semua nilai y sama, jadi tiada variasi dalam y untuk dijelaskan oleh garis. R² tidak tertakrif di sini, bukan 0 atau 1.",
+      "r²MeansAboutOfThe": "R² = {p0} bermaksud kira-kira {p1}% variasi dalam y dijelaskan oleh garis. Variasi selebihnya berada dalam baki.",
+      "r²IsUndefinedAllY": "R² tidak tertakrif (semua nilai y sama).",
+      "r²": "R² = {p0}",
+      "scatterPlotWithBestFit": "Plot serakan dengan garis padanan terbaik",
+      "scatterPlotOfTheData": "Plot serakan titik data dengan garis padanan terbaik kuasa dua terkecil dan segmen baki berputus-putus. Seret satu titik untuk mengubahnya, atau gunakan kekunci anak panah apabila satu titik difokuskan.",
+      "row": "Baris {p0}: {p1}",
+      "checkTheInputsAboveThe": "Semak input di atas — regresi belum dapat dikira.",
+      "noScatterPlotIsShown": "Tiada plot serakan ditunjukkan lagi. Masukkan nilai yang sah untuk melukis titik.",
+      "r²IsUndefinedHereAll": "R² tidak tertakrif di sini (semua nilai y sama).",
+      "r²AboutOfTheVariation": "R² = {p0} — kira-kira {p1}% variasi dalam y dijelaskan oleh garis.",
+      "strongLinearFitThePoints": "Padanan linear yang kuat — titik terletak hampir dengan garis padanan terbaik.",
+      "moderateLinearFitThePoints": "Padanan linear yang sederhana — titik mengikut satu garis, dengan serakan yang ketara.",
+      "weakLinearFitAStraight": "Padanan linear yang lemah — garis lurus hanya menjelaskan sebahagian variasi.",
+      "theBestFitLineIs": "Garis padanan terbaik mengufuk kerana setiap nilai y sama.",
+      "undefined": "Tidak tertakrif",
+      "undefinedNeedsMoreThan2": "Tidak tertakrif (memerlukan lebih daripada 2 titik)",
+      "p": "P{p0} {p1}",
+      "scatterPlotOfPointsWith": "Plot serakan {p0} titik dengan garis padanan terbaik {p1}.",
+      "r²IsUndefinedBecauseAll": "R² tidak tertakrif kerana semua nilai y sama.",
+      "r²2": "R² = {p0}.",
+      "dashedRedSegmentsShowEach": "Segmen merah berputus-putus menunjukkan baki setiap titik, jarak menegak dari titik ke garis.",
+      "bestFitLineSlopeIntercept": "Garis padanan terbaik: cerun {p0}, pintasan {p1}",
+      "r²IsUndefined": ". R² tidak tertakrif.",
+      "r²3": ", R² {p0}.",
+      "p2": "P{p0}",
+      "pointXValue": "Nilai X Titik {p0}",
+      "pointYValue": "Nilai Y Titik {p0}",
+      "remove": "Buang",
+      "removePoint": "Alih keluar titik {p0}",
+      "enterAtLeastTwoPoints": "Masukkan sekurang-kurangnya dua titik untuk mengira garis regresi.",
+      "calculatorResetEnterValuesTo": "Kalkulator ditetapkan semula. Masukkan nilai untuk mengira garis regresi.",
+      "linearRegressionCalculatorCalculatorSlope": "Kalkulator Regresi Linear — CalculatorSlope",
+      "points": "Titik: {p0}",
+      "bestFitLine": "Garis padanan terbaik: {p0}",
+      "slope": "Cerun: {p0}",
+      "intercept": "Pintasan: {p0}",
+      "r²UndefinedAllYValues": "R²: tidak tertakrif (semua nilai y sama)",
+      "r²4": "R²: {p0}",
+      "correlationRUndefined": "Korelasi r: tidak tertakrif",
+      "correlationR": "Korelasi r: {p0}",
+      "standardErrorUndefined": "Ralat piawai: tidak tertakrif",
+      "standardError": "Ralat piawai: {p0}",
+      "copiedToClipboard": "Disalin ke papan klip.",
+      "copyFailedSelectTheResults": "Salinan gagal — pilih keputusan secara manual.",
+      "graphPointAriaDraggable": "Titik {n} pada ({x}, {y}). Gunakan kekunci anak panah untuk menggerakkannya.",
+      "graphPointAriaStatic": "Titik {n} pada ({x}, {y})",
+      "graphPointValueText": "({x}, {y})",
+      "graphPointLabel": "P{n} ({x}, {y})"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-linear-regression",
+      "h2": "Apakah Regresi Linear?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/linear-regression-calculator-diagram.svg",
+          "alt": "Gambar rajah Kalkulator Regresi Linear: y = 2x + 1, R² = 1 — titik pada garis lurus",
+          "caption": "Kalkulator Regresi Linear — y = 2x + 1, R² = 1 — titik pada garis lurus",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Regresi linear memadankan garis lurus, y = mx + b, kepada satu set titik data (x, y). Garis dipilih dengan kaedah kuasa dua terkecil: ia meminimumkan jumlah jarak menegak kuasa dua — baki — antara titik dan garis. Hasilnya ialah satu garis lurus yang paling baik meringkaskan bagaimana y berubah dengan x merentasi seluruh set data."
+        },
+        {
+          "type": "p",
+          "text": "Cerun m memberitahu anda berapa banyak y berubah bagi setiap peningkatan satu unit dalam x. Pintasan b ialah nilai y di mana garis melintasi paksi-y. R², pekali penentuan, memberitahu anda berapa banyak variasi dalam y yang dijelaskan oleh garis: R² = 1 ialah padanan sempurna, dan nilai yang lebih rendah bermaksud lebih banyak serakan di sekitar garis."
+        },
+        {
+          "type": "p",
+          "text": "Regresi linear digunakan di mana-mana hubungan garis lurus ialah ringkasan yang berguna: analisis trend, penentukuran instrumen, dan ramalan mudah. Ia menghuraikan corak dalam data; ia sendiri tidak membuktikan bahawa x menyebabkan y."
+        }
+      ]
+    },
+    {
+      "id": "linear-regression-formula",
+      "h2": "Formula Regresi Linear",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cerun dan pintasan kuasa dua terkecil dikira daripada empat hasil tambah ke atas data:"
+        },
+        {
+          "type": "formula",
+          "tex": "m = \\frac{N\\sum xy - \\sum x \\sum y}{N\\sum x^2 - (\\sum x)^2}"
+        },
+        {
+          "type": "formula",
+          "tex": "b = \\bar{y} - m\\bar{x}"
+        },
+        {
+          "type": "formula",
+          "tex": "R^2 = 1 - \\frac{SS_{res}}{SS_{tot}}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Simbol",
+            "Maksud"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Cerun regresi (cerun padanan terbaik)"
+            ],
+            [
+              "<em>b</em>",
+              "Pintasan-Y garis padanan terbaik"
+            ],
+            [
+              "<em>N</em>",
+              "Bilangan titik data"
+            ],
+            [
+              "<em>&Sigma;x, &Sigma;y, &Sigma;xy, &Sigma;x&sup2;</em>",
+              "Hasil tambah ke atas semua titik"
+            ],
+            [
+              "<em>x&#772;, &#375;</em>",
+              "Min nilai x dan min nilai y"
+            ],
+            [
+              "<em>SS<sub>res</sub></em>",
+              "Jumlah baki kuasa dua (y sebenar tolak y diramal)"
+            ],
+            [
+              "<em>SS<sub>tot</sub></em>",
+              "Jumlah perbezaan kuasa dua daripada min y"
+            ],
+            [
+              "<em>R&sup2;</em>",
+              "Pekali penentuan, dari 0 hingga 1 (tidak tertakrif apabila semua nilai y sama)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Garis padanan terbaik sentiasa melalui titik min (x&#772;, &#375;). Pekali korelasi r ialah punca kuasa dua bertanda bagi R²: ia mempunyai tanda yang sama dengan cerun dan berjulat dari −1 hingga +1."
+        }
+      ]
+    },
+    {
+      "id": "how-to-calculate",
+      "h2": "Cara Menggunakan Kalkulator Regresi Linear",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Masukkan titik data"
+        },
+        {
+          "type": "p",
+          "text": "Tambah satu baris bagi setiap titik dan masukkan nilai x dan y-nya. Anda memerlukan sekurang-kurangnya dua titik, dan nilai x tidak boleh semuanya sama. Gunakan Tambah baris untuk lebih banyak titik dan Alih keluar untuk membuang satu baris."
+        },
+        {
+          "type": "h3",
+          "text": "Baca garis padanan terbaik"
+        },
+        {
+          "type": "p",
+          "text": "Tekan Kira Regresi. Kalkulator menunjukkan cerun dan pintasan sebagai pecahan tepat di mana mungkin, persamaan regresi, R², korelasi dan ralat piawai anggaran."
+        },
+        {
+          "type": "h3",
+          "text": "Semak plot serakan dan baki"
+        },
+        {
+          "type": "p",
+          "text": "Plot serakan melukis titik, garis padanan terbaik dan segmen merah berputus-putus bagi setiap baki — jarak menegak dari satu titik ke garis. Seret satu titik pada graf untuk melihat bagaimana garis dan R² bertindak balas. Jadual baki menyenaraikan nilai diramal dan baki bagi setiap titik."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Contoh Kalkulator Regresi Linear",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Setiap contoh di bawah menunjukkan pengiraan penuh. Pilih &ldquo;Cuba Contoh Ini&rdquo; untuk memuatkannya ke dalam kalkulator di atas."
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"example-list\">\n<article class=\"example-card\">\n<h3>Contoh 1 — Titik pada garis lurus</h3>\n<p class=\"example-given\">\nDiketahui: (1, 3), (3, 7), (5, 11).\n</p>\n<ol>\n<li>\nHasil tambahnya ialah N = 3, &Sigma;x = 9, &Sigma;y = 21,\n&Sigma;xy = 79, &Sigma;x&sup2; = 35.\n</li>\n<li>\nGantikan ke dalam formula cerun: m = (3 × 79 − 9 ×\n21) / (3 × 35 − 9&sup2;) = 48 / 24 = 2.\n</li>\n<li>\nPintasannya ialah b = 7 − 2 × 3 = 1. Setiap titik terletak\ntepat pada garis, jadi R² = 1.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nJawapan: y = 2x + 1, cerun 2, pintasan 1, R² = 1. Garis\nregresi ialah garis tepat melalui titik-titik itu.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-regression\ndata-points=\"1,3;3,7;5,11\"\n>\nCuba Contoh Ini\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Contoh 2 — Titik berserakan</h3>\n<p class=\"example-given\">\nDiketahui: (1, 2), (2, 4), (3, 5), (4, 4), (5, 5).\n</p>\n<ol>\n<li>\nHasil tambahnya ialah N = 5, &Sigma;x = 15, &Sigma;y = 20,\n&Sigma;xy = 66, &Sigma;x&sup2; = 55.\n</li>\n<li>\nGantikan ke dalam formula cerun: m = (5 × 66 − 15 ×\n20) / (5 × 55 − 15&sup2;) = 30 / 50 = 3/5.\n</li>\n<li>\nPintasannya ialah b = 4 − (3/5) × 3 = 11/5 = 2.2, jadi\ngarisnya ialah y = (3/5)x + 11/5.\n</li>\n<li>\nBakinya ialah −4/5, 3/5, 1, −3/5, −1/5, memberikan\nR² = 3/5 = 0.6.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nJawapan: y = (3/5)x + 11/5, cerun 0.6, pintasan 2.2,\nR² = 0.6, r ≈ 0.7746. Tiada satu garis pun melalui\nkelima-lima titik — ini padanan terbaik.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-regression\ndata-points=\"1,2;2,4;3,5;4,4;5,5\"\n>\nCuba Contoh Ini\n</button>\n</article>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Kes Khas dan Batasan",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Dua titik.** Dengan tepat dua titik, garis regresi ialah garis tepat melaluinya, dan R² = 1. Ralat piawai tidak tertakrif dengan dua titik, kerana tiada darjah kebebasan yang tinggal selepas memadankan satu garis."
+        },
+        {
+          "type": "p",
+          "text": "**Semua y sama.** Garis padanan terbaik mengufuk dengan cerun 0. R² tidak tertakrif, bukan 0 atau 1, kerana tiada variasi dalam y untuk dijelaskan."
+        },
+        {
+          "type": "p",
+          "text": "**Semua x sama.** Titik terletak pada garis menegak. Tiada garis kuasa dua terkecil yang unik, dan kalkulator menyatakan demikian dan bukannya menunjukkan cerun."
+        },
+        {
+          "type": "p",
+          "text": "**Data tidak linear.** Garis lurus ialah model yang salah bagi data melengkung, dan R² akan rendah. Regresi mengandaikan hubungan itu lebih kurang linear; R² yang rendah ialah tanda untuk melihat plot serakan sebelum mempercayai garis."
+        },
+        {
+          "type": "p",
+          "text": "**Nilai terpencil.** Satu titik yang jauh daripada yang lain boleh menarik garis ke arahnya, kerana kuasa dua terkecil menghukum baki besar dengan berat. Semak jadual baki untuk titik dengan baki yang luar biasa besar."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Kalkulator Berkaitan",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Kalkulator Cerun",
+              "href": "/",
+              "description": "mencari cerun tepat antara dua titik, daripada persamaan, atau daripada kenaikan dan larian."
+            },
+            {
+              "name": "Kalkulator Cerun daripada Jadual & Graf",
+              "href": "/table-slope-calculator/",
+              "description": "cari cerun daripada jadual nilai, semak sama ada titik-titik itu kolinear, dan baca cerun selang."
+            },
+            {
+              "name": "Kalkulator Cerun NumPy",
+              "href": "/numpy-slope-calculator/",
+              "description": "padanan kuasa dua terkecil yang sama seperti np.polyfit, dengan kod Python yang boleh dijalankan."
+            },
+            {
+              "name": "Semua Kalkulator Cerun",
+              "href": "/calculators/",
+              "description": "melihat setiap alat di laman web ini."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Soalan Lazim",
+    "items": [
+      {
+        "question": "Apakah perbezaan antara cerun dan cerun regresi linear?",
+        "answer": "Cerun dua titik memberikan cerun tepat antara dua titik tertentu. Cerun regresi memberikan cerun keseluruhan terbaik bagi seluruh set data. Dengan tepat dua titik, kedua-dua kaedah memberikan hasil yang sama. Dengan tiga titik atau lebih yang tidak semuanya terletak pada satu garis, regresi mencari cerun yang meminimumkan jumlah ralat kuasa dua merentasi semua titik."
+      },
+      {
+        "question": "Apakah yang diberitahu oleh R² tentang padanan?",
+        "answer": "R² ialah perkadaran variasi dalam y yang dijelaskan oleh garis yang dipadankan. R² = 1 bermaksud setiap titik terletak tepat pada garis. R² = 0.6 bermaksud garis menjelaskan kira-kira 60% variasi. R² yang rendah tidak bermaksud cerun salah — ia bermaksud garis lurus hanya sebahagiannya menghuraikan data, dan pemboleh ubah lain atau hubungan melengkung mungkin terlibat."
+      },
+      {
+        "question": "Apakah perbezaan antara r dan R²?",
+        "answer": "r (pekali korelasi) berjulat dari −1 hingga +1 dan menunjukkan arah dan kekuatan hubungan linear. R² berjulat dari 0 hingga 1 dan hanya menunjukkan perkadaran varians yang dijelaskan. R² = r². Korelasi r = −0.9 (negatif kuat) memberikan R² = 0.81, jadi R² kehilangan maklumat arah."
+      },
+      {
+        "question": "Mengapa R² tidak tertakrif apabila semua nilai y sama?",
+        "answer": "Apabila setiap nilai y sama, tiada variasi dalam y untuk dijelaskan oleh garis — jumlah kuasa dua keseluruhan ialah sifar, dan R² memerlukan pembahagian dengan sifar. Kalkulator melaporkan R² sebagai tidak tertakrif dalam kes itu, dan bukannya mencipta nilai 0 atau 1. Garis padanan terbaik mengufuk, dengan cerun 0."
+      },
+      {
+        "question": "Bolehkah saya meramal nilai masa depan dengan regresi linear?",
+        "answer": "Ya, dengan berhati-hati. Gantikan nilai x masa depan ke dalam persamaan y = mx + b untuk mendapatkan y yang diramal. Ramalan dalam julat data anda (interpolasi) lebih boleh dipercayai daripada ramalan di luarnya (ekstrapolasi). Ralat piawai memberikan gambaran sejauh mana ramalan biasanya tersasar daripada nilai sebenar."
+      },
+      {
+        "question": "Apakah yang berlaku apabila semua nilai x sama?",
+        "answer": "Titik terletak pada garis menegak, dan tiada garis kuasa dua terkecil yang unik melaluinya — cerun memerlukan pembahagian dengan sifar. Kalkulator melaporkan bahawa tiada garis unik yang sepadan dengan titik, dan bukannya menunjukkan cerun yang mengelirukan."
+      },
+      {
+        "question": "Apakah ralat piawai anggaran?",
+        "answer": "Ralat piawai ialah jarak biasa titik data daripada garis regresi, dalam unit yang sama dengan y. Ralat piawai 0.89 bermaksud ramalan biasanya tersasar kira-kira 0.89 unit-y. Ia dikira sebagai punca kuasa dua bagi jumlah baki kuasa dua dibahagi dengan (N − 2), jadi ia memerlukan lebih daripada dua titik."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Cara Menggunakan Kalkulator Regresi Linear",
+    "steps": [
+      {
+        "name": "Masukkan titik data",
+        "text": "Tambah satu baris bagi setiap titik dan masukkan nilai x dan y-nya. Anda memerlukan sekurang-kurangnya dua titik, dan nilai x tidak boleh semuanya sama. Gunakan Tambah baris untuk lebih banyak titik dan Alih keluar untuk membuang satu baris."
+      },
+      {
+        "name": "Baca garis padanan terbaik",
+        "text": "Tekan Kira Regresi. Kalkulator menunjukkan cerun dan pintasan sebagai pecahan tepat di mana mungkin, persamaan regresi, R², korelasi dan ralat piawai anggaran."
+      },
+      {
+        "name": "Semak plot serakan dan baki",
+        "text": "Plot serakan melukis titik, garis padanan terbaik dan segmen merah berputus-putus bagi setiap baki — jarak menegak dari satu titik ke garis. Seret satu titik pada graf untuk melihat bagaimana garis dan R² bertindak balas. Jadual baki menyenaraikan nilai diramal dan baki bagi setiap titik."
+      }
+    ]
+  },
+  "tryIt": "Cuba Contoh Ini",
+  "breadcrumbs": [
+    {
+      "label": "Laman Utama",
+      "href": "/"
+    },
+    {
+      "label": "Kalkulator Regresi Linear"
+    }
+  ],
+  "authorNote": "<strong>Pengarang: James Smith</strong><br />\nKandungan matematik di halaman ini mengikut CalculatorSlope\n<a href=\"/editorial-policy/\">piawaian editorial</a>: formula\ndisahkan, contoh dikerjakan daripada kalkulator itu sendiri, dan\nkes-kes khas dinyatakan dengan jelas."
+}

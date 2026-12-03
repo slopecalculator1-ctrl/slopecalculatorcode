@@ -1,0 +1,404 @@
+---
+/**
+ * SlopeCalculator.astro — homepage calculator shell.
+ * Static HTML rendered by Astro; interactivity is wired by
+ * src/lib/calculators/slopeCalculator.ts (single shared state, math engine
+ * as the source of truth). All five modes share one pair of points.
+ * Initial values are the worked example A(2, 3), B(6, 11) — calculated on load.
+ *
+ * i18n: all static labels/buttons/hints come from the `strings` prop
+ * (defaults to EN_STRINGS), and shared math error messages come from
+ * the `errors` prop (defaults to EN_ERRORS). Both props are serialised
+ * into <script type="application/json"> blocks and read by the module
+ * script, which passes them to initSlopeCalculator() — so the
+ * client-side strings match the server-rendered ones. (Do NOT use
+ * define:vars here: Astro inlines those scripts verbatim inside an
+ * IIFE, which breaks the `import` and leaves the calculator dead.)
+ * Initial result text is rendered from the same templates with the
+ * worked-example values, so the first paint is localised too — not
+ * English behind a JS run.
+ */
+import { EN_STRINGS, fillTemplate, type SlopeStrings } from '../../lib/calculators/slopeCalculator.js';
+import { EN_ERRORS, type SharedErrors } from '../../i18n/errors.js';
+
+export interface Props {
+	strings?: SlopeStrings;
+	errors?: SharedErrors;
+}
+
+const { strings = EN_STRINGS, errors = EN_ERRORS } = Astro.props;
+const ui = (key: string): string => strings.ui[key] ?? EN_STRINGS.ui[key] ?? key;
+const tpl = (key: string, vars: Record<string, string> = {}): string =>
+	fillTemplate(strings.templates[key] ?? EN_STRINGS.templates[key] ?? key, vars);
+
+// Initial (worked-example) result text, rendered from the templates.
+const initialDecimal = tpl('primaryDecimalExact', { decimal: '2' });
+const initialNote = tpl('primaryNotePositive');
+const initialGraphDesc = tpl('graphDescLine', {
+	pointA: '(2, 3)',
+	pointB: '(6, 11)',
+	direction: tpl('directionPositive'),
+	slope: '2',
+});
+const initialClassification = ui('classificationPositive');
+---
+
+<section class="calc-section" id="slope-calculator" aria-labelledby="calculator-heading">
+	<h2 id="calculator-heading" class="visually-hidden">{ui('calculatorHeading')}</h2>
+
+	<div
+		class="mode-tabs"
+		role="tablist"
+		aria-label={ui('modeLabel')}
+		id="mode-tabs"
+	>
+		<button
+			type="button"
+			role="tab"
+			id="tab-two-points"
+			aria-selected="true"
+			aria-controls="panel-points"
+			data-mode-tab="two-points"
+		>
+			{ui('modeTwoPoints')}
+		</button>
+		<button
+			type="button"
+			role="tab"
+			id="tab-equation"
+			aria-selected="false"
+			aria-controls="panel-equation"
+			data-mode-tab="equation"
+			tabindex="-1"
+		>
+			{ui('modeEquation')}
+		</button>
+		<button
+			type="button"
+			role="tab"
+			id="tab-rise-run"
+			aria-selected="false"
+			aria-controls="panel-rise-run"
+			data-mode-tab="rise-run"
+			tabindex="-1"
+		>
+			{ui('modeRiseRun')}
+		</button>
+		<button
+			type="button"
+			role="tab"
+			id="tab-graph"
+			aria-selected="false"
+			aria-controls="panel-points"
+			data-mode-tab="graph"
+			tabindex="-1"
+		>
+			{ui('modeGraph')}
+		</button>
+		<button
+			type="button"
+			role="tab"
+			id="tab-table"
+			aria-selected="false"
+			aria-controls="panel-table"
+			data-mode-tab="table"
+			tabindex="-1"
+		>
+			{ui('modeTable')}
+		</button>
+	</div>
+
+	<div class="calc-workspace">
+		<div class="calc-card" id="input-panel">
+			<!-- Two Points / Graph share the coordinate inputs -->
+			<div data-mode-panel="two-points" id="panel-points">
+				<p class="field-hint" id="graph-mode-hint" hidden>
+					{ui('graphModeHint')}
+				</p>
+				<div class="coord-grid">
+					<fieldset class="point-group">
+						<legend>{ui('pointALegend')}</legend>
+						<div class="coord-grid">
+							<div class="field">
+								<label for="x1">{ui('x1Label')}</label>
+								<input
+									id="x1"
+									name="x1"
+									inputmode="decimal"
+									autocomplete="off"
+									value="2"
+									aria-describedby="input-format-hint"
+								/>
+							</div>
+							<div class="field">
+								<label for="y1">{ui('y1Label')}</label>
+								<input
+									id="y1"
+									name="y1"
+									inputmode="decimal"
+									autocomplete="off"
+									value="3"
+									aria-describedby="input-format-hint"
+								/>
+							</div>
+						</div>
+					</fieldset>
+					<fieldset class="point-group">
+						<legend>{ui('pointBLegend')}</legend>
+						<div class="coord-grid">
+							<div class="field">
+								<label for="x2">{ui('x2Label')}</label>
+								<input
+									id="x2"
+									name="x2"
+									inputmode="decimal"
+									autocomplete="off"
+									value="6"
+									aria-describedby="input-format-hint"
+								/>
+							</div>
+							<div class="field">
+								<label for="y2">{ui('y2Label')}</label>
+								<input
+									id="y2"
+									name="y2"
+									inputmode="decimal"
+									autocomplete="off"
+									value="11"
+									aria-describedby="input-format-hint"
+								/>
+							</div>
+						</div>
+					</fieldset>
+				</div>
+				<p class="field-hint" id="input-format-hint">
+					{ui('inputHintPoints')}
+				</p>
+			</div>
+
+			<!-- Equation mode -->
+			<div data-mode-panel="equation" id="panel-equation" hidden>
+				<div class="field">
+					<label for="equation-input">{ui('equationLabel')}</label>
+					<input
+						id="equation-input"
+						name="equation"
+						inputmode="text"
+						autocomplete="off"
+						value="y = 2x − 1"
+						aria-describedby="equation-hint"
+					/>
+					<p class="field-hint" id="equation-hint">
+						{ui('equationHint')}
+					</p>
+				</div>
+			</div>
+
+			<!-- Rise & Run mode -->
+			<div data-mode-panel="rise-run" id="panel-rise-run" hidden>
+				<div class="coord-grid">
+					<div class="field">
+						<label for="rise-input">{ui('riseLabel')}</label>
+						<input
+							id="rise-input"
+							name="rise"
+							inputmode="decimal"
+							autocomplete="off"
+							value="8"
+							aria-describedby="input-format-hint"
+						/>
+					</div>
+					<div class="field">
+						<label for="run-input">{ui('runLabel')}</label>
+						<input
+							id="run-input"
+							name="run"
+							inputmode="decimal"
+							autocomplete="off"
+							value="4"
+							aria-describedby="input-format-hint"
+						/>
+					</div>
+				</div>
+			</div>
+
+			<!-- Table mode (basic) -->
+			<div data-mode-panel="table" id="panel-table" hidden>
+				<p class="field-hint">
+					{ui('tableHint')}
+				</p>
+				<div class="table-scroll">
+					<table class="table-editor" id="table-editor">
+						<thead>
+							<tr>
+								<th scope="col">{ui('tableHeaderA')}</th>
+								<th scope="col">{ui('tableHeaderB')}</th>
+								<th scope="col">{ui('tableHeaderX')}</th>
+								<th scope="col">{ui('tableHeaderY')}</th>
+								<th scope="col"><span class="visually-hidden">{ui('tableRemoveHeader')}</span></th>
+							</tr>
+						</thead>
+						<tbody id="table-body"></tbody>
+					</table>
+				</div>
+				<div class="calc-actions">
+					<button type="button" class="btn btn-secondary" id="add-row">
+						{ui('addRowButton')}
+					</button>
+				</div>
+				<div id="interval-slopes" class="result-note" aria-live="off"></div>
+			</div>
+
+			<div class="calc-actions">
+				<button type="button" class="btn btn-primary" id="calculate-btn">
+					{ui('calculateButton')}
+				</button>
+				<button type="button" class="btn btn-secondary" id="reset-btn">
+					{ui('resetButton')}
+				</button>
+				<button type="button" class="btn btn-ghost" id="try-example-btn">
+					{ui('tryExampleButton')}
+				</button>
+			</div>
+
+			<div
+				id="calc-error"
+				class="validation-message"
+				role="alert"
+				hidden
+			></div>
+			<p id="result-status" class="visually-hidden" aria-live="polite"></p>
+		</div>
+
+		<div class="calc-card" id="results-panel" aria-labelledby="results-heading">
+			<h3 id="results-heading" class="visually-hidden">{ui('resultsHeading')}</h3>
+			<div id="result-empty" class="result-empty" hidden>
+				{ui('resultEmptyInitial')}
+			</div>
+			<div id="result-content">
+				<p class="result-label">{ui('resultLabel')}</p>
+				<p class="result-primary" id="primary-slope">2</p>
+				<p class="text-small text-muted" id="primary-decimal">
+					{initialDecimal}
+				</p>
+				<p class="result-note" id="primary-note">
+					{initialNote}
+				</p>
+				<div class="calc-actions">
+					<button type="button" class="btn btn-secondary" id="copy-btn">
+						{ui('copyButton')}
+					</button>
+					<span
+						id="copy-feedback"
+						class="text-small text-muted"
+						role="status"
+						aria-live="polite"
+					></span>
+				</div>
+			</div>
+
+			<details id="graph-details" open>
+				<summary>{ui('graphSummary')}</summary>
+				<div class="graph-wrap">
+					<div id="graph-container"></div>
+				</div>
+				<div class="graph-controls">
+					<button type="button" class="btn btn-secondary" id="zoom-in">
+						{ui('zoomInButton')}
+					</button>
+					<button type="button" class="btn btn-secondary" id="zoom-out">
+						{ui('zoomOutButton')}
+					</button>
+					<button type="button" class="btn btn-secondary" id="graph-reset">
+						{ui('graphResetButton')}
+					</button>
+				</div>
+				<p class="graph-desc" id="graph-desc">
+					{initialGraphDesc}
+				</p>
+			</details>
+
+			<details id="details-details" open>
+				<summary>{ui('detailsSummary')}</summary>
+				<dl class="result-grid" id="result-grid">
+					<div class="result-item">
+						<dt>{ui('detailExactSlope')}</dt>
+						<dd id="res-fraction">2</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('detailDecimalSlope')}</dt>
+						<dd id="res-decimal">2</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('detailClassification')}</dt>
+						<dd id="res-classification">{initialClassification}</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('detailRise')}</dt>
+						<dd id="res-rise">8</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('detailRun')}</dt>
+						<dd id="res-run">4</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('detailLineEquation')}</dt>
+						<dd id="res-equation">y = 2x − 1</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('detailYIntercept')}</dt>
+						<dd id="res-y-intercept">−1</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('detailXIntercept')}</dt>
+						<dd id="res-x-intercept">1/2</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('detailSlopePercentage')}</dt>
+						<dd id="res-percent">200%</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('detailSignedAngle')}</dt>
+						<dd id="res-angle">63.43°</dd>
+					</div>
+				</dl>
+			</details>
+		</div>
+	</div>
+
+	<section aria-labelledby="steps-heading" class="calc-card" id="steps-section">
+		<h2 id="steps-heading" class="visually-hidden">{ui('stepsHeading')}</h2>
+		<div id="steps-empty" class="result-empty" hidden>
+			{ui('stepsEmpty')}
+		</div>
+		<ol class="steps" id="steps-list"></ol>
+	</section>
+</section>
+
+<!-- Calculator strings + shared math error messages for the client
+	script (same objects as the `strings` / `errors` props). Read by
+	the module script below. NOT define:vars: Astro inlines define:vars
+	scripts verbatim inside an IIFE, so the `import` inside one is a
+	syntax error and the calculator never initialises. A plain module
+	script is bundled normally and its import is rewritten to the
+	/_astro/ asset. -->
+<script type="application/json" id="slope-calculator-strings" set:html={JSON.stringify(strings)} />
+<script type="application/json" id="slope-calculator-errors" set:html={JSON.stringify(errors)} />
+
+<script>
+	import { initSlopeCalculator } from '../../lib/calculators/slopeCalculator.js';
+
+	const stringsEl = document.getElementById('slope-calculator-strings');
+	const strings = stringsEl?.textContent
+		? JSON.parse(stringsEl.textContent)
+		: undefined;
+	const errorsEl = document.getElementById('slope-calculator-errors');
+	const errors = errorsEl?.textContent
+		? JSON.parse(errorsEl.textContent)
+		: undefined;
+	initSlopeCalculator(
+		document.getElementById('slope-calculator'),
+		strings,
+		errors,
+	);
+</script>

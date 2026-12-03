@@ -1,0 +1,634 @@
+{
+  "slug": "slope-grade-calculator",
+  "title": "Calcolatore di grado di pendenza – Grado percentuale e angolo 2027",
+  "description": "Calcola il grado percentuale da dislivello e distanza nel 2027, oppure converti un grado percentuale in angolo e rapporto. Ottieni grado, pendenza, angolo e dislivello per 100 piedi.",
+  "h1": "Calcolatore di grado di pendenza",
+  "lead": "Il **Calcolatore di grado di pendenza** calcola la pendenza percentuale di una pendenza dalla sua dislivello e distanza, o converte una pendenza percentuale in un angolo e un rapporto. Inserisci le misure e la calcolatrice ti darà la pendenza, la pendenza e l'angolo.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Calcolatore della pendenza",
+      "modeRiseRun": "Dislivello e distanza",
+      "modePercent": "Grado percentuale",
+      "riseLabel": "Dislivello (variazione verticale)",
+      "inputHint": "Inserisci un numero, un decimale o una frazione.",
+      "runLabel": "Distanza (variazione orizzontale)",
+      "percentLabel": "Grado percentuale (%)",
+      "percent12Hint": "Immettere la pendenza percentuale, ad esempio 12 per una pendenza 12%.",
+      "calculateButton": "Calcola il grado",
+      "modeLabel": "Modalità calcolatrice",
+      "resetButton": "Reset",
+      "tryExampleButton": "Prova un esempio",
+      "resultsHeading": "Risultato",
+      "copyButton": "Copia risultato",
+      "graphSummary": "Grafico",
+      "zoomInButton": "Ingrandisci",
+      "zoomOutButton": "Rimpicciolisci",
+      "graphResetButton": "Reimposta il grafico",
+      "detailsSummary": "Risultati dettagliati",
+      "stepsHeading": "Soluzione passo dopo passo",
+      "copyTitle": "Calcolatore della pendenza — CalculatorSlope",
+      "resultEmptyInitial": "Inserisci il dislivello e la distanza per calcolare il grado percentuale.",
+      "stepsEmpty": "I passaggi del calcolo verranno visualizzati qui dopo aver calcolato il risultato.",
+      "graphTitle": "Grafico della pendenza",
+      "graphDescription": "Grafico interattivo che mostra la linea che passa per i due punti. Trascina un punto per modificarlo oppure utilizza i tasti freccia quando un punto è focalizzato.",
+      "graphAriaLabel": "Grafico delle coordinate interattivo",
+      "graphUndefinedSlopeLabel": "Pendenza non definita",
+      "graphEmptyText": "Immettere due punti per tracciare la linea."
+    },
+    "templates": {
+      "inFt": "{p0} in/ft",
+      "uphill": "dislivello",
+      "downhill": "discesa",
+      "level": "livello",
+      "noLine": "nessuna linea",
+      "identifyTheRiseAndThe": "Individua il dislivello e la distanza",
+      "riseRun": "Dislivello = {p0}, distanza = {p1} ({p2}).",
+      "noUniqueLine": "Nessuna linea unica",
+      "riseAndRunAreBoth": "Il dislivello e la distanza sono entrambe pari a zero, quindi i due punti sono gli stessi e non esiste un'unica pendenza.",
+      "divideRiseByRun": "Dividi il dislivello per la distanza",
+      "mRiseRun": "m = dislivello / distanza",
+      "m0": "m = {p0} / 0",
+      "divisionByZeroIsNot": "La divisione per zero non è definita, quindi la pendenza non è definita. La linea è verticale.",
+      "slopeUndefined": "Pendenza: indefinita",
+      "divideRiseByRunTo": "Dividi il dislivello per la distanza per ottenere la pendenza",
+      "m": "m = {p0} / {p1} = {p2}",
+      "asADecimalM": "Come decimale, m ≈ {p0}.",
+      "asADecimalM2": "Come decimale, m = {p0}.",
+      "slopeM": "Pendenza m = {p0}",
+      "convertTheSlopeToA": "Converti la pendenza in una percentuale",
+      "gradeM100": "pendenza % = m × 100",
+      "grade100": "grado % = {p0} × 100 = {p1}",
+      "grade": "Grado: {p0}",
+      "convertTheSlopeToAn": "Converti la pendenza in un angolo",
+      "θArctanM": "θ = arctan(m)",
+      "θArctan": "θ = arctan({p0}) = {p1}",
+      "theSignedAngleIsThe": "L'angolo con segno è {p0}; l'inclinazione della linea è {p1}.",
+      "angleSigned": "Angolo: {p0} (firmato)",
+      "slopeM2": "Pendenza (m)",
+      "decimalSlope": "Pendenza decimale",
+      "percentGrade": "Grado percentuale",
+      "signedAngle": "Angolo segnato",
+      "lineInclination": "Inclinazione della linea",
+      "ratio1N": "Rapporto (1:N)",
+      "ratioHV": "Rapporto (O:V)",
+      "inchesPerFoot": "Pollici per piede",
+      "millimetresPerMetre": "Millimetri per metro",
+      "mmM": "{p0} mm/m",
+      "undefined": "Indefinito",
+      "noLineIsDrawnRise": "Non viene tracciata alcuna linea: dislivello e distanza sono entrambe zero, quindi non esiste una linea unica.",
+      "graphOfTheVerticalRise": "Grafico della verticale {p0}: dislivello {p1} con distanza zero. La pendenza non è definita.",
+      "graphOfTheAsA": "Grafico di {p0} come triangolo rettangolo con dislivello {p1} ",
+      "andRunTheSlopeIs": "e distanza {p0}. La pendenza è {p1} ",
+      "gradeSignedAngle": "(Grado {p0}, angolo con segno {p1}).",
+      "riseAndRunAreBoth2": "Il dislivello e la distanza sono entrambe pari a zero, quindi non c'è alcuna pendenza da calcolare.",
+      "undefinedSlopeTheLineIs": "Pendenza non definita: la linea è verticale. La pendenza non è definita perché la variazione orizzontale è zero.",
+      "zeroSlopeTheSurfaceIs": "Pendenza zero: la superficie è piana.",
+      "gradeSignedAngleInclination": "Grado {p0}, {p1} (angolo con segno {p2}, inclinazione {p3}).",
+      "calculatorslope": "{p0}-CalculatorSlope",
+      "riseRun2": "Dislivello: {p0}, Distanza: {p1}",
+      "slope": "Pendenza: {p0} ({p1})",
+      "slope2": "Pendenza: {p0}",
+      "signedAngle2": "Angolo segnato: {p0}",
+      "ratio": "Rapporto: {p0}",
+      "slopeRatio": "Rapporto pendenza",
+      "slopeLength": "Lunghezza della pendenza",
+      "riseOverRun": "dislivello durante la distanza",
+      "1Level": "1:∞ (livello)",
+      "theSurfaceIsLevelThere": "La superficie è piana: non c'è dislivello per nessun percorso, quindi il rapporto non ha N finito.",
+      "1UnitOfRiseFor": "1 unità di dislivello per ogni {p0} unità di distanza (grado {p1}, {p2}).",
+      "percentGradeConvertedToA": "pendenza percentuale convertita in pendenza",
+      "convertThePercentGradeTo": "Converti la pendenza percentuale in una pendenza decimale",
+      "mPercent100": "m = percentuale / 100",
+      "m100": "m = {p0} / 100 = {p1}",
+      "decimalSlopeM": "Pendenza decimale m = {p0}",
+      "expressTheSlopeAsA": "Esprimi la pendenza come rapporto",
+      "a0GradeIsLevel": "Una pendenza 0% è livellata: non c'è dislivello per nessuna distanza, quindi il rapporto non ha N finito.",
+      "ratio1Level": "Rapporto: 1:∞ (livello)",
+      "1NWhereN1": "1:N, dove N = 1 / m",
+      "n1": "N = 1 / {p0} = {p1}",
+      "ratioLevelNoRise": "Rapporto: livello (nessun dislivello)",
+      "gradeRatio": "Grado {p0} = rapporto {p1} ({p2}).",
+      "a0GradeIsLevel2": "Una pendenza 0% è in piano, quindi non è previsto alcun dislivello per nessuna distanza.",
+      "a90AngleIsA": "Un angolo 90° è una linea verticale, quindi non ha rapporti finiti. Inserisci un angolo inferiore a 90°.",
+      "thatAngleHasNoDefined": "Quell'angolo non ha una pendenza definita. Inserisci un angolo compreso tra −90° e 90°.",
+      "angleConvertedToASlope": "angolo convertito in pendenza",
+      "convertTheAngleToA": "Converti l'angolo in una pendenza decimale",
+      "mTanΘ": "m = tan(θ)",
+      "mTan": "m = tan({p0}°) = {p1}",
+      "a0AngleIsLevel": "Un angolo 0° è piano: non c'è dislivello per nessun tratto, quindi il rapporto non ha N finito.",
+      "ratioGrade": "{p0} = rapporto {p1} (grado {p2}).",
+      "a0AngleIsLevel2": "Un angolo 0° è a livello, quindi non vi è alcun dislivello per nessuna distanza.",
+      "degrees": "Gradi",
+      "decimalSlopeM2": "Pendenza decimale (m)",
+      "risePer100Ft": "Dislivello per 100 ft",
+      "ft": "{p0} ft",
+      "signedAngleInclinationDecimalSlope": "{p0} angolo con segno (inclinazione {p1}), pendenza decimale {p2}{p3}.",
+      "ratio2": ", rapporto {p0}",
+      "graphOfTheConvertedSlope": "Grafico della pendenza convertita come triangolo rettangolo con dislivello {p0} ",
+      "overARunOf1": "su una distanza di 1. La pendenza è {p0} ",
+      "grade2": "(grado {p0}, {p1}).",
+      "slopeConversionCalculatorSlope": "Conversione pendenza — CalculatorSlope",
+      "source": "Fonte: {p0}",
+      "degrees2": "Gradi: {p0}",
+      "percentGrade2": "Grado percentuale: {p0}",
+      "decimalSlope2": "Pendenza decimale: {p0}",
+      "inchesPerFoot2": "Pollici per piede: {p0}",
+      "aZeroSlopeIsLevel": "Una pendenza zero è piana: non c'è dislivello per nessuna distanza, quindi il rapporto non ha N finito.",
+      "levelNoRise": "livello (nessun dislivello)",
+      "a90AngleIsA2": "Un angolo 90° è una linea verticale, quindi non ha una pendenza finita da convertire. Inserisci un angolo inferiore a 90°.",
+      "convertDegreesToADecimal": "Converti i gradi in una pendenza decimale",
+      "convertTheDecimalSlopeTo": "Converti la pendenza decimale in una percentuale",
+      "convertTheDecimalSlopeTo2": "Converti la pendenza decimale in un angolo",
+      "angle": "Angolo: {p0}",
+      "aRatioOf10": "Un rapporto di 1:0 significherebbe un dislivello verticale senza distanza. Immettere un'distanza diversa da zero.",
+      "convertTheRatioToA": "Converti il ​​rapporto in una pendenza decimale",
+      "m1N": "m = 1/N",
+      "m1": "m = 1 / {p0} = {p1}",
+      "m2": "m = {p0}",
+      "convertInchesPerFootTo": "Converti pollici per piede in una pendenza decimale",
+      "mInFt12": "m = (in/ft) / 12",
+      "m12": "m = {p0} / 12 = {p1}",
+      "grade3": "Grado",
+      "slopeGrade": "Grado di pendenza",
+      "elevationChangeOverHorizontalDistance": "variazione di elevazione sulla distanza orizzontale",
+      "gradeSignedAngleInclinationFt": "Grado {p0} = {p1} angolo con segno (inclinazione {p2}){p3}, {p4} piedi di dislivello per 100 piedi di distanza.",
+      "readTheRisePer100": "Leggi il dislivello per 100 unità di distanza",
+      "risePer100Percent": "dislivello per 100 = percentuale",
+      "meansUnitsOfRisePer": "{p0} significa {p1} unità di dislivello per 100 unità di distanza.",
+      "risePer100FtFt": "Dislivello per 100 ft: {p0} ft",
+      "heightAndDistanceSlope": "Pendenza in altezza e distanza",
+      "heightChangeOverHorizontalDistance": "variazione di altezza rispetto alla distanza orizzontale",
+      "findTheTrueSlopeLength": "Trova la vera lunghezza del pendio (ipotenusa)",
+      "lRise²Run²": "L = √(dislivello² + distanza²)",
+      "l²²": "L = √({p0}² + {p1}²) = √{p2} = {p3}",
+      "slopeLength2": "Lunghezza pendenza: {p0}",
+      "theHorizontalDistanceCannotBe": "La distanza orizzontale non può essere zero. Immettere una distanza diversa da zero.",
+      "multiplyTheSlopeByThe": "Moltiplicare la pendenza per la distanza orizzontale",
+      "heightMDistance": "altezza = m × distanza",
+      "height": "height = {p0} × {p1} = {p2}",
+      "heightChange": "Variazione di altezza: {p0}",
+      "roofPitch": "Inclinazione del tetto",
+      "angle2": "Angolo",
+      "rafterFactor": "Fattore travetto",
+      "pitchGradeDecimalSlopeRafter": "Passo {p0} = pendenza {p1}, pendenza decimale {p2}, fattore puntone {p3}.",
+      "convertThePitchToA": "Converti l'altezza in una pendenza decimale",
+      "mX12": "m = X/12",
+      "findTheRafterFactor": "Trova il fattore del travetto",
+      "rafterFactor1M²": "fattore del travetto = √(1 + m²)",
+      "rafterFactor1²": "fattore del travetto = √(1 + {p0}²) = {p1}",
+      "multiplyTheHorizontalRunBy": "Moltiplicare la distanza orizzontale per il fattore del travetto per ottenere la lunghezza del travetto lungo il pendio.",
+      "rafterFactor2": "Fattore travetto: {p0}",
+      "graphOfTheRoofSlope": "Grafico della pendenza del tetto come triangolo rettangolo con dislivello {p0} ",
+      "overA12InchRun": "su una distanza di 12 pollici (inclinazione {p0}, {p1}).",
+      "roofPitchCalculatorSlope": "Inclinazione del tetto — CalculatorSlope",
+      "pitch": "Intonazione: {p0}",
+      "theHorizontalRunCannotBe": "La distanza orizzontale non può essere zero. Inserisci una distanza diversa da zero in piedi.",
+      "rafterLength": "Lunghezza del travetto",
+      "forAPitchOverA": "Per un passo {p0} su una distanza orizzontale {p1} ft: dislivello totale {p2} ft, ​​angolo {p3}.",
+      "horizontalRun": "Distanza orizzontale",
+      "totalRise": "Dislivello totale",
+      "multiplyTheRunByThe": "Moltiplica la distanza per il fattore del travetto",
+      "rafterLengthRunRafterFactor": "lunghezza travetto = fattore del travetto ×",
+      "rafterLengthFt": "lunghezza travetto = {p0} × {p1} = {p2} ft",
+      "rafterLengthFt2": "Lunghezza travetto: {p0} ft",
+      "findTheTotalRise": "Trova il dislivello totale",
+      "totalRiseRunM": "dislivello totale = distanza × m",
+      "totalRiseFt": "dislivello totale = {p0} × {p1} = {p2} ft",
+      "totalRiseFt2": "Dislivello totale: {p0} ft",
+      "rampSlope": "Pendenza della rampa",
+      "rampLength": "Lunghezza della rampa",
+      "findTheRampLengthHypotenuse": "Trova la lunghezza della rampa (ipotenusa)",
+      "l²²2": "L = √({p0}² + {p1}²) = {p2}",
+      "rampLength2": "Lunghezza rampa: {p0}",
+      "enterAPositiveTotalRise": "Inserisci un dislivello totale positivo in pollici.",
+      "minimumHorizontalRun": "Distanza orizzontale minima",
+      "atTheADAMaximumSlope": "Alla pendenza massima ADA di 1:12 (8.33%, 4.76°), un {p0} in salita necessita di almeno {p1} in ({p2} piedi) di distanza orizzontale.",
+      "in": "{p0} pollici",
+      "maximumSlope": "Pendenza massima",
+      "inFt2": "{p0} pollici ({p1} piedi)",
+      "rampSurfaceLength": "Lunghezza della superficie della rampa",
+      "runsNeeded": "Sono necessarie tratti",
+      "intermediateLandings": "Pianerottoli intermedi",
+      "totalFootprintWithLandings": "Impronta totale con pianerottoli",
+      "minimumClearWidth": "Larghezza libera minima",
+      "36In": "36 pollici",
+      "maximumCrossSlope": "Pendenza trasversale massima",
+      "handrails": "Corrimano",
+      "requiredOnBothSidesRise": "Richiesto su entrambi i lati (dislivello su 6 in)",
+      "notRequiredBy4058": "Non richiesto da §405.8 (dislivello 6 pari o inferiore)",
+      "applyTheADAMaximumSlope": "Applicare la pendenza massima ADA di 1:12",
+      "minimumRunRise12": "distanza minima = dislivello × 12",
+      "minimumRun12In": "distanza minima = {p0} × 12 = {p1} pollici",
+      "minimumRunInFt": "Distanza minima: {p0} pollici ({p1} ft)",
+      "splitTheRiseIntoRuns": "Suddividi il dislivello in tratti di massimo 30 pollici",
+      "runsCeilRise30": "corre = ceil(dislivello / 30)",
+      "runsCeil30": "corre = ceil({p0} / 30) = {p1}",
+      "ada4056LimitsThe": "ADA §405.6 limita l'dislivello di ogni singola distanza a 30 pollici. Ogni distanza successiva alla prima richiede un pianerottolo in piano.",
+      "runIntermediateLanding": "Tratti: {p0}, pianerottoli intermedi: {p2}",
+      "findTheRampSurfaceLength": "Trova la lunghezza della superficie della rampa",
+      "l²²In": "L = √({p0}² + {p1}²) = {p2} in",
+      "surfaceLengthIn": "Lunghezza della superficie: {p0} pollici",
+      "addTheLandingsToGet": "Aggiungi i pianerottoli per ottenere l’ingombro totale",
+      "footprintRunIntermediateTopBottom": "ingombro = distanza + (pianerottoli intermedi + superiore + inferiore) × 60 pollici",
+      "footprint60In": "impronta = {p0} + {p1} × 60 = {p2} in",
+      "landingsAreAtLeast60": "I pianerottoli sono lunghi almeno 60 pollici (§405.7): uno in alto, uno in basso e uno tra i tratti.",
+      "totalFootprintInFt": "Impronta totale: {p0} pollici ({p1} piedi)",
+      "graphOfTheADARamp": "Grafico della rampa ADA come triangolo rettangolo con dislivello {p0} pollici ",
+      "overAMinimumRunOf": "su una distanza minima di {p0} pollici (pendenza 1:12, 8.33%, 4.76°).",
+      "adaRampCalculatorSlope": "Rampa ADA — CalculatorSlope",
+      "totalRiseIn": "Dislivello totale: {p0} pollici",
+      "minimumRunAt112": "Distanza minima a 1:12: {p0} pollici ({p1} ft)",
+      "runsIntermediateLandings": "Percorsi: {p0}, pianerottoli intermedi: {p1}",
+      "totalFootprintWithLandingsIn": "Impronta totale con pianerottoli: {p0} pollici",
+      "enterAPositiveAvailableRun": "Inserisci una distanza disponibile positiva in piedi.",
+      "maximumRiseAt112": "Dislivello massimo a 1:12",
+      "withFtOfRunAvailable": "Con {p0} ft di distanza disponibile, il dislivello massimo che resta pari o inferiore alla pendenza massima ADA di 1:12 è di {p1} pollici ({p2} ft).",
+      "availableRun": "Distanza disponibile",
+      "ftIn": "{p0} piedi ({p1} pollici)",
+      "maximumRise": "Dislivello massimo",
+      "landingNeeded": "Necessario l'pianerottolo",
+      "yesRiseOver30In": "Sì — un dislivello oltre 30 pollici richiede un pianerottolo intermedio",
+      "noRiseIs30In": "No — il dislivello è di 30 pollici o meno",
+      "convertTheAvailableRunTo": "Converti la distanza disponibile in pollici",
+      "ft12In": "{p0} ft × 12 = {p1} pollici",
+      "theRiseAndTheRun": "Il dislivello e la distanza devono essere nella stessa unità prima di dividersi.",
+      "maximumRiseRun12": "dislivello massimo = distanza / 12",
+      "maximumRise12In": "dislivello massimo = {p0} / 12 = {p1} pollici",
+      "maximumRiseIn": "Dislivello massimo: {p0} pollici",
+      "checkThe30InchLimit": "Controlla il limite di 30 pollici per tratto",
+      "oneRunAllowsAtMost": "un tratto consente al massimo 30 pollici di dislivello (§405.6)",
+      "inIsOver30In": "{p0} in è sopra 30 in, quindi la rampa necessita di almeno un pianerottolo intermedio.",
+      "inIsWithinThe30": "{p0} rientra nel limite 30, quindi è sufficiente una singola distanza.",
+      "graphOfTheSteepestADA": "Grafico della rampa ADA più ripida adatta alla distanza disponibile: dislivello {p0} in ",
+      "overInOfRun1": "su {p0} pollici di distanza (pendenza 1:12, 8.33%).",
+      "availableRunFt": "Distanza disponibile: {p0} ft",
+      "maximumRiseAt1122": "Dislivello massimo a 1:12: {p0} pollici",
+      "enterAPositiveRiseIn": "Inserisci un dislivello positivo in pollici.",
+      "enterAPositiveRunIn": "Inserisci una distanza positiva in pollici.",
+      "complianceCheck": "Controllo di conformità",
+      "compliant": "Compiacente",
+      "notCompliant": "Non conforme",
+      "thisRampSSlopeIs": "La pendenza di questa rampa è {p0} ({p1}), ovvero pari o inferiore al massimo ADA di 1:12 (8.33%).",
+      "thisRampSSlopeIs2": "La pendenza di questa rampa è {p0} ({p1}), più ripida del massimo ADA di 1:12 (8.33%). La distanza è {p2} in breve.",
+      "rise": "Dislivello",
+      "run": "Distanza",
+      "actualSlope": "Pendenza effettiva",
+      "actualAngle": "Angolo effettivo",
+      "adaMaximumSlope": "Pendenza massima ADA",
+      "minimumRunRequired": "Distanza minima richiesta",
+      "verdict": "Verdetto",
+      "compliantWith4052Slope": "Conforme a §405.2 (solo pendenza)",
+      "notCompliantRunIsIn": "Non conforme — la distanza è più corta di {p0} pollici",
+      "maximumRisePerRun": "Dislivello massimo per tratto",
+      "30In4056": "30 tra (§405.6)",
+      "36In4055": "36 tra (§405.5)",
+      "calculateTheActualSlope": "Calcolare la pendenza effettiva",
+      "m3": "m = {p0} / {p1} = {p2} ({p3})",
+      "actualSlope2": "Pendenza effettiva: {p0}",
+      "calculateTheMinimumRunThe": "Calcola la distanza minima consentita dall’ADA",
+      "minimumRunIn": "Distanza minima: {p0} pollici",
+      "compareTheActualRunWith": "Confronta la distanza effettiva con la minima",
+      "inInSoTheSlope": "{p0} in ≥ {p1} in, quindi la pendenza è pari o inferiore a 1:12.",
+      "inInSoTheSlope2": "{p0} in < {p1} in, quindi la pendenza è più ripida di 1:12 di {p2} in di distanza.",
+      "thisCheckCoversTheRunning": "Questo controllo riguarda solo la pendenza longitudinale. Larghezza, pendenza trasversale, pianerottoli, corrimano e protezione dei bordi devono anch’essi soddisfare l’ADA §405 — controlla gli Standard ADA vigenti.",
+      "verdictCompliantSlopeOnly": "Verdetto: conforme (solo pendenza)",
+      "verdictNotCompliant": "Verdetto: non conforme",
+      "graphOfTheCheckedRamp": "Grafico della rampa controllata come un triangolo rettangolo con dislivello {p0} in ",
+      "overARunOfIn": "su una distanza di {p0} pollici (grado {p1}).",
+      "adaRampComplianceCheckCalculatorSlope": "Controllo di conformità della rampa ADA: CalculatorSlope",
+      "riseInRunIn": "Dislivello: {p0} pollici, Distanza: {p1} pollici",
+      "actualSlope3": "Pendenza effettiva: {p0} ({p1})",
+      "verdict2": "Verdetto: {p0}",
+      "compliantSlopeOnly": "Conforme (solo pendenza)",
+      "roadGrade": "Grado stradale",
+      "risePerMile": "Dislivello per miglio",
+      "ftMi": "{p0} piedi/mi",
+      "findTheRisePerMile": "Trova il dislivello per miglio",
+      "risePerMileGrade5": "dislivello per miglio = pendenza × 5,280 ft",
+      "risePerMile5280": "dislivello per miglio = {p0} × 5,280 = {p1} ft",
+      "risePerMileFtMi": "Dislivello per miglio: {p0} ft/mi",
+      "graphOfTheRoadGrade": "Grafico del grado stradale come triangolo rettangolo con dislivello {p0} ",
+      "overARunOf12": "su una distanza di 1 (grado {p0}, {p1}).",
+      "theDistanceCannotBeZero": "La distanza non può essere zero. Inserisci una distanza diversa da zero in piedi.",
+      "drainageGrade": "Grado di drenaggio",
+      "dropOverDistance": "cadere a distanza",
+      "falling": "cadente",
+      "fallPerFoot": "Caduta per piede",
+      "fallPer10Ft": "Caduta per 10 ft",
+      "graphOfTheDrainageFall": "Grafico della caduta del drenaggio come un triangolo rettangolo con una caduta di {p0} all'interno ",
+      "overFtGrade": "oltre {p0} ft (grado {p1}).",
+      "dropNeeded": "Goccia necessaria",
+      "aGradeOverFtNeeds": "Un grado {p0} superiore a {p1} ft richiede una caduta di {p2} in ({p3} ft).",
+      "multiplyTheSlopeByThe2": "Moltiplicare la pendenza per la distanza in piedi",
+      "dropFtMDistanceFt": "dislivello (ft) = m × distanza (ft)",
+      "dropFt": "caduta = {p0} × {p1} = {p2} ft",
+      "dropIn": "Caduta: {p0} pollici",
+      "thePipeLengthCannotBe": "La lunghezza del tubo non può essere zero. Inserisci una lunghezza diversa da zero in piedi.",
+      "pipeSlope": "Pendenza del tubo",
+      "pipeLengthAlongTheSlope": "Lunghezza del tubo lungo il pendio",
+      "dropOverPipeLength": "caduta lungo la lunghezza del tubo",
+      "graphOfThePipeFall": "Grafico della caduta del tubo come un triangolo rettangolo con una caduta di {p0} all'interno ",
+      "enterAPositivePipeRun": "Inserisci un tratto di tubo positivo in piedi.",
+      "totalDrop": "Calo totale",
+      "commonGuidanceForAInch": "La guida comune per un tubo da {p0} pollici è {p1} in/ft (grado {p2}). Su {p3} ft si tratta di un calo totale di {p4} in. Controlla il codice idraulico locale — si tratta di una guida, non di un requisito del codice.",
+      "takeTheCommonGuidanceFor": "Seguire le linee guida comuni per questa dimensione di tubo",
+      "inchPipeInFtIs": "Tubo da {p0} pollici: {p1} in/ft è la caduta minima comunemente utilizzata.",
+      "thisIsCommonGuidanceNot": "Questa è una guida comune, non una citazione nel codice. I codici idraulici variano in base alla giurisdizione: controlla il codice locale.",
+      "multiplyTheFallPerFoot": "Moltiplica la caduta per piede per la distanza",
+      "totalDropInFtRun": "dislivello totale = (in/ft) × distanza (piedi)",
+      "totalDropIn": "caduta totale = {p0} × {p1} = {p2} pollici",
+      "totalDropIn2": "Dislivello totale: {p0} pollici",
+      "convertTheFallToA": "Converti la caduta in una percentuale",
+      "gradeInFt12100": "pendenza % = (in/ft ÷ 12) × 100",
+      "grade12100": "pendenza % = ({p0} ÷ 12) × 100 = {p1}",
+      "landscapeGrade": "Grado paesaggistico",
+      "feetAndInchesSlope": "Pendenza in piedi e pollici",
+      "riseOverRunInInches": "dislivello su distanza in pollici",
+      "riseTotal": "Dislivello (totale)",
+      "in2": "{p0} ({p1} pollici)",
+      "runTotal": "Distanza (totale)",
+      "metricSlope": "Pendenza metrica",
+      "slopeLengthM": "Lunghezza pista (m)",
+      "riseOverRunInMetres": "dislivello su distanza in metri",
+      "risePer100M": "Dislivello per 100 m",
+      "m4": "{p0}m",
+      "fallPer10M": "Caduta per 10 m",
+      "mm": "{p0} mm",
+      "graphOfTheMetricSlope": "Grafico della pendenza metrica come triangolo rettangolo con innalzamento {p0} m ",
+      "overARunOfM": "su una distanza di {p0} m (grado {p1}).",
+      "checkTheInputsAboveThe": "Controlla gli input sopra: il risultato non può ancora essere calcolato.",
+      "noGraphIsShownYet": "Nessun grafico è ancora mostrato. Immettere valori validi per disegnare la pendenza.",
+      "enterValuesToCalculateThe": "Immettere i valori per calcolare il risultato.",
+      "calculatorResetEnterValuesTo": "Reimpostazione della calcolatrice. Immettere i valori per calcolare il risultato.",
+      "statusResult": "{label}: {value}.",
+      "copiedToClipboard": "Copiato negli appunti.",
+      "copyFailedSelectTheResults": "Copia non riuscita: seleziona i risultati manualmente.",
+      "graphRunLabel": "Distanza: {run}",
+      "graphRiseLabel": "Dislivello: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphPointAriaDraggable": "Puntare {point} in ({x}, {y}). Usa i tasti freccia per spostarlo.",
+      "graphPointAriaStatic": "Punto {point} in ({x}, {y})",
+      "graphPointValueText": "({x}, {y})",
+      "graphPointLabel": "{point} ({x}, {y})"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is",
+      "h2": "Cos'è il grado percentuale?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/slope-grade-calculator-diagram.svg",
+          "alt": "Diagramma del Calcolatore di grado di pendenza: grado 12% da dislivello e distanza",
+          "caption": "Calcolatore di grado di pendenza — grado 12% da dislivello e distanza",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "La pendenza percentuale esprime una pendenza come dislivello per unità 100 di distanza orizzontale. Una pendenza 5% aumenta di 5 piedi per ogni 100 piedi di distanza orizzontale. È il modo standard per descrivere le pendenze stradali, le pendenze dei vialetti e la classificazione del sito, perché indica direttamente il cambiamento di elevazione: moltiplicare la pendenza per la distanza per ottenere l'dislivello."
+        },
+        {
+          "type": "p",
+          "text": "Il grado non corrisponde all'angolo in gradi. Il grado è il prodotto della pendenza decimale 100, mentre l'angolo è l'arcotangente della pendenza decimale. Una pendenza 100% è un angolo 45° e una pendenza può superare 100% — una pendenza 150% è una pendenza 56.31°."
+        }
+      ]
+    },
+    {
+      "id": "formula",
+      "h2": "Formula del grado di pendenza",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{grado \\%} = \\frac{\\text{dislivello}}{\\text{distanza}} \\times 100"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Simbolo",
+            "Senso"
+          ],
+          "rows": [
+            [
+              "<em>grado %</em>",
+              "Grado percentuale — dislivello per 100 unità di distanza"
+            ],
+            [
+              "<em>dislivello</em>",
+              "Cambio verticale (cambio di elevazione)"
+            ],
+            [
+              "<em>distanza</em>",
+              "Modifica orizzontale (distanza orizzontale)"
+            ],
+            [
+              "<em>m</em>",
+              "Pendenza decimale, m = dislivello / distanza"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Il dislivello e la distanza devono essere nella stessa unità. La distanza è la distanza orizzontale, non la distanza misurata lungo la pendenza — usare la lunghezza della pendenza invece della distanza orizzontale dà un grado più piccolo di quello vero."
+        }
+      ]
+    },
+    {
+      "id": "how-to",
+      "h2": "Come utilizzare il Calcolatore di grado di pendenza",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Dal dislivello e dalla distanza"
+        },
+        {
+          "type": "p",
+          "text": "Scegliere la modalità Dislivello e distanza, inserire il dislivello e la distanza nella stessa unità, quindi premere Calcola pendenza. La calcolatrice divide l'dislivello per la distanza e moltiplica per 100."
+        },
+        {
+          "type": "h3",
+          "text": "Da un grado percentuale"
+        },
+        {
+          "type": "p",
+          "text": "Scegli la modalità Grado percentuale e inserisci la percentuale. La calcolatrice lo converte nella pendenza decimale, nell'angolo, nel rapporto e nell'dislivello per 100 piedi di distanza."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Esempi di calcolatori della pendenza",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ciascun esempio riportato di seguito mostra il calcolo completo. Seleziona &ldquo;Tprova questo esempio&rdquo; per caricarlo nella calcolatrice sopra."
+        },
+        {
+          "type": "example",
+          "title": "Esempio 1: una pendenza del vialetto",
+          "given": "Dato: dislivello = 6 ft, distanza = 50 ft.",
+          "steps": [
+            "Dividi il dislivello per la distanza: 6 / 50 = 0.12.",
+            "Moltiplicare per 100: 0.12 × 100 = 12%.",
+            "Angolo: arctan(0.12) = 6.84°.",
+            "Rapporto: 1 / 0.12 = 8.33, quindi il rapporto è 1:8.33."
+          ],
+          "answer": "Risposta: grado 12% a 6.84°.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "50",
+            "y2": "6"
+          },
+          "mode": "rise-run"
+        },
+        {
+          "type": "example",
+          "title": "Esempio 2: una pendenza 25%.",
+          "given": "Dato: dislivello = 5, distanza = 20.",
+          "steps": [
+            "Dividi il dislivello per la distanza: 5 / 20 = 0.25.",
+            "Moltiplicare per 100: 0.25 × 100 = 25%.",
+            "Angolo: arctan(0.25) = 14.04°.",
+            "Dislivello per 100 ft: 25 ft."
+          ],
+          "answer": "Risposta: grado 25% a 14.04°.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "20",
+            "y2": "5"
+          },
+          "mode": "rise-run"
+        },
+        {
+          "type": "example",
+          "title": "Esempio 3: da una pendenza 12%.",
+          "given": "Dato: grado percentuale = 12%.",
+          "steps": [
+            "Convertire in una pendenza decimale: m = 12 / 100 = 0.12.",
+            "Convertire in un angolo: θ = arctan(0.12) = 6.84°.",
+            "Converti in un rapporto: N = 1 / 0.12 = 8.33, quindi il rapporto è 1:8.33.",
+            "Dislivello per 100 ft: 12 ft."
+          ],
+          "answer": "Risposta: 12% = 6.84° = 1:8.33.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "100",
+            "y2": "12"
+          },
+          "mode": "rise-run"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Casi particolari e limitazioni",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Quando la distanza è zero, la pendenza non è definita: un dislivello verticale non ha pendenza percentuale. Quando il dislivello è pari a zero, la pendenza è 0% e la superficie è piana."
+        },
+        {
+          "type": "p",
+          "text": "Una dislivello negativa dà una pendenza negativa, che significa discesa nella direzione di marcia. La stessa pendenza è +6% in salita e −6% in discesa."
+        },
+        {
+          "type": "p",
+          "text": "Questa calcolatrice riporta solo la geometria. Le pendenze massime per strade, vialetti e rampe sono stabilite dai codici locali e dagli standard di progettazione, che variano: questa pagina non li indica come regole."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Calcolatori correlati",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Calcolatore di pendenza",
+              "href": "/",
+              "description": "trovare la pendenza di una linea da due punti, un'equazione o dislivello e distanza."
+            },
+            {
+              "name": "Calcolatore di pendenza percentuale",
+              "href": "/slope-percentage-calculator/",
+              "description": "convertire una pendenza in una percentuale o una percentuale nuovamente in una pendenza decimale."
+            },
+            {
+              "name": "Calcolatore di conversione da pendenza a gradi",
+              "href": "/slope-to-degrees-calculator/",
+              "description": "convertire una pendenza in un angolo in gradi o un angolo in una pendenza."
+            },
+            {
+              "name": "Calcolatore di rapporto di pendenza",
+              "href": "/slope-ratio-calculator/",
+              "description": "funziona direttamente con i rapporti 1:N e H:V."
+            },
+            {
+              "name": "Calcolatore di conversione di pendenza",
+              "href": "/slope-conversion-calculator/",
+              "description": "convertire tra gradi, percentuale, rapporto e pollici per piede."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Domande frequenti",
+    "items": [
+      {
+        "question": "Cosa significa grado in edilizia?",
+        "answer": "La pendenza percentuale è l'dislivello per unità 100 di distanza orizzontale. Una pendenza 5% aumenta di 5 piedi per ogni 100 piedi di distanza orizzontale. La parola grado viene utilizzata anche per l'elevazione della superficie del terreno stessa: il contesto ti dice quale significato si intende."
+      },
+      {
+        "question": "Quanto è ripida una pendenza 6%?",
+        "answer": "Una pendenza 6% aumenta di 6 piedi per ogni 100 piedi di distanza orizzontale. Questo è un angolo di 3.43° e circa ¾ pollici per piede."
+      },
+      {
+        "question": "Un grado può essere superiore al 100%?",
+        "answer": "SÌ. Una pendenza 150% significa che l'dislivello è 1.5 volte la distanza, ovvero un angolo di 56.31°. La pendenza percentuale è un rapporto moltiplicato per 100, quindi non ha un limite superiore sotto la verticale."
+      },
+      {
+        "question": "Qual è la differenza tra pendenza e angolo?",
+        "answer": "Il grado è il tempo di pendenza decimale 100; l'angolo è l'arcotangente della pendenza decimale. Una pendenza 100% è un angolo 45°. Sono due modi di scrivere la stessa pendenza."
+      },
+      {
+        "question": "Cos'è un grado negativo?",
+        "answer": "Una pendenza negativa significa discesa nella direzione di marcia. La stessa pendenza è +6% in salita e −6% in discesa."
+      },
+      {
+        "question": "Come si trova il grado dal dislivello e dalla distanza?",
+        "answer": "Dividi il dislivello per la distanza e moltiplica per 100, con entrambe le misure nella stessa unità. Ad esempio, un dislivello di 6 piedi su una distanza di 50 piedi è (6/50) × 100 = 12%."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Come utilizzare il Calcolatore di grado di pendenza",
+    "steps": [
+      {
+        "name": "Dal dislivello e dalla distanza",
+        "text": "Scegliere la modalità Dislivello e distanza, inserire il dislivello e la distanza nella stessa unità, quindi premere Calcola pendenza. La calcolatrice divide l'dislivello per la distanza e moltiplica per 100."
+      },
+      {
+        "name": "Da un grado percentuale",
+        "text": "Scegli la modalità Grado percentuale e inserisci la percentuale. La calcolatrice lo converte nella pendenza decimale, nell'angolo, nel rapporto e nell'dislivello per 100 piedi di distanza."
+      }
+    ]
+  },
+  "tryIt": "Prova questo esempio",
+  "breadcrumbs": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Calcolatore di grado di pendenza"
+    }
+  ],
+  "authorNote": "<strong>Autore: James Smith</strong><br />\nI contenuti matematici di questa pagina seguono gli <a href=\"/editorial-policy/\">standard editoriali</a> di CalculatorSlope: le formule sono verificate, gli esempi sono ricavati dalla calcolatrice stessa e i casi particolari sono indicati chiaramente."
+}

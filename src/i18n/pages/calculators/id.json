@@ -1,0 +1,266 @@
+{
+  "slug": "calculators",
+  "title": "Semua Kalkulator Kemiringan – 28 Alat, Langkah & Grafik 2027",
+  "description": "Jelajahi setiap kalkulator kemiringan di CalculatorSlope pada 2027: alat matematika inti, konversi, konstruksi, aksesibilitas, pengukuran, dan data, masing-masing dengan langkah.",
+  "h1": "Semua Kalkulator Kemiringan",
+  "lead": "Semua <strong>Kalkulator Kemiringan</strong> di CalculatorSlope, dikelompokkan berdasarkan fungsinya masing-masing. Setiap alat bersifat interaktif, menunjukkan cara kerjanya langkah demi langkah, dan gratis digunakan.",
+  "leadInReading": true,
+  "introBlocks": [
+    {
+      "type": "visual",
+      "src": "/images/slope-calculators-diagram.svg",
+      "alt": "Diagram Kalkulator Kemiringan: 28 kalkulator — matematika inti, konversi, konstruksi, dan lainnya",
+      "caption": "Kalkulator Kemiringan — 28 kalkulator — matematika inti, konversi, konstruksi, dan lainnya",
+      "width": 480,
+      "height": 300
+    },
+    {
+      "type": "p",
+      "text": "Beberapa entri di bawah mengarah ke kalkulator yang sama, karena mereka menanyakan hal yang sama. Satu alat melayani setiap kebutuhan — tidak ada halaman duplikat untuk kemiringan dua titik, kemiringan dari koordinat, atau kemiringan dengan grafik; semuanya ada di Kalkulator Kemiringan utama."
+    },
+    {
+      "type": "search"
+    }
+  ],
+  "sections": [],
+  "tryIt": "Coba Contoh Ini",
+  "breadcrumbs": [
+    {
+      "label": "Beranda",
+      "href": "/"
+    },
+    {
+      "label": "Kalkulator Kemiringan"
+    }
+  ],
+  "authorNote": "<strong>Penulis: James Smith</strong><br />\nKonten matematika di situs web ini mengikuti\nCalculatorSlope\n<a href=\"/editorial-policy/\">standar editorial</a>: rumus\ndiverifikasi, contoh dikerjakan dari kalkulator itu sendiri,\ndan kasus-kasus khusus dinyatakan dengan jelas.",
+  "relatedGroups": [
+    {
+      "heading": "Matematika Inti",
+      "entries": [
+        {
+          "name": "Kalkulator Kemiringan",
+          "href": "/",
+          "description": "Temukan kemiringan garis dari dua titik, persamaan, grafik, atau kenaikan dan jarak datar — dengan pecahan eksak, langkah, dan grafik interaktif."
+        },
+        {
+          "name": "Kalkulator Kemiringan Dua Titik",
+          "href": "/",
+          "description": "Temukan kemiringan antara dua titik. Dilayani oleh Kalkulator Kemiringan utama.",
+          "sameIntent": "Kalkulator Kemiringan"
+        },
+        {
+          "name": "Kalkulator Kemiringan dari Koordinat",
+          "href": "/",
+          "description": "Temukan kemiringan dari koordinat dua titik. Dilayani oleh Kalkulator Kemiringan utama.",
+          "sameIntent": "Kalkulator Kemiringan"
+        },
+        {
+          "name": "Kalkulator Kemiringan dengan Grafik",
+          "href": "/",
+          "description": "Temukan kemiringan pada grafik interaktif dengan titik yang dapat diseret. Dilayani oleh mode Grafik Kalkulator Kemiringan utama.",
+          "sameIntent": "Kalkulator Kemiringan"
+        },
+        {
+          "name": "Kalkulator Kemiringan Linear",
+          "href": "/",
+          "description": "Temukan kemiringan garis lurus. Dilayani oleh Kalkulator Kemiringan utama.",
+          "sameIntent": "Kalkulator Kemiringan"
+        },
+        {
+          "name": "Kalkulator Kemiringan Geometri",
+          "href": "/",
+          "description": "Temukan kemiringan garis pada bidang koordinat. Dilayani oleh Kalkulator Kemiringan utama.",
+          "sameIntent": "Kalkulator Kemiringan"
+        },
+        {
+          "name": "Kalkulator Kemiringan Negatif",
+          "href": "/",
+          "description": "Temukan dan pahami kemiringan negatif — garis yang turun dari kiri ke kanan. Dilayani oleh bagian Jenis Kemiringan Kalkulator Kemiringan utama.",
+          "sameIntent": "Kalkulator Kemiringan"
+        },
+        {
+          "name": "Kalkulator Bentuk Slope-Intercept",
+          "href": "/slope-intercept-form-calculator/",
+          "description": "Temukan kemiringan dan perpotongan-y garis dalam bentuk y = mx + b."
+        },
+        {
+          "name": "Kalkulator Bentuk Titik-Kemiringan",
+          "href": "/point-slope-form-calculator/",
+          "description": "Tulis garis dalam bentuk titik-kemiringan dari satu titik dan kemiringan."
+        },
+        {
+          "name": "Kalkulator Persamaan Garis",
+          "href": "/line-equation-calculator/",
+          "description": "Temukan persamaan garis dari dua titik, dalam bentuk slope-intercept, bentuk titik-kemiringan, dan bentuk standar."
+        },
+        {
+          "name": "Kalkulator Garis Sejajar dan Tegak Lurus",
+          "href": "/parallel-perpendicular-line-calculator/",
+          "description": "Temukan garis yang sejajar atau tegak lurus dengan garis yang diberikan melalui satu titik."
+        },
+        {
+          "name": "Kalkulator Kemiringan dari Tabel",
+          "href": "/table-slope-calculator/",
+          "description": "Temukan kemiringan dari tabel nilai, dengan grafik di sampingnya."
+        },
+        {
+          "name": "Kalkulator Kenaikan per Jarak Datar",
+          "href": "/rise-over-run-calculator/",
+          "description": "Temukan kemiringan, kenaikan, atau jarak datar dari dua nilai lainnya."
+        },
+        {
+          "name": "Kalkulator Laju Perubahan",
+          "href": "/average-rate-change-calculator/",
+          "description": "Temukan laju perubahan rata-rata suatu fungsi pada suatu interval."
+        }
+      ]
+    },
+    {
+      "heading": "Konversi",
+      "entries": [
+        {
+          "name": "Kalkulator Persentase Kemiringan",
+          "href": "/slope-percentage-calculator/",
+          "description": "Ubah kemiringan menjadi grade persen, dan grade persen kembali menjadi kemiringan."
+        },
+        {
+          "name": "Kalkulator Kemiringan ke Derajat",
+          "href": "/slope-to-degrees-calculator/",
+          "description": "Ubah kemiringan menjadi sudut dalam derajat, dan derajat kembali menjadi kemiringan."
+        },
+        {
+          "name": "Kalkulator Rasio Kemiringan",
+          "href": "/slope-ratio-calculator/",
+          "description": "Nyatakan kemiringan sebagai rasio, seperti 1:12."
+        },
+        {
+          "name": "Kalkulator Konversi Kemiringan",
+          "href": "/slope-conversion-calculator/",
+          "description": "Ubah kemiringan antara persen, derajat, rasio, dan desimal."
+        },
+        {
+          "name": "Kalkulator Grade Kemiringan",
+          "href": "/slope-grade-calculator/",
+          "description": "Temukan grade kemiringan sebagai persen, dari kenaikan dan jarak datar."
+        },
+        {
+          "name": "Kalkulator Kemiringan Teknik",
+          "href": "/slope-percentage-calculator/",
+          "description": "Temukan kemiringan sebagai grade persen untuk pekerjaan teknik. Dilayani oleh Kalkulator Persentase Kemiringan.",
+          "sameIntent": "Kalkulator Persentase Kemiringan"
+        },
+        {
+          "name": "Kalkulator Kemiringan Konstruksi",
+          "href": "/slope-percentage-calculator/",
+          "description": "Temukan kemiringan sebagai grade persen untuk pekerjaan konstruksi. Dilayani oleh Kalkulator Persentase Kemiringan.",
+          "sameIntent": "Kalkulator Persentase Kemiringan"
+        }
+      ]
+    },
+    {
+      "heading": "Konstruksi & Bangunan",
+      "entries": [
+        {
+          "name": "Kalkulator Kemiringan Atap",
+          "href": "/roof-pitch-calculator/",
+          "description": "Temukan kemiringan atap dari kenaikan dan jarak datar, sebagai rasio atau sudut."
+        },
+        {
+          "name": "Kalkulator Kemiringan Ramp",
+          "href": "/ramp-slope-calculator/",
+          "description": "Periksa kemiringan ramp dari kenaikan dan jarak datarnya."
+        },
+        {
+          "name": "Kalkulator Kemiringan Jalan",
+          "href": "/road-slope-calculator/",
+          "description": "Temukan grade jalan dari kenaikan dan jarak datarnya."
+        },
+        {
+          "name": "Kalkulator Kemiringan Drainase",
+          "href": "/drainage-slope-calculator/",
+          "description": "Temukan kemiringan yang dibutuhkan agar air mengalir, dari penurunan dan jarak."
+        },
+        {
+          "name": "Kalkulator Kemiringan Pipa",
+          "href": "/pipe-slope-calculator/",
+          "description": "Temukan kemiringan jalur pipa dari penurunan dan jaraknya."
+        },
+        {
+          "name": "Kalkulator Kemiringan Lansekap",
+          "href": "/landscape-slope-calculator/",
+          "description": "Temukan kemiringan tanah untuk lansekap dan perataan."
+        }
+      ]
+    },
+    {
+      "heading": "Aksesibilitas",
+      "entries": [
+        {
+          "name": "Kalkulator Ramp ADA",
+          "href": "/ada-ramp-calculator/",
+          "description": "Periksa ramp terhadap kemiringan maksimum ADA 1:12 (8.33%)."
+        }
+      ]
+    },
+    {
+      "heading": "Pengukuran & Satuan",
+      "entries": [
+        {
+          "name": "Kalkulator Kemiringan Tinggi & Jarak",
+          "href": "/height-distance-slope-calculator/",
+          "description": "Temukan tinggi, jarak, atau kemiringan dari dua nilai lainnya."
+        },
+        {
+          "name": "Kalkulator Kemiringan Kaki & Inci",
+          "href": "/feet-inches-slope-calculator/",
+          "description": "Hitung kemiringan dengan input kaki dan inci."
+        },
+        {
+          "name": "Kalkulator Kemiringan Metrik",
+          "href": "/metric-slope-calculator/",
+          "description": "Hitung kemiringan dengan satuan metrik."
+        }
+      ]
+    },
+    {
+      "heading": "Data & Khusus",
+      "entries": [
+        {
+          "name": "Kalkulator Regresi Linear",
+          "href": "/linear-regression-calculator/",
+          "description": "Cocokkan garis terbaik kuadrat terkecil pada sekumpulan titik data, dengan R² dan residual."
+        },
+        {
+          "name": "Kalkulator Kemiringan NumPy",
+          "href": "/numpy-slope-calculator/",
+          "description": "Temukan kemiringan dengan cara NumPy, dengan kode np.polyfit yang dapat dijalankan untuk data Anda."
+        },
+        {
+          "name": "Kalkulator Kemiringan QGIS",
+          "href": "/qgis-slope-calculator/",
+          "description": "Hitung kemiringan medan dari data elevasi, seperti QGIS."
+        },
+        {
+          "name": "Kalkulator Kemiringan Desmos",
+          "href": "/desmos-slope-calculator/",
+          "description": "Temukan kemiringan dari titik atau persamaan, dengan cara Desmos, menggunakan grafik yang dapat diseret."
+        },
+        {
+          "name": "Kalkulator Kemiringan Golf",
+          "href": "/golf-slope-calculator/",
+          "description": "Hitung diferensial handicap golf atau handicap lapangan dari rating kemiringan."
+        }
+      ]
+    }
+  ],
+  "relatedGroupsStyle": "list",
+  "search": {
+    "label": "Cari kalkulator",
+    "placeholder": "Cari kalkulator…",
+    "clearLabel": "Hapus pencarian",
+    "countTemplate": "Menampilkan {shown} dari {total} kalkulator",
+    "noResultsTemplate": "Tidak ada kalkulator yang cocok dengan “{query}”. Coba pencarian lain.",
+    "targetId": "directory-groups"
+  }
+}

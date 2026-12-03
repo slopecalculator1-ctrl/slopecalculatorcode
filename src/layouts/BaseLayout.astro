@@ -1,0 +1,100 @@
+---
+/**
+ * BaseLayout.astro — document shell: fonts, global styles, SEO, header, footer.
+ * Self-hosted Inter (WOFF2 via @fontsource). No third-party scripts.
+ *
+ * i18n: translated pages pass locale (BCP 47 htmlLang), dir, chrome,
+ * alternates / ogLocale / ogLocaleAlternates, isTranslated and pageSlug.
+ * Trust pages and the 404 page pass none of these and keep the previous
+ * English behaviour exactly (lang="en-US", no hreflang, EN chrome).
+ */
+import '../styles/tokens.css';
+import '../styles/global.css';
+import '../styles/typography.css';
+import '../styles/utilities.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter/700.css';
+import Seo, { type AlternateLink } from '../components/seo/Seo.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import { getChrome, type ChromeContent } from '../i18n/chrome.ts';
+
+export interface Props {
+	title: string;
+	description: string;
+	canonicalPath?: string;
+	ogImage?: string;
+	/** Alt text for the og:image; passed through to Seo. */
+	ogImageAlt?: string;
+	jsonLd?: Record<string, unknown>[];
+	noindex?: boolean;
+	/** BCP 47 tag for <html lang>, e.g. "es-ES". Defaults to "en-US". */
+	locale?: string;
+	/** Text direction. Defaults to "ltr" ("rtl" for Arabic). */
+	dir?: 'ltr' | 'rtl';
+	chrome?: ChromeContent;
+	alternates?: AlternateLink[];
+	ogLocale?: string;
+	ogLocaleAlternates?: string[];
+	/** True on translated pages; false on trust pages / 404. Controls
+	 *  whether header/footer hrefs are locale-prefixed. */
+	isTranslated?: boolean;
+	/** Translated-page slug ("" for the homepage); used by the header
+	 *  language switcher. Null/undefined on trust pages. */
+	pageSlug?: string | null;
+}
+
+const {
+	locale = 'en-US',
+	dir = 'ltr',
+	chrome = getChrome('en'),
+	alternates,
+	ogLocale,
+	ogLocaleAlternates,
+	isTranslated = false,
+	pageSlug = null,
+	...props
+} = Astro.props;
+
+// Short locale code ("es") derived from the BCP 47 tag ("es-ES").
+const localeCode = locale.split('-')[0]!;
+---
+
+<!doctype html>
+<html lang={locale} dir={dir}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<Seo {...props} locale={locale} alternates={alternates} ogLocale={ogLocale} ogLocaleAlternates={ogLocaleAlternates} />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+	</head>
+	<body>
+		<a class="skip-link" href="#main">{chrome.skipLink}</a>
+		<Header chrome={chrome} locale={localeCode} isTranslated={isTranslated} pageSlug={pageSlug} />
+		<main id="main" tabindex="-1">
+			<slot />
+		</main>
+		<Footer chrome={chrome} locale={localeCode} isTranslated={isTranslated} />
+		<button type="button" id="back-to-top" class="back-to-top" aria-label={chrome.backToTop} hidden>
+			<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5" /><path d="m5 12 7-7 7 7" /></svg>
+		</button>
+		<script>
+			(function () {
+				var btn = document.getElementById('back-to-top');
+				if (!btn) return;
+				var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+				var onScroll = function () {
+					btn.hidden = window.scrollY < 400;
+				};
+				window.addEventListener('scroll', onScroll, { passive: true });
+				onScroll();
+				btn.addEventListener('click', function () {
+					window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+				});
+			})();
+		</script>
+	</body>
+</html>

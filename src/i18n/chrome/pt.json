@@ -1,0 +1,386 @@
+{
+  "backToTop": "Voltar ao topo",
+  "breadcrumbHome": "Início",
+  "breadcrumbLabel": "Trilha de navegação",
+  "footer": {
+    "allCalculators": "Todas as calculadoras",
+    "browse": "Explorar",
+    "calculators": "Calculadoras",
+    "company": "Empresa",
+    "contact": "Contato",
+    "copyright": "© {year} CalculatorSlope. Todos os direitos reservados.",
+    "description": "Calculadoras de inclinação gratuitas com frações exatas, soluções passo a passo e gráficos interativos.",
+    "legal": "Legal"
+  },
+  "footerCalculators": [
+    {
+      "group": "Matemática básica",
+      "links": [
+        {
+          "label": "Calculadora de inclinação",
+          "href": "/"
+        },
+        {
+          "label": "Calculadora da forma inclinação-intercepto",
+          "href": "/slope-intercept-form-calculator/"
+        },
+        {
+          "label": "Calculadora da forma ponto-inclinação",
+          "href": "/point-slope-form-calculator/"
+        },
+        {
+          "label": "Calculadora de equação da reta",
+          "href": "/line-equation-calculator/"
+        },
+        {
+          "label": "Calculadora de retas paralelas e perpendiculares",
+          "href": "/parallel-perpendicular-line-calculator/"
+        },
+        {
+          "label": "Calculadora de inclinação a partir de tabela",
+          "href": "/table-slope-calculator/"
+        },
+        {
+          "label": "Calculadora de elevação sobre percurso",
+          "href": "/rise-over-run-calculator/"
+        },
+        {
+          "label": "Calculadora de taxa de variação",
+          "href": "/average-rate-change-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Conversões",
+      "links": [
+        {
+          "label": "Calculadora de porcentagem de inclinação",
+          "href": "/slope-percentage-calculator/"
+        },
+        {
+          "label": "Calculadora de inclinação para graus",
+          "href": "/slope-to-degrees-calculator/"
+        },
+        {
+          "label": "Calculadora de razão de inclinação",
+          "href": "/slope-ratio-calculator/"
+        },
+        {
+          "label": "Calculadora de conversão de inclinação",
+          "href": "/slope-conversion-calculator/"
+        },
+        {
+          "label": "Calculadora de grau de inclinação",
+          "href": "/slope-grade-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Construção e edificação",
+      "links": [
+        {
+          "label": "Calculadora de inclinação de telhado",
+          "href": "/roof-pitch-calculator/"
+        },
+        {
+          "label": "Calculadora de inclinação de rampa",
+          "href": "/ramp-slope-calculator/"
+        },
+        {
+          "label": "Calculadora de inclinação de estrada",
+          "href": "/road-slope-calculator/"
+        },
+        {
+          "label": "Calculadora de inclinação de drenagem",
+          "href": "/drainage-slope-calculator/"
+        },
+        {
+          "label": "Calculadora de inclinação de tubo",
+          "href": "/pipe-slope-calculator/"
+        },
+        {
+          "label": "Calculadora de inclinação para paisagismo",
+          "href": "/landscape-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Acessibilidade",
+      "links": [
+        {
+          "label": "Calculadora de rampa ADA",
+          "href": "/ada-ramp-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Medição e unidades",
+      "links": [
+        {
+          "label": "Calculadora de inclinação por altura e distância",
+          "href": "/height-distance-slope-calculator/"
+        },
+        {
+          "label": "Calculadora de inclinação em pés e polegadas",
+          "href": "/feet-inches-slope-calculator/"
+        },
+        {
+          "label": "Calculadora de inclinação métrica",
+          "href": "/metric-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Dados e especializadas",
+      "links": [
+        {
+          "label": "Calculadora de regressão linear",
+          "href": "/linear-regression-calculator/"
+        },
+        {
+          "label": "Calculadora de inclinação NumPy",
+          "href": "/numpy-slope-calculator/"
+        },
+        {
+          "label": "Calculadora de inclinação QGIS",
+          "href": "/qgis-slope-calculator/"
+        },
+        {
+          "label": "Calculadora de inclinação Desmos",
+          "href": "/desmos-slope-calculator/"
+        },
+        {
+          "label": "Calculadora de inclinação de golfe",
+          "href": "/golf-slope-calculator/"
+        }
+      ]
+    }
+  ],
+  "footerCompany": [
+    {
+      "label": "Sobre nós",
+      "href": "/about/"
+    },
+    {
+      "label": "Política editorial",
+      "href": "/editorial-policy/"
+    },
+    {
+      "label": "Fale conosco",
+      "href": "/contact/"
+    }
+  ],
+  "footerLegal": [
+    {
+      "label": "Política de privacidade",
+      "href": "/privacy-policy/"
+    },
+    {
+      "label": "Termos de uso",
+      "href": "/terms-of-use/"
+    }
+  ],
+  "languageLabel": "Idioma",
+  "mainNavLabel": "Navegação principal",
+  "nav": {
+    "about": "Sobre",
+    "calculators": "Calculadoras",
+    "contact": "Fale conosco",
+    "home": "Início",
+    "menu": "Menu"
+  },
+  "navGroups": [
+    {
+      "group": "Matemática básica",
+      "links": [
+        {
+          "label": "Calculadora de inclinação",
+          "href": "/"
+        },
+        {
+          "label": "Calculadora de inclinação de dois pontos",
+          "href": "/"
+        },
+        {
+          "label": "Calculadora de inclinação a partir de coordenadas",
+          "href": "/"
+        },
+        {
+          "label": "Calculadora de inclinação com gráfico",
+          "href": "/"
+        },
+        {
+          "label": "Calculadora de inclinação linear",
+          "href": "/"
+        },
+        {
+          "label": "Calculadora de inclinação de geometria",
+          "href": "/"
+        },
+        {
+          "label": "Calculadora de inclinação negativa",
+          "href": "/#types-of-slope"
+        },
+        {
+          "label": "Calculadora da forma inclinação-intercepto",
+          "href": "/slope-intercept-form-calculator/"
+        },
+        {
+          "label": "Calculadora da forma ponto-inclinação",
+          "href": "/point-slope-form-calculator/"
+        },
+        {
+          "label": "Calculadora de equação da reta",
+          "href": "/line-equation-calculator/"
+        },
+        {
+          "label": "Calculadora de retas paralelas e perpendiculares",
+          "href": "/parallel-perpendicular-line-calculator/"
+        },
+        {
+          "label": "Calculadora de inclinação a partir de tabela",
+          "href": "/table-slope-calculator/"
+        },
+        {
+          "label": "Calculadora de elevação sobre percurso",
+          "href": "/rise-over-run-calculator/"
+        },
+        {
+          "label": "Calculadora de taxa de variação",
+          "href": "/average-rate-change-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Conversões",
+      "links": [
+        {
+          "label": "Calculadora de porcentagem de inclinação",
+          "href": "/slope-percentage-calculator/"
+        },
+        {
+          "label": "Calculadora de inclinação para graus",
+          "href": "/slope-to-degrees-calculator/"
+        },
+        {
+          "label": "Calculadora de razão de inclinação",
+          "href": "/slope-ratio-calculator/"
+        },
+        {
+          "label": "Calculadora de conversão de inclinação",
+          "href": "/slope-conversion-calculator/"
+        },
+        {
+          "label": "Calculadora de grau de inclinação",
+          "href": "/slope-grade-calculator/"
+        },
+        {
+          "label": "Calculadora de inclinação para engenharia",
+          "href": "/slope-percentage-calculator/"
+        },
+        {
+          "label": "Calculadora de inclinação para construção",
+          "href": "/slope-percentage-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Construção e edificação",
+      "links": [
+        {
+          "label": "Calculadora de inclinação de telhado",
+          "href": "/roof-pitch-calculator/"
+        },
+        {
+          "label": "Calculadora de inclinação de rampa",
+          "href": "/ramp-slope-calculator/"
+        },
+        {
+          "label": "Calculadora de inclinação de estrada",
+          "href": "/road-slope-calculator/"
+        },
+        {
+          "label": "Calculadora de inclinação de drenagem",
+          "href": "/drainage-slope-calculator/"
+        },
+        {
+          "label": "Calculadora de inclinação de tubo",
+          "href": "/pipe-slope-calculator/"
+        },
+        {
+          "label": "Calculadora de inclinação para paisagismo",
+          "href": "/landscape-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Acessibilidade",
+      "links": [
+        {
+          "label": "Calculadora de rampa ADA",
+          "href": "/ada-ramp-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Medição e unidades",
+      "links": [
+        {
+          "label": "Calculadora de inclinação por altura e distância",
+          "href": "/height-distance-slope-calculator/"
+        },
+        {
+          "label": "Calculadora de inclinação em pés e polegadas",
+          "href": "/feet-inches-slope-calculator/"
+        },
+        {
+          "label": "Calculadora de inclinação métrica",
+          "href": "/metric-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Dados e especializadas",
+      "links": [
+        {
+          "label": "Calculadora de regressão linear",
+          "href": "/linear-regression-calculator/"
+        },
+        {
+          "label": "Calculadora de inclinação NumPy",
+          "href": "/numpy-slope-calculator/"
+        },
+        {
+          "label": "Calculadora de inclinação QGIS",
+          "href": "/qgis-slope-calculator/"
+        },
+        {
+          "label": "Calculadora de inclinação Desmos",
+          "href": "/desmos-slope-calculator/"
+        },
+        {
+          "label": "Calculadora de inclinação de golfe",
+          "href": "/golf-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Explorar",
+      "links": [
+        {
+          "label": "Todas as calculadoras",
+          "href": "/calculators/"
+        }
+      ]
+    }
+  ],
+  "search": {
+    "clearLabel": "Limpar pesquisa",
+    "countTemplate": "Mostrando {shown} de {total} calculadoras",
+    "label": "Pesquisar calculadoras",
+    "noResultsTemplate": "Nenhuma calculadora corresponde a “{query}”. Tente outra pesquisa.",
+    "placeholder": "Pesquisar calculadoras…"
+  },
+  "skipLink": "Pular para o conteúdo principal",
+  "useButtonTemplate": "Usar {name}"
+}

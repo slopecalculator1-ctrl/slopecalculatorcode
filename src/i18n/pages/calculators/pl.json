@@ -1,0 +1,266 @@
+{
+  "slug": "calculators",
+  "title": "Wszystkie kalkulatory nachylenia – 28 narzędzi, kroki i wykresy 2027",
+  "description": "Przeglądaj wszystkie kalkulatory nachylenia na CalculatorSlope w 2027 roku: narzędzia matematyczne, przeliczeniowe, budowlane, dostępności, pomiarowe i danych, każde z krokami.",
+  "h1": "Wszystkie kalkulatory nachylenia",
+  "lead": "Wszystkie <strong>kalkulatory nachylenia</strong> na CalculatorSlope, pogrupowane według przeznaczenia. Każde narzędzie jest interaktywne, pokazuje rozwiązanie krok po kroku i jest bezpłatne.",
+  "leadInReading": true,
+  "introBlocks": [
+    {
+      "type": "visual",
+      "src": "/images/slope-calculators-diagram.svg",
+      "alt": "Schemat kalkulatorów nachylenia: 28 kalkulatorów — matematyka, przeliczenia, budownictwo i więcej",
+      "caption": "Kalkulatory nachylenia — 28 kalkulatorów — matematyka, przeliczenia, budownictwo i więcej",
+      "width": 480,
+      "height": 300
+    },
+    {
+      "type": "p",
+      "text": "Niektóre wpisy poniżej wskazują na ten sam kalkulator, ponieważ dotyczą tego samego. Jedno narzędzie obsługuje każdą potrzebę — nie ma osobnych stron dla nachylenia z dwóch punktów, nachylenia ze współrzędnych ani nachylenia z wykresem; wszystkie znajdują się w głównym kalkulatorze nachylenia."
+    },
+    {
+      "type": "search"
+    }
+  ],
+  "sections": [],
+  "tryIt": "Wypróbuj przykład",
+  "breadcrumbs": [
+    {
+      "label": "Strona główna",
+      "href": "/"
+    },
+    {
+      "label": "Kalkulatory nachylenia"
+    }
+  ],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nTreść matematyczna na tej stronie jest zgodna ze\nstandardami redakcyjnymi\n<a href=\"/editorial-policy/\">CalculatorSlope</a>: wzory są\nzweryfikowane, przykłady są opracowane na podstawie samego kalkulatora,\na przypadki szczególne są podane wprost.",
+  "relatedGroups": [
+    {
+      "heading": "Matematyka podstawowa",
+      "entries": [
+        {
+          "name": "Kalkulator nachylenia",
+          "href": "/",
+          "description": "Znajdź nachylenie prostej na podstawie dwóch punktów, równania, wykresu albo wzrostu i biegu — z dokładnymi ułamkami, krokami i interaktywnym wykresem."
+        },
+        {
+          "name": "Kalkulator nachylenia z dwóch punktów",
+          "href": "/",
+          "description": "Znajdź nachylenie między dwoma punktami. Obsługiwane przez główny kalkulator nachylenia.",
+          "sameIntent": "Kalkulator nachylenia"
+        },
+        {
+          "name": "Kalkulator nachylenia ze współrzędnych",
+          "href": "/",
+          "description": "Znajdź nachylenie na podstawie współrzędnych dwóch punktów. Obsługiwane przez główny kalkulator nachylenia.",
+          "sameIntent": "Kalkulator nachylenia"
+        },
+        {
+          "name": "Kalkulator nachylenia z wykresem",
+          "href": "/",
+          "description": "Znajdź nachylenie na interaktywnym wykresie z przeciąganymi punktami. Obsługiwane przez tryb wykresu głównego kalkulatora nachylenia.",
+          "sameIntent": "Kalkulator nachylenia"
+        },
+        {
+          "name": "Kalkulator nachylenia liniowego",
+          "href": "/",
+          "description": "Znajdź nachylenie prostej. Obsługiwane przez główny kalkulator nachylenia.",
+          "sameIntent": "Kalkulator nachylenia"
+        },
+        {
+          "name": "Kalkulator nachylenia geometrycznego",
+          "href": "/",
+          "description": "Znajdź nachylenie prostej w układzie współrzędnych. Obsługiwane przez główny kalkulator nachylenia.",
+          "sameIntent": "Kalkulator nachylenia"
+        },
+        {
+          "name": "Kalkulator ujemnego nachylenia",
+          "href": "/",
+          "description": "Znajdź i zrozum ujemne nachylenia — proste opadające od lewej do prawej. Obsługiwane przez sekcję Rodzaje nachylenia głównego kalkulatora nachylenia.",
+          "sameIntent": "Kalkulator nachylenia"
+        },
+        {
+          "name": "Kalkulator postaci kierunkowej prostej",
+          "href": "/slope-intercept-form-calculator/",
+          "description": "Znajdź nachylenie i przecięcie z osią y prostej w postaci y = mx + b."
+        },
+        {
+          "name": "Kalkulator postaci punktowo-kierunkowej prostej",
+          "href": "/point-slope-form-calculator/",
+          "description": "Zapisz prostą w postaci punktowo-kierunkowej na podstawie punktu i nachylenia."
+        },
+        {
+          "name": "Kalkulator równania prostej",
+          "href": "/line-equation-calculator/",
+          "description": "Znajdź równanie prostej na podstawie dwóch punktów, w postaci kierunkowej, punktowo-kierunkowej i ogólnej."
+        },
+        {
+          "name": "Kalkulator prostych równoległych i prostopadłych",
+          "href": "/parallel-perpendicular-line-calculator/",
+          "description": "Znajdź prostą równoległą lub prostopadłą do danej prostej przechodzącą przez punkt."
+        },
+        {
+          "name": "Kalkulator nachylenia z tabeli",
+          "href": "/table-slope-calculator/",
+          "description": "Znajdź nachylenie na podstawie tabeli wartości, z wykresem obok."
+        },
+        {
+          "name": "Kalkulator wzrostu na bieg",
+          "href": "/rise-over-run-calculator/",
+          "description": "Znajdź nachylenie, wzrost lub bieg na podstawie dwóch pozostałych wartości."
+        },
+        {
+          "name": "Kalkulator szybkości zmian",
+          "href": "/average-rate-change-calculator/",
+          "description": "Znajdź średnią szybkość zmian funkcji na przedziale."
+        }
+      ]
+    },
+    {
+      "heading": "Przeliczenia",
+      "entries": [
+        {
+          "name": "Kalkulator procentu nachylenia",
+          "href": "/slope-percentage-calculator/",
+          "description": "Przelicz nachylenie na spadek procentowy, a spadek procentowy z powrotem na nachylenie."
+        },
+        {
+          "name": "Kalkulator nachylenia w stopniach",
+          "href": "/slope-to-degrees-calculator/",
+          "description": "Przelicz nachylenie na kąt w stopniach, a stopnie z powrotem na nachylenie."
+        },
+        {
+          "name": "Kalkulator stosunku nachylenia",
+          "href": "/slope-ratio-calculator/",
+          "description": "Wyraź nachylenie jako stosunek, na przykład 1:12."
+        },
+        {
+          "name": "Kalkulator przeliczania nachylenia",
+          "href": "/slope-conversion-calculator/",
+          "description": "Przelicz nachylenie między procentami, stopniami, stosunkiem i liczbą dziesiętną."
+        },
+        {
+          "name": "Kalkulator spadku nachylenia",
+          "href": "/slope-grade-calculator/",
+          "description": "Znajdź spadek nachylenia w procentach, na podstawie wzrostu i biegu."
+        },
+        {
+          "name": "Kalkulator nachylenia inżynierskiego",
+          "href": "/slope-percentage-calculator/",
+          "description": "Znajdź nachylenie jako spadek procentowy do prac inżynierskich. Obsługiwane przez kalkulator procentu nachylenia.",
+          "sameIntent": "Kalkulator procentu nachylenia"
+        },
+        {
+          "name": "Kalkulator nachylenia budowlanego",
+          "href": "/slope-percentage-calculator/",
+          "description": "Znajdź nachylenie jako spadek procentowy do prac budowlanych. Obsługiwane przez kalkulator procentu nachylenia.",
+          "sameIntent": "Kalkulator procentu nachylenia"
+        }
+      ]
+    },
+    {
+      "heading": "Budownictwo",
+      "entries": [
+        {
+          "name": "Kalkulator nachylenia dachu",
+          "href": "/roof-pitch-calculator/",
+          "description": "Znajdź nachylenie dachu na podstawie wzrostu i biegu, jako stosunek lub kąt."
+        },
+        {
+          "name": "Kalkulator nachylenia rampy",
+          "href": "/ramp-slope-calculator/",
+          "description": "Sprawdź nachylenie rampy na podstawie jej wzrostu i biegu."
+        },
+        {
+          "name": "Kalkulator nachylenia drogi",
+          "href": "/road-slope-calculator/",
+          "description": "Znajdź spadek drogi na podstawie jej wzrostu i biegu."
+        },
+        {
+          "name": "Kalkulator nachylenia odwadniania",
+          "href": "/drainage-slope-calculator/",
+          "description": "Znajdź nachylenie potrzebne do odprowadzania wody, na podstawie spadku i odległości."
+        },
+        {
+          "name": "Kalkulator nachylenia rury",
+          "href": "/pipe-slope-calculator/",
+          "description": "Znajdź nachylenie odcinka rury na podstawie jego spadku i odległości."
+        },
+        {
+          "name": "Kalkulator nachylenia terenu",
+          "href": "/landscape-slope-calculator/",
+          "description": "Znajdź nachylenie terenu do kształtowania krajobrazu i niwelacji."
+        }
+      ]
+    },
+    {
+      "heading": "Dostępność",
+      "entries": [
+        {
+          "name": "Kalkulator rampy ADA",
+          "href": "/ada-ramp-calculator/",
+          "description": "Sprawdź rampę względem maksymalnego nachylenia ADA 1:12 (8.33%)."
+        }
+      ]
+    },
+    {
+      "heading": "Pomiary i jednostki",
+      "entries": [
+        {
+          "name": "Kalkulator nachylenia wysokości i odległości",
+          "href": "/height-distance-slope-calculator/",
+          "description": "Znajdź wysokość, odległość lub nachylenie na podstawie dwóch pozostałych wartości."
+        },
+        {
+          "name": "Kalkulator nachylenia w stopach i calach",
+          "href": "/feet-inches-slope-calculator/",
+          "description": "Oblicz nachylenie na podstawie danych w stopach i calach."
+        },
+        {
+          "name": "Kalkulator nachylenia metrycznego",
+          "href": "/metric-slope-calculator/",
+          "description": "Oblicz nachylenie w jednostkach metrycznych."
+        }
+      ]
+    },
+    {
+      "heading": "Dane i narzędzia specjalistyczne",
+      "entries": [
+        {
+          "name": "Kalkulator regresji liniowej",
+          "href": "/linear-regression-calculator/",
+          "description": "Dopasuj prostą najlepszego dopasowania metodą najmniejszych kwadratów do zestawu punktów danych, z R² i resztami."
+        },
+        {
+          "name": "Kalkulator nachylenia NumPy",
+          "href": "/numpy-slope-calculator/",
+          "description": "Znajdź nachylenie metodą NumPy, z gotowym do uruchomienia kodem np.polyfit dla swoich danych."
+        },
+        {
+          "name": "Kalkulator nachylenia QGIS",
+          "href": "/qgis-slope-calculator/",
+          "description": "Oblicz nachylenie terenu na podstawie danych wysokościowych, tak jak QGIS."
+        },
+        {
+          "name": "Kalkulator nachylenia Desmos",
+          "href": "/desmos-slope-calculator/",
+          "description": "Znajdź nachylenie na podstawie punktów lub równań, metodą Desmos, z przeciąganym wykresem."
+        },
+        {
+          "name": "Kalkulator nachylenia golfowego",
+          "href": "/golf-slope-calculator/",
+          "description": "Oblicz różnicę handicapu golfowego lub handicap pola na podstawie oceny nachylenia."
+        }
+      ]
+    }
+  ],
+  "relatedGroupsStyle": "list",
+  "search": {
+    "label": "Szukaj kalkulatorów",
+    "placeholder": "Szukaj kalkulatorów…",
+    "clearLabel": "Wyczyść wyszukiwanie",
+    "countTemplate": "Wyświetlanie {shown} z {total} kalkulatorów",
+    "noResultsTemplate": "Żaden kalkulator nie pasuje do „{query}”. Spróbuj innego wyszukiwania.",
+    "targetId": "directory-groups"
+  }
+}

@@ -1,0 +1,220 @@
+---
+/**
+ * LinearRegressionCalculator.astro — linear regression calculator shell.
+ * Static HTML rendered by Astro; interactivity is wired by
+ * src/lib/calculators/linearRegressionCalculator.ts (single shared state,
+ * math engine as the source of truth). Initial values are the worked
+ * example (1,3),(3,7),(5,11) — calculated on load.
+ *
+ * i18n: all static labels/buttons/hints come from the `strings` prop
+ * (defaults to EN_STRINGS). The prop is serialised into a
+ * <script type="application/json"> block and read by the module script,
+ * which passes it to initLinearRegressionCalculator() — so the
+ * client-side strings match the server-rendered ones. (Do NOT use
+ * define:vars here: Astro inlines those scripts verbatim inside an
+ * IIFE, which breaks the `import` and leaves the calculator dead.)
+ * Initial result text is rendered from the same templates with the
+ * worked-example values, so the first paint is localised too — not
+ * English behind a JS run.
+ */
+import { EN_STRINGS, fillTemplate, type RegressionStrings } from '../../lib/calculators/linearRegressionCalculator.js';
+import { EN_ERRORS, type SharedErrors } from '../../i18n/errors.js';
+
+export interface Props {
+	strings?: RegressionStrings;
+	errors?: SharedErrors;
+}
+
+const { strings = EN_STRINGS, errors = EN_ERRORS } = Astro.props;
+const ui = (key: string): string => strings.ui[key] ?? EN_STRINGS.ui[key] ?? key;
+const tpl = (key: string, vars: Record<string, string> = {}): string =>
+	fillTemplate(strings.templates[key] ?? EN_STRINGS.templates[key] ?? key, vars);
+
+// Initial (worked-example) result text, rendered from the templates.
+const initialNote = tpl('strongLinearFitThePoints');
+const initialGraphDesc =
+	tpl('scatterPlotOfPointsWith', { p0: '3', p1: 'y = 2x + 1' }) +
+	tpl('r²2', { p0: '1' }) +
+	tpl('dashedRedSegmentsShowEach');
+// NOTE: the published static primary-sub wording ("R² = 1 — 100% of the
+// variation…") differs from the lib's "r²AboutOfTheVariation" template
+// ("R² = {p0} — about {p1}% of the variation…"), which is what the client
+// script writes on load. The static wording is kept verbatim here for EN
+// parity; the template itself is unchanged.
+const initialSub = 'R² = 1 — 100% of the variation in y is explained by the line.';
+---
+
+<section class="calc-section" id="linear-regression-calculator" aria-labelledby="calculator-heading">
+	<h2 id="calculator-heading" class="visually-hidden">{ui('calculatorHeading')}</h2>
+
+	<div class="calc-workspace">
+		<div class="calc-card" id="input-panel">
+			<p class="field-hint">
+				{ui('tableHint')}
+			</p>
+			<div class="table-scroll">
+				<table class="table-editor" id="table-editor">
+					<thead>
+						<tr>
+							<th scope="col">{ui('tablePointHeader')}</th>
+							<th scope="col">{ui('tableXHeader')}</th>
+							<th scope="col">{ui('tableYHeader')}</th>
+							<th scope="col"><span class="visually-hidden">{ui('tableRemoveHeader')}</span></th>
+						</tr>
+					</thead>
+					<tbody id="table-body"></tbody>
+				</table>
+			</div>
+			<div class="calc-actions">
+				<button type="button" class="btn btn-secondary" id="add-row">
+					{ui('addRowButton')}
+				</button>
+			</div>
+			<p class="field-hint" id="input-format-hint">
+				{ui('inputHint')}
+			</p>
+
+			<div class="calc-actions">
+				<button type="button" class="btn btn-primary" id="calculate-btn">
+					{ui('calculateButton')}
+				</button>
+				<button type="button" class="btn btn-secondary" id="reset-btn">
+					{ui('resetButton')}
+				</button>
+				<button type="button" class="btn btn-ghost" id="try-example-btn">
+					{ui('tryExampleButton')}
+				</button>
+			</div>
+
+			<div
+				id="calc-error"
+				class="validation-message"
+				role="alert"
+				hidden
+			></div>
+			<p id="result-status" class="visually-hidden" aria-live="polite"></p>
+		</div>
+
+		<div class="calc-card" id="results-panel" aria-labelledby="results-heading">
+			<h3 id="results-heading" class="visually-hidden">{ui('resultsHeading')}</h3>
+			<div id="result-empty" class="result-empty" hidden>
+				{ui('resultEmptyInitial')}
+			</div>
+			<div id="result-content">
+				<p class="result-label">{ui('graphBestFitLabel')}</p>
+				<p class="result-primary" id="primary-result">y = 2x + 1</p>
+				<p class="text-small text-muted" id="primary-sub">
+					{initialSub}
+				</p>
+				<p class="result-note" id="primary-note">
+					{initialNote}
+				</p>
+				<div class="calc-actions">
+					<button type="button" class="btn btn-secondary" id="copy-btn">
+						{ui('copyButton')}
+					</button>
+					<span
+						id="copy-feedback"
+						class="text-small text-muted"
+						role="status"
+						aria-live="polite"
+					></span>
+				</div>
+			</div>
+
+			<details id="graph-details" open>
+				<summary>{ui('graphSummary')}</summary>
+				<div class="graph-wrap">
+					<div id="graph-container"></div>
+				</div>
+				<p class="graph-desc" id="graph-desc">
+					{initialGraphDesc}
+				</p>
+			</details>
+
+			<details id="details-details" open>
+				<summary>{ui('detailsSummary')}</summary>
+				<dl class="result-grid" id="result-grid">
+					<div class="result-item">
+						<dt>{ui('detailSlope')}</dt>
+						<dd id="res-slope">2</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('detailIntercept')}</dt>
+						<dd id="res-intercept">1</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('detailEquation')}</dt>
+						<dd id="res-equation">y = 2x + 1</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('detailRSquared')}</dt>
+						<dd id="res-rsquared">1</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('detailCorrelation')}</dt>
+						<dd id="res-correlation">1</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('detailStdError')}</dt>
+						<dd id="res-std-error">0</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('detailPointsUsed')}</dt>
+						<dd id="res-n">3</dd>
+					</div>
+				</dl>
+				<div id="residuals-wrap">
+					<h4>{ui('residualsHeading')}</h4>
+					<div class="table-scroll">
+						<table class="table-editor">
+							<thead>
+								<tr>
+									<th scope="col">{ui('tablePointHeader')}</th>
+									<th scope="col">{ui('residualsPredictedHeader')}</th>
+									<th scope="col">{ui('residualsResidualHeader')}</th>
+								</tr>
+							</thead>
+							<tbody id="residuals-body"></tbody>
+						</table>
+					</div>
+				</div>
+			</details>
+		</div>
+	</div>
+
+	<section aria-labelledby="steps-heading" class="calc-card" id="steps-section">
+		<h2 id="steps-heading" class="visually-hidden">{ui('stepsHeading')}</h2>
+		<div id="steps-empty" class="result-empty" hidden>
+			{ui('stepsEmpty')}
+		</div>
+		<ol class="steps" id="steps-list"></ol>
+	</section>
+</section>
+
+<!-- Calculator strings for the client script (same object as the `strings`
+	prop). Read by the module script below. NOT define:vars: Astro inlines
+	define:vars scripts verbatim inside an IIFE, so the `import` inside
+	one is a syntax error and the calculator never initialises. A plain
+	module script is bundled normally and its import is rewritten to the
+	/_astro/ asset. -->
+<script type="application/json" id="linear-regression-strings" set:html={JSON.stringify(strings)} />
+<script type="application/json" id="linear-regression-errors" set:html={JSON.stringify(errors)} />
+
+<script>
+	import { initLinearRegressionCalculator } from '../../lib/calculators/linearRegressionCalculator.js';
+
+	const stringsEl = document.getElementById('linear-regression-strings');
+	const strings = stringsEl?.textContent
+		? JSON.parse(stringsEl.textContent)
+		: undefined;
+	const errorsEl = document.getElementById('linear-regression-errors');
+	const errors = errorsEl?.textContent
+		? JSON.parse(errorsEl.textContent)
+		: undefined;
+	initLinearRegressionCalculator(
+		document.getElementById('linear-regression-calculator'),
+		strings,
+		errors,
+	);
+</script>

@@ -1,0 +1,504 @@
+{
+  "slug": "qgis-slope-calculator",
+  "title": "Kalkulator Cerun QGIS – Rupa Bumi, DEM & Profil 2027",
+  "description": "Kira cerun rupa bumi daripada data ketinggian seperti yang dilakukan oleh QGIS pada 2027: kenaikan atas jarak mengufuk, algoritma Horn pada grid DEM 3×3, atau profil.",
+  "h1": "Kalkulator Cerun QGIS",
+  "lead": "**Kalkulator Cerun QGIS** mengira cerun rupa bumi daripada data ketinggian seperti yang dilakukan oleh QGIS — daripada dua titik ketinggian, daripada grid DEM 3×3 dengan algoritma Horn, atau sepanjang profil rupa bumi.",
+  "introBlocks": [
+    {
+      "type": "lead",
+      "text": "Halaman web ini **tidak menjalankan QGIS**. Ia mengira nombor yang sama seperti yang dihasilkan oleh alat cerun QGIS daripada data ketinggian, supaya anda boleh menyemak hasil dengan tangan atau mempelajari kaedah sebelum menjalankan alat sebenar pada raster."
+    }
+  ],
+  "calculator": {
+    "ui": {
+      "graphTriangleTitle": "Segi tiga peratusan cerun",
+      "graphTriangleDescription": "Segi tiga cerun interaktif. Seret hujung untuk mengubah kenaikan dan larian; peratusan cerun dikemas kini bersamanya.",
+      "graphTriangleOriginLabel": "O (0, 0)",
+      "graphTriangleEmptyText": "Masukkan nilai untuk melukis segi tiga cerun.",
+      "graphDemTitle": "Grid ketinggian DEM 3×3",
+      "graphDemDescription": "Grid sembilan sel ketinggian. Sel yang lebih gelap lebih tinggi. Anak panah dari sel tengah menunjukkan arah aspek, arah menurun.",
+      "graphDemAriaLabel": "Grid ketinggian DEM 3 kali 3",
+      "graphDemEmptyText": "Masukkan sembilan ketinggian untuk melukis grid DEM.",
+      "calculatorHeading": "Kalkulator cerun QGIS",
+      "modeLabel": "Mod kalkulator",
+      "modeTwoPoint": "Dua Titik Ketinggian",
+      "modeDem": "Grid DEM 3×3",
+      "modeProfile": "Profil Rupa Bumi",
+      "hintTwoPoint": "Masukkan dua titik ketinggian dengan koordinat, seperti yang dilakukan oleh QGIS Profile Tool. Timuran dan utaraan menggunakan unit yang sama (biasanya meter); ketinggian menggunakan unit yang sama.",
+      "pointALegend": "Titik A",
+      "pointBLegend": "Titik B",
+      "eastingLabel": "Timuran (X)",
+      "northingLabel": "Utaraan (Y)",
+      "elevationLabel": "Ketinggian (Z)",
+      "inputHint": "Masukkan nombor, perpuluhan, atau pecahan.",
+      "hintDem": "Masukkan grid ketinggian DEM 3×3, seperti yang dibaca oleh QGIS daripada raster. Cerun dikira bagi sel tengah dengan algoritma Horn, menggunakan lapan jirannya.",
+      "demNwLabel": "NW",
+      "demNLabel": "N",
+      "demNeLabel": "NE",
+      "demWLabel": "W",
+      "demCenterLabel": "Tengah",
+      "demELabel": "E",
+      "demSwLabel": "SW",
+      "demSLabel": "S",
+      "demSeLabel": "SE",
+      "cellSizeLabel": "Saiz sel (m)",
+      "cellHint": "Jarak tanah yang diliputi oleh satu sel raster, dalam unit yang sama dengan ketinggian.",
+      "hintProfile": "Masukkan ketinggian mula dan akhir profil rupa bumi dan jarak mengufuk antaranya.",
+      "startElevationLabel": "Ketinggian mula (m)",
+      "endElevationLabel": "Ketinggian akhir (m)",
+      "horizontalDistanceLabel": "Jarak mengufuk (m)",
+      "calculateButton": "Kira Cerun",
+      "resetButton": "Set Semula",
+      "tryExampleButton": "Cuba Contoh",
+      "resultsHeading": "Keputusan",
+      "resultEmptyInitial": "Masukkan data ketinggian untuk mengira cerun.",
+      "resultLabel": "Gred cerun",
+      "copyButton": "Salin Keputusan",
+      "graphSummary": "Graf",
+      "detailsSummary": "Keputusan terperinci",
+      "stepsHeading": "Penyelesaian langkah demi langkah",
+      "stepsEmpty": "Langkah pengiraan akan muncul di sini selepas anda mengira cerun."
+    },
+    "templates": {
+      "nE": "N {p0}° E",
+      "sE": "S {p0}° E",
+      "sW": "S {p0}° W",
+      "nW": "N {p0}° W",
+      "aNearlyLevel03": "A — Hampir rata (0–3%)",
+      "bGentlySloping38": "B — Cerun lembut (3–8%)",
+      "cStronglySloping815": "C — Cerun kuat (8–15%)",
+      "dModeratelySteep1530": "D — Sederhana curam (15–30%)",
+      "eSteep3060": "E — Curam (30–60%)",
+      "fVerySteep60": "F — Sangat curam (60%+)",
+      "theTwoPointsShareThe": "Kedua-dua titik berkongsi timuran dan utaraan yang sama, jadi tiada jarak mengufuk dan tiada cerun untuk dikira.",
+      "step1FindTheHorizontal": "Langkah 1: Cari jarak mengufuk",
+      "horizontalDistanceΔE²ΔN²": "Jarak mengufuk = √(ΔE² + ΔN²)",
+      "horizontalDistance²²": "Jarak mengufuk = √({p0}² + {p1}²)",
+      "theEastingChangesByM": "Timuran berubah sebanyak {p0} m dan utaraan sebanyak {p1} m.",
+      "horizontalDistanceM": "Jarak mengufuk = {p0} m",
+      "step2FindTheElevation": "Langkah 2: Cari perubahan ketinggian",
+      "elevationChangeZ₂Z₁": "Perubahan ketinggian = Z₂ − Z₁",
+      "elevationChange": "Perubahan ketinggian = {p0} − {p1}",
+      "theElevationFallsFromA": "Ketinggian jatuh dari A ke B, jadi grednya negatif (menurun).",
+      "bothPointsHaveTheSame": "Kedua-dua titik mempunyai ketinggian yang sama, jadi tanah rata antaranya.",
+      "theElevationRisesFromA": "Ketinggian naik dari A ke B, jadi grednya positif (mendaki).",
+      "elevationChangeM": "Perubahan ketinggian = {p0} m",
+      "step3DivideTheElevation": "Langkah 3: Bahagikan perubahan ketinggian dengan jarak mengufuk",
+      "slopeElevationChangeHorizontalDistance": "Gred cerun % = (Perubahan ketinggian / Jarak mengufuk) × 100",
+      "slope100": "Gred cerun % = ({p0} / {p1}) × 100",
+      "theSlopeGradeIsThe": "Gred cerun ialah kenaikan atas larian mengufuk, dinyatakan sebagai peratusan. Ia bukan sudut dalam darjah.",
+      "slopeGrade": "Gred cerun = {p0}%",
+      "step4ConvertTheGrade": "Langkah 4: Tukar gred kepada sudut",
+      "angleArctanSlope100": "Sudut = arctan(Gred cerun % / 100)",
+      "angleArctan100": "Sudut = arctan({p0} / 100)",
+      "theAngleIsTheArctangent": "Sudut ialah arketangen cerun sebagai perpuluhan.",
+      "angle": "Sudut = {p0}°",
+      "horizontalDistance": "Jarak mengufuk",
+      "m": "{p0} m",
+      "elevationChange2": "Perubahan ketinggian",
+      "3dDistance": "Jarak 3D",
+      "slopeGrade2": "Gred cerun",
+      "slopeAngle": "Sudut cerun",
+      "directionBearing": "Arah (bearing)",
+      "terrainClassUSDA": "Kelas rupa bumi (USDA)",
+      "enterACellSizeGreater": "Masukkan saiz sel lebih besar daripada sifar.",
+      "step1ApplyHornS": "Langkah 1: Gunakan formula Horn untuk dz/dx",
+      "dzDxNE2E": "dz/dx = ((NE + 2×E + SE) − (NW + 2×W + SW)) / (8 × saiz sel)",
+      "dzDx228": "dz/dx = (({p0} + 2×{p1} + {p2}) − ({p3} + 2×{p4} + {p5})) / (8 × {p6})",
+      "theEastColumnMinusThe": "Lajur timur tolak lajur barat, ditimbang supaya sel di sebelah tengah dikira dua kali, memberikan kadar perubahan ketinggian dari barat ke timur.",
+      "dzDx": "dz/dx = {p0}",
+      "step2ApplyHornS": "Langkah 2: Gunakan formula Horn untuk dz/dy",
+      "dzDyNW2N": "dz/dy = ((NW + 2×N + NE) − (SW + 2×S + SE)) / (8 × saiz sel)",
+      "dzDy228": "dz/dy = (({p0} + 2×{p1} + {p2}) − ({p3} + 2×{p4} + {p5})) / (8 × {p6})",
+      "theNorthRowMinusThe": "Baris utara tolak baris selatan memberikan kadar perubahan ketinggian dari selatan ke utara.",
+      "dzDy": "dz/dy = {p0}",
+      "step3CombineTheTwo": "Langkah 3: Gabungkan kedua-dua kecerunan",
+      "slopeDzDx²DzDy²": "Cerun = √(dz/dx² + dz/dy²)",
+      "slope²²": "Cerun = √({p0}² + {p1}²)",
+      "theSlopeIsTheMagnitude": "Cerun ialah magnitud vektor kecerunan: kadar perubahan ketinggian paling curam pada sel tengah.",
+      "slope": "Cerun = {p0}",
+      "step4ExpressTheSlope": "Langkah 4: Nyatakan cerun sebagai peratus dan sudut",
+      "slopeSlope100AngleArctan": "Gred cerun % = Cerun × 100; Sudut = arctan(Cerun)",
+      "percentGradeIsTheSlope": "Gred peratus ialah cerun darab 100. Sudut ialah arketangen cerun.",
+      "slopeAngle2": "Cerun = {p0}%, Sudut = {p1}°",
+      "step5FindTheAspect": "Langkah 5: Cari aspek (arah menurun)",
+      "theCenterCellIsFlat": "Sel tengah rata (kedua-dua kecerunan sifar), jadi tiada arah menurun dan aspek tidak tertakrif.",
+      "theDownhillDirectionIsOpposite": "Arah menurun bertentangan dengan kecerunan. Aspek = {p0}° mengikut arah jam dari utara, yang menghadap {p1}.",
+      "aspectIsUndefinedFlatCell": "Aspek tidak tertakrif (sel rata).",
+      "aspect": "Aspek = {p0}° ({p1})",
+      "dzDxWestToEast": "dz/dx (barat ke timur)",
+      "dzDySouthToNorth": "dz/dy (selatan ke utara)",
+      "aspect2": "Aspek",
+      "undefinedFlatCell": "Tidak tertakrif (sel rata)",
+      "facing": "{p0}° (menghadap {p1})",
+      "cellSize": "Saiz sel",
+      "enterAHorizontalDistanceGreater": "Masukkan jarak mengufuk lebih besar daripada sifar.",
+      "step1FindTheElevation": "Langkah 1: Cari perubahan ketinggian",
+      "theEndElevationIsLower": "Ketinggian akhir lebih rendah daripada mula, jadi profil menurun.",
+      "startAndEndElevationsAre": "Ketinggian mula dan akhir sama, jadi profil rata.",
+      "theEndElevationIsHigher": "Ketinggian akhir lebih tinggi daripada mula, jadi profil mendaki.",
+      "step2DivideByThe": "Langkah 2: Bahagi dengan jarak mengufuk",
+      "averageGradeElevationChangeHorizontal": "Gred purata = (Perubahan ketinggian / Jarak mengufuk) × 100",
+      "averageGrade100": "Gred purata = ({p0} / {p1}) × 100",
+      "thisIsTheAverageGrade": "Ini gred purata sepanjang seluruh profil, bukan bahagian paling curamnya.",
+      "averageGrade": "Gred purata = {p0}%",
+      "step3ConvertTheGrade": "Langkah 3: Tukar gred kepada sudut",
+      "angleArctanAverageGrade100": "Sudut = arctan(Gred purata / 100)",
+      "theAngleIsTheArctangent2": "Sudut ialah arketangen gred sebagai perpuluhan.",
+      "averageGrade2": "Gred purata",
+      "cell": "Sel {p0}: {p1}",
+      "checkTheInputsAboveThe": "Semak input di atas — cerun belum dapat dikira.",
+      "noGraphIsShownYet": "Tiada graf ditunjukkan lagi. Masukkan nilai yang sah untuk melukis rupa bumi.",
+      "slopeAngle3": "Sudut cerun: {p0}°",
+      "horn1981SlopeForThe": "Cerun Horn (1981) bagi sel tengah tetingkap DEM 3×3 — kaedah yang digunakan oleh QGIS melalui GDAL.",
+      "averageGradeAlongTheWhole": "Gred purata sepanjang seluruh profil, bukan titik paling curamnya.",
+      "slopeGradeBetweenTheTwo": "Gred cerun antara dua titik ketinggian, daripada kenaikan atas jarak mengufuk.",
+      "33DEMGridThe": "Grid DEM 3×3. Sel tengah rata, jadi tiada arah aspek.",
+      "33DEMGridShaded": "Grid DEM 3×3, dilorek mengikut ketinggian. Anak panah merah dari sel tengah menunjuk {p0}° mengikut arah jam dari utara (menghadap {p1}) — arah menurun.",
+      "terrainProfileTriangleWithHorizontal": "Segi tiga profil rupa bumi dengan jarak mengufuk {p0} m dan perubahan ketinggian {p1} m. Seret titik akhir untuk mengubah jarak atau ketinggian akhir. Gred puratanya ialah {p2}%.",
+      "slopeTriangleWithHorizontalDistance": "Segi tiga cerun dengan jarak mengufuk {p0} m dan perubahan ketinggian {p1} m. Gred cerunnya ialah {p2}%.",
+      "slopeGradeIsAngle": "Gred cerun ialah {p0}%, sudut {p1}°.",
+      "enterElevationDataToCalculate": "Masukkan data ketinggian untuk mengira cerun.",
+      "calculatorResetEnterValuesTo": "Kalkulator ditetapkan semula. Masukkan nilai untuk mengira cerun.",
+      "qgisSlopeCalculatorCalculatorSlope": "Kalkulator Cerun QGIS — CalculatorSlope",
+      "slopeGrade3": "Gred cerun: {p0}%",
+      "copiedToClipboard": "Disalin ke papan klip.",
+      "copyFailedSelectTheResults": "Salinan gagal — pilih keputusan secara manual.",
+      "graphTriangleRunLabel": "Larian: {run}",
+      "graphTriangleRiseLabel": "Kenaikan: {rise}",
+      "graphTriangleEndpointAriaDraggable": "Hujung segi tiga pada larian {run}, kenaikan {rise}. Gunakan kekunci anak panah untuk mengalihkannya.",
+      "graphTriangleEndpointAriaStatic": "Hujung segi tiga pada larian {run}, kenaikan {rise}",
+      "graphTriangleEndpointValueText": "larian {run}, kenaikan {rise}"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-qgis-slope",
+      "h2": "Apakah Cerun QGIS?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/qgis-slope-calculator-diagram.svg",
+          "alt": "Gambar rajah Kalkulator Cerun QGIS: gred 26%, 14.57° — cerun rupa bumi daripada ketinggian",
+          "caption": "Kalkulator Cerun QGIS — gred 26%, 14.57° — cerun rupa bumi daripada ketinggian",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Dalam QGIS, cerun ialah ukuran rupa bumi: betapa curam tanah naik atau jatuh pada setiap sel model ketinggian digital (DEM). Alat cerun QGIS membaca raster DEM dan menghasilkan raster baharu yang setiap selnya menyimpan cerun di lokasi itu, dalam darjah atau peratus. Pengiraan menggunakan algoritma Horn (1981), tetingkap bergerak 3×3 yang membandingkan setiap sel dengan lapan jirannya."
+        },
+        {
+          "type": "p",
+          "text": "Bagi dua titik di atas tanah, cerun lebih mudah: perubahan ketinggian dibahagi dengan jarak mengufuk antaranya — idea kenaikan atas larian yang sama seperti cerun satu garis, digunakan pada rupa bumi. Sepanjang profil, gred purata ialah jumlah perubahan ketinggian dibahagi dengan jumlah jarak mengufuk. Halaman ini mengira ketiga-tiganya: dua titik, tetingkap DEM 3×3, dan purata profil."
+        }
+      ]
+    },
+    {
+      "id": "how-qgis-calculates-slope",
+      "h2": "Cara QGIS Mengira Cerun (Kaedah Horn)",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "QGIS memproses raster DEM menggunakan kernel 3×3 untuk mengira terbitan berarah dz/dx dan dz/dy pada sel tengah. Dengan tetingkap 3×3 bersaiz sel L, QGIS mengira cerun sebagai:"
+        },
+        {
+          "type": "formula",
+          "tex": "dz/dx = \\frac{(NE + 2 \\times E + SE) - (NW + 2 \\times W + SW)}{8 \\times L}"
+        },
+        {
+          "type": "formula",
+          "tex": "dz/dy = \\frac{(NW + 2 \\times N + NE) - (SW + 2 \\times S + SE)}{8 \\times L}"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{darjah cerun} = \\arctan\\left(\\sqrt{(dz/dx)^2 + (dz/dy)^2}\\right)"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{peratus cerun} = \\tan(\\text{darjah cerun}) \\times 100"
+        },
+        {
+          "type": "p",
+          "text": "Aspek — arah menurun — ialah bearing mengikut arah jam dari utara bagi arah yang bertentangan dengan kecerunan. Sel rata mempunyai cerun 0° dan tiada aspek."
+        },
+        {
+          "type": "h3",
+          "text": "Menjalankan alat cerun dalam QGIS"
+        },
+        {
+          "type": "p",
+          "text": "Dalam QGIS, muatkan raster DEM, kemudian buka Raster &rarr; Analysis &rarr; Slope (atau Processing &rarr; Toolbox &rarr; Slope). Pilih lapisan DEM, pilih output darjah (lalai) atau peratus, tetapkan faktor Z — 1.0 untuk sistem koordinat terunjur, 111120 untuk sistem geografi (latitud dan longitud) — dan jalankannya. Outputnya ialah raster cerun dengan nilai bagi setiap sel."
+        }
+      ]
+    },
+    {
+      "id": "slope-formula",
+      "h2": "Formula Cerun bagi Dua Titik Ketinggian",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Antara dua titik A dan B, dengan timuran, utaraan dan ketinggian, gred cerun ialah perubahan ketinggian dibahagi dengan jarak mengufuk:"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Jarak mengufuk} = \\sqrt{(E_B - E_A)^2 + (N_B - N_A)^2}"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Gred cerun \\%} = \\frac{Z_B - Z_A}{\\text{Jarak mengufuk}} \\times 100"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Sudut} = \\arctan\\left(\\frac{Z_B - Z_A}{\\text{Jarak mengufuk}}\\right)"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Simbol",
+            "Maksud"
+          ],
+          "rows": [
+            [
+              "<em>E, N</em>",
+              "Timuran dan utaraan (koordinat mengufuk)"
+            ],
+            [
+              "<em>Z</em>",
+              "Ketinggian"
+            ],
+            [
+              "<em>L</em>",
+              "Saiz sel DEM, dalam unit yang sama dengan ketinggian"
+            ],
+            [
+              "<em>dz/dx, dz/dy</em>",
+              "Kadar perubahan ketinggian barat ke timur, dan selatan ke utara (algoritma Horn)"
+            ],
+            [
+              "<em>Aspek</em>",
+              "Arah menurun, sebagai bearing mengikut arah jam dari utara"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slope-classification",
+      "h2": "Skema Pengelasan Cerun",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Kelas tinjauan tanah USDA, yang ditunjukkan dalam hasil, mengumpulkan cerun mengikut gred peratus:"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Kelas",
+            "Gred",
+            "Huraian"
+          ],
+          "rows": [
+            [
+              "A",
+              "0–3%",
+              "Hampir rata"
+            ],
+            [
+              "B",
+              "3–8%",
+              "Cerun lembut"
+            ],
+            [
+              "C",
+              "8–15%",
+              "Cerun kuat"
+            ],
+            [
+              "D",
+              "15–30%",
+              "Sederhana curam"
+            ],
+            [
+              "E",
+              "30–60%",
+              "Curam"
+            ],
+            [
+              "F",
+              "60%+",
+              "Sangat curam"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Garis panduan FAO menggunakan skala serupa bagi pemetaan tanah global dan keupayaan tanah: 0–2% rata, hingga 30%+ curam. Kelas ialah ringkasan, bukan pertimbangan keselamatan atau kejuruteraan — kestabilan cerun bergantung pada tanah, air dan tumbuh-tumbuhan serta grednya."
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "h2": "Cara Menggunakan Kalkulator Cerun QGIS",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Dua titik ketinggian"
+        },
+        {
+          "type": "p",
+          "text": "Masukkan timuran, utaraan dan ketinggian titik A dan B. Kalkulator mengembalikan jarak mengufuk, perubahan ketinggian, jarak 3D, gred dan sudut cerun, serta bearing dari A ke B."
+        },
+        {
+          "type": "h3",
+          "text": "Grid DEM 3×3"
+        },
+        {
+          "type": "p",
+          "text": "Masukkan sembilan ketinggian tetingkap DEM dan saiz sel. Kalkulator menggunakan algoritma Horn pada sel tengah dan mengembalikan dz/dx, dz/dy, gred dan sudut cerun, serta aspek. Gambar rajah grid melorek sel mengikut ketinggian dan melukis anak panah ke arah aspek."
+        },
+        {
+          "type": "h3",
+          "text": "Profil rupa bumi"
+        },
+        {
+          "type": "p",
+          "text": "Masukkan ketinggian mula dan akhir serta jarak mengufuk. Kalkulator mengembalikan gred purata sepanjang profil. Seret titik akhir segi tiga untuk mengubah jarak atau ketinggian akhir."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Contoh Kalkulator Cerun QGIS",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Setiap contoh di bawah menunjukkan pengiraan penuh. Pilih &ldquo;Cuba Contoh Ini&rdquo; untuk memuatkannya ke dalam kalkulator di atas."
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"example-list\">\n<article class=\"example-card\">\n<h3>Contoh 1 — Dua titik ketinggian</h3>\n<p class=\"example-given\">\nDiketahui: A = (0, 0, 50 m), B = (120, 160, 102 m).\n</p>\n<ol>\n<li>\nJarak mengufuk = √(120² + 160²) = 200 m.\n</li>\n<li>\nPerubahan ketinggian = 102 − 50 = 52 m.\n</li>\n<li>\nGred cerun = (52 / 200) × 100 = 26%. Sudut =\narctan(0.26) ≈ 14.57°.\n</li>\n<li>\nBearing dari A ke B = atan2(120, 160) ≈ 36.87°,\natau N 36.9° E.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nJawapan: gred cerun 26%, sudut 14.57°, jarak 3D\n206.65 m, bearing N 36.9° E.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-qgis\ndata-mode=\"two-point\"\n>\nCuba Contoh Ini\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Contoh 2 — Grid DEM 3×3 (Horn)</h3>\n<p class=\"example-given\">\nDiketahui: NW 100, N 102, NE 105, W 101, Tengah 103, E 106,\nSW 102, S 104, SE 107; saiz sel 10 m.\n</p>\n<ol>\n<li>\ndz/dx = ((105 + 2×106 + 107) − (100 + 2×101 + 102)) /\n(8 × 10) = 20 / 80 = 0.25.\n</li>\n<li>\ndz/dy = ((100 + 2×102 + 105) − (102 + 2×104 + 107)) /\n(8 × 10) = −8 / 80 = −0.1.\n</li>\n<li>\nCerun = √(0.25² + (−0.1)²) ≈ 0.2693, jadi grednya\nkira-kira 26.93% dan sudutnya kira-kira 15.07°.\n</li>\n<li>\nArah menurun ialah 248.2° dari utara\n(menghadap WSW).\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nJawapan: dz/dx 0.25, dz/dy −0.1, gred cerun 26.93%,\nsudut 15.07°, aspek 248.2° (WSW).\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-qgis\ndata-mode=\"dem\"\n>\nCuba Contoh Ini\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Contoh 3 — Profil rupa bumi</h3>\n<p class=\"example-given\">\nDiketahui: ketinggian mula 120 m, ketinggian akhir 490 m,\njarak mengufuk 2000 m.\n</p>\n<ol>\n<li>\nPerubahan ketinggian = 490 − 120 = 370 m.\n</li>\n<li>\nGred purata = (370 / 2000) × 100 = 18.5%.\n</li>\n<li>\nSudut = arctan(0.185) ≈ 10.48°. Jarak 3D ≈\n2033.94 m.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nJawapan: gred purata 18.5%, sudut 10.48° — kelas\nD USDA, sederhana curam.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-qgis\ndata-mode=\"profile\"\n>\nCuba Contoh Ini\n</button>\n</article>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Isu Cerun QGIS Biasa",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Kekeliruan faktor Z.** Gunakan 1.0 untuk sistem koordinat terunjur (UTM, State Plane). Gunakan 111120 untuk sistem koordinat geografi (EPSG:4326) untuk menukar darjah kepada meter."
+        },
+        {
+          "type": "p",
+          "text": "**Kesan tepi.** Cerun tidak dapat dikira bagi baris atau lajur paling luar sel — ia tiada jiran pada satu sisi."
+        },
+        {
+          "type": "p",
+          "text": "**Resolusi penting.** DEM yang lebih kasar (SRTM 90 m) menganggarkan cerun curam terlalu rendah dan terlepas ciri sempit seperti rabung dan lurah."
+        },
+        {
+          "type": "p",
+          "text": "**Kawasan rata.** Sel DEM yang rata sempurna menghasilkan cerun 0° dan aspek tidak tertakrif — tapis ini dalam analisis."
+        },
+        {
+          "type": "p",
+          "text": "**Pengendalian NoData.** Pastikan nilai NoData ditetapkan dengan betul; jika tidak, ia mencipta tebing buatan pada tepi data."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Kalkulator Berkaitan",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Kalkulator Cerun",
+              "href": "/",
+              "description": "mencari cerun tepat antara dua titik, daripada persamaan, atau daripada kenaikan dan larian."
+            },
+            {
+              "name": "Kalkulator Cerun daripada Jadual & Graf",
+              "href": "/table-slope-calculator/",
+              "description": "cari cerun daripada jadual nilai, semak sama ada titik-titik itu kolinear, dan baca cerun selang."
+            },
+            {
+              "name": "Kalkulator Cerun Desmos",
+              "href": "/desmos-slope-calculator/",
+              "description": "cerun daripada dua titik atau persamaan, dengan graf interaktif."
+            },
+            {
+              "name": "Semua Kalkulator Cerun",
+              "href": "/calculators/",
+              "description": "melihat setiap alat di laman web ini."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Soalan Lazim",
+    "items": [
+      {
+        "question": "Algoritma apakah yang digunakan oleh QGIS untuk pengiraan cerun?",
+        "answer": "QGIS menggunakan algoritma Horn (1981) melalui alat cerun gdaldem GDAL. Ia menggunakan tetingkap bergerak 3×3 ke atas raster DEM, mengira kadar perubahan ketinggian dalam arah timur–barat dan utara–selatan bagi setiap sel. Cerun ialah arketangen kecerunan gabungan. Algoritma yang sama digunakan oleh ArcGIS, GRASS GIS, dan kebanyakan perisian analisis rupa bumi."
+      },
+      {
+        "question": "Apakah faktor Z dalam analisis cerun QGIS?",
+        "answer": "Faktor Z mengambil kira perbezaan antara unit mengufuk (XY) dan menegak (Z). Jika DEM anda dalam sistem koordinat terunjur (meter untuk XY dan Z), gunakan faktor Z 1.0. Jika sistem koordinat anda geografi (darjah untuk XY, meter untuk Z), gunakan 111120 untuk menukar darjah kepada meter di khatulistiwa. Untuk latitud yang lebih tinggi, laraskan dengan 111120 × cos(latitud)."
+      },
+      {
+        "question": "Patutkah saya menggunakan darjah atau peratus untuk output cerun?",
+        "answer": "Gunakan darjah untuk pengelasan dan visualisasi rupa bumi, dan peratus untuk kerja kejuruteraan. Darjah terbatas (0–90°), yang menjadikannya lebih mudah diwarnakan dan dikelaskan. Peratus boleh melebihi 100% pada cerun curam. Untuk pembinaan, reka bentuk jalan dan penggredan, gred peratus ialah piawaian industri."
+      },
+      {
+        "question": "Resolusi DEM apakah yang patut saya gunakan?",
+        "answer": "Gunakan resolusi tertinggi yang tersedia bagi kawasan kajian anda. Data SRTM 30 m memadai untuk analisis landskap serantau. Untuk perancangan tapak, gunakan DEM terbitan LiDAR (1–5 m). Untuk penggredan pembinaan, gunakan data gred tinjauan (di bawah 1 m). Resolusi yang lebih tinggi menangkap lebih banyak butiran rupa bumi tetapi menghasilkan fail yang lebih besar dan pemprosesan yang lebih perlahan, jadi padankan resolusi dengan keperluan analisis anda."
+      },
+      {
+        "question": "Apakah perbezaan antara cerun dan aspek?",
+        "answer": "Cerun mengukur kecuraman — berapa banyak rupa bumi naik atau jatuh — dan dinyatakan dalam darjah (0–90°) atau peratus. Aspek mengukur arah — ke arah mana cerun menghadap — dan dinyatakan sebagai bearing kompas (0–360°, dengan 0° = utara). Kedua-duanya dikira daripada tetingkap DEM 3×3 yang sama. Aspek tidak tertakrif bagi kawasan rata, di mana cerun ialah 0°."
+      },
+      {
+        "question": "Adakah halaman ini menjalankan QGIS?",
+        "answer": "Tidak. Ini halaman web, bukan QGIS, dan ia tidak boleh membuka atau memproses fail raster. Ia mengira nombor yang sama seperti yang dihasilkan oleh alat cerun QGIS — gred antara dua titik ketinggian, cerun Horn bagi tetingkap DEM 3×3, dan gred purata sepanjang profil — supaya anda boleh menyemak hasil dengan tangan atau mempelajari kaedah sebelum menjalankan alat sebenar dalam QGIS."
+      },
+      {
+        "question": "Mengapa cerun tidak dapat dikira pada tepi DEM?",
+        "answer": "Algoritma Horn memerlukan kelapan-lapan jiran sesuatu sel. Baris dan lajur paling luar raster tiada jiran pada satu sisi, jadi QGIS tidak dapat mengira cerun di sana dan sel itu tiada nilai. Perkara yang sama terpakai pada sel bersebelahan nilai NoData."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Cara Menggunakan Kalkulator Cerun QGIS",
+    "steps": [
+      {
+        "name": "Dua titik ketinggian",
+        "text": "Masukkan timuran, utaraan dan ketinggian titik A dan B. Kalkulator mengembalikan jarak mengufuk, perubahan ketinggian, jarak 3D, gred dan sudut cerun, serta bearing dari A ke B."
+      },
+      {
+        "name": "Grid DEM 3×3",
+        "text": "Masukkan sembilan ketinggian tetingkap DEM dan saiz sel. Kalkulator menggunakan algoritma Horn pada sel tengah dan mengembalikan dz/dx, dz/dy, gred dan sudut cerun, serta aspek. Gambar rajah grid melorek sel mengikut ketinggian dan melukis anak panah ke arah aspek."
+      },
+      {
+        "name": "Profil rupa bumi",
+        "text": "Masukkan ketinggian mula dan akhir serta jarak mengufuk. Kalkulator mengembalikan gred purata sepanjang profil. Seret titik akhir segi tiga untuk mengubah jarak atau ketinggian akhir."
+      }
+    ]
+  },
+  "tryIt": "Cuba Contoh Ini",
+  "breadcrumbs": [
+    {
+      "label": "Laman Utama",
+      "href": "/"
+    },
+    {
+      "label": "Kalkulator Cerun QGIS"
+    }
+  ],
+  "authorNote": "<strong>Pengarang: James Smith</strong><br />\nKandungan matematik di halaman ini mengikut CalculatorSlope\n<a href=\"/editorial-policy/\">piawaian editorial</a>: formula\ndisahkan, contoh dikerjakan daripada kalkulator itu sendiri, dan\nkes-kes khas dinyatakan dengan jelas."
+}

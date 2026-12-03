@@ -1,0 +1,391 @@
+{
+  "slug": "numpy-slope-calculator",
+  "title": "Calcolatore di pendenza NumPy – Pendenza, intercetta e R² con polyfit 2027",
+  "description": "Calcola la pendenza alla maniera di NumPy nel 2027: l’interpolazione dei minimi quadrati di np.polyfit(x, y, 1). Inserisci punti dati, ottieni pendenza, intercetta, R² e copia il codice eseguibile.",
+  "h1": "Calcolatore di pendenza NumPy",
+  "lead": "Il **Calcolatore di pendenza NumPy** calcola la pendenza nel modo NumPy. Inserisci i tuoi punti dati e la calcolatrice si adatta alla linea dei minimi quadrati - esattamente ciò che calcola <code>np.polyfit(x, y, 1)</code> - e ti mostra il codice Python eseguibile per gli stessi numeri.",
+  "calculator": {
+    "ui": {
+      "graphBestFitLabel": "Linea più adatta",
+      "graphEmptyText": "Inserisci almeno due punti per disegnare il grafico a dispersione.",
+      "calculatorHeading": "Calcolatore di pendenza NumPy",
+      "modeLabel": "Modalità calcolatrice",
+      "modeData": "Punti dati",
+      "modeTwoPoints": "Due punti",
+      "pointsLabel": "Punti dati (x, y)",
+      "pointsHint": "Inserisci un punto per linea come x, y, ad esempio \"1, 1.9\". Sono accettati numeri, decimali e frazioni.",
+      "hintTwoPoints": "Immettere due punti per calcolare la pendenza tra di loro. Con esattamente due punti, np.polyfit restituisce la linea esatta che li attraversa.",
+      "pointALegend": "Punto A",
+      "pointBLegend": "Punto B",
+      "inputHint": "Inserisci un numero, un decimale o una frazione.",
+      "calculateButton": "Calcola la pendenza",
+      "resetButton": "Reset",
+      "tryExampleButton": "Prova un esempio",
+      "codeTitle": "Codice Python per questi numeri",
+      "copyCodeButton": "Copia codice",
+      "codeHint": "Esegui questo codice in Python con NumPy installato e stamperà la stessa pendenza e intercetta mostrate sopra.",
+      "resultsHeading": "Risultato",
+      "resultEmptyInitial": "Immettere i punti dati per calcolare la pendenza.",
+      "resultLabel": "Pendenza (np.polifit)",
+      "copyButton": "Copia risultato",
+      "graphSummary": "Grafico",
+      "detailsSummary": "Risultati dettagliati",
+      "detailSlope": "Pendenza (esatta)",
+      "detailIntercept": "Intercetta Y (esatta)",
+      "detailEquation": "Linea aderente",
+      "detailRSquared": "R²",
+      "detailCorrelation": "Correlazione (r)",
+      "detailPointsUsed": "Punti utilizzati",
+      "stepsHeading": "Soluzione passo dopo passo",
+      "stepsEmpty": "I passaggi del calcolo verranno visualizzati qui dopo aver calcolato la pendenza."
+    },
+    "templates": {
+      "lineEnterEachPointAs": "Linea {p0}: inserisci ogni punto come x, y (ad esempio \"1, 1.9\").",
+      "line": "Linea {p0}: {p1}",
+      "enterAtLeastTwoPoints": "Inserisci almeno due punti, uno per riga.",
+      "step1ReadTheData": "Passaggio 1: leggere i dati in due array",
+      "thereArePointsInNumPy": "Ci sono punti {p0}. In NumPy diventano x = {p1} e y = {p2}.",
+      "n": "N = {p0}",
+      "step2FitWithNp": "Passaggio 2: adatta con np.polyfit(x, y, 1)",
+      "mNΣxyΣxΣyNΣx²Σx": "m = (NΣxy − ΣxΣy) / (NΣx² − (Σx)²)",
+      "npPolyfitWithDegree1": "np.polyfit con grado 1 stima y = mx + b per i minimi quadrati: sceglie la pendenza e l'intercetta che minimizzano la somma dei quadrati dei residui. La formula sopra è ciò che calcola internamente.",
+      "slopeInterceptNpPolyfitX": "pendenza, intercetta = np.polyfit(x, y, 1)",
+      "step3StateTheSlope": "Passo 3: Indica la pendenza e l'intercetta",
+      "theFittedSlopeIsAnd": "La pendenza adattata è {p0} e l'intercetta è {p1}.",
+      "slopeIntercept": "Pendenza = {p0}, Intercetta = {p1}",
+      "step4CheckTheFit": "Passaggio 4: verificare l'adattamento con R²",
+      "r²1SSresSStot": "R² = 1 − SSres / SStot",
+      "allYValuesAreEqual": "Tutti i valori y sono uguali, quindi non c'è alcuna variazione in y che la linea possa spiegare. R² non è definito qui, non 0 o 1.",
+      "r²MeansAboutOfThe": "R² = {p0} significa che circa il {p1}% della variazione di y è spiegato dalla linea adattata.",
+      "r²IsUndefinedAllY": "R² non è definito (tutti i valori y sono uguali).",
+      "r²": "R² = {p0}",
+      "enterTwoDistinctPointsTo": "Inserisci due punti distinti per determinare una linea univoca.",
+      "theSlopeIsUndefinedBecause": "La pendenza non è definita perché la variazione orizzontale è zero.",
+      "step1ApplyTheSlope": "Passaggio 1: applicare la formula della pendenza",
+      "mY₂Y₁X₂X₁": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "m": "m = ({p0} − {p1}) / ({p2} − {p3})",
+      "theRiseIsAndThe": "Il dislivello è {p0} e la distanza è {p1}.",
+      "m2": "m = {p0}",
+      "step2FindTheIntercept": "Passaggio 2: trova l'intercetta",
+      "bY₁MX₁": "b = y₁ − m·x₁",
+      "b": "b = {p0} − {p1} × {p2}",
+      "theInterceptIsTheY": "L'intercetta è il valore y nel punto in cui la linea attraversa l'asse y.",
+      "b2": "b = {p0}",
+      "step3CompareWithNp": "Passaggio 3: confrontare con np.polyfit",
+      "withExactlyTwoPointsNp": "Con esattamente due punti, np.polyfit(x, y, 1) restituisce la linea esatta che li passa, quindi fornisce la stessa pendenza e intercetta. R² è 1 perché entrambi i punti giacciono esattamente sulla retta.",
+      "r²1": "{p0}, R² = 1",
+      "scatterPlotWithBestFit": "Grafico a dispersione con la linea più adatta",
+      "scatterPlotOfTheData": "Grafico a dispersione dei punti dati con la linea di adattamento migliore dei minimi quadrati. Trascina un punto per modificarlo oppure utilizza i tasti freccia quando un punto è focalizzato.",
+      "checkTheInputsAboveThe": "Controlla gli input sopra: la pendenza non può ancora essere calcolata.",
+      "noScatterPlotIsShown": "Nessun grafico a dispersione è stato ancora mostrato. Immettere valori validi per tracciare i punti.",
+      "interceptTheFittedLineIs": "Intercetta: {p0}: la linea adattata è {p1}.",
+      "nearPerfectFitThePoints": "Adattamento quasi perfetto: i punti si trovano quasi esattamente sulla linea adattata, come riporta np.polyfit.",
+      "moderateFitTheLineCaptures": "Adattamento moderato: la linea cattura la tendenza, con una dispersione attorno ad essa.",
+      "weakFitAStraightLine": "Adattamento debole: una linea retta spiega solo parte della variazione.",
+      "theFittedLineIsHorizontal": "La linea adattata è orizzontale perché ogni valore y è lo stesso.",
+      "undefined": "Indefinito",
+      "scatterPlotOfPointsWith": "Grafico a dispersione dei punti {p0} con la linea più adatta {p1}. ",
+      "r²IsUndefinedBecauseAll": "R² non è definito perché tutti i valori y sono uguali.",
+      "r²2": "R² = {p0}.",
+      "slopeIs": "La pendenza è {p0}.",
+      "enterDataPointsToCalculate": "Immettere i punti dati per calcolare la pendenza.",
+      "calculatorResetEnterValuesTo": "Reimpostazione della calcolatrice. Immettere i valori per calcolare la pendenza.",
+      "copiedToClipboard": "Copiato negli appunti.",
+      "copyFailedSelectTheText": "Copia non riuscita: seleziona il testo manualmente.",
+      "numpySlopeCalculatorCalculatorSlope": "Calcolatore di pendenza NumPy — CalculatorSlope",
+      "points": "Punti: {p0}",
+      "slope": "Pendenza: {p0}",
+      "intercept": "Intercetta: {p0}",
+      "equation": "Equazione: {p0}",
+      "r²UndefinedAllYValues": "R²: non definito (tutti i valori y sono uguali)",
+      "r²3": "R²: {p0}",
+      "methodLeastSquaresTheSame": "Metodo: minimi quadrati, lo stesso di np.polyfit(x, y, 1).",
+      "graphPointAriaDraggable": "Puntare {n} in ({x}, {y}). Usa i tasti freccia per spostarlo.",
+      "graphPointAriaStatic": "Punto {n} in ({x}, {y})",
+      "graphPointValueText": "({x}, {y})",
+      "graphPointLabel": "P{n} ({x}, {y})"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-numpy-slope",
+      "h2": "Cos'è una pendenza NumPy?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/numpy-slope-calculator-diagram.svg",
+          "alt": "Diagramma del Calcolatore di pendenza NumPy: pendenza np.polyfit 2.01, R² = 0.9974",
+          "caption": "Calcolatore di pendenza NumPy — pendenza np.polyfit 2.01, R² = 0.9974",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "In NumPy, la pendenza di un set di dati è solitamente la pendenza della linea di adattamento dei minimi quadrati, restituita da <code>np.polyfit(x, y, 1)</code>. Il <code>1</code> è il grado del polinomio: una retta, y = mx + b. La funzione restituisce i due coefficienti, prima la pendenza e poi l'intercetta. A differenza della pendenza esatta tra due punti, la pendenza polifittizia è la soluzione migliore per l'intero set di dati: con tre o più punti sparsi, nessuna linea li attraversa tutti."
+        },
+        {
+          "type": "p",
+          "text": "Questa calcolatrice esegue la stessa aritmetica dei minimi quadrati nel tuo browser, quindi la sua pendenza, intercetta e R² corrispondono a quanto restituisce polifit per gli stessi dati. Il blocco di codice Python sulla pagina utilizza sempre i numeri attualmente presenti nella calcolatrice e il suo output stampato corrisponde al risultato sopra: eseguilo in Python per verificare."
+        }
+      ]
+    },
+    {
+      "id": "numpy-slope-formula",
+      "h2": "Formula dei minimi quadrati (cosa calcola polyfit)",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "<code>np.polyfit(x, y, 1)</code> minimizza la somma dei residui quadrati. La pendenza restituita è:"
+        },
+        {
+          "type": "formula",
+          "tex": "m = \\frac{N\\sum xy - \\sum x \\sum y}{N\\sum x^2 - (\\sum x)^2}"
+        },
+        {
+          "type": "formula",
+          "tex": "b = \\bar{y} - m\\bar{x}"
+        },
+        {
+          "type": "formula",
+          "tex": "R^2 = 1 - \\frac{SS_{res}}{SS_{tot}}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Simbolo",
+            "Senso"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Pendenza restituita da np.polyfit(x, y, 1) come primo coefficiente"
+            ],
+            [
+              "<em>b</em>",
+              "Intercetta restituita da np.polyfit(x, y, 1) come secondo coefficiente"
+            ],
+            [
+              "<em>N</em>",
+              "Numero di punti dati"
+            ],
+            [
+              "<em>x&#772;, &#375;</em>",
+              "Media dei valori x e media dei valori y"
+            ],
+            [
+              "<em>R&sup2;</em>",
+              "Coefficiente di determinazione, da 0 a 1 (indefinito quando tutti i valori y sono uguali)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "numpy-methods",
+      "h2": "Metodi NumPy per la pendenza",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "NumPy e SciPy offrono diversi modi per ottenere una pendenza e rispondono a diverse domande:"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Metodo",
+            "Funzione",
+            "Meglio per"
+          ],
+          "rows": [
+            [
+              "np.polyfit",
+              "<code>polyfit(x, y, 1)</code>",
+              "Un'unica pendenza più adatta; rendimenti [pendenza, intercetta]"
+            ],
+            [
+              "np.gradiente",
+              "<code>gradient(y, x)</code>",
+              "Pendenza punto per punto (derivata numerica) utilizzando differenze centrali"
+            ],
+            [
+              "regresso scipy",
+              "<code>linregress(x, y)</code>",
+              "Statistiche complete: pendenza, intercetta, r, valore p, errore standard"
+            ],
+            [
+              "np.linalg.lstsq",
+              "<code>lstsq(A, y)</code>",
+              "Minimi quadrati generali, comprese più variabili"
+            ],
+            [
+              "np.diff",
+              "<code>diff(y) / diff(x)</code>",
+              "Pendenza tra ciascuna coppia di punti consecutivi"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "<code>np.polyfit</code> e <code>linregress</code> danno la stessa pendenza. <code>np.gradient</code> e <code>np.diff</code> forniscono un diverso tipo di risposta - una pendenza in ogni punto o tra ciascuna coppia - piuttosto che una pendenza più adatta per l'intero set di dati."
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "h2": "Come utilizzare il Calcolatore di pendenza NumPy",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Adatta i punti dati"
+        },
+        {
+          "type": "p",
+          "text": "Nella modalità Punti dati, inserisci un punto per linea come x, y. La calcolatrice adatta la linea dei minimi quadrati e aggiorna il blocco di codice Python in modo che corrisponda. Trascina un punto sul grafico a dispersione per modificarlo oppure utilizza i tasti freccia quando viene messo a fuoco un punto."
+        },
+        {
+          "type": "h3",
+          "text": "Due punti"
+        },
+        {
+          "type": "p",
+          "text": "Nella modalità Due punti, inserire due punti. Con esattamente due punti, polyfit restituisce la linea esatta che li attraversa, quindi la pendenza è la stessa di dislivello su distanza e R² è 1."
+        },
+        {
+          "type": "h3",
+          "text": "Copia il codice"
+        },
+        {
+          "type": "p",
+          "text": "Utilizza Copy Code per copiare lo snippet Python per i tuoi dati correnti, quindi eseguilo in Python con NumPy installato. La pendenza e l'intercetta stampate corrisponderanno alla calcolatrice."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Esempi di calcolatori di pendenza NumPy",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ciascun esempio riportato di seguito mostra il calcolo completo. Seleziona &ldquo;Tprova questo esempio&rdquo; per caricarlo nella calcolatrice sopra."
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"example-list\">\n<article class=\"example-card\">\n<h3>Esempio 1 — polyfit su cinque punti</h3>\n<p class=\"example-given\">\nDato: x = [1, 2, 3, 4, 5], y = [1.9, 4.1, 5.8, 8.2, 9.9].\n</p>\n<ol>\n<li>\nLe somme sono N = 5, &Sigma;x = 15, &Sigma;y = 29.9,\n&Sigma;xy = 109.8, &Sigma;x&sup2; = 55.\n</li>\n<li>\nPendenza: m = (5 × 109.8 − 15 × 29.9) / (5 × 55 − 15&sup2;)\n= 100.5 / 50 = 2.01.\n</li>\n<li>\nIntercetta: b = 5.98 − 2.01 × 3 = −0.05. R² ≈ 0.9974.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nRisposta: pendenza 2.01, intercetta −0.05, R² ≈ 0.9974.\nL'esecuzione di np.polyfit sugli stessi array stampa Slope:\n2.0100 e Intercetta: −0.0500.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-numpy\ndata-mode=\"data\"\ndata-points=\"1, 1.9;2, 4.1;3, 5.8;4, 8.2;5, 9.9\"\n>\nProva questo esempio\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Esempio 2 — Due punti</h3>\n<p class=\"example-given\">\nDati: (1, 2) e (4, 8).\n</p>\n<ol>\n<li>\nPendenza: m = (8 − 2) / (4 − 1) = 6 / 3 = 2.\n</li>\n<li>\nIntercetta: b = 2 − 2 × 1 = 0, quindi la linea è y = 2x.\n</li>\n<li>\nCon due punti, polyfit restituisce la linea esatta e\nR² = 1.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nRisposta: pendenza 2, intercetta 0, y = 2x, R² = 1.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-numpy\ndata-mode=\"two-points\"\n>\nProva questo esempio\n</button>\n</article>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Casi particolari e limitazioni",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Due punti.** polyfit con due punti restituisce la linea esatta che li attraversa e R² = 1. La regressione e la pendenza esatta coincidono."
+        },
+        {
+          "type": "p",
+          "text": "**Tutti y uguali.** La linea adattata è orizzontale con una pendenza di 0 e R² non è definita: non vi è alcuna variazione in y da spiegare."
+        },
+        {
+          "type": "p",
+          "text": "**Tutti x uguali.** I punti giacciono su una linea verticale. polyfit non può adattarsi a una linea univoca e la calcolatrice lo dice invece di mostrare una pendenza."
+        },
+        {
+          "type": "p",
+          "text": "**Dati non lineari.** Un adattamento grado-1 è il modello sbagliato per i dati curvi. Utilizzare polyfit con un grado più elevato o np.gradient per la pendenza locale in ciascun punto."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Calcolatori correlati",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Calcolatore di pendenza",
+              "href": "/",
+              "description": "trova la pendenza esatta tra due punti, da un'equazione o da alza e distanza."
+            },
+            {
+              "name": "Calcolatore di pendenza da tabella e grafico",
+              "href": "/table-slope-calculator/",
+              "description": "trova la pendenza da una tabella di valori, controlla se i punti sono collineari e leggi le pendenze dell'intervallo."
+            },
+            {
+              "name": "Calcolatore di regressione lineare",
+              "href": "/linear-regression-calculator/",
+              "description": "la linea più adatta, R², correlazione e residui per qualsiasi set di dati."
+            },
+            {
+              "name": "Tutti i calcolatori di pendenza",
+              "href": "/calculators/",
+              "description": "sfoglia tutti gli strumenti su questo sito web."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Domande frequenti",
+    "items": [
+      {
+        "question": "Cosa calcola effettivamente np.polyfit(x, y, 1)?",
+        "answer": "Adatta un polinomio di grado 1 — una linea retta y = mx + b — ai dati mediante i minimi quadrati e restituisce i coefficienti [pendenza, intercetta]. La pendenza è la pendenza dei minimi quadrati: il valore che minimizza la somma delle distanze verticali al quadrato dai punti alla linea. Questa calcolatrice esegue esattamente lo stesso calcolo, quindi il suo risultato corrisponde a polyfit per gli stessi dati."
+      },
+      {
+        "question": "Qual è la differenza tra polyfit e linregress?",
+        "answer": "np.polyfit restituisce solo i coefficienti (pendenza e intercetta), mentre scipy.stats.linregress restituisce anche il valore r, il valore p e l'errore standard. Entrambi calcolano la stessa pendenza utilizzando i minimi quadrati. Utilizzare polyfit per una pendenza rapida; utilizzare linregress quando sono necessarie anche le misure statistiche."
+      },
+      {
+        "question": "Come posso calcolare la pendenza per dati non lineari con NumPy?",
+        "answer": "Utilizzare np.gradient() per la pendenza in ogni punto o np.polyfit(x, y, n) con n maggiore di 1 per un adattamento polinomiale. np.gradient utilizza le differenze centrali per calcolare dy/dx in ogni punto dati, fornendo una pendenza locale che varia lungo la curva. Per i dati esponenziali, adattare prima log(y) rispetto a x per linearizzarlo."
+      },
+      {
+        "question": "Cosa mi dice R² riguardo alla pendenza?",
+        "answer": "R² misura quanto bene il modello lineare con quella pendenza si adatta ai dati. R² = 1.0 significa che tutti i punti cadono esattamente sulla linea. R² = 0 significa che la pendenza non ha valore predittivo. R² sopra 0.95 è una relazione lineare forte. Un R² basso non significa che la pendenza è sbagliata, significa che i dati potrebbero non essere lineari."
+      },
+      {
+        "question": "Come posso usare np.diff per trovare la pendenza?",
+        "answer": "Utilizzare pendenze = np.diff(y) / np.diff(x) per calcolare la pendenza tra ciascuna coppia di punti consecutivi. Ciò fornisce (n − 1) valori di pendenza per n punti dati. È la derivata numerica più semplice ma è più sensibile al rumore rispetto a np.gradient. Utilizzare np.gradient per risultati più uniformi o polyfit per un'unica pendenza più adatta."
+      },
+      {
+        "question": "È necessario che NumPy sia installato per utilizzare questa calcolatrice?",
+        "answer": "No. Questa calcolatrice funziona interamente nel tuo browser ed esegue la stessa aritmetica dei minimi quadrati di polyfit. Il blocco di codice Python nella pagina deve essere utilizzato nel tuo ambiente, dove NumPy deve essere installato (pip install numpy)."
+      },
+      {
+        "question": "Perché l'esempio di codice cambia quando modifico i dati?",
+        "answer": "Il blocco di codice mostra sempre il codice dei numeri attualmente presenti nella calcolatrice, quindi l'output stampato nei commenti corrisponde sempre al risultato sopra. Copialo ed eseguilo in Python per confrontare la calcolatrice con NumPy reale."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Come utilizzare il Calcolatore di pendenza NumPy",
+    "steps": [
+      {
+        "name": "Adatta i punti dati",
+        "text": "Nella modalità Punti dati, inserisci un punto per linea come x, y. La calcolatrice adatta la linea dei minimi quadrati e aggiorna il blocco di codice Python in modo che corrisponda. Trascina un punto sul grafico a dispersione per modificarlo oppure utilizza i tasti freccia quando viene messo a fuoco un punto."
+      },
+      {
+        "name": "Due punti",
+        "text": "Nella modalità Due punti, inserire due punti. Con esattamente due punti, polyfit restituisce la linea esatta che li attraversa, quindi la pendenza è la stessa di dislivello su distanza e R² è 1."
+      },
+      {
+        "name": "Copia il codice",
+        "text": "Utilizza Copy Code per copiare lo snippet Python per i tuoi dati correnti, quindi eseguilo in Python con NumPy installato. La pendenza e l'intercetta stampate corrisponderanno alla calcolatrice."
+      }
+    ]
+  },
+  "tryIt": "Prova questo esempio",
+  "breadcrumbs": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Calcolatore di pendenza NumPy"
+    }
+  ],
+  "authorNote": "<strong>Autore: James Smith</strong><br />\nI contenuti matematici di questa pagina seguono gli <a href=\"/editorial-policy/\">standard editoriali</a> di CalculatorSlope: le formule sono verificate, gli esempi sono ricavati dalla calcolatrice stessa e i casi particolari sono indicati chiaramente."
+}

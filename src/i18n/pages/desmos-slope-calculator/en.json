@@ -1,0 +1,443 @@
+{
+  "slug": "desmos-slope-calculator",
+  "title": "Desmos Slope Calculator – Points, Equations & Graphs 2027",
+  "description": "Find slope the Desmos way in 2027: from two points, from a linear equation, or for parallel and perpendicular lines. Drag points on the interactive graph.",
+  "h1": "Desmos Slope Calculator",
+  "lead": "The **Desmos Slope Calculator** finds slope the Desmos way — from two points, from a linear equation, or for parallel and perpendicular lines — with a draggable graph that updates as you work.",
+  "introBlocks": [
+    {
+      "type": "lead",
+      "text": "This page is **not affiliated with Desmos** and does not run the Desmos graphing calculator. It teaches the same method and performs the same calculations here, so you can check a result without leaving the page."
+    }
+  ],
+  "calculator": {
+    "ui": {
+      "graphTitle": "Slope graph",
+      "graphDescription": "Interactive graph showing the line through the two points. Drag a point to change it, or use the arrow keys when a point is focused.",
+      "graphAriaLabel": "Interactive coordinate graph",
+      "graphUndefinedSlopeLabel": "Undefined slope",
+      "graphEmptyText": "Enter two points to draw the line.",
+      "graphDualGivenLabel": "Given line (dashed)",
+      "graphDualResultLabel": "New line (solid)",
+      "graphDualEmptyText": "Enter a slope and a point to draw the lines.",
+      "calculatorHeading": "Desmos slope calculator",
+      "modeLabel": "Calculator mode",
+      "modeTwoPoints": "Two Points",
+      "modeEquation": "Equation",
+      "modeParallelPerp": "Parallel & Perpendicular",
+      "graphModeHint": "Tip: drag the points on the graph, or click the graph to move the nearest point. The coordinates below update automatically.",
+      "pointALegend": "Point A",
+      "pointBLegend": "Point B",
+      "inputHint": "Enter a number, decimal, or fraction.",
+      "equationLabel": "Linear equation",
+      "equationHint": "Enter an equation such as y = 2x + 1, y = −1/2x + 3, 2x + 4y = 12, or x = 4.",
+      "ppHint": "Find a line parallel or perpendicular to a given line that passes through a point.",
+      "ppEquationLabel": "Given line",
+      "ppEquationHint": "Enter a linear equation such as y = 3x + 1 or x = 4.",
+      "ppLegend": "New line is",
+      "ppParallelLabel": "Parallel to the given line",
+      "ppPerpendicularLabel": "Perpendicular to the given line",
+      "throughXLabel": "Through X",
+      "throughYLabel": "Through Y",
+      "calculateButton": "Calculate Slope",
+      "resetButton": "Reset",
+      "tryExampleButton": "Try an Example",
+      "resultsHeading": "Result",
+      "resultEmptyInitial": "Enter the coordinates of two points to calculate the slope.",
+      "resultLabel": "Slope",
+      "copyButton": "Copy Result",
+      "graphSummary": "Graph",
+      "detailsSummary": "Detailed results",
+      "stepsHeading": "Step-by-step solution",
+      "stepsEmpty": "Calculation steps will appear here after you calculate the slope."
+    },
+    "templates": {
+      "noUniqueLine": "No unique line",
+      "pointA": "Point A",
+      "pointB": "Point B",
+      "slope": "Slope",
+      "lineEquation": "Line equation",
+      "step1CompareTheTwo": "Step 1: Compare the two points",
+      "bothPointsAreTwoIdentical": "Both points are {p0}. Two identical points do not determine a unique line — infinitely many lines pass through a single point.",
+      "noUniqueLineSoThere": "No unique line, so there is no slope to calculate.",
+      "step1ApplyTheSlope": "Step 1: Apply the slope formula",
+      "mY₂Y₁X₂X₁": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "m": "m = ({p0} − {p1}) / ({p2} − {p3})",
+      "theRiseIsAndThe": "The rise is {p0} and the run is {p1}.",
+      "mIsUndefined": "m is undefined",
+      "m2": "m = {p0}",
+      "step2WriteTheEquation": "Step 2: Write the equation of the line",
+      "theRunIs0So": "The run is 0, so the line is vertical: every point on it has x = {p0}.",
+      "withSlopeAndYIntercept": "With slope {p0} and y-intercept {p1}, the line is {p2}.",
+      "step3ReadTheSlope": "Step 3: Read the slope the Desmos way",
+      "inDesmosTypingX": "In Desmos, typing x = ",
+      "drawsThisVerticalLineIt": " draws this vertical line. It has no slope, because the coefficient of x in y = mx + b does not exist for a vertical line.",
+      "inDesmosTypingTheEquation": "In Desmos, typing the equation into the expression list draws the line, and the slope is the coefficient of x: ",
+      "plottingTheTwoPointsAnd": ". Plotting the two points and reading rise over run gives the same number.",
+      "slopeUndefinedVerticalLine": "Slope: undefined (vertical line).",
+      "slope2": "Slope: {p0}",
+      "undefined": "Undefined",
+      "classification": "Classification",
+      "rise": "Rise",
+      "run": "Run",
+      "yIntercept": "Y-intercept",
+      "xIntercept": "X-intercept",
+      "slopePercentage": "Slope percentage",
+      "signedSlopeAngle": "Signed slope angle",
+      "degenerateAll": "degenerate-all",
+      "thisEquationIsSatisfiedBy": "This equation is satisfied by every point, so it does not determine a unique straight line.",
+      "degenerateNone": "degenerate-none",
+      "thisEquationHasNoSolution": "This equation has no solution, so it does not represent a straight line.",
+      "thisEquationDoesNotRepresent": "This equation does not represent a unique straight line.",
+      "equation": "Equation",
+      "undefinedSlope": "Undefined slope",
+      "step1RecognizeTheVertical": "Step 1: Recognize the vertical line",
+      "theEquationHasNoY": "The equation {p0} has no y term, so x is {p1} at every point on the line.",
+      "verticalLineX": "Vertical line x = {p0}",
+      "step2ReadTheSlope": "Step 2: Read the slope",
+      "aVerticalLineCannotBe": "A vertical line cannot be written as y = mx + b, so there is no coefficient of x to read. The run is 0, and division by zero is not defined.",
+      "slopeUndefined": "Slope: undefined.",
+      "step1WriteTheEquation": "Step 1: Write the equation in slope-intercept form",
+      "yMxB": "y = mx + b",
+      "theEquationRearrangesTo": "The equation rearranges to {p0}.",
+      "step2ReadTheCoefficient": "Step 2: Read the coefficient of x",
+      "inYMxBThe": "In y = mx + b, the slope is m, the number multiplied by x. That is the number Desmos shows as the slope of the graphed line.",
+      "step3ReadTheIntercepts": "Step 3: Read the intercepts",
+      "theYInterceptIsThe": "The y-intercept is {p0} (the line crosses the y-axis at (0, {p1})).{p2}",
+      "theXInterceptIs": " The x-intercept is {p0}.",
+      "yIntercept2": "Y-intercept: {p0}",
+      "equationEntered": "Equation entered",
+      "slopeInterceptForm": "Slope-intercept form",
+      "standardForm": "Standard form",
+      "undefinedVerticalLine": "Undefined (vertical line)",
+      "parallelLinesHaveTheSame": "Parallel lines have the same slope.",
+      "perpendicularLinesMeetAt90": "Perpendicular lines meet at 90°, so their slopes are negative reciprocals (their product is −1).",
+      "step1ReadTheSlope": "Step 1: Read the slope of the given line",
+      "theGivenLineIsVertical": "The given line {p0} is vertical, so its slope is undefined.",
+      "theGivenLineIsSo": "The given line is {p0}, so its slope is {p1}.",
+      "givenSlopeUndefinedVerticalLine": "Given slope: undefined (vertical line).",
+      "givenSlope": "Given slope: {p0}",
+      "step2TheNewSlope": "Step 2: The new slope equals the given slope",
+      "step2TakeTheNegative": "Step 2: Take the negative reciprocal of the given slope",
+      "m₂M₁": "m₂ = m₁",
+      "m₂1M₁": "m₂ = −1 / m₁",
+      "aLineParallelToA": " A line parallel to a vertical line is vertical too.",
+      "aLinePerpendicularToA": " A line perpendicular to a vertical line is horizontal.",
+      "aLinePerpendicularToA2": " A line perpendicular to a horizontal line is vertical.",
+      "newSlope": "New slope: {p0}",
+      "step3PutTheNew": "Step 3: Put the new line through the point",
+      "yY₁M₂XX₁": "y − y₁ = m₂(x − x₁)",
+      "theNewLineIsVertical": "The new line is vertical through {p0}, so its equation is x = {p1}.",
+      "yX": "y − {p0} = {p1}(x − {p2})",
+      "theNewLinePassesThrough": "The new line passes through {p0}.",
+      "givenLine": "Given line",
+      "givenSlope2": "Given slope",
+      "throughPoint": "Through point",
+      "parallelSlope": "Parallel slope",
+      "perpendicularSlope": "Perpendicular slope",
+      "parallelLine": "Parallel line",
+      "perpendicularLine": "Perpendicular line",
+      "parallelAndPerpendicularLinesGraph": "Parallel and perpendicular lines graph",
+      "graphShowingTheGivenLine": "Graph showing the given line as a dashed line and the new parallel or perpendicular line as a solid line through the point. Drag the point to move the new line, or use the arrow keys when the point is focused.",
+      "checkTheInputsAboveThe": "Check the inputs above — the slope cannot be calculated yet.",
+      "noGraphIsShownYet": "No graph is shown yet. Enter valid values to draw the line.",
+      "perpendicularLinesMeetAt902": "Perpendicular lines meet at 90° — the graph marks the right angle at the intersection.",
+      "parallelLinesHaveTheSame2": "Parallel lines have the same slope and never meet.",
+      "undefinedSlopeTheLineIs": "Undefined slope — the line is vertical. The slope is undefined because the horizontal change is zero.",
+      "thePointsAreIdenticalSo": "The points are identical, so they do not determine a unique line.",
+      "theSlopeIsTheCoefficient": "The slope is the coefficient of x in the line’s equation.",
+      "graphOfTheGivenLine": "Graph of the given line (dashed) and the {p0} line (solid) through {p1}. Drag the point to move the new line.",
+      "thePoint": "the point",
+      "bothPointsAreIdenticalSo": "Both points are identical, so no unique line can be drawn.",
+      "graphOfTheLineThrough": "Graph of the line through {p0} and {p1}.",
+      "theSlopeIs": " The slope is {p0}.",
+      "theSlopeIsUndefined": " The slope is undefined.",
+      "slopeIsUndefinedTheLine": "Slope is undefined. The line is vertical.",
+      "noUniqueLineThePoints": "No unique line: the points are identical.",
+      "slopeIs": "Slope is {p0}.",
+      "enterTheCoordinatesOfTwo": "Enter the coordinates of two points to calculate the slope.",
+      "calculatorResetEnterValuesTo": "Calculator reset. Enter values to calculate the slope.",
+      "y2x1": "y = 2x + 1",
+      "y3x1": "y = 3x + 1",
+      "desmosSlopeCalculatorCalculatorSlope": "Desmos Slope Calculator — CalculatorSlope",
+      "copiedToClipboard": "Copied to clipboard.",
+      "copyFailedSelectTheResults": "Copy failed — select the results manually.",
+      "graphRunLabel": "Run: {run}",
+      "graphRiseLabel": "Rise: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphPointAriaDraggable": "Point {point} at ({x}, {y}). Use arrow keys to move it.",
+      "graphPointAriaStatic": "Point {point} at ({x}, {y})",
+      "graphPointValueText": "({x}, {y})",
+      "graphPointLabel": "{point} ({x}, {y})",
+      "graphDualPointAriaDraggable": "Point at ({x}, {y}). Use arrow keys to move it.",
+      "graphDualPointAriaStatic": "Point at ({x}, {y})",
+      "graphDualPointValueText": "({x}, {y})",
+      "graphDualPointLabel": "P ({x}, {y})"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-desmos-slope",
+      "h2": "What Is the Desmos Slope Method?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/desmos-slope-calculator-diagram.svg",
+          "alt": "Desmos Slope Calculator diagram: slope 2 from two points, read from the equation",
+          "caption": "Desmos Slope Calculator — slope 2 from two points, read from the equation",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Desmos is a free online graphing calculator. To find a slope in Desmos, you type what you know into the expression list — an equation, two points, or a table of data — and Desmos draws it. The slope is then read from the graph or from the equation itself: in y = mx + b, the slope is m, the coefficient of x."
+        },
+        {
+          "type": "p",
+          "text": "The three methods on this page mirror that workflow. Two Points plots the points and draws the line through them. Equation takes a linear equation and reads the slope from it. Parallel &amp; Perpendicular finds a new line through a point with the right slope relationship to a given line. In each case the graph and the numbers come from the same calculation, so they always agree."
+        }
+      ]
+    },
+    {
+      "id": "slope-formula",
+      "h2": "Key Slope Concepts in Algebra",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Slope-Intercept Form"
+        },
+        {
+          "type": "formula",
+          "tex": "y = mx + b"
+        },
+        {
+          "type": "p",
+          "text": "m = slope, b = y-intercept."
+        },
+        {
+          "type": "h3",
+          "text": "Point-Slope Form"
+        },
+        {
+          "type": "formula",
+          "tex": "y - y_1 = m(x - x_1)"
+        },
+        {
+          "type": "p",
+          "text": "Given slope m through point (x₁, y₁)."
+        },
+        {
+          "type": "h3",
+          "text": "Slope Formula"
+        },
+        {
+          "type": "formula",
+          "tex": "m = \\frac{y_2 - y_1}{x_2 - x_1}"
+        },
+        {
+          "type": "p",
+          "text": "Rise over run between two points."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Symbol",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Slope of the line"
+            ],
+            [
+              "<em>b</em>",
+              "Y-intercept — where the line crosses the y-axis"
+            ],
+            [
+              "<em>x&#8321;, y&#8321;</em>",
+              "Coordinates of a known point on the line"
+            ],
+            [
+              "<em>x&#8322;, y&#8322;</em>",
+              "Coordinates of a second point on the line"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "h2": "How to Use the Desmos Slope Calculator",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "From an equation"
+        },
+        {
+          "type": "p",
+          "text": "In Desmos, type the equation into the expression list — for example, y = 2x + 3. The line appears on the graph, and the slope is the coefficient of x: 2. If the equation is in another form, such as 2x + 3y = 6, rearrange it to slope-intercept form first, or let the Equation mode on this page do it."
+        },
+        {
+          "type": "h3",
+          "text": "From two points"
+        },
+        {
+          "type": "p",
+          "text": "Plot the two points, then type the slope formula (y₂ − y₁) / (x₂ − x₁) with the coordinates substituted, or draw the line through the points and read its equation. Dragging the points on the graph on this page does the same thing: the slope updates as the points move."
+        },
+        {
+          "type": "h3",
+          "text": "From a table (regression)"
+        },
+        {
+          "type": "p",
+          "text": "Enter the data as a table, then type y₁ ~ mx₁ + b. Desmos fits the least-squares line and reports the best-fit slope m and intercept b. That is the same calculation as the <a href=\"/linear-regression-calculator/\">Linear Regression Calculator</a> on this website."
+        },
+        {
+          "type": "h3",
+          "text": "Parallel and perpendicular lines"
+        },
+        {
+          "type": "p",
+          "text": "A line parallel to a given line has the same slope. A line perpendicular to it has the negative reciprocal slope, so m₁ × m₂ = −1. In Desmos, type the new equation through your point; on this page, the Parallel &amp; Perpendicular mode finds it for you and marks the right angle on the graph."
+        },
+        {
+          "type": "p",
+          "text": "To try these steps in the real tool, open the <a href=\"https://www.desmos.com/calculator\" target=\"_blank\" rel=\"noopener\">Desmos graphing calculator</a>."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Desmos Slope Calculator Examples",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Each example below shows the full calculation. Select &ldquo;Try This Example&rdquo; to load it into the calculator above."
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"example-list\">\n<article class=\"example-card\">\n<h3>Example 1 — Two points</h3>\n<p class=\"example-given\">\nGiven: (1, 2) and (4, 8).\n</p>\n<ol>\n<li>\nSlope: m = (8 − 2) / (4 − 1) = 6 / 3 = 2.\n</li>\n<li>\nIntercept: b = 2 − 2 × 1 = 0, so the line is y = 2x.\n</li>\n<li>\nIn Desmos, typing y = 2x draws the same line, and\nthe coefficient of x is 2.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nAnswer: slope 2, line y = 2x.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-desmos\ndata-mode=\"two-points\"\ndata-x1=\"1\"\ndata-y1=\"2\"\ndata-x2=\"4\"\ndata-y2=\"8\"\n>\nTry This Example\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Example 2 — From an equation</h3>\n<p class=\"example-given\">\nGiven: 2x + 4y = 12.\n</p>\n<ol>\n<li>\nRearrange to slope-intercept form: 4y = −2x + 12,\nso y = −(1/2)x + 3.\n</li>\n<li>\nThe coefficient of x is −1/2.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nAnswer: slope −1/2, y-intercept 3, line y = −(1/2)x + 3.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-desmos\ndata-mode=\"equation\"\ndata-equation=\"2x + 4y = 12\"\n>\nTry This Example\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Example 3 — Parallel and perpendicular lines</h3>\n<p class=\"example-given\">\nGiven: find lines parallel and perpendicular to y = 3x + 1\nthat pass through (2, 5).\n</p>\n<ol>\n<li>\nGiven slope m = 3.\n</li>\n<li>\nParallel slope = 3 (same slope). Parallel: y − 5 =\n3(x − 2), so y = 3x − 1.\n</li>\n<li>\nPerpendicular slope = −1/3 (negative reciprocal).\nPerpendicular: y − 5 = −(1/3)(x − 2), so\ny = −(1/3)x + 17/3.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nAnswer: parallel line y = 3x − 1; perpendicular line\ny = −(1/3)x + 17/3.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-desmos\ndata-mode=\"parallel-perp\"\ndata-equation=\"y = 3x + 1\"\ndata-px=\"2\"\ndata-py=\"5\"\ndata-kind=\"parallel\"\n>\nTry This Example\n</button>\n</article>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Special Cases and Limitations",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Vertical lines.** A vertical line, x = 4, cannot be written as y = mx + b, so there is no coefficient of x to read. Its slope is undefined."
+        },
+        {
+          "type": "p",
+          "text": "**Horizontal lines.** A horizontal line, y = 5, has a slope of 0. In Desmos it appears as a flat line, and its equation has no x term."
+        },
+        {
+          "type": "p",
+          "text": "**Identical points.** Two identical points do not determine a unique line, so there is no slope to calculate — in Desmos or anywhere else."
+        },
+        {
+          "type": "p",
+          "text": "**Perpendicular to a horizontal or vertical line.** The negative reciprocal rule applies only to finite, nonzero slopes. Perpendicular to a horizontal line is vertical, and perpendicular to a vertical line is horizontal."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Related Calculators",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Slope Calculator",
+              "href": "/",
+              "description": "find the exact slope between two points, from an equation, or from rise and run."
+            },
+            {
+              "name": "Slope from Table & Graph Calculator",
+              "href": "/table-slope-calculator/",
+              "description": "find the slope from a table of values, check whether the points are collinear, and read the interval slopes."
+            },
+            {
+              "name": "QGIS Slope Calculator",
+              "href": "/qgis-slope-calculator/",
+              "description": "calculate terrain slope from elevation data, as QGIS does."
+            },
+            {
+              "name": "All Slope Calculators",
+              "href": "/calculators/",
+              "description": "browse every tool on this website."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Frequently Asked Questions",
+    "items": [
+      {
+        "question": "How do you find slope on Desmos?",
+        "answer": "In Desmos, enter your equation (like y = 2x + 3) in the expression list. The coefficient of x is the slope. For two points, type the slope formula (y₂ − y₁) / (x₂ − x₁). You can also use Desmos regression: enter a table of data, then type y₁ ~ mx₁ + b to get the best-fit slope automatically."
+      },
+      {
+        "question": "What is a negative slope?",
+        "answer": "A negative slope means the line goes down from left to right. As x increases, y decreases. For example, y = −2x + 5 has a slope of −2, meaning y drops by 2 for every 1 unit increase in x. Graphically, negative slopes tilt from upper-left to lower-right."
+      },
+      {
+        "question": "What is an undefined slope?",
+        "answer": "A vertical line has an undefined slope because the run (x₂ − x₁) is zero, causing division by zero. The equation of a vertical line is x = constant (for example, x = 3). All points on the line have the same x-value. In contrast, a horizontal line has a slope of exactly 0 (y = constant)."
+      },
+      {
+        "question": "Why is perpendicular slope the negative reciprocal?",
+        "answer": "Two lines are perpendicular (they meet at 90°) when the product of their slopes equals −1: m₁ × m₂ = −1. This means m₂ = −1/m₁ (flip the fraction and change the sign). For example, if one line has slope 3 (= 3/1), the perpendicular slope is −1/3. This relationship comes from the geometry of right angles on the coordinate plane."
+      },
+      {
+        "question": "Is this calculator affiliated with Desmos?",
+        "answer": "No. This page is not affiliated with Desmos and does not run the Desmos graphing calculator. It teaches the same method — type an equation or two points and read the slope — and performs the calculations here, with a draggable graph, so you can check the result without leaving the page."
+      },
+      {
+        "question": "How do I graph a line from its slope and y-intercept in Desmos?",
+        "answer": "Type the equation in slope-intercept form, y = mx + b, into the expression list. For example, y = 2x + 1 draws a line with slope 2 that crosses the y-axis at 1. You can also type a point such as (2, 5) and a line through it, or use a slider for m and b to watch the line move as the values change."
+      },
+      {
+        "question": "What is the Desmos regression syntax for a best-fit slope?",
+        "answer": "Enter your data as a table, then type y₁ ~ mx₁ + b in the expression list. Desmos fits the least-squares line and reports the slope m and intercept b. It is the same least-squares calculation as the linear regression calculator on this website."
+      }
+    ]
+  },
+  "howto": {
+    "name": "How to Use the Desmos Slope Calculator",
+    "steps": [
+      {
+        "name": "From an equation",
+        "text": "In Desmos, type the equation into the expression list — for example, y = 2x + 3. The line appears on the graph, and the slope is the coefficient of x: 2. If the equation is in another form, such as 2x + 3y = 6, rearrange it to slope-intercept form first, or let the Equation mode on this page do it."
+      },
+      {
+        "name": "From two points",
+        "text": "Plot the two points, then type the slope formula (y₂ − y₁) / (x₂ − x₁) with the coordinates substituted, or draw the line through the points and read its equation. Dragging the points on the graph on this page does the same thing: the slope updates as the points move."
+      },
+      {
+        "name": "From a table (regression)",
+        "text": "Enter the data as a table, then type y₁ ~ mx₁ + b. Desmos fits the least-squares line and reports the best-fit slope m and intercept b. That is the same calculation as the Linear Regression Calculator on this website."
+      },
+      {
+        "name": "Parallel and perpendicular lines",
+        "text": "A line parallel to a given line has the same slope. A line perpendicular to it has the negative reciprocal slope, so m₁ × m₂ = −1. In Desmos, type the new equation through your point; on this page, the Parallel & Perpendicular mode finds it for you and marks the right angle on the graph."
+      }
+    ]
+  },
+  "tryIt": "Try This Example",
+  "breadcrumbs": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Desmos Slope Calculator"
+    }
+  ],
+  "authorNote": "<strong>Author: James Smith</strong><br />\nMathematical content on this page follows the CalculatorSlope\n<a href=\"/editorial-policy/\">editorial standards</a>: formulas are\nverified, examples are worked from the calculator itself, and\nspecial cases are stated plainly."
+}

@@ -1,0 +1,29 @@
+---
+/**
+ * Faq.astro — accessible FAQ list.
+ * Native <details>/<summary>: keyboard accessible, no JavaScript required,
+ * and every answer is present in the rendered HTML (crawlable).
+ */
+export interface FaqItem {
+	question: string;
+	/** Authored HTML (written by us in page frontmatter — not user input). */
+	answer: string;
+}
+
+export interface Props {
+	items: FaqItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="faq-list">
+	{
+		items.map((item) => (
+			<details>
+				<summary>{item.question}</summary>
+				<div class="faq-answer" set:html={item.answer} />
+			</details>
+		))
+	}
+</div>

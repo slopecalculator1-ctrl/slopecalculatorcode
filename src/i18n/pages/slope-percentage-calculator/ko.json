@@ -1,0 +1,414 @@
+{
+  "slug": "slope-percentage-calculator",
+  "title": "기울기 퍼센트 계산기 – 기울기를 퍼센트로 변환 2027",
+  "description": "2027년 상승과 수평 거리, 소수 또는 분수로부터 기울기를 퍼센트로 변환하세요 — 또는 기울기 퍼센트를 다시 소수로 변환하세요. 정확한 분수.",
+  "h1": "기울기 퍼센트 계산기",
+  "lead": "이 **기울기 퍼센트 계산기**는 상승과 수평 거리, 소수 또는 분수로부터 기울기를 퍼센트로 변환합니다 — 또는 기울기 퍼센트를 소수 기울기로 다시 변환합니다.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "기울기 퍼센트 계산기",
+      "modeLabel": "계산기 모드",
+      "modeRiseRun": "상승과 수평 거리",
+      "modeDecimal": "소수 기울기",
+      "modeFractional": "분수 기울기",
+      "modePercentToDecimal": "퍼센트를 소수로",
+      "riseLabel": "상승(수직 변화)",
+      "runLabel": "수평 거리(수평 변화)",
+      "decimalLabel": "기울기(소수)",
+      "numeratorLabel": "분자",
+      "denominatorLabel": "분모",
+      "percentLabel": "기울기 퍼센트",
+      "inputHintRiseRun": "숫자, 소수 또는 분수를 입력하세요. 상승과 수평 거리에는 같은 단위를 사용하세요.",
+      "inputHintDecimal": "기울기를 소수로 입력하세요. 예를 들어 0.5 또는 -0.4입니다.",
+      "inputHintFractional": "기울기를 분수로 입력하세요. 예를 들어 2분의 3입니다.",
+      "inputHintPercent": "기울기 퍼센트를 숫자로 입력하세요. 예를 들어 25%의 경우 25입니다.",
+      "calculateButton": "퍼센트 계산",
+      "resetButton": "초기화",
+      "tryExampleButton": "예제 시도",
+      "resultsHeading": "결과",
+      "resultLabel": "기울기 퍼센트",
+      "copyButton": "결과 복사",
+      "graphSummary": "그래프",
+      "detailsSummary": "자세한 결과",
+      "detailSlopeExact": "기울기(정확한 분수)",
+      "detailSlopeDecimal": "기울기(소수)",
+      "detailSlopePercent": "기울기 퍼센트",
+      "detailRise": "상승",
+      "detailRun": "수평 거리",
+      "stepsHeading": "단계별 풀이",
+      "stepsEmpty": "기울기 퍼센트를 계산하면 계산 단계가 여기에 표시됩니다.",
+      "resultEmptyInitial": "상승과 수평 거리를 입력하여 기울기 퍼센트를 계산하세요.",
+      "graphTitle": "기울기 퍼센트 삼각형",
+      "graphDescription": "인터랙티브 기울기 삼각형. 끝점을 드래그하여 상승과 수평 거리를 변경하면 기울기 퍼센트도 함께 업데이트됩니다.",
+      "graphOriginLabel": "O (0, 0)",
+      "graphEmptyText": "값을 입력하여 기울기 삼각형을 그리세요."
+    },
+    "templates": {
+      "errorRunZero": "수평 변화가 0이므로 기울기는 정의되지 않습니다.",
+      "errorDenominatorZero": "분수의 분모는 0이 될 수 없습니다.",
+      "errorEmpty": "위 입력을 확인하세요 — 기울기 퍼센트를 아직 계산할 수 없습니다.",
+      "graphDescEmpty": "삼각형이 아직 표시되지 않았습니다. 유효한 값을 입력하여 기울기 삼각형을 그리세요.",
+      "primarySubDecimal": "소수 기울기: {slope} ({decimal})",
+      "primarySubPercentToDecimal": "소수 기울기: {slope}",
+      "noteNegative": "음의 기울기 퍼센트 — 직선은 왼쪽에서 오른쪽으로 떨어집니다.",
+      "noteZero": "0의 기울기 퍼센트 — 직선은 수평입니다.",
+      "notePositive": "양의 기울기 퍼센트 — 직선은 왼쪽에서 오른쪽으로 오릅니다.",
+      "graphDescRiseRun": "상승 {rise}, 수평 거리 {run}인 기울기 삼각형. 기울기 퍼센트는 {percent}입니다.",
+      "graphDescSlope": "기울기 {slope}인 기울기 삼각형. 수평 거리 1과 상승 {slope}로 그려졌습니다. 기울기 퍼센트는 {percent}입니다.",
+      "graphRunLabel": "수평 거리: {run}",
+      "graphRiseLabel": "상승: {rise}",
+      "graphEndpointAriaDraggable": "삼각형 끝점은 수평 거리 {run}, 상승 {rise}에 있습니다. 방향키를 사용해 이동하세요.",
+      "graphEndpointAriaStatic": "삼각형 끝점은 수평 거리 {run}, 상승 {rise}에 있습니다",
+      "graphEndpointValueText": "수평 거리 {run}, 상승 {rise}",
+      "statusResult": "기울기 퍼센트는 {percent}입니다.",
+      "statusReset": "계산기가 초기화되었습니다. 값을 입력하여 기울기 퍼센트를 계산하세요.",
+      "copyTitle": "기울기 퍼센트 계산기 — CalculatorSlope",
+      "copyPercent": "기울기 퍼센트: {percent}",
+      "copySlope": "기울기: {slope}(정확), 소수 {decimal}",
+      "copyRiseRun": "상승: {rise}, 수평 거리: {run}",
+      "copyRiseRunEmpty": "상승/수평 거리: —",
+      "copySuccess": "클립보드에 복사했습니다.",
+      "copyFailed": "복사에 실패했습니다 — 결과를 수동으로 선택하세요.",
+      "stepRiseRun1Title": "1단계: 상승과 수평 거리 확인하기",
+      "stepRiseRun1Detail": "상승은 {rise}이고 수평 거리는 {run}입니다. 둘 다 같은 길이 단위를 사용해야 합니다.",
+      "stepRiseRun1Result": "상승 = {rise}, 수평 거리 = {run}",
+      "stepRiseRun2Title": "2단계: 기울기 퍼센트 공식 쓰기",
+      "stepRiseRun2Formula": "기울기 % = (상승 / 수평 거리) × 100",
+      "stepRiseRun2Detail": "기울기 퍼센트는 기울기(상승을 수평 거리로 나눈 것)에 100을 곱한 것입니다.",
+      "stepRiseRun3Title": "3단계: 값 대입하기",
+      "stepRiseRun3Substitution": "기울기 % = ({rise} / {run}) × 100",
+      "stepRiseRun3Detail": "상승을 {rise}로, 수평 거리를 {run}으로 바꿉니다.",
+      "stepRiseRun4Title": "4단계: 상승을 수평 거리로 나누기",
+      "stepRiseRun4Detail": "기울기는 {rise} / {run} = {slope}입니다.",
+      "stepRiseRun4Result": "기울기 = {slope}",
+      "stepRiseRun5Title": "5단계: 100을 곱하고 결과 말하기",
+      "stepRiseRun5Detail": "{slope} × 100 = {percent}이므로 기울기 퍼센트는 {percentDisplay}입니다.",
+      "stepRiseRun5Result": "기울기 % = {percentDisplay}",
+      "stepSlope1Title": "1단계: 기울기 확인하기",
+      "stepSlope1Detail": "기울기는 {slope}입니다.",
+      "stepSlope1Result": "기울기 = {slope}",
+      "stepSlope2Title": "2단계: 기울기 퍼센트 공식 쓰기",
+      "stepSlope2Formula": "기울기 % = m × 100",
+      "stepSlope2Detail": "기울기 퍼센트는 기울기에 100을 곱한 것입니다.",
+      "stepSlope3Title": "3단계: 대입하고 결과 말하기",
+      "stepSlope3Substitution": "기울기 % = {slope} × 100",
+      "stepSlope3Detail": "{slope} × 100 = {percent}이므로 기울기 퍼센트는 {percentDisplay}입니다.",
+      "stepSlope3Result": "기울기 % = {percentDisplay}",
+      "stepPercent1Title": "1단계: 기울기 퍼센트 확인하기",
+      "stepPercent1Detail": "기울기 퍼센트는 {percentDisplay}입니다.",
+      "stepPercent1Result": "기울기 % = {percentDisplay}",
+      "stepPercent2Title": "2단계: 변환 공식 쓰기",
+      "stepPercent2Formula": "기울기(소수) = 기울기 % / 100",
+      "stepPercent2Detail": "퍼센트를 소수 기울기로 다시 변환하려면 100으로 나눕니다.",
+      "stepPercent2Result": "기울기 = 기울기 % / 100",
+      "stepPercent3Title": "3단계: 대입하고 결과 말하기",
+      "stepPercent3Substitution": "기울기 = {percent} / 100",
+      "stepPercent3Detail": "{percent} / 100 = {slope}이므로 소수 기울기는 {slope}입니다.",
+      "stepPercent3Result": "기울기 = {slope}"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-slope-percentage",
+      "h2": "기울기 퍼센트란 무엇인가요?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/slope-percentage-calculator-diagram.svg",
+          "alt": "기울기 퍼센트 계산기 다이어그램: 25% — 상승 5, 수평 거리 20",
+          "caption": "기울기 퍼센트 계산기 — 25% — 상승 5, 수평 거리 20",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "기울기 퍼센트는 직선의 기울기를 퍼센트로 표현한 것입니다. 기울기 — 상승을 수평 거리로 나눈 것 — 에 100을 곱한 것입니다. 기울기 퍼센트 25%는 직선이 수평으로 100단위 이동할 때마다 25단위 오른다는 의미입니다."
+        },
+        {
+          "type": "p",
+          "text": "기울기 퍼센트는 가파름을 설명하는 간결한 방법입니다: 0%는 평평하고, 100%는 이동한 만큼 정확히 오르며, 100%를 넘는 값은 이동한 것보다 더 많이 오릅니다. 음의 기울기 퍼센트는 왼쪽에서 오른쪽으로 떨어지는 직선을 설명합니다. 기울기 퍼센트는 도 단위의 각도가 아닙니다 — 둘은 가파름을 다른 척도로 측정합니다."
+        }
+      ]
+    },
+    {
+      "id": "slope-percentage-formula",
+      "h2": "기울기 퍼센트 공식",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{기울기 \\%} = \\frac{\\text{상승}}{\\text{수평 거리}} \\times 100"
+        },
+        {
+          "type": "p",
+          "text": "소수 기울기 <em>m</em>의 경우 공식은 더 간단합니다:"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{기울기 \\%} = m \\times 100"
+        },
+        {
+          "type": "p",
+          "text": "퍼센트에서 소수 기울기로 돌아가려면:"
+        },
+        {
+          "type": "formula",
+          "tex": "m = \\frac{\\text{기울기 \\%}}{100}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "기호",
+            "의미"
+          ],
+          "rows": [
+            [
+              "<em>기울기 %</em>",
+              "기울기 퍼센트"
+            ],
+            [
+              "<em>상승</em>",
+              "수직 변화"
+            ],
+            [
+              "<em>수평 거리</em>",
+              "수평 변화(0이 될 수 없음)"
+            ],
+            [
+              "<em>m</em>",
+              "소수 기울기(상승 / 수평 거리)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "상승과 수평 거리는 같은 길이 단위를 사용해야 합니다. 퍼센트는 비율이며 단위가 상쇄되기 때문입니다. 수평 거리는 0이 될 수 없습니다: 수직선에는 유한한 기울기 퍼센트가 없습니다."
+        }
+      ]
+    },
+    {
+      "id": "how-to-calculate",
+      "h2": "기울기 퍼센트 계산기 사용 방법",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "상승과 수평 거리에서"
+        },
+        {
+          "type": "p",
+          "text": "상승과 수평 거리 모드를 선택하고 상승과 수평 거리를 입력한 다음 퍼센트 계산을 누르세요. 계산기는 상승을 수평 거리로 나누고 100을 곱합니다."
+        },
+        {
+          "type": "h3",
+          "text": "소수 기울기에서"
+        },
+        {
+          "type": "p",
+          "text": "소수 기울기 모드를 선택하고 기울기를 입력하세요. 예를 들어 0.5 또는 −0.4입니다. 계산기는 이를 100으로 곱합니다."
+        },
+        {
+          "type": "h3",
+          "text": "분수 기울기에서"
+        },
+        {
+          "type": "p",
+          "text": "분수 기울기 모드를 선택하고 분자와 분모를 입력하세요. 예를 들어 2분의 3입니다. 계산기는 분수를 기울기로 변환하고 100을 곱합니다."
+        },
+        {
+          "type": "h3",
+          "text": "퍼센트에서 소수로"
+        },
+        {
+          "type": "p",
+          "text": "퍼센트를 소수로 모드를 선택하고 퍼센트를 숫자로 입력하세요. 예를 들어 25%의 경우 25입니다. 계산기는 100으로 나누어 소수 기울기를 제공합니다."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "기울기 퍼센트 계산기 예제",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "아래의 각 예제는 전체 계산을 보여줍니다. 위 계산기에 불러오려면 &ldquo;이 예제 시도하기&rdquo;를 선택하세요."
+        },
+        {
+          "type": "example",
+          "title": "예제 1 — 상승 5, 수평 거리 20",
+          "given": "주어진 조건: 상승 = 5와 수평 거리 = 20.",
+          "steps": [
+            "공식에 대입: 기울기 % = (5 / 20) × 100.",
+            "나누기: 5 / 20 = 1/4 = 0.25.",
+            "100 곱하기: 0.25 × 100 = 25."
+          ],
+          "answer": "답: 25%. 소수 기울기는 0.25입니다.",
+          "mode": "rise-run",
+          "values": {
+            "rise": "5",
+            "run": "20"
+          }
+        },
+        {
+          "type": "example",
+          "title": "예제 2 — 음의 기울기",
+          "given": "주어진 조건: 기울기 = −0.4.",
+          "steps": [
+            "공식에 대입: 기울기 % = −0.4 × 100.",
+            "곱하기: −0.4 × 100 = −40."
+          ],
+          "answer": "답: −40%. 직선은 왼쪽에서 오른쪽으로 떨어집니다.",
+          "mode": "decimal",
+          "values": {
+            "value": "-0.4"
+          }
+        },
+        {
+          "type": "example",
+          "title": "예제 3 — 100% 초과",
+          "given": "주어진 조건: 기울기 = 3/2.",
+          "steps": [
+            "공식에 대입: 기울기 % = (3/2) × 100.",
+            "변환: 3/2 = 1.5.",
+            "곱하기: 1.5 × 100 = 150."
+          ],
+          "answer": "답: 150%. 상승이 수평 거리보다 크므로 퍼센트는 100%를 초과합니다.",
+          "mode": "fractional",
+          "values": {
+            "num": "3",
+            "den": "2"
+          }
+        },
+        {
+          "type": "example",
+          "title": "예제 4 — 퍼센트를 다시 소수로",
+          "given": "주어진 조건: 기울기 퍼센트 = 25%.",
+          "steps": [
+            "공식에 대입: 기울기 = 25 / 100.",
+            "나누기: 25 / 100 = 1/4 = 0.25."
+          ],
+          "answer": "답: 소수 기울기는 0.25입니다.",
+          "mode": "percent-to-decimal",
+          "values": {
+            "percent": "25"
+          }
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "특수한 경우와 제한 사항",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**상승 0.** 상승 0에 수평 거리가 0이 아닌 경우 기울기 퍼센트는 0%가 됩니다 — 직선은 수평입니다."
+        },
+        {
+          "type": "p",
+          "text": "**수평 거리 0.** 수평 거리 0은 직선이 수직이라는 의미입니다. 0으로 나누는 것은 정의되지 않으므로 유한한 기울기 퍼센트가 없습니다. 계산기는 숫자를 보여주는 대신 이를 보고합니다."
+        },
+        {
+          "type": "p",
+          "text": "**음의 값.** 음의 상승 또는 음의 수평 거리는 음의 기울기 퍼센트를 제공합니다. 부호는 직선이 왼쪽에서 오른쪽으로 오르는지 떨어지는지 알려줍니다."
+        },
+        {
+          "type": "p",
+          "text": "**100%를 초과하는 퍼센트.** 기울기 퍼센트는 상승이 수평 거리보다 클 때 100%를 초과할 수 있습니다. 이는 가파른 직선에서는 정상이며 오류가 아닙니다."
+        },
+        {
+          "type": "p",
+          "text": "**퍼센트는 각도가 아닙니다.** 기울기 퍼센트와 도 단위의 각도는 가파름의 다른 척도입니다. 이들 사이의 변환에는 직접적인 퍼센트에서 도으로의 교체가 아니라 아크탄젠트가 필요합니다."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "관련 계산기",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "기울기 계산기",
+              "href": "/",
+              "description": "두 점, 방정식 또는 상승과 수평 거리로부터 직선의 기울기를 구합니다. 정확한 분수와 그래프 포함."
+            },
+            {
+              "name": "기울기 각도 계산기",
+              "href": "/slope-to-degrees-calculator/",
+              "description": "기울기를 도 단위 각도로 변환하거나 각도를 기울기로 변환합니다."
+            },
+            {
+              "name": "상승/수평 거리 계산기",
+              "href": "/rise-over-run-calculator/",
+              "description": "상승과 수평 거리로부터 기울기, 상승 또는 수평 거리를 구하세요."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "자주 묻는 질문",
+    "items": [
+      {
+        "question": "기울기를 퍼센트로 어떻게 변환하나요?",
+        "answer": "기울기에 100을 곱하세요. 기울기는 상승을 수평 거리로 나눈 것이므로 기울기 퍼센트는 (상승 / 수평 거리) × 100입니다. 예를 들어 상승 5와 수평 거리 20은 기울기 5 / 20 = 1/4 = 0.25를 제공하고 0.25 × 100 = 25%입니다."
+      },
+      {
+        "question": "기울기 퍼센트가 100%를 초과할 수 있나요?",
+        "answer": "예. 100%를 초과하는 기울기 퍼센트는 단순히 상승이 수평 거리보다 크다는 의미입니다. 상승 3과 수평 거리 2는 기울기 3/2 = 1.5를 제공하며 이는 기울기 퍼센트 150%입니다."
+      },
+      {
+        "question": "기울기 퍼센트가 음수가 될 수 있나요?",
+        "answer": "예. 음의 기울기는 음의 기울기 퍼센트를 제공합니다. 기울기 −0.4는 기울기 퍼센트 −40%이며 왼쪽에서 오른쪽으로 떨어지는 직선을 설명합니다."
+      },
+      {
+        "question": "상승이 0일 때 기울기 퍼센트는 얼마인가요?",
+        "answer": "수평 거리가 0이 아닌 한 0%입니다. 상승 0은 직선이 수평이라는 의미이며 0을 0이 아닌 수평 거리로 나누면 0이 되므로 기울기 퍼센트는 0%입니다."
+      },
+      {
+        "question": "수평 거리가 0이면 어떻게 되나요?",
+        "answer": "유한한 기울기 퍼센트가 없습니다. 수평 거리 0은 직선이 수직이라는 의미이며 0으로 나누는 것은 정의되지 않으므로 기울기 — 따라서 기울기 퍼센트 — 는 정의되지 않습니다."
+      },
+      {
+        "question": "기울기 퍼센트는 도 단위의 각도와 같은가요?",
+        "answer": "아니요. 기울기 퍼센트와 도 단위의 각도는 가파름을 다른 방식으로 측정합니다. 100% 기울기는 45° 각도이지만 50% 기울기는 50°가 아니라 약 26.57°입니다. <a href=\"/slope-to-degrees-calculator/\">기울기를 도 단위로 변환하는 계산기</a>를 사용하여 기울기와 각도 사이에서 변환하세요."
+      },
+      {
+        "question": "기울기 퍼센트를 다시 소수로 어떻게 변환하나요?",
+        "answer": "퍼센트를 100으로 나누세요. 기울기 퍼센트 25%는 소수 기울기 25 / 100 = 0.25이고 기울기 퍼센트 150%는 소수 기울기 1.5입니다."
+      }
+    ]
+  },
+  "howto": {
+    "name": "기울기 퍼센트 계산기 사용 방법",
+    "steps": [
+      {
+        "name": "상승과 수평 거리에서",
+        "text": "상승과 수평 거리 모드를 선택하고 상승과 수평 거리를 입력한 다음 퍼센트 계산을 누르세요. 계산기는 상승을 수평 거리로 나누고 100을 곱합니다."
+      },
+      {
+        "name": "소수 기울기에서",
+        "text": "소수 기울기 모드를 선택하고 기울기를 입력하세요. 예를 들어 0.5 또는 −0.4입니다. 계산기는 이를 100으로 곱합니다."
+      },
+      {
+        "name": "분수 기울기에서",
+        "text": "분수 기울기 모드를 선택하고 분자와 분모를 입력하세요. 예를 들어 2분의 3입니다. 계산기는 분수를 기울기로 변환하고 100을 곱합니다."
+      },
+      {
+        "name": "퍼센트에서 소수로",
+        "text": "퍼센트를 소수로 모드를 선택하고 퍼센트를 숫자로 입력하세요. 예를 들어 25%의 경우 25입니다. 계산기는 100으로 나누어 소수 기울기를 제공합니다."
+      }
+    ]
+  },
+  "tryIt": "이 예제 시도하기",
+  "breadcrumbs": [
+    {
+      "label": "홈",
+      "href": "/"
+    },
+    {
+      "label": "기울기 퍼센트 계산기"
+    }
+  ],
+  "authorNote": "<strong>저자: James Smith</strong><br />\n이 페이지의 수학 콘텐츠는 CalculatorSlope의\n<a href=\"/editorial-policy/\">편집 기준</a>을 따릅니다. 공식은\n검증되었고, 예제는 계산기 자체에서 도출되었으며,\n특수한 경우는 명확하게 설명되어 있습니다."
+}

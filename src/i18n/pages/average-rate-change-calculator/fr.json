@@ -1,0 +1,321 @@
+{
+  "slug": "average-rate-change-calculator",
+  "title": "Calculateur de taux de variation moyen – Étapes et graphique 2027",
+  "description": "Calculez le taux de variation moyen d’une fonction sur un intervalle, ou entre deux points, en 2027. Voyez f(a), f(b), Δx, Δy, la droite sécante et les étapes.",
+  "h1": "Calculateur de taux de variation moyen",
+  "lead": "Le **Calculateur de taux de variation moyen** détermine le taux de changement moyen d'une fonction sur un intervalle ou entre deux points. Consultez les valeurs de la fonction aux deux points finaux, les modifications de x et f(x), la ligne sécante et le fonctionnement complet étape par étape.",
+  "calculator": {
+    "ui": {
+      "heading": "Calculateur de taux de variation moyen",
+      "modeTabsLabel": "Mode calculatrice",
+      "functionTab": "Fonction + Intervalle",
+      "twoPointsTab": "Deux points",
+      "functionLabel": "Fonction f(x)",
+      "functionHint": "Entrez une fonction de x, par exemple x^2, 2x + 3, sin(x) ou sqrt(x). Pris en charge : + − × ÷ ^, parenthèses, sin, cos, tan, sqrt, abs, log, ln, exp, pi, e.",
+      "aLabel": "a (début de l'intervalle)",
+      "bLabel": "b (fin de l'intervalle)",
+      "labelA": "un",
+      "labelFa": "f(a)",
+      "labelB": "b",
+      "labelFb": "f(b)",
+      "inputFormatHint": "Entrez un nombre, un nombre décimal ou une fraction. Les points de terminaison doivent être différents et la fonction doit être définie sur les deux.",
+      "twoPointsHint": "Entrez les valeurs X des deux points finaux et les valeurs de fonction à ces points. Le taux moyen est la variation de la valeur de la fonction divisée par la variation de x.",
+      "firstPointLegend": "Premier point (a, f(a))",
+      "secondPointLegend": "Deuxième point (b, f(b))",
+      "calculate": "Calculer le taux de variation moyen",
+      "reset": "Réinitialiser",
+      "tryExample": "Essayez un exemple",
+      "resultsHeading": "Résultat",
+      "resultEmpty": "Entrez une fonction et un intervalle pour calculer le taux de variation moyen.",
+      "resultLabel": "Taux de variation moyen",
+      "primaryNote": "Taux de changement moyen sur l'intervalle — la pente de la ligne sécante, pas le taux instantané.",
+      "copyButton": "Copier le résultat",
+      "graphSummary": "Graphique",
+      "zoomIn": "Zoomer",
+      "zoomOut": "Zoom arrière",
+      "graphReset": "Réinitialiser le graphique",
+      "detailsSummary": "Résultats détaillés",
+      "resFunctionLabel": "Fonction",
+      "resFaLabel": "f(a)",
+      "resFbLabel": "f(b)",
+      "resDeltaXLabel": "Changement en x (Δx)",
+      "resDeltaYLabel": "Modification de f(x) (Δy)",
+      "resRateLabel": "Taux de variation moyen",
+      "resRateDecimalLabel": "Tarif moyen (décimal)",
+      "stepsHeading": "Solution étape par étape",
+      "stepsEmpty": "Les étapes de calcul apparaîtront ici après avoir calculé le taux de variation moyen.",
+      "copySuccess": "Copié dans le presse-papiers.",
+      "copyFailed": "Échec de la copie : sélectionnez les résultats manuellement.",
+      "copyTitle": "Calculateur du taux de variation moyen — CalculatorSlope",
+      "errorEmpty": "Vérifiez les entrées ci-dessus – le taux moyen ne peut pas encore être calculé.",
+      "graphDescEmpty": "Aucun graphique n'est encore affiché. Entrez des valeurs valides pour dessiner la fonction.",
+      "statusReset": "Réinitialisation de la calculatrice. Entrez des valeurs pour calculer le taux de changement moyen.",
+      "graphAriaLabel": "Graphique de fonction interactif",
+      "graphTitle": "Graphique de fonction",
+      "graphDescription": "Graphique interactif montrant la fonction et la ligne sécante passant par les deux extrémités de l'intervalle. Faites glisser un point final le long de la courbe pour modifier l'intervalle ou utilisez les touches fléchées lorsqu'un point est mis au point.",
+      "graphRateLabel": "Tarif moyen = {rate}",
+      "graphEndpointAriaDraggable": "Point de terminaison {tag} à ({x}, {y}). Utilisez les touches fléchées pour le déplacer le long de la courbe.",
+      "graphEndpointAriaStatic": "Point de terminaison {tag} à ({x}, {y})",
+      "graphEmptyText": "Entrez une fonction et un intervalle pour dessiner le graphique."
+    },
+    "templates": {
+      "errorEndpointsEqual": "Les extrémités de l’intervalle doivent être différentes.",
+      "errorFunctionUndefined": "La fonction n’est pas définie à l’une des extrémités de l’intervalle ou aux deux.",
+      "errorEndpointA": "Point de terminaison a : {error}",
+      "errorEndpointB": "Point final b : {error}",
+      "stepNumberedTitle": "Étape {n} : {title}",
+      "stepTitleIdentifyPoints": "Identifiez les deux points",
+      "stepIdentifyPointsDetail": "L'intervalle va de a = {a} à b = {b}, avec f(a) = {fa} et f(b) = {fb}. Les deux points sont ({a}, {fa}) et ({b}, {fb}).",
+      "stepTitleRateFormula": "Écrivez la formule du taux de changement moyen",
+      "rateFormula": "Taux de variation moyen = [f(b) − f(a)] / (b − a)",
+      "stepRateFormulaDetail": "Le taux de variation moyen est la variation de la valeur de la fonction divisée par la variation de x.",
+      "stepTitleSubstitute": "Remplacer les valeurs",
+      "stepSubstituteSub": "[f(b) − f(a)] / (b − a) = ({fb} − {fa}) / ({b} − {a}).",
+      "stepSubstituteDetail": "Remplacez f(a) et f(b) par les valeurs de fonction aux points de terminaison.",
+      "stepTitleChanges": "Calculer les changements",
+      "stepChangesSub": "Δy = f(b) − f(a) = {deltaY} ; Δx = b − a = {deltaX}.",
+      "stepChangesDetail": "Δy est le changement de la valeur de la fonction ; Δx est la longueur de l'intervalle.",
+      "stepTitleDivide": "Divisez et indiquez le résultat",
+      "stepDivideSub": "Taux moyen = Δy / Δx = {deltaY} / {deltaX} = {rate}.",
+      "stepDivideDetail": "Il s’agit du taux de changement moyen sur l’intervalle – la pente de la ligne sécante – et non du taux de changement instantané en un seul point.",
+      "stepDivideResult": "Taux de changement moyen = {rate}.",
+      "stepTitleIdentifyFunction": "Identifier la fonction et l'intervalle",
+      "stepIdentifyFunctionDetail": "La fonction est f(x) = {fn} et l'intervalle est [{a}, {b}].",
+      "stepTitleEvaluate": "Évaluer la fonction aux points finaux",
+      "stepEvaluateSub": "f({a}) = {fa}; f({b}) = {fb}.",
+      "stepEvaluateDetail": "Les deux points de terminaison doivent se trouver à l’intérieur du domaine de la fonction ; sinon, le taux moyen ne peut pas être calculé.",
+      "stepSubstituteFunctionDetail": "Remplacez f(a) et f(b) par les valeurs trouvées à l'étape 2.",
+      "primaryDecimal": "Approximation décimale : {value}",
+      "graphDescFunction": "Graphique de f(x) = {fn} avec la ligne sécante passant par ({ax}, {ay}) et ({bx}, {by}). Le taux de variation moyen est {rate}.",
+      "graphDescTwoPoints": "Graphique des points ({ax}, {ay}) et ({bx}, {by}) avec la ligne sécante entre eux. Le taux de variation moyen est {rate}.",
+      "resFunction": "f(x) = {fn}",
+      "resFa": "f({a}) = {fa}",
+      "resFb": "f({b}) = {fb}",
+      "statusRate": "Le taux de changement moyen est {rate}.",
+      "copyFunction": "Fonction : f(x) = {fn}",
+      "copyModeTwoPoints": "Mode : deux points",
+      "copyInterval": "Intervalle : [{a}, {b}]",
+      "copyValues": "f(a) = {fa}, f(b) = {fb}",
+      "copyDeltas": "Δx = {dx}, Δy = {dy}",
+      "copyRate": "Taux de variation moyen : {rate}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Diagramme du calculateur du taux de changement moyen : taux de changement moyen 4 sur [1, 3] pour f(x) = x²",
+          "caption": "Calculateur du taux de changement moyen — taux de changement moyen 4 sur [1, 3] pour f(x) = x²",
+          "height": 300,
+          "src": "/images/average-rate-change-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "Le taux de variation moyen d'une fonction sur un intervalle vous indique la vitesse à laquelle la valeur de la fonction change, en moyenne, à mesure que x se déplace d'une extrémité à l'autre de l'intervalle. C'est la variation de la valeur de la fonction divisée par la variation de x — la même idée que la pente, appliquée à une fonction sur un intervalle au lieu d'une ligne droite entre deux points.",
+          "type": "p"
+        },
+        {
+          "text": "Sur le graphique, le taux de variation moyen est la pente de la droite sécante : la droite joignant les deux points (a, f(a)) et (b, f(b)) sur la courbe. Un taux moyen positif signifie que la fonction a augmenté dans l’ensemble sur l’intervalle ; un négatif signifie qu’il est tombé ; zéro signifie qu'il s'est terminé à la même valeur à laquelle il a commencé.",
+          "type": "p"
+        }
+      ],
+      "h2": "Quel est le taux de changement moyen ?",
+      "id": "what-is-average-rate-of-change"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "\\text{Taux de variation moyen} = \\frac{f(b) - f(a)}{b - a}",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Symbole",
+            "Signification"
+          ],
+          "rows": [
+            [
+              "<em>f(x)</em>",
+              "La fonction dont le taux de changement est mesuré"
+            ],
+            [
+              "<em>a</em>",
+              "Début de l'intervalle (première valeur x)"
+            ],
+            [
+              "<em>b</em>",
+              "Fin de l'intervalle (deuxième valeur x)"
+            ],
+            [
+              "<em>f(a), f(b)</em>",
+              "Valeurs de fonction aux points finaux"
+            ],
+            [
+              "<em>&Delta;y = f(b) &minus; f(a)</em>",
+              "Modification de la valeur de la fonction"
+            ],
+            [
+              "<em>&Delta;x = b &minus; a</em>",
+              "Longueur de l'intervalle (ne doit pas être nulle)"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "Les points finaux doivent être différents (a &ne; b) et la fonction doit être définie et finie aux deux points finaux. Le résultat est une moyenne sur tout l’intervalle : cela ne dit rien sur le comportement de la fonction au milieu.",
+          "type": "p"
+        }
+      ],
+      "h2": "Formule du taux de changement moyen",
+      "id": "average-rate-of-change-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "À partir d'une fonction et d'un intervalle",
+          "type": "h3"
+        },
+        {
+          "text": "Choisissez le mode Fonction + Intervalle, entrez la fonction — par exemple x^2 ou 2x + 3 — puis entrez les points finaux a et b et appuyez sur Calculer le taux de variation moyen. La calculatrice évalue f(a) et f(b), les remplace dans la formule et affiche les variations &Delta;x et &Delta;y à côté de la ligne sécante sur le graphique. Faites glisser l’une des extrémités le long de la courbe pour modifier l’intervalle ou modifiez directement les extrémités.",
+          "type": "p"
+        },
+        {
+          "text": "À partir de deux points",
+          "type": "h3"
+        },
+        {
+          "text": "Choisissez le mode Deux points et saisissez a et f(a) pour le premier point, puis b et f(b) pour le second. Le taux moyen est (f(b) &minus; f(a)) / (b &minus; a) — la pente entre les deux points. Utilisez ce mode lorsque vous connaissez déjà les valeurs de la fonction et que vous n'avez pas besoin de saisir la fonction elle-même.",
+          "type": "p"
+        }
+      ],
+      "h2": "Comment utiliser le Calculateur de taux de variation moyen",
+      "id": "how-to-calculate-average-rate-of-change"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Chaque exemple ci-dessous montre le calcul complet. Sélectionnez &ldquo;Try This Sample&rdquo; pour le charger dans la calculatrice ci-dessus.",
+          "type": "p"
+        },
+        {
+          "html": "<div class=\"example-list\"><article class=\"example-card\"><h3>Exemple 1 — Fonction quadratique</h3><p class=\"example-given\">Soit : f(x) = x&sup2;, sur l'intervalle [1, 3].</p><ol><li>Évaluez aux points finaux : f(1) = 1&sup2; = 1 ; f(3) = 3&sup2; = 9.</li><li>Remplacez dans la formule : [f(3) &minus; f(1)] / (3 &minus; 1) = (9 &minus; 1) / (3 &minus; 1).</li><li>Calculez les modifications : &Delta;y = 8, &Delta;x = 2.</li><li>Divisez : 8 / 2 = 4.</li></ol><p><span class=\"example-answer\">Réponse : le taux de changement moyen est 4.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-rate-example=\"quadratic\">Essayer cet exemple</button></article><article class=\"example-card\"><h3>Exemple 2 — Fonction linéaire, taux constant</h3><p class=\"example-given\">Soit : f(x) = 2x + 3, sur l'intervalle [0, 4].</p><ol><li>Évaluer aux points finaux : f(0) = 3 ; f(4) = 2 &times; 4 + 3 = 11.</li><li>Remplacez dans la formule : [f(4) &minus; f(0)] / (4 &minus; 0) = (11 &minus; 3) / (4 &minus; 0).</li><li>Calculez les modifications : &Delta;y = 8, &Delta;x = 4.</li><li>Divisez : 8 / 4 = 2.</li></ol><p><span class=\"example-answer\">Réponse : le taux de changement moyen est 2. Une fonction linéaire a le même taux moyen sur chaque intervalle.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-rate-example=\"linear\">Essayer cet exemple</button></article><article class=\"example-card\"><h3>Exemple 3 — Deux points</h3><p class=\"example-given\">Étant donnés : les points (0, 3) et (4, 11).</p><ol><li>Le changement dans la valeur de la fonction est &Delta;y = 11 &minus; 3 = 8.</li><li>Le changement de x est &Delta;x = 4 &minus; 0 = 4.</li><li>Division : taux moyen = &Delta;y / &Delta;x = 8 / 4 = 2.</li></ol><p><span class=\"example-answer\">Réponse : le taux de changement moyen est 2.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-rate-example=\"two-points\">Essayer cet exemple</button></article></div>",
+          "type": "html"
+        }
+      ],
+      "h2": "Exemples de calculateur de taux de variation moyen",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Le taux de changement moyen est mesuré sur un intervalle et son graphique est la ligne sécante passant par les deux points limites. Le taux de variation instantané – la dérivée – est mesuré en un seul point et son graphique est la ligne tangente à ce point. Les deux ne s'accordent que lorsque la fonction est linéaire, ou à la limite lorsque l'intervalle se réduit à un point. Cette calculatrice trouve uniquement le taux moyen ; il ne calcule pas les dérivées.",
+          "type": "p"
+        }
+      ],
+      "h2": "Taux moyen vs taux instantané",
+      "id": "average-vs-instantaneous"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Points finaux égaux.** Lorsque a = b, l'intervalle a une longueur nulle et la formule se divise par zéro. Les points finaux doivent être différents.",
+          "type": "p"
+        },
+        {
+          "text": "**Non défini à un point final.** Si f est indéfini ou non fini en a ou b — par exemple 1/x à x = 0, ou sqrt(x) à un x négatif — le taux moyen ne peut pas être calculé sur cet intervalle. Choisissez des points de terminaison à l’intérieur du domaine de la fonction.",
+          "type": "p"
+        },
+        {
+          "text": "**Discontinuités à l'intérieur de l'intervalle.** Le taux moyen est toujours défini lorsque la fonction est définie aux deux extrémités, même si elle saute entre les deux - mais le nombre unique en dit alors très peu sur le comportement à l'intérieur de l'intervalle. Le graphique coupe la courbe au niveau des espaces au lieu de les rejoindre.",
+          "type": "p"
+        },
+        {
+          "text": "**Arrondi.** Les valeurs des fonctions sont calculées en arithmétique à virgule flottante. Les résultats qui ne peuvent pas être écrits exactement en quelques décimales sont marqués par &asymp; afin qu'une valeur arrondie ne soit jamais présentée comme exacte.",
+          "type": "p"
+        }
+      ],
+      "h2": "Cas particuliers et limitations",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "trouvez la pente à partir de deux points, une équation, ou montez et courez, avec un graphique interactif et des solutions étape par étape.",
+              "href": "/",
+              "name": "Calculateur de pente"
+            },
+            {
+              "description": "trouvez la pente à partir d'un tableau de valeurs, vérifiez si les points sont colinéaires et lisez les pentes des intervalles.",
+              "href": "/table-slope-calculator/",
+              "name": "Calculateur de pente à partir d’un tableau et d’un graphique"
+            },
+            {
+              "description": "trouver toutes les formes d'une ligne à partir de deux points.",
+              "href": "/line-equation-calculator/",
+              "name": "Calculateur d’équation de droite"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Calculatrices associées",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Questions fréquentes",
+    "items": [
+      {
+        "answer": "Le taux de variation moyen d'une fonction f sur l'intervalle [a, b] est [f(b) − f(a)] / (b − a) : la variation de la valeur de la fonction divisée par la variation de x. C'est la pente de la droite sécante joignant les points (a, f(a)) et (b, f(b)) sur le graphique de la fonction.",
+        "question": "Quel est le taux de changement moyen ?"
+      },
+      {
+        "answer": "Le taux de variation moyen décrit un intervalle entier : c'est la pente de la ligne sécante entre les deux extrémités. Le taux de variation instantané (la dérivée) décrit un seul point : c'est la pente de la ligne tangente en ce point. À mesure que l’intervalle se rapproche d’un point, le taux moyen se rapproche du taux instantané, mais ce n’est pas la même chose.",
+        "question": "En quoi le taux de changement moyen est-il différent du taux de changement instantané ?"
+      },
+      {
+        "answer": "Le taux moyen ne peut pas être calculé, car f(a) ou f(b) n'existe pas. Par exemple, f(x) = 1/x n'est pas défini pour x = 0, et f(x) = sqrt(x) n'est pas défini pour x négatif. Choisissez un intervalle dont les extrémités se trouvent toutes deux à l’intérieur du domaine de la fonction.",
+        "question": "Que se passe-t-il lorsque la fonction n'est pas définie à un point final ?"
+      },
+      {
+        "answer": "Oui. Un taux moyen négatif signifie que la fonction a diminué sur l'intervalle au bilan ; un taux moyen nul signifie f(b) = f(a), donc la fonction s'est terminée là où elle a commencé, même si elle a augmenté et diminué entre les deux.",
+        "question": "Le taux de variation moyen peut-il être négatif ou nul ?"
+      },
+      {
+        "answer": "Pour une fonction linéaire telle que f(x) = 2x + 3, le graphique est une ligne droite de pente 2, donc la ligne sécante entre deux points quelconques est cette même ligne. Le taux moyen est 2 sur chaque intervalle, qui est également la pente de la fonction.",
+        "question": "Pourquoi le taux moyen d’une fonction linéaire est-il toujours le même ?"
+      },
+      {
+        "answer": "Lorsque a = b, la formule devient [f(a) − f(a)] / (a ​​− a) = 0 / 0, qui n'est pas définie. Les points finaux de l’intervalle doivent être différents. La calculatrice signale cela comme une erreur au lieu d'afficher un nombre.",
+        "question": "Que se passe-t-il lorsque les deux points finaux sont identiques ?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Comment utiliser le Calculateur de taux de variation moyen",
+    "steps": [
+      {
+        "name": "À partir d'une fonction et d'un intervalle",
+        "text": "Choisissez le mode Fonction + Intervalle, entrez la fonction — par exemple x^2 ou 2x + 3 — puis entrez les points finaux a et b et appuyez sur Calculer le taux de variation moyen. La calculatrice évalue f(a) et f(b), les remplace dans la formule et affiche les variations Δx et Δy à côté de la ligne sécante sur le graphique. Faites glisser l’une des extrémités le long de la courbe pour modifier l’intervalle ou modifiez directement les extrémités."
+      },
+      {
+        "name": "À partir de deux points",
+        "text": "Choisissez le mode Deux points et saisissez a et f(a) pour le premier point, puis b et f(b) pour le second. Le taux moyen est (f(b) − f(a)) / (b − a) — la pente entre les deux points. Utilisez ce mode lorsque vous connaissez déjà les valeurs de la fonction et que vous n'avez pas besoin de saisir la fonction elle-même."
+      }
+    ]
+  },
+  "tryIt": "Essayer cet exemple",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Accueil"
+    },
+    {
+      "label": "Calculateur de taux de variation moyen"
+    }
+  ],
+  "authorNote": "<strong>Auteur : James Smith</strong><br />\nLe contenu mathématique de cette page suit les normes éditoriales de CalculatorSlope : les formules sont vérifiées, les exemples sont tirés de la calculatrice elle-même et les cas particuliers sont indiqués clairement."
+}

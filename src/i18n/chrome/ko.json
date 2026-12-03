@@ -1,0 +1,386 @@
+{
+  "backToTop": "맨 위로 돌아가기",
+  "breadcrumbHome": "홈",
+  "breadcrumbLabel": "이동 경로",
+  "footer": {
+    "allCalculators": "모든 계산기",
+    "browse": "둘러보기",
+    "calculators": "계산기",
+    "company": "회사",
+    "contact": "문의",
+    "copyright": "© {year} CalculatorSlope. 모든 권리를 보유합니다.",
+    "description": "정확한 분수, 단계별 풀이, 대화형 그래프를 갖춘 무료 기울기 계산기.",
+    "legal": "법률 정보"
+  },
+  "footerCalculators": [
+    {
+      "group": "기초 수학",
+      "links": [
+        {
+          "label": "기울기 계산기",
+          "href": "/"
+        },
+        {
+          "label": "기울기-절편 형태 계산기",
+          "href": "/slope-intercept-form-calculator/"
+        },
+        {
+          "label": "점-기울기 형태 계산기",
+          "href": "/point-slope-form-calculator/"
+        },
+        {
+          "label": "직선의 방정식 계산기",
+          "href": "/line-equation-calculator/"
+        },
+        {
+          "label": "평행선과 수직선 계산기",
+          "href": "/parallel-perpendicular-line-calculator/"
+        },
+        {
+          "label": "표에서 기울기 구하기 계산기",
+          "href": "/table-slope-calculator/"
+        },
+        {
+          "label": "상승과 수평 거리 계산기",
+          "href": "/rise-over-run-calculator/"
+        },
+        {
+          "label": "변화율 계산기",
+          "href": "/average-rate-change-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "변환",
+      "links": [
+        {
+          "label": "기울기 퍼센트 계산기",
+          "href": "/slope-percentage-calculator/"
+        },
+        {
+          "label": "기울기를 도 단위로 변환하는 계산기",
+          "href": "/slope-to-degrees-calculator/"
+        },
+        {
+          "label": "기울기 비율 계산기",
+          "href": "/slope-ratio-calculator/"
+        },
+        {
+          "label": "기울기 변환 계산기",
+          "href": "/slope-conversion-calculator/"
+        },
+        {
+          "label": "기울기 경사 계산기",
+          "href": "/slope-grade-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "건설 및 건축",
+      "links": [
+        {
+          "label": "지붕 경사 계산기",
+          "href": "/roof-pitch-calculator/"
+        },
+        {
+          "label": "램프 기울기 계산기",
+          "href": "/ramp-slope-calculator/"
+        },
+        {
+          "label": "도로 경사 계산기",
+          "href": "/road-slope-calculator/"
+        },
+        {
+          "label": "배수 경사 계산기",
+          "href": "/drainage-slope-calculator/"
+        },
+        {
+          "label": "파이프 경사 계산기",
+          "href": "/pipe-slope-calculator/"
+        },
+        {
+          "label": "조경 경사 계산기",
+          "href": "/landscape-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "접근성",
+      "links": [
+        {
+          "label": "ADA 램프 계산기",
+          "href": "/ada-ramp-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "측정 및 단위",
+      "links": [
+        {
+          "label": "높이와 거리 기울기 계산기",
+          "href": "/height-distance-slope-calculator/"
+        },
+        {
+          "label": "피트와 인치 기울기 계산기",
+          "href": "/feet-inches-slope-calculator/"
+        },
+        {
+          "label": "미터법 기울기 계산기",
+          "href": "/metric-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "데이터 및 전문",
+      "links": [
+        {
+          "label": "선형 회귀 계산기",
+          "href": "/linear-regression-calculator/"
+        },
+        {
+          "label": "NumPy 기울기 계산기",
+          "href": "/numpy-slope-calculator/"
+        },
+        {
+          "label": "QGIS 기울기 계산기",
+          "href": "/qgis-slope-calculator/"
+        },
+        {
+          "label": "Desmos 기울기 계산기",
+          "href": "/desmos-slope-calculator/"
+        },
+        {
+          "label": "골프 기울기 계산기",
+          "href": "/golf-slope-calculator/"
+        }
+      ]
+    }
+  ],
+  "footerCompany": [
+    {
+      "label": "회사 소개",
+      "href": "/about/"
+    },
+    {
+      "label": "편집 정책",
+      "href": "/editorial-policy/"
+    },
+    {
+      "label": "문의하기",
+      "href": "/contact/"
+    }
+  ],
+  "footerLegal": [
+    {
+      "label": "개인정보처리방침",
+      "href": "/privacy-policy/"
+    },
+    {
+      "label": "이용 약관",
+      "href": "/terms-of-use/"
+    }
+  ],
+  "languageLabel": "언어",
+  "mainNavLabel": "주요 탐색",
+  "nav": {
+    "about": "소개",
+    "calculators": "계산기",
+    "contact": "문의하기",
+    "home": "홈",
+    "menu": "메뉴"
+  },
+  "navGroups": [
+    {
+      "group": "기초 수학",
+      "links": [
+        {
+          "label": "기울기 계산기",
+          "href": "/"
+        },
+        {
+          "label": "두 점 기울기 계산기",
+          "href": "/"
+        },
+        {
+          "label": "좌표에서 기울기 구하기 계산기",
+          "href": "/"
+        },
+        {
+          "label": "그래프 포함 기울기 계산기",
+          "href": "/"
+        },
+        {
+          "label": "선형 기울기 계산기",
+          "href": "/"
+        },
+        {
+          "label": "기하 기울기 계산기",
+          "href": "/"
+        },
+        {
+          "label": "음의 기울기 계산기",
+          "href": "/#types-of-slope"
+        },
+        {
+          "label": "기울기-절편 형태 계산기",
+          "href": "/slope-intercept-form-calculator/"
+        },
+        {
+          "label": "점-기울기 형태 계산기",
+          "href": "/point-slope-form-calculator/"
+        },
+        {
+          "label": "직선의 방정식 계산기",
+          "href": "/line-equation-calculator/"
+        },
+        {
+          "label": "평행선과 수직선 계산기",
+          "href": "/parallel-perpendicular-line-calculator/"
+        },
+        {
+          "label": "표에서 기울기 구하기 계산기",
+          "href": "/table-slope-calculator/"
+        },
+        {
+          "label": "상승과 수평 거리 계산기",
+          "href": "/rise-over-run-calculator/"
+        },
+        {
+          "label": "변화율 계산기",
+          "href": "/average-rate-change-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "변환",
+      "links": [
+        {
+          "label": "기울기 퍼센트 계산기",
+          "href": "/slope-percentage-calculator/"
+        },
+        {
+          "label": "기울기를 도 단위로 변환하는 계산기",
+          "href": "/slope-to-degrees-calculator/"
+        },
+        {
+          "label": "기울기 비율 계산기",
+          "href": "/slope-ratio-calculator/"
+        },
+        {
+          "label": "기울기 변환 계산기",
+          "href": "/slope-conversion-calculator/"
+        },
+        {
+          "label": "기울기 경사 계산기",
+          "href": "/slope-grade-calculator/"
+        },
+        {
+          "label": "공학 기울기 계산기",
+          "href": "/slope-percentage-calculator/"
+        },
+        {
+          "label": "건설 기울기 계산기",
+          "href": "/slope-percentage-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "건설 및 건축",
+      "links": [
+        {
+          "label": "지붕 경사 계산기",
+          "href": "/roof-pitch-calculator/"
+        },
+        {
+          "label": "램프 기울기 계산기",
+          "href": "/ramp-slope-calculator/"
+        },
+        {
+          "label": "도로 경사 계산기",
+          "href": "/road-slope-calculator/"
+        },
+        {
+          "label": "배수 경사 계산기",
+          "href": "/drainage-slope-calculator/"
+        },
+        {
+          "label": "파이프 경사 계산기",
+          "href": "/pipe-slope-calculator/"
+        },
+        {
+          "label": "조경 경사 계산기",
+          "href": "/landscape-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "접근성",
+      "links": [
+        {
+          "label": "ADA 램프 계산기",
+          "href": "/ada-ramp-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "측정 및 단위",
+      "links": [
+        {
+          "label": "높이와 거리 기울기 계산기",
+          "href": "/height-distance-slope-calculator/"
+        },
+        {
+          "label": "피트와 인치 기울기 계산기",
+          "href": "/feet-inches-slope-calculator/"
+        },
+        {
+          "label": "미터법 기울기 계산기",
+          "href": "/metric-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "데이터 및 전문",
+      "links": [
+        {
+          "label": "선형 회귀 계산기",
+          "href": "/linear-regression-calculator/"
+        },
+        {
+          "label": "NumPy 기울기 계산기",
+          "href": "/numpy-slope-calculator/"
+        },
+        {
+          "label": "QGIS 기울기 계산기",
+          "href": "/qgis-slope-calculator/"
+        },
+        {
+          "label": "Desmos 기울기 계산기",
+          "href": "/desmos-slope-calculator/"
+        },
+        {
+          "label": "골프 기울기 계산기",
+          "href": "/golf-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "둘러보기",
+      "links": [
+        {
+          "label": "모든 계산기",
+          "href": "/calculators/"
+        }
+      ]
+    }
+  ],
+  "search": {
+    "clearLabel": "검색 지우기",
+    "countTemplate": "{total}개 계산기 중 {shown}개를 표시하고 있습니다",
+    "label": "계산기 검색",
+    "noResultsTemplate": "“{query}”와 일치하는 계산기가 없습니다. 다른 검색을 시도해 보세요.",
+    "placeholder": "계산기 검색…"
+  },
+  "skipLink": "본문으로 건너뛰기",
+  "useButtonTemplate": "{name} 사용하기"
+}

@@ -1,0 +1,355 @@
+{
+  "slug": "point-slope-form-calculator",
+  "title": "Calculadora da forma ponto-inclinação – Passos, formas e gráfico 2027",
+  "description": "Encontre a forma ponto-inclinação y − y₁ = m(x − x₁) a partir de um ponto e uma inclinação ou de dois pontos em 2027. Obtenha a forma inclinação-intercepto, a forma padrão e os passos.",
+  "h1": "Calculadora da forma ponto-inclinação",
+  "lead": "A **Calculadora de formulário de inclinação de ponto** escreve a equação de uma reta que passa por um ponto conhecido com uma inclinação conhecida. Insira um ponto e uma inclinação, ou dois pontos, e obtenha a forma ponto-inclinação com a interceptação-inclinação equivalente e formas padrão, etapas e um gráfico.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Calculadora de formulário de inclinação de ponto",
+      "modeLabel": "Modo da calculadora",
+      "modePointSlope": "Ponto e Inclinação",
+      "modeTwoPoints": "Dois pontos",
+      "dragTip": "Dica: arraste o ponto de ancoragem no gráfico ou use as teclas de seta quando ele estiver focado. As coordenadas abaixo são atualizadas automaticamente.",
+      "pointLabel": "Apontar",
+      "pointALabel": "Ponto A",
+      "pointBLabel": "Ponto B",
+      "slopeLabel": "Inclinação (m)",
+      "slopeSliderLabel": "Ajustar inclinação (m)",
+      "inputHint": "Insira um número, um decimal ou uma fração.",
+      "twoPointsHint": "Insira as coordenadas de dois pontos na linha.",
+      "calculateButton": "Calcular",
+      "resetButton": "Redefinir",
+      "tryExampleButton": "Testar um exemplo",
+      "resultsHeading": "Resultado",
+      "resultEmptyInitial": "Insira um ponto e uma inclinação para calcular a forma ponto-inclinação.",
+      "resultLabel": "Forma ponto-inclinação",
+      "copyButton": "Copiar resultado",
+      "graphSummary": "Gráfico",
+      "zoomInButton": "Aproximar",
+      "zoomOutButton": "Afastar",
+      "graphResetButton": "Redefinir gráfico",
+      "detailsSummary": "Resultados detalhados",
+      "detailSlope": "Inclinação (m)",
+      "detailSlopeIntercept": "Forma inclinação-intercepto",
+      "detailStandard": "Forma padrão",
+      "detailYIntercept": "Intercepto y (b)",
+      "detailXIntercept": "Intercepto x",
+      "detailClassification": "Classificação",
+      "stepsHeading": "Solução passo a passo",
+      "stepsEmpty": "As etapas de cálculo aparecerão aqui após você calcular a forma ponto-inclinação.",
+      "graphTitle": "Gráfico de linha",
+      "graphDescription": "Gráfico interativo mostrando a linha. Arraste um ponto para alterá-lo ou use as teclas de seta quando um ponto estiver em foco.",
+      "graphAriaLabel": "Gráfico de coordenadas interativo",
+      "graphEmptyText": "Insira valores para desenhar a linha."
+    },
+    "templates": {
+      "errorDistinctPoints": "Insira dois pontos distintos para determinar uma única reta.",
+      "errorEmpty": "Verifique as entradas acima — a forma ponto-inclinação ainda não pode ser calculada.",
+      "graphDescEmpty": "Nenhum gráfico é exibido ainda. Insira valores válidos para desenhar a reta.",
+      "graphDescVertical": "Gráfico da reta vertical {equation} que passa pelo ponto de ancoragem {anchor}. Não tem forma de inclinação pontual.",
+      "graphDescLine": "Gráfico da reta que passa pelo ponto de ancoragem {anchor} com inclinação {slope}. Sua forma ponto-inclinação é {equation}.",
+      "noteVertical": "Uma linha vertical não tem inclinação finita, portanto não tem forma de inclinação pontual. A linha é x = a coordenada x do ponto de ancoragem.",
+      "noteHorizontal": "Linha horizontal — a inclinação é 0.",
+      "noteNegative": "Inclinação negativa — a reta desce da esquerda para a direita.",
+      "notePositive": "Inclinação positiva — a reta sobe da esquerda para a direita.",
+      "classificationVertical": "Linha vertical",
+      "classificationZero": "Inclinação zero",
+      "classificationNegative": "Inclinação negativa",
+      "classificationPositive": "Inclinação positiva",
+      "statusVertical": "Linha vertical {equation}. Não tem forma de inclinação pontual.",
+      "statusResult": "A forma ponto-inclinação é {equation}.",
+      "statusReset": "Reinicialização da calculadora. Insira valores para calcular a forma ponto-inclinação.",
+      "copyTitle": "Calculadora de formulário de inclinação de ponto - CalculatorSlope",
+      "copyAnchor": "Ponto de ancoragem: {point}",
+      "copyPointSlope": "Forma ponto-inclinação: {equation}",
+      "copyLineNoForm": "Linha: {equation} (sem forma de inclinação de ponto)",
+      "copySlope": "Inclinação: {slope}",
+      "copySlopeUndefined": "Inclinação: indefinida",
+      "copySlopeIntercept": "Formulário de interceptação de inclinação: {form}",
+      "copySlopeInterceptEmpty": "Forma de interceptação de inclinação: -",
+      "copyStandard": "Formulário padrão: {equation}",
+      "copyYIntercept": "Interceptação Y: {value}",
+      "copyYInterceptEmpty": "Interceptação Y: -",
+      "copyXIntercept": "Interceptação X: {value}",
+      "copyXInterceptEmpty": "Interceptação X: -",
+      "copySuccess": "Copiado para a área de transferência.",
+      "copyFailed": "Falha ao copiar — selecione os resultados manualmente.",
+      "detailSlopeUndefined": "Indefinida",
+      "detailSlopeApprox": "{slope} (≈ {decimal})",
+      "detailXInterceptEvery": "Cada ponto na linha",
+      "graphRunLabel": "Execute: {run}",
+      "graphRiseLabel": "Elevação: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphUndefinedSlope": "Inclinação indefinida",
+      "graphYIntPrefix": "y-int",
+      "graphXIntPrefix": "x-int",
+      "graphPointAriaDraggable": "Aponte {name} para ({x}, {y}). Use as setas para movê-lo.",
+      "graphPointAriaStatic": "Aponte {name} em ({x}, {y})",
+      "stepTitleIdentifyPS": "Etapa {n}: Identifique o ponto e a inclinação",
+      "stepIdentifyPSDetail": "A linha passa por {point}, então x₁ = {x1} e y₁ = {y1}. A inclinação é m = {m}.",
+      "stepIdentifyPSResult": "Ponto {point}, m = {m}",
+      "stepTitleWritePS": "Etapa {n}: Escreva a forma ponto-inclinação",
+      "stepWritePSFormula": "y − y₁ = m(x − x₁)",
+      "stepWritePSDetail": "A forma ponto-inclinação é construída em torno de um ponto conhecido (x₁, y₁) e a inclinação m.",
+      "stepWritePSResult": "y − y₁ = m(x − x₁)",
+      "stepTitleSubstitutePS": "Etapa {n}: Substitua o ponto e a inclinação",
+      "stepSubstitutePSDetail": "Substitua x₁ por {x1}, y₁ por {y1} e m por {m}.",
+      "stepTitleConvert": "Etapa {n}: Converter para forma de interceptação de inclinação",
+      "stepConvertDetail": "Adicione y₁ a ambos os lados para resolver y e, em seguida, combine os termos constantes.",
+      "stepTitleStateResult": "Etapa {n}: indique o resultado",
+      "stepStateResultDetail": "A forma ponto-inclinação é {pointSlope}. A mesma linha na forma de interceptação de inclinação é {slopeIntercept} e na forma padrão é {standard}.",
+      "stepIdenticalDetail": "Dois pontos idênticos não determinam uma linha única, portanto não há forma de inclinação de ponto para escrever.",
+      "stepIdenticalResult": "Nenhuma linha única",
+      "stepVerticalDetail": "Uma linha vertical não tem inclinação finita, portanto não tem forma de inclinação pontual. A linha é {standard}.",
+      "stepVerticalResult": "Sem forma de ponto-inclinação",
+      "stepWritePSAnchorDetail": "Use qualquer um dos pontos como âncora. Com o ponto A {pointA}: substitua x₁ por {x1}, y₁ por {y1} e m por {m}."
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Diagrama da calculadora de formulário de inclinação de ponto: y − 5 = 3 (x − 2) através da âncora (2, 5)",
+          "caption": "Calculadora de formulário de inclinação de ponto - y − 5 = 3 (x − 2) através da âncora (2, 5)",
+          "height": 300,
+          "src": "/images/point-slope-form-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "A forma ponto-inclinação escreve a equação de uma linha reta em torno de um ponto que nela se encontra. Se a linha passa pelo ponto (x₁, y₁) e tem inclinação m, sua forma ponto-inclinação é y − y₁ = m(x − x₁). O ponto está na reta por construção: substitua x = x₁ e o lado direito torna-se zero, deixando y = y₁.",
+          "type": "p"
+        },
+        {
+          "text": "É a forma natural quando você conhece um ponto e uma inclinação, mas não a interceptação em y. Encontrar primeiro a interceptação seria uma etapa extra; a forma ponto-inclinação a ignora. Depois de obtê-lo, um único rearranjo fornece a forma de interceptação de inclinação, e mover os termos fornece a forma padrão.",
+          "type": "p"
+        }
+      ],
+      "h2": "O que é a forma ponto-inclinação?",
+      "id": "what-is-point-slope-form"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "y - y_1 = m(x - x_1)",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Símbolo",
+            "Significado"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Inclinação da reta"
+            ],
+            [
+              "<em>x&#8321;, y&#8321;</em>",
+              "Coordenadas de um ponto conhecido na linha (a âncora)"
+            ],
+            [
+              "<em>x, y</em>",
+              "Coordenadas de qualquer outro ponto da linha"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "A inclinação m deve ser um número finito. Uma linha vertical não tem inclinação finita, portanto não tem forma de inclinação pontual. Quando o ponto âncora possui coordenadas negativas, a subtração vira adição: para o ponto (−2, 4), escreve-se a forma y − 4 = m(x + 2), nunca com duplo negativo.",
+          "type": "p"
+        }
+      ],
+      "h2": "Fórmula de formulário ponto-inclinação",
+      "id": "point-slope-form-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "A partir de um ponto e uma inclinação",
+          "type": "h3"
+        },
+        {
+          "text": "Escolha o modo Inclinação do ponto &amp; e insira o ponto de ancoragem e a inclinação. A calculadora escreve a forma ponto-inclinação, depois a inclinação-intersecção e as formas padrão. Arraste o ponto de ancoragem no gráfico para reposicionar a linha ou use o controle deslizante de inclinação para girá-la em torno da âncora.",
+          "type": "p"
+        },
+        {
+          "text": "A partir de dois pontos",
+          "type": "h3"
+        },
+        {
+          "text": "Escolha o modo Dois Pontos e insira ambos os pontos. A calculadora encontra a inclinação dos dois pontos e escreve a forma ponto-inclinação usando o primeiro ponto como âncora. Qualquer um dos pontos funcionaria – ambos dariam a mesma linha.",
+          "type": "p"
+        }
+      ],
+      "h2": "Como usar a calculadora de formulário de inclinação de ponto",
+      "id": "how-to-use"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Cada exemplo abaixo mostra o cálculo completo. Selecione &ldquo;Tente este exemplo&rdquo; para carregá-lo na calculadora acima.",
+          "type": "p"
+        },
+        {
+          "answer": "Resposta: y − 5 = 3(x − 2). Na forma de interceptação de inclinação, y = 3x − 1.",
+          "given": "Dado: ponto (2, 5) e inclinação m = 3.",
+          "mode": "two-points",
+          "steps": [
+            "Substitua em y − y₁ = m(x − x₁): y − 5 = 3(x − 2).",
+            "Resolva para y: y = 3(x − 2) + 5 = 3x − 6 + 5 = 3x − 1.",
+            "O formato padrão é 3x − y = 1."
+          ],
+          "title": "Exemplo 1 — Ponto e inclinação",
+          "type": "example",
+          "values": {
+            "x1": "2",
+            "x2": "3",
+            "y1": "5",
+            "y2": "8"
+          }
+        },
+        {
+          "answer": "Resposta: y − 4 = −0.5(x + 2). Na forma de interceptação de inclinação, y = −0.5x + 3.",
+          "given": "Dado: ponto (−2, 4) e inclinação m = −1/2.",
+          "mode": "two-points",
+          "steps": [
+            "Substitua em y − y₁ = m(x − x₁): y − 4 = −1/2(x − (−2)).",
+            "Subtrair −2 é o mesmo que adicionar 2: y − 4 = −0.5(x + 2).",
+            "Resolva para y: y = −0.5(x + 2) + 4 = −0.5x − 1 + 4 = −0.5x + 3."
+          ],
+          "title": "Exemplo 2 — Coordenadas negativas e inclinação",
+          "type": "example",
+          "values": {
+            "x1": "-2",
+            "x2": "0",
+            "y1": "4",
+            "y2": "3"
+          }
+        },
+        {
+          "answer": "Resposta: y − 4 = 2(x − 0). Na forma de interceptação de inclinação, y = 2x + 4.",
+          "given": "Dado: ponto (0, 4) e inclinação m = 2.",
+          "mode": "two-points",
+          "steps": [
+            "Substitua em y − y₁ = m(x − x₁): y − 4 = 2(x − 0).",
+            "O ponto (0, 4) é a interceptação y, então b = 4.",
+            "Resolva para y: y = 2x + 4."
+          ],
+          "title": "Exemplo 3 — Âncora no eixo y",
+          "type": "example",
+          "values": {
+            "x1": "0",
+            "x2": "1",
+            "y1": "4",
+            "y2": "6"
+          }
+        }
+      ],
+      "h2": "Exemplos de calculadora de formulário de inclinação de ponto",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Inclinação finita necessária.** A forma de inclinação pontual precisa de uma inclinação finita m. Uma linha vertical não tem inclinação finita, portanto não tem forma de inclinação pontual; sua equação é x = x₁.",
+          "type": "p"
+        },
+        {
+          "text": "**Pontos idênticos.** Dois pontos idênticos não determinam uma linha única, portanto não há inclinação nem forma ponto-inclinação para escrever.",
+          "type": "p"
+        },
+        {
+          "text": "**Linhas horizontais.** Uma linha horizontal tem uma inclinação de 0, então sua forma ponto-inclinação é y − y₁ = 0, que simplifica para y = y₁.",
+          "type": "p"
+        },
+        {
+          "text": "**Coordenadas negativas.** A subtração de uma coordenada negativa é escrita como adição — y + 2, não y − −2 — portanto, o formulário permanece legível.",
+          "type": "p"
+        }
+      ],
+      "h2": "Casos especiais e limitações",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "encontre a inclinação de uma linha de dois pontos, uma equação ou elevação e percurso.",
+              "href": "/",
+              "name": "Calculadora de inclinação"
+            },
+            {
+              "description": "escreva uma linha como y = mx + b.",
+              "href": "/slope-intercept-form-calculator/",
+              "name": "Calculadora da forma inclinação-intercepto"
+            },
+            {
+              "description": "encontre todas as formas de uma reta a partir de dois pontos.",
+              "href": "/line-equation-calculator/",
+              "name": "Calculadora de equação da reta"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Calculadoras relacionadas",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Perguntas frequentes",
+    "items": [
+      {
+        "answer": "A forma ponto-inclinação é usada quando você conhece um ponto em uma linha e a inclinação, mas não a interceptação y. Permite escrever a equação da reta de uma só vez, sem encontrar primeiro a interceptação.",
+        "question": "Para que é usada a forma ponto-inclinação?"
+      },
+      {
+        "answer": "Resolva para y: adicione y₁ a ambos os lados e expanda. Por exemplo, y − 5 = 3(x − 2) torna-se y = 3(x − 2) + 5 = 3x − 6 + 5 = 3x − 1. A forma de interceptação de inclinação é y = 3x − 1.",
+        "question": "Como você converte a forma de inclinação de ponto em forma de interceptação de inclinação?"
+      },
+      {
+        "answer": "Subtrair um número negativo torna-se uma adição: y − (−2) é escrito como y + 2 e (x − (−3)) é escrito como (x + 3). A calculadora escreve o formulário dessa maneira, para que você nunca veja um duplo negativo confuso.",
+        "question": "E se o ponto tiver coordenadas negativas?"
+      },
+      {
+        "answer": "Não. Uma linha vertical não tem inclinação finita, e a forma ponto-inclinação exige uma. Uma linha vertical que passa pelo ponto (x₁, y₁) é escrita como x = x₁.",
+        "question": "Você pode usar a forma ponto-inclinação para uma linha vertical?"
+      },
+      {
+        "answer": "Qualquer um dos pontos funciona como âncora. As duas equações de inclinação de ponto parecem diferentes - por exemplo, y − 3 = 2(x − 1) e y − 9 = 2(x − 4) - mas ambas simplificam para a mesma forma de interceptação de inclinação, y = 2x + 1, porque descrevem a mesma linha.",
+        "question": "Qual ponto você usa quando tem dois pontos?"
+      },
+      {
+        "answer": "A forma ponto-inclinação é construída em torno de um ponto conhecido e uma inclinação: y − y₁ = m(x − x₁). A forma de interceptação de inclinação é construída em torno da inclinação e da interceptação de y: y = mx + b. A forma ponto-inclinação é a escolha natural quando a interceptação é desconhecida; A forma de inclinação-interceptação é a escolha natural quando você deseja ler a inclinação e interceptar diretamente.",
+        "question": "Qual a diferença entre a forma ponto-inclinação e a forma inclinação-interseção?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Como usar a calculadora de formulário de inclinação de ponto",
+    "steps": [
+      {
+        "name": "A partir de um ponto e uma inclinação",
+        "text": "Escolha o modo Ponto e Inclinação e insira o ponto de ancoragem e a inclinação. A calculadora escreve a forma ponto-inclinação, depois a inclinação-intersecção e as formas padrão. Arraste o ponto de ancoragem no gráfico para reposicionar a linha ou use o controle deslizante de inclinação para girá-la em torno da âncora."
+      },
+      {
+        "name": "A partir de dois pontos",
+        "text": "Escolha o modo Dois Pontos e insira ambos os pontos. A calculadora encontra a inclinação dos dois pontos e escreve a forma ponto-inclinação usando o primeiro ponto como âncora. Qualquer um dos pontos funcionaria – ambos dariam a mesma linha."
+      }
+    ]
+  },
+  "tryIt": "Teste este exemplo",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Início"
+    },
+    {
+      "label": "Calculadora da forma ponto-inclinação"
+    }
+  ],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nO conteúdo matemático desta página segue o CalculatorSlope\npadrões editoriais: fórmulas são verificadas, exemplos são trabalhados\nda própria calculadora, e casos especiais são indicados claramente.\nConsulte a Política Editorial <a href=\"/editorial-policy/\">E</a> para saber como\nfórmulas e exemplos são verificados."
+}

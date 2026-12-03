@@ -1,0 +1,410 @@
+{
+  "slug": "slope-to-degrees-calculator",
+  "title": "Kalkulator Cerun ke Darjah – Tukar Sudut & Cerun 2027",
+  "description": "Tukar cerun kepada darjah, darjah kepada cerun, atau peratusan cerun kepada darjah pada 2027. Sudut bertanda dan kecondongan ditunjukkan secara berasingan, dengan langkah.",
+  "h1": "Kalkulator Cerun ke Darjah",
+  "lead": "**Kalkulator Cerun ke Darjah** menukar cerun kepada darjah, darjah kepada cerun, atau peratusan cerun kepada darjah — dengan sudut bertanda dan kecondongan ditunjukkan secara berasingan.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Kalkulator cerun ke darjah",
+      "modeLabel": "Mod kalkulator",
+      "modeSlopeToDegrees": "Cerun ke Darjah",
+      "modeDegreesToSlope": "Darjah ke Cerun",
+      "modePercentToDegrees": "Peratus ke Darjah",
+      "slopeLabel": "Cerun",
+      "inputHint": "Masukkan nombor, perpuluhan, atau pecahan.",
+      "angleLabel": "Sudut (darjah)",
+      "angleHint": "Masukkan sudut dalam darjah. Pada 90° (dan 90° + k · 180°) tangen tidak tertakrif dan garis menegak.",
+      "sliderLabel": "Laraskan sudut",
+      "percentLabel": "Peratusan cerun",
+      "percentHint": "Masukkan peratusan cerun sebagai nombor, contohnya 100 untuk 100%.",
+      "calculateButton": "Tukar ke Darjah",
+      "resetButton": "Set Semula",
+      "tryExampleButton": "Cuba Contoh",
+      "resultsHeading": "Keputusan",
+      "resultEmptyInitial": "Masukkan cerun untuk menukarnya kepada darjah.",
+      "resultLabel": "Sudut bertanda",
+      "copyButton": "Salin Keputusan",
+      "graphSummary": "Graf",
+      "detailsSummary": "Keputusan terperinci",
+      "detailSlopeExact": "Cerun (pecahan tepat)",
+      "detailSlopeDecimal": "Cerun (perpuluhan)",
+      "detailSigned": "Sudut bertanda",
+      "detailInclination": "Kecondongan",
+      "detailPercent": "Peratusan cerun",
+      "stepsHeading": "Penyelesaian langkah demi langkah",
+      "stepsEmpty": "Langkah pengiraan akan muncul di sini selepas anda menukar cerun.",
+      "graphAriaLabel": "Graf sudut cerun interaktif",
+      "graphTitle": "Graf sudut cerun",
+      "graphDescription": "Graf interaktif yang menunjukkan garis cerun dan sudutnya dengan garis mengufuk. Seret titik akhir untuk mengubah sudut, atau gunakan kekunci anak panah apabila ia difokuskan.",
+      "graphVerticalTheta": "θ = 90°",
+      "graphUndefinedSlope": "Cerun tidak tertakrif",
+      "graphOriginLabel": "O (0, 0)"
+    },
+    "templates": {
+      "errorSingular": "Tangen tidak tertakrif pada 90° (dan pada 90° + k · 180°), jadi sudut ini tiada cerun terhingga — garis menegak.",
+      "errorTangentUndefined": "Tangen tidak tertakrif pada sudut ini, jadi garis menegak dan tiada cerun terhingga.",
+      "errorEmpty": "Semak input di atas — sudut belum dapat dikira.",
+      "graphDescEmpty": "Tiada sudut ditunjukkan lagi. Masukkan nilai yang sah untuk melukis garis cerun dan sudutnya.",
+      "graphDescVertical": "Graf garis menegak. Kecondongan ialah 90° dan cerun tidak tertakrif.",
+      "graphDescLine": "Graf garis dengan cerun {slope}. Sudut bertanda ialah {signed} dan kecondongan ialah {inclination}.",
+      "primaryVertical": "Cerun tidak tertakrif",
+      "primarySubVertical": "Kecondongan: 90° — garis menegak.",
+      "primaryNoteVertical": "Garis menegak tiada cerun terhingga, jadi tiada sudut cerun untuk ditukar.",
+      "primarySub": "Kecondongan: {inclination} · Cerun: {slope}",
+      "primaryNoteNegative": "Cerun negatif — sudut bertanda negatif dan kecondongan ialah sudut bertanda ditambah 180°.",
+      "primaryNoteZero": "Garis mengufuk — cerun ialah 0 dan sudut ialah 0°.",
+      "primaryNotePositive": "Cerun positif — garis naik dari kiri ke kanan.",
+      "detailSlopeUndefined": "Tidak tertakrif",
+      "statusVertical": "Garis menegak: kecondongan 90°, cerun tidak tertakrif.",
+      "statusResult": "Sudut bertanda ialah {signed}, kecondongan {inclination}.",
+      "statusReset": "Kalkulator ditetapkan semula. Masukkan nilai untuk menukar antara cerun dan darjah.",
+      "copyTitle": "Kalkulator Cerun ke Darjah — CalculatorSlope",
+      "copySlope": "Cerun: {slope} (tepat), perpuluhan {decimal}",
+      "copySlopeUndefined": "Cerun: Tidak tertakrif (garis menegak)",
+      "copySigned": "Sudut bertanda: {angle}",
+      "copySignedEmpty": "Sudut bertanda: —",
+      "copyInclination": "Kecondongan: {angle}",
+      "copyInclinationEmpty": "Kecondongan: —",
+      "copySuccess": "Disalin ke papan klip.",
+      "copyFailed": "Salinan gagal — pilih keputusan secara manual.",
+      "graphThetaLabel": "θ = {angle}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphEndpointAriaDraggable": "Titik akhir garis pada sudut bertanda {angle}. Gunakan kekunci anak panah untuk mengubah sudut.",
+      "graphEndpointAriaStatic": "Titik akhir garis pada sudut bertanda {angle}",
+      "stepTitleIdentifySlope": "Langkah 1: Kenal pasti cerun",
+      "stepIdentifySlopePercentDetail": "Peratusan cerun ialah {percent}%, jadi tukarkan dahulu kepada cerun perpuluhan: {slope}.",
+      "stepIdentifySlopeDetail": "Cerun ialah {slope}.",
+      "stepIdentifySlopeResult": "Cerun = {slope}",
+      "stepTitleAngleFormula": "Langkah 2: Tulis formula sudut",
+      "angleFormula": "θ = arctan(m) × 180 / π",
+      "stepAngleFormulaDetail": "Sudut bertanda θ ialah tangen songsang cerun, ditukar daripada radian kepada darjah.",
+      "stepTitleSubstituteSigned": "Langkah 3: Gantikan dan kira sudut bertanda",
+      "stepSubstituteSignedFormula": "θ = arctan({slope}) × 180 / π",
+      "stepSubstituteSignedDetail": "Bagi {source}, arctan({slope}) memberikan sudut bertanda {angle}. Sudut bertanda negatif apabila cerun negatif.",
+      "stepSubstituteSignedResult": "Sudut bertanda = {angle}",
+      "stepTitleInclination": "Langkah 4: Cari kecondongan",
+      "stepInclinationNegativeDetail": "Kecondongan diukur daripada paksi-x positif dalam [0°, 180°), jadi tambah 180° kepada sudut bertanda negatif: {signed} + 180° = {inclination}.",
+      "stepInclinationPositiveDetail": "Sudut bertanda sudah dalam [0°, 90°], jadi kecondongan adalah sama: {inclination}.",
+      "stepInclinationResult": "Kecondongan = {inclination}",
+      "sourcePercent": "peratusan cerun sebanyak {percent}% (cerun {slope})",
+      "sourceSlope": "cerun sebanyak {slope}",
+      "stepTitleIdentifyAngle": "Langkah 1: Kenal pasti sudut",
+      "stepIdentifyAngleDetail": "Sudut ialah {angle}. Tangen tertakrif di sini kerana sudut bukan 90° + k · 180°.",
+      "stepIdentifyAngleResult": "Sudut = {angle}",
+      "stepTitleSlopeFormula": "Langkah 2: Tulis formula cerun",
+      "slopeFormula": "m = tan(θ × π / 180)",
+      "stepSlopeFormulaDetail": "Cerun ialah tangen sudut, dengan sudut ditukar dahulu daripada darjah kepada radian.",
+      "stepTitleSubstituteSlope": "Langkah 3: Gantikan dan nyatakan keputusan",
+      "stepSubstituteSlopeFormula": "m = tan({angle})",
+      "stepSubstituteSlopeDetail": "tan({angle}) = {slope} (kira-kira {decimal}), jadi cerun ialah {slope}.",
+      "stepSubstituteSlopeResult": "Cerun = {slope}",
+      "stepTitleCheckConventions": "Langkah 4: Semak dua konvensyen sudut",
+      "stepCheckDetail": "Garis yang sama mempunyai sudut bertanda {signed} dan kecondongan {inclination}.",
+      "stepCheckResult": "Sudut bertanda = {signed}, Kecondongan = {inclination}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Gambar rajah Kalkulator Cerun ke Darjah: cerun 1 ialah 45° — sudut bertanda dan kecondongan",
+          "caption": "Kalkulator Cerun ke Darjah — cerun 1 ialah 45° — sudut bertanda dan kecondongan",
+          "height": 300,
+          "src": "/images/slope-to-degrees-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "Penukaran cerun kepada darjah menukar cerun garis — nisbah perubahan menegak kepada mengufuk — kepada sudut yang dibuat garis dengan garis mengufuk. Penukaran menggunakan arktangen untuk cerun kepada darjah, dan tangen untuk darjah kepada cerun.",
+          "type": "p"
+        },
+        {
+          "text": "Halaman ini menunjukkan dua sudut bagi setiap garis, dan memisahkannya. **Sudut bertanda** ialah arctan(m) dan berjulat dari −90° hingga 90°; ia negatif apabila garis jatuh dari kiri ke kanan. **Kecondongan** ialah garis yang sama diukur daripada paksi-x positif dalam [0°, 180°); bagi garis yang jatuh ia ialah sudut bertanda ditambah 180°. Cerun −1 oleh itu mempunyai sudut bertanda −45° dan kecondongan 135° — dua huraian bagi garis yang sama, bukan dua jawapan berbeza.",
+          "type": "p"
+        }
+      ],
+      "h2": "Apakah Penukaran Cerun kepada Darjah?",
+      "id": "what-is-slope-to-degrees"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "\\theta = \\arctan(m) \\times \\frac{180}{\\pi}",
+          "type": "formula"
+        },
+        {
+          "text": "Untuk pergi daripada sudut kembali kepada cerun:",
+          "type": "p"
+        },
+        {
+          "tex": "m = \\tan\\left(\\theta \\times \\frac{\\pi}{180}\\right)",
+          "type": "formula"
+        },
+        {
+          "text": "Daripada peratusan cerun <em>p</em>, tukar kepada cerun perpuluhan dahulu:",
+          "type": "p"
+        },
+        {
+          "tex": "\\theta = \\arctan\\left(\\frac{p}{100}\\right) \\times \\frac{180}{\\pi}",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Simbol",
+            "Maksud"
+          ],
+          "rows": [
+            [
+              "<em>θ</em>",
+              "Sudut dalam darjah (sudut bertanda, melainkan dinyatakan sebaliknya)"
+            ],
+            [
+              "<em>m</em>",
+              "Cerun garis"
+            ],
+            [
+              "<em>p</em>",
+              "Peratusan cerun"
+            ],
+            [
+              "<em>Kecondongan</em>",
+              "Sudut daripada paksi-x positif, dalam [0°, 180°)"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "Tangen tidak tertakrif pada 90° + k · 180°, jadi sudut-sudut itu tiada cerun terhingga: garis menegak, dengan kecondongan 90° dan cerun yang tidak tertakrif.",
+          "type": "p"
+        }
+      ],
+      "h2": "Formula Cerun ke Darjah",
+      "id": "slope-to-degrees-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Cerun ke Darjah",
+          "type": "h3"
+        },
+        {
+          "text": "Pilih mod Cerun ke Darjah, masukkan cerun, kemudian tekan Tukar ke Darjah. Kalkulator menunjukkan sudut bertanda dan kecondongan.",
+          "type": "p"
+        },
+        {
+          "text": "Darjah ke Cerun",
+          "type": "h3"
+        },
+        {
+          "text": "Pilih mod Darjah ke Cerun dan masukkan sudut dalam darjah, atau gerakkan peluncur sudut. Kalkulator menunjukkan cerun sebagai pecahan tepat di mana mungkin, dengan nilai perpuluhannya di samping. Sudut 90° + k · 180° dilaporkan sebagai garis menegak tanpa cerun terhingga.",
+          "type": "p"
+        },
+        {
+          "text": "Peratus ke Darjah",
+          "type": "h3"
+        },
+        {
+          "text": "Pilih mod Peratus ke Darjah dan masukkan peratusan cerun sebagai nombor, contohnya 100 untuk 100%. Kalkulator membahagikan dengan 100 untuk mendapatkan cerun perpuluhan, kemudian mengambil arktangen.",
+          "type": "p"
+        }
+      ],
+      "h2": "Cara Menggunakan Kalkulator Cerun ke Darjah",
+      "id": "how-to-calculate"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Setiap contoh di bawah menunjukkan pengiraan penuh. Pilih &ldquo;Cuba Contoh Ini&rdquo; untuk memuatkannya ke dalam kalkulator di atas.",
+          "type": "p"
+        },
+        {
+          "type": "example",
+          "title": "Contoh 1 — Cerun 1 ialah 45°",
+          "given": "Diberi: cerun m = 1.",
+          "answer": "Jawapan: sudut bertanda 45°, kecondongan 45°.",
+          "steps": [
+            "Gantikan ke dalam formula: θ = arctan(1) × 180 / π.",
+            "arctan(1) = 45°."
+          ],
+          "mode": "slope-to-degrees",
+          "values": {},
+          "attrs": {
+            "slope": "1"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Contoh 2 — Cerun 0.5",
+          "given": "Diberi: cerun m = 0.5.",
+          "answer": "Jawapan: sudut bertanda ≈ 26.57°, kecondongan ≈ 26.57°.",
+          "steps": [
+            "Gantikan ke dalam formula: θ = arctan(0.5) × 180 / π.",
+            "arctan(0.5) ≈ 26.565°."
+          ],
+          "mode": "slope-to-degrees",
+          "values": {},
+          "attrs": {
+            "slope": "0.5"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Contoh 3 — Cerun 100% ialah 45°",
+          "given": "Diberi: peratusan cerun = 100%.",
+          "answer": "Jawapan: sudut bertanda 45°, kecondongan 45°.",
+          "steps": [
+            "Tukar kepada cerun perpuluhan: 100 / 100 = 1.",
+            "Gantikan: θ = arctan(1) × 180 / π = 45°."
+          ],
+          "mode": "percent-to-degrees",
+          "values": {
+            "percent": "100"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Contoh 4 — 30° kepada cerun",
+          "given": "Diberi: sudut θ = 30°.",
+          "answer": "Jawapan: cerun ≈ 0.57735.",
+          "steps": [
+            "Gantikan ke dalam formula: m = tan(30°).",
+            "tan(30°) = 1/√3 ≈ 0.57735."
+          ],
+          "mode": "degrees-to-slope",
+          "values": {},
+          "attrs": {
+            "angle": "30"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Contoh 5 — Cerun negatif, dua sudut",
+          "given": "Diberi: cerun m = −1.",
+          "answer": "Jawapan: sudut bertanda −45°, kecondongan 135°. Kedua-duanya menerangkan garis jatuh yang sama.",
+          "steps": [
+            "Gantikan ke dalam formula: θ = arctan(−1) × 180 / π.",
+            "arctan(−1) = −45°, jadi sudut bertanda ialah −45°.",
+            "Kecondongan ialah sudut bertanda ditambah 180°: −45° + 180° = 135°."
+          ],
+          "mode": "slope-to-degrees",
+          "values": {},
+          "attrs": {
+            "slope": "-1"
+          }
+        }
+      ],
+      "h2": "Contoh Kalkulator Cerun ke Darjah",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Garis mengufuk.** Cerun 0 memberikan sudut bertanda 0° dan kecondongan 0°.",
+          "type": "p"
+        },
+        {
+          "text": "**Garis menegak.** Garis menegak mempunyai kecondongan 90° dan cerun yang tidak tertakrif. Tiada cerun terhingga untuk ditukar, dan memasukkan 90° (atau 270°, atau mana-mana 90° + k · 180°) sebagai sudut melaporkan garis sebagai menegak bukannya menunjukkan nombor besar yang mengelirukan.",
+          "type": "p"
+        },
+        {
+          "text": "**Cerun negatif.** Cerun negatif memberikan sudut bertanda negatif. Kecondongan ialah sudut bertanda ditambah 180°, jadi ia kekal dalam [0°, 180°). Sentiasa semak konvensyen yang digunakan oleh keputusan sebelum membandingkan sudut.",
+          "type": "p"
+        },
+        {
+          "text": "**Pembundaran.** Kebanyakan cerun memberikan sudut yang bukan nombor bulat. Keputusan dibundarkan kepada dua tempat perpuluhan dan ditanda dengan ≈ di mana nilainya anggaran.",
+          "type": "p"
+        }
+      ],
+      "h2": "Kes Khas dan Batasan",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "cari cerun garis daripada dua titik, persamaan, atau kenaikan dan larian, dengan pecahan tepat dan graf.",
+              "href": "/",
+              "name": "Kalkulator Cerun"
+            },
+            {
+              "description": "tukar cerun kepada peratusan, atau peratusan kembali kepada cerun perpuluhan.",
+              "href": "/slope-percentage-calculator/",
+              "name": "Kalkulator Peratusan Cerun"
+            },
+            {
+              "description": "cari cerun, kenaikan, atau larian daripada kenaikan per larian.",
+              "href": "/rise-over-run-calculator/",
+              "name": "Kalkulator Kenaikan per Larian"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Kalkulator Berkaitan",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Soalan Lazim",
+    "items": [
+      {
+        "answer": "Gunakan arktangen: θ = arctan(m) × 180 / π, dengan m ialah cerun. Contohnya, cerun 1 memberikan arctan(1) = 45°, dan cerun 0.5 memberikan kira-kira 26.57°.",
+        "question": "Bagaimanakah anda menukar cerun kepada darjah?"
+      },
+      {
+        "answer": "Sudut bertanda ialah arctan(m) dan berjulat dari −90° hingga 90°: ia negatif apabila cerun negatif. Kecondongan ialah garis yang sama diukur daripada paksi-x positif dalam [0°, 180°). Bagi cerun negatif, kecondongan ialah sudut bertanda ditambah 180° — contohnya, cerun −1 mempunyai sudut bertanda −45° dan kecondongan 135°. Kedua-duanya menerangkan garis yang sama.",
+        "question": "Apakah perbezaan antara sudut bertanda dan kecondongan?"
+      },
+      {
+        "answer": "Gunakan tangen: m = tan(θ × π / 180), dengan θ ialah sudut dalam darjah. Contohnya, 30° memberikan tan(30°) = 1/√3 ≈ 0.57735, dan 45° memberikan tan(45°) = 1.",
+        "question": "Bagaimanakah anda menukar darjah kepada cerun?"
+      },
+      {
+        "answer": "Cerun 100% ialah cerun perpuluhan 1, dan arctan(1) = 45°. Secara umum, tukar peratusan kepada cerun perpuluhan dahulu (bahagi dengan 100), kemudian ambil arktangen.",
+        "question": "Apakah sudut cerun 100%?"
+      },
+      {
+        "answer": "Pada 90° (dan pada 90° + k · 180°) tangen tidak tertakrif, jadi tiada cerun terhingga — garis menegak. Kalkulator melaporkan ini secara jelas bukannya menunjukkan nombor besar yang mengelirukan. Garis menegak mempunyai kecondongan 90° dan cerun yang tidak tertakrif.",
+        "question": "Apakah yang berlaku pada 90 darjah?"
+      },
+      {
+        "answer": "Garis mengufuk mempunyai cerun 0, jadi sudut bertandanya ialah arctan(0) = 0° dan kecondongannya ialah 0°.",
+        "question": "Apakah sudut garis mengufuk?"
+      },
+      {
+        "answer": "Tidak. Peratusan cerun dan sudut dalam darjah mengukur kecuraman pada skala yang berbeza. Cerun 100% ialah 45°, tetapi cerun 50% ialah kira-kira 26.57°, bukan 50°. Tukar peratusan kepada cerun perpuluhan dahulu, kemudian gunakan arktangen.",
+        "question": "Adakah peratusan cerun sama dengan sudut dalam darjah?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Cara Menggunakan Kalkulator Cerun ke Darjah",
+    "steps": [
+      {
+        "name": "Cerun ke Darjah",
+        "text": "Pilih mod Cerun ke Darjah, masukkan cerun, kemudian tekan Tukar ke Darjah. Kalkulator menunjukkan sudut bertanda dan kecondongan."
+      },
+      {
+        "name": "Darjah ke Cerun",
+        "text": "Pilih mod Darjah ke Cerun dan masukkan sudut dalam darjah, atau gerakkan peluncur sudut. Kalkulator menunjukkan cerun sebagai pecahan tepat di mana mungkin, dengan nilai perpuluhannya di samping. Sudut 90° + k · 180° dilaporkan sebagai garis menegak tanpa cerun terhingga."
+      },
+      {
+        "name": "Peratus ke Darjah",
+        "text": "Pilih mod Peratus ke Darjah dan masukkan peratusan cerun sebagai nombor, contohnya 100 untuk 100%. Kalkulator membahagikan dengan 100 untuk mendapatkan cerun perpuluhan, kemudian mengambil arktangen."
+      }
+    ]
+  },
+  "tryIt": "Cuba Contoh Ini",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Laman Utama"
+    },
+    {
+      "label": "Kalkulator Cerun ke Darjah"
+    }
+  ],
+  "authorNote": "<strong>Pengarang: James Smith</strong><br />\nKandungan matematik di halaman ini mengikut CalculatorSlope\n<a href=\"/editorial-policy/\">piawaian editorial</a>: formula\ndisahkan, contoh dikerjakan daripada kalkulator itu sendiri, dan\nkes-kes khas dinyatakan dengan jelas."
+}

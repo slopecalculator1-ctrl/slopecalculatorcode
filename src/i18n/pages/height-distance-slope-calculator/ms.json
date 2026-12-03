@@ -1,0 +1,627 @@
+{
+  "slug": "height-distance-slope-calculator",
+  "title": "Kalkulator Cerun Ketinggian & Jarak – Gred Peratus 2027",
+  "description": "Cari cerun daripada perubahan ketinggian dan jarak mengufuk pada 2027. Dapatkan gred peratus, sudut, nisbah, dan panjang cerun sebenar daripada perubahan ketinggian.",
+  "h1": "Kalkulator Cerun Ketinggian & Jarak",
+  "lead": "**Kalkulator Cerun Ketinggian &amp; Jarak** mencari cerun daripada perubahan ketinggian dan jarak mengufuk. Masukkan berapa banyak tanah naik atau turun dan berapa jauh jarak antara dua titik, dan kalkulator memberikan anda gred, sudut, dan panjang cerun sebenar.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Kalkulator cerun ketinggian dan jarak",
+      "modeHeightDistance": "Ketinggian & Jarak",
+      "modeGradeDistance": "Gred & Jarak",
+      "heightLabel": "Perubahan ketinggian",
+      "inputHint": "Masukkan nombor, perpuluhan, atau pecahan.",
+      "distanceLabel": "Jarak mengufuk",
+      "percentLabel": "Gred peratus (%)",
+      "percentHint": "Masukkan gred peratus.",
+      "calculateButton": "Kira Cerun",
+      "modeLabel": "Mod kalkulator",
+      "resetButton": "Set Semula",
+      "tryExampleButton": "Cuba Contoh",
+      "resultsHeading": "Keputusan",
+      "copyButton": "Salin Keputusan",
+      "graphSummary": "Graf",
+      "zoomInButton": "Zum masuk",
+      "zoomOutButton": "Zum keluar",
+      "graphResetButton": "Set Semula Graf",
+      "detailsSummary": "Keputusan terperinci",
+      "stepsHeading": "Penyelesaian langkah demi langkah",
+      "copyTitle": "Kalkulator Cerun Ketinggian & Jarak — CalculatorSlope",
+      "resultEmptyInitial": "Masukkan perubahan ketinggian dan jarak mengufuk untuk mengira cerun.",
+      "stepsEmpty": "Langkah pengiraan akan muncul di sini selepas anda mengira keputusan.",
+      "graphTitle": "Graf cerun",
+      "graphDescription": "Graf interaktif yang menunjukkan garis melalui kedua-dua titik. Seret titik untuk mengubahnya, atau gunakan kekunci anak panah apabila titik difokuskan.",
+      "graphAriaLabel": "Graf koordinat interaktif",
+      "graphUndefinedSlopeLabel": "Cerun tidak tertakrif",
+      "graphEmptyText": "Masukkan dua titik untuk melukis garis."
+    },
+    "templates": {
+      "inFt": "{p0} in/kaki",
+      "uphill": "menaik",
+      "downhill": "menurun",
+      "level": "rata",
+      "noLine": "tiada garis",
+      "identifyTheRiseAndThe": "Kenal pasti kenaikan dan larian",
+      "riseRun": "Kenaikan = {p0}, larian = {p1} ({p2}).",
+      "noUniqueLine": "Tiada garis unik",
+      "riseAndRunAreBoth": "Kenaikan dan larian kedua-duanya sifar, jadi kedua-dua titik adalah sama dan tiada cerun tunggal.",
+      "divideRiseByRun": "Bahagi kenaikan dengan larian",
+      "mRiseRun": "m = kenaikan / larian",
+      "m0": "m = {p0} / 0",
+      "divisionByZeroIsNot": "Pembahagian dengan sifar tidak tertakrif, jadi cerun tidak tertakrif. Garis menegak.",
+      "slopeUndefined": "Cerun: tidak tertakrif",
+      "divideRiseByRunTo": "Bahagi kenaikan dengan larian untuk mendapatkan cerun",
+      "m": "m = {p0} / {p1} = {p2}",
+      "asADecimalM": "Sebagai perpuluhan, m ≈ {p0}.",
+      "asADecimalM2": "Sebagai perpuluhan, m = {p0}.",
+      "slopeM": "Cerun m = {p0}",
+      "convertTheSlopeToA": "Tukar cerun kepada gred peratus",
+      "gradeM100": "gred % = m × 100",
+      "grade100": "gred % = {p0} × 100 = {p1}",
+      "grade": "Gred: {p0}",
+      "convertTheSlopeToAn": "Tukar cerun kepada sudut",
+      "θArctanM": "θ = arctan(m)",
+      "θArctan": "θ = arctan({p0}) = {p1}",
+      "theSignedAngleIsThe": "Sudut bertanda ialah {p0}; kecondongan garis ialah {p1}.",
+      "angleSigned": "Sudut: {p0} (bertanda)",
+      "slopeM2": "Cerun (m)",
+      "decimalSlope": "Cerun perpuluhan",
+      "percentGrade": "Gred peratus",
+      "signedAngle": "Sudut bertanda",
+      "lineInclination": "Kecondongan garis",
+      "ratio1N": "Nisbah (1:N)",
+      "ratioHV": "Nisbah (H:V)",
+      "inchesPerFoot": "Inci per kaki",
+      "millimetresPerMetre": "Milimeter per meter",
+      "mmM": "{p0} mm/m",
+      "undefined": "Tidak tertakrif",
+      "noLineIsDrawnRise": "Tiada garis dilukis: kenaikan dan larian kedua-duanya sifar, jadi tiada garis unik.",
+      "graphOfTheVerticalRise": "Graf {p0} menegak: kenaikan {p1} dengan larian sifar. Cerun tidak tertakrif.",
+      "graphOfTheAsA": "Graf {p0} sebagai segi tiga tepat dengan kenaikan {p1} ",
+      "andRunTheSlopeIs": "dan larian {p0}. Cerun ialah {p1} ",
+      "gradeSignedAngle": "({p0} gred, sudut bertanda {p1}).",
+      "riseAndRunAreBoth2": "Kenaikan dan larian kedua-duanya sifar, jadi tiada cerun untuk dikira.",
+      "undefinedSlopeTheLineIs": "Cerun tidak tertakrif — garis itu menegak. Cerun tidak tertakrif kerana perubahan mengufuk adalah sifar.",
+      "zeroSlopeTheSurfaceIs": "Cerun sifar — permukaan rata.",
+      "gradeSignedAngleInclination": "{p0} gred, {p1} (sudut bertanda {p2}, kecondongan {p3}).",
+      "calculatorslope": "{p0} — CalculatorSlope",
+      "riseRun2": "Kenaikan: {p0}, Larian: {p1}",
+      "slope": "Cerun: {p0} ({p1})",
+      "slope2": "Cerun: {p0}",
+      "signedAngle2": "Sudut bertanda: {p0}",
+      "ratio": "Nisbah: {p0}",
+      "slopeRatio": "Nisbah cerun",
+      "slopeLength": "Panjang cerun",
+      "riseOverRun": "kenaikan atas larian",
+      "1Level": "1:∞ (rata)",
+      "theSurfaceIsLevelThere": "Permukaan rata: tiada kenaikan untuk mana-mana larian, jadi nisbah tiada N terhingga.",
+      "1UnitOfRiseFor": "1 unit kenaikan bagi setiap {p0} unit larian ({p1} gred, {p2}).",
+      "percentGradeConvertedToA": "gred peratus ditukar kepada cerun",
+      "convertThePercentGradeTo": "Tukar gred peratus kepada cerun perpuluhan",
+      "mPercent100": "m = peratus / 100",
+      "m100": "m = {p0} / 100 = {p1}",
+      "decimalSlopeM": "Cerun perpuluhan m = {p0}",
+      "expressTheSlopeAsA": "Nyatakan cerun sebagai nisbah",
+      "a0GradeIsLevel": "Gred 0% adalah rata: tiada kenaikan untuk mana-mana larian, jadi nisbah tiada N terhingga.",
+      "ratio1Level": "Nisbah: 1:∞ (rata)",
+      "1NWhereN1": "1:N, dengan N = 1 / m",
+      "n1": "N = 1 / {p0} = {p1}",
+      "ratioLevelNoRise": "Nisbah: rata (tiada kenaikan)",
+      "gradeRatio": "{p0} gred = nisbah {p1} ({p2}).",
+      "a0GradeIsLevel2": "Gred 0% adalah rata, jadi tiada kenaikan untuk mana-mana larian.",
+      "a90AngleIsA": "Sudut 90° ialah garis menegak, jadi ia tiada nisbah terhingga. Masukkan sudut di bawah 90°.",
+      "thatAngleHasNoDefined": "Sudut itu tiada cerun yang tertakrif. Masukkan sudut antara −90° dan 90°.",
+      "angleConvertedToASlope": "sudut ditukar kepada cerun",
+      "convertTheAngleToA": "Tukar sudut kepada cerun perpuluhan",
+      "mTanΘ": "m = tan(θ)",
+      "mTan": "m = tan({p0}°) = {p1}",
+      "a0AngleIsLevel": "Sudut 0° adalah rata: tiada kenaikan untuk mana-mana larian, jadi nisbah tiada N terhingga.",
+      "ratioGrade": "{p0} = nisbah {p1} ({p2} gred).",
+      "a0AngleIsLevel2": "Sudut 0° adalah rata, jadi tiada kenaikan untuk mana-mana larian.",
+      "degrees": "Darjah",
+      "decimalSlopeM2": "Cerun perpuluhan (m)",
+      "risePer100Ft": "Kenaikan per 100 kaki",
+      "ft": "{p0} kaki",
+      "signedAngleInclinationDecimalSlope": "sudut bertanda {p0} (kecondongan {p1}), cerun perpuluhan {p2}{p3}.",
+      "ratio2": ", nisbah {p0}",
+      "graphOfTheConvertedSlope": "Graf cerun yang ditukar sebagai segi tiga tepat dengan kenaikan {p0} ",
+      "overARunOf1": "atas larian 1. Cerun ialah {p0} ",
+      "grade2": "({p0} gred, {p1}).",
+      "slopeConversionCalculatorSlope": "Penukaran cerun — CalculatorSlope",
+      "source": "Sumber: {p0}",
+      "degrees2": "Darjah: {p0}",
+      "percentGrade2": "Gred peratus: {p0}",
+      "decimalSlope2": "Cerun perpuluhan: {p0}",
+      "inchesPerFoot2": "Inci per kaki: {p0}",
+      "aZeroSlopeIsLevel": "Cerun sifar adalah rata: tiada kenaikan untuk mana-mana larian, jadi nisbah tiada N terhingga.",
+      "levelNoRise": "rata (tiada kenaikan)",
+      "a90AngleIsA2": "Sudut 90° ialah garis menegak, jadi ia tiada cerun terhingga untuk ditukar. Masukkan sudut di bawah 90°.",
+      "convertDegreesToADecimal": "Tukar darjah kepada cerun perpuluhan",
+      "convertTheDecimalSlopeTo": "Tukar cerun perpuluhan kepada gred peratus",
+      "convertTheDecimalSlopeTo2": "Tukar cerun perpuluhan kepada sudut",
+      "angle": "Sudut: {p0}",
+      "aRatioOf10": "Nisbah 1:0 bermakna kenaikan menegak tanpa larian. Masukkan larian bukan sifar.",
+      "convertTheRatioToA": "Tukar nisbah kepada cerun perpuluhan",
+      "m1N": "m = 1 / N",
+      "m1": "m = 1 / {p0} = {p1}",
+      "m2": "m = {p0}",
+      "convertInchesPerFootTo": "Tukar inci per kaki kepada cerun perpuluhan",
+      "mInFt12": "m = (in/kaki) / 12",
+      "m12": "m = {p0} / 12 = {p1}",
+      "grade3": "Gred",
+      "slopeGrade": "Gred cerun",
+      "elevationChangeOverHorizontalDistance": "perubahan ketinggian atas jarak mengufuk",
+      "gradeSignedAngleInclinationFt": "{p0} gred = sudut bertanda {p1} (kecondongan {p2}){p3}, {p4} kaki kenaikan per 100 kaki larian.",
+      "readTheRisePer100": "Baca kenaikan per 100 unit larian",
+      "risePer100Percent": "kenaikan per 100 = peratus",
+      "meansUnitsOfRisePer": "{p0} bermakna {p1} unit kenaikan per 100 unit larian.",
+      "risePer100FtFt": "Kenaikan per 100 kaki: {p0} kaki",
+      "heightAndDistanceSlope": "Cerun ketinggian dan jarak",
+      "heightChangeOverHorizontalDistance": "perubahan ketinggian atas jarak mengufuk",
+      "findTheTrueSlopeLength": "Cari panjang cerun sebenar (hipotenus)",
+      "lRise²Run²": "L = √(kenaikan² + larian²)",
+      "l²²": "L = √({p0}² + {p1}²) = √{p2} = {p3}",
+      "slopeLength2": "Panjang cerun: {p0}",
+      "theHorizontalDistanceCannotBe": "Jarak mengufuk tidak boleh sifar. Masukkan jarak bukan sifar.",
+      "multiplyTheSlopeByThe": "Darabkan cerun dengan jarak mengufuk",
+      "heightMDistance": "ketinggian = m × jarak",
+      "height": "ketinggian = {p0} × {p1} = {p2}",
+      "heightChange": "Perubahan ketinggian: {p0}",
+      "roofPitch": "Cerun bumbung",
+      "angle2": "Sudut",
+      "rafterFactor": "Faktor kasau",
+      "pitchGradeDecimalSlopeRafter": "{p0} cerun bumbung = gred {p1}, cerun perpuluhan {p2}, faktor kasau {p3}.",
+      "convertThePitchToA": "Tukar cerun bumbung kepada cerun perpuluhan",
+      "mX12": "m = X / 12",
+      "findTheRafterFactor": "Cari faktor kasau",
+      "rafterFactor1M²": "faktor kasau = √(1 + m²)",
+      "rafterFactor1²": "faktor kasau = √(1 + {p0}²) = {p1}",
+      "multiplyTheHorizontalRunBy": "Darabkan larian mengufuk dengan faktor kasau untuk mendapatkan panjang kasau sepanjang cerun.",
+      "rafterFactor2": "Faktor kasau: {p0}",
+      "graphOfTheRoofSlope": "Graf cerun bumbung sebagai segi tiga tepat dengan kenaikan {p0} ",
+      "overA12InchRun": "atas larian 12 inci ({p0} cerun bumbung, {p1}).",
+      "roofPitchCalculatorSlope": "Cerun bumbung — CalculatorSlope",
+      "pitch": "Cerun bumbung: {p0}",
+      "theHorizontalRunCannotBe": "Larian mengufuk tidak boleh sifar. Masukkan larian bukan sifar dalam kaki.",
+      "rafterLength": "Panjang kasau",
+      "forAPitchOverA": "Bagi cerun bumbung {p0} atas larian mengufuk {p1} kaki: jumlah kenaikan {p2} kaki, sudut {p3}.",
+      "horizontalRun": "Larian mengufuk",
+      "totalRise": "Jumlah kenaikan",
+      "multiplyTheRunByThe": "Darabkan larian dengan faktor kasau",
+      "rafterLengthRunRafterFactor": "panjang kasau = larian × faktor kasau",
+      "rafterLengthFt": "panjang kasau = {p0} × {p1} = {p2} kaki",
+      "rafterLengthFt2": "Panjang kasau: {p0} kaki",
+      "findTheTotalRise": "Cari jumlah kenaikan",
+      "totalRiseRunM": "jumlah kenaikan = larian × m",
+      "totalRiseFt": "jumlah kenaikan = {p0} × {p1} = {p2} kaki",
+      "totalRiseFt2": "Jumlah kenaikan: {p0} kaki",
+      "rampSlope": "Cerun tanjakan",
+      "rampLength": "Panjang tanjakan",
+      "findTheRampLengthHypotenuse": "Cari panjang tanjakan (hipotenus)",
+      "l²²2": "L = √({p0}² + {p1}²) = {p2}",
+      "rampLength2": "Panjang tanjakan: {p0}",
+      "enterAPositiveTotalRise": "Masukkan jumlah kenaikan positif dalam inci.",
+      "minimumHorizontalRun": "Larian mengufuk minimum",
+      "atTheADAMaximumSlope": "Pada cerun maksimum ADA 1:12 (8.33%, 4.76°), kenaikan {p0} in memerlukan sekurang-kurangnya {p1} in ({p2} kaki) larian mengufuk.",
+      "in": "{p0} in",
+      "maximumSlope": "Cerun maksimum",
+      "inFt2": "{p0} in ({p1} kaki)",
+      "rampSurfaceLength": "Panjang permukaan tanjakan",
+      "runsNeeded": "Larian diperlukan",
+      "intermediateLandings": "Pelantar pertengahan",
+      "totalFootprintWithLandings": "Jumlah jejak dengan pelantar",
+      "minimumClearWidth": "Lebar bersih minimum",
+      "36In": "36 in",
+      "maximumCrossSlope": "Cerun melintang maksimum",
+      "handrails": "Susur tangan",
+      "requiredOnBothSidesRise": "Diperlukan pada kedua-dua belah (kenaikan melebihi 6 in)",
+      "notRequiredBy4058": "Tidak diperlukan oleh §405.8 (kenaikan 6 in atau kurang)",
+      "applyTheADAMaximumSlope": "Gunakan cerun maksimum ADA 1:12",
+      "minimumRunRise12": "larian minimum = kenaikan × 12",
+      "minimumRun12In": "larian minimum = {p0} × 12 = {p1} in",
+      "minimumRunInFt": "Larian minimum: {p0} in ({p1} kaki)",
+      "splitTheRiseIntoRuns": "Bahagikan kenaikan kepada larian maksimum 30 in",
+      "runsCeilRise30": "larian = ceil(kenaikan / 30)",
+      "runsCeil30": "larian = ceil({p0} / 30) = {p1}",
+      "ada4056LimitsThe": "ADA §405.6 mengehadkan kenaikan mana-mana satu larian kepada 30 inci. Setiap larian selepas yang pertama memerlukan pelantar rata.",
+      "runIntermediateLanding": "{p0} larian{p1}, {p2} pelantar pertengahan{p3}",
+      "findTheRampSurfaceLength": "Cari panjang permukaan tanjakan",
+      "l²²In": "L = √({p0}² + {p1}²) = {p2} in",
+      "surfaceLengthIn": "Panjang permukaan: {p0} in",
+      "addTheLandingsToGet": "Tambah pelantar untuk mendapatkan jumlah jejak",
+      "footprintRunIntermediateTopBottom": "jejak = larian + (pelantar pertengahan + atas + bawah) × 60 in",
+      "footprint60In": "jejak = {p0} + {p1} × 60 = {p2} in",
+      "landingsAreAtLeast60": "Pelantar sekurang-kurangnya 60 inci panjang (§405.7): satu di atas, satu di bawah, dan satu antara larian.",
+      "totalFootprintInFt": "Jumlah jejak: {p0} in ({p1} kaki)",
+      "graphOfTheADARamp": "Graf tanjakan ADA sebagai segi tiga tepat dengan kenaikan {p0} in ",
+      "overAMinimumRunOf": "atas larian minimum {p0} in (cerun 1:12, 8.33%, 4.76°).",
+      "adaRampCalculatorSlope": "Tanjakan ADA — CalculatorSlope",
+      "totalRiseIn": "Jumlah kenaikan: {p0} in",
+      "minimumRunAt112": "Larian minimum pada 1:12: {p0} in ({p1} kaki)",
+      "runsIntermediateLandings": "Larian: {p0}, pelantar pertengahan: {p1}",
+      "totalFootprintWithLandingsIn": "Jumlah jejak dengan pelantar: {p0} in",
+      "enterAPositiveAvailableRun": "Masukkan larian tersedia yang positif dalam kaki.",
+      "maximumRiseAt112": "Kenaikan maksimum pada 1:12",
+      "withFtOfRunAvailable": "Dengan {p0} kaki larian tersedia, kenaikan tertinggi yang kekal pada atau di bawah cerun maksimum ADA 1:12 ialah {p1} in ({p2} kaki).",
+      "availableRun": "Larian tersedia",
+      "ftIn": "{p0} kaki ({p1} in)",
+      "maximumRise": "Kenaikan maksimum",
+      "landingNeeded": "Pelantar diperlukan",
+      "yesRiseOver30In": "Ya — kenaikan melebihi 30 in memerlukan pelantar pertengahan",
+      "noRiseIs30In": "Tidak — kenaikan 30 in atau kurang",
+      "convertTheAvailableRunTo": "Tukar larian tersedia kepada inci",
+      "ft12In": "{p0} kaki × 12 = {p1} in",
+      "theRiseAndTheRun": "Kenaikan dan larian mesti dalam unit yang sama sebelum membahagi.",
+      "maximumRiseRun12": "kenaikan maksimum = larian / 12",
+      "maximumRise12In": "kenaikan maksimum = {p0} / 12 = {p1} in",
+      "maximumRiseIn": "Kenaikan maksimum: {p0} in",
+      "checkThe30InchLimit": "Semak had 30 inci setiap larian",
+      "oneRunAllowsAtMost": "satu larian membenarkan maksimum 30 in kenaikan (§405.6)",
+      "inIsOver30In": "{p0} in melebihi 30 in, jadi tanjakan memerlukan sekurang-kurangnya satu pelantar pertengahan.",
+      "inIsWithinThe30": "{p0} in berada dalam had 30 in, jadi satu larian sudah cukup.",
+      "graphOfTheSteepestADA": "Graf tanjakan ADA paling curam yang sesuai dengan larian tersedia: kenaikan {p0} in ",
+      "overInOfRun1": "atas {p0} in larian (cerun 1:12, 8.33%).",
+      "availableRunFt": "Larian tersedia: {p0} kaki",
+      "maximumRiseAt1122": "Kenaikan maksimum pada 1:12: {p0} in",
+      "enterAPositiveRiseIn": "Masukkan kenaikan positif dalam inci.",
+      "enterAPositiveRunIn": "Masukkan larian positif dalam inci.",
+      "complianceCheck": "Semakan pematuhan",
+      "compliant": "Memenuhi syarat",
+      "notCompliant": "Tidak memenuhi syarat",
+      "thisRampSSlopeIs": "Cerun tanjakan ini ialah {p0} ({p1}), yang berada pada atau di bawah maksimum ADA 1:12 (8.33%).",
+      "thisRampSSlopeIs2": "Cerun tanjakan ini ialah {p0} ({p1}), lebih curam daripada maksimum ADA 1:12 (8.33%). Lariannya kurang {p2} in.",
+      "rise": "Kenaikan",
+      "run": "Larian",
+      "actualSlope": "Cerun sebenar",
+      "actualAngle": "Sudut sebenar",
+      "adaMaximumSlope": "Cerun maksimum ADA",
+      "minimumRunRequired": "Larian minimum diperlukan",
+      "verdict": "Keputusan",
+      "compliantWith4052Slope": "Memenuhi syarat §405.2 (cerun sahaja)",
+      "notCompliantRunIsIn": "Tidak memenuhi syarat — larian kurang {p0} in",
+      "maximumRisePerRun": "Kenaikan maksimum setiap larian",
+      "30In4056": "30 in (§405.6)",
+      "36In4055": "36 in (§405.5)",
+      "calculateTheActualSlope": "Kira cerun sebenar",
+      "m3": "m = {p0} / {p1} = {p2} ({p3})",
+      "actualSlope2": "Cerun sebenar: {p0}",
+      "calculateTheMinimumRunThe": "Kira larian minimum yang dibenarkan ADA",
+      "minimumRunIn": "Larian minimum: {p0} in",
+      "compareTheActualRunWith": "Bandingkan larian sebenar dengan minimum",
+      "inInSoTheSlope": "{p0} in ≥ {p1} in, jadi cerun berada pada atau di bawah 1:12.",
+      "inInSoTheSlope2": "{p0} in < {p1} in, jadi cerun lebih curam daripada 1:12 sebanyak {p2} in larian.",
+      "thisCheckCoversTheRunning": "Semakan ini hanya merangkumi cerun larian. Lebar, cerun melintang, pelantar, susur tangan, dan perlindungan tepi juga mesti memenuhi ADA §405 — semak Piawaian ADA semasa.",
+      "verdictCompliantSlopeOnly": "Keputusan: memenuhi syarat (cerun sahaja)",
+      "verdictNotCompliant": "Keputusan: tidak memenuhi syarat",
+      "graphOfTheCheckedRamp": "Graf tanjakan yang disemak sebagai segi tiga tepat dengan kenaikan {p0} in ",
+      "overARunOfIn": "atas larian {p0} in (gred {p1}).",
+      "adaRampComplianceCheckCalculatorSlope": "Semakan pematuhan tanjakan ADA — CalculatorSlope",
+      "riseInRunIn": "Kenaikan: {p0} in, Larian: {p1} in",
+      "actualSlope3": "Cerun sebenar: {p0} ({p1})",
+      "verdict2": "Keputusan: {p0}",
+      "compliantSlopeOnly": "Memenuhi syarat (cerun sahaja)",
+      "roadGrade": "Gred jalan",
+      "risePerMile": "Kenaikan setiap batu",
+      "ftMi": "{p0} kaki/batu",
+      "findTheRisePerMile": "Cari kenaikan setiap batu",
+      "risePerMileGrade5": "kenaikan setiap batu = gred × 5,280 kaki",
+      "risePerMile5280": "kenaikan setiap batu = {p0} × 5,280 = {p1} kaki",
+      "risePerMileFtMi": "Kenaikan setiap batu: {p0} kaki/batu",
+      "graphOfTheRoadGrade": "Graf gred jalan sebagai segi tiga tepat dengan kenaikan {p0} ",
+      "overARunOf12": "atas larian 1 (gred {p0}, {p1}).",
+      "theDistanceCannotBeZero": "Jarak tidak boleh sifar. Masukkan jarak bukan sifar dalam kaki.",
+      "drainageGrade": "Gred saliran",
+      "dropOverDistance": "penurunan atas jarak",
+      "falling": "menurun",
+      "fallPerFoot": "Penurunan setiap kaki",
+      "fallPer10Ft": "Penurunan setiap 10 kaki",
+      "graphOfTheDrainageFall": "Graf penurunan saliran sebagai segi tiga tepat dengan penurunan {p0} in ",
+      "overFtGrade": "atas {p0} kaki (gred {p1}).",
+      "dropNeeded": "Penurunan diperlukan",
+      "aGradeOverFtNeeds": "Gred {p0} atas {p1} kaki memerlukan penurunan {p2} in ({p3} kaki).",
+      "multiplyTheSlopeByThe2": "Darabkan cerun dengan jarak dalam kaki",
+      "dropFtMDistanceFt": "penurunan (kaki) = m × jarak (kaki)",
+      "dropFt": "penurunan = {p0} × {p1} = {p2} kaki",
+      "dropIn": "Penurunan: {p0} in",
+      "thePipeLengthCannotBe": "Panjang paip tidak boleh sifar. Masukkan panjang bukan sifar dalam kaki.",
+      "pipeSlope": "Cerun paip",
+      "pipeLengthAlongTheSlope": "Panjang paip sepanjang cerun",
+      "dropOverPipeLength": "penurunan atas panjang paip",
+      "graphOfThePipeFall": "Graf penurunan paip sebagai segi tiga tepat dengan penurunan {p0} in ",
+      "enterAPositivePipeRun": "Masukkan larian paip positif dalam kaki.",
+      "totalDrop": "Jumlah penurunan",
+      "commonGuidanceForAInch": "Panduan umum bagi paip {p0} inci ialah {p1} in/kaki (gred {p2}). Atas {p3} kaki, jumlah penurunannya ialah {p4} in. Semak kod paip tempatan — ini panduan, bukan keperluan kod.",
+      "takeTheCommonGuidanceFor": "Ambil panduan umum bagi saiz paip ini",
+      "inchPipeInFtIs": "Paip {p0} inci: {p1} in/kaki ialah penurunan minimum yang biasa digunakan.",
+      "thisIsCommonGuidanceNot": "Ini panduan umum, bukan petikan kod. Kod paip berbeza mengikut bidang kuasa — semak kod tempatan.",
+      "multiplyTheFallPerFoot": "Darabkan penurunan setiap kaki dengan larian",
+      "totalDropInFtRun": "jumlah penurunan = (in/kaki) × larian (kaki)",
+      "totalDropIn": "jumlah penurunan = {p0} × {p1} = {p2} in",
+      "totalDropIn2": "Jumlah penurunan: {p0} in",
+      "convertTheFallToA": "Tukar penurunan kepada gred peratus",
+      "gradeInFt12100": "gred % = (in/kaki ÷ 12) × 100",
+      "grade12100": "gred % = ({p0} ÷ 12) × 100 = {p1}",
+      "landscapeGrade": "Gred landskap",
+      "feetAndInchesSlope": "Cerun kaki dan inci",
+      "riseOverRunInInches": "kenaikan atas larian dalam inci",
+      "riseTotal": "Kenaikan (jumlah)",
+      "in2": "{p0} ({p1} in)",
+      "runTotal": "Larian (jumlah)",
+      "metricSlope": "Cerun metrik",
+      "slopeLengthM": "Panjang cerun (m)",
+      "riseOverRunInMetres": "kenaikan atas larian dalam meter",
+      "risePer100M": "Kenaikan setiap 100 m",
+      "m4": "{p0} m",
+      "fallPer10M": "Penurunan setiap 10 m",
+      "mm": "{p0} mm",
+      "graphOfTheMetricSlope": "Graf cerun metrik sebagai segi tiga tepat dengan kenaikan {p0} m ",
+      "overARunOfM": "atas larian {p0} m (gred {p1}).",
+      "checkTheInputsAboveThe": "Semak input di atas — keputusan belum dapat dikira.",
+      "noGraphIsShownYet": "Tiada graf dipaparkan lagi. Masukkan nilai yang sah untuk melukis cerun.",
+      "enterValuesToCalculateThe": "Masukkan nilai untuk mengira keputusan.",
+      "calculatorResetEnterValuesTo": "Kalkulator ditetapkan semula. Masukkan nilai untuk mengira keputusan.",
+      "statusResult": "{label}: {value}.",
+      "copiedToClipboard": "Disalin ke papan klip.",
+      "copyFailedSelectTheResults": "Salinan gagal — pilih keputusan secara manual.",
+      "graphRunLabel": "Larian: {run}",
+      "graphRiseLabel": "Kenaikan: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphPointAriaDraggable": "Titik {point} pada ({x}, {y}). Gunakan kekunci anak panah untuk mengalihkannya.",
+      "graphPointAriaStatic": "Titik {point} pada ({x}, {y})",
+      "graphPointValueText": "({x}, {y})",
+      "graphPointLabel": "{point} ({x}, {y})"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is",
+      "h2": "Apakah Cerun Ketinggian dan Jarak?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/height-distance-slope-calculator-diagram.svg",
+          "alt": "Gambar rajah Kalkulator Cerun Ketinggian & Jarak: gred 15% daripada perubahan ketinggian dan jarak",
+          "caption": "Kalkulator Cerun Ketinggian & Jarak — gred 15% daripada perubahan ketinggian dan jarak",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Setiap cerun membentuk segi tiga tepat: perubahan ketinggian ialah satu sisi, jarak mengufuk ialah sisi yang lain, dan laluan sebenar sepanjang tanah ialah hipotenus. Mengukur ketinggian dan jarak mengufuk ialah cara paling langsung untuk mencari cerun — gred ialah ketinggian dibahagi dengan jarak, didarab 100."
+        },
+        {
+          "type": "p",
+          "text": "Jarak mengufuk ialah jarak peta, bukan jarak yang diukur sepanjang cerun. Peta menunjukkan jarak mengufuk secara lalai, dan cerun ditakrifkan dengan larian mengufuk, jadi menggunakan panjang cerun sebagai larian memberikan gred yang lebih kecil daripada yang sebenar."
+        }
+      ]
+    },
+    {
+      "id": "formula",
+      "h2": "Formula Ketinggian dan Jarak",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{gred \\%} = \\frac{\\text{ketinggian}}{\\text{jarak}} \\times 100 \\quad \\text{dan} \\quad L = \\sqrt{H^2 + D^2}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Simbol",
+            "Maksud"
+          ],
+          "rows": [
+            [
+              "<em>H</em>",
+              "Perubahan ketinggian (kenaikan) — perbezaan ketinggian antara dua titik"
+            ],
+            [
+              "<em>D</em>",
+              "Jarak mengufuk (larian) — jarak peta antara dua titik"
+            ],
+            [
+              "<em>L</em>",
+              "Panjang cerun sebenar — jarak sepanjang tanah, hipotenus"
+            ],
+            [
+              "<em>gred %</em>",
+              "Gred peratus — ketinggian setiap 100 unit jarak"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Panjang cerun datang daripada teorem Pythagoras: hipotenus segi tiga tepat yang dibentuk oleh ketinggian dan jarak. Bagi cerun landai di bawah 10%, panjang cerun kurang daripada 0.5% lebih panjang daripada jarak mengufuk; bagi cerun 45° ia kira-kira 41% lebih panjang."
+        }
+      ]
+    },
+    {
+      "id": "how-to",
+      "h2": "Cara Menggunakan Kalkulator Cerun Ketinggian & Jarak",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Daripada Ketinggian dan Jarak"
+        },
+        {
+          "type": "p",
+          "text": "Pilih mod Ketinggian & Jarak, masukkan perubahan ketinggian dan jarak mengufuk dalam unit yang sama, kemudian tekan Kira Cerun. Kalkulator memberikan gred, sudut, nisbah, dan panjang cerun sebenar."
+        },
+        {
+          "type": "h3",
+          "text": "Daripada Gred dan Jarak"
+        },
+        {
+          "type": "p",
+          "text": "Pilih mod Gred & Jarak, masukkan gred peratus dan jarak mengufuk. Kalkulator mendarab gred dengan jarak untuk mencari perubahan ketinggian, kemudian memberikan sudut dan panjang cerun."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Contoh Kalkulator Cerun Ketinggian & Jarak",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Setiap contoh di bawah menunjukkan pengiraan penuh. Pilih &ldquo;Cuba Contoh Ini&rdquo; untuk memuatkannya ke dalam kalkulator di atas."
+        },
+        {
+          "type": "example",
+          "title": "Contoh 1 — Denai mendaki",
+          "given": "Diberi: perubahan ketinggian = 300 m, jarak mengufuk = 2,000 m.",
+          "steps": [
+            "Gred = (300 / 2,000) × 100 = 15%.",
+            "Sudut = arctan(300 / 2,000) = arctan(0.15) = 8.53°.",
+            "Panjang cerun = √(300² + 2,000²) = √4,090,000 = 2,022.37 m."
+          ],
+          "answer": "Jawapan: gred 15% pada 8.53°, dengan panjang denai sebenar 2,022.37 m.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "2000",
+            "y2": "300"
+          },
+          "mode": "height-distance"
+        },
+        {
+          "type": "example",
+          "title": "Contoh 2 — Kenaikan 15 meter atas 100 meter",
+          "given": "Diberi: perubahan ketinggian = 15 m, jarak mengufuk = 100 m.",
+          "steps": [
+            "Gred = (15 / 100) × 100 = 15%.",
+            "Sudut = arctan(0.15) = 8.53°.",
+            "Panjang cerun = √(15² + 100²) = √10,225 = 101.12 m."
+          ],
+          "answer": "Jawapan: gred 15% pada 8.53°, panjang cerun 101.12 m.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "100",
+            "y2": "15"
+          },
+          "mode": "height-distance"
+        },
+        {
+          "type": "example",
+          "title": "Contoh 3 — Ketinggian daripada gred 15%",
+          "given": "Diberi: gred = 15%, jarak mengufuk = 2,000 m.",
+          "steps": [
+            "Tukar gred kepada cerun perpuluhan: m = 15 / 100 = 0.15.",
+            "Darab dengan jarak: ketinggian = 0.15 × 2,000 = 300 m.",
+            "Sudut = arctan(0.15) = 8.53°."
+          ],
+          "answer": "Jawapan: perubahan ketinggian ialah 300 m.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "2000",
+            "y2": "300"
+          },
+          "mode": "height-distance"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Kes Khas dan Batasan",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Jarak mesti mengufuk. Jika anda hanya mempunyai jarak yang diukur sepanjang cerun, jarak mengufuk ialah √(panjang cerun² − ketinggian²)."
+        },
+        {
+          "type": "p",
+          "text": "Jarak mengufuk sifar bermaksud dua titik berada tepat di atas satu sama lain: cerun tidak tertakrif, bukan tidak terhingga."
+        },
+        {
+          "type": "p",
+          "text": "Perubahan ketinggian negatif bermaksud tanah menurun antara titik-titik. Grednya negatif, dan panjang cerun masih hipotenus segi tiga."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Kalkulator Berkaitan",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Kalkulator Cerun",
+              "href": "/",
+              "description": "cari cerun garis daripada dua titik, persamaan, atau kenaikan dan larian."
+            },
+            {
+              "name": "Kalkulator Peratusan Cerun",
+              "href": "/slope-percentage-calculator/",
+              "description": "tukar cerun kepada peratusan, atau peratusan kembali kepada cerun perpuluhan."
+            },
+            {
+              "name": "Kalkulator Cerun ke Darjah",
+              "href": "/slope-to-degrees-calculator/",
+              "description": "tukar cerun kepada sudut dalam darjah, atau sudut kepada cerun."
+            },
+            {
+              "name": "Kalkulator Gred Cerun",
+              "href": "/slope-grade-calculator/",
+              "description": "menggunakan gred peratus secara langsung."
+            },
+            {
+              "name": "Kalkulator Cerun Jalan",
+              "href": "/road-slope-calculator/",
+              "description": "menggunakan gred jalan dan kenaikan setiap batu."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Soalan Lazim",
+    "items": [
+      {
+        "question": "Apakah perbezaan antara ketinggian dan elevasi?",
+        "answer": "Elevasi diukur daripada datum rujukan, biasanya aras laut, manakala ketinggian ialah ukuran relatif antara dua titik. Untuk pengiraan cerun anda memerlukan ketinggian — perbezaan elevasi antara dua titik — bukan elevasi mutlak mereka."
+      },
+      {
+        "question": "Patutkah saya menggunakan jarak mengufuk atau jarak cerun?",
+        "answer": "Sentiasa gunakan jarak mengufuk (jarak peta) untuk pengiraan cerun. Cerun ialah kenaikan atas larian, di mana larian adalah mengufuk. Jika anda hanya mempunyai jarak cerun, komponen mengufuk ialah √(jarak cerun² − ketinggian²)."
+      },
+      {
+        "question": "Mengapa panjang cerun lebih panjang daripada jarak mengufuk?",
+        "answer": "Panjang cerun ialah hipotenus segi tiga tepat yang dibentuk oleh ketinggian dan jarak, jadi ia sentiasa lebih panjang daripada mana-mana sisi. Bagi cerun landai di bawah 10% perbezaannya di bawah 0.5%; bagi cerun 45° ia kira-kira 41%."
+      },
+      {
+        "question": "Bagaimana untuk mencari ketinggian daripada gred?",
+        "answer": "Darabkan cerun perpuluhan dengan jarak: ketinggian = (gred / 100) × jarak. Contohnya, gred 15% atas 2,000 m memberikan 0.15 × 2,000 = 300 m perubahan ketinggian."
+      },
+      {
+        "question": "Bolehkah perubahan ketinggian menjadi negatif?",
+        "answer": "Ya. Perubahan ketinggian negatif bermaksud tanah menurun antara dua titik, dan grednya negatif. Panjang cerun sama sahaja."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Cara Menggunakan Kalkulator Cerun Ketinggian & Jarak",
+    "steps": [
+      {
+        "name": "Daripada Ketinggian dan Jarak",
+        "text": "Pilih mod Ketinggian & Jarak, masukkan perubahan ketinggian dan jarak mengufuk dalam unit yang sama, kemudian tekan Kira Cerun. Kalkulator memberikan gred, sudut, nisbah, dan panjang cerun sebenar."
+      },
+      {
+        "name": "Daripada Gred dan Jarak",
+        "text": "Pilih mod Gred & Jarak, masukkan gred peratus dan jarak mengufuk. Kalkulator mendarab gred dengan jarak untuk mencari perubahan ketinggian, kemudian memberikan sudut dan panjang cerun."
+      }
+    ]
+  },
+  "tryIt": "Cuba Contoh Ini",
+  "breadcrumbs": [
+    {
+      "label": "Laman Utama",
+      "href": "/"
+    },
+    {
+      "label": "Kalkulator Cerun Ketinggian & Jarak"
+    }
+  ],
+  "authorNote": "<strong>Pengarang: James Smith</strong><br />\nKandungan matematik di halaman ini mengikut CalculatorSlope\n<a href=\"/editorial-policy/\">piawaian editorial</a>: formula\ndisahkan, contoh dikerjakan daripada kalkulator itu sendiri, dan\nkes-kes khas dinyatakan dengan jelas."
+}

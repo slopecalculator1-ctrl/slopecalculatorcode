@@ -1,0 +1,374 @@
+{
+  "slug": "table-slope-calculator",
+  "title": "表とグラフから傾きを求める計算機 – ステップとチェック 2027",
+  "description": "2027年、値の表またはグラフから傾きを求めます。連続する行の間の傾きを確認し、点が同一直線上にあるかどうかをチェックし、ステップを取得します。",
+  "h1": "表とグラフによる傾き計算機",
+  "lead": "**表とグラフから傾きを求める計算機**は、xとyの値の表、またはグラフ上の点から傾きを求めます。連続する行の各ペアの間の傾きを確認し、点が同一直線上にあるかどうかをチェックし、ステップバイステップの解法を取得します。",
+  "calculator": {
+    "ui": {
+      "heading": "表から傾きを求める計算機",
+      "modeTabsLabel": "計算機モード",
+      "tableTab": "表の入力",
+      "graphTab": "グラフの入力",
+      "tableHint": "表に座標ペアを入力し、次に点Aと点Bとして使う2つの行を選びます。計算機は、連続する行の各ペアの間の傾きを示します。",
+      "removeRowHidden": "行を削除",
+      "addRow": "行を追加",
+      "graphHint": "ヒント: グラフ上の任意の点をドラッグするか、点をクリックして選択するか、空きスペースをクリックして点を追加します。下の座標は、選択された2つの点であり、表と同期したままになります。",
+      "pointALegend": "点A（選択済み）",
+      "pointBLegend": "点B（選択済み）",
+      "pointAHeader": "点A",
+      "pointBHeader": "点B",
+      "xLabel": "X",
+      "yLabel": "Y",
+      "inputFormatHint": "数値、小数、または分数を入力してください。",
+      "calculate": "傾きを計算",
+      "reset": "リセット",
+      "tryExample": "例を試す",
+      "resultEmpty": "傾きを求めるには、表に少なくとも2つの点を入力してください。",
+      "resultLabel": "傾き",
+      "primaryNoteConstant": "一定の傾き — すべての区間傾きが同じであるため、点は1本の直線上にあります。",
+      "resultsHeading": "結果",
+      "copyButton": "結果をコピー",
+      "graphSummary": "グラフ",
+      "zoomIn": "拡大",
+      "zoomOut": "縮小",
+      "graphReset": "グラフをリセット",
+      "detailsSummary": "詳細な結果",
+      "resClassificationLabel": "分類",
+      "resIntervalsLabel": "区間傾き",
+      "resSelectedLabel": "選択された点の間の傾き",
+      "resEquationLabel": "直線の方程式",
+      "resYInterceptLabel": "y切片",
+      "stepsHeading": "ステップバイステップの解法",
+      "stepsEmpty": "計算ステップは、傾きを計算した後にここに表示されます。",
+      "copySuccess": "クリップボードにコピーしました。",
+      "copyFailed": "コピーに失敗しました — 結果を手動で選択してください。",
+      "copyTitle": "表とグラフから傾きを求める計算機 — CalculatorSlope",
+      "classificationConstant": "一定の傾き（同一直線上）",
+      "classificationNonconstant": "一定でない傾き（同一直線上にない）",
+      "classificationVertical": "垂直な区間",
+      "classificationIdentical": "同一の点",
+      "errorEmpty": "上の入力を確認してください — 傾きはまだ計算できません。",
+      "graphDescEmpty": "グラフはまだ表示されていません。有効な値を入力して、点を描いてください。",
+      "statusReset": "計算機がリセットされました。値を入力して、傾きを求めてください。",
+      "removeButton": "削除",
+      "graphAriaLabel": "表のインタラクティブな座標グラフ",
+      "graphTitle": "表のグラフ",
+      "graphDescription": "表のすべての点を示すインタラクティブなグラフ。点をドラッグして変更するか、点をクリックして選択するか、空きスペースをクリックして点を追加します。点がフォーカスされているときに矢印キーを使います。",
+      "graphRunLabel": "水平距離: {run}",
+      "graphRiseLabel": "上昇: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphUndefinedSlope": "未定義の傾き",
+      "graphPointAriaDraggable": "行{n}は({x}, {y}){selected}です。矢印キーで移動し、Enterで選択します。",
+      "graphPointAriaStatic": "行{n}は({x}, {y})です",
+      "graphPointSelectedSuffix": "、点{tag}として選択",
+      "graphEmptyText": "表に点を入力して描きます。"
+    },
+    "templates": {
+      "stepNumberedTitle": "ステップ{n}: {title}",
+      "errorRowBoth": "行{n}: XとYの両方の値を入力してください。",
+      "errorRowX": "行{n} (X): {error}",
+      "errorRowY": "行{n} (Y): {error}",
+      "errorEmptyTable": "表は空です。少なくとも2つの点を入力してください。",
+      "errorTooFewPoints": "傾きを求めるには、少なくとも2つの点を入力してください。",
+      "stepTitleReadPoints": "表から点を読み取る",
+      "stepReadDetail": "表には点{points}が含まれています。",
+      "intervalIdentical": "行{a} → {b}: {from}と{to}は同じ点であるため、傾きがありません。",
+      "intervalVertical": "行{a} → {b}: m = ({y2} − {y1}) / ({x2} − {x1}) = {rise} / 0 — 未定義。",
+      "intervalSlope": "行{a} → {b}: m = ({y2} − {y1}) / ({x2} − {x1}) = {rise} / {run} = {slope}。",
+      "stepTitleIntervals": "連続する行の各ペアの間の傾きを求める",
+      "intervalsFormula": "mᵢ = (yᵢ₊₁ − yᵢ) / (xᵢ₊₁ − xᵢ)",
+      "stepTitleCompare": "区間傾きを比較する",
+      "stepCompareConstantDetail": "すべての区間傾きが{slope}であるため、点は1本の直線上にあります。",
+      "stepCompareConstantResult": "一定の傾き: m = {slope}。",
+      "stepTitleEquation": "直線の方程式を求める",
+      "equationFormula": "y = mx + b",
+      "equationSubstitution": "b = y₁ − m·x₁ = {y} − {slope} × {x} = {b}。",
+      "equationDetail": "y切片は、直線上の任意の点から得られます。",
+      "equationResultFallback": "y = {slope}x + {b}",
+      "stepCompareNonconstantDetail": "区間傾きは{values}であるため、点は1本の直線上にありません。",
+      "stepCompareNoSlopeResult": "単一の一定の傾きなし。",
+      "stepCompareVerticalDetail": "少なくとも1つの区間が垂直です: 2つの行が同じx値で異なるy値を共有するため、その区間には傾きがありません。",
+      "stepCompareIdenticalDetail": "連続する2つの行が同じ点を含んでいるため、そのペアには傾きがなく、方向が決まりません。",
+      "stepTitleSelected": "選択された点の間の傾き",
+      "stepSelectedIdenticalDetail": "選択された点{a}と{b}は同一であるため、一意の直線が決まりません。",
+      "stepSelectedIdenticalResult": "一意の直線なし。",
+      "selectedFormula": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "stepSelectedUndefinedSub": "m = ({y2} − {y1}) / ({x2} − {x1}) = {rise} / 0。",
+      "stepSelectedUndefinedDetail": "水平距離がゼロのため、ゼロによる除算は定義されておらず、傾きは未定義です。",
+      "stepSelectedUndefinedResult": "選択された点の間の傾き: 未定義。",
+      "stepSelectedSub": "m = ({y2} − {y1}) / ({x2} − {x1}) = {rise} / {run} = {slope}。",
+      "stepSelectedDetail": "選択された点は{a}と{b}です。",
+      "stepSelectedResult": "選択された点の間の傾き: m = {slope}。",
+      "primaryDecimalExact": "小数近似: {value}",
+      "primaryDecimalApprox": "小数近似値: ≈ {value}",
+      "primaryNoteNonconstant": "一定でない傾き — 区間傾きが異なるため、点は1本の直線上にありません。",
+      "primaryNoteVertical": "未定義の傾き — 少なくとも1つの区間が垂直です。傾きは、水平方向の変化がゼロであるため未定義です。",
+      "primaryNoteIdentical": "2つの行が同一の点を含んでいるため、一意の直線が決まりません。",
+      "primaryNoSingleSlope": "単一の傾きなし",
+      "primaryUndefined": "未定義",
+      "primaryNoUniqueLine": "一意の直線なし",
+      "intervalNoSlope": "行{a} → {b}: 傾きなし",
+      "intervalUndefined": "行{a} → {b}: 未定義",
+      "intervalSlopeDetail": "行{a} → {b}: {slope}",
+      "resSelectedWithClassification": "{slope} ({classification})",
+      "radioAriaA": "行{n}を点Aとして使う",
+      "radioAriaB": "行{n}を点Bとして使う",
+      "inputAriaX": "行{n}のX値",
+      "inputAriaY": "行{n}のY値",
+      "removeAria": "行{n}を削除する",
+      "intervalSlopeWithLabel": "行{a} → {b}: 傾き{slope}",
+      "intervalLabelPrefix": "区間傾き — ",
+      "statusConstant": "一定の傾きは{slope}です。点は同一直線上にあります。",
+      "statusNonconstant": "区間傾きが異なります。単一の一定の傾きはありません。",
+      "statusVertical": "傾きは未定義です。少なくとも1つの区間が垂直です。",
+      "statusIdentical": "一意の直線なし: 2つの行が同一の点を含んでいます。",
+      "copyPoints": "点: {points}",
+      "copyClassification": "分類: {classification}",
+      "copyIntervalSlope": "区間の行{a} → {b}: {slope}",
+      "copyIntervalIdentical": "区間の行{a} → {b}: 傾きなし（同一の点）",
+      "copyIntervalUndefined": "区間の行{a} → {b}: 未定義（垂直）",
+      "copyConstantSlope": "一定の傾き: {slope}",
+      "copyConstantSlopeNone": "一定の傾き: なし",
+      "copySelectedSlope": "選択された点の間の傾き: {slope}",
+      "copySelectedClassification": "選択された点の間の傾き: {classification}",
+      "copyEquation": "方程式: {equation}",
+      "copyEquationEmpty": "方程式: —",
+      "graphDescConstant": "表の点{points}のグラフ。点は一定の傾き{slope}で同一直線上にあります。",
+      "graphDescNonconstant": "表の点{points}のグラフ。点は同一直線上にないため、1本の直線はどれも当てはまりません。",
+      "graphDescVertical": "表の点{points}のグラフ。少なくとも1つの区間が垂直であるため、その傾きは未定義です。",
+      "graphDescIdentical": "表の点{points}のグラフ。2つの行が同一の点を含んでいるため、一意の直線は決まりません。"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "表とグラフから傾きを求める計算機の図: 傾き2 — 表からの同一直線上の点",
+          "caption": "表とグラフから傾きを求める計算機 — 傾き2 — 表からの同一直線上の点",
+          "height": 300,
+          "src": "/images/table-slope-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "値の表には、xとyの座標のペアが、通常はxの順に並べられています。表からの傾きは、連続する行を比較して求められます: 各行のペアについて、それらの間の傾きは、yの変化をxの変化で割ったものです。すべての区間傾きが同じ場合、点は1本の直線上にあり、その共有の値が直線の傾きです。",
+          "type": "p"
+        },
+        {
+          "text": "区間傾きが異なる場合、点は直線を形成しません。その場合、表全体に対する単一の傾きはありません — しかし、任意の2つの選択された点の間の傾きは、依然として意味のある数値です: それは、その2点間の平均変化率です。",
+          "type": "p"
+        }
+      ],
+      "h2": "表からの傾きとは何ですか？",
+      "id": "what-is-slope-from-a-table"
+    },
+    {
+      "blocks": [
+        {
+          "text": "連続する行iとi + 1の間の傾きは:",
+          "type": "p"
+        },
+        {
+          "tex": "m_i = \\frac{y_{i+1} - y_i}{x_{i+1} - x_i}",
+          "type": "formula"
+        },
+        {
+          "text": "任意の2つの選択された点の間の傾きは、通常の傾きの公式です:",
+          "type": "p"
+        },
+        {
+          "tex": "m = \\frac{y_2 - y_1}{x_2 - x_1}",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "記号",
+            "意味"
+          ],
+          "rows": [
+            [
+              "<em>m&#8322;</em>",
+              "行iとi + 1の間の区間の傾き"
+            ],
+            [
+              "<em>x&#8322;, y&#8322;</em>",
+              "行iの表における座標"
+            ],
+            [
+              "<em>x<sub>i+1</sub>, y<sub>i+1</sub></em>",
+              "次の行における座標"
+            ],
+            [
+              "<em>y<sub>i+1</sub> &minus; y<sub>i</sub></em>",
+              "区間における垂直方向の変化（上昇）"
+            ],
+            [
+              "<em>x<sub>i+1</sub> &minus; x<sub>i</sub></em>",
+              "区間における水平方向の変化（水平距離）"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "表は、すべての区間傾きが定義され、等しい場合に同一直線上にあります。その後、共通の傾きmと任意の行から直線の方程式y = mx + bが得られ、b = y &minus; m&middot;xです。垂直な区間（同じx、異なるy）がある表は、その区間の傾きが未定義であり、同一の行には傾きがまったくありません。",
+          "type": "p"
+        }
+      ],
+      "h2": "表からの傾きの公式",
+      "id": "slope-from-a-table-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "上の表に点を入力してください。1行に1ペアずつ、順番に。計算機は、連続する行の各ペアの間の傾きを計算し、それらを比較します:",
+          "type": "p"
+        },
+        {
+          "items": [
+            "**行を入力する。** 各行にxとyの値を入力します。さらに点を追加するには「行を追加」を使い、行を削除するには「削除」を使います。分数と小数を受け付けます。",
+            "**区間傾きを読む。** 連続する各ペアが1つの区間傾きを与え、表の下とステップバイステップの解法に示されます。",
+            "**それらを比較する。** すべての区間傾きが等しい場合、表は同一直線上にあり、その値が直線の傾きです。異なる場合、単一の一定の傾きはありません。",
+            "**2つの点を選択する。** 点Aと点Bのラジオボタンを使って、任意の2つの行を選びます。計算機は、その2つの点の間の傾き、上昇、水平距離を示し、グラフはそれらをハイライトします。"
+          ],
+          "type": "steps"
+        }
+      ],
+      "h2": "表とグラフから傾きを求める計算機の使い方",
+      "id": "how-to-find-slope-from-a-table"
+    },
+    {
+      "blocks": [
+        {
+          "text": "グラフモードに切り替えて、プロットされた点を直接操作します。任意の点をドラッグして移動すると — 表がそれに合わせて更新されます。点をクリックして点Aとして選択し、別の点をクリックして点Bとして選択すると、グラフはそれらの間の線分を上昇と水平距離の三角形とともに描き、計算機は傾きを示します。グラフの空きスペースをクリックして、表に新しい点を追加します。",
+          "type": "p"
+        },
+        {
+          "text": "表のすべての点がプロットされます。点は行の順に結ばれるため、データの形を見ることができますが、グラフは、表が同一直線上にある場合にのみ、選択された点を通る完全な直線を描きます。同一直線上にない点は、1本の正確な直線としては決して示されません。",
+          "type": "p"
+        }
+      ],
+      "h2": "グラフから傾きを求める方法",
+      "id": "how-to-find-slope-from-a-graph"
+    },
+    {
+      "blocks": [
+        {
+          "text": "以下の各例は、完全な計算を示しています。上の計算機に読み込むには&ldquo;この例を試す&rdquo;を選択してください。",
+          "type": "p"
+        },
+        {
+          "html": "<div class=\"example-list\"><article class=\"example-card\"><h3>例1 — 同一直線上の表</h3><p class=\"example-given\">与えられた条件: 表(1, 3), (3, 7), (5, 11)。</p><ol><li>区間傾き: m&#8321; = (7 &minus; 3) / (3 &minus; 1) = 4 / 2 = 2; m&#8322; = (11 &minus; 7) / (5 &minus; 3) = 4 / 2 = 2。</li><li>両方の区間傾きが2のため、点は同一直線上にあります。</li><li>y切片はb = 3 &minus; 2 &times; 1 = 1のため、直線はy = 2x + 1です。</li></ol><p><span class=\"example-answer\">答え: m = 2。直線の方程式はy = 2x + 1です。</span></p><button type=\"button\" class=\"btn btn-secondary\" data-table-example=\"collinear\">この例を試す</button></article><article class=\"example-card\"><h3>例2 — 同一直線上にない表</h3><p class=\"example-given\">与えられた条件: 表(1, 3), (3, 7), (5, 12)。</p><ol><li>区間傾き: m&#8321; = (7 &minus; 3) / (3 &minus; 1) = 4 / 2 = 2; m&#8322; = (12 &minus; 7) / (5 &minus; 3) = 5 / 2。</li><li>区間傾き2と5/2は等しくないため、点は1本の直線にありません。</li><li>最初と最後の点の間の傾きは(12 &minus; 3) / (5 &minus; 1) = 9 / 4ですが、それはそれらを結ぶ線分の傾きにすぎません。</li></ol><p><span class=\"example-answer\">答え: 単一の一定の傾きはありません。区間傾きは2と5/2です。</span></p><button type=\"button\" class=\"btn btn-secondary\" data-table-example=\"noncollinear\">この例を試す</button></article><article class=\"example-card\"><h3>例3 — 一定の表、傾きゼロ</h3><p class=\"example-given\">与えられた条件: 表(0, 5), (2, 5), (4, 5)。</p><ol><li>区間傾き: m&#8321; = (5 &minus; 5) / (2 &minus; 0) = 0 / 2 = 0; m&#8322; = (5 &minus; 5) / (4 &minus; 2) = 0 / 2 = 0。</li><li>両方の区間傾きが0のため、点は水平な直線上で同一直線上にあります。</li></ol><p><span class=\"example-answer\">答え: m = 0。直線はy = 5です。</span></p><button type=\"button\" class=\"btn btn-secondary\" data-table-example=\"constant-zero\">この例を試す</button></article></div>",
+          "type": "html"
+        }
+      ],
+      "h2": "表とグラフから傾きを求める計算機の例",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**同一直線上にない表。** 区間傾きが異なる場合、表は1本の直線を表しておらず、単一の傾きは存在しません。計算機はこれを率直に報告し、任意の2つの選択された点の間の傾きは引き続き示します。",
+          "type": "p"
+        },
+        {
+          "text": "**垂直な区間。** 同じx値で異なるy値を持つ2つの行は、傾きが未定義の垂直な区間を形成します。そのような表には、単一の一定の傾きがありません。",
+          "type": "p"
+        },
+        {
+          "text": "**同一の行。** 同じxと同じyを持つ2つの行は、方向ではなく1つの点です。傾きがなく、それだけでは直線を決定しません。",
+          "type": "p"
+        },
+        {
+          "text": "**回帰直線なし。** この計算機は、入力した点の間の正確な傾きを報告します。散らばった点を通る最適な（回帰）直線を当てはめることはありません。回帰直線は近似値であり、データの正確な傾きではないためです。",
+          "type": "p"
+        },
+        {
+          "text": "**行の順序が重要です。** 区間傾きは、表示されている順序で連続する行の間で計算されます。行を並べ替えると、比較されるペアが変わるため、値が与えられた順序で表を保持してください。",
+          "type": "p"
+        }
+      ],
+      "h2": "特殊なケースと制限",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "インタラクティブなグラフとステップバイステップの解法で、2点、方程式、または上昇と水平距離から傾きを求めます。",
+              "href": "/",
+              "name": "傾き計算機"
+            },
+            {
+              "description": "2点から直線のあらゆる形を求めます。",
+              "href": "/line-equation-calculator/",
+              "name": "直線の方程式計算機"
+            },
+            {
+              "description": "区間または2点間における関数の平均変化率を求めます。",
+              "href": "/average-rate-change-calculator/",
+              "name": "平均変化率計算機"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "関連する計算機",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "よくある質問",
+    "items": [
+      {
+        "answer": "連続する行の各ペアの間の傾きを計算します: 行1と2、次に行2と3、以下同様に、m = (y₂ − y₁) / (x₂ − x₁)です。すべての区間傾きが同じ場合、その値が表を通る直線の傾きです。区間傾きが異なる場合、点は1本の直線上にありません。",
+        "question": "表から傾きをどう求めますか？"
+      },
+      {
+        "answer": "それは、点が同一直線上にない — 1本の直線上にない — ことを意味するため、表全体に対する単一の一定の傾きはありません。任意の2つの選択された点の間の傾きは引き続き求めることができますが、その傾きは、その2点の間の線分だけを表します。",
+        "question": "区間傾きが異なる場合、それはどういう意味ですか？"
+      },
+      {
+        "answer": "はい、表が同一直線上にある場合です。一定の傾きmが分かれば、任意の行からb = y − m·xでy切片を求め、y = mx + bと書きます。例えば、表(1, 3), (3, 7), (5, 11)の傾きは2で、b = 3 − 2 × 1 = 1のため、方程式はy = 2x + 1です。",
+        "question": "表から直線の方程式を求めることはできますか？"
+      },
+      {
+        "answer": "その区間は垂直です: 水平距離がゼロのため、その傾きは未定義です。垂直な区間を含む表には、ゼロによる除算が定義されていないため、単一の一定の傾きがありません。",
+        "question": "2つの行が同じx値を持つ場合、どうなりますか？"
+      },
+      {
+        "answer": "2つの同一の行は同じ点であるため、傾きがなく、方向が決まりません。計算機は、そのペアに対して一意の直線がないことを、傾きを示す代わりに報告します。",
+        "question": "2つの行が同一の場合、どうなりますか？"
+      },
+      {
+        "answer": "直線上の2つの点を選び、上昇と水平距離を使います: 傾き = (yの変化) / (xの変化)。上のグラフモードで、グラフ上の点をドラッグするか、点をクリックして選択すると、計算機は、2つの選択された点の間の上昇、水平距離、傾きを示します。",
+        "question": "グラフから傾きをどう求めますか？"
+      }
+    ]
+  },
+  "howto": {
+    "name": "表とグラフから傾きを求める計算機の使い方",
+    "steps": [
+      {
+        "name": "表から傾きを求める方法",
+        "text": "上の表に点を入力してください。1行に1ペアずつ、順番に。計算機は、連続する行の各ペアの間の傾きを計算し、それらを比較します:"
+      },
+      {
+        "name": "グラフから傾きを求める方法",
+        "text": "グラフモードに切り替えて、プロットされた点を直接操作します。任意の点をドラッグして移動すると — 表がそれに合わせて更新されます。点をクリックして点Aとして選択し、別の点をクリックして点Bとして選択すると、グラフはそれらの間の線分を上昇と水平距離の三角形とともに描き、計算機は傾きを示します。グラフの空きスペースをクリックして、表に新しい点を追加します。"
+      }
+    ]
+  },
+  "tryIt": "この例を試す",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "ホーム"
+    },
+    {
+      "label": "表とグラフによる傾き計算機"
+    }
+  ],
+  "authorNote": "<strong>著者: James Smith</strong><br />\nこのページの数学コンテンツは、CalculatorSlopeの\n編集基準に従っています。公式は検証され、例は計算機自体から作成され、\n特殊なケースは明確に述べられています。"
+}

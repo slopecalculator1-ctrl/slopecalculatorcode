@@ -1,0 +1,400 @@
+{
+  "slug": "rise-over-run-calculator",
+  "title": "Rise Over Run Calculator – Find Slope, Rise or Run 2027",
+  "description": "Find the slope, rise, or run from rise over run in 2027. Enter any two values to find the third, with exact fractions, steps, and an interactive triangle.",
+  "h1": "Rise Over Run Calculator",
+  "lead": "The **Rise Over Run Calculator** finds the slope, rise, or run from rise over run. Enter any two values to find the third.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Rise over run calculator",
+      "modeLabel": "Calculator mode",
+      "modeFindSlope": "Find Slope",
+      "modeFindRise": "Find Rise",
+      "modeFindRun": "Find Run",
+      "riseLabel": "Rise (vertical change)",
+      "runLabel": "Run (horizontal change)",
+      "slopeLabel": "Slope",
+      "inputHint": "Enter a number, decimal, or fraction.",
+      "findRiseHint": "Enter the slope and the run to find the rise.",
+      "findRunHint": "Enter the rise and the slope to find the run.",
+      "calculateButton": "Calculate",
+      "resetButton": "Reset",
+      "tryExampleButton": "Try an Example",
+      "resultsHeading": "Result",
+      "resultEmptyInitial": "Enter the rise and the run to find the slope.",
+      "resultLabel": "Slope",
+      "copyButton": "Copy Result",
+      "graphSummary": "Graph",
+      "detailsSummary": "Detailed results",
+      "detailSlopeExact": "Slope (exact fraction)",
+      "detailSlopeDecimal": "Slope (decimal)",
+      "detailRise": "Rise",
+      "detailRun": "Run",
+      "stepsHeading": "Step-by-step solution",
+      "stepsEmpty": "Calculation steps will appear here after you calculate.",
+      "graphTitle": "Rise over run triangle",
+      "graphDescription": "Interactive right triangle. Drag the endpoint to change the rise and run; the slope ratio updates with it.",
+      "graphOriginLabel": "O (0, 0)"
+    },
+    "templates": {
+      "errorBothZero": "Rise and run are both zero, so there is no unique direction and no slope to calculate.",
+      "errorRunZero": "The slope is undefined because the horizontal change is zero.",
+      "errorRunUndetermined": "With a slope of 0 and a rise of 0, the run is undetermined — any nonzero run gives a slope of 0.",
+      "errorRunNoValid": "With a slope of 0, the rise must be 0. There is no valid finite run for a nonzero rise.",
+      "errorRunRiseZero": "With a rise of 0 and a nonzero slope, there is no valid finite run — a run of 0 would leave the direction undefined.",
+      "errorEmpty": "Check the inputs above — the calculation cannot be completed yet.",
+      "graphDescEmpty": "No triangle is shown yet. Enter valid values to draw the rise over run triangle.",
+      "graphDesc": "Right triangle with rise {rise} and run {run}. The slope is {slope}.",
+      "graphDescUndefined": "Right triangle with rise {rise} and run {run}. The slope is undefined.",
+      "noteRunZeroRise": "With a run of 0, the rise is 0 — but rise 0 with run 0 does not determine a unique direction.",
+      "primarySubDecimal": "Decimal: {decimal}",
+      "primaryNoteNegative": "Negative slope — the line falls from left to right.",
+      "primaryNoteZero": "Zero slope — the line is horizontal.",
+      "primaryNotePositive": "Positive slope — the line rises from left to right.",
+      "primarySubSlopeRun": "Slope: {slope} · Run: {run}",
+      "primaryNoteRise": "Rise = slope × run = {slope} × {run}.",
+      "primarySubSlopeRise": "Slope: {slope} · Rise: {rise}",
+      "primaryNoteRun": "Run = rise / slope = {rise} / {slope}.",
+      "detailSlopeUndefined": "Undefined",
+      "graphHypotenuse": "m = {slope}",
+      "graphHypotenuseUndefined": "Undefined slope",
+      "statusSlope": "Slope is {slope}.",
+      "statusRise": "Rise is {rise}.",
+      "statusRun": "Run is {run}.",
+      "statusReset": "Calculator reset. Enter values to calculate rise, run, or slope.",
+      "copyTitle": "Rise Over Run Calculator — CalculatorSlope",
+      "copySlope": "Slope: {slope} (exact), decimal {decimal}",
+      "copySlopeUndefined": "Slope: Undefined",
+      "copyRise": "Rise: {rise}",
+      "copyRiseEmpty": "Rise: —",
+      "copyRun": "Run: {run}",
+      "copyRunEmpty": "Run: —",
+      "copySuccess": "Copied to clipboard.",
+      "copyFailed": "Copy failed — select the results manually.",
+      "graphRunLabel": "Run: {run}",
+      "graphRiseLabel": "Rise: {rise}",
+      "graphEmptyText": "Enter values to draw the slope triangle.",
+      "graphEndpointAriaDraggable": "Triangle endpoint at run {run}, rise {rise}. Use arrow keys to move it.",
+      "graphEndpointAriaStatic": "Triangle endpoint at run {run}, rise {rise}",
+      "graphEndpointValueText": "run {run}, rise {rise}",
+      "stepTitleIdentifyRiseRun": "Step 1: Identify the rise and the run",
+      "stepIdentifyRiseRunDetail": "The rise is {rise} and the run is {run}.",
+      "stepIdentifyRiseRunResult": "Rise = {rise}, Run = {run}",
+      "stepTitleSlopeFormula": "Step 2: Write the rise over run formula",
+      "slopeFormula": "m = Rise / Run",
+      "stepSlopeFormulaDetail": "The slope is the vertical change divided by the horizontal change.",
+      "stepTitleSubstituteSlope": "Step 3: Substitute the values",
+      "stepSubstituteSlopeFormula": "m = {rise} / {run}",
+      "stepSubstituteSlopeDetail": "Replace Rise with {rise} and Run with {run}.",
+      "stepTitleSimplifySlope": "Step 4: Simplify and state the result",
+      "stepSimplifySlopeDetail": "{rise} / {run} simplifies to {slope}, so the slope is {slope}.",
+      "stepSimplifySlopeResult": "Slope = {slope}",
+      "stepTitleIdentifySlopeRun": "Step 1: Identify the slope and the run",
+      "stepIdentifySlopeRunDetail": "The slope is {slope} and the run is {run}.",
+      "stepIdentifySlopeRunResult": "Slope = {slope}, Run = {run}",
+      "stepTitleRiseFormula": "Step 2: Write the rise formula",
+      "riseFormula": "Rise = m × Run",
+      "stepRiseFormulaDetail": "Rise over run says m = Rise / Run, so multiplying both sides by the run gives Rise = m × Run.",
+      "stepTitleSubstituteRise": "Step 3: Substitute and state the result",
+      "stepSubstituteRiseFormula": "Rise = {slope} × {run}",
+      "stepSubstituteRiseDetail": "{slope} × {run} = {rise}, so the rise is {rise}.",
+      "stepSubstituteRiseResult": "Rise = {rise}",
+      "stepTitleIdentifyRiseSlope": "Step 1: Identify the rise and the slope",
+      "stepIdentifyRiseSlopeDetail": "The rise is {rise} and the slope is {slope}.",
+      "stepIdentifyRiseSlopeResult": "Rise = {rise}, Slope = {slope}",
+      "stepTitleRunFormula": "Step 2: Write the run formula",
+      "runFormula": "Run = Rise / m",
+      "stepRunFormulaDetail": "Rise over run says m = Rise / Run, so rearranging gives Run = Rise / m.",
+      "stepTitleSubstituteRun": "Step 3: Substitute and state the result",
+      "stepSubstituteRunFormula": "Run = {rise} / {slope}",
+      "stepSubstituteRunDetail": "{rise} / {slope} = {run}, so the run is {run}.",
+      "stepSubstituteRunResult": "Run = {run}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Rise Over Run Calculator diagram: slope 3/4 — rise 3, run 4",
+          "caption": "Rise Over Run Calculator — slope 3/4 — rise 3, run 4",
+          "height": 300,
+          "src": "/images/rise-over-run-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "Rise over run is the slope of a line expressed as a ratio of two changes. The **rise** is the vertical change — how far the line goes up or down — and the **run** is the horizontal change — how far it goes across. The slope is the rise divided by the run.",
+          "type": "p"
+        },
+        {
+          "text": "The same ratio works in reverse: if you know the slope and the run, the rise is slope times run; if you know the rise and the slope, the run is rise divided by slope. This calculator solves all three directions, and refuses the combinations that have no valid answer instead of showing a misleading number.",
+          "type": "p"
+        }
+      ],
+      "h2": "What Is Rise Over Run?",
+      "id": "what-is-rise-over-run"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "m = \\frac{\\text{Rise}}{\\text{Run}}",
+          "type": "formula"
+        },
+        {
+          "text": "Rearranged to find the rise or the run:",
+          "type": "p"
+        },
+        {
+          "tex": "\\text{Rise} = m \\times \\text{Run}",
+          "type": "formula"
+        },
+        {
+          "tex": "\\text{Run} = \\frac{\\text{Rise}}{m}",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Symbol",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Slope of the line"
+            ],
+            [
+              "<em>Rise</em>",
+              "Vertical change"
+            ],
+            [
+              "<em>Run</em>",
+              "Horizontal change (cannot be zero when finding the slope)"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "The run cannot be zero when finding a slope: a vertical line has no finite slope. Rise and run must use the same unit, because the slope is a ratio and the units cancel.",
+          "type": "p"
+        }
+      ],
+      "h2": "Rise Over Run Formula",
+      "id": "rise-over-run-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Find the Slope",
+          "type": "h3"
+        },
+        {
+          "text": "Choose the Find Slope mode, enter the rise and the run, then press Calculate. The calculator divides the rise by the run and simplifies the fraction.",
+          "type": "p"
+        },
+        {
+          "text": "Find the Rise",
+          "type": "h3"
+        },
+        {
+          "text": "Choose the Find Rise mode and enter the slope and the run. The calculator multiplies them to give the rise.",
+          "type": "p"
+        },
+        {
+          "text": "Find the Run",
+          "type": "h3"
+        },
+        {
+          "text": "Choose the Find Run mode and enter the rise and the slope. The calculator divides the rise by the slope to give the run — but only when a valid run exists.",
+          "type": "p"
+        }
+      ],
+      "h2": "How to Use the Rise Over Run Calculator",
+      "id": "how-to-calculate"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Each example below shows the full calculation. Select &ldquo;Try This Example&rdquo; to load it into the calculator above.",
+          "type": "p"
+        },
+        {
+          "type": "example",
+          "title": "Example 1 — Find the slope",
+          "given": "Given: rise = 6 and run = 8.",
+          "answer": "Answer: m = 3/4 = 0.75.",
+          "steps": [
+            "Substitute into the formula: m = 6 / 8.",
+            "Simplify: divide the numerator and the denominator by 2."
+          ],
+          "mode": "find-slope",
+          "values": {
+            "rise": "6",
+            "run": "8"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Example 2 — Find the rise",
+          "given": "Given: slope m = 2 and run = 5.",
+          "answer": "Answer: rise = 10.",
+          "steps": [
+            "Substitute into the formula: rise = 2 × 5.",
+            "Multiply: 2 × 5 = 10."
+          ],
+          "mode": "find-rise",
+          "values": {},
+          "attrs": {
+            "slope-rise": "2",
+            "run-rise": "5"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Example 3 — Find the run",
+          "given": "Given: rise = 12 and slope m = 3.",
+          "answer": "Answer: run = 4.",
+          "steps": [
+            "Substitute into the formula: run = 12 / 3.",
+            "Divide: 12 / 3 = 4."
+          ],
+          "mode": "find-run",
+          "values": {},
+          "attrs": {
+            "rise-run": "12",
+            "slope-run": "3"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Example 4 — Run of zero has no slope",
+          "given": "Given: rise = 7 and run = 0.",
+          "answer": "Answer: the slope is undefined. The line is vertical.",
+          "steps": [
+            "Substitute into the formula: m = 7 / 0.",
+            "Division by zero is not defined."
+          ],
+          "mode": "find-slope",
+          "values": {
+            "rise": "7",
+            "run": "0"
+          }
+        }
+      ],
+      "h2": "Rise Over Run Calculator Examples",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Run of zero.** A run of 0 gives no finite slope. The line is vertical, and the slope is undefined.",
+          "type": "p"
+        },
+        {
+          "text": "**Rise and run both zero.** When the rise and the run are both 0, there is no unique direction and no slope to calculate.",
+          "type": "p"
+        },
+        {
+          "text": "**Finding the run with a zero slope.** With a slope of 0 and a rise of 0, the run is undetermined — any nonzero run gives a slope of 0. With a slope of 0 and a nonzero rise, there is no valid finite run.",
+          "type": "p"
+        },
+        {
+          "text": "**Finding the run with a rise of zero.** With a rise of 0 and a nonzero slope, there is no valid finite run: a run of 0 would leave the direction undefined, and any other run would give a slope of 0, not the slope entered.",
+          "type": "p"
+        },
+        {
+          "text": "**Negative values.** A negative rise or a negative run gives a negative slope. The triangle draws the signed direction, so a falling line shows a downward leg.",
+          "type": "p"
+        }
+      ],
+      "h2": "Special Cases and Limitations",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "find the slope of a line from two points, an equation, or rise and run, with exact fractions and a graph.",
+              "href": "/",
+              "name": "Slope Calculator"
+            },
+            {
+              "description": "convert a slope to a percentage, or a percentage back to a decimal slope.",
+              "href": "/slope-percentage-calculator/",
+              "name": "Slope Percentage Calculator"
+            },
+            {
+              "description": "convert a slope to an angle in degrees, or an angle to a slope.",
+              "href": "/slope-to-degrees-calculator/",
+              "name": "Slope to Degrees Calculator"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Related Calculators",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Frequently Asked Questions",
+    "items": [
+      {
+        "answer": "Rise over run is the slope of a line written as a ratio: the vertical change (rise) divided by the horizontal change (run). A rise of 6 and a run of 8 give a slope of 6 / 8 = 3/4.",
+        "question": "What is rise over run?"
+      },
+      {
+        "answer": "Divide the rise by the run: m = rise / run. For example, a rise of 6 and a run of 8 give m = 6 / 8 = 3/4 = 0.75.",
+        "question": "How do you find the slope from rise and run?"
+      },
+      {
+        "answer": "Multiply the slope by the run: rise = m × run. For example, a slope of 2 and a run of 5 give a rise of 2 × 5 = 10.",
+        "question": "How do you find the rise when you know the slope and the run?"
+      },
+      {
+        "answer": "Divide the rise by the slope: run = rise / m. For example, a rise of 12 and a slope of 3 give a run of 12 / 3 = 4.",
+        "question": "How do you find the run when you know the rise and the slope?"
+      },
+      {
+        "answer": "There is no finite slope. A run of zero means the line is vertical, and division by zero is not defined, so the slope is undefined.",
+        "question": "What happens when the run is zero?"
+      },
+      {
+        "answer": "Only sometimes. With a slope of 0 and a rise of 0, the run is undetermined — any nonzero run gives a slope of 0. With a slope of 0 and a nonzero rise, there is no valid finite run at all.",
+        "question": "Can the run be found when the slope is zero?"
+      },
+      {
+        "answer": "A negative rise means the line goes down as x increases; a negative run means the horizontal change is measured in the opposite direction. Either one makes the slope negative, and the triangle on this page draws the signed direction.",
+        "question": "What does a negative rise or run mean?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "How to Use the Rise Over Run Calculator",
+    "steps": [
+      {
+        "name": "Find the Slope",
+        "text": "Choose the Find Slope mode, enter the rise and the run, then press Calculate. The calculator divides the rise by the run and simplifies the fraction."
+      },
+      {
+        "name": "Find the Rise",
+        "text": "Choose the Find Rise mode and enter the slope and the run. The calculator multiplies them to give the rise."
+      },
+      {
+        "name": "Find the Run",
+        "text": "Choose the Find Run mode and enter the rise and the slope. The calculator divides the rise by the slope to give the run — but only when a valid run exists."
+      }
+    ]
+  },
+  "tryIt": "Try This Example",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Home"
+    },
+    {
+      "label": "Rise Over Run Calculator"
+    }
+  ],
+  "authorNote": "<strong>Author: James Smith</strong><br />\nMathematical content on this page follows the CalculatorSlope\n<a href=\"/editorial-policy/\">editorial standards</a>: formulas are\nverified, examples are worked from the calculator itself, and\nspecial cases are stated plainly."
+}

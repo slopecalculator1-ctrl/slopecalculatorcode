@@ -1,0 +1,355 @@
+{
+  "slug": "point-slope-form-calculator",
+  "title": "Point Slope Form Calculator – Steps, Forms & Graph 2027",
+  "description": "Find the point-slope form y − y₁ = m(x − x₁) from a point and a slope or from two points in 2027. Get the slope-intercept form, standard form, and steps.",
+  "h1": "Point Slope Form Calculator",
+  "lead": "The **Point Slope Form Calculator** writes the equation of a line through a known point with a known slope. Enter a point and a slope, or two points, and get the point-slope form with the equivalent slope-intercept and standard forms, steps, and a graph.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Point slope form calculator",
+      "modeLabel": "Calculator mode",
+      "modePointSlope": "Point & Slope",
+      "modeTwoPoints": "Two Points",
+      "dragTip": "Tip: drag the anchor point on the graph, or use the arrow keys when it is focused. The coordinates below update automatically.",
+      "pointLabel": "Point",
+      "pointALabel": "Point A",
+      "pointBLabel": "Point B",
+      "slopeLabel": "Slope (m)",
+      "slopeSliderLabel": "Adjust slope (m)",
+      "inputHint": "Enter a number, decimal, or fraction.",
+      "twoPointsHint": "Enter the coordinates of two points on the line.",
+      "calculateButton": "Calculate",
+      "resetButton": "Reset",
+      "tryExampleButton": "Try an Example",
+      "resultsHeading": "Result",
+      "resultEmptyInitial": "Enter a point and a slope to calculate the point-slope form.",
+      "resultLabel": "Point-slope form",
+      "copyButton": "Copy Result",
+      "graphSummary": "Graph",
+      "zoomInButton": "Zoom in",
+      "zoomOutButton": "Zoom out",
+      "graphResetButton": "Reset graph",
+      "detailsSummary": "Detailed results",
+      "detailSlope": "Slope (m)",
+      "detailSlopeIntercept": "Slope-intercept form",
+      "detailStandard": "Standard form",
+      "detailYIntercept": "Y-intercept (b)",
+      "detailXIntercept": "X-intercept",
+      "detailClassification": "Classification",
+      "stepsHeading": "Step-by-step solution",
+      "stepsEmpty": "Calculation steps will appear here after you calculate the point-slope form.",
+      "graphTitle": "Line graph",
+      "graphDescription": "Interactive graph showing the line. Drag a point to change it, or use the arrow keys when a point is focused.",
+      "graphAriaLabel": "Interactive coordinate graph",
+      "graphEmptyText": "Enter values to draw the line."
+    },
+    "templates": {
+      "errorDistinctPoints": "Enter two distinct points to determine a unique line.",
+      "errorEmpty": "Check the inputs above — the point-slope form cannot be calculated yet.",
+      "graphDescEmpty": "No graph is shown yet. Enter valid values to draw the line.",
+      "graphDescVertical": "Graph of the vertical line {equation} through the anchor point {anchor}. It has no point-slope form.",
+      "graphDescLine": "Graph of the line through the anchor point {anchor} with slope {slope}. Its point-slope form is {equation}.",
+      "noteVertical": "A vertical line has no finite slope, so it has no point-slope form. The line is x = the anchor point’s x-coordinate.",
+      "noteHorizontal": "Horizontal line — the slope is 0.",
+      "noteNegative": "Negative slope — the line falls from left to right.",
+      "notePositive": "Positive slope — the line rises from left to right.",
+      "classificationVertical": "Vertical line",
+      "classificationZero": "Zero slope",
+      "classificationNegative": "Negative slope",
+      "classificationPositive": "Positive slope",
+      "statusVertical": "Vertical line {equation}. It has no point-slope form.",
+      "statusResult": "Point-slope form is {equation}.",
+      "statusReset": "Calculator reset. Enter values to calculate the point-slope form.",
+      "copyTitle": "Point Slope Form Calculator — CalculatorSlope",
+      "copyAnchor": "Anchor point: {point}",
+      "copyPointSlope": "Point-slope form: {equation}",
+      "copyLineNoForm": "Line: {equation} (no point-slope form)",
+      "copySlope": "Slope: {slope}",
+      "copySlopeUndefined": "Slope: undefined",
+      "copySlopeIntercept": "Slope-intercept form: {form}",
+      "copySlopeInterceptEmpty": "Slope-intercept form: —",
+      "copyStandard": "Standard form: {equation}",
+      "copyYIntercept": "Y-intercept: {value}",
+      "copyYInterceptEmpty": "Y-intercept: —",
+      "copyXIntercept": "X-intercept: {value}",
+      "copyXInterceptEmpty": "X-intercept: —",
+      "copySuccess": "Copied to clipboard.",
+      "copyFailed": "Copy failed — select the results manually.",
+      "detailSlopeUndefined": "Undefined",
+      "detailSlopeApprox": "{slope} (≈ {decimal})",
+      "detailXInterceptEvery": "Every point on the line",
+      "graphRunLabel": "Run: {run}",
+      "graphRiseLabel": "Rise: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphUndefinedSlope": "Undefined slope",
+      "graphYIntPrefix": "y-int",
+      "graphXIntPrefix": "x-int",
+      "graphPointAriaDraggable": "Point {name} at ({x}, {y}). Use arrow keys to move it.",
+      "graphPointAriaStatic": "Point {name} at ({x}, {y})",
+      "stepTitleIdentifyPS": "Step {n}: Identify the point and the slope",
+      "stepIdentifyPSDetail": "The line passes through {point}, so x₁ = {x1} and y₁ = {y1}. The slope is m = {m}.",
+      "stepIdentifyPSResult": "Point {point}, m = {m}",
+      "stepTitleWritePS": "Step {n}: Write the point-slope form",
+      "stepWritePSFormula": "y − y₁ = m(x − x₁)",
+      "stepWritePSDetail": "Point-slope form is built around one known point (x₁, y₁) and the slope m.",
+      "stepWritePSResult": "y − y₁ = m(x − x₁)",
+      "stepTitleSubstitutePS": "Step {n}: Substitute the point and the slope",
+      "stepSubstitutePSDetail": "Replace x₁ with {x1}, y₁ with {y1} and m with {m}.",
+      "stepTitleConvert": "Step {n}: Convert to slope-intercept form",
+      "stepConvertDetail": "Add y₁ to both sides to solve for y, then combine the constant terms.",
+      "stepTitleStateResult": "Step {n}: State the result",
+      "stepStateResultDetail": "The point-slope form is {pointSlope}. The same line in slope-intercept form is {slopeIntercept}, and in standard form it is {standard}.",
+      "stepIdenticalDetail": "Two identical points do not determine a unique line, so there is no point-slope form to write.",
+      "stepIdenticalResult": "No unique line",
+      "stepVerticalDetail": "A vertical line has no finite slope, so it has no point-slope form. The line is {standard}.",
+      "stepVerticalResult": "No point-slope form",
+      "stepWritePSAnchorDetail": "Use either point as the anchor. With point A {pointA}: replace x₁ with {x1}, y₁ with {y1} and m with {m}."
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Point Slope Form Calculator diagram: y − 5 = 3(x − 2) through the anchor (2, 5)",
+          "caption": "Point Slope Form Calculator — y − 5 = 3(x − 2) through the anchor (2, 5)",
+          "height": 300,
+          "src": "/images/point-slope-form-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "Point-slope form writes the equation of a straight line around one point that lies on it. If the line passes through the point (x₁, y₁) and has slope m, its point-slope form is y − y₁ = m(x − x₁). The point is on the line by construction: substitute x = x₁ and the right side becomes zero, leaving y = y₁.",
+          "type": "p"
+        },
+        {
+          "text": "It is the natural form when you know a point and a slope but not the y-intercept. Finding the intercept first would be an extra step; point-slope form skips it. Once you have it, a single rearrangement gives the slope-intercept form, and moving the terms gives the standard form.",
+          "type": "p"
+        }
+      ],
+      "h2": "What Is Point-Slope Form?",
+      "id": "what-is-point-slope-form"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "y - y_1 = m(x - x_1)",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Symbol",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Slope of the line"
+            ],
+            [
+              "<em>x&#8321;, y&#8321;</em>",
+              "Coordinates of a known point on the line (the anchor)"
+            ],
+            [
+              "<em>x, y</em>",
+              "Coordinates of any other point on the line"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "The slope m must be a finite number. A vertical line has no finite slope, so it has no point-slope form. When the anchor point has negative coordinates, the subtraction becomes addition: for the point (−2, 4), the form is written y − 4 = m(x + 2), never with a double negative.",
+          "type": "p"
+        }
+      ],
+      "h2": "Point-Slope Form Formula",
+      "id": "point-slope-form-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "From a Point and a Slope",
+          "type": "h3"
+        },
+        {
+          "text": "Choose the Point &amp; Slope mode and enter the anchor point and the slope. The calculator writes the point-slope form, then the slope-intercept and standard forms. Drag the anchor point on the graph to reposition the line, or use the slope slider to rotate it around the anchor.",
+          "type": "p"
+        },
+        {
+          "text": "From Two Points",
+          "type": "h3"
+        },
+        {
+          "text": "Choose the Two Points mode and enter both points. The calculator finds the slope from the two points and writes the point-slope form using the first point as the anchor. Either point would work — both give the same line.",
+          "type": "p"
+        }
+      ],
+      "h2": "How to Use the Point Slope Form Calculator",
+      "id": "how-to-use"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Each example below shows the full calculation. Select &ldquo;Try This Example&rdquo; to load it into the calculator above.",
+          "type": "p"
+        },
+        {
+          "answer": "Answer: y − 5 = 3(x − 2). In slope-intercept form, y = 3x − 1.",
+          "given": "Given: point (2, 5) and slope m = 3.",
+          "mode": "two-points",
+          "steps": [
+            "Substitute into y − y₁ = m(x − x₁): y − 5 = 3(x − 2).",
+            "Solve for y: y = 3(x − 2) + 5 = 3x − 6 + 5 = 3x − 1.",
+            "The standard form is 3x − y = 1."
+          ],
+          "title": "Example 1 — Point and slope",
+          "type": "example",
+          "values": {
+            "x1": "2",
+            "x2": "3",
+            "y1": "5",
+            "y2": "8"
+          }
+        },
+        {
+          "answer": "Answer: y − 4 = −0.5(x + 2). In slope-intercept form, y = −0.5x + 3.",
+          "given": "Given: point (−2, 4) and slope m = −1/2.",
+          "mode": "two-points",
+          "steps": [
+            "Substitute into y − y₁ = m(x − x₁): y − 4 = −1/2(x − (−2)).",
+            "Subtracting −2 is the same as adding 2: y − 4 = −0.5(x + 2).",
+            "Solve for y: y = −0.5(x + 2) + 4 = −0.5x − 1 + 4 = −0.5x + 3."
+          ],
+          "title": "Example 2 — Negative coordinates and slope",
+          "type": "example",
+          "values": {
+            "x1": "-2",
+            "x2": "0",
+            "y1": "4",
+            "y2": "3"
+          }
+        },
+        {
+          "answer": "Answer: y − 4 = 2(x − 0). In slope-intercept form, y = 2x + 4.",
+          "given": "Given: point (0, 4) and slope m = 2.",
+          "mode": "two-points",
+          "steps": [
+            "Substitute into y − y₁ = m(x − x₁): y − 4 = 2(x − 0).",
+            "The point (0, 4) is the y-intercept, so b = 4.",
+            "Solve for y: y = 2x + 4."
+          ],
+          "title": "Example 3 — Anchor on the y-axis",
+          "type": "example",
+          "values": {
+            "x1": "0",
+            "x2": "1",
+            "y1": "4",
+            "y2": "6"
+          }
+        }
+      ],
+      "h2": "Point Slope Form Calculator Examples",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Finite slope required.** Point-slope form needs a finite slope m. A vertical line has no finite slope, so it has no point-slope form; its equation is x = x₁.",
+          "type": "p"
+        },
+        {
+          "text": "**Identical points.** Two identical points do not determine a unique line, so there is no slope and no point-slope form to write.",
+          "type": "p"
+        },
+        {
+          "text": "**Horizontal lines.** A horizontal line has a slope of 0, so its point-slope form is y − y₁ = 0, which simplifies to y = y₁.",
+          "type": "p"
+        },
+        {
+          "text": "**Negative coordinates.** Subtracting a negative coordinate is written as addition — y + 2, not y − −2 — so the form stays readable.",
+          "type": "p"
+        }
+      ],
+      "h2": "Special Cases and Limitations",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "find the slope of a line from two points, an equation, or rise and run.",
+              "href": "/",
+              "name": "Slope Calculator"
+            },
+            {
+              "description": "write a line as y = mx + b.",
+              "href": "/slope-intercept-form-calculator/",
+              "name": "Slope Intercept Form Calculator"
+            },
+            {
+              "description": "find every form of a line from two points.",
+              "href": "/line-equation-calculator/",
+              "name": "Equation of a Line Calculator"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Related Calculators",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Frequently Asked Questions",
+    "items": [
+      {
+        "answer": "Point-slope form is used when you know one point on a line and the slope, but not the y-intercept. It lets you write the equation of the line at once, without finding the intercept first.",
+        "question": "What is point-slope form used for?"
+      },
+      {
+        "answer": "Solve for y: add y₁ to both sides and expand. For example, y − 5 = 3(x − 2) becomes y = 3(x − 2) + 5 = 3x − 6 + 5 = 3x − 1. The slope-intercept form is y = 3x − 1.",
+        "question": "How do you convert point-slope form to slope-intercept form?"
+      },
+      {
+        "answer": "Subtracting a negative number becomes addition: y − (−2) is written as y + 2, and (x − (−3)) is written as (x + 3). The calculator writes the form this way, so you never see a confusing double negative.",
+        "question": "What if the point has negative coordinates?"
+      },
+      {
+        "answer": "No. A vertical line has no finite slope, and point-slope form requires one. A vertical line through the point (x₁, y₁) is written as x = x₁ instead.",
+        "question": "Can you use point-slope form for a vertical line?"
+      },
+      {
+        "answer": "Either point works as the anchor. The two point-slope equations look different — for example, y − 3 = 2(x − 1) and y − 9 = 2(x − 4) — but both simplify to the same slope-intercept form, y = 2x + 1, because they describe the same line.",
+        "question": "Which point do you use when you have two points?"
+      },
+      {
+        "answer": "Point-slope form is built around a known point and a slope: y − y₁ = m(x − x₁). Slope-intercept form is built around the slope and the y-intercept: y = mx + b. Point-slope form is the natural choice when the intercept is unknown; slope-intercept form is the natural choice when you want to read the slope and intercept directly.",
+        "question": "How is point-slope form different from slope-intercept form?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "How to Use the Point Slope Form Calculator",
+    "steps": [
+      {
+        "name": "From a Point and a Slope",
+        "text": "Choose the Point & Slope mode and enter the anchor point and the slope. The calculator writes the point-slope form, then the slope-intercept and standard forms. Drag the anchor point on the graph to reposition the line, or use the slope slider to rotate it around the anchor."
+      },
+      {
+        "name": "From Two Points",
+        "text": "Choose the Two Points mode and enter both points. The calculator finds the slope from the two points and writes the point-slope form using the first point as the anchor. Either point would work — both give the same line."
+      }
+    ]
+  },
+  "tryIt": "Try This Example",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Home"
+    },
+    {
+      "label": "Point Slope Form Calculator"
+    }
+  ],
+  "authorNote": "<strong>Author: James Smith</strong><br />\nMathematical content on this page follows the CalculatorSlope\neditorial standards: formulas are verified, examples are worked\nfrom the calculator itself, and special cases are stated plainly.\nSee the <a href=\"/editorial-policy/\">Editorial Policy</a> for how\nformulas and examples are checked."
+}

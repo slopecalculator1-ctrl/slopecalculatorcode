@@ -1,0 +1,386 @@
+{
+  "backToTop": "Kembali ke atas",
+  "breadcrumbHome": "Beranda",
+  "breadcrumbLabel": "Breadcrumb",
+  "footer": {
+    "allCalculators": "Semua Kalkulator",
+    "browse": "Jelajahi",
+    "calculators": "Kalkulator",
+    "company": "Perusahaan",
+    "contact": "Kontak",
+    "copyright": "© {year} CalculatorSlope. Hak cipta dilindungi.",
+    "description": "Kalkulator kemiringan gratis dengan pecahan eksak, solusi langkah demi langkah, dan grafik interaktif.",
+    "legal": "Legal"
+  },
+  "footerCalculators": [
+    {
+      "group": "Matematika Inti",
+      "links": [
+        {
+          "href": "/",
+          "label": "Kalkulator Kemiringan"
+        },
+        {
+          "href": "/slope-intercept-form-calculator/",
+          "label": "Kalkulator Bentuk Slope-Intercept"
+        },
+        {
+          "href": "/point-slope-form-calculator/",
+          "label": "Kalkulator Bentuk Titik-Kemiringan"
+        },
+        {
+          "href": "/line-equation-calculator/",
+          "label": "Kalkulator Persamaan Garis"
+        },
+        {
+          "href": "/parallel-perpendicular-line-calculator/",
+          "label": "Kalkulator Garis Sejajar dan Tegak Lurus"
+        },
+        {
+          "href": "/table-slope-calculator/",
+          "label": "Kalkulator Kemiringan dari Tabel"
+        },
+        {
+          "href": "/rise-over-run-calculator/",
+          "label": "Kalkulator Kenaikan per Jarak Datar"
+        },
+        {
+          "href": "/average-rate-change-calculator/",
+          "label": "Kalkulator Laju Perubahan"
+        }
+      ]
+    },
+    {
+      "group": "Konversi",
+      "links": [
+        {
+          "href": "/slope-percentage-calculator/",
+          "label": "Kalkulator Persentase Kemiringan"
+        },
+        {
+          "href": "/slope-to-degrees-calculator/",
+          "label": "Kalkulator Kemiringan ke Derajat"
+        },
+        {
+          "href": "/slope-ratio-calculator/",
+          "label": "Kalkulator Rasio Kemiringan"
+        },
+        {
+          "href": "/slope-conversion-calculator/",
+          "label": "Kalkulator Konversi Kemiringan"
+        },
+        {
+          "href": "/slope-grade-calculator/",
+          "label": "Kalkulator Grade Kemiringan"
+        }
+      ]
+    },
+    {
+      "group": "Konstruksi & Bangunan",
+      "links": [
+        {
+          "href": "/roof-pitch-calculator/",
+          "label": "Kalkulator Kemiringan Atap"
+        },
+        {
+          "href": "/ramp-slope-calculator/",
+          "label": "Kalkulator Kemiringan Ramp"
+        },
+        {
+          "href": "/road-slope-calculator/",
+          "label": "Kalkulator Kemiringan Jalan"
+        },
+        {
+          "href": "/drainage-slope-calculator/",
+          "label": "Kalkulator Kemiringan Drainase"
+        },
+        {
+          "href": "/pipe-slope-calculator/",
+          "label": "Kalkulator Kemiringan Pipa"
+        },
+        {
+          "href": "/landscape-slope-calculator/",
+          "label": "Kalkulator Kemiringan Lansekap"
+        }
+      ]
+    },
+    {
+      "group": "Aksesibilitas",
+      "links": [
+        {
+          "href": "/ada-ramp-calculator/",
+          "label": "Kalkulator Ramp ADA"
+        }
+      ]
+    },
+    {
+      "group": "Pengukuran & Satuan",
+      "links": [
+        {
+          "href": "/height-distance-slope-calculator/",
+          "label": "Kalkulator Kemiringan Tinggi & Jarak"
+        },
+        {
+          "href": "/feet-inches-slope-calculator/",
+          "label": "Kalkulator Kemiringan Kaki & Inci"
+        },
+        {
+          "href": "/metric-slope-calculator/",
+          "label": "Kalkulator Kemiringan Metrik"
+        }
+      ]
+    },
+    {
+      "group": "Data & Khusus",
+      "links": [
+        {
+          "href": "/linear-regression-calculator/",
+          "label": "Kalkulator Regresi Linear"
+        },
+        {
+          "href": "/numpy-slope-calculator/",
+          "label": "Kalkulator Kemiringan NumPy"
+        },
+        {
+          "href": "/qgis-slope-calculator/",
+          "label": "Kalkulator Kemiringan QGIS"
+        },
+        {
+          "href": "/desmos-slope-calculator/",
+          "label": "Kalkulator Kemiringan Desmos"
+        },
+        {
+          "href": "/golf-slope-calculator/",
+          "label": "Kalkulator Kemiringan Golf"
+        }
+      ]
+    }
+  ],
+  "footerCompany": [
+    {
+      "href": "/about/",
+      "label": "Tentang Kami"
+    },
+    {
+      "href": "/editorial-policy/",
+      "label": "Kebijakan Editorial"
+    },
+    {
+      "href": "/contact/",
+      "label": "Hubungi Kami"
+    }
+  ],
+  "footerLegal": [
+    {
+      "href": "/privacy-policy/",
+      "label": "Kebijakan Privasi"
+    },
+    {
+      "href": "/terms-of-use/",
+      "label": "Syarat Penggunaan"
+    }
+  ],
+  "languageLabel": "Bahasa",
+  "mainNavLabel": "Navigasi utama",
+  "nav": {
+    "about": "Tentang",
+    "calculators": "Kalkulator",
+    "contact": "Hubungi Kami",
+    "home": "Beranda",
+    "menu": "Menu"
+  },
+  "navGroups": [
+    {
+      "group": "Matematika Inti",
+      "links": [
+        {
+          "href": "/",
+          "label": "Kalkulator Kemiringan"
+        },
+        {
+          "href": "/",
+          "label": "Kalkulator Kemiringan Dua Titik"
+        },
+        {
+          "href": "/",
+          "label": "Kalkulator Kemiringan dari Koordinat"
+        },
+        {
+          "href": "/",
+          "label": "Kalkulator Kemiringan dengan Grafik"
+        },
+        {
+          "href": "/",
+          "label": "Kalkulator Kemiringan Linear"
+        },
+        {
+          "href": "/",
+          "label": "Kalkulator Kemiringan Geometri"
+        },
+        {
+          "href": "/#types-of-slope",
+          "label": "Kalkulator Kemiringan Negatif"
+        },
+        {
+          "href": "/slope-intercept-form-calculator/",
+          "label": "Kalkulator Bentuk Slope-Intercept"
+        },
+        {
+          "href": "/point-slope-form-calculator/",
+          "label": "Kalkulator Bentuk Titik-Kemiringan"
+        },
+        {
+          "href": "/line-equation-calculator/",
+          "label": "Kalkulator Persamaan Garis"
+        },
+        {
+          "href": "/parallel-perpendicular-line-calculator/",
+          "label": "Kalkulator Garis Sejajar dan Tegak Lurus"
+        },
+        {
+          "href": "/table-slope-calculator/",
+          "label": "Kalkulator Kemiringan dari Tabel"
+        },
+        {
+          "href": "/rise-over-run-calculator/",
+          "label": "Kalkulator Kenaikan per Jarak Datar"
+        },
+        {
+          "href": "/average-rate-change-calculator/",
+          "label": "Kalkulator Laju Perubahan"
+        }
+      ]
+    },
+    {
+      "group": "Konversi",
+      "links": [
+        {
+          "href": "/slope-percentage-calculator/",
+          "label": "Kalkulator Persentase Kemiringan"
+        },
+        {
+          "href": "/slope-to-degrees-calculator/",
+          "label": "Kalkulator Kemiringan ke Derajat"
+        },
+        {
+          "href": "/slope-ratio-calculator/",
+          "label": "Kalkulator Rasio Kemiringan"
+        },
+        {
+          "href": "/slope-conversion-calculator/",
+          "label": "Kalkulator Konversi Kemiringan"
+        },
+        {
+          "href": "/slope-grade-calculator/",
+          "label": "Kalkulator Grade Kemiringan"
+        },
+        {
+          "href": "/slope-percentage-calculator/",
+          "label": "Kalkulator Kemiringan Teknik"
+        },
+        {
+          "href": "/slope-percentage-calculator/",
+          "label": "Kalkulator Kemiringan Konstruksi"
+        }
+      ]
+    },
+    {
+      "group": "Konstruksi & Bangunan",
+      "links": [
+        {
+          "href": "/roof-pitch-calculator/",
+          "label": "Kalkulator Kemiringan Atap"
+        },
+        {
+          "href": "/ramp-slope-calculator/",
+          "label": "Kalkulator Kemiringan Ramp"
+        },
+        {
+          "href": "/road-slope-calculator/",
+          "label": "Kalkulator Kemiringan Jalan"
+        },
+        {
+          "href": "/drainage-slope-calculator/",
+          "label": "Kalkulator Kemiringan Drainase"
+        },
+        {
+          "href": "/pipe-slope-calculator/",
+          "label": "Kalkulator Kemiringan Pipa"
+        },
+        {
+          "href": "/landscape-slope-calculator/",
+          "label": "Kalkulator Kemiringan Lansekap"
+        }
+      ]
+    },
+    {
+      "group": "Aksesibilitas",
+      "links": [
+        {
+          "href": "/ada-ramp-calculator/",
+          "label": "Kalkulator Ramp ADA"
+        }
+      ]
+    },
+    {
+      "group": "Pengukuran & Satuan",
+      "links": [
+        {
+          "href": "/height-distance-slope-calculator/",
+          "label": "Kalkulator Kemiringan Tinggi & Jarak"
+        },
+        {
+          "href": "/feet-inches-slope-calculator/",
+          "label": "Kalkulator Kemiringan Kaki & Inci"
+        },
+        {
+          "href": "/metric-slope-calculator/",
+          "label": "Kalkulator Kemiringan Metrik"
+        }
+      ]
+    },
+    {
+      "group": "Data & Khusus",
+      "links": [
+        {
+          "href": "/linear-regression-calculator/",
+          "label": "Kalkulator Regresi Linear"
+        },
+        {
+          "href": "/numpy-slope-calculator/",
+          "label": "Kalkulator Kemiringan NumPy"
+        },
+        {
+          "href": "/qgis-slope-calculator/",
+          "label": "Kalkulator Kemiringan QGIS"
+        },
+        {
+          "href": "/desmos-slope-calculator/",
+          "label": "Kalkulator Kemiringan Desmos"
+        },
+        {
+          "href": "/golf-slope-calculator/",
+          "label": "Kalkulator Kemiringan Golf"
+        }
+      ]
+    },
+    {
+      "group": "Jelajahi",
+      "links": [
+        {
+          "href": "/calculators/",
+          "label": "Semua Kalkulator"
+        }
+      ]
+    }
+  ],
+  "search": {
+    "clearLabel": "Hapus pencarian",
+    "countTemplate": "Menampilkan {shown} dari {total} kalkulator",
+    "label": "Cari kalkulator",
+    "noResultsTemplate": "Tidak ada kalkulator yang cocok dengan “{query}”. Coba pencarian lain.",
+    "placeholder": "Cari kalkulator…"
+  },
+  "skipLink": "Lewati ke konten utama",
+  "useButtonTemplate": "Gunakan {name}"
+}

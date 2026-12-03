@@ -1,0 +1,414 @@
+{
+  "slug": "slope-percentage-calculator",
+  "title": "Slope Percentage Calculator – Convert Slope to Percent 2027",
+  "description": "Convert a slope to a percentage from rise and run, a decimal, or a fraction in 2027 — or convert a slope percentage back to a decimal. Exact fractions.",
+  "h1": "Slope Percentage Calculator",
+  "lead": "The **Slope Percentage Calculator** converts a slope to a percentage from rise and run, a decimal, or a fraction — or converts a slope percentage back to a decimal slope.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Slope percentage calculator",
+      "modeLabel": "Calculator mode",
+      "modeRiseRun": "Rise & Run",
+      "modeDecimal": "Decimal Slope",
+      "modeFractional": "Fraction Slope",
+      "modePercentToDecimal": "Percent to Decimal",
+      "riseLabel": "Rise (vertical change)",
+      "runLabel": "Run (horizontal change)",
+      "decimalLabel": "Slope (decimal)",
+      "numeratorLabel": "Numerator",
+      "denominatorLabel": "Denominator",
+      "percentLabel": "Slope percentage",
+      "inputHintRiseRun": "Enter a number, decimal, or fraction. Use the same unit for rise and run.",
+      "inputHintDecimal": "Enter the slope as a decimal, for example 0.5 or -0.4.",
+      "inputHintFractional": "Enter the slope as a fraction, for example 3 over 2.",
+      "inputHintPercent": "Enter the slope percentage as a number, for example 25 for 25%.",
+      "calculateButton": "Calculate Percentage",
+      "resetButton": "Reset",
+      "tryExampleButton": "Try an Example",
+      "resultsHeading": "Result",
+      "resultLabel": "Slope percentage",
+      "copyButton": "Copy Result",
+      "graphSummary": "Graph",
+      "detailsSummary": "Detailed results",
+      "detailSlopeExact": "Slope (exact fraction)",
+      "detailSlopeDecimal": "Slope (decimal)",
+      "detailSlopePercent": "Slope percentage",
+      "detailRise": "Rise",
+      "detailRun": "Run",
+      "stepsHeading": "Step-by-step solution",
+      "stepsEmpty": "Calculation steps will appear here after you calculate the slope percentage.",
+      "resultEmptyInitial": "Enter the rise and the run to calculate the slope percentage.",
+      "graphTitle": "Slope percentage triangle",
+      "graphDescription": "Interactive slope triangle. Drag the endpoint to change the rise and run; the slope percentage updates with it.",
+      "graphOriginLabel": "O (0, 0)",
+      "graphEmptyText": "Enter values to draw the slope triangle."
+    },
+    "templates": {
+      "errorRunZero": "The slope is undefined because the horizontal change is zero.",
+      "errorDenominatorZero": "The denominator of a fraction cannot be zero.",
+      "errorEmpty": "Check the inputs above — the slope percentage cannot be calculated yet.",
+      "graphDescEmpty": "No triangle is shown yet. Enter valid values to draw the slope triangle.",
+      "primarySubDecimal": "Decimal slope: {slope} ({decimal})",
+      "primarySubPercentToDecimal": "Decimal slope: {slope}",
+      "noteNegative": "Negative slope percentage — the line falls from left to right.",
+      "noteZero": "Zero slope percentage — the line is horizontal.",
+      "notePositive": "Positive slope percentage — the line rises from left to right.",
+      "graphDescRiseRun": "Slope triangle with rise {rise} and run {run}. The slope percentage is {percent}.",
+      "graphDescSlope": "Slope triangle for a slope of {slope}, drawn with run 1 and rise {slope}. The slope percentage is {percent}.",
+      "graphRunLabel": "Run: {run}",
+      "graphRiseLabel": "Rise: {rise}",
+      "graphEndpointAriaDraggable": "Triangle endpoint at run {run}, rise {rise}. Use arrow keys to move it.",
+      "graphEndpointAriaStatic": "Triangle endpoint at run {run}, rise {rise}",
+      "graphEndpointValueText": "run {run}, rise {rise}",
+      "statusResult": "Slope percentage is {percent}.",
+      "statusReset": "Calculator reset. Enter values to calculate the slope percentage.",
+      "copyTitle": "Slope Percentage Calculator — CalculatorSlope",
+      "copyPercent": "Slope percentage: {percent}",
+      "copySlope": "Slope: {slope} (exact), decimal {decimal}",
+      "copyRiseRun": "Rise: {rise}, Run: {run}",
+      "copyRiseRunEmpty": "Rise/Run: —",
+      "copySuccess": "Copied to clipboard.",
+      "copyFailed": "Copy failed — select the results manually.",
+      "stepRiseRun1Title": "Step 1: Identify the rise and the run",
+      "stepRiseRun1Detail": "The rise is {rise} and the run is {run}. Both must use the same unit of length.",
+      "stepRiseRun1Result": "Rise = {rise}, Run = {run}",
+      "stepRiseRun2Title": "Step 2: Write the slope percentage formula",
+      "stepRiseRun2Formula": "Slope % = (Rise / Run) × 100",
+      "stepRiseRun2Detail": "The slope percentage is the slope (rise divided by run) multiplied by 100.",
+      "stepRiseRun3Title": "Step 3: Substitute the values",
+      "stepRiseRun3Substitution": "Slope % = ({rise} / {run}) × 100",
+      "stepRiseRun3Detail": "Replace Rise with {rise} and Run with {run}.",
+      "stepRiseRun4Title": "Step 4: Divide the rise by the run",
+      "stepRiseRun4Detail": "The slope is {rise} / {run} = {slope}.",
+      "stepRiseRun4Result": "Slope = {slope}",
+      "stepRiseRun5Title": "Step 5: Multiply by 100 and state the result",
+      "stepRiseRun5Detail": "{slope} × 100 = {percent}, so the slope percentage is {percentDisplay}.",
+      "stepRiseRun5Result": "Slope % = {percentDisplay}",
+      "stepSlope1Title": "Step 1: Identify the slope",
+      "stepSlope1Detail": "The slope is {slope}.",
+      "stepSlope1Result": "Slope = {slope}",
+      "stepSlope2Title": "Step 2: Write the slope percentage formula",
+      "stepSlope2Formula": "Slope % = m × 100",
+      "stepSlope2Detail": "The slope percentage is the slope multiplied by 100.",
+      "stepSlope3Title": "Step 3: Substitute and state the result",
+      "stepSlope3Substitution": "Slope % = {slope} × 100",
+      "stepSlope3Detail": "{slope} × 100 = {percent}, so the slope percentage is {percentDisplay}.",
+      "stepSlope3Result": "Slope % = {percentDisplay}",
+      "stepPercent1Title": "Step 1: Identify the slope percentage",
+      "stepPercent1Detail": "The slope percentage is {percentDisplay}.",
+      "stepPercent1Result": "Slope % = {percentDisplay}",
+      "stepPercent2Title": "Step 2: Write the conversion formula",
+      "stepPercent2Formula": "Slope (decimal) = Slope % / 100",
+      "stepPercent2Detail": "To convert a percentage back to a decimal slope, divide by 100.",
+      "stepPercent2Result": "Slope = Slope % / 100",
+      "stepPercent3Title": "Step 3: Substitute and state the result",
+      "stepPercent3Substitution": "Slope = {percent} / 100",
+      "stepPercent3Detail": "{percent} / 100 = {slope}, so the decimal slope is {slope}.",
+      "stepPercent3Result": "Slope = {slope}"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-slope-percentage",
+      "h2": "What Is a Slope Percentage?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/slope-percentage-calculator-diagram.svg",
+          "alt": "Slope Percentage Calculator diagram: 25% — rise 5, run 20",
+          "caption": "Slope Percentage Calculator — 25% — rise 5, run 20",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "A slope percentage expresses the slope of a line as a percentage. It is the slope — rise divided by run — multiplied by 100. A slope percentage of 25% means the line rises 25 units for every 100 units it runs horizontally."
+        },
+        {
+          "type": "p",
+          "text": "Slope percentages are a compact way to describe steepness: 0% is flat, 100% rises exactly as much as it runs, and values above 100% rise more than they run. A negative slope percentage describes a line that falls from left to right. A slope percentage is not an angle in degrees — the two measure steepness on different scales."
+        }
+      ]
+    },
+    {
+      "id": "slope-percentage-formula",
+      "h2": "Slope Percentage Formula",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{Slope \\%} = \\frac{\\text{Rise}}{\\text{Run}} \\times 100"
+        },
+        {
+          "type": "p",
+          "text": "From a decimal slope <em>m</em>, the formula is simpler:"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Slope \\%} = m \\times 100"
+        },
+        {
+          "type": "p",
+          "text": "And to go back from a percentage to a decimal slope:"
+        },
+        {
+          "type": "formula",
+          "tex": "m = \\frac{\\text{Slope \\%}}{100}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Symbol",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "<em>Slope %</em>",
+              "Slope percentage"
+            ],
+            [
+              "<em>Rise</em>",
+              "Vertical change"
+            ],
+            [
+              "<em>Run</em>",
+              "Horizontal change (cannot be zero)"
+            ],
+            [
+              "<em>m</em>",
+              "Slope as a decimal (rise / run)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Rise and run must use the same unit of length, because the percentage is a ratio — the units cancel. The run cannot be zero: a vertical line has no finite slope percentage."
+        }
+      ]
+    },
+    {
+      "id": "how-to-calculate",
+      "h2": "How to Use the Slope Percentage Calculator",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "From Rise and Run"
+        },
+        {
+          "type": "p",
+          "text": "Choose the Rise &amp; Run mode, enter the rise and the run, then press Calculate Percentage. The calculator divides the rise by the run and multiplies by 100."
+        },
+        {
+          "type": "h3",
+          "text": "From a Decimal Slope"
+        },
+        {
+          "type": "p",
+          "text": "Choose the Decimal Slope mode and enter the slope, for example 0.5 or −0.4. The calculator multiplies it by 100."
+        },
+        {
+          "type": "h3",
+          "text": "From a Fractional Slope"
+        },
+        {
+          "type": "p",
+          "text": "Choose the Fraction Slope mode and enter the numerator and the denominator, for example 3 over 2. The calculator converts the fraction to a slope and multiplies by 100."
+        },
+        {
+          "type": "h3",
+          "text": "From a Percentage to a Decimal"
+        },
+        {
+          "type": "p",
+          "text": "Choose the Percent to Decimal mode and enter the percentage as a number, for example 25 for 25%. The calculator divides by 100 to give the decimal slope."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Slope Percentage Calculator Examples",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Each example below shows the full calculation. Select &ldquo;Try This Example&rdquo; to load it into the calculator above."
+        },
+        {
+          "type": "example",
+          "title": "Example 1 — Rise 5, run 20",
+          "given": "Given: rise = 5 and run = 20.",
+          "steps": [
+            "Substitute into the formula: Slope % = (5 / 20) × 100.",
+            "Divide: 5 / 20 = 1/4 = 0.25.",
+            "Multiply by 100: 0.25 × 100 = 25."
+          ],
+          "answer": "Answer: 25%. The decimal slope is 0.25.",
+          "mode": "rise-run",
+          "values": {
+            "rise": "5",
+            "run": "20"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Example 2 — Negative slope",
+          "given": "Given: slope = −0.4.",
+          "steps": [
+            "Substitute into the formula: Slope % = −0.4 × 100.",
+            "Multiply: −0.4 × 100 = −40."
+          ],
+          "answer": "Answer: −40%. The line falls from left to right.",
+          "mode": "decimal",
+          "values": {
+            "value": "-0.4"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Example 3 — More than 100%",
+          "given": "Given: slope = 3/2.",
+          "steps": [
+            "Substitute into the formula: Slope % = (3/2) × 100.",
+            "Convert: 3/2 = 1.5.",
+            "Multiply: 1.5 × 100 = 150."
+          ],
+          "answer": "Answer: 150%. The rise is larger than the run, so the percentage exceeds 100%.",
+          "mode": "fractional",
+          "values": {
+            "num": "3",
+            "den": "2"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Example 4 — Percentage back to a decimal",
+          "given": "Given: slope percentage = 25%.",
+          "steps": [
+            "Substitute into the formula: slope = 25 / 100.",
+            "Divide: 25 / 100 = 1/4 = 0.25."
+          ],
+          "answer": "Answer: the decimal slope is 0.25.",
+          "mode": "percent-to-decimal",
+          "values": {
+            "percent": "25"
+          }
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Special Cases and Limitations",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Zero rise.** A rise of 0 with a nonzero run gives a slope percentage of 0% — the line is horizontal."
+        },
+        {
+          "type": "p",
+          "text": "**Zero run.** A run of 0 means the line is vertical. Division by zero is not defined, so there is no finite slope percentage; the calculator reports this instead of showing a number."
+        },
+        {
+          "type": "p",
+          "text": "**Negative values.** A negative rise or a negative run gives a negative slope percentage. The sign tells you whether the line rises or falls from left to right."
+        },
+        {
+          "type": "p",
+          "text": "**Percentages above 100%.** A slope percentage can exceed 100% whenever the rise is larger than the run. This is normal for steep lines and is not an error."
+        },
+        {
+          "type": "p",
+          "text": "**Percentage is not an angle.** A slope percentage and an angle in degrees are different measures of steepness. Converting between them needs the arctangent, not a direct percentage-to-degrees swap."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Related Calculators",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Slope Calculator",
+              "href": "/",
+              "description": "find the slope of a line from two points, an equation, or rise and run, with exact fractions and a graph."
+            },
+            {
+              "name": "Slope to Degrees Calculator",
+              "href": "/slope-to-degrees-calculator/",
+              "description": "convert a slope to an angle in degrees, or an angle to a slope."
+            },
+            {
+              "name": "Rise Over Run Calculator",
+              "href": "/rise-over-run-calculator/",
+              "description": "find the slope, rise, or run from rise over run."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Frequently Asked Questions",
+    "items": [
+      {
+        "question": "How do you convert a slope to a percentage?",
+        "answer": "Multiply the slope by 100. The slope is rise divided by run, so the slope percentage is (rise / run) × 100. For example, a rise of 5 and a run of 20 give a slope of 5 / 20 = 1/4 = 0.25, and 0.25 × 100 = 25%."
+      },
+      {
+        "question": "Can a slope percentage be more than 100%?",
+        "answer": "Yes. A slope percentage above 100% simply means the rise is larger than the run. A rise of 3 and a run of 2 give a slope of 3/2 = 1.5, which is a slope percentage of 150%."
+      },
+      {
+        "question": "Can a slope percentage be negative?",
+        "answer": "Yes. A negative slope gives a negative slope percentage. A slope of −0.4 is a slope percentage of −40%, and it describes a line that falls from left to right."
+      },
+      {
+        "question": "What is the slope percentage when the rise is zero?",
+        "answer": "It is 0%, as long as the run is not zero. A rise of 0 means the line is horizontal, and 0 divided by any nonzero run is 0, so the slope percentage is 0%."
+      },
+      {
+        "question": "What happens when the run is zero?",
+        "answer": "There is no finite slope percentage. A run of zero means the line is vertical, and division by zero is not defined, so the slope — and therefore the slope percentage — is undefined."
+      },
+      {
+        "question": "Is a slope percentage the same as an angle in degrees?",
+        "answer": "No. A slope percentage and an angle in degrees measure steepness in different ways. A 100% slope is a 45° angle, but a 50% slope is about 26.57°, not 50°. Use the <a href=\"/slope-to-degrees-calculator/\">Slope to Degrees Calculator</a> to convert between slopes and angles."
+      },
+      {
+        "question": "How do you convert a slope percentage back to a decimal?",
+        "answer": "Divide the percentage by 100. A slope percentage of 25% is a decimal slope of 25 / 100 = 0.25, and a slope percentage of 150% is a decimal slope of 1.5."
+      }
+    ]
+  },
+  "howto": {
+    "name": "How to Use the Slope Percentage Calculator",
+    "steps": [
+      {
+        "name": "From Rise and Run",
+        "text": "Choose the Rise & Run mode, enter the rise and the run, then press Calculate Percentage. The calculator divides the rise by the run and multiplies by 100."
+      },
+      {
+        "name": "From a Decimal Slope",
+        "text": "Choose the Decimal Slope mode and enter the slope, for example 0.5 or −0.4. The calculator multiplies it by 100."
+      },
+      {
+        "name": "From a Fractional Slope",
+        "text": "Choose the Fraction Slope mode and enter the numerator and the denominator, for example 3 over 2. The calculator converts the fraction to a slope and multiplies by 100."
+      },
+      {
+        "name": "From a Percentage to a Decimal",
+        "text": "Choose the Percent to Decimal mode and enter the percentage as a number, for example 25 for 25%. The calculator divides by 100 to give the decimal slope."
+      }
+    ]
+  },
+  "tryIt": "Try This Example",
+  "breadcrumbs": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Slope Percentage Calculator"
+    }
+  ],
+  "authorNote": "<strong>Author: James Smith</strong><br />\nMathematical content on this page follows the CalculatorSlope\n<a href=\"/editorial-policy/\">editorial standards</a>: formulas are\nverified, examples are worked from the calculator itself, and\nspecial cases are stated plainly."
+}

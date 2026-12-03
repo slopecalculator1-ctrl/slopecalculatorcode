@@ -1,0 +1,410 @@
+{
+  "slug": "slope-to-degrees-calculator",
+  "title": "Kalkulator Kemiringan ke Derajat – Konversi Sudut & Kemiringan 2027",
+  "description": "Konversi kemiringan ke derajat, derajat ke kemiringan, atau persentase kemiringan ke derajat pada 2027. Sudut bertanda dan inklinasi ditampilkan secara terpisah, dengan langkah.",
+  "h1": "Kalkulator Kemiringan ke Derajat",
+  "lead": "**Kalkulator Kemiringan ke Derajat** mengonversi kemiringan ke derajat, derajat ke kemiringan, atau persentase kemiringan ke derajat — dengan sudut bertanda dan inklinasi ditampilkan secara terpisah.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Kalkulator kemiringan ke derajat",
+      "modeLabel": "Mode kalkulator",
+      "modeSlopeToDegrees": "Kemiringan ke Derajat",
+      "modeDegreesToSlope": "Derajat ke Kemiringan",
+      "modePercentToDegrees": "Persen ke Derajat",
+      "slopeLabel": "Kemiringan",
+      "inputHint": "Masukkan angka, desimal, atau pecahan.",
+      "angleLabel": "Sudut (derajat)",
+      "angleHint": "Masukkan sudut dalam derajat. Pada 90° (dan 90° + k · 180°) tangen tidak terdefinisi dan garisnya vertikal.",
+      "sliderLabel": "Sesuaikan sudut",
+      "percentLabel": "Persentase kemiringan",
+      "percentHint": "Masukkan persentase kemiringan sebagai angka, misalnya 100 untuk 100%.",
+      "calculateButton": "Konversi ke Derajat",
+      "resetButton": "Atur Ulang",
+      "tryExampleButton": "Coba Contoh",
+      "resultsHeading": "Hasil",
+      "resultEmptyInitial": "Masukkan kemiringan untuk mengonversinya ke derajat.",
+      "resultLabel": "Sudut bertanda",
+      "copyButton": "Salin Hasil",
+      "graphSummary": "Grafik",
+      "detailsSummary": "Hasil terperinci",
+      "detailSlopeExact": "Kemiringan (pecahan eksak)",
+      "detailSlopeDecimal": "Kemiringan (desimal)",
+      "detailSigned": "Sudut bertanda",
+      "detailInclination": "Inklinasi",
+      "detailPercent": "Persentase kemiringan",
+      "stepsHeading": "Solusi langkah demi langkah",
+      "stepsEmpty": "Langkah perhitungan akan muncul di sini setelah Anda mengonversi kemiringan.",
+      "graphAriaLabel": "Grafik sudut kemiringan interaktif",
+      "graphTitle": "Grafik sudut kemiringan",
+      "graphDescription": "Grafik interaktif yang menampilkan garis kemiringan dan sudutnya terhadap garis horizontal. Seret titik ujung untuk mengubah sudut, atau gunakan tombol panah saat difokuskan.",
+      "graphVerticalTheta": "θ = 90°",
+      "graphUndefinedSlope": "Kemiringan tidak terdefinisi",
+      "graphOriginLabel": "O (0, 0)"
+    },
+    "templates": {
+      "errorSingular": "Tangen tidak terdefinisi pada 90° (dan pada 90° + k · 180°), sehingga sudut ini tidak memiliki kemiringan berhingga — garisnya vertikal.",
+      "errorTangentUndefined": "Tangen tidak terdefinisi pada sudut ini, sehingga garisnya vertikal dan tidak memiliki kemiringan berhingga.",
+      "errorEmpty": "Periksa input di atas — sudut belum dapat dihitung.",
+      "graphDescEmpty": "Belum ada sudut yang ditampilkan. Masukkan nilai yang valid untuk menggambar garis kemiringan dan sudutnya.",
+      "graphDescVertical": "Grafik garis vertikal. Inklinasinya adalah 90° dan kemiringannya tidak terdefinisi.",
+      "graphDescLine": "Grafik garis dengan kemiringan {slope}. Sudut bertandanya adalah {signed} dan inklinasinya adalah {inclination}.",
+      "primaryVertical": "Kemiringan tidak terdefinisi",
+      "primarySubVertical": "Inklinasi: 90° — garisnya vertikal.",
+      "primaryNoteVertical": "Garis vertikal tidak memiliki kemiringan berhingga, sehingga tidak ada sudut kemiringan untuk dikonversi.",
+      "primarySub": "Inklinasi: {inclination} · Kemiringan: {slope}",
+      "primaryNoteNegative": "Kemiringan negatif — sudut bertandanya negatif dan inklinasinya adalah sudut bertanda ditambah 180°.",
+      "primaryNoteZero": "Garis horizontal — kemiringannya 0 dan sudutnya 0°.",
+      "primaryNotePositive": "Kemiringan positif — garis naik dari kiri ke kanan.",
+      "detailSlopeUndefined": "Tidak terdefinisi",
+      "statusVertical": "Garisnya vertikal: inklinasi 90°, kemiringan tidak terdefinisi.",
+      "statusResult": "Sudut bertanda adalah {signed}, inklinasi {inclination}.",
+      "statusReset": "Kalkulator diatur ulang. Masukkan nilai untuk mengonversi antara kemiringan dan derajat.",
+      "copyTitle": "Kalkulator Kemiringan ke Derajat — CalculatorSlope",
+      "copySlope": "Kemiringan: {slope} (eksak), desimal {decimal}",
+      "copySlopeUndefined": "Kemiringan: Tidak terdefinisi (garis vertikal)",
+      "copySigned": "Sudut bertanda: {angle}",
+      "copySignedEmpty": "Sudut bertanda: —",
+      "copyInclination": "Inklinasi: {angle}",
+      "copyInclinationEmpty": "Inklinasi: —",
+      "copySuccess": "Disalin ke papan klip.",
+      "copyFailed": "Penyalinan gagal — pilih hasilnya secara manual.",
+      "graphThetaLabel": "θ = {angle}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphEndpointAriaDraggable": "Titik ujung garis pada sudut bertanda {angle}. Gunakan tombol panah untuk mengubah sudut.",
+      "graphEndpointAriaStatic": "Titik ujung garis pada sudut bertanda {angle}",
+      "stepTitleIdentifySlope": "Langkah 1: Kenali kemiringan",
+      "stepIdentifySlopePercentDetail": "Persentase kemiringannya adalah {percent}%, jadi pertama konversi ke kemiringan desimal: {slope}.",
+      "stepIdentifySlopeDetail": "Kemiringan adalah {slope}.",
+      "stepIdentifySlopeResult": "Kemiringan = {slope}",
+      "stepTitleAngleFormula": "Langkah 2: Tulis rumus sudut",
+      "angleFormula": "θ = arctan(m) × 180 / π",
+      "stepAngleFormulaDetail": "Sudut bertanda θ adalah tangen invers dari kemiringan, dikonversi dari radian ke derajat.",
+      "stepTitleSubstituteSigned": "Langkah 3: Substitusikan dan hitung sudut bertanda",
+      "stepSubstituteSignedFormula": "θ = arctan({slope}) × 180 / π",
+      "stepSubstituteSignedDetail": "Untuk {source}, arctan({slope}) menghasilkan sudut bertanda {angle}. Sudut bertandanya negatif ketika kemiringannya negatif.",
+      "stepSubstituteSignedResult": "Sudut bertanda = {angle}",
+      "stepTitleInclination": "Langkah 4: Temukan inklinasi",
+      "stepInclinationNegativeDetail": "Inklinasi diukur dari sumbu-x positif dalam [0°, 180°), jadi tambahkan 180° ke sudut bertanda negatif: {signed} + 180° = {inclination}.",
+      "stepInclinationPositiveDetail": "Sudut bertandanya sudah berada dalam [0°, 90°], sehingga inklinasinya sama: {inclination}.",
+      "stepInclinationResult": "Inklinasi = {inclination}",
+      "sourcePercent": "persentase kemiringan {percent}% (kemiringan {slope})",
+      "sourceSlope": "kemiringan {slope}",
+      "stepTitleIdentifyAngle": "Langkah 1: Identifikasi sudut",
+      "stepIdentifyAngleDetail": "Sudutnya adalah {angle}. Tangen terdefinisi di sini karena sudutnya bukan 90° + k · 180°.",
+      "stepIdentifyAngleResult": "Sudut = {angle}",
+      "stepTitleSlopeFormula": "Langkah 2: Tulis rumus kemiringan",
+      "slopeFormula": "m = tan(θ × π / 180)",
+      "stepSlopeFormulaDetail": "Kemiringan adalah tangen dari sudut, dengan sudut pertama dikonversi dari derajat ke radian.",
+      "stepTitleSubstituteSlope": "Langkah 3: Substitusikan dan nyatakan hasil",
+      "stepSubstituteSlopeFormula": "m = tan({angle})",
+      "stepSubstituteSlopeDetail": "tan({angle}) = {slope} (kira-kira {decimal}), sehingga kemiringannya adalah {slope}.",
+      "stepSubstituteSlopeResult": "Kemiringan = {slope}",
+      "stepTitleCheckConventions": "Langkah 4: Periksa dua konvensi sudut",
+      "stepCheckDetail": "Garis yang sama memiliki sudut bertanda {signed} dan inklinasi {inclination}.",
+      "stepCheckResult": "Sudut bertanda = {signed}, Inklinasi = {inclination}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Diagram Kalkulator Kemiringan ke Derajat: kemiringan 1 adalah 45° — sudut bertanda dan inklinasi",
+          "caption": "Kalkulator Kemiringan ke Derajat — kemiringan 1 adalah 45° — sudut bertanda dan inklinasi",
+          "height": 300,
+          "src": "/images/slope-to-degrees-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "Konversi kemiringan ke derajat mengubah kemiringan suatu garis — rasio perubahan vertikal terhadap horizontal — menjadi sudut yang dibentuk garis dengan garis horizontal. Konversi ini menggunakan arktangen untuk kemiringan ke derajat, dan tangen untuk derajat ke kemiringan.",
+          "type": "p"
+        },
+        {
+          "text": "Halaman ini menampilkan dua sudut untuk setiap garis, dan memisahkannya. **Sudut bertanda** adalah arctan(m) dan berkisar dari −90° hingga 90°; sudut ini negatif ketika garis turun dari kiri ke kanan. **Inklinasi** adalah garis yang sama yang diukur dari sumbu-x positif dalam [0°, 180°); untuk garis yang turun, inklinasinya adalah sudut bertanda ditambah 180°. Kemiringan −1 karena itu memiliki sudut bertanda −45° dan inklinasi 135° — dua deskripsi dari garis yang sama, bukan dua jawaban berbeda.",
+          "type": "p"
+        }
+      ],
+      "h2": "Apa Itu Konversi Kemiringan ke Derajat?",
+      "id": "what-is-slope-to-degrees"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "\\theta = \\arctan(m) \\times \\frac{180}{\\pi}",
+          "type": "formula"
+        },
+        {
+          "text": "Untuk kembali dari sudut ke kemiringan:",
+          "type": "p"
+        },
+        {
+          "tex": "m = \\tan\\left(\\theta \\times \\frac{\\pi}{180}\\right)",
+          "type": "formula"
+        },
+        {
+          "text": "Dari persentase kemiringan <em>p</em>, konversi ke kemiringan desimal terlebih dahulu:",
+          "type": "p"
+        },
+        {
+          "tex": "\\theta = \\arctan\\left(\\frac{p}{100}\\right) \\times \\frac{180}{\\pi}",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Simbol",
+            "Arti"
+          ],
+          "rows": [
+            [
+              "<em>θ</em>",
+              "Sudut dalam derajat (sudut bertanda, kecuali dinyatakan lain)"
+            ],
+            [
+              "<em>m</em>",
+              "Kemiringan garis"
+            ],
+            [
+              "<em>p</em>",
+              "Persentase kemiringan"
+            ],
+            [
+              "<em>Inklinasi</em>",
+              "Sudut dari sumbu-x positif, dalam [0°, 180°)"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "Tangen tidak terdefinisi pada 90° + k · 180°, sehingga sudut-sudut itu tidak memiliki kemiringan berhingga: garisnya vertikal, dengan inklinasi 90° dan kemiringan yang tidak terdefinisi.",
+          "type": "p"
+        }
+      ],
+      "h2": "Rumus Kemiringan ke Derajat",
+      "id": "slope-to-degrees-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Kemiringan ke Derajat",
+          "type": "h3"
+        },
+        {
+          "text": "Pilih mode Kemiringan ke Derajat, masukkan kemiringan, lalu tekan Konversi ke Derajat. Kalkulator menampilkan sudut bertanda dan inklinasi.",
+          "type": "p"
+        },
+        {
+          "text": "Derajat ke Kemiringan",
+          "type": "h3"
+        },
+        {
+          "text": "Pilih mode Derajat ke Kemiringan dan masukkan sudut dalam derajat, atau gerakkan penggeser sudut. Kalkulator menampilkan kemiringan sebagai pecahan eksak jika memungkinkan, dengan nilai desimalnya di samping. Sudut 90° + k · 180° dilaporkan sebagai garis vertikal tanpa kemiringan berhingga.",
+          "type": "p"
+        },
+        {
+          "text": "Persen ke Derajat",
+          "type": "h3"
+        },
+        {
+          "text": "Pilih mode Persen ke Derajat dan masukkan persentase kemiringan sebagai angka, misalnya 100 untuk 100%. Kalkulator membagi dengan 100 untuk mendapatkan kemiringan desimal, lalu mengambil arktangen.",
+          "type": "p"
+        }
+      ],
+      "h2": "Cara Menggunakan Kalkulator Kemiringan ke Derajat",
+      "id": "how-to-calculate"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Setiap contoh di bawah menunjukkan perhitungan lengkap. Pilih &ldquo;Coba Contoh Ini&rdquo; untuk memuatnya ke kalkulator di atas.",
+          "type": "p"
+        },
+        {
+          "type": "example",
+          "title": "Contoh 1 — Kemiringan 1 adalah 45°",
+          "given": "Diketahui: kemiringan m = 1.",
+          "answer": "Jawaban: sudut bertanda 45°, inklinasi 45°.",
+          "steps": [
+            "Substitusikan ke dalam rumus: θ = arctan(1) × 180 / π.",
+            "arctan(1) = 45°."
+          ],
+          "mode": "slope-to-degrees",
+          "values": {},
+          "attrs": {
+            "slope": "1"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Contoh 2 — Kemiringan 0.5",
+          "given": "Diketahui: kemiringan m = 0.5.",
+          "answer": "Jawaban: sudut bertanda ≈ 26.57°, inklinasi ≈ 26.57°.",
+          "steps": [
+            "Substitusikan ke dalam rumus: θ = arctan(0.5) × 180 / π.",
+            "arctan(0.5) ≈ 26.565°."
+          ],
+          "mode": "slope-to-degrees",
+          "values": {},
+          "attrs": {
+            "slope": "0.5"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Contoh 3 — Kemiringan 100% adalah 45°",
+          "given": "Diketahui: persentase kemiringan = 100%.",
+          "answer": "Jawaban: sudut bertanda 45°, inklinasi 45°.",
+          "steps": [
+            "Konversi ke kemiringan desimal: 100 / 100 = 1.",
+            "Substitusikan: θ = arctan(1) × 180 / π = 45°."
+          ],
+          "mode": "percent-to-degrees",
+          "values": {
+            "percent": "100"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Contoh 4 — 30° ke kemiringan",
+          "given": "Diketahui: sudut θ = 30°.",
+          "answer": "Jawaban: kemiringan ≈ 0.57735.",
+          "steps": [
+            "Substitusikan ke dalam rumus: m = tan(30°).",
+            "tan(30°) = 1/√3 ≈ 0.57735."
+          ],
+          "mode": "degrees-to-slope",
+          "values": {},
+          "attrs": {
+            "angle": "30"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Contoh 5 — Kemiringan negatif, dua sudut",
+          "given": "Diketahui: kemiringan m = −1.",
+          "answer": "Jawaban: sudut bertanda −45°, inklinasi 135°. Keduanya menggambarkan garis turun yang sama.",
+          "steps": [
+            "Substitusikan ke dalam rumus: θ = arctan(−1) × 180 / π.",
+            "arctan(−1) = −45°, sehingga sudut bertandanya adalah −45°.",
+            "Inklinasinya adalah sudut bertanda ditambah 180°: −45° + 180° = 135°."
+          ],
+          "mode": "slope-to-degrees",
+          "values": {},
+          "attrs": {
+            "slope": "-1"
+          }
+        }
+      ],
+      "h2": "Contoh Kalkulator Kemiringan ke Derajat",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Garis horizontal.** Kemiringan 0 menghasilkan sudut bertanda 0° dan inklinasi 0°.",
+          "type": "p"
+        },
+        {
+          "text": "**Garis vertikal.** Garis vertikal memiliki inklinasi 90° dan kemiringan yang tidak terdefinisi. Tidak ada kemiringan berhingga untuk dikonversi, dan memasukkan 90° (atau 270°, atau 90° + k · 180° mana pun) sebagai sudut melaporkan garis sebagai vertikal alih-alih menampilkan angka besar yang menyesatkan.",
+          "type": "p"
+        },
+        {
+          "text": "**Kemiringan negatif.** Kemiringan negatif menghasilkan sudut bertanda negatif. Inklinasinya adalah sudut bertanda ditambah 180°, sehingga tetap berada dalam [0°, 180°). Selalu periksa konvensi yang digunakan suatu hasil sebelum membandingkan sudut.",
+          "type": "p"
+        },
+        {
+          "text": "**Pembulatan.** Sebagian besar kemiringan menghasilkan sudut yang bukan bilangan bulat. Hasil dibulatkan ke dua tempat desimal dan ditandai dengan ≈ jika nilainya perkiraan.",
+          "type": "p"
+        }
+      ],
+      "h2": "Kasus Khusus dan Batasan",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "temukan kemiringan garis dari dua titik, persamaan, atau kenaikan dan jarak datar, dengan pecahan eksak dan grafik.",
+              "href": "/",
+              "name": "Kalkulator Kemiringan"
+            },
+            {
+              "description": "konversi kemiringan ke persentase, atau persentase kembali ke kemiringan desimal.",
+              "href": "/slope-percentage-calculator/",
+              "name": "Kalkulator Persentase Kemiringan"
+            },
+            {
+              "description": "temukan kemiringan, kenaikan, atau jarak datar dari kenaikan per jarak datar.",
+              "href": "/rise-over-run-calculator/",
+              "name": "Kalkulator Kenaikan per Jarak Datar"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Kalkulator Terkait",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Pertanyaan yang Sering Diajukan",
+    "items": [
+      {
+        "answer": "Gunakan arktangen: θ = arctan(m) × 180 / π, dengan m adalah kemiringan. Misalnya, kemiringan 1 menghasilkan arctan(1) = 45°, dan kemiringan 0.5 menghasilkan sekitar 26.57°.",
+        "question": "Bagaimana cara mengonversi kemiringan ke derajat?"
+      },
+      {
+        "answer": "Sudut bertanda adalah arctan(m) dan berkisar dari −90° hingga 90°: sudut ini negatif ketika kemiringannya negatif. Inklinasi adalah garis yang sama yang diukur dari sumbu-x positif dalam [0°, 180°). Untuk kemiringan negatif, inklinasinya adalah sudut bertanda ditambah 180° — misalnya, kemiringan −1 memiliki sudut bertanda −45° dan inklinasi 135°. Keduanya menggambarkan garis yang sama.",
+        "question": "Apa perbedaan antara sudut bertanda dan inklinasi?"
+      },
+      {
+        "answer": "Gunakan tangen: m = tan(θ × π / 180), dengan θ adalah sudut dalam derajat. Misalnya, 30° menghasilkan tan(30°) = 1/√3 ≈ 0.57735, dan 45° menghasilkan tan(45°) = 1.",
+        "question": "Bagaimana cara mengonversi derajat ke kemiringan?"
+      },
+      {
+        "answer": "Kemiringan 100% adalah kemiringan desimal 1, dan arctan(1) = 45°. Secara umum, konversi persentase ke kemiringan desimal terlebih dahulu (bagi dengan 100), lalu ambil arktangen.",
+        "question": "Berapa sudut kemiringan 100%?"
+      },
+      {
+        "answer": "Pada 90° (dan pada 90° + k · 180°) tangen tidak terdefinisi, sehingga tidak ada kemiringan berhingga — garisnya vertikal. Kalkulator melaporkan hal ini secara eksplisit alih-alih menampilkan angka besar yang menyesatkan. Garis vertikal memiliki inklinasi 90° dan kemiringan yang tidak terdefinisi.",
+        "question": "Apa yang terjadi pada 90 derajat?"
+      },
+      {
+        "answer": "Garis horizontal memiliki kemiringan 0, sehingga sudut bertandanya adalah arctan(0) = 0° dan inklinasinya adalah 0°.",
+        "question": "Berapa sudut garis horizontal?"
+      },
+      {
+        "answer": "Tidak. Persentase kemiringan dan sudut dalam derajat mengukur kecuraman pada skala yang berbeda. Kemiringan 100% adalah 45°, tetapi kemiringan 50% adalah sekitar 26.57°, bukan 50°. Konversi persentase ke kemiringan desimal terlebih dahulu, lalu gunakan arktangen.",
+        "question": "Apakah persentase kemiringan sama dengan sudut dalam derajat?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Cara Menggunakan Kalkulator Kemiringan ke Derajat",
+    "steps": [
+      {
+        "name": "Kemiringan ke Derajat",
+        "text": "Pilih mode Kemiringan ke Derajat, masukkan kemiringan, lalu tekan Konversi ke Derajat. Kalkulator menampilkan sudut bertanda dan inklinasi."
+      },
+      {
+        "name": "Derajat ke Kemiringan",
+        "text": "Pilih mode Derajat ke Kemiringan dan masukkan sudut dalam derajat, atau gerakkan penggeser sudut. Kalkulator menampilkan kemiringan sebagai pecahan eksak jika memungkinkan, dengan nilai desimalnya di samping. Sudut 90° + k · 180° dilaporkan sebagai garis vertikal tanpa kemiringan berhingga."
+      },
+      {
+        "name": "Persen ke Derajat",
+        "text": "Pilih mode Persen ke Derajat dan masukkan persentase kemiringan sebagai angka, misalnya 100 untuk 100%. Kalkulator membagi dengan 100 untuk mendapatkan kemiringan desimal, lalu mengambil arktangen."
+      }
+    ]
+  },
+  "tryIt": "Coba Contoh Ini",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Beranda"
+    },
+    {
+      "label": "Kalkulator Kemiringan ke Derajat"
+    }
+  ],
+  "authorNote": "<strong>Penulis: James Smith</strong><br />\nKonten matematika di halaman ini mengikuti CalculatorSlope\n<a href=\"/editorial-policy/\">standar editorial</a>: rumus\ndiverifikasi, contoh dikerjakan dari kalkulator itu sendiri, dan\nkasus-kasus khusus dinyatakan dengan jelas."
+}

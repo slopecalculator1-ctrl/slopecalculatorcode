@@ -1,0 +1,285 @@
+---
+/**
+ * TableGraphCalculator.astro — slope-from-table calculator shell (P02).
+ * Static HTML rendered by Astro; interactivity is wired by
+ * src/lib/calculators/tableGraphCalculator.ts (single shared state:
+ * one table of points; interval slopes, collinearity, selected-pair
+ * slope, graph and steps all come from the same validated view model).
+ * Initial values are the worked example (1,3),(3,7),(5,11) — calculated on load.
+ *
+ * i18n: all static labels come from the `strings` prop (defaults to
+ * EN_STRINGS); initial rendered result text is produced from the same
+ * templates with the worked-example values, so the no-JS render matches
+ * what init() computes. Strings reach the client script through the
+ * JSON script block below — never define:vars (Astro inlines
+ * define:vars scripts verbatim inside an IIFE, so the `import`
+ * statements inside them never run).
+ */
+import {
+	EN_STRINGS,
+	fillTemplate,
+	type TableGraphCalculatorStrings,
+} from '../../lib/calculators/tableGraphCalculator.js';
+import { EN_ERRORS, type SharedErrors } from '../../i18n/errors.js';
+
+interface Props {
+	strings?: TableGraphCalculatorStrings;
+	errors?: SharedErrors;
+}
+const { strings = EN_STRINGS, errors = EN_ERRORS } = Astro.props;
+
+const ui = (key: string): string => strings.ui[key] ?? EN_STRINGS.ui[key] ?? key;
+const tpl = (key: string, vars: Record<string, string> = {}): string =>
+	fillTemplate(strings.templates[key] ?? EN_STRINGS.templates[key] ?? key, vars);
+---
+
+<section class="calc-section" id="table-graph-calculator" aria-labelledby="calculator-heading">
+	<h2 id="calculator-heading" class="visually-hidden">{ui('heading')}</h2>
+
+	<div
+		class="mode-tabs"
+		role="tablist"
+		aria-label={ui('modeTabsLabel')}
+		id="mode-tabs"
+	>
+		<button
+			type="button"
+			role="tab"
+			id="tab-table"
+			aria-selected="true"
+			aria-controls="panel-table"
+			data-mode-tab="table"
+		>
+			{ui('tableTab')}
+		</button>
+		<button
+			type="button"
+			role="tab"
+			id="tab-graph"
+			aria-selected="false"
+			aria-controls="panel-graph"
+			data-mode-tab="graph"
+			tabindex="-1"
+		>
+			{ui('graphTab')}
+		</button>
+	</div>
+
+	<div class="calc-workspace">
+		<div class="calc-card" id="input-panel">
+			<!-- Table input mode -->
+			<div data-mode-panel="table" id="panel-table">
+				<p class="field-hint">
+					{ui('tableHint')}
+				</p>
+				<div class="table-scroll">
+					<table class="table-editor" id="table-editor">
+						<thead>
+							<tr>
+								<th scope="col">{ui('pointAHeader')}</th>
+								<th scope="col">{ui('pointBHeader')}</th>
+								<th scope="col">{ui('xLabel')}</th>
+								<th scope="col">{ui('yLabel')}</th>
+								<th scope="col"><span class="visually-hidden">{ui('removeRowHidden')}</span></th>
+							</tr>
+						</thead>
+						<tbody id="table-body"></tbody>
+					</table>
+				</div>
+				<div class="calc-actions">
+					<button type="button" class="btn btn-secondary" id="add-row">
+						{ui('addRow')}
+					</button>
+				</div>
+				<div id="interval-slopes" class="result-note" aria-live="off"></div>
+			</div>
+
+			<!-- Graph input mode: edit the two selected points directly -->
+			<div data-mode-panel="graph" id="panel-graph" hidden>
+				<p class="field-hint">
+					{ui('graphHint')}
+				</p>
+				<div class="coord-grid">
+					<fieldset class="point-group">
+						<legend>{ui('pointALegend')}</legend>
+						<div class="coord-grid">
+							<div class="field">
+								<label for="tg-ax">{ui('xLabel')}</label>
+								<input
+									id="tg-ax"
+									name="tg-ax"
+									inputmode="decimal"
+									autocomplete="off"
+									value="1"
+									aria-describedby="input-format-hint"
+								/>
+							</div>
+							<div class="field">
+								<label for="tg-ay">{ui('yLabel')}</label>
+								<input
+									id="tg-ay"
+									name="tg-ay"
+									inputmode="decimal"
+									autocomplete="off"
+									value="3"
+									aria-describedby="input-format-hint"
+								/>
+							</div>
+						</div>
+					</fieldset>
+					<fieldset class="point-group">
+						<legend>{ui('pointBLegend')}</legend>
+						<div class="coord-grid">
+							<div class="field">
+								<label for="tg-bx">{ui('xLabel')}</label>
+								<input
+									id="tg-bx"
+									name="tg-bx"
+									inputmode="decimal"
+									autocomplete="off"
+									value="3"
+									aria-describedby="input-format-hint"
+								/>
+							</div>
+							<div class="field">
+								<label for="tg-by">{ui('yLabel')}</label>
+								<input
+									id="tg-by"
+									name="tg-by"
+									inputmode="decimal"
+									autocomplete="off"
+									value="7"
+									aria-describedby="input-format-hint"
+								/>
+							</div>
+						</div>
+					</fieldset>
+				</div>
+				<p class="field-hint" id="input-format-hint">
+					{ui('inputFormatHint')}
+				</p>
+			</div>
+
+			<div class="calc-actions">
+				<button type="button" class="btn btn-primary" id="calculate-btn">
+					{ui('calculate')}
+				</button>
+				<button type="button" class="btn btn-secondary" id="reset-btn">
+					{ui('reset')}
+				</button>
+				<button type="button" class="btn btn-ghost" id="try-example-btn">
+					{ui('tryExample')}
+				</button>
+			</div>
+
+			<div
+				id="calc-error"
+				class="validation-message"
+				role="alert"
+				hidden
+			></div>
+			<p id="result-status" class="visually-hidden" aria-live="polite"></p>
+		</div>
+
+		<div class="calc-card" id="results-panel" aria-labelledby="results-heading">
+			<h3 id="results-heading" class="visually-hidden">{ui('resultsHeading')}</h3>
+			<div id="result-empty" class="result-empty" hidden>
+				{ui('resultEmpty')}
+			</div>
+			<div id="result-content">
+				<p class="result-label">{ui('resultLabel')}</p>
+				<p class="result-primary" id="primary-slope">2</p>
+				<p class="text-small text-muted" id="primary-decimal">
+					{tpl('primaryDecimalExact', { value: '2' })}
+				</p>
+				<p class="result-note" id="primary-note">
+					{ui('primaryNoteConstant')}
+				</p>
+				<div class="calc-actions">
+					<button type="button" class="btn btn-secondary" id="copy-btn">
+						{ui('copyButton')}
+					</button>
+					<span
+						id="copy-feedback"
+						class="text-small text-muted"
+						role="status"
+						aria-live="polite"
+					></span>
+				</div>
+			</div>
+
+			<details id="graph-details" open>
+				<summary>{ui('graphSummary')}</summary>
+				<div class="graph-wrap">
+					<div id="graph-container"></div>
+				</div>
+				<div class="graph-controls">
+					<button type="button" class="btn btn-secondary" id="zoom-in">
+						{ui('zoomIn')}
+					</button>
+					<button type="button" class="btn btn-secondary" id="zoom-out">
+						{ui('zoomOut')}
+					</button>
+					<button type="button" class="btn btn-secondary" id="graph-reset">
+						{ui('graphReset')}
+					</button>
+				</div>
+				<p class="graph-desc" id="tg-graph-desc">
+					{tpl('graphDescConstant', { points: '(1, 3), (3, 7), and (5, 11)', slope: '2' })}
+				</p>
+			</details>
+
+			<details id="details-details" open>
+				<summary>{ui('detailsSummary')}</summary>
+				<dl class="result-grid" id="result-grid">
+					<div class="result-item">
+						<dt>{ui('resClassificationLabel')}</dt>
+						<dd id="res-classification">{ui('classificationConstant')}</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('resIntervalsLabel')}</dt>
+						<dd id="res-intervals">{tpl('intervalSlopeDetail', { a: '1', b: '2', slope: '2' })} · {tpl('intervalSlopeDetail', { a: '2', b: '3', slope: '2' })}</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('resSelectedLabel')}</dt>
+						<dd id="res-selected">{tpl('resSelectedWithClassification', { slope: '2', classification: 'positive slope' })}</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('resEquationLabel')}</dt>
+						<dd id="res-equation">y = 2x + 1</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('resYInterceptLabel')}</dt>
+						<dd id="res-y-intercept">1</dd>
+					</div>
+				</dl>
+			</details>
+		</div>
+	</div>
+
+	<section aria-labelledby="steps-heading" class="calc-card" id="steps-section">
+		<h2 id="steps-heading" class="visually-hidden">{ui('stepsHeading')}</h2>
+		<div id="steps-empty" class="result-empty" hidden>
+			{ui('stepsEmpty')}
+		</div>
+		<ol class="steps" id="steps-list"></ol>
+	</section>
+</section>
+
+<!-- Calculator strings for the client script (same object as the `strings` prop). Read by the module script below. NOT define:vars: Astro inlines define:vars scripts verbatim inside an IIFE, so the `import` inside the module script would never run. -->
+<script type="application/json" id="table-graph-strings" set:html={JSON.stringify(strings)} />
+<script type="application/json" id="table-graph-errors" set:html={JSON.stringify(errors)} />
+
+<script>
+	import { initTableGraphCalculator } from '../../lib/calculators/tableGraphCalculator.js';
+
+	const el = document.getElementById('table-graph-strings');
+	const strings = el ? JSON.parse(el.textContent ?? '{}') : undefined;
+	const errorsEl = document.getElementById('table-graph-errors');
+	const errors = errorsEl ? JSON.parse(errorsEl.textContent ?? '{}') : undefined;
+	initTableGraphCalculator(
+		document.getElementById('table-graph-calculator'),
+		strings,
+		errors,
+	);
+</script>

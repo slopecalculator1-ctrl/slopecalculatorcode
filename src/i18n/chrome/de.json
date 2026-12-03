@@ -1,0 +1,386 @@
+{
+  "backToTop": "Zurück nach oben",
+  "breadcrumbHome": "Startseite",
+  "breadcrumbLabel": "Brotkrumennavigation",
+  "footer": {
+    "allCalculators": "Alle Rechner",
+    "browse": "Durchsuchen",
+    "calculators": "Rechner",
+    "company": "Unternehmen",
+    "contact": "Kontakt",
+    "copyright": "© {year} CalculatorSlope. Alle Rechte vorbehalten.",
+    "description": "Kostenlose Steigungsrechner mit exakten Brüchen, Schritt-für-Schritt-Lösungen und interaktiven Diagrammen.",
+    "legal": "Rechtliches"
+  },
+  "footerCalculators": [
+    {
+      "group": "Kernmathematik",
+      "links": [
+        {
+          "href": "/",
+          "label": "Steigungsrechner"
+        },
+        {
+          "href": "/slope-intercept-form-calculator/",
+          "label": "Rechner für die Steigungs-Achsenabschnittsform"
+        },
+        {
+          "href": "/point-slope-form-calculator/",
+          "label": "Rechner für die Punkt-Steigungs-Form"
+        },
+        {
+          "href": "/line-equation-calculator/",
+          "label": "Geradengleichungs-Rechner"
+        },
+        {
+          "href": "/parallel-perpendicular-line-calculator/",
+          "label": "Rechner für parallele und senkrechte Geraden"
+        },
+        {
+          "href": "/table-slope-calculator/",
+          "label": "Steigungsrechner aus einer Tabelle"
+        },
+        {
+          "href": "/rise-over-run-calculator/",
+          "label": "Rise-over-Run-Rechner"
+        },
+        {
+          "href": "/average-rate-change-calculator/",
+          "label": "Rechner für die Änderungsrate"
+        }
+      ]
+    },
+    {
+      "group": "Umrechnungen",
+      "links": [
+        {
+          "href": "/slope-percentage-calculator/",
+          "label": "Steigungsprozent-Rechner"
+        },
+        {
+          "href": "/slope-to-degrees-calculator/",
+          "label": "Steigungs-zu-Grad-Rechner"
+        },
+        {
+          "href": "/slope-ratio-calculator/",
+          "label": "Steigungsverhältnis-Rechner"
+        },
+        {
+          "href": "/slope-conversion-calculator/",
+          "label": "Steigungsumrechner"
+        },
+        {
+          "href": "/slope-grade-calculator/",
+          "label": "Steigungsgrad-Rechner"
+        }
+      ]
+    },
+    {
+      "group": "Bau & Konstruktion",
+      "links": [
+        {
+          "href": "/roof-pitch-calculator/",
+          "label": "Dachneigungs-Rechner"
+        },
+        {
+          "href": "/ramp-slope-calculator/",
+          "label": "Rampensteigungs-Rechner"
+        },
+        {
+          "href": "/road-slope-calculator/",
+          "label": "Straßensteigungs-Rechner"
+        },
+        {
+          "href": "/drainage-slope-calculator/",
+          "label": "Entwässerungsgefälle-Rechner"
+        },
+        {
+          "href": "/pipe-slope-calculator/",
+          "label": "Rohrgefälle-Rechner"
+        },
+        {
+          "href": "/landscape-slope-calculator/",
+          "label": "Geländeneigungs-Rechner"
+        }
+      ]
+    },
+    {
+      "group": "Barrierefreiheit",
+      "links": [
+        {
+          "href": "/ada-ramp-calculator/",
+          "label": "ADA-Rampen-Rechner"
+        }
+      ]
+    },
+    {
+      "group": "Maße & Einheiten",
+      "links": [
+        {
+          "href": "/height-distance-slope-calculator/",
+          "label": "Steigungsrechner für Höhe und Entfernung"
+        },
+        {
+          "href": "/feet-inches-slope-calculator/",
+          "label": "Steigungsrechner für Fuß und Zoll"
+        },
+        {
+          "href": "/metric-slope-calculator/",
+          "label": "Metrischer Steigungsrechner"
+        }
+      ]
+    },
+    {
+      "group": "Daten & Spezialrechner",
+      "links": [
+        {
+          "href": "/linear-regression-calculator/",
+          "label": "Rechner für lineare Regression"
+        },
+        {
+          "href": "/numpy-slope-calculator/",
+          "label": "NumPy-Steigungsrechner"
+        },
+        {
+          "href": "/qgis-slope-calculator/",
+          "label": "QGIS-Steigungsrechner"
+        },
+        {
+          "href": "/desmos-slope-calculator/",
+          "label": "Desmos-Steigungsrechner"
+        },
+        {
+          "href": "/golf-slope-calculator/",
+          "label": "Golf-Slope-Rechner"
+        }
+      ]
+    }
+  ],
+  "footerCompany": [
+    {
+      "href": "/about/",
+      "label": "Über uns"
+    },
+    {
+      "href": "/editorial-policy/",
+      "label": "Redaktionelle Richtlinien"
+    },
+    {
+      "href": "/contact/",
+      "label": "Kontakt"
+    }
+  ],
+  "footerLegal": [
+    {
+      "href": "/privacy-policy/",
+      "label": "Datenschutzerklärung"
+    },
+    {
+      "href": "/terms-of-use/",
+      "label": "Nutzungsbedingungen"
+    }
+  ],
+  "languageLabel": "Sprache",
+  "mainNavLabel": "Hauptnavigation",
+  "nav": {
+    "about": "Über uns",
+    "calculators": "Rechner",
+    "contact": "Kontakt",
+    "home": "Startseite",
+    "menu": "Menü"
+  },
+  "navGroups": [
+    {
+      "group": "Kernmathematik",
+      "links": [
+        {
+          "href": "/",
+          "label": "Steigungsrechner"
+        },
+        {
+          "href": "/",
+          "label": "Zwei-Punkte-Steigungsrechner"
+        },
+        {
+          "href": "/",
+          "label": "Steigungsrechner aus Koordinaten"
+        },
+        {
+          "href": "/",
+          "label": "Steigungsrechner mit Diagramm"
+        },
+        {
+          "href": "/",
+          "label": "Linearer Steigungsrechner"
+        },
+        {
+          "href": "/",
+          "label": "Geometrie-Steigungsrechner"
+        },
+        {
+          "href": "/#types-of-slope",
+          "label": "Rechner für negative Steigung"
+        },
+        {
+          "href": "/slope-intercept-form-calculator/",
+          "label": "Rechner für die Steigungs-Achsenabschnittsform"
+        },
+        {
+          "href": "/point-slope-form-calculator/",
+          "label": "Rechner für die Punkt-Steigungs-Form"
+        },
+        {
+          "href": "/line-equation-calculator/",
+          "label": "Geradengleichungs-Rechner"
+        },
+        {
+          "href": "/parallel-perpendicular-line-calculator/",
+          "label": "Rechner für parallele und senkrechte Geraden"
+        },
+        {
+          "href": "/table-slope-calculator/",
+          "label": "Steigungsrechner aus einer Tabelle"
+        },
+        {
+          "href": "/rise-over-run-calculator/",
+          "label": "Rise-over-Run-Rechner"
+        },
+        {
+          "href": "/average-rate-change-calculator/",
+          "label": "Rechner für die Änderungsrate"
+        }
+      ]
+    },
+    {
+      "group": "Umrechnungen",
+      "links": [
+        {
+          "href": "/slope-percentage-calculator/",
+          "label": "Steigungsprozent-Rechner"
+        },
+        {
+          "href": "/slope-to-degrees-calculator/",
+          "label": "Steigungs-zu-Grad-Rechner"
+        },
+        {
+          "href": "/slope-ratio-calculator/",
+          "label": "Steigungsverhältnis-Rechner"
+        },
+        {
+          "href": "/slope-conversion-calculator/",
+          "label": "Steigungsumrechner"
+        },
+        {
+          "href": "/slope-grade-calculator/",
+          "label": "Steigungsgrad-Rechner"
+        },
+        {
+          "href": "/slope-percentage-calculator/",
+          "label": "Ingenieur-Steigungsrechner"
+        },
+        {
+          "href": "/slope-percentage-calculator/",
+          "label": "Bau-Steigungsrechner"
+        }
+      ]
+    },
+    {
+      "group": "Bau & Konstruktion",
+      "links": [
+        {
+          "href": "/roof-pitch-calculator/",
+          "label": "Dachneigungs-Rechner"
+        },
+        {
+          "href": "/ramp-slope-calculator/",
+          "label": "Rampensteigungs-Rechner"
+        },
+        {
+          "href": "/road-slope-calculator/",
+          "label": "Straßensteigungs-Rechner"
+        },
+        {
+          "href": "/drainage-slope-calculator/",
+          "label": "Entwässerungsgefälle-Rechner"
+        },
+        {
+          "href": "/pipe-slope-calculator/",
+          "label": "Rohrgefälle-Rechner"
+        },
+        {
+          "href": "/landscape-slope-calculator/",
+          "label": "Geländeneigungs-Rechner"
+        }
+      ]
+    },
+    {
+      "group": "Barrierefreiheit",
+      "links": [
+        {
+          "href": "/ada-ramp-calculator/",
+          "label": "ADA-Rampen-Rechner"
+        }
+      ]
+    },
+    {
+      "group": "Maße & Einheiten",
+      "links": [
+        {
+          "href": "/height-distance-slope-calculator/",
+          "label": "Steigungsrechner für Höhe und Entfernung"
+        },
+        {
+          "href": "/feet-inches-slope-calculator/",
+          "label": "Steigungsrechner für Fuß und Zoll"
+        },
+        {
+          "href": "/metric-slope-calculator/",
+          "label": "Metrischer Steigungsrechner"
+        }
+      ]
+    },
+    {
+      "group": "Daten & Spezialrechner",
+      "links": [
+        {
+          "href": "/linear-regression-calculator/",
+          "label": "Rechner für lineare Regression"
+        },
+        {
+          "href": "/numpy-slope-calculator/",
+          "label": "NumPy-Steigungsrechner"
+        },
+        {
+          "href": "/qgis-slope-calculator/",
+          "label": "QGIS-Steigungsrechner"
+        },
+        {
+          "href": "/desmos-slope-calculator/",
+          "label": "Desmos-Steigungsrechner"
+        },
+        {
+          "href": "/golf-slope-calculator/",
+          "label": "Golf-Slope-Rechner"
+        }
+      ]
+    },
+    {
+      "group": "Durchsuchen",
+      "links": [
+        {
+          "href": "/calculators/",
+          "label": "Alle Rechner"
+        }
+      ]
+    }
+  ],
+  "search": {
+    "clearLabel": "Suche löschen",
+    "countTemplate": "{shown} von {total} Rechnern werden angezeigt",
+    "label": "Rechner suchen",
+    "noResultsTemplate": "Kein Rechner passt zu „{query}“. Versuchen Sie eine andere Suche.",
+    "placeholder": "Rechner suchen…"
+  },
+  "skipLink": "Zum Hauptinhalt springen",
+  "useButtonTemplate": "{name} verwenden"
+}

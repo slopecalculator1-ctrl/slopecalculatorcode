@@ -1,0 +1,400 @@
+{
+  "slug": "rise-over-run-calculator",
+  "title": "Calculateur de pente par montée et course – Pente, montée ou course 2027",
+  "description": "Trouvez la pente, la montée ou la course à partir de la montée et de la course en 2027. Saisissez deux valeurs pour trouver la troisième, avec des fractions exactes, des étapes et un triangle interactif.",
+  "h1": "Calculateur de pente par montée et course",
+  "lead": "Le **calculateur d'élévation par rapport à la course** détermine la pente, la montée ou la course entre la montée et la course. Entrez deux valeurs pour trouver la troisième.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Calculateur d'montée par rapport à la course",
+      "modeLabel": "Mode calculatrice",
+      "modeFindSlope": "Trouver la pente",
+      "modeFindRise": "Trouver la montée",
+      "modeFindRun": "Trouver la course",
+      "riseLabel": "Montée (changement vertical)",
+      "runLabel": "Course (changement horizontal)",
+      "slopeLabel": "Pente",
+      "inputHint": "Entrez un nombre, un nombre décimal ou une fraction.",
+      "findRiseHint": "Entrez la pente et la course pour trouver la montée.",
+      "findRunHint": "Entrez la montée et la pente pour trouver la course.",
+      "calculateButton": "Calculer",
+      "resetButton": "Réinitialiser",
+      "tryExampleButton": "Essayez un exemple",
+      "resultsHeading": "Résultat",
+      "resultEmptyInitial": "Entrez la montée et la course pour trouver la pente.",
+      "resultLabel": "Pente",
+      "copyButton": "Copier le résultat",
+      "graphSummary": "Graphique",
+      "detailsSummary": "Résultats détaillés",
+      "detailSlopeExact": "Pente (fraction exacte)",
+      "detailSlopeDecimal": "Pente (décimale)",
+      "detailRise": "Montée",
+      "detailRun": "Course",
+      "stepsHeading": "Solution étape par étape",
+      "stepsEmpty": "Les étapes de calcul apparaîtront ici après le calcul.",
+      "graphTitle": "S'élever au-dessus du triangle de course",
+      "graphDescription": "Triangle rectangle interactif. Faites glisser le point final pour modifier la montée et la course ; le rapport de pente se met à jour avec lui.",
+      "graphOriginLabel": "O (0, 0)"
+    },
+    "templates": {
+      "errorBothZero": "La montée et la course sont toutes deux nulles, il n'y a donc pas de direction unique ni de pente à calculer.",
+      "errorRunZero": "La pente n'est pas définie car le changement horizontal est nul.",
+      "errorRunUndetermined": "Avec une pente de 0 et une montée de 0, l'course est indéterminée — toute course non nulle donne une pente de 0.",
+      "errorRunNoValid": "Avec une pente de 0, la montée doit être 0. Il n’existe pas de course finie valide pour une montée non nulle.",
+      "errorRunRiseZero": "Avec une montée de 0 et une pente non nulle, il n'y a pas d'course finie valide — une course de 0 laisserait la direction indéfinie.",
+      "errorEmpty": "Vérifiez les entrées ci-dessus – le calcul ne peut pas encore être terminé.",
+      "graphDescEmpty": "Aucun triangle n'est encore affiché. Entrez des valeurs valides pour dessiner le triangle de montée sur course.",
+      "graphDesc": "Triangle rectangle avec montée {rise} et course {run}. La pente est {slope}.",
+      "graphDescUndefined": "Triangle rectangle avec montée {rise} et course {run}. La pente n'est pas définie.",
+      "noteRunZeroRise": "Avec une course de 0, la montée est 0 — mais la montée de 0 avec l'course de 0 ne détermine pas une direction unique.",
+      "primarySubDecimal": "Décimal : {decimal}",
+      "primaryNoteNegative": "Pente négative — la ligne tombe de gauche à droite.",
+      "primaryNoteZero": "Pente nulle — la ligne est horizontale.",
+      "primaryNotePositive": "Pente positive — la ligne monte de gauche à droite.",
+      "primarySubSlopeRun": "Pente : {slope} · Course : {run}",
+      "primaryNoteRise": "Montée = pente × course = {slope} × {run}.",
+      "primarySubSlopeRise": "Pente : {slope} · Montée : {rise}",
+      "primaryNoteRun": "Course = montée / pente = {rise} / {slope}.",
+      "detailSlopeUndefined": "Indéfini",
+      "graphHypotenuse": "m = {slope}",
+      "graphHypotenuseUndefined": "Pente indéfinie",
+      "statusSlope": "La pente est {slope}.",
+      "statusRise": "La montée est {rise}.",
+      "statusRun": "La course est {run}.",
+      "statusReset": "Réinitialisation de la calculatrice. Entrez des valeurs pour calculer l'élévation, la course ou la pente.",
+      "copyTitle": "Calculateur d'montée par rapport à la course - CalculatorSlope",
+      "copySlope": "Pente : {slope} (exacte), décimal {decimal}",
+      "copySlopeUndefined": "Pente : non définie",
+      "copyRise": "Montée : {rise}",
+      "copyRiseEmpty": "Montée : —",
+      "copyRun": "Course : {run}",
+      "copyRunEmpty": "Course : —",
+      "copySuccess": "Copié dans le presse-papiers.",
+      "copyFailed": "Échec de la copie : sélectionnez les résultats manuellement.",
+      "graphRunLabel": "Course : {run}",
+      "graphRiseLabel": "Montée : {rise}",
+      "graphEmptyText": "Entrez des valeurs pour dessiner le triangle de pente.",
+      "graphEndpointAriaDraggable": "Extrémité du triangle à l'course {run}, augmentez {rise}. Utilisez les touches fléchées pour le déplacer.",
+      "graphEndpointAriaStatic": "Extrémité du triangle à l'course {run}, montée {rise}",
+      "graphEndpointValueText": "exécutez {run}, montez {rise}",
+      "stepTitleIdentifyRiseRun": "Étape 1 : Identifier la montée et la course",
+      "stepIdentifyRiseRunDetail": "La montée est {rise} et la course est {run}.",
+      "stepIdentifyRiseRunResult": "Montée = {rise}, Course = {run}",
+      "stepTitleSlopeFormula": "Étape 2 : Écrivez la formule de montée sur course",
+      "slopeFormula": "m = Montée / Course",
+      "stepSlopeFormulaDetail": "La pente est le changement vertical divisé par le changement horizontal.",
+      "stepTitleSubstituteSlope": "Étape 3 : substituer les valeurs",
+      "stepSubstituteSlopeFormula": "m = {rise} / {run}",
+      "stepSubstituteSlopeDetail": "Remplacez la montée par {rise} et la course par {run}.",
+      "stepTitleSimplifySlope": "Étape 4 : Simplifier et énoncer le résultat",
+      "stepSimplifySlopeDetail": "{rise} / {run} se simplifie en {slope}, donc la pente est {slope}.",
+      "stepSimplifySlopeResult": "Pente = {slope}",
+      "stepTitleIdentifySlopeRun": "Étape 1 : Identifier la pente et la course",
+      "stepIdentifySlopeRunDetail": "La pente est {slope} et la conduite est {run}.",
+      "stepIdentifySlopeRunResult": "Pente = {slope}, Course = {run}",
+      "stepTitleRiseFormula": "Étape 2 : écrivez la formule de montée",
+      "riseFormula": "Montée = m × Course",
+      "stepRiseFormulaDetail": "La montée sur la course donne m = Montée / Course, donc multiplier les deux côtés par la course donne Montée = m × Course.",
+      "stepTitleSubstituteRise": "Étape 3 : substituer et énoncer le résultat",
+      "stepSubstituteRiseFormula": "Montée = {slope} × {run}",
+      "stepSubstituteRiseDetail": "{slope} × {run} = {rise}, donc la montée est {rise}.",
+      "stepSubstituteRiseResult": "Montée = {rise}",
+      "stepTitleIdentifyRiseSlope": "Étape 1 : Identifier la montée et la pente",
+      "stepIdentifyRiseSlopeDetail": "La montée est {rise} et la pente est {slope}.",
+      "stepIdentifyRiseSlopeResult": "Montée = {rise}, Pente = {slope}",
+      "stepTitleRunFormula": "Étape 2 : écrivez la formule d'course",
+      "runFormula": "Course = Montée / m",
+      "stepRunFormulaDetail": "La montée sur la course donne m = Montée / Course, donc en réarrangeant on obtient Course = Montée / m.",
+      "stepTitleSubstituteRun": "Étape 3 : substituer et énoncer le résultat",
+      "stepSubstituteRunFormula": "Course = {rise} / {slope}",
+      "stepSubstituteRunDetail": "{rise} / {slope} = {run}, donc l'course est {run}.",
+      "stepSubstituteRunResult": "Course = {run}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Diagramme du Calculateur de pente par montée et course : pente 3/4 - montée 3, course 4",
+          "caption": "Calculateur de montée sur course - pente 3/4 - montée 3, course 4",
+          "height": 300,
+          "src": "/images/rise-over-run-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "L'élévation sur la course est la pente d'une ligne exprimée comme un rapport de deux changements. La **montée** est le changement vertical — jusqu'où la ligne monte ou descend — et la **course** est le changement horizontal — jusqu'où elle va. La pente est la montée divisée par la course.",
+          "type": "p"
+        },
+        {
+          "text": "Le même rapport fonctionne à l'envers : si vous connaissez la pente et la course, la montée correspond au temps de pente parcouru ; si vous connaissez la montée et la pente, la course est la montée divisée par la pente. Cette calculatrice résout les trois directions et refuse les combinaisons qui n'ont pas de réponse valide au lieu d'afficher un nombre trompeur.",
+          "type": "p"
+        }
+      ],
+      "h2": "Qu’est-ce que pente par montée et course ?",
+      "id": "what-is-rise-over-run"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "m = \\frac{\\text{Montée}}{\\text{Course}}",
+          "type": "formula"
+        },
+        {
+          "text": "Réorganisé pour trouver la montée ou la course :",
+          "type": "p"
+        },
+        {
+          "tex": "\\text{Montée} = m \\times \\text{Course}",
+          "type": "formula"
+        },
+        {
+          "tex": "\\text{Course} = \\frac{\\text{Montée}}{m}",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Symbole",
+            "Signification"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Pente de la ligne"
+            ],
+            [
+              "<em>Montée</em>",
+              "Changement vertical"
+            ],
+            [
+              "<em>Course</em>",
+              "Changement horizontal (ne peut pas être nul lors de la recherche de la pente)"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "La course ne peut pas être nulle pour trouver une pente : une droite verticale n’a pas de pente finie. La montée et la course doivent utiliser la même unité, car la pente est un rapport et les unités s’annulent.",
+          "type": "p"
+        }
+      ],
+      "h2": "Formule de montée sur course",
+      "id": "rise-over-run-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Trouver la pente",
+          "type": "h3"
+        },
+        {
+          "text": "Choisissez le mode Rechercher la pente, entrez la montée et la course, puis appuyez sur Calculer. La calculatrice divise la montée par la course et simplifie la fraction.",
+          "type": "p"
+        },
+        {
+          "text": "Trouvez la montée",
+          "type": "h3"
+        },
+        {
+          "text": "Choisissez le mode Trouver la montée et entrez la pente et la course. La calculatrice les multiplie pour donner la montée.",
+          "type": "p"
+        },
+        {
+          "text": "Trouvez la course",
+          "type": "h3"
+        },
+        {
+          "text": "Choisissez le mode Trouver la course et entrez la montée et la pente. La calculatrice divise la montée par la pente pour obtenir le parcours, mais uniquement lorsqu'il existe un parcours valide.",
+          "type": "p"
+        }
+      ],
+      "h2": "Comment utiliser le Calculateur de pente par montée et course",
+      "id": "how-to-calculate"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Chaque exemple ci-dessous montre le calcul complet. Sélectionnez &ldquo;Try This Sample&rdquo; pour le charger dans la calculatrice ci-dessus.",
+          "type": "p"
+        },
+        {
+          "type": "example",
+          "title": "Exemple 1 — Trouver la pente",
+          "given": "Étant donné : montée = 6 et course = 8.",
+          "answer": "Réponse : m = 3/4 = 0.75.",
+          "steps": [
+            "Remplacez dans la formule : m = 6 / 8.",
+            "Simplifiez : divisez le numérateur et le dénominateur par 2."
+          ],
+          "mode": "find-slope",
+          "values": {
+            "rise": "6",
+            "run": "8"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Exemple 2 — Trouver la montée",
+          "given": "Étant donné : pente m = 2 et course = 5.",
+          "answer": "Réponse : montée = 10.",
+          "steps": [
+            "Remplacez dans la formule : montée = 2 × 5.",
+            "Multiplier : 2 × 5 = 10."
+          ],
+          "mode": "find-rise",
+          "values": {},
+          "attrs": {
+            "slope-rise": "2",
+            "run-rise": "5"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Exemple 3 — Rechercher l'course",
+          "given": "Étant donné : montée = 12 et pente m = 3.",
+          "answer": "Réponse : course = 4.",
+          "steps": [
+            "Remplacez dans la formule : course = 12 / 3.",
+            "Divisez : 12 / 3 = 4."
+          ],
+          "mode": "find-run",
+          "values": {},
+          "attrs": {
+            "rise-run": "12",
+            "slope-run": "3"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Exemple 4 — L'course de zéro n'a pas de pente",
+          "given": "Étant donné : montée = 7 et course = 0.",
+          "answer": "Réponse : la pente n'est pas définie. La ligne est verticale.",
+          "steps": [
+            "Remplacez dans la formule : m = 7 / 0.",
+            "La division par zéro n'est pas définie."
+          ],
+          "mode": "find-slope",
+          "values": {
+            "rise": "7",
+            "run": "0"
+          }
+        }
+      ],
+      "h2": "Exemples de calculateur d'montée par rapport à la course",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Course de zéro.** Une course de 0 ne donne aucune pente finie. La ligne est verticale et la pente n'est pas définie.",
+          "type": "p"
+        },
+        {
+          "text": "**Montez et courez tous deux à zéro.** Lorsque la montée et la course sont toutes deux 0, il n'y a pas de direction unique ni de pente à calculer.",
+          "type": "p"
+        },
+        {
+          "text": "**Trouver l'course avec une pente nulle.** Avec une pente de 0 et une montée de 0, l'course est indéterminée : toute course non nulle donne une pente de 0. Avec une pente de 0 et une montée non nulle, il n'y a pas d'course finie valide.",
+          "type": "p"
+        },
+        {
+          "text": "**Trouver l'course avec une élévation de zéro.** Avec une élévation de 0 et une pente non nulle, il n'y a pas d'course finie valide : une course de 0 laisserait la direction indéfinie, et toute autre course donnerait une pente de 0, pas la pente entrée.",
+          "type": "p"
+        },
+        {
+          "text": "**Valeurs négatives.** Une montée négative ou une analyse négative donne une pente négative. Le triangle trace la direction signée, donc une ligne descendante montre une jambe descendante.",
+          "type": "p"
+        }
+      ],
+      "h2": "Cas particuliers et limitations",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "trouver la pente d’une droite à partir de deux points, d’une équation, ou de la montée et de la course, avec des fractions exactes et un graphique.",
+              "href": "/",
+              "name": "Calculateur de pente"
+            },
+            {
+              "description": "convertir une pente en pourcentage, ou un pourcentage en pente décimale.",
+              "href": "/slope-percentage-calculator/",
+              "name": "Calculateur de pente en pourcentage"
+            },
+            {
+              "description": "convertir une pente en angle en degrés ou un angle en pente.",
+              "href": "/slope-to-degrees-calculator/",
+              "name": "Calculateur de conversion pente en degrés"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Calculatrices associées",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Questions fréquentes",
+    "items": [
+      {
+        "answer": "La montée sur la course est la pente d'une ligne écrite sous forme de rapport : le changement vertical (montée) divisé par le changement horizontal (course). Une montée de 6 et une séquence de 8 donnent une pente de 6 / 8 = 3/4.",
+        "question": "Qu’est-ce que la montée sur course ?"
+      },
+      {
+        "answer": "Divisez la montée par la course : m = montée / course. Par exemple, une montée de 6 et une course de 8 donnent m = 6 / 8 = 3/4 = 0.75.",
+        "question": "Comment trouver la pente depuis la montée et la course ?"
+      },
+      {
+        "answer": "Multipliez la pente par la course : montée = m × course. Par exemple, une pente de 2 et une séquence de 5 donnent une élévation de 2 × 5 = 10.",
+        "question": "Comment trouver la montée quand on connaît la pente et la course ?"
+      },
+      {
+        "answer": "Divisez la montée par la pente : course = montée / m. Par exemple, une montée de 12 et une pente de 3 donnent une séquence de 12 / 3 = 4.",
+        "question": "Comment trouver la course quand on connaît la montée et la pente ?"
+      },
+      {
+        "answer": "Il n’y a pas de pente finie. Une course de zéro signifie que la ligne est verticale et que la division par zéro n'est pas définie, donc la pente n'est pas définie.",
+        "question": "Que se passe-t-il lorsque la course est nulle ?"
+      },
+      {
+        "answer": "Seulement parfois. Avec une pente de 0 et une montée de 0, l'course est indéterminée — toute course non nulle donne une pente de 0. Avec une pente de 0 et une montée non nulle, il n'y a pas du tout d'course finie valide.",
+        "question": "La course peut-elle être trouvée lorsque la pente est nulle ?"
+      },
+      {
+        "answer": "Une montée négative signifie que la ligne descend à mesure que x augmente ; une course négative signifie que le changement horizontal est mesuré dans la direction opposée. L’une ou l’autre rend la pente négative, et le triangle de cette page dessine la direction signée.",
+        "question": "Que signifie une montée ou une montée négative ?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Comment utiliser le Calculateur de pente par montée et course",
+    "steps": [
+      {
+        "name": "Trouver la pente",
+        "text": "Choisissez le mode Rechercher la pente, entrez la montée et la course, puis appuyez sur Calculer. La calculatrice divise la montée par la course et simplifie la fraction."
+      },
+      {
+        "name": "Trouvez la montée",
+        "text": "Choisissez le mode Trouver la montée et entrez la pente et la course. La calculatrice les multiplie pour donner la montée."
+      },
+      {
+        "name": "Trouvez la course",
+        "text": "Choisissez le mode Trouver la course et entrez la montée et la pente. La calculatrice divise la montée par la pente pour obtenir le parcours, mais uniquement lorsqu'il existe un parcours valide."
+      }
+    ]
+  },
+  "tryIt": "Essayer cet exemple",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Accueil"
+    },
+    {
+      "label": "Calculateur de pente par montée et course"
+    }
+  ],
+  "authorNote": "<strong>Auteur : James Smith</strong><br />\nLe contenu mathématique de cette page suit les <a href=\"/editorial-policy/\">normes éditoriales</a> de CalculatorSlope : les formules sont vérifiées, les exemples sont tirés de la calculatrice elle-même et les cas particuliers sont indiqués clairement."
+}

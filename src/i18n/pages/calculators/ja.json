@@ -1,0 +1,266 @@
+{
+  "slug": "calculators",
+  "title": "すべての傾き計算機 – 28ツール、ステップとグラフ 2027",
+  "description": "2027年、CalculatorSlopeのすべての傾き計算機をご覧ください。基礎数学、変換、建設、アクセシビリティ、測定、データツールがあり、それぞれにステップがあります。",
+  "h1": "すべての傾き計算機",
+  "lead": "CalculatorSlopeのすべての<strong>傾き計算機</strong>を、用途別にグループ化しました。各ツールはインタラクティブで、計算過程をステップバイステップで示し、無料で使えます。",
+  "leadInReading": true,
+  "introBlocks": [
+    {
+      "type": "visual",
+      "src": "/images/slope-calculators-diagram.svg",
+      "alt": "傾き計算機の図: 28の計算機 — 基礎数学、変換、建設など",
+      "caption": "傾き計算機 — 28の計算機 — 基礎数学、変換、建設など",
+      "width": 480,
+      "height": 300
+    },
+    {
+      "type": "p",
+      "text": "以下の一部の項目は同じ計算機を指しています。同じことを求めるものだからです。1つの意図には1つのツールが対応します。2点間の傾き、座標からの傾き、グラフ付きの傾きについて重複するページはありません。これらはすべてメインの傾き計算機にあります。"
+    },
+    {
+      "type": "search"
+    }
+  ],
+  "sections": [],
+  "tryIt": "この例を試す",
+  "breadcrumbs": [
+    {
+      "label": "ホーム",
+      "href": "/"
+    },
+    {
+      "label": "傾き計算機"
+    }
+  ],
+  "authorNote": "<strong>著者: James Smith</strong><br />\nこのウェブサイトの数学コンテンツは、\nCalculatorSlopeの\n<a href=\"/editorial-policy/\">編集基準</a>に従っています。公式は\n検証され、例は計算機自体から作成され、\n特殊なケースは明確に述べられています。",
+  "relatedGroups": [
+    {
+      "heading": "基礎数学",
+      "entries": [
+        {
+          "name": "傾き計算機",
+          "href": "/",
+          "description": "2点、方程式、グラフ、または上昇と水平距離から、正確な分数、ステップ、インタラクティブなグラフとともに直線の傾きを求めます。"
+        },
+        {
+          "name": "2点間の傾き計算機",
+          "href": "/",
+          "description": "2点間の傾きを求めます。メインの傾き計算機で提供されます。",
+          "sameIntent": "傾き計算機"
+        },
+        {
+          "name": "座標からの傾き計算機",
+          "href": "/",
+          "description": "2点の座標から傾きを求めます。メインの傾き計算機で提供されます。",
+          "sameIntent": "傾き計算機"
+        },
+        {
+          "name": "グラフ付き傾き計算機",
+          "href": "/",
+          "description": "ドラッグ可能な点があるインタラクティブなグラフで傾きを求めます。メインの傾き計算機のグラフモードで提供されます。",
+          "sameIntent": "傾き計算機"
+        },
+        {
+          "name": "直線の傾き計算機",
+          "href": "/",
+          "description": "直線の傾きを求めます。メインの傾き計算機で提供されます。",
+          "sameIntent": "傾き計算機"
+        },
+        {
+          "name": "幾何学の傾き計算機",
+          "href": "/",
+          "description": "座標平面上の直線の傾きを求めます。メインの傾き計算機で提供されます。",
+          "sameIntent": "傾き計算機"
+        },
+        {
+          "name": "負の傾き計算機",
+          "href": "/",
+          "description": "負の傾き（左から右へ下がる直線）を求めて理解します。メインの傾き計算機の「傾きの種類」セクションで提供されます。",
+          "sameIntent": "傾き計算機"
+        },
+        {
+          "name": "傾き切片形計算機",
+          "href": "/slope-intercept-form-calculator/",
+          "description": "y = mx + b形の直線の傾きとy切片を求めます。"
+        },
+        {
+          "name": "点斜式計算機",
+          "href": "/point-slope-form-calculator/",
+          "description": "点と傾きから直線を点斜式で書きます。"
+        },
+        {
+          "name": "直線の方程式計算機",
+          "href": "/line-equation-calculator/",
+          "description": "2点から直線の方程式を、傾き切片形、点斜式、標準形で求めます。"
+        },
+        {
+          "name": "平行線と垂直線の計算機",
+          "href": "/parallel-perpendicular-line-calculator/",
+          "description": "与えられた直線に平行または垂直で、ある点を通る直線を求めます。"
+        },
+        {
+          "name": "表からの傾き計算機",
+          "href": "/table-slope-calculator/",
+          "description": "値の表から傾きを求め、グラフも一緒に表示します。"
+        },
+        {
+          "name": "上昇÷水平距離計算機",
+          "href": "/rise-over-run-calculator/",
+          "description": "他の2つの値から傾き、上昇、または水平距離を求めます。"
+        },
+        {
+          "name": "変化率計算機",
+          "href": "/average-rate-change-calculator/",
+          "description": "区間における関数の平均変化率を求めます。"
+        }
+      ]
+    },
+    {
+      "heading": "変換",
+      "entries": [
+        {
+          "name": "傾きパーセント計算機",
+          "href": "/slope-percentage-calculator/",
+          "description": "傾きをパーセント勾配に変換し、パーセント勾配を傾きに戻します。"
+        },
+        {
+          "name": "傾き角度計算機",
+          "href": "/slope-to-degrees-calculator/",
+          "description": "傾きを度単位の角度に変換し、角度を傾きに戻します。"
+        },
+        {
+          "name": "傾き比率計算機",
+          "href": "/slope-ratio-calculator/",
+          "description": "傾きを1:12のような比率で表します。"
+        },
+        {
+          "name": "傾き変換計算機",
+          "href": "/slope-conversion-calculator/",
+          "description": "傾きをパーセント、角度、比率、小数の間で変換します。"
+        },
+        {
+          "name": "傾き勾配計算機",
+          "href": "/slope-grade-calculator/",
+          "description": "上昇と水平距離から傾きの勾配をパーセントで求めます。"
+        },
+        {
+          "name": "工学用傾き計算機",
+          "href": "/slope-percentage-calculator/",
+          "description": "工学用に傾きをパーセント勾配で求めます。傾きパーセント計算機で提供されます。",
+          "sameIntent": "傾きパーセント計算機"
+        },
+        {
+          "name": "建設用傾き計算機",
+          "href": "/slope-percentage-calculator/",
+          "description": "建設用に傾きをパーセント勾配で求めます。傾きパーセント計算機で提供されます。",
+          "sameIntent": "傾きパーセント計算機"
+        }
+      ]
+    },
+    {
+      "heading": "建設と建築",
+      "entries": [
+        {
+          "name": "屋根勾配計算機",
+          "href": "/roof-pitch-calculator/",
+          "description": "上昇と水平距離から屋根勾配を、比率または角度で求めます。"
+        },
+        {
+          "name": "ランプ勾配計算機",
+          "href": "/ramp-slope-calculator/",
+          "description": "上昇と水平距離からランプの傾きをチェックします。"
+        },
+        {
+          "name": "道路勾配計算機",
+          "href": "/road-slope-calculator/",
+          "description": "上昇と水平距離から道路の勾配を求めます。"
+        },
+        {
+          "name": "排水勾配計算機",
+          "href": "/drainage-slope-calculator/",
+          "description": "落差と距離から、水を排水するために必要な勾配を求めます。"
+        },
+        {
+          "name": "パイプ勾配計算機",
+          "href": "/pipe-slope-calculator/",
+          "description": "落差と距離からパイプの勾配を求めます。"
+        },
+        {
+          "name": "造園勾配計算機",
+          "href": "/landscape-slope-calculator/",
+          "description": "造園と整地のために地面の勾配を求めます。"
+        }
+      ]
+    },
+    {
+      "heading": "アクセシビリティ",
+      "entries": [
+        {
+          "name": "ADAランプ計算機",
+          "href": "/ada-ramp-calculator/",
+          "description": "ランプをADAの最大勾配1:12（8.33%）と照らし合わせてチェックします。"
+        }
+      ]
+    },
+    {
+      "heading": "測定と単位",
+      "entries": [
+        {
+          "name": "高さと距離の傾き計算機",
+          "href": "/height-distance-slope-calculator/",
+          "description": "他の2つの値から高さ、距離、または傾きを求めます。"
+        },
+        {
+          "name": "フィートとインチの傾き計算機",
+          "href": "/feet-inches-slope-calculator/",
+          "description": "フィートとインチの入力で傾きを計算します。"
+        },
+        {
+          "name": "メートル法の傾き計算機",
+          "href": "/metric-slope-calculator/",
+          "description": "メートル法の単位で傾きを計算します。"
+        }
+      ]
+    },
+    {
+      "heading": "データと専門分野",
+      "entries": [
+        {
+          "name": "直線回帰計算機",
+          "href": "/linear-regression-calculator/",
+          "description": "データ点の集合に最小二乗法の最適な直線を当てはめ、R²と残差を示します。"
+        },
+        {
+          "name": "NumPy傾き計算機",
+          "href": "/numpy-slope-calculator/",
+          "description": "NumPyの方法で傾きを求めます。データ用の実行可能なnp.polyfitコード付きです。"
+        },
+        {
+          "name": "QGIS傾き計算機",
+          "href": "/qgis-slope-calculator/",
+          "description": "QGISのように標高データから地形の傾きを計算します。"
+        },
+        {
+          "name": "Desmos傾き計算機",
+          "href": "/desmos-slope-calculator/",
+          "description": "Desmosの方法で点または方程式から傾きを求めます。ドラッグ可能なグラフ付きです。"
+        },
+        {
+          "name": "ゴルフ傾き計算機",
+          "href": "/golf-slope-calculator/",
+          "description": "スロープレーティングからゴルフのハンディキャップ・ディファレンシャルまたはコースハンディキャップを計算します。"
+        }
+      ]
+    }
+  ],
+  "relatedGroupsStyle": "list",
+  "search": {
+    "label": "計算機を検索",
+    "placeholder": "計算機を検索…",
+    "clearLabel": "検索をクリア",
+    "countTemplate": "{total}件の計算機のうち{shown}件を表示しています",
+    "noResultsTemplate": "&ldquo;{query}&rdquo;に一致する計算機はありません。別の検索を試してください。",
+    "targetId": "directory-groups"
+  }
+}

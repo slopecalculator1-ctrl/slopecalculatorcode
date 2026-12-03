@@ -1,0 +1,391 @@
+{
+  "slug": "numpy-slope-calculator",
+  "title": "NumPy Slope Calculator – polyfit Slope, Intercept & R² 2027",
+  "description": "Calculate slope the NumPy way in 2027: the least-squares fit from np.polyfit(x, y, 1). Enter data points, get slope, intercept, R², and copy runnable code.",
+  "h1": "NumPy Slope Calculator",
+  "lead": "The **NumPy Slope Calculator** calculates slope the NumPy way. Enter your data points and the calculator fits the least-squares line — exactly what <code>np.polyfit(x, y, 1)</code> computes — and shows you the runnable Python code for the same numbers.",
+  "calculator": {
+    "ui": {
+      "graphBestFitLabel": "Best-fit line",
+      "graphEmptyText": "Enter at least two points to draw the scatter plot.",
+      "calculatorHeading": "NumPy slope calculator",
+      "modeLabel": "Calculator mode",
+      "modeData": "Data Points",
+      "modeTwoPoints": "Two Points",
+      "pointsLabel": "Data points (x, y)",
+      "pointsHint": "Enter one point per line as x, y — for example \"1, 1.9\". Numbers, decimals, and fractions are accepted.",
+      "hintTwoPoints": "Enter two points to calculate the slope between them. With exactly two points, np.polyfit returns the exact line through them.",
+      "pointALegend": "Point A",
+      "pointBLegend": "Point B",
+      "inputHint": "Enter a number, decimal, or fraction.",
+      "calculateButton": "Calculate Slope",
+      "resetButton": "Reset",
+      "tryExampleButton": "Try an Example",
+      "codeTitle": "Python code for these numbers",
+      "copyCodeButton": "Copy Code",
+      "codeHint": "Run this code in Python with NumPy installed and it prints the same slope and intercept shown above.",
+      "resultsHeading": "Result",
+      "resultEmptyInitial": "Enter data points to calculate the slope.",
+      "resultLabel": "Slope (np.polyfit)",
+      "copyButton": "Copy Result",
+      "graphSummary": "Graph",
+      "detailsSummary": "Detailed results",
+      "detailSlope": "Slope (exact)",
+      "detailIntercept": "Y-intercept (exact)",
+      "detailEquation": "Fitted line",
+      "detailRSquared": "R²",
+      "detailCorrelation": "Correlation (r)",
+      "detailPointsUsed": "Points used",
+      "stepsHeading": "Step-by-step solution",
+      "stepsEmpty": "Calculation steps will appear here after you calculate the slope."
+    },
+    "templates": {
+      "lineEnterEachPointAs": "Line {p0}: enter each point as x, y (for example \"1, 1.9\").",
+      "line": "Line {p0}: {p1}",
+      "enterAtLeastTwoPoints": "Enter at least two points, one per line.",
+      "step1ReadTheData": "Step 1: Read the data into two arrays",
+      "thereArePointsInNumPy": "There are {p0} points. In NumPy they become x = {p1} and y = {p2}.",
+      "n": "N = {p0}",
+      "step2FitWithNp": "Step 2: Fit with np.polyfit(x, y, 1)",
+      "mNΣxyΣxΣyNΣx²Σx": "m = (NΣxy − ΣxΣy) / (NΣx² − (Σx)²)",
+      "npPolyfitWithDegree1": "np.polyfit with degree 1 fits y = mx + b by least squares: it chooses the slope and intercept that minimize the sum of squared residuals. The formula above is what it computes internally.",
+      "slopeInterceptNpPolyfitX": "slope, intercept = np.polyfit(x, y, 1)",
+      "step3StateTheSlope": "Step 3: State the slope and intercept",
+      "theFittedSlopeIsAnd": "The fitted slope is {p0} and the intercept is {p1}.",
+      "slopeIntercept": "Slope = {p0}, Intercept = {p1}",
+      "step4CheckTheFit": "Step 4: Check the fit with R²",
+      "r²1SSresSStot": "R² = 1 − SSres / SStot",
+      "allYValuesAreEqual": "All y values are equal, so there is no variation in y for the line to explain. R² is undefined here, not 0 or 1.",
+      "r²MeansAboutOfThe": "R² = {p0} means about {p1}% of the variation in y is explained by the fitted line.",
+      "r²IsUndefinedAllY": "R² is undefined (all y values are equal).",
+      "r²": "R² = {p0}",
+      "enterTwoDistinctPointsTo": "Enter two distinct points to determine a unique line.",
+      "theSlopeIsUndefinedBecause": "The slope is undefined because the horizontal change is zero.",
+      "step1ApplyTheSlope": "Step 1: Apply the slope formula",
+      "mY₂Y₁X₂X₁": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "m": "m = ({p0} − {p1}) / ({p2} − {p3})",
+      "theRiseIsAndThe": "The rise is {p0} and the run is {p1}.",
+      "m2": "m = {p0}",
+      "step2FindTheIntercept": "Step 2: Find the intercept",
+      "bY₁MX₁": "b = y₁ − m·x₁",
+      "b": "b = {p0} − {p1} × {p2}",
+      "theInterceptIsTheY": "The intercept is the y value where the line crosses the y-axis.",
+      "b2": "b = {p0}",
+      "step3CompareWithNp": "Step 3: Compare with np.polyfit",
+      "withExactlyTwoPointsNp": "With exactly two points, np.polyfit(x, y, 1) returns the exact line through them, so it gives the same slope and intercept. R² is 1 because both points lie exactly on the line.",
+      "r²1": "{p0}, R² = 1",
+      "scatterPlotWithBestFit": "Scatter plot with best-fit line",
+      "scatterPlotOfTheData": "Scatter plot of the data points with the least-squares best-fit line. Drag a point to change it, or use the arrow keys when a point is focused.",
+      "checkTheInputsAboveThe": "Check the inputs above — the slope cannot be calculated yet.",
+      "noScatterPlotIsShown": "No scatter plot is shown yet. Enter valid values to draw the points.",
+      "interceptTheFittedLineIs": "Intercept: {p0} — the fitted line is {p1}.",
+      "nearPerfectFitThePoints": "Near-perfect fit — the points lie almost exactly on the fitted line, as np.polyfit reports.",
+      "moderateFitTheLineCaptures": "Moderate fit — the line captures the trend, with scatter around it.",
+      "weakFitAStraightLine": "Weak fit — a straight line explains only part of the variation.",
+      "theFittedLineIsHorizontal": "The fitted line is horizontal because every y value is the same.",
+      "undefined": "Undefined",
+      "scatterPlotOfPointsWith": "Scatter plot of {p0} points with the best-fit line {p1}. ",
+      "r²IsUndefinedBecauseAll": "R² is undefined because all y values are equal.",
+      "r²2": "R² = {p0}.",
+      "slopeIs": "Slope is {p0}.",
+      "enterDataPointsToCalculate": "Enter data points to calculate the slope.",
+      "calculatorResetEnterValuesTo": "Calculator reset. Enter values to calculate the slope.",
+      "copiedToClipboard": "Copied to clipboard.",
+      "copyFailedSelectTheText": "Copy failed — select the text manually.",
+      "numpySlopeCalculatorCalculatorSlope": "NumPy Slope Calculator — CalculatorSlope",
+      "points": "Points: {p0}",
+      "slope": "Slope: {p0}",
+      "intercept": "Intercept: {p0}",
+      "equation": "Equation: {p0}",
+      "r²UndefinedAllYValues": "R²: undefined (all y values are equal)",
+      "r²3": "R²: {p0}",
+      "methodLeastSquaresTheSame": "Method: least squares, the same as np.polyfit(x, y, 1).",
+      "graphPointAriaDraggable": "Point {n} at ({x}, {y}). Use arrow keys to move it.",
+      "graphPointAriaStatic": "Point {n} at ({x}, {y})",
+      "graphPointValueText": "({x}, {y})",
+      "graphPointLabel": "P{n} ({x}, {y})"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-numpy-slope",
+      "h2": "What Is a NumPy Slope?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/numpy-slope-calculator-diagram.svg",
+          "alt": "NumPy Slope Calculator diagram: np.polyfit slope 2.01, R² = 0.9974",
+          "caption": "NumPy Slope Calculator — np.polyfit slope 2.01, R² = 0.9974",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "In NumPy, the slope of a dataset is usually the slope of the least-squares best-fit line, returned by <code>np.polyfit(x, y, 1)</code>. The <code>1</code> is the degree of the polynomial: a straight line, y = mx + b. The function returns the two coefficients, slope first and intercept second. Unlike the exact slope between two points, the polyfit slope is a best fit over the whole dataset — with three or more scattered points, no single line passes through them all."
+        },
+        {
+          "type": "p",
+          "text": "This calculator performs the same least-squares arithmetic in your browser, so its slope, intercept, and R² match what polyfit returns for the same data. The Python code block on the page always uses the numbers currently in the calculator, and its printed output matches the result above — run it in Python to check."
+        }
+      ]
+    },
+    {
+      "id": "numpy-slope-formula",
+      "h2": "Least Squares Formula (What polyfit Computes)",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "<code>np.polyfit(x, y, 1)</code> minimizes the sum of squared residuals. The slope it returns is:"
+        },
+        {
+          "type": "formula",
+          "tex": "m = \\frac{N\\sum xy - \\sum x \\sum y}{N\\sum x^2 - (\\sum x)^2}"
+        },
+        {
+          "type": "formula",
+          "tex": "b = \\bar{y} - m\\bar{x}"
+        },
+        {
+          "type": "formula",
+          "tex": "R^2 = 1 - \\frac{SS_{res}}{SS_{tot}}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Symbol",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Slope returned by np.polyfit(x, y, 1) as the first coefficient"
+            ],
+            [
+              "<em>b</em>",
+              "Intercept returned by np.polyfit(x, y, 1) as the second coefficient"
+            ],
+            [
+              "<em>N</em>",
+              "Number of data points"
+            ],
+            [
+              "<em>x&#772;, &#375;</em>",
+              "Mean of the x values and mean of the y values"
+            ],
+            [
+              "<em>R&sup2;</em>",
+              "Coefficient of determination, from 0 to 1 (undefined when all y values are equal)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "numpy-methods",
+      "h2": "NumPy Methods for Slope",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "NumPy and SciPy offer several ways to get a slope, and they answer different questions:"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Method",
+            "Function",
+            "Best for"
+          ],
+          "rows": [
+            [
+              "np.polyfit",
+              "<code>polyfit(x, y, 1)</code>",
+              "A single best-fit slope; returns [slope, intercept]"
+            ],
+            [
+              "np.gradient",
+              "<code>gradient(y, x)</code>",
+              "Point-by-point slope (numerical derivative) using central differences"
+            ],
+            [
+              "scipy linregress",
+              "<code>linregress(x, y)</code>",
+              "Full statistics: slope, intercept, r, p-value, standard error"
+            ],
+            [
+              "np.linalg.lstsq",
+              "<code>lstsq(A, y)</code>",
+              "General least squares, including multiple variables"
+            ],
+            [
+              "np.diff",
+              "<code>diff(y) / diff(x)</code>",
+              "Slope between each pair of consecutive points"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "<code>np.polyfit</code> and <code>linregress</code> give the same slope. <code>np.gradient</code> and <code>np.diff</code> give a different kind of answer — a slope at each point, or between each pair — rather than one best-fit slope for the whole dataset."
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "h2": "How to Use the NumPy Slope Calculator",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Fit data points"
+        },
+        {
+          "type": "p",
+          "text": "In Data Points mode, enter one point per line as x, y. The calculator fits the least-squares line and updates the Python code block to match. Drag a point on the scatter plot to change it, or use the arrow keys when a point is focused."
+        },
+        {
+          "type": "h3",
+          "text": "Two points"
+        },
+        {
+          "type": "p",
+          "text": "In Two Points mode, enter two points. With exactly two points, polyfit returns the exact line through them, so the slope is the same as rise over run and R² is 1."
+        },
+        {
+          "type": "h3",
+          "text": "Copy the code"
+        },
+        {
+          "type": "p",
+          "text": "Use Copy Code to copy the Python snippet for your current data, then run it in Python with NumPy installed. The printed slope and intercept will match the calculator."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "NumPy Slope Calculator Examples",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Each example below shows the full calculation. Select &ldquo;Try This Example&rdquo; to load it into the calculator above."
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"example-list\">\n<article class=\"example-card\">\n<h3>Example 1 — polyfit on five points</h3>\n<p class=\"example-given\">\nGiven: x = [1, 2, 3, 4, 5], y = [1.9, 4.1, 5.8, 8.2, 9.9].\n</p>\n<ol>\n<li>\nThe sums are N = 5, &Sigma;x = 15, &Sigma;y = 29.9,\n&Sigma;xy = 109.8, &Sigma;x&sup2; = 55.\n</li>\n<li>\nSlope: m = (5 × 109.8 − 15 × 29.9) / (5 × 55 − 15&sup2;)\n= 100.5 / 50 = 2.01.\n</li>\n<li>\nIntercept: b = 5.98 − 2.01 × 3 = −0.05. R² ≈ 0.9974.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nAnswer: slope 2.01, intercept −0.05, R² ≈ 0.9974.\nRunning np.polyfit on the same arrays prints Slope:\n2.0100 and Intercept: −0.0500.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-numpy\ndata-mode=\"data\"\ndata-points=\"1, 1.9;2, 4.1;3, 5.8;4, 8.2;5, 9.9\"\n>\nTry This Example\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Example 2 — Two points</h3>\n<p class=\"example-given\">\nGiven: (1, 2) and (4, 8).\n</p>\n<ol>\n<li>\nSlope: m = (8 − 2) / (4 − 1) = 6 / 3 = 2.\n</li>\n<li>\nIntercept: b = 2 − 2 × 1 = 0, so the line is y = 2x.\n</li>\n<li>\nWith two points, polyfit returns the exact line and\nR² = 1.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nAnswer: slope 2, intercept 0, y = 2x, R² = 1.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-numpy\ndata-mode=\"two-points\"\n>\nTry This Example\n</button>\n</article>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Special Cases and Limitations",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Two points.** polyfit with two points returns the exact line through them, and R² = 1. The regression and the exact slope agree."
+        },
+        {
+          "type": "p",
+          "text": "**All y equal.** The fitted line is horizontal with a slope of 0, and R² is undefined — there is no variation in y to explain."
+        },
+        {
+          "type": "p",
+          "text": "**All x equal.** The points lie on a vertical line. polyfit cannot fit a unique line, and the calculator says so instead of showing a slope."
+        },
+        {
+          "type": "p",
+          "text": "**Non-linear data.** A degree-1 fit is the wrong model for curved data. Use polyfit with a higher degree, or np.gradient for the local slope at each point."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Related Calculators",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Slope Calculator",
+              "href": "/",
+              "description": "find the exact slope between two points, from an equation, or from rise and run."
+            },
+            {
+              "name": "Slope from Table & Graph Calculator",
+              "href": "/table-slope-calculator/",
+              "description": "find the slope from a table of values, check whether the points are collinear, and read the interval slopes."
+            },
+            {
+              "name": "Linear Regression Calculator",
+              "href": "/linear-regression-calculator/",
+              "description": "the best-fit line, R², correlation, and residuals for any dataset."
+            },
+            {
+              "name": "All Slope Calculators",
+              "href": "/calculators/",
+              "description": "browse every tool on this website."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Frequently Asked Questions",
+    "items": [
+      {
+        "question": "What does np.polyfit(x, y, 1) actually compute?",
+        "answer": "It fits a polynomial of degree 1 — a straight line y = mx + b — to the data by least squares, and returns the coefficients [slope, intercept]. The slope is the least-squares slope: the value that minimizes the sum of squared vertical distances from the points to the line. This calculator performs exactly the same computation, so its result matches polyfit for the same data."
+      },
+      {
+        "question": "What is the difference between polyfit and linregress?",
+        "answer": "np.polyfit returns just the coefficients (slope and intercept), while scipy.stats.linregress also returns the r-value, p-value, and standard error. Both compute the same slope using least squares. Use polyfit for a quick slope; use linregress when you need the statistical measures too."
+      },
+      {
+        "question": "How do I calculate slope for non-linear data with NumPy?",
+        "answer": "Use np.gradient() for the slope at each point, or np.polyfit(x, y, n) with n greater than 1 for a polynomial fit. np.gradient uses central differences to compute dy/dx at every data point, giving a local slope that varies along the curve. For exponential data, fit log(y) against x to linearize it first."
+      },
+      {
+        "question": "What does R² tell me about the slope?",
+        "answer": "R² measures how well the linear model with that slope fits the data. R² = 1.0 means all points fall exactly on the line. R² = 0 means the slope has no predictive value. R² above 0.95 is a strong linear relationship. A low R² does not mean the slope is wrong — it means the data may not be linear."
+      },
+      {
+        "question": "How do I use np.diff to find slope?",
+        "answer": "Use slopes = np.diff(y) / np.diff(x) to calculate the slope between each pair of consecutive points. This gives (n − 1) slope values for n data points. It is the simplest numerical derivative but is more sensitive to noise than np.gradient. Use np.gradient for smoother results, or polyfit for a single best-fit slope."
+      },
+      {
+        "question": "Do I need NumPy installed to use this calculator?",
+        "answer": "No. This calculator runs entirely in your browser and performs the same least-squares arithmetic that polyfit does. The Python code block on the page is for use in your own environment, where NumPy does need to be installed (pip install numpy)."
+      },
+      {
+        "question": "Why does the code example change when I edit the data?",
+        "answer": "The code block always shows the code for the numbers currently in the calculator, so the printed output in the comments always matches the result above. Copy it and run it in Python to check the calculator against real NumPy."
+      }
+    ]
+  },
+  "howto": {
+    "name": "How to Use the NumPy Slope Calculator",
+    "steps": [
+      {
+        "name": "Fit data points",
+        "text": "In Data Points mode, enter one point per line as x, y. The calculator fits the least-squares line and updates the Python code block to match. Drag a point on the scatter plot to change it, or use the arrow keys when a point is focused."
+      },
+      {
+        "name": "Two points",
+        "text": "In Two Points mode, enter two points. With exactly two points, polyfit returns the exact line through them, so the slope is the same as rise over run and R² is 1."
+      },
+      {
+        "name": "Copy the code",
+        "text": "Use Copy Code to copy the Python snippet for your current data, then run it in Python with NumPy installed. The printed slope and intercept will match the calculator."
+      }
+    ]
+  },
+  "tryIt": "Try This Example",
+  "breadcrumbs": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "NumPy Slope Calculator"
+    }
+  ],
+  "authorNote": "<strong>Author: James Smith</strong><br />\nMathematical content on this page follows the CalculatorSlope\n<a href=\"/editorial-policy/\">editorial standards</a>: formulas are\nverified, examples are worked from the calculator itself, and\nspecial cases are stated plainly."
+}

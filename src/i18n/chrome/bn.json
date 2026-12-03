@@ -1,0 +1,386 @@
+{
+  "backToTop": "উপরে ফিরে যান",
+  "breadcrumbHome": "হোম",
+  "breadcrumbLabel": "ব্রেডক্রাম্ব",
+  "footer": {
+    "allCalculators": "সব ক্যালকুলেটর",
+    "browse": "ব্রাউজ করুন",
+    "calculators": "ক্যালকুলেটর",
+    "company": "কোম্পানি",
+    "contact": "যোগাযোগ",
+    "copyright": "© {year} CalculatorSlope। সর্বস্বত্ব সংরক্ষিত।",
+    "description": "নিখুঁত ভগ্নাংশ, ধাপে ধাপে সমাধান ও ইন্টার‌্যাক্টিভ গ্রাফসহ বিনামূল্যে ঢাল ক্যালকুলেটর।",
+    "legal": "আইনি"
+  },
+  "footerCalculators": [
+    {
+      "group": "মূল গণিত",
+      "links": [
+        {
+          "label": "ঢাল ক্যালকুলেটর",
+          "href": "/"
+        },
+        {
+          "label": "ঢাল-ছেদ রূপ ক্যালকুলেটর",
+          "href": "/slope-intercept-form-calculator/"
+        },
+        {
+          "label": "বিন্দু-ঢাল রূপ ক্যালকুলেটর",
+          "href": "/point-slope-form-calculator/"
+        },
+        {
+          "label": "রেখার সমীকরণ ক্যালকুলেটর",
+          "href": "/line-equation-calculator/"
+        },
+        {
+          "label": "সমান্তরাল ও লম্ব রেখা ক্যালকুলেটর",
+          "href": "/parallel-perpendicular-line-calculator/"
+        },
+        {
+          "label": "টেবিল থেকে ঢাল ক্যালকুলেটর",
+          "href": "/table-slope-calculator/"
+        },
+        {
+          "label": "রাইজ ওভার রান ক্যালকুলেটর",
+          "href": "/rise-over-run-calculator/"
+        },
+        {
+          "label": "পরিবর্তনের হার ক্যালকুলেটর",
+          "href": "/average-rate-change-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "রূপান্তর",
+      "links": [
+        {
+          "label": "ঢাল শতাংশ ক্যালকুলেটর",
+          "href": "/slope-percentage-calculator/"
+        },
+        {
+          "label": "ঢাল থেকে ডিগ্রি ক্যালকুলেটর",
+          "href": "/slope-to-degrees-calculator/"
+        },
+        {
+          "label": "ঢাল অনুপাত ক্যালকুলেটর",
+          "href": "/slope-ratio-calculator/"
+        },
+        {
+          "label": "ঢাল রূপান্তর ক্যালকুলেটর",
+          "href": "/slope-conversion-calculator/"
+        },
+        {
+          "label": "ঢাল গ্রেড ক্যালকুলেটর",
+          "href": "/slope-grade-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "নির্মাণ ও ভবন",
+      "links": [
+        {
+          "label": "ছাদের পিচ ক্যালকুলেটর",
+          "href": "/roof-pitch-calculator/"
+        },
+        {
+          "label": "র‍্যাম্প ঢাল ক্যালকুলেটর",
+          "href": "/ramp-slope-calculator/"
+        },
+        {
+          "label": "সড়ক ঢাল ক্যালকুলেটর",
+          "href": "/road-slope-calculator/"
+        },
+        {
+          "label": "নিষ্কাশন ঢাল ক্যালকুলেটর",
+          "href": "/drainage-slope-calculator/"
+        },
+        {
+          "label": "পাইপ ঢাল ক্যালকুলেটর",
+          "href": "/pipe-slope-calculator/"
+        },
+        {
+          "label": "ল্যান্ডস্কেপ ঢাল ক্যালকুলেটর",
+          "href": "/landscape-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "অ্যাক্সেসিবিলিটি",
+      "links": [
+        {
+          "label": "ADA র‍্যাম্প ক্যালকুলেটর",
+          "href": "/ada-ramp-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "পরিমাপ ও একক",
+      "links": [
+        {
+          "label": "উচ্চতা ও দূরত্ব ঢাল ক্যালকুলেটর",
+          "href": "/height-distance-slope-calculator/"
+        },
+        {
+          "label": "ফুট ও ইঞ্চি ঢাল ক্যালকুলেটর",
+          "href": "/feet-inches-slope-calculator/"
+        },
+        {
+          "label": "মেট্রিক ঢাল ক্যালকুলেটর",
+          "href": "/metric-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "ডেটা ও বিশেষায়িত",
+      "links": [
+        {
+          "label": "রৈখিক প্রতিগমন ক্যালকুলেটর",
+          "href": "/linear-regression-calculator/"
+        },
+        {
+          "label": "NumPy ঢাল ক্যালকুলেটর",
+          "href": "/numpy-slope-calculator/"
+        },
+        {
+          "label": "QGIS ঢাল ক্যালকুলেটর",
+          "href": "/qgis-slope-calculator/"
+        },
+        {
+          "label": "Desmos ঢাল ক্যালকুলেটর",
+          "href": "/desmos-slope-calculator/"
+        },
+        {
+          "label": "গলফ ঢাল ক্যালকুলেটর",
+          "href": "/golf-slope-calculator/"
+        }
+      ]
+    }
+  ],
+  "footerCompany": [
+    {
+      "label": "আমাদের সম্পর্কে",
+      "href": "/about/"
+    },
+    {
+      "label": "সম্পাদকীয় নীতি",
+      "href": "/editorial-policy/"
+    },
+    {
+      "label": "আমাদের সঙ্গে যোগাযোগ করুন",
+      "href": "/contact/"
+    }
+  ],
+  "footerLegal": [
+    {
+      "label": "গোপনীয়তা নীতি",
+      "href": "/privacy-policy/"
+    },
+    {
+      "label": "ব্যবহারের শর্তাবলী",
+      "href": "/terms-of-use/"
+    }
+  ],
+  "languageLabel": "ভাষা",
+  "mainNavLabel": "প্রধান নেভিগেশন",
+  "nav": {
+    "about": "সম্পর্কে",
+    "calculators": "ক্যালকুলেটর",
+    "contact": "আমাদের সঙ্গে যোগাযোগ করুন",
+    "home": "হোম",
+    "menu": "মেনু"
+  },
+  "navGroups": [
+    {
+      "group": "মূল গণিত",
+      "links": [
+        {
+          "label": "ঢাল ক্যালকুলেটর",
+          "href": "/"
+        },
+        {
+          "label": "দুই-বিন্দু ঢাল ক্যালকুলেটর",
+          "href": "/"
+        },
+        {
+          "label": "স্থানাঙ্ক থেকে ঢাল ক্যালকুলেটর",
+          "href": "/"
+        },
+        {
+          "label": "গ্রাফসহ ঢাল ক্যালকুলেটর",
+          "href": "/"
+        },
+        {
+          "label": "রৈখিক ঢাল ক্যালকুলেটর",
+          "href": "/"
+        },
+        {
+          "label": "জ্যামিতি ঢাল ক্যালকুলেটর",
+          "href": "/"
+        },
+        {
+          "label": "ঋণাত্মক ঢাল ক্যালকুলেটর",
+          "href": "/#types-of-slope"
+        },
+        {
+          "label": "ঢাল-ছেদ রূপ ক্যালকুলেটর",
+          "href": "/slope-intercept-form-calculator/"
+        },
+        {
+          "label": "বিন্দু-ঢাল রূপ ক্যালকুলেটর",
+          "href": "/point-slope-form-calculator/"
+        },
+        {
+          "label": "রেখার সমীকরণ ক্যালকুলেটর",
+          "href": "/line-equation-calculator/"
+        },
+        {
+          "label": "সমান্তরাল ও লম্ব রেখা ক্যালকুলেটর",
+          "href": "/parallel-perpendicular-line-calculator/"
+        },
+        {
+          "label": "টেবিল থেকে ঢাল ক্যালকুলেটর",
+          "href": "/table-slope-calculator/"
+        },
+        {
+          "label": "রাইজ ওভার রান ক্যালকুলেটর",
+          "href": "/rise-over-run-calculator/"
+        },
+        {
+          "label": "পরিবর্তনের হার ক্যালকুলেটর",
+          "href": "/average-rate-change-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "রূপান্তর",
+      "links": [
+        {
+          "label": "ঢাল শতাংশ ক্যালকুলেটর",
+          "href": "/slope-percentage-calculator/"
+        },
+        {
+          "label": "ঢাল থেকে ডিগ্রি ক্যালকুলেটর",
+          "href": "/slope-to-degrees-calculator/"
+        },
+        {
+          "label": "ঢাল অনুপাত ক্যালকুলেটর",
+          "href": "/slope-ratio-calculator/"
+        },
+        {
+          "label": "ঢাল রূপান্তর ক্যালকুলেটর",
+          "href": "/slope-conversion-calculator/"
+        },
+        {
+          "label": "ঢাল গ্রেড ক্যালকুলেটর",
+          "href": "/slope-grade-calculator/"
+        },
+        {
+          "label": "প্রকৌশল ঢাল ক্যালকুলেটর",
+          "href": "/slope-percentage-calculator/"
+        },
+        {
+          "label": "নির্মাণ ঢাল ক্যালকুলেটর",
+          "href": "/slope-percentage-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "নির্মাণ ও ভবন",
+      "links": [
+        {
+          "label": "ছাদের পিচ ক্যালকুলেটর",
+          "href": "/roof-pitch-calculator/"
+        },
+        {
+          "label": "র‍্যাম্প ঢাল ক্যালকুলেটর",
+          "href": "/ramp-slope-calculator/"
+        },
+        {
+          "label": "সড়ক ঢাল ক্যালকুলেটর",
+          "href": "/road-slope-calculator/"
+        },
+        {
+          "label": "নিষ্কাশন ঢাল ক্যালকুলেটর",
+          "href": "/drainage-slope-calculator/"
+        },
+        {
+          "label": "পাইপ ঢাল ক্যালকুলেটর",
+          "href": "/pipe-slope-calculator/"
+        },
+        {
+          "label": "ল্যান্ডস্কেপ ঢাল ক্যালকুলেটর",
+          "href": "/landscape-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "অ্যাক্সেসিবিলিটি",
+      "links": [
+        {
+          "label": "ADA র‍্যাম্প ক্যালকুলেটর",
+          "href": "/ada-ramp-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "পরিমাপ ও একক",
+      "links": [
+        {
+          "label": "উচ্চতা ও দূরত্ব ঢাল ক্যালকুলেটর",
+          "href": "/height-distance-slope-calculator/"
+        },
+        {
+          "label": "ফুট ও ইঞ্চি ঢাল ক্যালকুলেটর",
+          "href": "/feet-inches-slope-calculator/"
+        },
+        {
+          "label": "মেট্রিক ঢাল ক্যালকুলেটর",
+          "href": "/metric-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "ডেটা ও বিশেষায়িত",
+      "links": [
+        {
+          "label": "রৈখিক প্রতিগমন ক্যালকুলেটর",
+          "href": "/linear-regression-calculator/"
+        },
+        {
+          "label": "NumPy ঢাল ক্যালকুলেটর",
+          "href": "/numpy-slope-calculator/"
+        },
+        {
+          "label": "QGIS ঢাল ক্যালকুলেটর",
+          "href": "/qgis-slope-calculator/"
+        },
+        {
+          "label": "Desmos ঢাল ক্যালকুলেটর",
+          "href": "/desmos-slope-calculator/"
+        },
+        {
+          "label": "গলফ ঢাল ক্যালকুলেটর",
+          "href": "/golf-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "ব্রাউজ করুন",
+      "links": [
+        {
+          "label": "সব ক্যালকুলেটর",
+          "href": "/calculators/"
+        }
+      ]
+    }
+  ],
+  "search": {
+    "clearLabel": "খোঁজ মুছুন",
+    "countTemplate": "{total} ক্যালকুলেটরের মধ্যে {shown}টি দেখানো হচ্ছে",
+    "label": "ক্যালকুলেটর খুঁজুন",
+    "noResultsTemplate": "“{query}”-এর সাথে কোনো ক্যালকুলেটর মেলে না। অন্য খোঁজ চেষ্টা করুন।",
+    "placeholder": "ক্যালকুলেটর খুঁজুন…"
+  },
+  "skipLink": "মূল বিষয়বস্তুতে যান",
+  "useButtonTemplate": "{name} ব্যবহার করুন"
+}

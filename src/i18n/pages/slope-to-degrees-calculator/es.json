@@ -1,0 +1,410 @@
+{
+  "slug": "slope-to-degrees-calculator",
+  "title": "Calculadora de pendiente a grados – Convierte ángulo y pendiente 2027",
+  "description": "Convierte una pendiente a grados, grados a pendiente o un porcentaje de pendiente a grados en 2027. El ángulo con signo y la inclinación se muestran por separado, con pasos.",
+  "h1": "Calculadora de pendiente a grados",
+  "lead": "La **Calculadora de pendiente a grados** convierte una pendiente a grados, grados a pendiente o un porcentaje de pendiente a grados, mostrando el ángulo con signo y la inclinación por separado.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Calculadora de pendiente a grados",
+      "modeLabel": "Modo de calculadora",
+      "modeSlopeToDegrees": "Pendiente a grados",
+      "modeDegreesToSlope": "Grados a pendiente",
+      "modePercentToDegrees": "Porcentaje a grados",
+      "slopeLabel": "Pendiente",
+      "inputHint": "Introduce un número, un decimal o una fracción.",
+      "angleLabel": "Ángulo (grados)",
+      "angleHint": "Introduce un ángulo en grados. En 90° (y 90° + k · 180°) la tangente no está definida y la recta es vertical.",
+      "sliderLabel": "Ajustar el ángulo",
+      "percentLabel": "Porcentaje de pendiente",
+      "percentHint": "Introduce el porcentaje de pendiente como un número, por ejemplo 100 para 100%.",
+      "calculateButton": "Convertir a grados",
+      "resetButton": "Restablecer",
+      "tryExampleButton": "Probar un ejemplo",
+      "resultsHeading": "Resultado",
+      "resultEmptyInitial": "Introduce una pendiente para convertirla a grados.",
+      "resultLabel": "Ángulo con signo",
+      "copyButton": "Copiar resultado",
+      "graphSummary": "Gráfica",
+      "detailsSummary": "Resultados detallados",
+      "detailSlopeExact": "Pendiente (fracción exacta)",
+      "detailSlopeDecimal": "Pendiente (decimal)",
+      "detailSigned": "Ángulo con signo",
+      "detailInclination": "Inclinación",
+      "detailPercent": "Porcentaje de pendiente",
+      "stepsHeading": "Solución paso a paso",
+      "stepsEmpty": "Los pasos de cálculo aparecerán aquí después de convertir la pendiente.",
+      "graphAriaLabel": "Gráfico interactivo del ángulo de pendiente.",
+      "graphTitle": "Gráfico de ángulo de pendiente",
+      "graphDescription": "Gráfico interactivo que muestra la línea de pendiente y su ángulo con la horizontal. Arrastra el punto final para cambiar el ángulo o use las teclas de flecha cuando esté enfocado.",
+      "graphVerticalTheta": "θ = 90°",
+      "graphUndefinedSlope": "Pendiente no definida",
+      "graphOriginLabel": "O (0, 0)"
+    },
+    "templates": {
+      "errorSingular": "La tangente no está definida en 90° (y en 90° + k · 180°), por lo que este ángulo no tiene pendiente finita: la recta es vertical.",
+      "errorTangentUndefined": "La tangente no está definida en este ángulo, por lo que la recta es vertical y no tiene pendiente finita.",
+      "errorEmpty": "Comprueba las entradas anteriores: el ángulo aún no se puede calcular.",
+      "graphDescEmpty": "Aún no se muestra ningún ángulo. Introduce valores válidos para dibujar la línea de pendiente y su ángulo.",
+      "graphDescVertical": "Gráfica de una recta vertical. La inclinación es 90° y la pendiente no está definida.",
+      "graphDescLine": "Gráfica de una recta con pendiente {slope}. El ángulo con signo es {signed} y la inclinación es {inclination}.",
+      "primaryVertical": "Pendiente no definida",
+      "primarySubVertical": "Inclinación: 90° — la línea es vertical.",
+      "primaryNoteVertical": "Una línea vertical no tiene pendiente finita, por lo que no hay ningún ángulo de pendiente para convertir.",
+      "primarySub": "Inclinación: {inclination} · Pendiente: {slope}",
+      "primaryNoteNegative": "Pendiente negativa: el ángulo con signo es negativo y la inclinación es el ángulo con signo más 180°.",
+      "primaryNoteZero": "Línea horizontal: la pendiente es 0 y el ángulo es 0°.",
+      "primaryNotePositive": "Pendiente positiva: la recta sube de izquierda a derecha.",
+      "detailSlopeUndefined": "No definida",
+      "statusVertical": "La línea es vertical: inclinación 90°, pendiente indefinida.",
+      "statusResult": "El ángulo con signo es {signed}, inclinación {inclination}.",
+      "statusReset": "Reinicio de la calculadora. Introduce valores para convertir entre pendiente y grados.",
+      "copyTitle": "Calculadora de pendiente a grados — CalculatorSlope",
+      "copySlope": "Pendiente: {slope} (exacta), decimal {decimal}",
+      "copySlopeUndefined": "Pendiente: Indefinida (línea vertical)",
+      "copySigned": "Ángulo firmado: {angle}",
+      "copySignedEmpty": "Ángulo firmado: -",
+      "copyInclination": "Inclinación: {angle}",
+      "copyInclinationEmpty": "Inclinación: -",
+      "copySuccess": "Copiado al portapapeles.",
+      "copyFailed": "No se pudo copiar; selecciona los resultados manualmente.",
+      "graphThetaLabel": "θ = {angle}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphEndpointAriaDraggable": "Punto final de la línea en el ángulo con signo {angle}. Utiliza las teclas de flecha para cambiar el ángulo.",
+      "graphEndpointAriaStatic": "Punto final de línea en ángulo con signo {angle}",
+      "stepTitleIdentifySlope": "Paso 1: Identificar la pendiente",
+      "stepIdentifySlopePercentDetail": "El porcentaje de pendiente es {percent}%, así que primero conviértalo a una pendiente decimal: {slope}.",
+      "stepIdentifySlopeDetail": "La pendiente es {slope}.",
+      "stepIdentifySlopeResult": "Pendiente = {slope}",
+      "stepTitleAngleFormula": "Paso 2: Escribe la fórmula del ángulo.",
+      "angleFormula": "θ = arctan(m) × 180 / π",
+      "stepAngleFormulaDetail": "El ángulo con signo θ es la tangente inversa de la pendiente, convertida de radianes a grados.",
+      "stepTitleSubstituteSigned": "Paso 3: Sustituir y calcular el ángulo con signo",
+      "stepSubstituteSignedFormula": "θ = arctan({slope}) × 180 / π",
+      "stepSubstituteSignedDetail": "Para {source}, arctan({slope}) da un ángulo con signo de {angle}. El ángulo con signo es negativo cuando la pendiente es negativa.",
+      "stepSubstituteSignedResult": "Ángulo con signo = {angle}",
+      "stepTitleInclination": "Paso 4: Encuentra la inclinación",
+      "stepInclinationNegativeDetail": "La inclinación se mide desde el eje x positivo en [0°, 180°), así que suma 180° al ángulo con signo negativo: {signed} + 180° = {inclination}.",
+      "stepInclinationPositiveDetail": "El ángulo con signo ya está en [0°, 90°], por lo que la inclinación es la misma: {inclination}.",
+      "stepInclinationResult": "Inclinación = {inclination}",
+      "sourcePercent": "un porcentaje de pendiente de {percent}% (pendiente {slope})",
+      "sourceSlope": "una pendiente de {slope}",
+      "stepTitleIdentifyAngle": "Paso 1: Identifica el ángulo",
+      "stepIdentifyAngleDetail": "El ángulo es {angle}. La tangente se define aquí porque el ángulo no es 90° + k · 180°.",
+      "stepIdentifyAngleResult": "Ángulo = {angle}",
+      "stepTitleSlopeFormula": "Paso 2: Escribe la fórmula de la pendiente.",
+      "slopeFormula": "m = tan(θ × π / 180)",
+      "stepSlopeFormulaDetail": "La pendiente es la tangente del ángulo, y el ángulo primero se convierte de grados a radianes.",
+      "stepTitleSubstituteSlope": "Paso 3: Sustituye y expresa el resultado",
+      "stepSubstituteSlopeFormula": "m = tan({angle})",
+      "stepSubstituteSlopeDetail": "tan({angle}) = {slope} (aproximadamente {decimal}), por lo que la pendiente es {slope}.",
+      "stepSubstituteSlopeResult": "Pendiente = {slope}",
+      "stepTitleCheckConventions": "Paso 4: Comprueba las dos convenciones de ángulos",
+      "stepCheckDetail": "La misma recta tiene un ángulo con signo de {signed} y una inclinación de {inclination}.",
+      "stepCheckResult": "Ángulo con signo = {signed}, Inclinación = {inclination}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Diagrama de la calculadora de pendiente a grados: la pendiente 1 es 45°: ángulo e inclinación con signo",
+          "caption": "Calculadora de pendiente a grados: pendiente 1 es 45°: ángulo e inclinación con signo",
+          "height": 300,
+          "src": "/images/slope-to-degrees-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "Una conversión de pendiente a grados convierte la pendiente de una línea (una razón de cambio vertical a horizontal) en el ángulo que forma la línea con la horizontal. La conversión utiliza el arcotangente para pendiente a grados y la tangente para grados a pendiente.",
+          "type": "p"
+        },
+        {
+          "text": "Esta página muestra dos ángulos para cada línea y los mantiene separados. El **ángulo con signo** es arctan(m) y varía de −90° a 90°; es negativo cuando la línea cae de izquierda a derecha. La **inclinación** es la misma línea medida desde el eje x positivo en [0°, 180°); para una línea descendente es el ángulo con signo más 180°. Por lo tanto, una pendiente de −1 tiene un ángulo con signo de −45° y una inclinación de 135°: dos descripciones de la misma línea, no dos respuestas diferentes.",
+          "type": "p"
+        }
+      ],
+      "h2": "¿Qué es una conversión de pendiente a grados?",
+      "id": "what-is-slope-to-degrees"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "\\theta = \\arctan(m) \\times \\frac{180}{\\pi}",
+          "type": "formula"
+        },
+        {
+          "text": "Para volver de un ángulo a una pendiente:",
+          "type": "p"
+        },
+        {
+          "tex": "m = \\tan\\left(\\theta \\times \\frac{\\pi}{180}\\right)",
+          "type": "formula"
+        },
+        {
+          "text": "Desde un porcentaje de pendiente <em>p</em>, primero convierta a una pendiente decimal:",
+          "type": "p"
+        },
+        {
+          "tex": "\\theta = \\arctan\\left(\\frac{p}{100}\\right) \\times \\frac{180}{\\pi}",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Símbolo",
+            "Significado"
+          ],
+          "rows": [
+            [
+              "<em>θ</em>",
+              "Ángulo en grados (ángulo con signo, a menos que se indique lo contrario)"
+            ],
+            [
+              "<em>m</em>",
+              "Pendiente de la recta"
+            ],
+            [
+              "<em>p</em>",
+              "Porcentaje de pendiente"
+            ],
+            [
+              "<em>Inclinación</em>",
+              "Ángulo desde el eje x positivo, en [0°, 180°)"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "La tangente no está definida en 90° + k · 180°, por lo que esos ángulos no tienen pendiente finita: la recta es vertical, con una inclinación de 90° y una pendiente indefinida.",
+          "type": "p"
+        }
+      ],
+      "h2": "Fórmula de pendiente a grados",
+      "id": "slope-to-degrees-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Pendiente a grados",
+          "type": "h3"
+        },
+        {
+          "text": "Elige el modo Pendiente a grados, introduce la pendiente y luego pulsa Convertir a grados. La calculadora muestra el ángulo con signo y la inclinación.",
+          "type": "p"
+        },
+        {
+          "text": "Grados a pendiente",
+          "type": "h3"
+        },
+        {
+          "text": "Elige el modo Grados a pendiente e introduce el ángulo en grados, o mueva el control deslizante de ángulo. La calculadora muestra la pendiente como una fracción exacta siempre que sea posible, con su valor decimal al lado. Los ángulos de 90° + k · 180° se informan como líneas verticales sin pendiente finita.",
+          "type": "p"
+        },
+        {
+          "text": "Porcentaje a grados",
+          "type": "h3"
+        },
+        {
+          "text": "Elige el modo Porcentaje a grados e introduce el porcentaje de pendiente como un número, por ejemplo 100 para 100%. La calculadora divide por 100 para obtener la pendiente decimal y luego toma el arcotangente.",
+          "type": "p"
+        }
+      ],
+      "h2": "Cómo utilizar la calculadora de pendiente a grados",
+      "id": "how-to-calculate"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Cada ejemplo a continuación muestra el cálculo completo. Selecciona &ldquo;Try This Ejemplo&rdquo; para cargarlo en la calculadora de arriba.",
+          "type": "p"
+        },
+        {
+          "type": "example",
+          "title": "Ejemplo 1 — La pendiente 1 es 45°",
+          "given": "Dado: pendiente m = 1.",
+          "answer": "Respuesta: ángulo con signo 45°, inclinación 45°.",
+          "steps": [
+            "Sustituya en la fórmula: θ = arctan(1) × 180 / π.",
+            "arctan(1) = 45°."
+          ],
+          "mode": "slope-to-degrees",
+          "values": {},
+          "attrs": {
+            "slope": "1"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Ejemplo 2 — Pendiente 0.5",
+          "given": "Dado: pendiente m = 0.5.",
+          "answer": "Respuesta: ángulo con signo ≈ 26.57°, inclinación ≈ 26.57°.",
+          "steps": [
+            "Sustituya en la fórmula: θ = arctan(0.5) × 180 / π.",
+            "arctan(0.5) ≈ 26.565°."
+          ],
+          "mode": "slope-to-degrees",
+          "values": {},
+          "attrs": {
+            "slope": "0.5"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Ejemplo 3 — 100% de pendiente es 45°",
+          "given": "Dado: porcentaje de pendiente = 100%.",
+          "answer": "Respuesta: ángulo con signo 45°, inclinación 45°.",
+          "steps": [
+            "Convertir a pendiente decimal: 100 / 100 = 1.",
+            "Sustituir: θ = arctan(1) × 180 / π = 45°."
+          ],
+          "mode": "percent-to-degrees",
+          "values": {
+            "percent": "100"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Ejemplo 4 — 30° a pendiente",
+          "given": "Dado: ángulo θ = 30°.",
+          "answer": "Respuesta: pendiente ≈ 0.57735.",
+          "steps": [
+            "Sustituir en la fórmula: m = tan(30°).",
+            "tan(30°) = 1/√3 ≈ 0.57735."
+          ],
+          "mode": "degrees-to-slope",
+          "values": {},
+          "attrs": {
+            "angle": "30"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Ejemplo 5: pendiente negativa, dos ángulos",
+          "given": "Dado: pendiente m = −1.",
+          "answer": "Respuesta: ángulo con signo −45°, inclinación 135°. Ambos describen la misma línea descendente.",
+          "steps": [
+            "Sustituya en la fórmula: θ = arctan(−1) × 180 / π.",
+            "arctan(−1) = −45°, por lo que el ángulo con signo es −45°.",
+            "La inclinación es el ángulo con signo más 180°: −45° + 180° = 135°."
+          ],
+          "mode": "slope-to-degrees",
+          "values": {},
+          "attrs": {
+            "slope": "-1"
+          }
+        }
+      ],
+      "h2": "Ejemplos de calculadora de pendiente a grados",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Línea horizontal.** Una pendiente de 0 da un ángulo con signo de 0° y una inclinación de 0°.",
+          "type": "p"
+        },
+        {
+          "text": "**Línea vertical.** Una línea vertical tiene una inclinación de 90° y una pendiente indefinida. No hay una pendiente finita para convertir, y al ingresar 90° (o 270°, o cualquier 90° + k · 180°) como ángulo, se informa que la línea es vertical en lugar de mostrar un número grande y engañoso.",
+          "type": "p"
+        },
+        {
+          "text": "**Pendientes negativas.** Una pendiente negativa da un ángulo con signo negativo. La inclinación es el ángulo con signo más 180°, por lo que queda en [0°, 180°). Siempre comprueba qué convención utiliza un resultado antes de comparar ángulos.",
+          "type": "p"
+        },
+        {
+          "text": "**Redondeo.** La mayoría de las pendientes dan ángulos que no son números enteros. Los resultados se redondean a dos decimales y se marcan con ≈ donde el valor es aproximado.",
+          "type": "p"
+        }
+      ],
+      "h2": "Casos especiales y limitaciones",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "encontrar la pendiente de una línea desde dos puntos, una ecuación, o subir y correr, con fracciones exactas y una gráfica.",
+              "href": "/",
+              "name": "Calculadora de pendientes"
+            },
+            {
+              "description": "convierta una pendiente a un porcentaje, o un porcentaje a una pendiente decimal.",
+              "href": "/slope-percentage-calculator/",
+              "name": "Calculadora de porcentaje de pendiente"
+            },
+            {
+              "description": "encuentra la pendiente, la elevación o el recorrido de subida a recorrido.",
+              "href": "/rise-over-run-calculator/",
+              "name": "Calculadora de subida sobre recorrido"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Calculadoras relacionadas",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Preguntas frecuentes",
+    "items": [
+      {
+        "answer": "Utiliza el arcotangente: θ = arctan(m) × 180 / π, donde m es la pendiente. Por ejemplo, una pendiente de 1 da arctan(1) = 45°, y una pendiente de 0.5 da aproximadamente 26.57°.",
+        "question": "¿Cómo se convierte una pendiente a grados?"
+      },
+      {
+        "answer": "El ángulo con signo es arctan(m) y va de −90° a 90°: es negativo cuando la pendiente es negativa. La inclinación es la misma línea medida desde el eje x positivo en [0°, 180°). Para una pendiente negativa, la inclinación es el ángulo con signo más 180°; por ejemplo, una pendiente de −1 tiene un ángulo con signo de −45° y una inclinación de 135°. Ambos describen la misma línea.",
+        "question": "¿Cuál es la diferencia entre el ángulo con signo y la inclinación?"
+      },
+      {
+        "answer": "Usa la tangente: m = tan(θ × π / 180), donde θ es el ángulo en grados. Por ejemplo, 30° da tan(30°) = 1/√3 ≈ 0.57735, y 45° da tan(45°) = 1.",
+        "question": "¿Cómo se convierten grados a pendiente?"
+      },
+      {
+        "answer": "Una pendiente 100% es una pendiente decimal de 1 y arctan(1) = 45°. En general, primero convierta el porcentaje a una pendiente decimal (divide por 100) y luego tome el arcotangente.",
+        "question": "¿Qué ángulo es una pendiente 100%?"
+      },
+      {
+        "answer": "En 90° (y en 90° + k · 180°) la tangente no está definida, por lo que no hay pendiente finita: la recta es vertical. La calculadora informa esto explícitamente en lugar de mostrar un número grande y engañoso. Una línea vertical tiene una inclinación de 90° y una pendiente indefinida.",
+        "question": "¿Qué sucede en los grados 90?"
+      },
+      {
+        "answer": "Una recta horizontal tiene una pendiente de 0, por lo que su ángulo con signo es arctan(0) = 0° y su inclinación es 0°.",
+        "question": "¿Qué ángulo tiene una línea horizontal?"
+      },
+      {
+        "answer": "No. Un porcentaje de pendiente y un ángulo en grados miden la pendiente en diferentes escalas. Una pendiente de 100% es 45°, pero una pendiente de 50% es aproximadamente 26.57°, no 50°. Primero convierta el porcentaje a una pendiente decimal y luego use el arcotangente.",
+        "question": "¿Es lo mismo un porcentaje de pendiente que un ángulo en grados?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Cómo utilizar la calculadora de pendiente a grados",
+    "steps": [
+      {
+        "name": "Pendiente a grados",
+        "text": "Elige el modo Pendiente a grados, introduce la pendiente y luego pulsa Convertir a grados. La calculadora muestra el ángulo con signo y la inclinación."
+      },
+      {
+        "name": "Grados a pendiente",
+        "text": "Elige el modo Grados a pendiente e introduce el ángulo en grados, o mueva el control deslizante de ángulo. La calculadora muestra la pendiente como una fracción exacta siempre que sea posible, con su valor decimal al lado. Los ángulos de 90° + k · 180° se informan como líneas verticales sin pendiente finita."
+      },
+      {
+        "name": "Porcentaje a grados",
+        "text": "Elige el modo Porcentaje a grados e introduce el porcentaje de pendiente como un número, por ejemplo 100 para 100%. La calculadora divide por 100 para obtener la pendiente decimal y luego toma el arcotangente."
+      }
+    ]
+  },
+  "tryIt": "Prueba este ejemplo",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Inicio"
+    },
+    {
+      "label": "Calculadora de pendiente a grados"
+    }
+  ],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nEl contenido matemático de esta página sigue el CalculatorSlope\n<a href=\"/editorial-policy/\">estándares editoriales</a>: las fórmulas son\nverificado, los ejemplos se trabajan desde la propia calculadora, y\nLos casos especiales se indican claramente."
+}

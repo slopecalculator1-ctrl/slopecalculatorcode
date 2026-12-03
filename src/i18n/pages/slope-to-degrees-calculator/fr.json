@@ -1,0 +1,410 @@
+{
+  "slug": "slope-to-degrees-calculator",
+  "title": "Calculateur de conversion pente en degrés – Angle et pente 2027",
+  "description": "Convertissez une pente en degrés, des degrés en pente ou une pente en pourcentage en degrés en 2027. L’angle signé et l’inclinaison sont affichés séparément, avec les étapes.",
+  "h1": "Calculateur de conversion pente en degrés",
+  "lead": "Le **Calculateur de conversion pente en degrés** convertit une pente en degrés, des degrés en pente ou un pourcentage de pente en degrés, avec l'angle signé et l'inclinaison affichés séparément.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Calculateur de conversion pente en degrés",
+      "modeLabel": "Mode calculatrice",
+      "modeSlopeToDegrees": "Pente en degrés",
+      "modeDegreesToSlope": "Degrés de pente",
+      "modePercentToDegrees": "Pourcentage en degrés",
+      "slopeLabel": "Pente",
+      "inputHint": "Entrez un nombre, un nombre décimal ou une fraction.",
+      "angleLabel": "Angle (degrés)",
+      "angleHint": "Entrez un angle en degrés. À 90° (et 90° + k · 180°) la tangente n'est pas définie et la ligne est verticale.",
+      "sliderLabel": "Ajuster l'angle",
+      "percentLabel": "Pourcentage de pente",
+      "percentHint": "Entrez le pourcentage de pente sous forme de nombre, par exemple 100 pour 100%.",
+      "calculateButton": "Convertir en degrés",
+      "resetButton": "Réinitialiser",
+      "tryExampleButton": "Essayez un exemple",
+      "resultsHeading": "Résultat",
+      "resultEmptyInitial": "Entrez une pente pour la convertir en degrés.",
+      "resultLabel": "Angle signé",
+      "copyButton": "Copier le résultat",
+      "graphSummary": "Graphique",
+      "detailsSummary": "Résultats détaillés",
+      "detailSlopeExact": "Pente (fraction exacte)",
+      "detailSlopeDecimal": "Pente (décimale)",
+      "detailSigned": "Angle signé",
+      "detailInclination": "Inclination",
+      "detailPercent": "Pourcentage de pente",
+      "stepsHeading": "Solution étape par étape",
+      "stepsEmpty": "Les étapes de calcul apparaîtront ici après avoir converti la pente.",
+      "graphAriaLabel": "Graphique interactif de l'angle de la pente",
+      "graphTitle": "Graphique d'angle de pente",
+      "graphDescription": "Graphique interactif montrant la ligne de pente et son angle par rapport à l'horizontale. Faites glisser le point final pour modifier l'angle ou utilisez les touches fléchées lorsqu'il est mis au point.",
+      "graphVerticalTheta": "θ = 90°",
+      "graphUndefinedSlope": "Pente indéfinie",
+      "graphOriginLabel": "O (0, 0)"
+    },
+    "templates": {
+      "errorSingular": "La tangente n'est pas définie en 90° (et en 90° + k · 180°), donc cet angle n'a pas de pente finie — la ligne est verticale.",
+      "errorTangentUndefined": "La tangente n'est pas définie à cet angle, donc la ligne est verticale et n'a pas de pente finie.",
+      "errorEmpty": "Vérifiez les entrées ci-dessus - l'angle ne peut pas encore être calculé.",
+      "graphDescEmpty": "Aucun angle n'est encore affiché. Entrez des valeurs valides pour tracer la ligne de pente et son angle.",
+      "graphDescVertical": "Graphique d'une ligne verticale. L'inclinaison est 90° et la pente n'est pas définie.",
+      "graphDescLine": "Graphique d'une droite de pente {slope}. L'angle signé est {signed} et l'inclinaison est {inclination}.",
+      "primaryVertical": "Pente indéfinie",
+      "primarySubVertical": "Inclinaison : 90° — la ligne est verticale.",
+      "primaryNoteVertical": "Une ligne verticale n’a pas de pente finie, il n’y a donc pas d’angle de pente à partir duquel effectuer la conversion.",
+      "primarySub": "Inclinaison : {inclination} · Pente : {slope}",
+      "primaryNoteNegative": "Pente négative — l'angle signé est négatif et l'inclinaison est l'angle signé plus 180°.",
+      "primaryNoteZero": "Ligne horizontale — la pente est 0 et l'angle est 0°.",
+      "primaryNotePositive": "Pente positive — la ligne monte de gauche à droite.",
+      "detailSlopeUndefined": "Indéfini",
+      "statusVertical": "La ligne est verticale : inclinaison 90°, pente indéfinie.",
+      "statusResult": "L'angle signé est {signed}, l'inclinaison {inclination}.",
+      "statusReset": "Réinitialisation de la calculatrice. Entrez les valeurs à convertir entre pente et degrés.",
+      "copyTitle": "Calculateur de conversion pente en degrés — CalculatorSlope",
+      "copySlope": "Pente : {slope} (exacte), décimal {decimal}",
+      "copySlopeUndefined": "Pente : indéfinie (ligne verticale)",
+      "copySigned": "Angle signé : {angle}",
+      "copySignedEmpty": "Angle signé : —",
+      "copyInclination": "Inclinaison : {angle}",
+      "copyInclinationEmpty": "Inclinaison : —",
+      "copySuccess": "Copié dans le presse-papiers.",
+      "copyFailed": "Échec de la copie : sélectionnez les résultats manuellement.",
+      "graphThetaLabel": "θ = {angle}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphEndpointAriaDraggable": "Extrémité de la ligne à l'angle signé {angle}. Utilisez les touches fléchées pour modifier l'angle.",
+      "graphEndpointAriaStatic": "Extrémité de la ligne à l'angle signé {angle}",
+      "stepTitleIdentifySlope": "Étape 1 : Identifier la pente",
+      "stepIdentifySlopePercentDetail": "Le pourcentage de pente est {percent}%, alors convertissez-le d'abord en pente décimale : {slope}.",
+      "stepIdentifySlopeDetail": "La pente est {slope}.",
+      "stepIdentifySlopeResult": "Pente = {slope}",
+      "stepTitleAngleFormula": "Étape 2 : écrivez la formule de l'angle",
+      "angleFormula": "θ = arctan(m) × 180 / π",
+      "stepAngleFormulaDetail": "L'angle signé θ est la tangente inverse de la pente, convertie de radians en degrés.",
+      "stepTitleSubstituteSigned": "Étape 3 : Remplacer et calculer l'angle signé",
+      "stepSubstituteSignedFormula": "θ = arctan({slope}) × 180 / π",
+      "stepSubstituteSignedDetail": "Pour {source}, arctan({slope}) donne un angle signé de {angle}. L'angle signé est négatif lorsque la pente est négative.",
+      "stepSubstituteSignedResult": "Angle signé = {angle}",
+      "stepTitleInclination": "Étape 4 : Trouver l'inclinaison",
+      "stepInclinationNegativeDetail": "L'inclinaison est mesurée à partir de l'axe des x positif dans [0°, 180°), ajoutez donc 180° à l'angle signé négatif : {signed} + 180° = {inclination}.",
+      "stepInclinationPositiveDetail": "L'angle signé est déjà dans [0°, 90°], donc l'inclinaison est la même : {inclination}.",
+      "stepInclinationResult": "Inclinaison = {inclination}",
+      "sourcePercent": "un pourcentage de pente de {percent}% (pente {slope})",
+      "sourceSlope": "une pente de {slope}",
+      "stepTitleIdentifyAngle": "Étape 1 : identifier l'angle",
+      "stepIdentifyAngleDetail": "L'angle est {angle}. La tangente est définie ici car l'angle n'est pas 90° + k · 180°.",
+      "stepIdentifyAngleResult": "Angle = {angle}",
+      "stepTitleSlopeFormula": "Étape 2 : Écrivez la formule de la pente",
+      "slopeFormula": "m = tan(θ × π / 180)",
+      "stepSlopeFormulaDetail": "La pente est la tangente de l'angle, l'angle étant d'abord converti de degrés en radians.",
+      "stepTitleSubstituteSlope": "Étape 3 : substituer et énoncer le résultat",
+      "stepSubstituteSlopeFormula": "m = tan({angle})",
+      "stepSubstituteSlopeDetail": "tan({angle}) = {slope} (environ {decimal}), donc la pente est {slope}.",
+      "stepSubstituteSlopeResult": "Pente = {slope}",
+      "stepTitleCheckConventions": "Étape 4 : Vérifiez les deux conventions d'angle",
+      "stepCheckDetail": "La même droite a un angle signé {signed} et une inclinaison {inclination}.",
+      "stepCheckResult": "Angle signé = {signed}, Inclinaison = {inclination}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Diagramme de calcul de la pente en degrés : la pente 1 est 45° – angle et inclinaison signés",
+          "caption": "Calculateur de conversion pente en degrés - la pente 1 est 45° - angle et inclinaison signés",
+          "height": 300,
+          "src": "/images/slope-to-degrees-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "Une conversion de pente en degrés transforme la pente d'une ligne (un rapport de changement vertical à horizontal) en l'angle que fait la ligne avec l'horizontale. La conversion utilise l'arctangente pour la pente en degrés et la tangente pour les degrés en pente.",
+          "type": "p"
+        },
+        {
+          "text": "Cette page montre deux angles pour chaque ligne et les maintient séparés. L'**angle signé** est arctan(m) et va de −90° à 90° ; elle est négative lorsque la droite descend de gauche à droite. L'**inclinaison** est la même ligne mesurée à partir de l'axe des x positif dans [0°, 180°) ; pour une ligne descendante, c'est l'angle signé plus 180°. Une pente de −1 a donc un angle signé de −45° et une inclinaison de 135° — deux descriptions de la même droite, pas deux réponses différentes.",
+          "type": "p"
+        }
+      ],
+      "h2": "Qu'est-ce qu'une conversion de pente en degrés ?",
+      "id": "what-is-slope-to-degrees"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "\\theta = \\arctan(m) \\times \\frac{180}{\\pi}",
+          "type": "formula"
+        },
+        {
+          "text": "Pour revenir d'un angle à une pente :",
+          "type": "p"
+        },
+        {
+          "tex": "m = \\tan\\left(\\theta \\times \\frac{\\pi}{180}\\right)",
+          "type": "formula"
+        },
+        {
+          "text": "À partir d'un pourcentage de pente <em>p</em>, convertissez-le d'abord en pente décimale :",
+          "type": "p"
+        },
+        {
+          "tex": "\\theta = \\arctan\\left(\\frac{p}{100}\\right) \\times \\frac{180}{\\pi}",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Symbole",
+            "Signification"
+          ],
+          "rows": [
+            [
+              "<em>θ</em>",
+              "Angle en degrés (angle signé, sauf indication contraire)"
+            ],
+            [
+              "<em>m</em>",
+              "Pente de la ligne"
+            ],
+            [
+              "<em>p</em>",
+              "Pourcentage de pente"
+            ],
+            [
+              "<em>Inclinaison</em>",
+              "Angle par rapport à l'axe des x positif, dans [0°, 180°)"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "La tangente n'est pas définie à 90° + k · 180°, donc ces angles n'ont pas de pente finie : la ligne est verticale, avec une inclinaison de 90° et une pente indéfinie.",
+          "type": "p"
+        }
+      ],
+      "h2": "Formule de pente en degrés",
+      "id": "slope-to-degrees-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Pente en degrés",
+          "type": "h3"
+        },
+        {
+          "text": "Choisissez le mode Pente en degrés, entrez la pente, puis appuyez sur Convertir en degrés. La calculatrice affiche l'angle signé et l'inclinaison.",
+          "type": "p"
+        },
+        {
+          "text": "Degrés de pente",
+          "type": "h3"
+        },
+        {
+          "text": "Choisissez le mode Degrés vers pente et entrez l’angle en degrés, ou déplacez le curseur d’angle. La calculatrice affiche la pente sous forme de fraction exacte lorsque cela est possible, avec sa valeur décimale à côté. Les angles de 90° + k · 180° sont représentés sous forme de lignes verticales sans pente finie.",
+          "type": "p"
+        },
+        {
+          "text": "Pourcentage en degrés",
+          "type": "h3"
+        },
+        {
+          "text": "Choisissez le mode Pourcentage en degrés et entrez le pourcentage de pente sous forme de nombre, par exemple 100 pour 100%. La calculatrice divise par 100 pour obtenir la pente décimale, puis prend l'arctangente.",
+          "type": "p"
+        }
+      ],
+      "h2": "Comment utiliser le Calculateur de conversion pente en degrés",
+      "id": "how-to-calculate"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Chaque exemple ci-dessous montre le calcul complet. Sélectionnez &ldquo;Try This Sample&rdquo; pour le charger dans la calculatrice ci-dessus.",
+          "type": "p"
+        },
+        {
+          "type": "example",
+          "title": "Exemple 1 — La pente 1 est 45°",
+          "given": "Étant donné : pente m = 1.",
+          "answer": "Réponse : angle signé 45°, inclinaison 45°.",
+          "steps": [
+            "Remplacez dans la formule : θ = arctan(1) × 180 / π.",
+            "arctan(1) = 45°."
+          ],
+          "mode": "slope-to-degrees",
+          "values": {},
+          "attrs": {
+            "slope": "1"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Exemple 2 — Pente 0.5",
+          "given": "Étant donné : pente m = 0.5.",
+          "answer": "Réponse : angle signé ≈ 26.57°, inclinaison ≈ 26.57°.",
+          "steps": [
+            "Remplacez dans la formule : θ = arctan(0.5) × 180 / π.",
+            "arctan(0.5) ≈ 26.565°."
+          ],
+          "mode": "slope-to-degrees",
+          "values": {},
+          "attrs": {
+            "slope": "0.5"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Exemple 3 — La pente 100% est 45°",
+          "given": "Étant donné : pourcentage de pente = 100%.",
+          "answer": "Réponse : angle signé 45°, inclinaison 45°.",
+          "steps": [
+            "Convertir en pente décimale : 100 / 100 = 1.",
+            "Remplacer : θ = arctan(1) × 180 / π = 45°."
+          ],
+          "mode": "percent-to-degrees",
+          "values": {
+            "percent": "100"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Exemple 4 — 30° en pente",
+          "given": "Étant donné : angle θ = 30°.",
+          "answer": "Réponse : pente ≈ 0.57735.",
+          "steps": [
+            "Remplacez dans la formule : m = tan(30°).",
+            "tan(30°) = 1/√3 ≈ 0.57735."
+          ],
+          "mode": "degrees-to-slope",
+          "values": {},
+          "attrs": {
+            "angle": "30"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Exemple 5 — Pente négative, deux angles",
+          "given": "Étant donné : pente m = −1.",
+          "answer": "Réponse : angle signé −45°, inclinaison 135°. Les deux décrivent la même ligne descendante.",
+          "steps": [
+            "Remplacez dans la formule : θ = arctan(−1) × 180 / π.",
+            "arctan(−1) = −45°, donc l'angle signé est −45°.",
+            "L'inclinaison est l'angle signé plus 180° : −45° + 180° = 135°."
+          ],
+          "mode": "slope-to-degrees",
+          "values": {},
+          "attrs": {
+            "slope": "-1"
+          }
+        }
+      ],
+      "h2": "Exemples de Calculateur de conversion pente en degrés",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Ligne horizontale.** Une pente de 0 donne un angle signé de 0° et une inclinaison de 0°.",
+          "type": "p"
+        },
+        {
+          "text": "**Ligne verticale.** Une ligne verticale a une inclinaison de 90° et une pente indéfinie. Il n'y a pas de pente finie à partir de laquelle convertir, et saisir 90° (ou 270°, ou tout autre 90° + k · 180°) comme angle indique que la ligne est verticale au lieu d'afficher un grand nombre trompeur.",
+          "type": "p"
+        },
+        {
+          "text": "**Pentes négatives.** Une pente négative donne un angle signé négatif. L'inclinaison est l'angle signé plus 180°, elle reste donc dans [0°, 180°). Vérifiez toujours quelle convention un résultat utilise avant de comparer les angles.",
+          "type": "p"
+        },
+        {
+          "text": "**Arrondi.** La plupart des pentes donnent des angles qui ne sont pas des nombres entiers. Les résultats sont arrondis à deux décimales et marqués de ≈ où la valeur est approximative.",
+          "type": "p"
+        }
+      ],
+      "h2": "Cas particuliers et limitations",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "trouver la pente d’une droite à partir de deux points, d’une équation, ou de la montée et de la course, avec des fractions exactes et un graphique.",
+              "href": "/",
+              "name": "Calculateur de pente"
+            },
+            {
+              "description": "convertir une pente en pourcentage, ou un pourcentage en pente décimale.",
+              "href": "/slope-percentage-calculator/",
+              "name": "Calculateur de pente en pourcentage"
+            },
+            {
+              "description": "trouver la pente, la montée ou la course à partir de la montée sur la course.",
+              "href": "/rise-over-run-calculator/",
+              "name": "Calculateur de pente par montée et course"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Calculatrices associées",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Questions fréquentes",
+    "items": [
+      {
+        "answer": "Utilisez l'arctangente : θ = arctan(m) × 180 / π, où m est la pente. Par exemple, une pente de 1 donne arctan(1) = 45°, et une pente de 0.5 donne environ 26.57°.",
+        "question": "Comment convertir une pente en degrés ?"
+      },
+      {
+        "answer": "L'angle signé est arctan(m) et va de −90° à 90° : il est négatif lorsque la pente est négative. L'inclinaison est la même ligne mesurée à partir de l'axe des x positif dans [0°, 180°). Pour une pente négative, l'inclinaison est l'angle signé plus 180° — par exemple, une pente de −1 a un angle signé de −45° et une inclinaison de 135°. Les deux décrivent la même ligne.",
+        "question": "Quelle est la différence entre l'angle signé et l'inclinaison ?"
+      },
+      {
+        "answer": "Utilisez la tangente : m = tan(θ × π / 180), où θ est l'angle en degrés. Par exemple, 30° donne tan(30°) = 1/√3 ≈ 0.57735 et 45° donne tan(45°) = 1.",
+        "question": "Comment convertir les degrés en pente ?"
+      },
+      {
+        "answer": "Une pente 100% est une pente décimale de 1 et arctan(1) = 45°. En général, convertissez d'abord le pourcentage en pente décimale (divisez par 100), puis prenez l'arctangente.",
+        "question": "Quel angle représente une pente 100% ?"
+      },
+      {
+        "answer": "À 90° (et à 90° + k · 180°), la tangente n'est pas définie, il n'y a donc pas de pente finie — la ligne est verticale. La calculatrice le signale explicitement au lieu d'afficher un grand nombre trompeur. Une ligne verticale a une inclinaison de 90° et une pente indéfinie.",
+        "question": "Que se passe-t-il aux diplômes 90 ?"
+      },
+      {
+        "answer": "Une ligne horizontale a une pente de 0, donc son angle signé est arctan(0) = 0° et son inclinaison est 0°.",
+        "question": "Quel angle a une ligne horizontale ?"
+      },
+      {
+        "answer": "Non. Un pourcentage de pente et un angle en degrés mesurent la pente sur différentes échelles. Une pente 100% est 45°, mais une pente 50% concerne 26.57°, et non 50°. Convertissez d'abord le pourcentage en pente décimale, puis utilisez l'arctangente.",
+        "question": "Un pourcentage de pente est-il identique à un angle en degrés ?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Comment utiliser le Calculateur de conversion pente en degrés",
+    "steps": [
+      {
+        "name": "Pente en degrés",
+        "text": "Choisissez le mode Pente en degrés, entrez la pente, puis appuyez sur Convertir en degrés. La calculatrice affiche l'angle signé et l'inclinaison."
+      },
+      {
+        "name": "Degrés de pente",
+        "text": "Choisissez le mode Degrés vers pente et entrez l’angle en degrés, ou déplacez le curseur d’angle. La calculatrice affiche la pente sous forme de fraction exacte lorsque cela est possible, avec sa valeur décimale à côté. Les angles de 90° + k · 180° sont représentés sous forme de lignes verticales sans pente finie."
+      },
+      {
+        "name": "Pourcentage en degrés",
+        "text": "Choisissez le mode Pourcentage en degrés et entrez le pourcentage de pente sous forme de nombre, par exemple 100 pour 100%. La calculatrice divise par 100 pour obtenir la pente décimale, puis prend l'arctangente."
+      }
+    ]
+  },
+  "tryIt": "Essayer cet exemple",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Accueil"
+    },
+    {
+      "label": "Calculateur de conversion pente en degrés"
+    }
+  ],
+  "authorNote": "<strong>Auteur : James Smith</strong><br />\nLe contenu mathématique de cette page suit les <a href=\"/editorial-policy/\">normes éditoriales</a> de CalculatorSlope : les formules sont vérifiées, les exemples sont tirés de la calculatrice elle-même et les cas particuliers sont indiqués clairement."
+}

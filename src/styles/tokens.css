@@ -1,0 +1,71 @@
+/* CalculatorSlope design tokens — Master Prompt 01 §7.
+   Single source of truth for color, spacing, radius and type scale.
+   No green primary, no neon colors, no heavy gradients. */
+
+:root {
+	/* Color palette */
+	--color-navy: #0f172a; /* Midnight Navy — headings, branding */
+	--color-indigo: #4f46e5; /* Royal Indigo — primary buttons, active controls */
+	--color-indigo-dark: #4338ca; /* Dark Indigo — hover / pressed */
+	--color-indigo-soft: #eef2ff; /* Soft Indigo — selected tabs, result highlight */
+	--color-cloud: #f8fafc; /* Cloud White — page background */
+	--color-white: #ffffff; /* Pure White — calculator surfaces, cards */
+	--color-slate: #475569; /* Slate Gray — body text */
+	--color-slate-muted: #64748b; /* Muted Slate — secondary labels */
+	--color-border: #e2e8f0; /* Light Border — dividers */
+	--color-graph-blue: #2563eb; /* Graph Blue — math graph lines */
+	--color-purple: #7c3aed; /* Purple Accent — limited secondary accents */
+	--color-error: #b91c1c; /* Error Red — validation, math errors */
+
+	/* Graph-specific tokens (Addendum §2) */
+	--graph-bg: #f8fafc;
+	--graph-line: #4f46e5;
+	--graph-line-secondary: #7c3aed;
+	--graph-change-x: #2563eb;
+	--graph-change-y: #7c3aed;
+	--graph-grid: #e2e8f0;
+	--graph-label: #475569;
+	--graph-point: #4f46e5;
+
+	/* Spacing — 4px / 8px scale */
+	--space-1: 4px;
+	--space-2: 8px;
+	--space-3: 12px;
+	--space-4: 16px;
+	--space-5: 20px;
+	--space-6: 24px;
+	--space-8: 32px;
+	--space-10: 40px;
+	--space-12: 48px;
+	--space-16: 64px;
+
+	/* Layout */
+	--container-max: 1200px;
+	--reading-max: 820px;
+	--header-height: 60px;
+	--pad-desktop: 24px;
+	--pad-mobile: 16px;
+
+	/* Radius */
+	--radius-card: 12px;
+	--radius-input: 8px;
+	--radius-button: 8px;
+
+	/* Type scale */
+	--font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	--text-h1: 34px;
+	--text-h1-mobile: 27px;
+	--text-h2: 26px;
+	--text-h2-mobile: 23px;
+	--text-h3: 19px;
+	--text-body: 16px;
+	--text-small: 14px;
+	--text-result: 40px;
+	--text-result-mobile: 32px;
+
+	/* Focus */
+	--focus-ring: 0 0 0 3px rgba(79, 70, 229, 0.35);
+
+	/* Shadows — subtle only */
+	--shadow-card: 0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.05);
+}

@@ -1,0 +1,386 @@
+{
+  "backToTop": "ऊपर जाएँ",
+  "breadcrumbHome": "होम",
+  "breadcrumbLabel": "ब्रेडक्रंब",
+  "footer": {
+    "allCalculators": "सभी कैलकुलेटर",
+    "browse": "ब्राउज़ करें",
+    "calculators": "कैलकुलेटर",
+    "company": "कंपनी",
+    "contact": "संपर्क",
+    "copyright": "© {year} CalculatorSlope। सर्वाधिकार सुरक्षित।",
+    "description": "सटीक भिन्नों, चरण-दर-चरण हलों और इंटरैक्टिव ग्राफ़ों के साथ मुफ़्त ढलान कैलकुलेटर।",
+    "legal": "कानूनी"
+  },
+  "footerCalculators": [
+    {
+      "group": "कोर गणित",
+      "links": [
+        {
+          "label": "ढलान कैलकुलेटर",
+          "href": "/"
+        },
+        {
+          "label": "ढलान अंतःखंड रूप कैलकुलेटर",
+          "href": "/slope-intercept-form-calculator/"
+        },
+        {
+          "label": "बिंदु ढलान रूप कैलकुलेटर",
+          "href": "/point-slope-form-calculator/"
+        },
+        {
+          "label": "रेखा का समीकरण कैलकुलेटर",
+          "href": "/line-equation-calculator/"
+        },
+        {
+          "label": "समांतर और लंबवत रेखा कैलकुलेटर",
+          "href": "/parallel-perpendicular-line-calculator/"
+        },
+        {
+          "label": "तालिका से ढलान कैलकुलेटर",
+          "href": "/table-slope-calculator/"
+        },
+        {
+          "label": "राइज़ ओवर रन कैलकुलेटर",
+          "href": "/rise-over-run-calculator/"
+        },
+        {
+          "label": "परिवर्तन दर कैलकुलेटर",
+          "href": "/average-rate-change-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "रूपांतरण",
+      "links": [
+        {
+          "label": "ढलान प्रतिशत कैलकुलेटर",
+          "href": "/slope-percentage-calculator/"
+        },
+        {
+          "label": "ढलान से डिग्री कैलकुलेटर",
+          "href": "/slope-to-degrees-calculator/"
+        },
+        {
+          "label": "ढलान अनुपात कैलकुलेटर",
+          "href": "/slope-ratio-calculator/"
+        },
+        {
+          "label": "ढलान रूपांतरण कैलकुलेटर",
+          "href": "/slope-conversion-calculator/"
+        },
+        {
+          "label": "ढलान ग्रेड कैलकुलेटर",
+          "href": "/slope-grade-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "निर्माण और भवन",
+      "links": [
+        {
+          "label": "छत पिच कैलकुलेटर",
+          "href": "/roof-pitch-calculator/"
+        },
+        {
+          "label": "रैंप ढलान कैलकुलेटर",
+          "href": "/ramp-slope-calculator/"
+        },
+        {
+          "label": "सड़क ढलान कैलकुलेटर",
+          "href": "/road-slope-calculator/"
+        },
+        {
+          "label": "जल निकासी ढलान कैलकुलेटर",
+          "href": "/drainage-slope-calculator/"
+        },
+        {
+          "label": "पाइप ढलान कैलकुलेटर",
+          "href": "/pipe-slope-calculator/"
+        },
+        {
+          "label": "लैंडस्केप ढलान कैलकुलेटर",
+          "href": "/landscape-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "सुगमता",
+      "links": [
+        {
+          "label": "ADA रैंप कैलकुलेटर",
+          "href": "/ada-ramp-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "मापन और इकाइयाँ",
+      "links": [
+        {
+          "label": "ऊँचाई और दूरी ढलान कैलकुलेटर",
+          "href": "/height-distance-slope-calculator/"
+        },
+        {
+          "label": "फीट और इंच ढलान कैलकुलेटर",
+          "href": "/feet-inches-slope-calculator/"
+        },
+        {
+          "label": "मीट्रिक ढलान कैलकुलेटर",
+          "href": "/metric-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "डेटा और विशेष",
+      "links": [
+        {
+          "label": "रैखिक प्रतिगमन कैलकुलेटर",
+          "href": "/linear-regression-calculator/"
+        },
+        {
+          "label": "NumPy ढलान कैलकुलेटर",
+          "href": "/numpy-slope-calculator/"
+        },
+        {
+          "label": "QGIS ढलान कैलकुलेटर",
+          "href": "/qgis-slope-calculator/"
+        },
+        {
+          "label": "Desmos ढलान कैलकुलेटर",
+          "href": "/desmos-slope-calculator/"
+        },
+        {
+          "label": "गोल्फ ढलान कैलकुलेटर",
+          "href": "/golf-slope-calculator/"
+        }
+      ]
+    }
+  ],
+  "footerCompany": [
+    {
+      "label": "हमारे बारे में",
+      "href": "/about/"
+    },
+    {
+      "label": "संपादकीय नीति",
+      "href": "/editorial-policy/"
+    },
+    {
+      "label": "हमसे संपर्क करें",
+      "href": "/contact/"
+    }
+  ],
+  "footerLegal": [
+    {
+      "label": "गोपनीयता नीति",
+      "href": "/privacy-policy/"
+    },
+    {
+      "label": "उपयोग की शर्तें",
+      "href": "/terms-of-use/"
+    }
+  ],
+  "languageLabel": "भाषा",
+  "mainNavLabel": "मुख्य नेविगेशन",
+  "nav": {
+    "about": "बारे में",
+    "calculators": "कैलकुलेटर",
+    "contact": "हमसे संपर्क करें",
+    "home": "होम",
+    "menu": "मेनू"
+  },
+  "navGroups": [
+    {
+      "group": "कोर गणित",
+      "links": [
+        {
+          "label": "ढलान कैलकुलेटर",
+          "href": "/"
+        },
+        {
+          "label": "दो-बिंदु ढलान कैलकुलेटर",
+          "href": "/"
+        },
+        {
+          "label": "निर्देशांक से ढलान कैलकुलेटर",
+          "href": "/"
+        },
+        {
+          "label": "ग्राफ़ वाला ढलान कैलकुलेटर",
+          "href": "/"
+        },
+        {
+          "label": "रैखिक ढलान कैलकुलेटर",
+          "href": "/"
+        },
+        {
+          "label": "ज्यामिति ढलान कैलकुलेटर",
+          "href": "/"
+        },
+        {
+          "label": "ऋणात्मक ढलान कैलकुलेटर",
+          "href": "/#types-of-slope"
+        },
+        {
+          "label": "ढलान अंतःखंड रूप कैलकुलेटर",
+          "href": "/slope-intercept-form-calculator/"
+        },
+        {
+          "label": "बिंदु ढलान रूप कैलकुलेटर",
+          "href": "/point-slope-form-calculator/"
+        },
+        {
+          "label": "रेखा का समीकरण कैलकुलेटर",
+          "href": "/line-equation-calculator/"
+        },
+        {
+          "label": "समांतर और लंबवत रेखा कैलकुलेटर",
+          "href": "/parallel-perpendicular-line-calculator/"
+        },
+        {
+          "label": "तालिका से ढलान कैलकुलेटर",
+          "href": "/table-slope-calculator/"
+        },
+        {
+          "label": "राइज़ ओवर रन कैलकुलेटर",
+          "href": "/rise-over-run-calculator/"
+        },
+        {
+          "label": "परिवर्तन दर कैलकुलेटर",
+          "href": "/average-rate-change-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "रूपांतरण",
+      "links": [
+        {
+          "label": "ढलान प्रतिशत कैलकुलेटर",
+          "href": "/slope-percentage-calculator/"
+        },
+        {
+          "label": "ढलान से डिग्री कैलकुलेटर",
+          "href": "/slope-to-degrees-calculator/"
+        },
+        {
+          "label": "ढलान अनुपात कैलकुलेटर",
+          "href": "/slope-ratio-calculator/"
+        },
+        {
+          "label": "ढलान रूपांतरण कैलकुलेटर",
+          "href": "/slope-conversion-calculator/"
+        },
+        {
+          "label": "ढलान ग्रेड कैलकुलेटर",
+          "href": "/slope-grade-calculator/"
+        },
+        {
+          "label": "इंजीनियरिंग ढलान कैलकुलेटर",
+          "href": "/slope-percentage-calculator/"
+        },
+        {
+          "label": "निर्माण ढलान कैलकुलेटर",
+          "href": "/slope-percentage-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "निर्माण और भवन",
+      "links": [
+        {
+          "label": "छत पिच कैलकुलेटर",
+          "href": "/roof-pitch-calculator/"
+        },
+        {
+          "label": "रैंप ढलान कैलकुलेटर",
+          "href": "/ramp-slope-calculator/"
+        },
+        {
+          "label": "सड़क ढलान कैलकुलेटर",
+          "href": "/road-slope-calculator/"
+        },
+        {
+          "label": "जल निकासी ढलान कैलकुलेटर",
+          "href": "/drainage-slope-calculator/"
+        },
+        {
+          "label": "पाइप ढलान कैलकुलेटर",
+          "href": "/pipe-slope-calculator/"
+        },
+        {
+          "label": "लैंडस्केप ढलान कैलकुलेटर",
+          "href": "/landscape-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "सुगमता",
+      "links": [
+        {
+          "label": "ADA रैंप कैलकुलेटर",
+          "href": "/ada-ramp-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "मापन और इकाइयाँ",
+      "links": [
+        {
+          "label": "ऊँचाई और दूरी ढलान कैलकुलेटर",
+          "href": "/height-distance-slope-calculator/"
+        },
+        {
+          "label": "फीट और इंच ढलान कैलकुलेटर",
+          "href": "/feet-inches-slope-calculator/"
+        },
+        {
+          "label": "मीट्रिक ढलान कैलकुलेटर",
+          "href": "/metric-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "डेटा और विशेष",
+      "links": [
+        {
+          "label": "रैखिक प्रतिगमन कैलकुलेटर",
+          "href": "/linear-regression-calculator/"
+        },
+        {
+          "label": "NumPy ढलान कैलकुलेटर",
+          "href": "/numpy-slope-calculator/"
+        },
+        {
+          "label": "QGIS ढलान कैलकुलेटर",
+          "href": "/qgis-slope-calculator/"
+        },
+        {
+          "label": "Desmos ढलान कैलकुलेटर",
+          "href": "/desmos-slope-calculator/"
+        },
+        {
+          "label": "गोल्फ ढलान कैलकुलेटर",
+          "href": "/golf-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "ब्राउज़ करें",
+      "links": [
+        {
+          "label": "सभी कैलकुलेटर",
+          "href": "/calculators/"
+        }
+      ]
+    }
+  ],
+  "search": {
+    "clearLabel": "खोज साफ़ करें",
+    "countTemplate": "{total} कैलकुलेटरों में से {shown} दिखाए जा रहे हैं",
+    "label": "कैलकुलेटर खोजें",
+    "noResultsTemplate": "“{query}” से कोई कैलकुलेटर मेल नहीं खाता। कोई अन्य खोज आज़माएँ।",
+    "placeholder": "कैलकुलेटर खोजें…"
+  },
+  "skipLink": "मुख्य सामग्री पर जाएँ",
+  "useButtonTemplate": "{name} का उपयोग करें"
+}

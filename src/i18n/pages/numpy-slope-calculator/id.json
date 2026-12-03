@@ -1,0 +1,391 @@
+{
+  "slug": "numpy-slope-calculator",
+  "title": "Kalkulator Kemiringan NumPy – Kemiringan, Intercept & R² polyfit 2027",
+  "description": "Hitung kemiringan cara NumPy pada 2027: pemasangan kuadrat terkecil dari np.polyfit(x, y, 1). Masukkan titik data, dapatkan kemiringan, intercept, R², dan salin kode yang dapat dijalankan.",
+  "h1": "Kalkulator Kemiringan NumPy",
+  "lead": "**Kalkulator Kemiringan NumPy** menghitung kemiringan cara NumPy. Masukkan titik data Anda dan kalkulator memasang garis kuadrat terkecil — tepat seperti yang dihitung <code>np.polyfit(x, y, 1)</code> — dan menunjukkan kode Python yang dapat dijalankan untuk angka yang sama.",
+  "calculator": {
+    "ui": {
+      "graphBestFitLabel": "Garis best-fit",
+      "graphEmptyText": "Masukkan setidaknya dua titik untuk menggambar plot sebar.",
+      "calculatorHeading": "Kalkulator kemiringan NumPy",
+      "modeLabel": "Mode kalkulator",
+      "modeData": "Titik Data",
+      "modeTwoPoints": "Dua Titik",
+      "pointsLabel": "Titik data (x, y)",
+      "pointsHint": "Masukkan satu titik per baris sebagai x, y — misalnya \"1, 1.9\". Angka, desimal, dan pecahan diterima.",
+      "hintTwoPoints": "Masukkan dua titik untuk menghitung kemiringan di antara keduanya. Dengan tepat dua titik, np.polyfit mengembalikan garis eksak yang melewatinya.",
+      "pointALegend": "Titik A",
+      "pointBLegend": "Titik B",
+      "inputHint": "Masukkan angka, desimal, atau pecahan.",
+      "calculateButton": "Hitung Kemiringan",
+      "resetButton": "Atur Ulang",
+      "tryExampleButton": "Coba Contoh",
+      "codeTitle": "Kode Python untuk angka ini",
+      "copyCodeButton": "Salin Kode",
+      "codeHint": "Jalankan kode ini di Python dengan NumPy terinstal dan kode ini mencetak kemiringan dan intercept yang sama seperti yang ditampilkan di atas.",
+      "resultsHeading": "Hasil",
+      "resultEmptyInitial": "Masukkan titik data untuk menghitung kemiringan.",
+      "resultLabel": "Kemiringan (np.polyfit)",
+      "copyButton": "Salin Hasil",
+      "graphSummary": "Grafik",
+      "detailsSummary": "Hasil terperinci",
+      "detailSlope": "Kemiringan (eksak)",
+      "detailIntercept": "Perpotongan-Y (eksak)",
+      "detailEquation": "Garis yang dipasang",
+      "detailRSquared": "R²",
+      "detailCorrelation": "Korelasi (r)",
+      "detailPointsUsed": "Titik yang digunakan",
+      "stepsHeading": "Solusi langkah demi langkah",
+      "stepsEmpty": "Langkah perhitungan akan muncul di sini setelah Anda menghitung kemiringan."
+    },
+    "templates": {
+      "lineEnterEachPointAs": "Baris {p0}: masukkan setiap titik sebagai x, y (misalnya \"1, 1.9\").",
+      "line": "Baris {p0}: {p1}",
+      "enterAtLeastTwoPoints": "Masukkan setidaknya dua titik, satu per baris.",
+      "step1ReadTheData": "Langkah 1: Baca data ke dalam dua array",
+      "thereArePointsInNumPy": "Ada {p0} titik. Di NumPy, titik-titik itu menjadi x = {p1} dan y = {p2}.",
+      "n": "N = {p0}",
+      "step2FitWithNp": "Langkah 2: Pasang dengan np.polyfit(x, y, 1)",
+      "mNΣxyΣxΣyNΣx²Σx": "m = (NΣxy − ΣxΣy) / (NΣx² − (Σx)²)",
+      "npPolyfitWithDegree1": "np.polyfit dengan derajat 1 memasang y = mx + b dengan kuadrat terkecil: np.polyfit memilih kemiringan dan intercept yang meminimalkan jumlah residual kuadrat. Rumus di atas adalah apa yang dihitungnya secara internal.",
+      "slopeInterceptNpPolyfitX": "slope, intercept = np.polyfit(x, y, 1)",
+      "step3StateTheSlope": "Langkah 3: Nyatakan kemiringan dan intercept",
+      "theFittedSlopeIsAnd": "Kemiringan yang dipasang adalah {p0} dan interceptnya adalah {p1}.",
+      "slopeIntercept": "Kemiringan = {p0}, Intercept = {p1}",
+      "step4CheckTheFit": "Langkah 4: Periksa kecocokan dengan R²",
+      "r²1SSresSStot": "R² = 1 − SSres / SStot",
+      "allYValuesAreEqual": "Semua nilai y sama, jadi tidak ada variasi dalam y yang dapat dijelaskan garis. R² tidak terdefinisi di sini, bukan 0 atau 1.",
+      "r²MeansAboutOfThe": "R² = {p0} berarti sekitar {p1}% variasi dalam y dijelaskan oleh garis yang dipasang.",
+      "r²IsUndefinedAllY": "R² tidak terdefinisi (semua nilai y sama).",
+      "r²": "R² = {p0}",
+      "enterTwoDistinctPointsTo": "Masukkan dua titik berbeda untuk menentukan garis yang unik.",
+      "theSlopeIsUndefinedBecause": "Kemiringan tidak terdefinisi karena perubahan horizontalnya nol.",
+      "step1ApplyTheSlope": "Langkah 1: Terapkan rumus kemiringan",
+      "mY₂Y₁X₂X₁": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "m": "m = ({p0} − {p1}) / ({p2} − {p3})",
+      "theRiseIsAndThe": "Kenaikan adalah {p0} dan jarak datar adalah {p1}.",
+      "m2": "m = {p0}",
+      "step2FindTheIntercept": "Langkah 2: Cari intercept",
+      "bY₁MX₁": "b = y₁ − m·x₁",
+      "b": "b = {p0} − {p1} × {p2}",
+      "theInterceptIsTheY": "Intercept adalah nilai y tempat garis memotong sumbu-y.",
+      "b2": "b = {p0}",
+      "step3CompareWithNp": "Langkah 3: Bandingkan dengan np.polyfit",
+      "withExactlyTwoPointsNp": "Dengan tepat dua titik, np.polyfit(x, y, 1) mengembalikan garis eksak yang melewatinya, jadi memberikan kemiringan dan intercept yang sama. R² adalah 1 karena kedua titik terletak tepat pada garis.",
+      "r²1": "{p0}, R² = 1",
+      "scatterPlotWithBestFit": "Plot sebar dengan garis best-fit",
+      "scatterPlotOfTheData": "Plot sebar titik data dengan garis best-fit kuadrat terkecil. Seret sebuah titik untuk mengubahnya, atau gunakan tombol panah saat sebuah titik difokuskan.",
+      "checkTheInputsAboveThe": "Periksa input di atas — kemiringan belum dapat dihitung.",
+      "noScatterPlotIsShown": "Belum ada plot sebar yang ditampilkan. Masukkan nilai yang valid untuk menggambar titik-titik.",
+      "interceptTheFittedLineIs": "Intercept: {p0} — garis yang dipasang adalah {p1}.",
+      "nearPerfectFitThePoints": "Kecocokan hampir sempurna — titik-titik terletak hampir tepat pada garis yang dipasang, seperti yang dilaporkan np.polyfit.",
+      "moderateFitTheLineCaptures": "Kecocokan sedang — garis menangkap tren, dengan sebaran di sekitarnya.",
+      "weakFitAStraightLine": "Kecocokan lemah — garis lurus hanya menjelaskan sebagian variasi.",
+      "theFittedLineIsHorizontal": "Garis yang dipasang horizontal karena setiap nilai y sama.",
+      "undefined": "Tidak terdefinisi",
+      "scatterPlotOfPointsWith": "Plot sebar {p0} titik dengan garis best-fit {p1}.",
+      "r²IsUndefinedBecauseAll": "R² tidak terdefinisi karena semua nilai y sama.",
+      "r²2": "R² = {p0}.",
+      "slopeIs": "Kemiringan adalah {p0}.",
+      "enterDataPointsToCalculate": "Masukkan titik data untuk menghitung kemiringan.",
+      "calculatorResetEnterValuesTo": "Kalkulator diatur ulang. Masukkan nilai untuk menghitung kemiringan.",
+      "copiedToClipboard": "Disalin ke papan klip.",
+      "copyFailedSelectTheText": "Penyalinan gagal — pilih teks secara manual.",
+      "numpySlopeCalculatorCalculatorSlope": "Kalkulator Kemiringan NumPy — CalculatorSlope",
+      "points": "Titik: {p0}",
+      "slope": "Kemiringan: {p0}",
+      "intercept": "Intercept: {p0}",
+      "equation": "Persamaan: {p0}",
+      "r²UndefinedAllYValues": "R²: tidak terdefinisi (semua nilai y sama)",
+      "r²3": "R²: {p0}",
+      "methodLeastSquaresTheSame": "Metode: kuadrat terkecil, sama seperti np.polyfit(x, y, 1).",
+      "graphPointAriaDraggable": "Titik {n} di ({x}, {y}). Gunakan tombol panah untuk memindahkannya.",
+      "graphPointAriaStatic": "Titik {n} di ({x}, {y})",
+      "graphPointValueText": "({x}, {y})",
+      "graphPointLabel": "P{n} ({x}, {y})"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-numpy-slope",
+      "h2": "Apa Itu Kemiringan NumPy?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/numpy-slope-calculator-diagram.svg",
+          "alt": "Diagram Kalkulator Kemiringan NumPy: kemiringan np.polyfit 2.01, R² = 0.9974",
+          "caption": "Kalkulator Kemiringan NumPy — kemiringan np.polyfit 2.01, R² = 0.9974",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Di NumPy, kemiringan sebuah dataset biasanya adalah kemiringan garis best-fit kuadrat terkecil, yang dikembalikan oleh <code>np.polyfit(x, y, 1)</code>. <code>1</code> adalah derajat polinomial: garis lurus, y = mx + b. Fungsi mengembalikan dua koefisien, kemiringan pertama dan intercept kedua. Berbeda dengan kemiringan eksak antara dua titik, kemiringan polyfit adalah best fit atas seluruh dataset — dengan tiga titik tersebar atau lebih, tidak ada satu garis pun yang melewati semuanya."
+        },
+        {
+          "type": "p",
+          "text": "Kalkulator ini melakukan aritmetika kuadrat terkecil yang sama di browser Anda, jadi kemiringan, intercept, dan R²-nya cocok dengan apa yang dikembalikan polyfit untuk data yang sama. Blok kode Python pada halaman selalu menggunakan angka yang saat ini ada di kalkulator, dan output yang dicetaknya cocok dengan hasil di atas — jalankan di Python untuk memeriksa."
+        }
+      ]
+    },
+    {
+      "id": "numpy-slope-formula",
+      "h2": "Rumus Kuadrat Terkecil (Apa yang Dihitung polyfit)",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "<code>np.polyfit(x, y, 1)</code> meminimalkan jumlah residual kuadrat. Kemiringan yang dikembalikannya adalah:"
+        },
+        {
+          "type": "formula",
+          "tex": "m = \\frac{N\\sum xy - \\sum x \\sum y}{N\\sum x^2 - (\\sum x)^2}"
+        },
+        {
+          "type": "formula",
+          "tex": "b = \\bar{y} - m\\bar{x}"
+        },
+        {
+          "type": "formula",
+          "tex": "R^2 = 1 - \\frac{SS_{res}}{SS_{tot}}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Simbol",
+            "Arti"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Kemiringan yang dikembalikan oleh np.polyfit(x, y, 1) sebagai koefisien pertama"
+            ],
+            [
+              "<em>b</em>",
+              "Intercept yang dikembalikan oleh np.polyfit(x, y, 1) sebagai koefisien kedua"
+            ],
+            [
+              "<em>N</em>",
+              "Jumlah titik data"
+            ],
+            [
+              "<em>x&#772;, &#375;</em>",
+              "Rata-rata nilai x dan rata-rata nilai y"
+            ],
+            [
+              "<em>R&sup2;</em>",
+              "Koefisien determinasi, dari 0 hingga 1 (tidak terdefinisi ketika semua nilai y sama)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "numpy-methods",
+      "h2": "Metode NumPy untuk Kemiringan",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "NumPy dan SciPy menawarkan beberapa cara untuk mendapatkan kemiringan, dan masing-masing menjawab pertanyaan yang berbeda:"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Metode",
+            "Fungsi",
+            "Paling cocok untuk"
+          ],
+          "rows": [
+            [
+              "np.polyfit",
+              "<code>polyfit(x, y, 1)</code>",
+              "Satu kemiringan best-fit; mengembalikan [slope, intercept]"
+            ],
+            [
+              "np.gradient",
+              "<code>gradient(y, x)</code>",
+              "Kemiringan titik demi titik (turunan numerik) menggunakan selisih pusat"
+            ],
+            [
+              "scipy linregress",
+              "<code>linregress(x, y)</code>",
+              "Statistik lengkap: kemiringan, intercept, r, nilai-p, galat baku"
+            ],
+            [
+              "np.linalg.lstsq",
+              "<code>lstsq(A, y)</code>",
+              "Kuadrat terkecil umum, termasuk beberapa variabel"
+            ],
+            [
+              "np.diff",
+              "<code>diff(y) / diff(x)</code>",
+              "Kemiringan antara setiap pasangan titik berurutan"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "<code>np.polyfit</code> dan <code>linregress</code> memberikan kemiringan yang sama. <code>np.gradient</code> dan <code>np.diff</code> memberikan jawaban yang berbeda — kemiringan di setiap titik, atau di antara setiap pasangan — bukan satu kemiringan best-fit untuk seluruh dataset."
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "h2": "Cara Menggunakan Kalkulator Kemiringan NumPy",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Pasang titik data"
+        },
+        {
+          "type": "p",
+          "text": "Dalam mode Titik Data, masukkan satu titik per baris sebagai x, y. Kalkulator memasang garis kuadrat terkecil dan memperbarui blok kode Python agar cocok. Seret sebuah titik pada plot sebar untuk mengubahnya, atau gunakan tombol panah saat sebuah titik difokuskan."
+        },
+        {
+          "type": "h3",
+          "text": "Dua titik"
+        },
+        {
+          "type": "p",
+          "text": "Dalam mode Dua Titik, masukkan dua titik. Dengan tepat dua titik, polyfit mengembalikan garis eksak yang melewatinya, jadi kemiringannya sama seperti kenaikan atas jarak datar dan R² adalah 1."
+        },
+        {
+          "type": "h3",
+          "text": "Salin kode"
+        },
+        {
+          "type": "p",
+          "text": "Gunakan Salin Kode untuk menyalin cuplikan Python untuk data Anda saat ini, lalu jalankan di Python dengan NumPy terinstal. Kemiringan dan intercept yang dicetak akan cocok dengan kalkulator."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Contoh Kalkulator Kemiringan NumPy",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Setiap contoh di bawah menunjukkan perhitungan lengkap. Pilih &ldquo;Coba Contoh Ini&rdquo; untuk memuatnya ke kalkulator di atas."
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"example-list\">\n<article class=\"example-card\">\n<h3>Contoh 1 — polyfit pada lima titik</h3>\n<p class=\"example-given\">\nDiketahui: x = [1, 2, 3, 4, 5], y = [1.9, 4.1, 5.8, 8.2, 9.9].\n</p>\n<ol>\n<li>\nJumlahnya adalah N = 5, &Sigma;x = 15, &Sigma;y = 29.9,\n&Sigma;xy = 109.8, &Sigma;x&sup2; = 55.\n</li>\n<li>\nKemiringan: m = (5 × 109.8 − 15 × 29.9) / (5 × 55 − 15&sup2;)\n= 100.5 / 50 = 2.01.\n</li>\n<li>\nIntercept: b = 5.98 − 2.01 × 3 = −0.05. R² ≈ 0.9974.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nJawaban: kemiringan 2.01, intercept −0.05, R² ≈ 0.9974.\nMenjalankan np.polyfit pada array yang sama mencetak Slope:\n2.0100 dan Intercept: −0.0500.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-numpy\ndata-mode=\"data\"\ndata-points=\"1, 1.9;2, 4.1;3, 5.8;4, 8.2;5, 9.9\"\n>\nCoba Contoh Ini\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Contoh 2 — Dua titik</h3>\n<p class=\"example-given\">\nDiketahui: (1, 2) dan (4, 8).\n</p>\n<ol>\n<li>\nKemiringan: m = (8 − 2) / (4 − 1) = 6 / 3 = 2.\n</li>\n<li>\nIntercept: b = 2 − 2 × 1 = 0, jadi garisnya adalah y = 2x.\n</li>\n<li>\nDengan dua titik, polyfit mengembalikan garis eksak dan\nR² = 1.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nJawaban: kemiringan 2, intercept 0, y = 2x, R² = 1.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-numpy\ndata-mode=\"two-points\"\n>\nCoba Contoh Ini\n</button>\n</article>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Kasus Khusus dan Batasan",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Dua titik.** polyfit dengan dua titik mengembalikan garis eksak yang melewatinya, dan R² = 1. Regresi dan kemiringan eksak cocok."
+        },
+        {
+          "type": "p",
+          "text": "**Semua y sama.** Garis yang dipasang horizontal dengan kemiringan 0, dan R² tidak terdefinisi — tidak ada variasi dalam y yang perlu dijelaskan."
+        },
+        {
+          "type": "p",
+          "text": "**Semua x sama.** Titik-titik terletak pada garis vertikal. polyfit tidak dapat memasang garis yang unik, dan kalkulator mengatakannya alih-alih menampilkan kemiringan."
+        },
+        {
+          "type": "p",
+          "text": "**Data non-linear.** Pemasangan derajat-1 adalah model yang salah untuk data melengkung. Gunakan polyfit dengan derajat yang lebih tinggi, atau np.gradient untuk kemiringan lokal di setiap titik."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Kalkulator Terkait",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Kalkulator Kemiringan",
+              "href": "/",
+              "description": "menemukan kemiringan eksak antara dua titik, dari persamaan, atau dari kenaikan dan jarak datar."
+            },
+            {
+              "name": "Kalkulator Kemiringan dari Tabel & Grafik",
+              "href": "/table-slope-calculator/",
+              "description": "temukan kemiringan dari tabel nilai, periksa apakah titik-titik itu kolinear, dan baca kemiringan interval."
+            },
+            {
+              "name": "Kalkulator Regresi Linear",
+              "href": "/linear-regression-calculator/",
+              "description": "garis best-fit, R², korelasi, dan residual untuk dataset apa pun."
+            },
+            {
+              "name": "Semua Kalkulator Kemiringan",
+              "href": "/calculators/",
+              "description": "menjelajahi setiap alat di situs web ini."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Pertanyaan yang Sering Diajukan",
+    "items": [
+      {
+        "question": "Apa yang sebenarnya dihitung np.polyfit(x, y, 1)?",
+        "answer": "Fungsi ini memasang polinomial derajat 1 — garis lurus y = mx + b — pada data dengan kuadrat terkecil, dan mengembalikan koefisien [slope, intercept]. Kemiringan adalah kemiringan kuadrat terkecil: nilai yang meminimalkan jumlah jarak vertikal kuadrat dari titik ke garis. Kalkulator ini melakukan perhitungan yang persis sama, jadi hasilnya cocok dengan polyfit untuk data yang sama."
+      },
+      {
+        "question": "Apa perbedaan antara polyfit dan linregress?",
+        "answer": "np.polyfit hanya mengembalikan koefisien (kemiringan dan intercept), sedangkan scipy.stats.linregress juga mengembalikan nilai-r, nilai-p, dan galat baku. Keduanya menghitung kemiringan yang sama menggunakan kuadrat terkecil. Gunakan polyfit untuk kemiringan cepat; gunakan linregress ketika Anda juga membutuhkan ukuran statistik."
+      },
+      {
+        "question": "Bagaimana cara menghitung kemiringan untuk data non-linear dengan NumPy?",
+        "answer": "Gunakan np.gradient() untuk kemiringan di setiap titik, atau np.polyfit(x, y, n) dengan n lebih besar dari 1 untuk pemasangan polinomial. np.gradient menggunakan selisih pusat untuk menghitung dy/dx di setiap titik data, memberikan kemiringan lokal yang bervariasi sepanjang kurva. Untuk data eksponensial, pasang log(y) terhadap x untuk melinearkannya terlebih dahulu."
+      },
+      {
+        "question": "Apa yang dikatakan R² tentang kemiringan?",
+        "answer": "R² mengukur seberapa baik model linear dengan kemiringan itu cocok dengan data. R² = 1.0 berarti semua titik terletak tepat pada garis. R² = 0 berarti kemiringan tidak memiliki nilai prediktif. R² di atas 0.95 adalah hubungan linear yang kuat. R² yang rendah tidak berarti kemiringannya salah — itu berarti datanya mungkin tidak linear."
+      },
+      {
+        "question": "Bagaimana cara menggunakan np.diff untuk mencari kemiringan?",
+        "answer": "Gunakan slopes = np.diff(y) / np.diff(x) untuk menghitung kemiringan antara setiap pasangan titik berurutan. Ini memberikan (n − 1) nilai kemiringan untuk n titik data. Ini adalah turunan numerik yang paling sederhana tetapi lebih sensitif terhadap noise daripada np.gradient. Gunakan np.gradient untuk hasil yang lebih halus, atau polyfit untuk satu kemiringan best-fit."
+      },
+      {
+        "question": "Apakah saya perlu menginstal NumPy untuk menggunakan kalkulator ini?",
+        "answer": "Tidak. Kalkulator ini berjalan sepenuhnya di browser Anda dan melakukan aritmetika kuadrat terkecil yang sama seperti polyfit. Blok kode Python pada halaman adalah untuk digunakan di lingkungan Anda sendiri, di mana NumPy memang perlu diinstal (pip install numpy)."
+      },
+      {
+        "question": "Mengapa contoh kode berubah ketika saya mengedit data?",
+        "answer": "Blok kode selalu menunjukkan kode untuk angka yang saat ini ada di kalkulator, jadi output yang dicetak dalam komentar selalu cocok dengan hasil di atas. Salin dan jalankan di Python untuk memeriksa kalkulator terhadap NumPy asli."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Cara Menggunakan Kalkulator Kemiringan NumPy",
+    "steps": [
+      {
+        "name": "Pasang titik data",
+        "text": "Dalam mode Titik Data, masukkan satu titik per baris sebagai x, y. Kalkulator memasang garis kuadrat terkecil dan memperbarui blok kode Python agar cocok. Seret sebuah titik pada plot sebar untuk mengubahnya, atau gunakan tombol panah saat sebuah titik difokuskan."
+      },
+      {
+        "name": "Dua titik",
+        "text": "Dalam mode Dua Titik, masukkan dua titik. Dengan tepat dua titik, polyfit mengembalikan garis eksak yang melewatinya, jadi kemiringannya sama seperti kenaikan atas jarak datar dan R² adalah 1."
+      },
+      {
+        "name": "Salin kode",
+        "text": "Gunakan Salin Kode untuk menyalin cuplikan Python untuk data Anda saat ini, lalu jalankan di Python dengan NumPy terinstal. Kemiringan dan intercept yang dicetak akan cocok dengan kalkulator."
+      }
+    ]
+  },
+  "tryIt": "Coba Contoh Ini",
+  "breadcrumbs": [
+    {
+      "label": "Beranda",
+      "href": "/"
+    },
+    {
+      "label": "Kalkulator Kemiringan NumPy"
+    }
+  ],
+  "authorNote": "<strong>Penulis: James Smith</strong><br />\nKonten matematika di halaman ini mengikuti CalculatorSlope\n<a href=\"/editorial-policy/\">standar editorial</a>: rumus\ndiverifikasi, contoh dikerjakan dari kalkulator itu sendiri, dan\nkasus-kasus khusus dinyatakan dengan jelas."
+}

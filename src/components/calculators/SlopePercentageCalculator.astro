@@ -1,0 +1,308 @@
+---
+/**
+ * SlopePercentageCalculator.astro — slope percentage calculator shell (P03).
+ * Static HTML rendered by Astro; interactivity is wired by
+ * src/lib/calculators/slopePercentage.ts (single shared state, math engine
+ * as the source of truth). Initial values are the worked example
+ * rise 5, run 20 → 25%.
+ *
+ * i18n: all static labels/buttons/hints come from the `strings` prop
+ * (defaults to EN_STRINGS). The prop is serialised into a
+ * <script type="application/json"> block and read by the module script,
+ * which passes it to initSlopePercentageCalculator() — so the
+ * client-side strings match the server-rendered ones. (Do NOT use
+ * define:vars here: Astro inlines those scripts verbatim inside an
+ * IIFE, which breaks the `import` and leaves the calculator dead.)
+ * rendered from the same templates with the worked-example values,
+ * so the first paint is localised too — not English behind a JS run.
+ */
+import { EN_STRINGS, fillTemplate, type PercentStrings } from '../../lib/calculators/slopePercentage.js';
+import { EN_ERRORS, type SharedErrors } from '../../i18n/errors.js';
+
+export interface Props {
+	strings?: PercentStrings;
+	errors?: SharedErrors;
+}
+
+const { strings = EN_STRINGS, errors = EN_ERRORS } = Astro.props;
+const ui = (key: string): string => strings.ui[key] ?? EN_STRINGS.ui[key] ?? key;
+const tpl = (key: string, vars: Record<string, string> = {}): string =>
+	fillTemplate(strings.templates[key] ?? EN_STRINGS.templates[key] ?? key, vars);
+
+// Initial (worked-example) result text, rendered from the templates.
+const initialSub = tpl('primarySubDecimal', { slope: '1/4', decimal: '0.25' });
+const initialNote = tpl('notePositive');
+const initialGraphDesc = tpl('graphDescRiseRun', { rise: '5', run: '20', percent: '25%' });
+---
+
+<section class="calc-section" id="slope-percentage-calculator" aria-labelledby="calculator-heading">
+	<h2 id="calculator-heading" class="visually-hidden">{ui('calculatorHeading')}</h2>
+
+	<div
+		class="mode-tabs"
+		role="tablist"
+		aria-label={ui('modeLabel')}
+		id="mode-tabs"
+	>
+		<button
+			type="button"
+			role="tab"
+			id="tab-rise-run"
+			aria-selected="true"
+			aria-controls="panel-rise-run"
+			data-mode-tab="rise-run"
+		>
+			{ui('modeRiseRun')}
+		</button>
+		<button
+			type="button"
+			role="tab"
+			id="tab-decimal"
+			aria-selected="false"
+			aria-controls="panel-decimal"
+			data-mode-tab="decimal"
+			tabindex="-1"
+		>
+			{ui('modeDecimal')}
+		</button>
+		<button
+			type="button"
+			role="tab"
+			id="tab-fractional"
+			aria-selected="false"
+			aria-controls="panel-fractional"
+			data-mode-tab="fractional"
+			tabindex="-1"
+		>
+			{ui('modeFractional')}
+		</button>
+		<button
+			type="button"
+			role="tab"
+			id="tab-percent-to-decimal"
+			aria-selected="false"
+			aria-controls="panel-percent-to-decimal"
+			data-mode-tab="percent-to-decimal"
+			tabindex="-1"
+		>
+			{ui('modePercentToDecimal')}
+		</button>
+	</div>
+
+	<div class="calc-workspace">
+		<div class="calc-card" id="input-panel">
+			<div data-mode-panel="rise-run" id="panel-rise-run">
+				<div class="coord-grid">
+					<div class="field">
+						<label for="rise-input">{ui('riseLabel')}</label>
+						<input
+							id="rise-input"
+							name="rise"
+							inputmode="decimal"
+							autocomplete="off"
+							value="5"
+							aria-describedby="input-format-hint"
+						/>
+					</div>
+					<div class="field">
+						<label for="run-input">{ui('runLabel')}</label>
+						<input
+							id="run-input"
+							name="run"
+							inputmode="decimal"
+							autocomplete="off"
+							value="20"
+							aria-describedby="input-format-hint"
+						/>
+					</div>
+				</div>
+				<p class="field-hint" id="input-format-hint">
+					{ui('inputHintRiseRun')}
+				</p>
+			</div>
+
+			<div data-mode-panel="decimal" id="panel-decimal" hidden>
+				<div class="field">
+					<label for="decimal-input">{ui('decimalLabel')}</label>
+					<input
+						id="decimal-input"
+						name="decimal"
+						inputmode="decimal"
+						autocomplete="off"
+						value="0.5"
+						aria-describedby="input-format-hint"
+					/>
+					<p class="field-hint">
+						{ui('inputHintDecimal')}
+					</p>
+				</div>
+			</div>
+
+			<div data-mode-panel="fractional" id="panel-fractional" hidden>
+				<div class="coord-grid">
+					<div class="field">
+						<label for="num-input">{ui('numeratorLabel')}</label>
+						<input
+							id="num-input"
+							name="numerator"
+							inputmode="decimal"
+							autocomplete="off"
+							value="3"
+							aria-describedby="input-format-hint"
+						/>
+					</div>
+					<div class="field">
+						<label for="den-input">{ui('denominatorLabel')}</label>
+						<input
+							id="den-input"
+							name="denominator"
+							inputmode="decimal"
+							autocomplete="off"
+							value="2"
+							aria-describedby="input-format-hint"
+						/>
+					</div>
+				</div>
+				<p class="field-hint">
+					{ui('inputHintFractional')}
+				</p>
+			</div>
+
+			<div data-mode-panel="percent-to-decimal" id="panel-percent-to-decimal" hidden>
+				<div class="field">
+					<label for="percent-input">{ui('percentLabel')}</label>
+					<input
+						id="percent-input"
+						name="percent"
+						inputmode="decimal"
+						autocomplete="off"
+						value="25"
+						aria-describedby="input-format-hint"
+					/>
+					<p class="field-hint">
+						{ui('inputHintPercent')}
+					</p>
+				</div>
+			</div>
+
+			<div class="calc-actions">
+				<button type="button" class="btn btn-primary" id="calculate-btn">
+					{ui('calculateButton')}
+				</button>
+				<button type="button" class="btn btn-secondary" id="reset-btn">
+					{ui('resetButton')}
+				</button>
+				<button type="button" class="btn btn-ghost" id="try-example-btn">
+					{ui('tryExampleButton')}
+				</button>
+			</div>
+
+			<div
+				id="calc-error"
+				class="validation-message"
+				role="alert"
+				hidden
+			></div>
+			<p id="result-status" class="visually-hidden" aria-live="polite"></p>
+		</div>
+
+		<div class="calc-card" id="results-panel" aria-labelledby="results-heading">
+			<h3 id="results-heading" class="visually-hidden">{ui('resultsHeading')}</h3>
+			<div id="result-empty" class="result-empty" hidden>
+				{ui('resultEmptyInitial')}
+			</div>
+			<div id="result-content">
+				<p class="result-label">{ui('resultLabel')}</p>
+				<p class="result-primary" id="primary-result">25%</p>
+				<p class="text-small text-muted" id="primary-sub">
+					{initialSub}
+				</p>
+				<p class="result-note" id="primary-note">
+					{initialNote}
+				</p>
+				<div class="calc-actions">
+					<button type="button" class="btn btn-secondary" id="copy-btn">
+						{ui('copyButton')}
+					</button>
+					<span
+						id="copy-feedback"
+						class="text-small text-muted"
+						role="status"
+						aria-live="polite"
+					></span>
+				</div>
+			</div>
+
+			<details id="graph-details" open>
+				<summary>{ui('graphSummary')}</summary>
+				<div class="graph-wrap">
+					<div id="graph-container"></div>
+				</div>
+				<p class="graph-desc" id="graph-desc">
+					{initialGraphDesc}
+				</p>
+			</details>
+
+			<details id="details-details" open>
+				<summary>{ui('detailsSummary')}</summary>
+				<dl class="result-grid" id="result-grid">
+					<div class="result-item">
+						<dt>{ui('detailSlopeExact')}</dt>
+						<dd id="res-slope">1/4</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('detailSlopeDecimal')}</dt>
+						<dd id="res-decimal">0.25</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('detailSlopePercent')}</dt>
+						<dd id="res-percent">25%</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('detailRise')}</dt>
+						<dd id="res-rise">5</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('detailRun')}</dt>
+						<dd id="res-run">20</dd>
+					</div>
+				</dl>
+			</details>
+		</div>
+	</div>
+
+	<section aria-labelledby="steps-heading" class="calc-card" id="steps-section">
+		<h2 id="steps-heading" class="visually-hidden">{ui('stepsHeading')}</h2>
+		<div id="steps-empty" class="result-empty" hidden>
+			{ui('stepsEmpty')}
+		</div>
+		<ol class="steps" id="steps-list"></ol>
+	</section>
+</section>
+
+<!-- Calculator strings for the client script (same object as the `strings`
+	prop). Read by the module script below. NOT define:vars: Astro inlines
+	define:vars scripts verbatim inside an IIFE, so the `import` inside
+	one is a syntax error and the calculator never initialises. A plain
+	module script is bundled normally and its import is rewritten to the
+	/_astro/ asset. -->
+<script type="application/json" id="slope-percentage-strings" set:html={JSON.stringify(strings)} />
+<script type="application/json" id="slope-percentage-errors" set:html={JSON.stringify(errors)} />
+
+<script>
+	import { initSlopePercentageCalculator } from '../../lib/calculators/slopePercentage.js';
+
+	const stringsEl = document.getElementById('slope-percentage-strings');
+	const strings = stringsEl?.textContent
+		? JSON.parse(stringsEl.textContent)
+		: undefined;
+	const errorsEl = document.getElementById('slope-percentage-errors');
+	const errors = errorsEl?.textContent
+		? JSON.parse(errorsEl.textContent)
+		: undefined;
+	initSlopePercentageCalculator(
+		document.getElementById('slope-percentage-calculator'),
+		strings,
+		errors,
+	);
+</script>

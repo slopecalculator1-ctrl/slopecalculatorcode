@@ -1,0 +1,477 @@
+{
+  "slug": "slope-intercept-form-calculator",
+  "title": "Slope Intercept Form Calculator (y = mx + b) – Steps 2027",
+  "description": "Find the slope-intercept form y = mx + b from a slope and intercept, a slope and a point, two points, or a standard-form equation in 2027, with steps.",
+  "h1": "Slope Intercept Form Calculator",
+  "lead": "The **Slope Intercept Form Calculator** writes any straight line as y = mx + b. Enter a slope and a y-intercept, a slope and a point, two points, or a standard-form equation, and get the slope-intercept form with the intercepts, steps, and a graph.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Slope intercept form calculator",
+      "modeLabel": "Calculator mode",
+      "modeSlopeIntercept": "Slope & Intercept",
+      "modeSlopePoint": "Slope & Point",
+      "modeTwoPoints": "Two Points",
+      "modeConvert": "Convert Equation",
+      "modeYIntercept": "Find Y-Intercept",
+      "slopeLabel": "Slope (m)",
+      "yInterceptLabel": "Y-intercept (b)",
+      "slopeSliderLabel": "Adjust slope (m)",
+      "yInterceptSliderLabel": "Adjust y-intercept (b)",
+      "inputHint": "Enter a number, decimal, or fraction.",
+      "slopePointHint": "Enter the slope and one point on the line.",
+      "twoPointsHint": "Enter the coordinates of two points on the line.",
+      "pointALabel": "Point A",
+      "pointBLabel": "Point B",
+      "convertLabel": "Linear equation",
+      "convertHint": "Enter an equation such as y = 2x + 1, 2x + 4y = 12, or x = 4.",
+      "yintHint": "Enter an equation such as y = 2x + 1 or 2x + 4y = 12 to find its y-intercept.",
+      "calculateButton": "Calculate",
+      "resetButton": "Reset",
+      "tryExampleButton": "Try an Example",
+      "resultsHeading": "Result",
+      "resultEmptyInitial": "Enter a slope and a y-intercept to calculate the slope-intercept form.",
+      "resultLabel": "Slope-intercept form",
+      "copyButton": "Copy Result",
+      "graphSummary": "Graph",
+      "zoomInButton": "Zoom in",
+      "zoomOutButton": "Zoom out",
+      "graphResetButton": "Reset graph",
+      "detailsSummary": "Detailed results",
+      "detailSlope": "Slope (m)",
+      "detailYIntercept": "Y-intercept (b)",
+      "detailXIntercept": "X-intercept",
+      "detailStandard": "Standard form",
+      "detailPointSlope": "Point-slope form",
+      "detailClassification": "Classification",
+      "stepsHeading": "Step-by-step solution",
+      "stepsEmpty": "Calculation steps will appear here after you calculate the slope-intercept form.",
+      "graphTitle": "Line graph",
+      "graphDescription": "Interactive graph showing the line. Drag a point to change it, or use the arrow keys when a point is focused.",
+      "graphAriaLabel": "Interactive coordinate graph",
+      "graphEmptyText": "Enter values to draw the line."
+    },
+    "templates": {
+      "errorDistinctPoints": "Enter two distinct points to determine a unique line.",
+      "errorDegenerateAll": "This equation is satisfied by every point, so it does not determine a unique straight line.",
+      "errorDegenerateNone": "This equation has no solution, so it does not represent a straight line.",
+      "errorNoUniqueLine": "This equation does not represent a unique straight line.",
+      "errorEmpty": "Check the inputs above — the slope-intercept form cannot be calculated yet.",
+      "graphDescEmpty": "No graph is shown yet. Enter valid values to draw the line.",
+      "graphDescLine": "Graph of the line {equation}. It crosses the y-axis at (0, {yInt}) and the x-axis at ({xInt}, 0).",
+      "graphDescLineNoXInt": "Graph of the line {equation}. It crosses the y-axis at (0, {yInt}).",
+      "graphDescVertical": "Graph of the vertical line {equation}. It cannot be written as y = mx + b.",
+      "noteNoYIntercept": "A vertical line never crosses the y-axis, so it has no y-intercept.",
+      "noteVertical": "A vertical line cannot be written in slope-intercept form, because its slope is undefined.",
+      "noteHorizontal": "Horizontal line — the slope is 0.",
+      "noteNegative": "Negative slope — the line falls from left to right.",
+      "notePositive": "Positive slope — the line rises from left to right.",
+      "classificationVertical": "Vertical line",
+      "classificationZero": "Zero slope",
+      "classificationNegative": "Negative slope",
+      "classificationPositive": "Positive slope",
+      "primaryNoYIntercept": "No y-intercept",
+      "statusNoYIntercept": "No y-intercept: the line is vertical.",
+      "statusVertical": "Vertical line {equation}. It has no slope-intercept form.",
+      "statusResult": "Slope-intercept form is {equation}.",
+      "statusReset": "Calculator reset. Enter values to calculate the slope-intercept form.",
+      "copyTitle": "Slope Intercept Form Calculator — CalculatorSlope",
+      "copySlopeIntercept": "Slope-intercept form: {equation}",
+      "copyLineNoForm": "Line: {equation} (no slope-intercept form)",
+      "copySlope": "Slope: {slope}",
+      "copySlopeUndefined": "Slope: undefined",
+      "copyYIntercept": "Y-intercept: {value}",
+      "copyYInterceptEmpty": "Y-intercept: —",
+      "copyXIntercept": "X-intercept: {value}",
+      "copyXInterceptEmpty": "X-intercept: —",
+      "copyStandard": "Standard form: {equation}",
+      "copyPointSlope": "Point-slope form: {form}",
+      "copyPointSlopeEmpty": "Point-slope form: —",
+      "copySuccess": "Copied to clipboard.",
+      "copyFailed": "Copy failed — select the results manually.",
+      "detailSlopeUndefined": "Undefined",
+      "detailSlopeApprox": "{slope} (≈ {decimal})",
+      "detailXInterceptEvery": "Every point on the line",
+      "graphRunLabel": "Run: {run}",
+      "graphRiseLabel": "Rise: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphUndefinedSlope": "Undefined slope",
+      "graphYIntPrefix": "y-int",
+      "graphXIntPrefix": "x-int",
+      "graphPointAriaDraggable": "Point {name} at ({x}, {y}). Use arrow keys to move it.",
+      "graphPointAriaStatic": "Point {name} at ({x}, {y})",
+      "stepTitleFindXInt": "Step {n}: Find the x-intercept",
+      "stepXInterceptInfiniteDetail": "The line is y = 0, the x-axis itself, so every point on the line is an x-intercept. There is no single x-intercept value.",
+      "stepXInterceptInfiniteResult": "Infinitely many x-intercepts",
+      "stepXInterceptNoneDetail": "The line is horizontal and never crosses the x-axis, so it has no x-intercept.",
+      "stepXInterceptNoneResult": "No x-intercept",
+      "stepXInterceptFormula": "x = −b / m",
+      "stepXInterceptSubstitution": "x = {negB} / {m} = {xInt}",
+      "stepXInterceptDetail": "The x-intercept is where y = 0. Set y = 0 in y = mx + b and solve for x.",
+      "stepXInterceptResult": "x-intercept = {xInt}",
+      "stepTitleStateResult": "Step {n}: State the result",
+      "stepStateResultDetail": "The slope-intercept form is {equation}. The slope is {m}, so the line {classification}.",
+      "stepClassificationHorizontal": "horizontal",
+      "stepClassificationFalls": "falls from left to right",
+      "stepClassificationRises": "rises from left to right",
+      "stepTitleIdentifySI": "Step 1: Identify the slope and the y-intercept",
+      "stepIdentifySIDetail": "The slope is m = {m} and the y-intercept is b = {b}. The line crosses the y-axis at (0, {b}).",
+      "stepIdentifySIResult": "m = {m}, b = {b}",
+      "stepTitleWriteForm": "Step {n}: Write the slope-intercept form",
+      "stepWriteFormFormula": "y = mx + b",
+      "stepWriteFormDetail": "In y = mx + b, m is the slope and b is the y-intercept.",
+      "stepWriteFormResult": "y = mx + b",
+      "stepTitleSubstitute": "Step 3: Substitute m and b",
+      "stepSubstituteDetail": "Replace m with {m} and b with {b}.",
+      "stepTitleIdentifySP": "Step 1: Identify the slope and the point",
+      "stepIdentifySPDetail": "The slope is m = {m} and the line passes through {point}, so x₁ = {x1} and y₁ = {y1}.",
+      "stepIdentifySPResult": "m = {m}, point {point}",
+      "stepTitleFindB": "Step {n}: Find the y-intercept",
+      "stepFindBFormula": "b = y₁ − mx₁",
+      "stepFindBSubstitution": "b = {y1} − {m} × {x1} = {y1} − {mx1} = {b}",
+      "stepFindBDetail": "The y-intercept b is the value of y when x = 0. Substitute the known point into y = mx + b and solve for b.",
+      "stepFindBResult": "b = {b}",
+      "stepTwoPointsFindBDetail": "Substitute the first point into y = mx + b and solve for b.",
+      "stepIdenticalDetail": "Two identical points do not determine a unique line, so there is no slope-intercept form to write.",
+      "stepIdenticalResult": "No unique line",
+      "stepVerticalDetail": "A vertical line cannot be written as y = mx + b, because its slope is undefined. The line is {standard}.",
+      "stepVerticalResult": "No slope-intercept form",
+      "stepTitleCheck": "Step 1: Check the equation",
+      "stepCheckDetail": "This equation does not represent a unique straight line, so there is no slope-intercept form to find.",
+      "stepCheckResult": "No unique line",
+      "stepTitleIdentifyLine": "Step 1: Identify the line",
+      "stepIdentifyLineDetail": "The equation describes the vertical line {standard}. A vertical line has an undefined slope.",
+      "stepIdentifyLineDetailYInt": "The equation describes the vertical line {standard}.",
+      "stepWriteFormVerticalDetail": "A vertical line cannot be written as y = mx + b, because that form requires a defined slope. The line is {standard}.",
+      "stepWriteFormVerticalResult": "No slope-intercept form",
+      "stepTitleRead": "Step 1: Read the slope and the y-intercept",
+      "stepReadDetail": "The equation is already in slope-intercept form, so the slope is m = {m} and the y-intercept is b = {b}.",
+      "stepReadDetailPlain": "The slope is m = {m} and the y-intercept is b = {b}.",
+      "stepTitleIdentifyABC": "Step 1: Identify A, B, and C",
+      "stepIdentifyABCDetail": "In the standard form Ax + By = C, A = {a}, B = {b} and C = {c}.",
+      "stepIdentifyABCResult": "A = {a}, B = {b}, C = {c}",
+      "stepTitleFindSlopeB": "Step 2: Find the slope and the y-intercept",
+      "stepFindSlopeBFormula": "m = −A / B,  b = C / B  (B ≠ 0)",
+      "stepFindSlopeBSubstitution": "m = −({a}) / {b} = {m}; b = {c} / {b} = {bVal}",
+      "stepFindSlopeBDetail": "Solve Ax + By = C for y: By = −Ax + C, then divide by B.",
+      "stepFindSlopeBResult": "m = {m}, b = {bVal}",
+      "stepCheckYIntDetail": "This equation does not represent a unique straight line, so there is no y-intercept to find.",
+      "stepFindYIntVerticalDetail": "A vertical line never crosses the y-axis, so it has no y-intercept. Its x-intercept is {xInt}.",
+      "stepFindYIntVerticalResult": "No y-intercept",
+      "stepTitleIdentifyBC": "Step 1: Identify B and C",
+      "stepIdentifyBCDetail": "In the standard form Ax + By = C, B = {b} and C = {c}.",
+      "stepIdentifyBCResult": "B = {b}, C = {c}",
+      "stepTitleSolveYInt": "Step 2: Solve for the y-intercept",
+      "stepSolveYIntFormula": "b = C / B  (B ≠ 0)",
+      "stepSolveYIntSubstitution": "b = {c} / {b} = {bVal}",
+      "stepSolveYIntDetail": "The y-intercept is the value of y when x = 0. Setting x = 0 in Ax + By = C gives By = C, so b = C / B.",
+      "stepSolveYIntResult": "b = {bVal}",
+      "stepStateYIntDetail": "The line crosses the y-axis at (0, {b}).",
+      "stepStateYIntResult": "y-intercept = {b}",
+      "stepTitleReadYInt": "Step 1: Read the y-intercept",
+      "stepReadYIntDetail": "The equation is in slope-intercept form, so the y-intercept is the constant term: b = {b}.",
+      "stepReadYIntResult": "b = {b}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Slope Intercept Form Calculator diagram: y = 3x + 1 — slope 3, y-intercept 1",
+          "caption": "Slope Intercept Form Calculator — y = 3x + 1 — slope 3, y-intercept 1",
+          "height": 300,
+          "src": "/images/slope-intercept-form-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "Slope-intercept form writes the equation of a straight line as y = mx + b. The number m is the slope: it tells you how steep the line is and whether it rises or falls from left to right. The number b is the y-intercept: the line crosses the y-axis at the point (0, b).",
+          "type": "p"
+        },
+        {
+          "text": "It is the most direct form for reading a line off its equation. When you see y = 3x + 1, you know at once that the slope is 3 and the line crosses the y-axis at (0, 1) — no calculation needed. Every straight line except a vertical line can be written in slope-intercept form.",
+          "type": "p"
+        }
+      ],
+      "h2": "What Is Slope-Intercept Form?",
+      "id": "what-is-slope-intercept-form"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "y = mx + b",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Symbol",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Slope of the line"
+            ],
+            [
+              "<em>b</em>",
+              "Y-intercept — the y-value where the line crosses the y-axis"
+            ],
+            [
+              "<em>x</em>",
+              "Horizontal coordinate of a point on the line"
+            ],
+            [
+              "<em>y</em>",
+              "Vertical coordinate of a point on the line"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "When the slope and a point are known, the y-intercept comes from b = y₁ − mx₁. When two points are known, the slope comes from m = (y₂ − y₁) / (x₂ − x₁) first, and then b follows from the same formula.",
+          "type": "p"
+        },
+        {
+          "tex": "b = y_1 - mx_1",
+          "type": "formula"
+        },
+        {
+          "text": "From a standard-form equation Ax + By = C with B ≠ 0, the slope and intercept are m = −A / B and b = C / B.",
+          "type": "p"
+        },
+        {
+          "tex": "m = -\\frac{A}{B}, \\quad b = \\frac{C}{B} \\quad (B \\neq 0)",
+          "type": "formula"
+        }
+      ],
+      "h2": "Slope-Intercept Form Formula",
+      "id": "slope-intercept-form-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "From a Slope and a Y-Intercept",
+          "type": "h3"
+        },
+        {
+          "text": "Choose the Slope &amp; Intercept mode and enter m and b. The calculator writes y = mx + b at once. Drag the sliders to see the line rotate around the y-intercept as m changes, and move up or down as b changes.",
+          "type": "p"
+        },
+        {
+          "text": "From a Slope and a Point",
+          "type": "h3"
+        },
+        {
+          "text": "Choose the Slope &amp; Point mode and enter the slope and one point on the line. The calculator finds b = y₁ − mx₁ and then writes the equation.",
+          "type": "p"
+        },
+        {
+          "text": "From Two Points",
+          "type": "h3"
+        },
+        {
+          "text": "Choose the Two Points mode and enter both points. The calculator finds the slope from the two points, then the y-intercept, then the equation.",
+          "type": "p"
+        },
+        {
+          "text": "Convert an Equation",
+          "type": "h3"
+        },
+        {
+          "text": "Choose the Convert Equation mode and enter a linear equation in any accepted form, for example 2x + 4y = 12. The calculator rewrites it as y = mx + b and shows the slope and intercepts.",
+          "type": "p"
+        },
+        {
+          "text": "Find the Y-Intercept",
+          "type": "h3"
+        },
+        {
+          "text": "Choose the Find Y-Intercept mode and enter a linear equation. The calculator returns b — the value of y where the line crosses the y-axis — with the working shown.",
+          "type": "p"
+        }
+      ],
+      "h2": "How to Use the Slope Intercept Form Calculator",
+      "id": "how-to-use"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Each example below shows the full calculation. Select &ldquo;Try This Example&rdquo; to load it into the calculator above.",
+          "type": "p"
+        },
+        {
+          "answer": "Answer: y = 3x + 1. The y-intercept is 1 and the x-intercept is −1/3.",
+          "given": "Given: slope m = 3 and the point (2, 7).",
+          "mode": "two-points",
+          "steps": [
+            "Find the y-intercept: b = y₁ − mx₁ = 7 − 3 × 2 = 7 − 6 = 1.",
+            "Substitute m = 3 and b = 1 into y = mx + b.",
+            "The x-intercept is −b / m = −1 / 3."
+          ],
+          "title": "Example 1 — Slope and a point",
+          "type": "example",
+          "values": {
+            "x1": "2",
+            "x2": "0",
+            "y1": "7",
+            "y2": "1"
+          }
+        },
+        {
+          "answer": "Answer: y = −0.5x + 3. The slope is −1/2 and the y-intercept is 3.",
+          "given": "Given: 2x + 4y = 12.",
+          "mode": "two-points",
+          "steps": [
+            "Identify A = 2, B = 4, and C = 12.",
+            "Find the slope: m = −A / B = −2 / 4 = −1/2.",
+            "Find the y-intercept: b = C / B = 12 / 4 = 3."
+          ],
+          "title": "Example 2 — Convert a standard-form equation",
+          "type": "example",
+          "values": {
+            "x1": "0",
+            "x2": "6",
+            "y1": "3",
+            "y2": "0"
+          }
+        },
+        {
+          "answer": "Answer: y = −0.5x. The line passes through the origin.",
+          "given": "Given: slope m = −1/2 and y-intercept b = 0.",
+          "mode": "two-points",
+          "steps": [
+            "Substitute m = −1/2 and b = 0 into y = mx + b.",
+            "The equation is y = −0.5x.",
+            "The line passes through the origin (0, 0)."
+          ],
+          "title": "Example 3 — Line through the origin",
+          "type": "example",
+          "values": {
+            "x1": "0",
+            "x2": "2",
+            "y1": "0",
+            "y2": "-1"
+          }
+        }
+      ],
+      "h2": "Slope Intercept Form Calculator Examples",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Vertical lines.** A vertical line has an undefined slope, so it cannot be written as y = mx + b. Its equation is x = a, where a is the shared x-coordinate. The calculator reports this instead of a slope-intercept form.",
+          "type": "p"
+        },
+        {
+          "text": "**Horizontal lines.** A horizontal line has a slope of 0, so its slope-intercept form is y = b. It has no x-intercept unless b = 0.",
+          "type": "p"
+        },
+        {
+          "text": "**X-intercepts.** When the slope is not zero, the x-intercept is −b / m. The line y = 0 is the x-axis itself, so every point on it is an x-intercept; a nonzero horizontal line has no x-intercept at all.",
+          "type": "p"
+        },
+        {
+          "text": "**Degenerate equations.** An equation such as 0x + 0y = 0 is satisfied by every point, and 0x + 0y = 5 has no solution at all. Neither determines a unique straight line, so neither has a slope-intercept form.",
+          "type": "p"
+        }
+      ],
+      "h2": "Special Cases and Limitations",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "find the slope of a line from two points, an equation, or rise and run.",
+              "href": "/",
+              "name": "Slope Calculator"
+            },
+            {
+              "description": "write a line through a known point with a known slope.",
+              "href": "/point-slope-form-calculator/",
+              "name": "Point Slope Form Calculator"
+            },
+            {
+              "description": "find every form of a line from two points.",
+              "href": "/line-equation-calculator/",
+              "name": "Equation of a Line Calculator"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Related Calculators",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Frequently Asked Questions",
+    "items": [
+      {
+        "answer": "The slope-intercept form is y = mx + b, where m is the slope of the line and b is the y-intercept. The line crosses the y-axis at (0, b). It is the most direct way to read the slope and the y-intercept from an equation.",
+        "question": "What is the slope-intercept form of a line?"
+      },
+      {
+        "answer": "Use b = y₁ − mx₁. Substitute the slope and the point into y = mx + b and solve for b. For example, with a slope of 3 and the point (2, 7): b = 7 − 3 × 2 = 7 − 6 = 1, so the line is y = 3x + 1.",
+        "question": "How do you find b when you know the slope and a point?"
+      },
+      {
+        "answer": "When B is not zero, the slope is m = −A / B and the y-intercept is b = C / B. For example, 2x + 4y = 12 gives m = −2 / 4 = −1/2 and b = 12 / 4 = 3, so the slope-intercept form is y = −0.5x + 3.",
+        "question": "How do you convert standard form Ax + By = C to slope-intercept form?"
+      },
+      {
+        "answer": "A vertical line has an undefined slope, because the horizontal change between any two of its points is zero and division by zero is not defined. Slope-intercept form requires a defined slope, so a vertical line is written as x = a instead, where a is the shared x-coordinate.",
+        "question": "Why can’t a vertical line be written as y = mx + b?"
+      },
+      {
+        "answer": "When the slope is not zero, the x-intercept is x = −b / m. For y = 3x + 1, the x-intercept is −1/3. A horizontal line other than y = 0 has no x-intercept, and the line y = 0 has infinitely many x-intercepts because it is the x-axis itself.",
+        "question": "What is the x-intercept of y = mx + b?"
+      },
+      {
+        "answer": "A horizontal line has a slope of 0, so its slope-intercept form is y = b, where b is the height of the line. For example, the line through (0, 5) and (3, 5) is y = 5.",
+        "question": "What does the slope-intercept form of a horizontal line look like?"
+      },
+      {
+        "answer": "If the equation is already in the form y = mx + b, the y-intercept is the constant term b. If it is in standard form Ax + By = C, the y-intercept is b = C / B. You can also use the Find Y-Intercept mode of this calculator and enter the equation directly.",
+        "question": "How do you find the y-intercept from an equation?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "How to Use the Slope Intercept Form Calculator",
+    "steps": [
+      {
+        "name": "From a Slope and a Y-Intercept",
+        "text": "Choose the Slope & Intercept mode and enter m and b. The calculator writes y = mx + b at once. Drag the sliders to see the line rotate around the y-intercept as m changes, and move up or down as b changes."
+      },
+      {
+        "name": "From a Slope and a Point",
+        "text": "Choose the Slope & Point mode and enter the slope and one point on the line. The calculator finds b = y₁ − mx₁ and then writes the equation."
+      },
+      {
+        "name": "From Two Points",
+        "text": "Choose the Two Points mode and enter both points. The calculator finds the slope from the two points, then the y-intercept, then the equation."
+      },
+      {
+        "name": "Convert an Equation",
+        "text": "Choose the Convert Equation mode and enter a linear equation in any accepted form, for example 2x + 4y = 12. The calculator rewrites it as y = mx + b and shows the slope and intercepts."
+      },
+      {
+        "name": "Find the Y-Intercept",
+        "text": "Choose the Find Y-Intercept mode and enter a linear equation. The calculator returns b — the value of y where the line crosses the y-axis — with the working shown."
+      }
+    ]
+  },
+  "tryIt": "Try This Example",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Home"
+    },
+    {
+      "label": "Slope Intercept Form Calculator"
+    }
+  ],
+  "authorNote": "<strong>Author: James Smith</strong><br />\nMathematical content on this page follows the CalculatorSlope\neditorial standards: formulas are verified, examples are worked\nfrom the calculator itself, and special cases are stated plainly.\nSee the <a href=\"/editorial-policy/\">Editorial Policy</a> for how\nformulas and examples are checked."
+}

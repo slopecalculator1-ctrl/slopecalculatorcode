@@ -1,0 +1,359 @@
+---
+/**
+ * NumpySlopeCalculator.astro — NumPy slope calculator shell.
+ * Static HTML rendered by Astro; interactivity is wired by
+ * src/lib/calculators/numpySlopeCalculator.ts (single shared state, math
+ * engine as the source of truth). Initial values are the worked example
+ * x = [1, 2, 3, 4, 5], y = [1.9, 4.1, 5.8, 8.2, 9.9] — calculated on load.
+ * The Python code block always uses the same numbers as the calculator.
+ *
+ * i18n: all static labels/buttons/hints come from the `strings` prop
+ * (defaults to EN_STRINGS). The prop is serialised into a
+ * <script type="application/json"> block and read by the module script,
+ * which passes it to initNumpySlopeCalculator() — so the
+ * client-side strings match the server-rendered ones. (Do NOT use
+ * define:vars here: Astro inlines those scripts verbatim inside an
+ * IIFE, which breaks the `import` and leaves the calculator dead.)
+ * Initial result text is rendered from the same templates with the
+ * worked-example values, so the first paint is localised too — not
+ * English behind a JS run. (The Python code block is code, not prose,
+ * and stays verbatim in every locale.)
+ */
+import { EN_STRINGS, fillTemplate, type NumpyStrings } from '../../lib/calculators/numpySlopeCalculator.js';
+import { EN_ERRORS, type SharedErrors } from '../../i18n/errors.js';
+
+export interface Props {
+	strings?: NumpyStrings;
+	errors?: SharedErrors;
+}
+
+const { strings = EN_STRINGS, errors = EN_ERRORS } = Astro.props;
+const ui = (key: string): string => strings.ui[key] ?? EN_STRINGS.ui[key] ?? key;
+const tpl = (key: string, vars: Record<string, string> = {}): string =>
+	fillTemplate(strings.templates[key] ?? EN_STRINGS.templates[key] ?? key, vars);
+
+// Initial (worked-example) result text, rendered from the templates.
+const initialSub = tpl('interceptTheFittedLineIs', { p0: '-0.05', p1: 'y = 2.01x − 0.05' });
+const initialNote = tpl('nearPerfectFitThePoints');
+const initialGraphDesc =
+	tpl('scatterPlotOfPointsWith', { p0: '5', p1: 'y = 2.01x − 0.05' }) +
+	tpl('r²2', { p0: '0.9974' });
+
+const defaultCode = [
+	'import numpy as np',
+	'',
+	'x = np.array([1, 2, 3, 4, 5])',
+	'y = np.array([1.9, 4.1, 5.8, 8.2, 9.9])',
+	'',
+	'slope, intercept = np.polyfit(x, y, 1)',
+	'print(f"Slope: {slope:.4f}")       # Slope: 2.01',
+	'print(f"Intercept: {intercept:.4f}")  # Intercept: -0.05',
+].join('\n');
+---
+
+<section class="calc-section" id="numpy-slope-calculator" aria-labelledby="calculator-heading">
+	<h2 id="calculator-heading" class="visually-hidden">{ui('calculatorHeading')}</h2>
+
+	<div
+		class="mode-tabs"
+		role="tablist"
+		aria-label={ui('modeLabel')}
+		id="mode-tabs"
+	>
+		<button
+			type="button"
+			role="tab"
+			id="tab-data"
+			aria-selected="true"
+			aria-controls="panel-data"
+			data-mode-tab="data"
+		>
+			{ui('modeData')}
+		</button>
+		<button
+			type="button"
+			role="tab"
+			id="tab-two-points"
+			aria-selected="false"
+			aria-controls="panel-two-points"
+			data-mode-tab="two-points"
+			tabindex="-1"
+		>
+			{ui('modeTwoPoints')}
+		</button>
+	</div>
+
+	<div class="calc-workspace">
+		<div class="calc-card" id="input-panel">
+			<div data-mode-panel="data" id="panel-data">
+				<div class="field">
+					<label for="points-input">{ui('pointsLabel')}</label>
+					<textarea
+						id="points-input"
+						name="points"
+						rows="6"
+						autocomplete="off"
+						aria-describedby="points-hint"
+					>1, 1.9
+2, 4.1
+3, 5.8
+4, 8.2
+5, 9.9</textarea>
+					<p class="field-hint" id="points-hint">
+						{ui('pointsHint')}
+					</p>
+				</div>
+			</div>
+
+			<div data-mode-panel="two-points" id="panel-two-points" hidden>
+				<p class="field-hint">
+					{ui('hintTwoPoints')}
+				</p>
+				<div class="coord-grid">
+					<fieldset class="point-group">
+						<legend>{ui('pointALegend')}</legend>
+						<div class="coord-grid">
+							<div class="field">
+								<label for="x1">X₁</label>
+								<input
+									id="x1"
+									name="x1"
+									inputmode="decimal"
+									autocomplete="off"
+									value="1"
+									aria-describedby="input-format-hint"
+								/>
+							</div>
+							<div class="field">
+								<label for="y1">Y₁</label>
+								<input
+									id="y1"
+									name="y1"
+									inputmode="decimal"
+									autocomplete="off"
+									value="2"
+									aria-describedby="input-format-hint"
+								/>
+							</div>
+						</div>
+					</fieldset>
+					<fieldset class="point-group">
+						<legend>{ui('pointBLegend')}</legend>
+						<div class="coord-grid">
+							<div class="field">
+								<label for="x2">X₂</label>
+								<input
+									id="x2"
+									name="x2"
+									inputmode="decimal"
+									autocomplete="off"
+									value="4"
+									aria-describedby="input-format-hint"
+								/>
+							</div>
+							<div class="field">
+								<label for="y2">Y₂</label>
+								<input
+									id="y2"
+									name="y2"
+									inputmode="decimal"
+									autocomplete="off"
+									value="8"
+									aria-describedby="input-format-hint"
+								/>
+							</div>
+						</div>
+					</fieldset>
+				</div>
+				<p class="field-hint" id="input-format-hint">
+					{ui('inputHint')}
+				</p>
+			</div>
+
+			<div class="calc-actions">
+				<button type="button" class="btn btn-primary" id="calculate-btn">
+					{ui('calculateButton')}
+				</button>
+				<button type="button" class="btn btn-secondary" id="reset-btn">
+					{ui('resetButton')}
+				</button>
+				<button type="button" class="btn btn-ghost" id="try-example-btn">
+					{ui('tryExampleButton')}
+				</button>
+			</div>
+
+			<div
+				id="calc-error"
+				class="validation-message"
+				role="alert"
+				hidden
+			></div>
+			<p id="result-status" class="visually-hidden" aria-live="polite"></p>
+
+			<div class="code-block">
+				<div class="code-block-header">
+					<span>{ui('codeTitle')}</span>
+					<button type="button" class="btn btn-secondary" id="copy-code-btn">
+						{ui('copyCodeButton')}
+					</button>
+					<span
+						id="copy-code-feedback"
+						class="text-small text-muted"
+						role="status"
+						aria-live="polite"
+					></span>
+				</div>
+				<pre><code id="numpy-code" set:text={defaultCode} /></pre>
+				<p class="field-hint">
+					{ui('codeHint')}
+				</p>
+			</div>
+		</div>
+
+		<div class="calc-card" id="results-panel" aria-labelledby="results-heading">
+			<h3 id="results-heading" class="visually-hidden">{ui('resultsHeading')}</h3>
+			<div id="result-empty" class="result-empty" hidden>
+				{ui('resultEmptyInitial')}
+			</div>
+			<div id="result-content">
+				<p class="result-label">{ui('resultLabel')}</p>
+				<p class="result-primary" id="primary-result">2.01</p>
+				<p class="text-small text-muted" id="primary-sub">
+					{initialSub}
+				</p>
+				<p class="result-note" id="primary-note">
+					{initialNote}
+				</p>
+				<div class="calc-actions">
+					<button type="button" class="btn btn-secondary" id="copy-btn">
+						{ui('copyButton')}
+					</button>
+					<span
+						id="copy-feedback"
+						class="text-small text-muted"
+						role="status"
+						aria-live="polite"
+					></span>
+				</div>
+			</div>
+
+			<details id="graph-details" open>
+				<summary>{ui('graphSummary')}</summary>
+				<div class="graph-wrap">
+					<div id="graph-container"></div>
+				</div>
+				<p class="graph-desc" id="graph-desc">
+					{initialGraphDesc}
+				</p>
+			</details>
+
+			<details id="details-details" open>
+				<summary>{ui('detailsSummary')}</summary>
+				<dl class="result-grid" id="result-grid">
+					<div class="result-item">
+						<dt>{ui('detailSlope')}</dt>
+						<dd id="res-slope">2.01</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('detailIntercept')}</dt>
+						<dd id="res-intercept">-0.05</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('detailEquation')}</dt>
+						<dd id="res-equation">y = 2.01x − 0.05</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('detailRSquared')}</dt>
+						<dd id="res-rsquared">0.9974</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('detailCorrelation')}</dt>
+						<dd id="res-correlation">0.9987</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('detailPointsUsed')}</dt>
+						<dd id="res-n">5</dd>
+					</div>
+				</dl>
+			</details>
+		</div>
+	</div>
+
+	<section aria-labelledby="steps-heading" class="calc-card" id="steps-section">
+		<h2 id="steps-heading" class="visually-hidden">{ui('stepsHeading')}</h2>
+		<div id="steps-empty" class="result-empty" hidden>
+			{ui('stepsEmpty')}
+		</div>
+		<ol class="steps" id="steps-list"></ol>
+	</section>
+</section>
+
+<style>
+	.code-block {
+		margin-top: 16px;
+		border: 1px solid var(--border, #e2e8f0);
+		border-radius: 8px;
+		overflow: hidden;
+	}
+	.code-block-header {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		flex-wrap: wrap;
+		padding: 10px 12px;
+		background: var(--surface-muted, #f8fafc);
+		font-size: 14px;
+		font-weight: 600;
+	}
+	.code-block pre {
+		margin: 0;
+		padding: 12px;
+		overflow-x: auto;
+		background: #0f172a;
+	}
+	.code-block code {
+		font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+		font-size: 13px;
+		line-height: 1.6;
+		color: #e2e8f0;
+		white-space: pre;
+	}
+	textarea {
+		width: 100%;
+		box-sizing: border-box;
+		font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+		font-size: 14px;
+		line-height: 1.6;
+		padding: 10px 12px;
+		border: 1px solid var(--border, #cbd5e1);
+		border-radius: 8px;
+		resize: vertical;
+	}
+</style>
+
+<!-- Calculator strings for the client script (same object as the `strings`
+	prop). Read by the module script below. NOT define:vars: Astro inlines
+	define:vars scripts verbatim inside an IIFE, so the `import` inside
+	one is a syntax error and the calculator never initialises. A plain
+	module script is bundled normally and its import is rewritten to the
+	/_astro/ asset. -->
+<script type="application/json" id="numpy-slope-strings" set:html={JSON.stringify(strings)} />
+<script type="application/json" id="numpy-slope-errors" set:html={JSON.stringify(errors)} />
+
+<script>
+	import { initNumpySlopeCalculator } from '../../lib/calculators/numpySlopeCalculator.js';
+
+	const stringsEl = document.getElementById('numpy-slope-strings');
+	const strings = stringsEl?.textContent
+		? JSON.parse(stringsEl.textContent)
+		: undefined;
+	const errorsEl = document.getElementById('numpy-slope-errors');
+	const errors = errorsEl?.textContent
+		? JSON.parse(errorsEl.textContent)
+		: undefined;
+	initNumpySlopeCalculator(
+		document.getElementById('numpy-slope-calculator'),
+		strings,
+		errors,
+	);
+</script>

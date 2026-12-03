@@ -1,0 +1,287 @@
+---
+/**
+ * PipeSlopeCalculator.astro — pipe fall: drop + length -> percent, angle, fall per foot; diameter mode gives the commonly used minimum fall (guidance only, check local code).
+ *
+ * i18n: all static labels/buttons/hints come from the `strings` prop
+ * (defaults to the merged conversions + shell EN_STRINGS). The prop is
+ * serialised into a <script type="application/json"> block and read by
+ * the module script, which passes it to initConversionCalculator() — so
+ * the client-side strings match the server-rendered ones. (Do NOT use
+ * define:vars here: Astro inlines those scripts verbatim inside an
+ * IIFE, which breaks the `import` and leaves the calculator dead.)
+ * Initial result label/value/note are the default-mode outcome for the
+ * worked-example values, computed from the same conversions functions,
+ * so the first paint is localised too — not English behind a JS run.
+ * The initial graph description is the published static wording: the
+ * lib's graphDescFor text is longer (extra sentence, capitalised
+ * subject) — a pre-existing static/JS wording difference, kept
+ * verbatim here for EN parity.
+ */
+import { Fraction } from '../../lib/math/index.js';
+import {
+	EN_STRINGS as CONV_STRINGS,
+	pipeFromDropLength,
+} from '../../lib/calculators/conversions.js';
+import { EN_ERRORS, type SharedErrors } from '../../i18n/errors.js';
+import { EN_STRINGS as SHELL_STRINGS } from '../../lib/calculators/conversionCalculator.js';
+import type { CalculatorStrings } from '../../i18n/content.js';
+
+export interface Props {
+	strings?: CalculatorStrings;
+	errors?: SharedErrors;
+}
+
+/** Merged English fallback: conversions templates + shell templates/ui. */
+const EN_STRINGS: CalculatorStrings = {
+	ui: { ...SHELL_STRINGS.ui, ...CONV_STRINGS.ui },
+	templates: { ...CONV_STRINGS.templates, ...SHELL_STRINGS.templates },
+};
+
+const { strings = EN_STRINGS, errors = EN_ERRORS } = Astro.props;
+const ui = (key: string): string => strings.ui[key] ?? EN_STRINGS.ui[key] ?? key;
+
+// Initial (worked-example) result text: the default-mode outcome.
+const initialOutcome = pipeFromDropLength(new Fraction(10), new Fraction(40), strings);
+if ('error' in initialOutcome) throw new Error(initialOutcome.error);
+const initialLabel = initialOutcome.primaryLabel;
+const initialValue = initialOutcome.primaryValue;
+const initialNote = initialOutcome.primaryNote;
+// NOTE: verbatim static graph description (see the comment above).
+const initialGraphDesc = "Graph of the pipe fall as a right triangle with a drop of 10 in over 40 ft.";
+---
+
+
+<section
+	class="calc-section"
+	id="pipe-slope-calculator"
+	aria-labelledby="calculator-heading"
+>
+	<h2 id="calculator-heading" class="visually-hidden">{ui('calculatorHeading')}</h2>
+	<div
+		class="mode-tabs"
+		role="tablist"
+		aria-label={ui('modeLabel')}
+		id="mode-tabs"
+	>
+		<button
+			type="button"
+			role="tab"
+			id="tab-drop-length"
+			aria-selected="true"
+			aria-controls="panel-drop-length"
+			data-mode-tab="drop-length"
+		>
+			{ui('modeDropLength')}
+		</button>
+		<button
+			type="button"
+			role="tab"
+			id="tab-diameter"
+			aria-selected="false"
+			aria-controls="panel-diameter"
+			data-mode-tab="diameter"
+			tabindex="-1"
+		>
+			{ui('modeDiameter')}
+		</button>
+	</div>
+	<div class="calc-workspace">
+		<div class="calc-card" id="input-panel">
+			<div data-mode-panel="drop-length" id="panel-drop-length">
+				<div class="coord-grid">
+				<div class="field">
+					<label for="dropIn">{ui('dropLabel')}</label>
+					<input
+						id="dropIn"
+						name="dropIn"
+						inputmode="decimal"
+						aria-describedby="dropIn-hint"
+						autocomplete="off"
+						value="10"
+					/>
+					<p class="field-hint" id="dropIn-hint">
+						{ui('dropTotalHint')}
+					</p>
+				</div>
+				<div class="field">
+					<label for="lengthFt">{ui('pipeRunLabel')}</label>
+					<input
+						id="lengthFt"
+						name="lengthFt"
+						inputmode="decimal"
+						aria-describedby="lengthFt-hint"
+						autocomplete="off"
+						value="40"
+					/>
+					<p class="field-hint" id="lengthFt-hint">
+						{ui('pipeRunHint')}
+					</p>
+				</div>
+				</div>
+			</div>
+			<div data-mode-panel="diameter" id="panel-diameter" hidden>
+				<div class="coord-grid">
+				<div class="field">
+					<label for="diameter">{ui('diameterLabel')}</label>
+					<select id="diameter" name="diameter">
+						<option value="1.25">{ui('option1Quarter')}</option>
+						<option value="1.5">{ui('option1Half')}</option>
+						<option value="2">{ui('option2')}</option>
+						<option value="3" selected>{ui('option3')}</option>
+						<option value="4">{ui('option4')}</option>
+						<option value="6">{ui('option6')}</option>
+						<option value="8">{ui('option8')}</option>
+						<option value="10">{ui('option10')}</option>
+						<option value="12">{ui('option12')}</option>
+					</select>
+				</div>
+				<div class="field">
+					<label for="guideLengthFt">{ui('pipeRunLabel')}</label>
+					<input
+						id="guideLengthFt"
+						name="guideLengthFt"
+						inputmode="decimal"
+						aria-describedby="guideLengthFt-hint"
+						autocomplete="off"
+						value="40"
+					/>
+					<p class="field-hint" id="guideLengthFt-hint">
+						{ui('pipeRunHint')}
+					</p>
+				</div>
+				</div>
+			</div>
+			<div class="calc-actions">
+				<button type="button" class="btn btn-primary" id="calculate-btn">
+					{ui('calculateButton')}
+				</button>
+				<button type="button" class="btn btn-secondary" id="reset-btn">
+					{ui('resetButton')}
+				</button>
+				<button type="button" class="btn btn-ghost" id="try-example-btn">
+					{ui('tryExampleButton')}
+				</button>
+			</div>
+
+			<div
+				id="calc-error"
+				class="validation-message"
+				role="alert"
+				hidden
+			></div>
+			<p id="result-status" class="visually-hidden" aria-live="polite"></p>
+		</div>
+
+		<div class="calc-card" id="results-panel" aria-labelledby="results-heading">
+			<h3 id="results-heading" class="visually-hidden">{ui('resultsHeading')}</h3>
+			<div id="result-empty" class="result-empty" hidden>{ui('resultEmptyInitial')}</div>
+			<div id="result-content">
+				<p class="result-label" id="primary-label">{initialLabel}</p>
+				<p class="result-primary" id="primary-result">{initialValue}</p>
+				<p class="result-note" id="primary-note">{initialNote}</p>
+				<div class="calc-actions">
+					<button type="button" class="btn btn-secondary" id="copy-btn">
+						{ui('copyButton')}
+					</button>
+					<span
+						id="copy-feedback"
+						class="text-small text-muted"
+						role="status"
+						aria-live="polite"
+					></span>
+				</div>
+			</div>
+
+			<details id="graph-details" open>
+				<summary>{ui('graphSummary')}</summary>
+				<div class="graph-wrap">
+					<div id="graph-container"></div>
+				</div>
+				<div class="graph-controls">
+					<button type="button" class="btn btn-secondary" id="zoom-in">
+						{ui('zoomInButton')}
+					</button>
+					<button type="button" class="btn btn-secondary" id="zoom-out">
+						{ui('zoomOutButton')}
+					</button>
+					<button type="button" class="btn btn-secondary" id="graph-reset">
+						{ui('graphResetButton')}
+					</button>
+				</div>
+				<p class="graph-desc" id="graph-desc">{initialGraphDesc}</p>
+			</details>
+
+			<details id="details-details" open>
+				<summary>{ui('detailsSummary')}</summary>
+				<dl class="result-grid" id="result-grid"></dl>
+			</details>
+		</div>
+	</div>
+
+	<section aria-labelledby="steps-heading" class="calc-card" id="steps-section">
+		<h2 id="steps-heading" class="visually-hidden">{ui('stepsHeading')}</h2>
+		<div id="steps-empty" class="result-empty" hidden>{ui('stepsEmpty')}</div>
+		<ol class="steps" id="steps-list"></ol>
+	</section>
+</section>
+
+<script type="application/json" id="pipe-slope-calculator-strings" set:html={JSON.stringify(strings)} />
+<script type="application/json" id="pipe-slope-calculator-errors" set:html={JSON.stringify(errors)} />
+
+<script>
+
+	import {
+		pipeFromDropLength,
+		pipeGuidanceCalc,
+		fillDropFields,
+		fillPipeDiameterFields,
+	} from '../../lib/calculators/conversions.js';
+	import { initConversionCalculator } from '../../lib/calculators/conversionCalculator.js';
+
+	const stringsEl = document.getElementById('pipe-slope-calculator-strings');
+	const strings = stringsEl?.textContent
+		? JSON.parse(stringsEl.textContent)
+		: undefined;
+	const errorsEl = document.getElementById('pipe-slope-calculator-errors');
+	const errors = errorsEl?.textContent
+		? JSON.parse(errorsEl.textContent)
+		: undefined;
+	/** Client-side label lookup from the parsed strings. The
+	 * frontmatter `ui` helper is server-only and NOT in scope inside
+	 * this <script> (its top-level scope is the bundled module), so
+	 * the config labels below must read through this helper —
+	 * calling the frontmatter `ui` here throws `ui is not defined`
+	 * and the calculator never initialises. */
+	const ui = (key: string): string => strings?.ui?.[key] ?? key;
+	initConversionCalculator(
+		document.getElementById('pipe-slope-calculator'),
+		{
+			title: ui('copyTitle'),
+			defaultMode: 'drop-length',
+			modes: [
+				{
+					id: 'drop-length',
+					label: ui('modeDropLength'),
+					fields: [
+						{ id: 'dropIn', example: '10' },
+						{ id: 'lengthFt', example: '40' },
+					],
+					compute: (v) => pipeFromDropLength(v.dropIn, v.lengthFt, strings),
+					fillFromRiseRun: fillDropFields,
+				},
+				{
+					id: 'diameter',
+					label: ui('modeDiameter'),
+					fields: [
+						{ id: 'diameter', example: '3', kind: 'select' },
+						{ id: 'guideLengthFt', example: '40' },
+					],
+					compute: (v, raw) => pipeGuidanceCalc(Number(raw.diameter), v.guideLengthFt, strings),
+					fillFromRiseRun: fillPipeDiameterFields,
+				},
+			],
+		},
+		strings,
+		errors,
+	);
+</script>

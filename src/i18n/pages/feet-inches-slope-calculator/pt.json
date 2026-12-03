@@ -1,0 +1,630 @@
+{
+  "slug": "feet-inches-slope-calculator",
+  "title": "Calculadora de inclinação em pés e polegadas – Grau percentual 2027",
+  "description": "Calcule a inclinação a partir de medidas em pés e polegadas em 2027. Insira elevação e percurso em pés, polegadas e frações para obter o grau percentual, o ângulo, a razão e o comprimento.",
+  "h1": "Calculadora de inclinação em pés e polegadas",
+  "lead": "A **Calculadora de inclinação de pés &amp; polegadas** calcula a inclinação a partir de medidas de pés e polegadas. Insira a elevação e o percurso em pés, polegadas e frações - a forma como são lidas em uma fita métrica - e a calculadora fornecerá o grau percentual, o ângulo, a razão e o comprimento da inclinação.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Calculadora de inclinação em pés e polegadas",
+      "riseLegend": "Subir (mudança de altura)",
+      "feetLabel": "Pés",
+      "feetHint": "Insira pés inteiros.",
+      "inchesLabel": "Polegadas",
+      "inchesHint": "Insira polegadas, como decimal ou fração, como 3/4.",
+      "runLegend": "Correr (distância horizontal)",
+      "calculateButton": "Calcular inclinação",
+      "modeLabel": "Modo da calculadora",
+      "resetButton": "Redefinir",
+      "tryExampleButton": "Testar um exemplo",
+      "resultsHeading": "Resultado",
+      "copyButton": "Copiar resultado",
+      "graphSummary": "Gráfico",
+      "zoomInButton": "Aproximar",
+      "zoomOutButton": "Afastar",
+      "graphResetButton": "Redefinir gráfico",
+      "detailsSummary": "Resultados detalhados",
+      "stepsHeading": "Solução passo a passo",
+      "modeFeetInches": "Pés e polegadas",
+      "copyTitle": "Calculadora de inclinação de pés e polegadas - CalculatorSlope",
+      "resultEmptyInitial": "Insira a subida e o percurso em pés e polegadas para calcular a inclinação.",
+      "stepsEmpty": "As etapas do cálculo aparecerão aqui depois que você calcular o resultado.",
+      "graphTitle": "Gráfico de inclinação",
+      "graphDescription": "Gráfico interativo mostrando a linha que passa pelos dois pontos. Arraste um ponto para alterá-lo ou use as teclas de seta quando um ponto estiver em foco.",
+      "graphAriaLabel": "Gráfico de coordenadas interativo",
+      "graphUndefinedSlopeLabel": "Inclinação indefinida",
+      "graphEmptyText": "Insira dois pontos para desenhar a reta."
+    },
+    "templates": {
+      "inFt": "{p0} pol/pés",
+      "uphill": "ladeira acima",
+      "downhill": "ladeira abaixo",
+      "level": "nivelada",
+      "noLine": "sem reta",
+      "identifyTheRiseAndThe": "Identifique a elevação e o percurso",
+      "riseRun": "Subir = {p0}, executar = {p1} ({p2}).",
+      "noUniqueLine": "Nenhuma linha única",
+      "riseAndRunAreBoth": "Subida e percurso são zero, então os dois pontos são iguais e não existe uma inclinação única.",
+      "divideRiseByRun": "Divida a subida pelo percurso",
+      "mRiseRun": "m = subir / correr",
+      "m0": "m = {p0} / 0",
+      "divisionByZeroIsNot": "A divisão por zero não está definida, portanto a inclinação é indefinida. A linha é vertical.",
+      "slopeUndefined": "Inclinação: indefinida",
+      "divideRiseByRunTo": "Divida a subida pelo percurso para obter a inclinação",
+      "m": "m = {p0} / {p1} = {p2}",
+      "asADecimalM": "Como decimal, m ≈ {p0}.",
+      "asADecimalM2": "Como decimal, m = {p0}.",
+      "slopeM": "Inclinação m = {p0}",
+      "convertTheSlopeToA": "Converta a inclinação em umo grau percentual",
+      "gradeM100": "grau % = m × 100",
+      "grade100": "grau % = {p0} × 100 = {p1}",
+      "grade": "Grau: {p0}",
+      "convertTheSlopeToAn": "Converter a inclinação em um ângulo",
+      "θArctanM": "θ = arctan(m)",
+      "θArctan": "θ = arctan({p0}) = {p1}",
+      "theSignedAngleIsThe": "O ângulo assinado é {p0}; a inclinação da linha é {p1}.",
+      "angleSigned": "Ângulo: {p0} (assinado)",
+      "slopeM2": "Inclinação (m)",
+      "decimalSlope": "Inclinação decimal",
+      "percentGrade": "Grau percentual",
+      "signedAngle": "Ângulo com sinal",
+      "lineInclination": "Inclinação da reta",
+      "ratio1N": "Razão (1:N)",
+      "ratioHV": "Razão (H:V)",
+      "inchesPerFoot": "Polegadas por pé",
+      "millimetresPerMetre": "Milímetros por metro",
+      "mmM": "{p0} mm/m",
+      "undefined": "Indefinida",
+      "noLineIsDrawnRise": "Nenhuma linha é desenhada: elevação e percurso são ambos zero, portanto não existe uma linha única.",
+      "graphOfTheVerticalRise": "Gráfico do {p0} vertical: subida {p1} com percurso zero. A inclinação é indefinida.",
+      "graphOfTheAsA": "Gráfico do {p0} como um triângulo retângulo com elevação {p1} ",
+      "andRunTheSlopeIs": "e execute {p0}. A inclinação é {p1} ",
+      "gradeSignedAngle": "(Grau {p0}, ângulo sinalizado {p1}).",
+      "riseAndRunAreBoth2": "A elevação e o percurso são ambos zero, então não há inclinação a calcular.",
+      "undefinedSlopeTheLineIs": "Inclinação indefinida — a linha é vertical. A inclinação é indefinida porque a mudança horizontal é zero.",
+      "zeroSlopeTheSurfaceIs": "Inclinação zero — a superfície está nivelada.",
+      "gradeSignedAngleInclination": "Grau {p0}, {p1} (ângulo sinalizado {p2}, inclinação {p3}).",
+      "calculatorslope": "{p0} — CalculatorSlope",
+      "riseRun2": "Elevação: {p0}, percurso: {p1}",
+      "slope": "Inclinação: {p0} ({p1})",
+      "slope2": "Inclinação: {p0}",
+      "signedAngle2": "Ângulo assinado: {p0}",
+      "ratio": "Razão: {p0}",
+      "slopeRatio": "Razão de inclinação",
+      "slopeLength": "Comprimento da inclinação",
+      "riseOverRun": "elevação sobre percurso",
+      "1Level": "1:∞ (nível)",
+      "theSurfaceIsLevelThere": "A superfície é nivelada: não há subida para nenhum trecho, então a razão não tem N finito.",
+      "1UnitOfRiseFor": "Unidade de elevação 1 para cada unidade de percurso {p0} (classe {p1}, {p2}).",
+      "percentGradeConvertedToA": "grau percentual convertida em inclinação",
+      "convertThePercentGradeTo": "Converta o grau percentual em uma inclinação decimal",
+      "mPercent100": "m = porcentagem / 100",
+      "m100": "m = {p0} / 100 = {p1}",
+      "decimalSlopeM": "Inclinação decimal m = {p0}",
+      "expressTheSlopeAsA": "Expresse a inclinação como uma razão",
+      "a0GradeIsLevel": "Um grau 0% é nivelada: não há elevação para nenhumo percurso, portanto a razão não tem N finito.",
+      "ratio1Level": "Razão: 1:∞ (nível)",
+      "1NWhereN1": "1:N, onde N = 1 /m",
+      "n1": "N = 1 / {p0} = {p1}",
+      "ratioLevelNoRise": "Razão: nível (sem elevação)",
+      "gradeRatio": "Grau {p0} = razão {p1} ({p2}).",
+      "a0GradeIsLevel2": "Um grau 0% é nivelada, portanto não há elevação em nenhumo percurso.",
+      "a90AngleIsA": "Um ângulo 90° é uma linha vertical, portanto não tem razão finita. Insira um ângulo abaixo de 90°.",
+      "thatAngleHasNoDefined": "Esse ângulo não tem inclinação definida. Insira um ângulo entre −90° e 90°.",
+      "angleConvertedToASlope": "ângulo convertido em inclinação",
+      "convertTheAngleToA": "Converta o ângulo em uma inclinação decimal",
+      "mTanΘ": "m = tan(θ)",
+      "mTan": "m = tan({p0}°) = {p1}",
+      "a0AngleIsLevel": "Um ângulo 0° é nivelado: não há elevação para nenhumo percurso, então a razão não tem N finito.",
+      "ratioGrade": "{p0} = {p1} razão (grau {p2}).",
+      "a0AngleIsLevel2": "Um ângulo 0° é nivelado, portanto não há elevação para nenhumo percurso.",
+      "degrees": "Graus",
+      "decimalSlopeM2": "Inclinação decimal (m)",
+      "risePer100Ft": "Elevação por 100 pés",
+      "ft": "{p0} pés",
+      "signedAngleInclinationDecimalSlope": "Ângulo sinalizado {p0} (inclinação {p1}), inclinação decimal {p2}{p3}.",
+      "ratio2": ", razão {p0}",
+      "graphOfTheConvertedSlope": "Gráfico da inclinação convertida como um triângulo retângulo com elevação {p0} ",
+      "overARunOf1": "durante umo percurso de 1. A inclinação é {p0} ",
+      "grade2": "(Grau {p0}, {p1}).",
+      "slopeConversionCalculatorSlope": "Conversão de inclinação — CalculatorSlope",
+      "source": "Fonte: {p0}",
+      "degrees2": "Graus: {p0}",
+      "percentGrade2": "Grau percentual: {p0}",
+      "decimalSlope2": "Inclinação decimal: {p0}",
+      "inchesPerFoot2": "Polegadas por pé: {p0}",
+      "aZeroSlopeIsLevel": "Uma inclinação zero é nivelada: não há subida para nenhumo percurso, então a razão não tem N finito.",
+      "levelNoRise": "nível (sem elevação)",
+      "a90AngleIsA2": "Um ângulo 90° é uma linha vertical, portanto não tem inclinação finita para converter. Insira um ângulo abaixo de 90°.",
+      "convertDegreesToADecimal": "Converter graus em uma inclinação decimal",
+      "convertTheDecimalSlopeTo": "Converta a inclinação decimal em umo grau percentual",
+      "convertTheDecimalSlopeTo2": "Converta a inclinação decimal em um ângulo",
+      "angle": "Ângulo: {p0}",
+      "aRatioOf10": "Uma razão de 1:0 significaria uma elevação vertical sem percurso. Insira umo percurso diferente de zero.",
+      "convertTheRatioToA": "Converta a razão em uma inclinação decimal",
+      "m1N": "m = 1/N",
+      "m1": "m = 1 / {p0} = {p1}",
+      "m2": "m = {p0}",
+      "convertInchesPerFootTo": "Converter polegadas por pé em uma inclinação decimal",
+      "mInFt12": "m = (pol/pés) / 12",
+      "m12": "m = {p0} / 12 = {p1}",
+      "grade3": "Grau",
+      "slopeGrade": "Grau de inclinação",
+      "elevationChangeOverHorizontalDistance": "mudança de elevação ao longo da distância horizontal",
+      "gradeSignedAngleInclinationFt": "Grau {p0} = ângulo sinalizado {p1} (inclinação {p2}) {p3}, {p4} pés de elevação por 100 pés de percurso.",
+      "readTheRisePer100": "Leia a elevação por unidades de percurso 100",
+      "risePer100Percent": "elevação por 100 = porcentagem",
+      "meansUnitsOfRisePer": "{p0} significa unidades de elevação {p1} por unidades de percurso 100.",
+      "risePer100FtFt": "Elevação por pés 100: pés {p0}",
+      "heightAndDistanceSlope": "Inclinação de altura e distância",
+      "heightChangeOverHorizontalDistance": "mudança de altura ao longo da distância horizontal",
+      "findTheTrueSlopeLength": "Encontre o verdadeiro comprimento da inclinação (hipotenusa)",
+      "lRise²Run²": "L = √(elevação² + percurso²)",
+      "l²²": "L = √({p0}² + {p1}²) = √{p2} = {p3}",
+      "slopeLength2": "Comprimento da inclinação: {p0}",
+      "theHorizontalDistanceCannotBe": "A distância horizontal não pode ser zero. Insira uma distância diferente de zero.",
+      "multiplyTheSlopeByThe": "Multiplique a inclinação pela distância horizontal",
+      "heightMDistance": "altura = m distância ×",
+      "height": "height = {p0} × {p1} = {p2}",
+      "heightChange": "Mudança de altura: {p0}",
+      "roofPitch": "Inclinação do telhado",
+      "angle2": "Ângulo",
+      "rafterFactor": "Fator de viga",
+      "pitchGradeDecimalSlopeRafter": "Passo {p0} = grau {p1}, inclinação decimal {p2}, fator de caibro {p3}.",
+      "convertThePitchToA": "Converta o tom em uma inclinação decimal",
+      "mX12": "m = X / 12",
+      "findTheRafterFactor": "Encontre o fator de caibro",
+      "rafterFactor1M²": "fator de caibro = √(1 + m²)",
+      "rafterFactor1²": "fator de caibro = √(1 + {p0}²) = {p1}",
+      "multiplyTheHorizontalRunBy": "Multiplique o percurso horizontal pelo fator de caibro para obter o comprimento do caibro ao longo da inclinação.",
+      "rafterFactor2": "Fator de viga: {p0}",
+      "graphOfTheRoofSlope": "Gráfico da inclinação do telhado como um triângulo retângulo com elevação {p0} ",
+      "overA12InchRun": "em umo percurso de polegadas 12 (passo {p0}, {p1}).",
+      "roofPitchCalculatorSlope": "Inclinação do telhado – CalculatorSlope",
+      "pitch": "Argumento: {p0}",
+      "theHorizontalRunCannotBe": "O percurso horizontal não pode ser zero. Insira umo percurso diferente de zero em pés.",
+      "rafterLength": "Comprimento do caibro",
+      "forAPitchOverA": "Para uma inclinação {p0} em umo percurso horizontal {p1} pés: elevação total {p2} pés, ângulo {p3}.",
+      "horizontalRun": "Percurso horizontal",
+      "totalRise": "Elevação total",
+      "multiplyTheRunByThe": "Multiplique o percurso pelo fator de caibro",
+      "rafterLengthRunRafterFactor": "comprimento do caibro = fator de caibro executado ×",
+      "rafterLengthFt": "comprimento do caibro = {p0} × {p1} = {p2} pés",
+      "rafterLengthFt2": "Comprimento do caibro: {p0} pés",
+      "findTheTotalRise": "Encontre a elevação total",
+      "totalRiseRunM": "elevação total = percurso × m",
+      "totalRiseFt": "elevação total = {p0} × {p1} = {p2} pés",
+      "totalRiseFt2": "Elevação total: {p0} pés",
+      "rampSlope": "Inclinação da rampa",
+      "rampLength": "Comprimento da rampa",
+      "findTheRampLengthHypotenuse": "Encontre o comprimento da rampa (hipotenusa)",
+      "l²²2": "L = √({p0}² + {p1}²) = {p2}",
+      "rampLength2": "Comprimento da rampa: {p0}",
+      "enterAPositiveTotalRise": "Insira uma elevação total positivo em polegadas.",
+      "minimumHorizontalRun": "Percurso horizontal mínima",
+      "atTheADAMaximumSlope": "Na inclinação máxima ADA de 1:12 (8.33%, 4.76°), um {p0} em subida precisa de pelo menos {p1} em ({p2} pés) de percurso horizontal.",
+      "in": "{p0} em",
+      "maximumSlope": "Inclinação máxima",
+      "inFt2": "{p0} em ({p1} pés)",
+      "rampSurfaceLength": "Comprimento da superfície da rampa",
+      "runsNeeded": "Execuções necessárias",
+      "intermediateLandings": "Desembarques intermediários",
+      "totalFootprintWithLandings": "Pegada total com desembarques",
+      "minimumClearWidth": "Largura livre mínima",
+      "36In": "36 em",
+      "maximumCrossSlope": "Inclinação transversal máxima",
+      "handrails": "Corrimãos",
+      "requiredOnBothSidesRise": "Necessário em ambos os lados (subir acima de 6 em)",
+      "notRequiredBy4058": "Não exigido por §405.8 (aumentar 6 em ou menos)",
+      "applyTheADAMaximumSlope": "Aplique a inclinação máxima ADA de 1:12",
+      "minimumRunRise12": "percurso mínima = elevação × 12",
+      "minimumRun12In": "percurso mínimo = {p0} × 12 = {p1} em",
+      "minimumRunInFt": "Percurso mínima: {p0} em ({p1} pés)",
+      "splitTheRiseIntoRuns": "Divida a elevação em percursos de no máximo 30 em",
+      "runsCeilRise30": "percursos = ceil(rise / 30)",
+      "runsCeil30": "percursos = ceil({p0} / 30) = {p1}",
+      "ada4056LimitsThe": "ADA §405.6 limita a elevação de qualquer percurso única a polegadas 30. Cado percurso após a primeira precisa de um patamar nivelado.",
+      "runIntermediateLanding": "{p0} run{p1}, {p2} patamar intermediário{p3}",
+      "findTheRampSurfaceLength": "Encontre o comprimento da superfície da rampa",
+      "l²²In": "L = √({p0}² + {p1}²) = {p2} em",
+      "surfaceLengthIn": "Comprimento da superfície: {p0} em",
+      "addTheLandingsToGet": "Adicione os patamares para obter a pegada total",
+      "footprintRunIntermediateTopBottom": "pegada = percurso + (intermediário + patamares superiores + inferiores) × 60 em",
+      "footprint60In": "pegada = {p0} + {p1} × 60 = {p2} em",
+      "landingsAreAtLeast60": "Os patamares têm pelo menos 60 polegadas de comprimento (§405.7): um na parte superior, um na parte inferior e um entre os percursos.",
+      "totalFootprintInFt": "Pegada total: {p0} em ({p1} pés)",
+      "graphOfTheADARamp": "Gráfico da rampa ADA como um triângulo retângulo com subida {p0} em ",
+      "overAMinimumRunOf": "sobre umo percurso mínima de {p0} em (inclinação 1:12, 8.33%, 4.76°).",
+      "adaRampCalculatorSlope": "Rampa ADA – CalculatorSlope",
+      "totalRiseIn": "Elevação total: {p0} em",
+      "minimumRunAt112": "Percurso mínima em 1:12: {p0} em ({p1} pés)",
+      "runsIntermediateLandings": "Execuções: {p0}, patamares intermediários: {p1}",
+      "totalFootprintWithLandingsIn": "Pegada total com patamares: {p0} em",
+      "enterAPositiveAvailableRun": "Insira umo percurso disponível positiva em pés.",
+      "maximumRiseAt112": "Elevação máximo em 1:12",
+      "withFtOfRunAvailable": "Com {p0} pés de percurso disponíveis, a subida mais alta que permanece igual ou abaixo da inclinação máxima ADA de 1:12 é {p1} em ({p2} pés).",
+      "availableRun": "Percurso disponível",
+      "ftIn": "{p0} pés ({p1} pol.)",
+      "maximumRise": "Elevação máximo",
+      "landingNeeded": "Aterrissagem necessária",
+      "yesRiseOver30In": "Sim – a subida sobre 30 precisa de um patamar intermediário",
+      "noRiseIs30In": "Não – a elevação é de 30 ou menos",
+      "convertTheAvailableRunTo": "Converta o percurso disponível em polegadas",
+      "ft12In": "{p0} ft × 12 = {p1} em",
+      "theRiseAndTheRun": "A subida e o percurso devem estar na mesma unidade antes da divisão.",
+      "maximumRiseRun12": "elevação máximo = percurso / 12",
+      "maximumRise12In": "elevação máximo = {p0} / 12 = {p1} em",
+      "maximumRiseIn": "Elevação máximo: {p0} em",
+      "checkThe30InchLimit": "Verifique o limite de polegadas 30 por trecho",
+      "oneRunAllowsAtMost": "umo percurso permite no máximo 30 de subida (§405.6)",
+      "inIsOver30In": "{p0} pol. está acima de 30 pol., então a rampa precisa de pelo menos um patamar intermediário.",
+      "inIsWithinThe30": "{p0} in está dentro do limite 30 in, portanto, uma único percurso é suficiente.",
+      "graphOfTheSteepestADA": "Gráfico da rampa ADA mais íngreme que se ajusta à percurso disponível: suba {p0} em ",
+      "overInOfRun1": "acima de {p0} em percurso (inclinação 1:12, 8.33%).",
+      "availableRunFt": "Percurso disponível: {p0} ft",
+      "maximumRiseAt1122": "Elevação máximo em 1:12: {p0} em",
+      "enterAPositiveRiseIn": "Insira uma elevação positivo em polegadas.",
+      "enterAPositiveRunIn": "Insira umo percurso positiva em polegadas.",
+      "complianceCheck": "Verificação de conformidade",
+      "compliant": "Compatível",
+      "notCompliant": "Não compatível",
+      "thisRampSSlopeIs": "A inclinação desta rampa é {p0} ({p1}), que é igual ou inferior ao máximo ADA de 1:12 (8.33%).",
+      "thisRampSSlopeIs2": "A inclinação desta rampa é {p0} ({p1}), mais acentuada que o máximo ADA de 1:12 (8.33%). O percurso é {p2} em resumo.",
+      "rise": "Elevação",
+      "run": "Percurso",
+      "actualSlope": "Inclinação real",
+      "actualAngle": "Ângulo real",
+      "adaMaximumSlope": "Inclinação máxima ADA",
+      "minimumRunRequired": "Percurso mínima necessária",
+      "verdict": "Veredicto",
+      "compliantWith4052Slope": "Compatível com §405.2 (somente inclinação)",
+      "notCompliantRunIsIn": "Não compatível – o percurso é {p0} resumidamente",
+      "maximumRisePerRun": "Elevação máximo por percurso",
+      "30In4056": "30 em (§405.6)",
+      "36In4055": "36 em (§405.5)",
+      "calculateTheActualSlope": "Calcule a inclinação real",
+      "m3": "m = {p0} / {p1} = {p2} ({p3})",
+      "actualSlope2": "Inclinação real: {p0}",
+      "calculateTheMinimumRunThe": "Calcule o percurso mínima que o ADA permite",
+      "minimumRunIn": "Percurso mínima: {p0} em",
+      "compareTheActualRunWith": "Compare o percurso real com a mínima",
+      "inInSoTheSlope": "{p0} em ≥ {p1} em, então a inclinação é igual ou inferior a 1:12.",
+      "inInSoTheSlope2": "{p0} em < {p1} em, então a inclinação é mais acentuada que 1:12 em {p2} em percurso.",
+      "thisCheckCoversTheRunning": "Esta verificação cobre apenas o declive de percurso. Largura, inclinação transversal, patamares, corrimãos e proteção de borda também devem atender à ADA §405 – verifique os padrões atuais da ADA.",
+      "verdictCompliantSlopeOnly": "Veredicto: compatível (somente inclinação)",
+      "verdictNotCompliant": "Veredicto: não conforme",
+      "graphOfTheCheckedRamp": "Gráfico da rampa verificada como um triângulo retângulo com subida {p0} em ",
+      "overARunOfIn": "ao longo de umo percurso de {p0} em (grau {p1}).",
+      "adaRampComplianceCheckCalculatorSlope": "Verificação de conformidade da rampa ADA – CalculatorSlope",
+      "riseInRunIn": "Subir: {p0} em, Percurso: {p1} em",
+      "actualSlope3": "Inclinação real: {p0} ({p1})",
+      "verdict2": "Veredicto: {p0}",
+      "compliantSlopeOnly": "Compatível (somente inclinação)",
+      "roadGrade": "Grau da estrada",
+      "risePerMile": "Elevação por milha",
+      "ftMi": "{p0} pés/mi",
+      "findTheRisePerMile": "Encontre a elevação por milha",
+      "risePerMileGrade5": "elevação por milha = grau × 5,280 pés",
+      "risePerMile5280": "elevação por milha = {p0} × 5,280 = {p1} pés",
+      "risePerMileFtMi": "Elevação por milha: {p0} pés/mi",
+      "graphOfTheRoadGrade": "Gráfico da inclinação da estrada como um triângulo retângulo com elevação {p0} ",
+      "overARunOf12": "em umo percurso de 1 (grau {p0}, {p1}).",
+      "theDistanceCannotBeZero": "A distância não pode ser zero. Insira uma distância diferente de zero em pés.",
+      "drainageGrade": "Grau de drenagem",
+      "dropOverDistance": "cair na distância",
+      "falling": "caindo",
+      "fallPerFoot": "Queda por pé",
+      "fallPer10Ft": "Queda por 10 pés",
+      "graphOfTheDrainageFall": "Gráfico da queda de drenagem como um triângulo retângulo com uma queda de {p0} em ",
+      "overFtGrade": "acima de {p0} pés (grau {p1}).",
+      "dropNeeded": "Queda necessária",
+      "aGradeOverFtNeeds": "Um grau {p0} acima de {p1} pés precisa de uma queda de {p2} em ({p3} pés).",
+      "multiplyTheSlopeByThe2": "Multiplique a inclinação pela distância em pés",
+      "dropFtMDistanceFt": "queda (pés) = m distância × (pés)",
+      "dropFt": "queda = {p0} × {p1} = {p2} pés",
+      "dropIn": "Soltar: {p0} em",
+      "thePipeLengthCannotBe": "O comprimento do tubo não pode ser zero. Insira um comprimento diferente de zero em pés.",
+      "pipeSlope": "Inclinação do tubo",
+      "pipeLengthAlongTheSlope": "Comprimento do tubo ao longo da inclinação",
+      "dropOverPipeLength": "cair sobre o comprimento do tubo",
+      "graphOfThePipeFall": "Gráfico da queda do tubo como um triângulo retângulo com uma queda de {p0} em ",
+      "enterAPositivePipeRun": "Insira um trecho de tubulação positivo em pés.",
+      "totalDrop": "Queda total",
+      "commonGuidanceForAInch": "A orientação comum para um tubo de polegadas {p0} é {p1} pol/pé (classe {p2}). Acima de {p3} pés, isso representa uma queda total de {p4}. Verifique o código de encanamento local - esta é uma orientação, não um requisito de código.",
+      "takeTheCommonGuidanceFor": "Siga a orientação comum para este tamanho de tubo",
+      "inchPipeInFtIs": "Tubo de polegadas {p0}: {p1} pol/ft é a queda mínima comumente usada.",
+      "thisIsCommonGuidanceNot": "Esta é uma orientação comum, não uma citação de código. Os códigos de encanamento variam de acordo com a jurisdição – verifique o código local.",
+      "multiplyTheFallPerFoot": "Multiplique a queda por pé pelo percurso",
+      "totalDropInFtRun": "queda total = (pol./pés) percurso × (pés)",
+      "totalDropIn": "queda total = {p0} × {p1} = {p2} em",
+      "totalDropIn2": "Queda total: {p0} em",
+      "convertTheFallToA": "Converta a queda em umo grau percentual",
+      "gradeInFt12100": "grau % = (polegadas/pés ÷ 12) × 100",
+      "grade12100": "grau % = ({p0} ÷ 12) × 100 = {p1}",
+      "landscapeGrade": "Grau de paisagem",
+      "feetAndInchesSlope": "Inclinação em pés e polegadas",
+      "riseOverRunInInches": "subir ao longo do percurso em polegadas",
+      "riseTotal": "Elevação (total)",
+      "in2": "{p0} ({p1} em)",
+      "runTotal": "Percurso (total)",
+      "metricSlope": "Inclinação métrica",
+      "slopeLengthM": "Comprimento da inclinação (m)",
+      "riseOverRunInMetres": "subida ao longo do percurso em metros",
+      "risePer100M": "Elevação por 100 m",
+      "m4": "{p0}m",
+      "fallPer10M": "Queda por 10 m",
+      "mm": "{p0} mm",
+      "graphOfTheMetricSlope": "Gráfico da inclinação métrica como um triângulo retângulo com elevação {p0} m ",
+      "overARunOfM": "ao longo de umo percurso de {p0} m (grau {p1}).",
+      "checkTheInputsAboveThe": "Verifique os valores acima — o resultado ainda não pode ser calculado.",
+      "noGraphIsShownYet": "Nenhum gráfico é exibido ainda. Insira valores válidos para desenhar a inclinação.",
+      "enterValuesToCalculateThe": "Insira valores para calcular o resultado.",
+      "calculatorResetEnterValuesTo": "Calculadora redefinida. Insira valores para calcular o resultado.",
+      "statusResult": "{label}: {value}.",
+      "copiedToClipboard": "Copiado para a área de transferência.",
+      "copyFailedSelectTheResults": "Falha ao copiar — selecione os resultados manualmente.",
+      "graphRunLabel": "Execute: {run}",
+      "graphRiseLabel": "Elevação: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphPointAriaDraggable": "Aponte {point} para ({x}, {y}). Use as setas para movê-lo.",
+      "graphPointAriaStatic": "Aponte {point} em ({x}, {y})",
+      "graphPointValueText": "({x}, {y})",
+      "graphPointLabel": "{point} ({x}, {y})"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is",
+      "h2": "O que é uma inclinação em pés e polegadas?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/feet-inches-slope-calculator-diagram.svg",
+          "alt": "Diagrama da calculadora de inclinação em pés e polegadas: grau 10% a partir de medições em pés e polegadas",
+          "caption": "Calculadora de inclinação de pés e polegadas - Grau 10% a partir de medições de pés e polegadas",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "As medições de construção nos Estados Unidos são lidas em pés e polegadas: uma elevação de 2 pés 6 polegadas em umo percurso de 25 pés. A inclinação é o mesmo cálculo de elevação de sempre, com ambas as medidas primeiro convertidas em polegadas: 30 polegadas sobre 300 polegadas é uma inclinação de 0.1, uma inclinação 10% em 5.71°."
+        },
+        {
+          "type": "p",
+          "text": "Polegadas por pé é o formato que segue essas medidas: a elevação em polegadas para cada pé de percurso. Uma inclinação de 0.1 é 1.2 polegadas por pé, e uma inclinação de 1/12 é exatamente 1 polegadas por pé – a inclinação máxima da rampa ADA."
+        }
+      ]
+    },
+    {
+      "id": "formula",
+      "h2": "Fórmula de inclinação de pés e polegadas",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{grau \\%} = \\frac{\\text{elevação (in)}}{\\text{percurso (in)}} \\times 100"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Símbolo",
+            "Significado"
+          ],
+          "rows": [
+            [
+              "<em>rise (in)</em>",
+              "Elevação total em polegadas — pés × 12 mais polegadas"
+            ],
+            [
+              "<em>executar (em)</em>",
+              "Total de percurso em polegadas — pés × 12 mais polegadas"
+            ],
+            [
+              "<em>in/ft</em>",
+              "Polegadas por pé – elevação em polegadas para cada metro de percurso"
+            ],
+            [
+              "<em>grau %</em>",
+              "Grau percentual — elevação por 100 unidades de percurso"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Converta pés e polegadas em polegadas totais primeiro: 2 pés 6 polegadas é 2 × 12 + 6 = 30 polegadas. As frações também funcionam – 3¾ polegadas são 3.75 polegadas, e a calculadora aceita frações como 3/4 diretamente no campo polegadas."
+        }
+      ]
+    },
+    {
+      "id": "how-to",
+      "h2": "Como usar a calculadora de inclinação de pés e polegadas",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Inserindo pés e polegadas"
+        },
+        {
+          "type": "p",
+          "text": "Insira a subida como pés e polegadas, depois o percurso como pés e polegadas. O campo polegadas aceita decimais e frações, portanto 3¾ polegadas podem ser inseridas como 3.75 ou como 3 3/4."
+        },
+        {
+          "type": "h3",
+          "text": "Medindo Inclinação no Campo"
+        },
+        {
+          "type": "p",
+          "text": "Coloque um nível longo na encosta, nivele a bolha e meça a distância entre a extremidade descendente do nível e o solo. Essa lacuna é a subida e a duração do nível é o percurso. Um nível de pés 4 com uma lacuna de 3¾ polegadas é uma inclinação 7.81%."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Exemplos de calculadora de inclinação de pés e polegadas",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cada exemplo abaixo mostra o cálculo completo. Selecione &ldquo;Tente este exemplo&rdquo; para carregá-lo na calculadora acima."
+        },
+        {
+          "type": "example",
+          "title": "Exemplo 1 — Medindo com um nível 4-pé",
+          "given": "Dado: lacuna = 3¾ pol, comprimento do nível = 4 pés.",
+          "steps": [
+            "Converta a elevação em polegadas: 3¾ in = 3.75 in.",
+            "Converta o percurso em polegadas: 4 ft × 12 = 48 pol.",
+            "Inclinação = 3.75 / 48 = 0.0781.",
+            "Grau = 0.0781 × 100 = 7.81%.",
+            "Ângulo = arctan(0.0781) = 4.47°.",
+            "Polegadas por pé: 0.0781 × 12 = 0.9375 pol/pé, cerca de 15/16 pol/pé."
+          ],
+          "answer": "Resposta: Grau 7.81% em 4.47°, cerca de 15/16 pol/ft.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "48",
+            "y2": "3.75"
+          },
+          "mode": "feet-inches"
+        },
+        {
+          "type": "example",
+          "title": "Exemplo 2 — Uma elevação de 2 pés 6 polegadas sobre pés 25",
+          "given": "Dado: elevação = 2′ 6″, percurso = 25′.",
+          "steps": [
+            "Converta a elevação em polegadas: 2 × 12 + 6 = 30 pol.",
+            "Converta o percurso em polegadas: 25 × 12 = 300 in.",
+            "Inclinação = 30 / 300 = 0.1.",
+            "Grau = 0.1 × 100 = 10%.",
+            "Ângulo = arctan(0.1) = 5.71°."
+          ],
+          "answer": "Resposta: Grau 10% em 5.71°.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "300",
+            "y2": "30"
+          },
+          "mode": "feet-inches"
+        },
+        {
+          "type": "example",
+          "title": "Exemplo 3 — Uma elevação de pés 1 sobre pés 12",
+          "given": "Dado: elevação = 1′, percurso = 12′.",
+          "steps": [
+            "Converta a elevação em polegadas: 1 × 12 = 12 pol.",
+            "Converta o percurso em polegadas: 12 × 12 = 144 in.",
+            "Inclinação = 12 / 144 = 0.0833.",
+            "Grau = 0.0833 × 100 = 8.33%.",
+            "Ângulo = arctan(0.0833) = 4.76°.",
+            "Polegadas por pé: 0.0833 × 12 = 1 pol/pé."
+          ],
+          "answer": "Resposta: Grau 8.33% em 4.76°, 1 pol/ft — a inclinação máxima da ADA.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "144",
+            "y2": "12"
+          },
+          "mode": "feet-inches"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Casos especiais e limitações",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "O campo polegadas aceita qualquer valor, incluindo valores acima de 12 — polegadas 14 são tratadas como polegadas 14, o mesmo que pés 1 polegadas 2. A calculadora converte tudo em polegadas totais antes de dividir."
+        },
+        {
+          "type": "p",
+          "text": "Quando o percurso é zero, a inclinação é indefinida. Quando a elevação é zero, a inclinação é 0% e a superfície está nivelada."
+        },
+        {
+          "type": "p",
+          "text": "As frações de uma polegada são convertidas dividindo o numerador pelo denominador: ⅛ é 0.125, ¼ é 0.25, ⅜ é 0.375, ½ é 0.5, ⅝ é 0.625, ¾ é 0.75 e ⅞ é 0.875."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Calculadoras relacionadas",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Calculadora de inclinação",
+              "href": "/",
+              "description": "encontre a inclinação de uma linha de dois pontos, uma equação ou elevação e percurso."
+            },
+            {
+              "name": "Calculadora de inclinação a partir de tabela e gráfico",
+              "href": "/table-slope-calculator/",
+              "description": "encontre a inclinação em uma tabela de valores, verifique se os pontos são colineares e leia as inclinações do intervalo."
+            },
+            {
+              "name": "Calculadora de inclinação métrica",
+              "href": "/metric-slope-calculator/",
+              "description": "trabalhar com medidas métricas e mm/m."
+            },
+            {
+              "name": "Calculadora de conversão de inclinação",
+              "href": "/slope-conversion-calculator/",
+              "description": "converter entre graus, porcentagem, razão e polegadas por pé."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Perguntas frequentes",
+    "items": [
+      {
+        "question": "Como você mede a inclinação com uma fita métrica?",
+        "answer": "Coloque um nível longo (pés 4 ou mais longo) na superfície do declive, nivele a bolha e meça a distância entre a extremidade descendente do nível e o solo. Essa lacuna é a subida e a duração do nível é o percurso. A inclinação é a lacuna dividida pelo comprimento do nível."
+      },
+      {
+        "question": "O que polegadas por pé significam para inclinação?",
+        "answer": "Polegadas por pé informa quantos centímetros a superfície sobe ou desce para cada metro de distância horizontal. Por exemplo, ¼ pol/ft significa que a elevação muda ¼ polegada para cada 1 pé de percurso horizontal."
+      },
+      {
+        "question": "Como você converte pés decimais em pés e polegadas?",
+        "answer": "Considere o número inteiro como pés e multiplique o decimal por 12 para obter polegadas. Por exemplo, pés 10.75 são pés 10 mais 0.75 × 12 = 9 polegadas, então 10′ 9″."
+      },
+      {
+        "question": "Como você converte frações de polegada em decimais?",
+        "answer": "Divida o numerador pelo denominador. Conversões comuns: 1/16 = 0.0625, ⅛ = 0.125, 3/16 = 0.1875, ¼ = 0.25, ⅜ = 0.375, ½ = 0.5, ⅝ = 0.625, ¾ = 0.75, ⅞ = 0.875."
+      },
+      {
+        "question": "Posso inserir frações na calculadora?",
+        "answer": "Sim. Os campos de polegadas aceitam frações como 3/4, números mistos como 1 1/2 e decimais como 0.75. Os campos pés aceitam números inteiros e decimais."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Como usar a calculadora de inclinação de pés e polegadas",
+    "steps": [
+      {
+        "name": "Inserindo pés e polegadas",
+        "text": "Insira a subida como pés e polegadas, depois o percurso como pés e polegadas. O campo polegadas aceita decimais e frações, portanto 3¾ polegadas podem ser inseridas como 3.75 ou como 3 3/4."
+      },
+      {
+        "name": "Medindo Inclinação no Campo",
+        "text": "Coloque um nível longo na encosta, nivele a bolha e meça a distância entre a extremidade descendente do nível e o solo. Essa lacuna é a subida e a duração do nível é o percurso. Um nível de pés 4 com uma lacuna de 3¾ polegadas é uma inclinação 7.81%."
+      }
+    ]
+  },
+  "tryIt": "Teste este exemplo",
+  "breadcrumbs": [
+    {
+      "label": "Início",
+      "href": "/"
+    },
+    {
+      "label": "Calculadora de inclinação em pés e polegadas"
+    }
+  ],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nO conteúdo matemático desta página segue o CalculatorSlope\n<a href=\"/editorial-policy/\">padrões editoriais</a>: as fórmulas são\nverificados, exemplos são trabalhados na própria calculadora e\ncasos especiais são declarados claramente."
+}

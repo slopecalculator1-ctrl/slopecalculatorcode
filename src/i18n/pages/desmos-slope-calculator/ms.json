@@ -1,0 +1,443 @@
+{
+  "slug": "desmos-slope-calculator",
+  "title": "Kalkulator Cerun Desmos – Titik, Persamaan & Graf 2027",
+  "description": "Cari cerun cara Desmos pada 2027: daripada dua titik, daripada persamaan linear, atau bagi garis selari dan serenjang. Seret titik pada graf interaktif.",
+  "h1": "Kalkulator Cerun Desmos",
+  "lead": "**Kalkulator Cerun Desmos** mencari cerun cara Desmos — daripada dua titik, daripada persamaan linear, atau bagi garis selari dan serenjang — dengan graf boleh seret yang dikemas kini semasa anda bekerja.",
+  "introBlocks": [
+    {
+      "type": "lead",
+      "text": "Halaman ini **tidak bergabung dengan Desmos** dan tidak menjalankan kalkulator graf Desmos. Ia mengajar kaedah yang sama dan melakukan pengiraan yang sama di sini, supaya anda boleh menyemak hasil tanpa meninggalkan halaman."
+    }
+  ],
+  "calculator": {
+    "ui": {
+      "graphTitle": "Graf cerun",
+      "graphDescription": "Graf interaktif yang menunjukkan garis melalui kedua-dua titik. Seret titik untuk mengubahnya, atau gunakan kekunci anak panah apabila titik difokuskan.",
+      "graphAriaLabel": "Graf koordinat interaktif",
+      "graphUndefinedSlopeLabel": "Cerun tidak tertakrif",
+      "graphEmptyText": "Masukkan dua titik untuk melukis garis.",
+      "graphDualGivenLabel": "Garis diberi (putus-putus)",
+      "graphDualResultLabel": "Garis baharu (pejal)",
+      "graphDualEmptyText": "Masukkan cerun dan titik untuk melukis garis.",
+      "calculatorHeading": "Kalkulator cerun Desmos",
+      "modeLabel": "Mod kalkulator",
+      "modeTwoPoints": "Dua Titik",
+      "modeEquation": "Persamaan",
+      "modeParallelPerp": "Selari & Serenjang",
+      "graphModeHint": "Petua: seret titik pada graf, atau klik graf untuk mengalihkan titik terdekat. Koordinat di bawah dikemas kini secara automatik.",
+      "pointALegend": "Titik A",
+      "pointBLegend": "Titik B",
+      "inputHint": "Masukkan nombor, perpuluhan, atau pecahan.",
+      "equationLabel": "Persamaan linear",
+      "equationHint": "Masukkan persamaan seperti y = 2x + 1, y = −1/2x + 3, 2x + 4y = 12, atau x = 4.",
+      "ppHint": "Cari garis selari atau serenjang dengan garis yang diberi yang melalui satu titik.",
+      "ppEquationLabel": "Garis diberi",
+      "ppEquationHint": "Masukkan persamaan linear seperti y = 3x + 1 atau x = 4.",
+      "ppLegend": "Garis baharu ialah",
+      "ppParallelLabel": "Selari dengan garis yang diberi",
+      "ppPerpendicularLabel": "Serenjang dengan garis yang diberi",
+      "throughXLabel": "Melalui X",
+      "throughYLabel": "Melalui Y",
+      "calculateButton": "Kira Cerun",
+      "resetButton": "Set Semula",
+      "tryExampleButton": "Cuba Contoh",
+      "resultsHeading": "Keputusan",
+      "resultEmptyInitial": "Masukkan koordinat dua titik untuk mengira cerun.",
+      "resultLabel": "Cerun",
+      "copyButton": "Salin Keputusan",
+      "graphSummary": "Graf",
+      "detailsSummary": "Keputusan terperinci",
+      "stepsHeading": "Penyelesaian langkah demi langkah",
+      "stepsEmpty": "Langkah pengiraan akan muncul di sini selepas anda mengira cerun."
+    },
+    "templates": {
+      "noUniqueLine": "Tiada garis unik",
+      "pointA": "Titik A",
+      "pointB": "Titik B",
+      "slope": "Cerun",
+      "lineEquation": "Persamaan garis",
+      "step1CompareTheTwo": "Langkah 1: Bandingkan kedua-dua titik",
+      "bothPointsAreTwoIdentical": "Kedua-dua titik ialah {p0}. Dua titik yang sama tidak menentukan garis yang unik — garis yang tidak terhingga banyaknya melalui satu titik.",
+      "noUniqueLineSoThere": "Tiada garis unik, jadi tiada cerun untuk dikira.",
+      "step1ApplyTheSlope": "Langkah 1: Gunakan formula cerun",
+      "mY₂Y₁X₂X₁": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "m": "m = ({p0} − {p1}) / ({p2} − {p3})",
+      "theRiseIsAndThe": "Kenaikan ialah {p0} dan larian ialah {p1}.",
+      "mIsUndefined": "m tidak tertakrif",
+      "m2": "m = {p0}",
+      "step2WriteTheEquation": "Langkah 2: Tulis persamaan garis",
+      "theRunIs0So": "Lariannya 0, jadi garis menegak: setiap titik padanya mempunyai x = {p0}.",
+      "withSlopeAndYIntercept": "Dengan cerun {p0} dan pintasan-y {p1}, garisnya ialah {p2}.",
+      "step3ReadTheSlope": "Langkah 3: Baca cerun cara Desmos",
+      "inDesmosTypingX": "Dalam Desmos, menaip x = ",
+      "drawsThisVerticalLineIt": " melukis garis menegak ini. Ia tiada cerun, kerana pekali x dalam y = mx + b tidak wujud bagi garis menegak.",
+      "inDesmosTypingTheEquation": "Dalam Desmos, menaip persamaan ke dalam senarai ungkapan melukis garis, dan cerun ialah pekali x: ",
+      "plottingTheTwoPointsAnd": ". Memplot kedua-dua titik dan membaca kenaikan atas larian memberikan nombor yang sama.",
+      "slopeUndefinedVerticalLine": "Cerun: tidak tertakrif (garis menegak).",
+      "slope2": "Cerun: {p0}",
+      "undefined": "Tidak tertakrif",
+      "classification": "Pengelasan",
+      "rise": "Kenaikan",
+      "run": "Larian",
+      "yIntercept": "Pintasan-Y",
+      "xIntercept": "Pintasan-X",
+      "slopePercentage": "Peratusan cerun",
+      "signedSlopeAngle": "Sudut cerun bertanda",
+      "degenerateAll": "degenerate-all",
+      "thisEquationIsSatisfiedBy": "Persamaan ini dipenuhi oleh setiap titik, jadi ia tidak menentukan satu garis lurus yang unik.",
+      "degenerateNone": "degenerate-none",
+      "thisEquationHasNoSolution": "Persamaan ini tiada penyelesaian, jadi ia tidak mewakili garis lurus.",
+      "thisEquationDoesNotRepresent": "Persamaan ini tidak mewakili garis lurus yang unik.",
+      "equation": "Persamaan",
+      "undefinedSlope": "Cerun tidak tertakrif",
+      "step1RecognizeTheVertical": "Langkah 1: Kenal pasti garis menegak",
+      "theEquationHasNoY": "Persamaan {p0} tiada sebutan y, jadi x ialah {p1} pada setiap titik pada garis.",
+      "verticalLineX": "Garis menegak x = {p0}",
+      "step2ReadTheSlope": "Langkah 2: Baca cerun",
+      "aVerticalLineCannotBe": "Garis menegak tidak boleh ditulis sebagai y = mx + b, jadi tiada pekali x untuk dibaca. Lariannya 0, dan pembahagian dengan sifar tidak tertakrif.",
+      "slopeUndefined": "Cerun: tidak tertakrif.",
+      "step1WriteTheEquation": "Langkah 1: Tulis persamaan dalam bentuk pintasan cerun",
+      "yMxB": "y = mx + b",
+      "theEquationRearrangesTo": "Persamaan disusun semula menjadi {p0}.",
+      "step2ReadTheCoefficient": "Langkah 2: Baca pekali x",
+      "inYMxBThe": "Dalam y = mx + b, cerun ialah m, nombor yang didarab dengan x. Itulah nombor yang ditunjukkan oleh Desmos sebagai cerun garis yang digraf.",
+      "step3ReadTheIntercepts": "Langkah 3: Baca pintasan",
+      "theYInterceptIsThe": "Pintasan-y ialah {p0} (garis melintasi paksi-y pada (0, {p1})).{p2}",
+      "theXInterceptIs": " Pintasan-x ialah {p0}.",
+      "yIntercept2": "Pintasan-Y: {p0}",
+      "equationEntered": "Persamaan dimasukkan",
+      "slopeInterceptForm": "Bentuk pintasan cerun",
+      "standardForm": "Bentuk piawai",
+      "undefinedVerticalLine": "Tidak tertakrif (garis menegak)",
+      "parallelLinesHaveTheSame": "Garis selari mempunyai cerun yang sama.",
+      "perpendicularLinesMeetAt90": "Garis serenjang bertemu pada 90°, jadi cerunnya salingan negatif (hasil darabnya −1).",
+      "step1ReadTheSlope": "Langkah 1: Baca cerun garis yang diberi",
+      "theGivenLineIsVertical": "Garis yang diberi {p0} menegak, jadi cerunnya tidak tertakrif.",
+      "theGivenLineIsSo": "Garis yang diberi ialah {p0}, jadi cerunnya ialah {p1}.",
+      "givenSlopeUndefinedVerticalLine": "Cerun diberi: tidak tertakrif (garis menegak).",
+      "givenSlope": "Cerun diberi: {p0}",
+      "step2TheNewSlope": "Langkah 2: Cerun baharu sama dengan cerun yang diberi",
+      "step2TakeTheNegative": "Langkah 2: Ambil salingan negatif cerun yang diberi",
+      "m₂M₁": "m₂ = m₁",
+      "m₂1M₁": "m₂ = −1 / m₁",
+      "aLineParallelToA": " Garis yang selari dengan garis menegak juga menegak.",
+      "aLinePerpendicularToA": " Garis yang serenjang dengan garis menegak mengufuk.",
+      "aLinePerpendicularToA2": " Garis yang serenjang dengan garis mengufuk menegak.",
+      "newSlope": "Cerun baharu: {p0}",
+      "step3PutTheNew": "Langkah 3: Letakkan garis baharu melalui titik",
+      "yY₁M₂XX₁": "y − y₁ = m₂(x − x₁)",
+      "theNewLineIsVertical": "Garis baharu menegak melalui {p0}, jadi persamaannya ialah x = {p1}.",
+      "yX": "y − {p0} = {p1}(x − {p2})",
+      "theNewLinePassesThrough": "Garis baharu melalui {p0}.",
+      "givenLine": "Garis diberi",
+      "givenSlope2": "Cerun diberi",
+      "throughPoint": "Melalui titik",
+      "parallelSlope": "Cerun selari",
+      "perpendicularSlope": "Cerun serenjang",
+      "parallelLine": "Garis selari",
+      "perpendicularLine": "Garis serenjang",
+      "parallelAndPerpendicularLinesGraph": "Graf garis selari dan serenjang",
+      "graphShowingTheGivenLine": "Graf menunjukkan garis yang diberi sebagai garis putus-putus dan garis selari atau serenjang yang baharu sebagai garis pejal melalui titik. Seret titik untuk menggerakkan garis baharu, atau gunakan kekunci anak panah apabila titik difokuskan.",
+      "checkTheInputsAboveThe": "Semak input di atas — cerun belum dapat dikira.",
+      "noGraphIsShownYet": "Tiada graf dipaparkan lagi. Masukkan nilai yang sah untuk melukis garis.",
+      "perpendicularLinesMeetAt902": "Garis serenjang bertemu pada 90° — graf menandakan sudut tegak pada persilangan.",
+      "parallelLinesHaveTheSame2": "Garis selari mempunyai cerun yang sama dan tidak pernah bertemu.",
+      "undefinedSlopeTheLineIs": "Cerun tidak tertakrif — garis itu menegak. Cerun tidak tertakrif kerana perubahan mengufuk adalah sifar.",
+      "thePointsAreIdenticalSo": "Titik-titik itu sama, jadi ia tidak menentukan garis yang unik.",
+      "theSlopeIsTheCoefficient": "Cerun ialah pekali x dalam persamaan garis.",
+      "graphOfTheGivenLine": "Graf garis yang diberi (putus-putus) dan garis {p0} (pejal) melalui {p1}. Seret titik untuk menggerakkan garis baharu.",
+      "thePoint": "titik",
+      "bothPointsAreIdenticalSo": "Kedua-dua titik sama, jadi tiada garis unik dapat dilukis.",
+      "graphOfTheLineThrough": "Graf garis melalui {p0} dan {p1}.",
+      "theSlopeIs": " Cerun ialah {p0}.",
+      "theSlopeIsUndefined": " Cerun tidak tertakrif.",
+      "slopeIsUndefinedTheLine": "Cerun tidak tertakrif. Garis itu menegak.",
+      "noUniqueLineThePoints": "Tiada garis unik: titik-titik itu sama.",
+      "slopeIs": "Cerun ialah {p0}.",
+      "enterTheCoordinatesOfTwo": "Masukkan koordinat dua titik untuk mengira cerun.",
+      "calculatorResetEnterValuesTo": "Kalkulator ditetapkan semula. Masukkan nilai untuk mengira cerun.",
+      "y2x1": "y = 2x + 1",
+      "y3x1": "y = 3x + 1",
+      "desmosSlopeCalculatorCalculatorSlope": "Kalkulator Cerun Desmos — CalculatorSlope",
+      "copiedToClipboard": "Disalin ke papan klip.",
+      "copyFailedSelectTheResults": "Salinan gagal — pilih keputusan secara manual.",
+      "graphRunLabel": "Larian: {run}",
+      "graphRiseLabel": "Kenaikan: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphPointAriaDraggable": "Titik {point} pada ({x}, {y}). Gunakan kekunci anak panah untuk mengalihkannya.",
+      "graphPointAriaStatic": "Titik {point} pada ({x}, {y})",
+      "graphPointValueText": "({x}, {y})",
+      "graphPointLabel": "{point} ({x}, {y})",
+      "graphDualPointAriaDraggable": "Titik pada ({x}, {y}). Gunakan kekunci anak panah untuk menggerakkannya.",
+      "graphDualPointAriaStatic": "Titik pada ({x}, {y})",
+      "graphDualPointValueText": "({x}, {y})",
+      "graphDualPointLabel": "P ({x}, {y})"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-desmos-slope",
+      "h2": "Apakah Kaedah Cerun Desmos?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/desmos-slope-calculator-diagram.svg",
+          "alt": "Gambar rajah Kalkulator Cerun Desmos: cerun 2 daripada dua titik, dibaca daripada persamaan",
+          "caption": "Kalkulator Cerun Desmos — cerun 2 daripada dua titik, dibaca daripada persamaan",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Desmos ialah kalkulator graf dalam talian percuma. Untuk mencari cerun dalam Desmos, anda menaip apa yang anda tahu ke dalam senarai ungkapan — persamaan, dua titik, atau jadual data — dan Desmos melukisnya. Cerun kemudian dibaca daripada graf atau daripada persamaan itu sendiri: dalam y = mx + b, cerun ialah m, pekali x."
+        },
+        {
+          "type": "p",
+          "text": "Tiga kaedah pada halaman ini mencerminkan aliran kerja itu. Dua Titik memplot titik dan melukis garis melaluinya. Persamaan mengambil persamaan linear dan membaca cerun daripadanya. Selari &amp; Serenjang mencari garis baharu melalui satu titik dengan hubungan cerun yang betul dengan garis yang diberi. Dalam setiap kes, graf dan nombor datang daripada pengiraan yang sama, jadi ia sentiasa bersetuju."
+        }
+      ]
+    },
+    {
+      "id": "slope-formula",
+      "h2": "Konsep Cerun Utama dalam Algebra",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Bentuk Pintasan Cerun"
+        },
+        {
+          "type": "formula",
+          "tex": "y = mx + b"
+        },
+        {
+          "type": "p",
+          "text": "m = cerun, b = pintasan-y."
+        },
+        {
+          "type": "h3",
+          "text": "Bentuk Titik-Cerun"
+        },
+        {
+          "type": "formula",
+          "tex": "y - y_1 = m(x - x_1)"
+        },
+        {
+          "type": "p",
+          "text": "Cerun m yang diberi melalui titik (x₁, y₁)."
+        },
+        {
+          "type": "h3",
+          "text": "Formula Cerun"
+        },
+        {
+          "type": "formula",
+          "tex": "m = \\frac{y_2 - y_1}{x_2 - x_1}"
+        },
+        {
+          "type": "p",
+          "text": "Kenaikan atas larian antara dua titik."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Simbol",
+            "Maksud"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Cerun garis"
+            ],
+            [
+              "<em>b</em>",
+              "Pintasan-Y — di mana garis melintasi paksi-y"
+            ],
+            [
+              "<em>x&#8321;, y&#8321;</em>",
+              "Koordinat titik yang diketahui pada garis"
+            ],
+            [
+              "<em>x&#8322;, y&#8322;</em>",
+              "Koordinat titik kedua pada garis"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "h2": "Cara Menggunakan Kalkulator Cerun Desmos",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Daripada persamaan"
+        },
+        {
+          "type": "p",
+          "text": "Dalam Desmos, taip persamaan ke dalam senarai ungkapan — contohnya, y = 2x + 3. Garis muncul pada graf, dan cerun ialah pekali x: 2. Jika persamaan dalam bentuk lain, seperti 2x + 3y = 6, susun semula kepada bentuk pintasan cerun dahulu, atau biarkan mod Persamaan pada halaman ini melakukannya."
+        },
+        {
+          "type": "h3",
+          "text": "Daripada dua titik"
+        },
+        {
+          "type": "p",
+          "text": "Plot kedua-dua titik, kemudian taip formula cerun (y₂ − y₁) / (x₂ − x₁) dengan koordinat digantikan, atau lukis garis melalui titik dan baca persamaannya. Menyeret titik pada graf di halaman ini melakukan perkara yang sama: cerun dikemas kini semasa titik bergerak."
+        },
+        {
+          "type": "h3",
+          "text": "Daripada jadual (regresi)"
+        },
+        {
+          "type": "p",
+          "text": "Masukkan data sebagai jadual, kemudian taip y₁ ~ mx₁ + b. Desmos memadankan garis kuasa dua terkecil dan melaporkan cerun padanan terbaik m dan pintasan b. Itu pengiraan yang sama seperti <a href=\"/linear-regression-calculator/\">Kalkulator Regresi Linear</a> di laman web ini."
+        },
+        {
+          "type": "h3",
+          "text": "Garis selari dan serenjang"
+        },
+        {
+          "type": "p",
+          "text": "Garis yang selari dengan garis yang diberi mempunyai cerun yang sama. Garis yang serenjang dengannya mempunyai cerun salingan negatif, jadi m₁ × m₂ = −1. Dalam Desmos, taip persamaan baharu melalui titik anda; pada halaman ini, mod Selari &amp; Serenjang mencarinya untuk anda dan menandakan sudut tegak pada graf."
+        },
+        {
+          "type": "p",
+          "text": "Untuk mencuba langkah ini dalam alat sebenar, buka <a href=\"https://www.desmos.com/calculator\" target=\"_blank\" rel=\"noopener\">kalkulator graf Desmos</a>."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Contoh Kalkulator Cerun Desmos",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Setiap contoh di bawah menunjukkan pengiraan penuh. Pilih &ldquo;Cuba Contoh Ini&rdquo; untuk memuatkannya ke dalam kalkulator di atas."
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"example-list\">\n<article class=\"example-card\">\n<h3>Contoh 1 — Dua titik</h3>\n<p class=\"example-given\">\nDiketahui: (1, 2) dan (4, 8).\n</p>\n<ol>\n<li>\nCerun: m = (8 − 2) / (4 − 1) = 6 / 3 = 2.\n</li>\n<li>\nPintasan: b = 2 − 2 × 1 = 0, jadi garisnya ialah y = 2x.\n</li>\n<li>\nDalam Desmos, menaip y = 2x melukis garis yang sama, dan\npekali x ialah 2.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nJawapan: cerun 2, garis y = 2x.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-desmos\ndata-mode=\"two-points\"\ndata-x1=\"1\"\ndata-y1=\"2\"\ndata-x2=\"4\"\ndata-y2=\"8\"\n>\nCuba Contoh Ini\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Contoh 2 — Daripada persamaan</h3>\n<p class=\"example-given\">\nDiketahui: 2x + 4y = 12.\n</p>\n<ol>\n<li>\nSusun semula kepada bentuk pintasan cerun: 4y = −2x + 12,\njadi y = −(1/2)x + 3.\n</li>\n<li>\nPekali x ialah −1/2.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nJawapan: cerun −1/2, pintasan-y 3, garis y = −(1/2)x + 3.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-desmos\ndata-mode=\"equation\"\ndata-equation=\"2x + 4y = 12\"\n>\nCuba Contoh Ini\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Contoh 3 — Garis selari dan serenjang</h3>\n<p class=\"example-given\">\nDiketahui: cari garis selari dan serenjang dengan y = 3x + 1\nyang melalui (2, 5).\n</p>\n<ol>\n<li>\nCerun diberi m = 3.\n</li>\n<li>\nCerun selari = 3 (cerun yang sama). Selari: y − 5 =\n3(x − 2), jadi y = 3x − 1.\n</li>\n<li>\nCerun serenjang = −1/3 (salingan negatif).\nSerenjang: y − 5 = −(1/3)(x − 2), jadi\ny = −(1/3)x + 17/3.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nJawapan: garis selari y = 3x − 1; garis serenjang\ny = −(1/3)x + 17/3.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-desmos\ndata-mode=\"parallel-perp\"\ndata-equation=\"y = 3x + 1\"\ndata-px=\"2\"\ndata-py=\"5\"\ndata-kind=\"parallel\"\n>\nCuba Contoh Ini\n</button>\n</article>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Kes Khas dan Batasan",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Garis menegak.** Garis menegak, x = 4, tidak boleh ditulis sebagai y = mx + b, jadi tiada pekali x untuk dibaca. Cerunnya tidak tertakrif."
+        },
+        {
+          "type": "p",
+          "text": "**Garis mengufuk.** Garis mengufuk, y = 5, mempunyai cerun 0. Dalam Desmos ia muncul sebagai garis rata, dan persamaannya tiada sebutan x."
+        },
+        {
+          "type": "p",
+          "text": "**Titik yang sama.** Dua titik yang sama tidak menentukan garis yang unik, jadi tiada cerun untuk dikira — dalam Desmos atau di tempat lain."
+        },
+        {
+          "type": "p",
+          "text": "**Serenjang dengan garis mengufuk atau menegak.** Peraturan salingan negatif hanya terpakai pada cerun terhingga dan bukan sifar. Serenjang dengan garis mengufuk menegak, dan serenjang dengan garis menegak mengufuk."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Kalkulator Berkaitan",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Kalkulator Cerun",
+              "href": "/",
+              "description": "mencari cerun tepat antara dua titik, daripada persamaan, atau daripada kenaikan dan larian."
+            },
+            {
+              "name": "Kalkulator Cerun daripada Jadual & Graf",
+              "href": "/table-slope-calculator/",
+              "description": "cari cerun daripada jadual nilai, semak sama ada titik-titik itu kolinear, dan baca cerun selang."
+            },
+            {
+              "name": "Kalkulator Cerun QGIS",
+              "href": "/qgis-slope-calculator/",
+              "description": "mengira cerun rupa bumi daripada data ketinggian, seperti yang dilakukan oleh QGIS."
+            },
+            {
+              "name": "Semua Kalkulator Cerun",
+              "href": "/calculators/",
+              "description": "melihat setiap alat di laman web ini."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Soalan Lazim",
+    "items": [
+      {
+        "question": "Bagaimana anda mencari cerun dalam Desmos?",
+        "answer": "Dalam Desmos, masukkan persamaan anda (seperti y = 2x + 3) dalam senarai ungkapan. Pekali x ialah cerun. Bagi dua titik, taip formula cerun (y₂ − y₁) / (x₂ − x₁). Anda juga boleh menggunakan regresi Desmos: masukkan jadual data, kemudian taip y₁ ~ mx₁ + b untuk mendapatkan cerun padanan terbaik secara automatik."
+      },
+      {
+        "question": "Apakah cerun negatif?",
+        "answer": "Cerun negatif bermaksud garis turun dari kiri ke kanan. Apabila x meningkat, y menurun. Contohnya, y = −2x + 5 mempunyai cerun −2, bermaksud y jatuh sebanyak 2 bagi setiap peningkatan 1 unit dalam x. Secara grafik, cerun negatif condong dari kiri atas ke kanan bawah."
+      },
+      {
+        "question": "Apakah cerun tidak tertakrif?",
+        "answer": "Garis menegak mempunyai cerun tidak tertakrif kerana larian (x₂ − x₁) ialah sifar, menyebabkan pembahagian dengan sifar. Persamaan garis menegak ialah x = pemalar (contohnya, x = 3). Semua titik pada garis mempunyai nilai-x yang sama. Sebaliknya, garis mengufuk mempunyai cerun tepat 0 (y = pemalar)."
+      },
+      {
+        "question": "Mengapa cerun serenjang ialah salingan negatif?",
+        "answer": "Dua garis serenjang (ia bertemu pada 90°) apabila hasil darab cerunnya sama dengan −1: m₁ × m₂ = −1. Ini bermaksud m₂ = −1/m₁ (balikkan pecahan dan tukar tandanya). Contohnya, jika satu garis mempunyai cerun 3 (= 3/1), cerun serenjang ialah −1/3. Hubungan ini datang daripada geometri sudut tegak pada satah koordinat."
+      },
+      {
+        "question": "Adakah kalkulator ini bergabung dengan Desmos?",
+        "answer": "Tidak. Halaman ini tidak bergabung dengan Desmos dan tidak menjalankan kalkulator graf Desmos. Ia mengajar kaedah yang sama — taip persamaan atau dua titik dan baca cerun — dan melakukan pengiraan di sini, dengan graf boleh seret, supaya anda boleh menyemak hasil tanpa meninggalkan halaman."
+      },
+      {
+        "question": "Bagaimana saya menggraf garis daripada cerun dan pintasan-y-nya dalam Desmos?",
+        "answer": "Taip persamaan dalam bentuk pintasan cerun, y = mx + b, ke dalam senarai ungkapan. Contohnya, y = 2x + 1 melukis garis dengan cerun 2 yang melintasi paksi-y pada 1. Anda juga boleh menaip satu titik seperti (2, 5) dan garis melaluinya, atau menggunakan peluncur untuk m dan b untuk melihat garis bergerak semasa nilai berubah."
+      },
+      {
+        "question": "Apakah sintaks regresi Desmos bagi cerun padanan terbaik?",
+        "answer": "Masukkan data anda sebagai jadual, kemudian taip y₁ ~ mx₁ + b dalam senarai ungkapan. Desmos memadankan garis kuasa dua terkecil dan melaporkan cerun m dan pintasan b. Ia pengiraan kuasa dua terkecil yang sama seperti kalkulator regresi linear di laman web ini."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Cara Menggunakan Kalkulator Cerun Desmos",
+    "steps": [
+      {
+        "name": "Daripada persamaan",
+        "text": "Dalam Desmos, taip persamaan ke dalam senarai ungkapan — contohnya, y = 2x + 3. Garis muncul pada graf, dan cerun ialah pekali x: 2. Jika persamaan dalam bentuk lain, seperti 2x + 3y = 6, susun semula kepada bentuk pintasan cerun dahulu, atau biarkan mod Persamaan pada halaman ini melakukannya."
+      },
+      {
+        "name": "Daripada dua titik",
+        "text": "Plot kedua-dua titik, kemudian taip formula cerun (y₂ − y₁) / (x₂ − x₁) dengan koordinat digantikan, atau lukis garis melalui titik dan baca persamaannya. Menyeret titik pada graf di halaman ini melakukan perkara yang sama: cerun dikemas kini semasa titik bergerak."
+      },
+      {
+        "name": "Daripada jadual (regresi)",
+        "text": "Masukkan data sebagai jadual, kemudian taip y₁ ~ mx₁ + b. Desmos memadankan garis kuasa dua terkecil dan melaporkan cerun padanan terbaik m dan pintasan b. Itu pengiraan yang sama seperti Kalkulator Regresi Linear di laman web ini."
+      },
+      {
+        "name": "Garis selari dan serenjang",
+        "text": "Garis yang selari dengan garis yang diberi mempunyai cerun yang sama. Garis yang serenjang dengannya mempunyai cerun salingan negatif, jadi m₁ × m₂ = −1. Dalam Desmos, taip persamaan baharu melalui titik anda; pada halaman ini, mod Selari &amp; Serenjang mencarinya untuk anda dan menandakan sudut tegak pada graf."
+      }
+    ]
+  },
+  "tryIt": "Cuba Contoh Ini",
+  "breadcrumbs": [
+    {
+      "label": "Laman Utama",
+      "href": "/"
+    },
+    {
+      "label": "Kalkulator Cerun Desmos"
+    }
+  ],
+  "authorNote": "<strong>Pengarang: James Smith</strong><br />\nKandungan matematik di halaman ini mengikut CalculatorSlope\n<a href=\"/editorial-policy/\">piawaian editorial</a>: formula\ndisahkan, contoh dikerjakan daripada kalkulator itu sendiri, dan\nkes-kes khas dinyatakan dengan jelas."
+}

@@ -1,0 +1,367 @@
+---
+/**
+ * SlopeConversionCalculator.astro — degrees / percent / ratio / decimal / in-per-foot converter. One shared state (rise/run); each mode converts one input into all formats.
+ *
+ * i18n: all static labels/buttons/hints come from the `strings` prop
+ * (defaults to the merged conversions + shell EN_STRINGS). The prop is
+ * serialised into a <script type="application/json"> block and read by
+ * the module script, which passes it to initConversionCalculator() — so
+ * the client-side strings match the server-rendered ones. (Do NOT use
+ * define:vars here: Astro inlines those scripts verbatim inside an
+ * IIFE, which breaks the `import` and leaves the calculator dead.)
+ * Initial result label/value/note are the default-mode outcome for the
+ * worked-example values, computed from the same conversions functions,
+ * so the first paint is localised too — not English behind a JS run.
+ * The initial graph description is the published static wording: the
+ * lib's graphDescFor text is longer (extra sentence, capitalised
+ * subject) — a pre-existing static/JS wording difference, kept
+ * verbatim here for EN parity.
+ */
+import { Fraction } from '../../lib/math/index.js';
+import {
+	EN_STRINGS as CONV_STRINGS,
+	conversionFromDegrees,
+} from '../../lib/calculators/conversions.js';
+import { EN_ERRORS, type SharedErrors } from '../../i18n/errors.js';
+import { EN_STRINGS as SHELL_STRINGS } from '../../lib/calculators/conversionCalculator.js';
+import type { CalculatorStrings } from '../../i18n/content.js';
+
+export interface Props {
+	strings?: CalculatorStrings;
+	errors?: SharedErrors;
+}
+
+/** Merged English fallback: conversions templates + shell templates/ui. */
+const EN_STRINGS: CalculatorStrings = {
+	ui: { ...SHELL_STRINGS.ui, ...CONV_STRINGS.ui },
+	templates: { ...CONV_STRINGS.templates, ...SHELL_STRINGS.templates },
+};
+
+const { strings = EN_STRINGS, errors = EN_ERRORS } = Astro.props;
+const ui = (key: string): string => strings.ui[key] ?? EN_STRINGS.ui[key] ?? key;
+
+// Initial (worked-example) result text: the default-mode outcome.
+const initialOutcome = conversionFromDegrees(5, strings);
+if ('error' in initialOutcome) throw new Error(initialOutcome.error);
+const initialLabel = initialOutcome.primaryLabel;
+const initialValue = initialOutcome.primaryValue;
+const initialNote = initialOutcome.primaryNote;
+// NOTE: verbatim static graph description (see the comment above).
+const initialGraphDesc = "Graph of the converted slope as a right triangle with a 5° angle.";
+---
+
+
+<section
+	class="calc-section"
+	id="slope-conversion-calculator"
+	aria-labelledby="calculator-heading"
+>
+	<h2 id="calculator-heading" class="visually-hidden">{ui('calculatorHeading')}</h2>
+	<div
+		class="mode-tabs"
+		role="tablist"
+		aria-label={ui('modeLabel')}
+		id="mode-tabs"
+	>
+		<button
+			type="button"
+			role="tab"
+			id="tab-degrees"
+			aria-selected="true"
+			aria-controls="panel-degrees"
+			data-mode-tab="degrees"
+		>
+			{ui('modeDegrees')}
+		</button>
+		<button
+			type="button"
+			role="tab"
+			id="tab-percent"
+			aria-selected="false"
+			aria-controls="panel-percent"
+			data-mode-tab="percent"
+			tabindex="-1"
+		>
+			{ui('modePercent')}
+		</button>
+		<button
+			type="button"
+			role="tab"
+			id="tab-ratio"
+			aria-selected="false"
+			aria-controls="panel-ratio"
+			data-mode-tab="ratio"
+			tabindex="-1"
+		>
+			{ui('modeRatio')}
+		</button>
+		<button
+			type="button"
+			role="tab"
+			id="tab-decimal"
+			aria-selected="false"
+			aria-controls="panel-decimal"
+			data-mode-tab="decimal"
+			tabindex="-1"
+		>
+			{ui('modeDecimal')}
+		</button>
+		<button
+			type="button"
+			role="tab"
+			id="tab-in-per-foot"
+			aria-selected="false"
+			aria-controls="panel-in-per-foot"
+			data-mode-tab="in-per-foot"
+			tabindex="-1"
+		>
+			{ui('modeInPerFoot')}
+		</button>
+	</div>
+	<div class="calc-workspace">
+		<div class="calc-card" id="input-panel">
+			<div data-mode-panel="degrees" id="panel-degrees">
+				<div class="field">
+					<label for="degrees">{ui('degreesLabel')}</label>
+					<input
+						id="degrees"
+						name="degrees"
+						inputmode="decimal"
+						aria-describedby="degrees-hint"
+						autocomplete="off"
+						value="5"
+					/>
+					<p class="field-hint" id="degrees-hint">
+						{ui('angleHint')}
+					</p>
+				</div>
+			</div>
+			<div data-mode-panel="percent" id="panel-percent" hidden>
+				<div class="field">
+					<label for="percent">{ui('percentLabel')}</label>
+					<input
+						id="percent"
+						name="percent"
+						inputmode="decimal"
+						aria-describedby="percent-hint"
+						autocomplete="off"
+						value="8.75"
+					/>
+					<p class="field-hint" id="percent-hint">
+						{ui('percentExampleHint')}
+					</p>
+				</div>
+			</div>
+			<div data-mode-panel="ratio" id="panel-ratio" hidden>
+				<div class="field">
+					<label for="ratioN">{ui('ratioNLabel')}</label>
+					<input
+						id="ratioN"
+						name="ratioN"
+						inputmode="decimal"
+						aria-describedby="ratioN-hint"
+						autocomplete="off"
+						value="11.43"
+					/>
+					<p class="field-hint" id="ratioN-hint">
+						{ui('ratioNHint')}
+					</p>
+				</div>
+			</div>
+			<div data-mode-panel="decimal" id="panel-decimal" hidden>
+				<div class="field">
+					<label for="decimal">{ui('decimalLabel')}</label>
+					<input
+						id="decimal"
+						name="decimal"
+						inputmode="decimal"
+						aria-describedby="decimal-hint"
+						autocomplete="off"
+						value="0.0875"
+					/>
+					<p class="field-hint" id="decimal-hint">
+						{ui('decimalHint')}
+					</p>
+				</div>
+			</div>
+			<div data-mode-panel="in-per-foot" id="panel-in-per-foot" hidden>
+				<div class="field">
+					<label for="inPerFoot">{ui('inPerFootLabel')}</label>
+					<input
+						id="inPerFoot"
+						name="inPerFoot"
+						inputmode="decimal"
+						aria-describedby="inPerFoot-hint"
+						autocomplete="off"
+						value="1.05"
+					/>
+					<p class="field-hint" id="inPerFoot-hint">
+						{ui('inPerFootHint')}
+					</p>
+				</div>
+			</div>
+			<div class="calc-actions">
+				<button type="button" class="btn btn-primary" id="calculate-btn">
+					{ui('calculateButton')}
+				</button>
+				<button type="button" class="btn btn-secondary" id="reset-btn">
+					{ui('resetButton')}
+				</button>
+				<button type="button" class="btn btn-ghost" id="try-example-btn">
+					{ui('tryExampleButton')}
+				</button>
+			</div>
+
+			<div
+				id="calc-error"
+				class="validation-message"
+				role="alert"
+				hidden
+			></div>
+			<p id="result-status" class="visually-hidden" aria-live="polite"></p>
+		</div>
+
+		<div class="calc-card" id="results-panel" aria-labelledby="results-heading">
+			<h3 id="results-heading" class="visually-hidden">{ui('resultsHeading')}</h3>
+			<div id="result-empty" class="result-empty" hidden>{ui('resultEmptyInitial')}</div>
+			<div id="result-content">
+				<p class="result-label" id="primary-label">{initialLabel}</p>
+				<p class="result-primary" id="primary-result">{initialValue}</p>
+				<p class="result-note" id="primary-note">{initialNote}</p>
+				<div class="calc-actions">
+					<button type="button" class="btn btn-secondary" id="copy-btn">
+						{ui('copyButton')}
+					</button>
+					<span
+						id="copy-feedback"
+						class="text-small text-muted"
+						role="status"
+						aria-live="polite"
+					></span>
+				</div>
+			</div>
+
+			<details id="graph-details" open>
+				<summary>{ui('graphSummary')}</summary>
+				<div class="graph-wrap">
+					<div id="graph-container"></div>
+				</div>
+				<div class="graph-controls">
+					<button type="button" class="btn btn-secondary" id="zoom-in">
+						{ui('zoomInButton')}
+					</button>
+					<button type="button" class="btn btn-secondary" id="zoom-out">
+						{ui('zoomOutButton')}
+					</button>
+					<button type="button" class="btn btn-secondary" id="graph-reset">
+						{ui('graphResetButton')}
+					</button>
+				</div>
+				<p class="graph-desc" id="graph-desc">{initialGraphDesc}</p>
+			</details>
+
+			<details id="details-details" open>
+				<summary>{ui('detailsSummary')}</summary>
+				<dl class="result-grid" id="result-grid"></dl>
+			</details>
+		</div>
+	</div>
+
+	<section aria-labelledby="steps-heading" class="calc-card" id="steps-section">
+		<h2 id="steps-heading" class="visually-hidden">{ui('stepsHeading')}</h2>
+		<div id="steps-empty" class="result-empty" hidden>{ui('stepsEmpty')}</div>
+		<ol class="steps" id="steps-list"></ol>
+	</section>
+</section>
+
+<script type="application/json" id="slope-conversion-calculator-strings" set:html={JSON.stringify(strings)} />
+<script type="application/json" id="slope-conversion-calculator-errors" set:html={JSON.stringify(errors)} />
+
+<script>
+
+	import {
+		conversionFromDegrees,
+		conversionFromPercent,
+		conversionFromRatioN,
+		conversionFromDecimal,
+		conversionFromInPerFoot,
+		fillAngleField,
+		fillPercentField,
+		fillRatioNField,
+		fillDecimalField,
+		fillInPerFootField,
+	} from '../../lib/calculators/conversions.js';
+	import { initConversionCalculator } from '../../lib/calculators/conversionCalculator.js';
+
+	const stringsEl = document.getElementById('slope-conversion-calculator-strings');
+	const strings = stringsEl?.textContent
+		? JSON.parse(stringsEl.textContent)
+		: undefined;
+	const errorsEl = document.getElementById('slope-conversion-calculator-errors');
+	const errors = errorsEl?.textContent
+		? JSON.parse(errorsEl.textContent)
+		: undefined;
+	/** Client-side label lookup from the parsed strings. The
+	 * frontmatter `ui` helper is server-only and NOT in scope inside
+	 * this <script> (its top-level scope is the bundled module), so
+	 * the config labels below must read through this helper —
+	 * calling the frontmatter `ui` here throws `ui is not defined`
+	 * and the calculator never initialises. */
+	const ui = (key: string): string => strings?.ui?.[key] ?? key;
+	initConversionCalculator(
+		document.getElementById('slope-conversion-calculator'),
+		{
+			title: ui('copyTitle'),
+			defaultMode: 'degrees',
+			modes: [
+				{
+					id: 'degrees',
+					label: ui('modeDegrees'),
+					fields: [
+						{ id: 'degrees', example: '5' },
+					],
+					compute: (v) => conversionFromDegrees(v.degrees.toNumber(), strings),
+					fillFromRiseRun: fillAngleField,
+				},
+				{
+					id: 'percent',
+					label: ui('modePercent'),
+					fields: [
+						{ id: 'percent', example: '8.75' },
+					],
+					compute: (v) => conversionFromPercent(v.percent, strings),
+					fillFromRiseRun: fillPercentField,
+				},
+				{
+					id: 'ratio',
+					label: ui('modeRatio'),
+					fields: [
+						{ id: 'ratioN', example: '11.43' },
+					],
+					compute: (v) => conversionFromRatioN(v.ratioN, strings),
+					fillFromRiseRun: fillRatioNField,
+				},
+				{
+					id: 'decimal',
+					label: ui('modeDecimal'),
+					fields: [
+						{ id: 'decimal', example: '0.0875' },
+					],
+					compute: (v) => conversionFromDecimal(v.decimal, strings),
+					fillFromRiseRun: fillDecimalField,
+				},
+				{
+					id: 'in-per-foot',
+					label: ui('modeInPerFoot'),
+					fields: [
+						{ id: 'inPerFoot', example: '1.05' },
+					],
+					compute: (v) => conversionFromInPerFoot(v.inPerFoot, strings),
+					fillFromRiseRun: fillInPerFootField,
+				},
+			],
+		},
+		strings,
+		errors,
+	);
+</script>

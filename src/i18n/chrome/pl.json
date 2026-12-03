@@ -1,0 +1,386 @@
+{
+  "backToTop": "Wróć na górę",
+  "breadcrumbHome": "Strona główna",
+  "breadcrumbLabel": "Ścieżka nawigacyjna",
+  "footer": {
+    "allCalculators": "Wszystkie kalkulatory",
+    "browse": "Przeglądaj",
+    "calculators": "Kalkulatory",
+    "company": "Firma",
+    "contact": "Kontakt",
+    "copyright": "© {year} CalculatorSlope. Wszelkie prawa zastrzeżone.",
+    "description": "Darmowe kalkulatory nachylenia z dokładnymi ułamkami, rozwiązaniami krok po kroku i interaktywnymi wykresami.",
+    "legal": "Prawne"
+  },
+  "footerCalculators": [
+    {
+      "group": "Matematyka podstawowa",
+      "links": [
+        {
+          "label": "Kalkulator nachylenia",
+          "href": "/"
+        },
+        {
+          "label": "Kalkulator postaci kierunkowej prostej",
+          "href": "/slope-intercept-form-calculator/"
+        },
+        {
+          "label": "Kalkulator postaci punktowo-kierunkowej prostej",
+          "href": "/point-slope-form-calculator/"
+        },
+        {
+          "label": "Kalkulator równania prostej",
+          "href": "/line-equation-calculator/"
+        },
+        {
+          "label": "Kalkulator prostych równoległych i prostopadłych",
+          "href": "/parallel-perpendicular-line-calculator/"
+        },
+        {
+          "label": "Kalkulator nachylenia z tabeli",
+          "href": "/table-slope-calculator/"
+        },
+        {
+          "label": "Kalkulator wzrostu na bieg",
+          "href": "/rise-over-run-calculator/"
+        },
+        {
+          "label": "Kalkulator szybkości zmian",
+          "href": "/average-rate-change-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Przeliczenia",
+      "links": [
+        {
+          "label": "Kalkulator procentu nachylenia",
+          "href": "/slope-percentage-calculator/"
+        },
+        {
+          "label": "Kalkulator nachylenia w stopniach",
+          "href": "/slope-to-degrees-calculator/"
+        },
+        {
+          "label": "Kalkulator stosunku nachylenia",
+          "href": "/slope-ratio-calculator/"
+        },
+        {
+          "label": "Kalkulator przeliczania nachylenia",
+          "href": "/slope-conversion-calculator/"
+        },
+        {
+          "label": "Kalkulator spadku nachylenia",
+          "href": "/slope-grade-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Budownictwo",
+      "links": [
+        {
+          "label": "Kalkulator nachylenia dachu",
+          "href": "/roof-pitch-calculator/"
+        },
+        {
+          "label": "Kalkulator nachylenia rampy",
+          "href": "/ramp-slope-calculator/"
+        },
+        {
+          "label": "Kalkulator nachylenia drogi",
+          "href": "/road-slope-calculator/"
+        },
+        {
+          "label": "Kalkulator nachylenia odwadniania",
+          "href": "/drainage-slope-calculator/"
+        },
+        {
+          "label": "Kalkulator nachylenia rury",
+          "href": "/pipe-slope-calculator/"
+        },
+        {
+          "label": "Kalkulator nachylenia terenu",
+          "href": "/landscape-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Dostępność",
+      "links": [
+        {
+          "label": "Kalkulator rampy ADA",
+          "href": "/ada-ramp-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Pomiary i jednostki",
+      "links": [
+        {
+          "label": "Kalkulator nachylenia wysokości i odległości",
+          "href": "/height-distance-slope-calculator/"
+        },
+        {
+          "label": "Kalkulator nachylenia w stopach i calach",
+          "href": "/feet-inches-slope-calculator/"
+        },
+        {
+          "label": "Kalkulator nachylenia metrycznego",
+          "href": "/metric-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Dane i narzędzia specjalistyczne",
+      "links": [
+        {
+          "label": "Kalkulator regresji liniowej",
+          "href": "/linear-regression-calculator/"
+        },
+        {
+          "label": "Kalkulator nachylenia NumPy",
+          "href": "/numpy-slope-calculator/"
+        },
+        {
+          "label": "Kalkulator nachylenia QGIS",
+          "href": "/qgis-slope-calculator/"
+        },
+        {
+          "label": "Kalkulator nachylenia Desmos",
+          "href": "/desmos-slope-calculator/"
+        },
+        {
+          "label": "Kalkulator nachylenia golfowego",
+          "href": "/golf-slope-calculator/"
+        }
+      ]
+    }
+  ],
+  "footerCompany": [
+    {
+      "label": "O nas",
+      "href": "/about/"
+    },
+    {
+      "label": "Zasady redakcyjne",
+      "href": "/editorial-policy/"
+    },
+    {
+      "label": "Skontaktuj się z nami",
+      "href": "/contact/"
+    }
+  ],
+  "footerLegal": [
+    {
+      "label": "Polityka prywatności",
+      "href": "/privacy-policy/"
+    },
+    {
+      "label": "Warunki korzystania",
+      "href": "/terms-of-use/"
+    }
+  ],
+  "languageLabel": "Język",
+  "mainNavLabel": "Nawigacja główna",
+  "nav": {
+    "about": "O nas",
+    "calculators": "Kalkulatory",
+    "contact": "Skontaktuj się z nami",
+    "home": "Strona główna",
+    "menu": "Menu"
+  },
+  "navGroups": [
+    {
+      "group": "Matematyka podstawowa",
+      "links": [
+        {
+          "label": "Kalkulator nachylenia",
+          "href": "/"
+        },
+        {
+          "label": "Kalkulator nachylenia z dwóch punktów",
+          "href": "/"
+        },
+        {
+          "label": "Kalkulator nachylenia ze współrzędnych",
+          "href": "/"
+        },
+        {
+          "label": "Kalkulator nachylenia z wykresem",
+          "href": "/"
+        },
+        {
+          "label": "Kalkulator nachylenia liniowego",
+          "href": "/"
+        },
+        {
+          "label": "Kalkulator nachylenia geometrycznego",
+          "href": "/"
+        },
+        {
+          "label": "Kalkulator ujemnego nachylenia",
+          "href": "/#types-of-slope"
+        },
+        {
+          "label": "Kalkulator postaci kierunkowej prostej",
+          "href": "/slope-intercept-form-calculator/"
+        },
+        {
+          "label": "Kalkulator postaci punktowo-kierunkowej prostej",
+          "href": "/point-slope-form-calculator/"
+        },
+        {
+          "label": "Kalkulator równania prostej",
+          "href": "/line-equation-calculator/"
+        },
+        {
+          "label": "Kalkulator prostych równoległych i prostopadłych",
+          "href": "/parallel-perpendicular-line-calculator/"
+        },
+        {
+          "label": "Kalkulator nachylenia z tabeli",
+          "href": "/table-slope-calculator/"
+        },
+        {
+          "label": "Kalkulator wzrostu na bieg",
+          "href": "/rise-over-run-calculator/"
+        },
+        {
+          "label": "Kalkulator szybkości zmian",
+          "href": "/average-rate-change-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Przeliczenia",
+      "links": [
+        {
+          "label": "Kalkulator procentu nachylenia",
+          "href": "/slope-percentage-calculator/"
+        },
+        {
+          "label": "Kalkulator nachylenia w stopniach",
+          "href": "/slope-to-degrees-calculator/"
+        },
+        {
+          "label": "Kalkulator stosunku nachylenia",
+          "href": "/slope-ratio-calculator/"
+        },
+        {
+          "label": "Kalkulator przeliczania nachylenia",
+          "href": "/slope-conversion-calculator/"
+        },
+        {
+          "label": "Kalkulator spadku nachylenia",
+          "href": "/slope-grade-calculator/"
+        },
+        {
+          "label": "Kalkulator nachylenia inżynierskiego",
+          "href": "/slope-percentage-calculator/"
+        },
+        {
+          "label": "Kalkulator nachylenia budowlanego",
+          "href": "/slope-percentage-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Budownictwo",
+      "links": [
+        {
+          "label": "Kalkulator nachylenia dachu",
+          "href": "/roof-pitch-calculator/"
+        },
+        {
+          "label": "Kalkulator nachylenia rampy",
+          "href": "/ramp-slope-calculator/"
+        },
+        {
+          "label": "Kalkulator nachylenia drogi",
+          "href": "/road-slope-calculator/"
+        },
+        {
+          "label": "Kalkulator nachylenia odwadniania",
+          "href": "/drainage-slope-calculator/"
+        },
+        {
+          "label": "Kalkulator nachylenia rury",
+          "href": "/pipe-slope-calculator/"
+        },
+        {
+          "label": "Kalkulator nachylenia terenu",
+          "href": "/landscape-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Dostępność",
+      "links": [
+        {
+          "label": "Kalkulator rampy ADA",
+          "href": "/ada-ramp-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Pomiary i jednostki",
+      "links": [
+        {
+          "label": "Kalkulator nachylenia wysokości i odległości",
+          "href": "/height-distance-slope-calculator/"
+        },
+        {
+          "label": "Kalkulator nachylenia w stopach i calach",
+          "href": "/feet-inches-slope-calculator/"
+        },
+        {
+          "label": "Kalkulator nachylenia metrycznego",
+          "href": "/metric-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Dane i narzędzia specjalistyczne",
+      "links": [
+        {
+          "label": "Kalkulator regresji liniowej",
+          "href": "/linear-regression-calculator/"
+        },
+        {
+          "label": "Kalkulator nachylenia NumPy",
+          "href": "/numpy-slope-calculator/"
+        },
+        {
+          "label": "Kalkulator nachylenia QGIS",
+          "href": "/qgis-slope-calculator/"
+        },
+        {
+          "label": "Kalkulator nachylenia Desmos",
+          "href": "/desmos-slope-calculator/"
+        },
+        {
+          "label": "Kalkulator nachylenia golfowego",
+          "href": "/golf-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Przeglądaj",
+      "links": [
+        {
+          "label": "Wszystkie kalkulatory",
+          "href": "/calculators/"
+        }
+      ]
+    }
+  ],
+  "search": {
+    "clearLabel": "Wyczyść wyszukiwanie",
+    "countTemplate": "Wyświetlanie {shown} z {total} kalkulatorów",
+    "label": "Szukaj kalkulatorów",
+    "noResultsTemplate": "Żaden kalkulator nie pasuje do „{query}”. Spróbuj innego wyszukiwania.",
+    "placeholder": "Szukaj kalkulatorów…"
+  },
+  "skipLink": "Przejdź do treści głównej",
+  "useButtonTemplate": "Użyj {name}"
+}

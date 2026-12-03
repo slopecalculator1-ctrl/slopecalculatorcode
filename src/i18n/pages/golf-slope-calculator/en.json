@@ -1,0 +1,366 @@
+{
+  "slug": "golf-slope-calculator",
+  "title": "Golf Slope Calculator – Handicap Differential 2027",
+  "description": "Calculate your golf handicap differential and course handicap from the USGA slope rating in 2027. Enter your score, course rating, and slope rating 55–155.",
+  "h1": "Golf Slope Calculator",
+  "lead": "The **Golf Slope Calculator** calculates your golf handicap differential and course handicap from the USGA slope rating.",
+  "introBlocks": [
+    {
+      "type": "lead",
+      "text": "First, an important distinction: golf’s **slope rating** is a **different concept** from the geometric slope of a line. A slope rating (55–155) is a difficulty rating for a golf course — how much harder it plays for a bogey golfer than for a scratch golfer. It is not rise over run, and it is not measured in degrees or percent."
+    }
+  ],
+  "calculator": {
+    "ui": {
+      "graphGaugeTitle": "Slope rating scale",
+      "graphGaugeDescription": "Horizontal scale from slope rating 55 (very easy) to 155 (very difficult). The standard rating 113 is marked. Drag the marker or use the arrow keys to change the slope rating.",
+      "graphGaugeAriaLabel": "Slope rating scale from 55 to 155",
+      "graphGaugeStandardLabel": "113 — standard",
+      "graphGaugeBandEasier": "Easier",
+      "graphGaugeBandAverage": "Average",
+      "graphGaugeBandHarder": "Harder",
+      "graphGaugeEmptyText": "Enter a slope rating from 55 to 155.",
+      "graphGaugeVeryEasy": "Very Easy",
+      "graphGaugeBelowAverage": "Below Average",
+      "graphGaugeAverage": "Average",
+      "graphGaugeAboveAverage": "Above Average",
+      "graphGaugeVeryDifficult": "Very Difficult",
+      "calculatorHeading": "Golf slope calculator",
+      "modeLabel": "Calculator mode",
+      "modeDifferential": "Handicap Differential",
+      "modeCourseHandicap": "Course Handicap",
+      "hintDifferential": "Enter your adjusted gross score for the round, the course rating, and the course’s slope rating (55–155).",
+      "scoreLabel": "Adjusted gross score",
+      "ratingLabel": "Course rating",
+      "slopeLabel": "Slope rating (55–155)",
+      "inputHint": "Enter a number or decimal. The slope rating must be between 55 and 155.",
+      "hintCourseHandicap": "Enter your handicap index and the course’s slope rating, course rating, and par to find your course handicap.",
+      "handicapIndexLabel": "Handicap index",
+      "parLabel": "Par",
+      "calculateButton": "Calculate",
+      "resetButton": "Reset",
+      "tryExampleButton": "Try an Example",
+      "resultsHeading": "Result",
+      "resultEmptyInitial": "Enter your score, course rating, and slope rating.",
+      "resultLabel": "Handicap differential",
+      "copyButton": "Copy Result",
+      "detailsSummary": "Detailed results",
+      "stepsHeading": "Step-by-step solution",
+      "stepsEmpty": "Calculation steps will appear here after you calculate."
+    },
+    "templates": {
+      "enterASlopeRatingFrom": "Enter a slope rating from 55 to 155.",
+      "enterAnAdjustedGrossScore": "Enter an adjusted gross score greater than zero.",
+      "step1SubtractTheCourse": "Step 1: Subtract the course rating from the score",
+      "scoreCourseRating": "Score − Course rating",
+      "theCourseRatingIsThe": "The course rating is the score a scratch golfer is expected to shoot on the course. The difference shows how far above or below that standard the round was.",
+      "scoreCourseRating2": "Score − Course rating = {p0}",
+      "step2MultiplyBy113": "Step 2: Multiply by 113",
+      "scoreCourseRating113": "(Score − Course rating) × 113",
+      "113IsTheSlopeRating": "113 is the slope rating of a course of standard difficulty. Multiplying by 113 normalizes the difference so rounds on courses of different difficulty can be compared.",
+      "step3DivideByThe": "Step 3: Divide by the slope rating",
+      "differentialScoreCourseRating113": "Differential = (Score − Course rating) × 113 / Slope rating",
+      "dividingByTheCourseS": "Dividing by the course's slope rating of {p0} adjusts for how much harder the course plays for a bogey golfer than for a scratch golfer.",
+      "differential": "Differential = {p0}",
+      "step4RoundToOne": "Step 4: Round to one decimal place",
+      "handicapDifferentialsAreRoundedTo": "Handicap differentials are rounded to the nearest tenth, as the USGA does when it records them.",
+      "handicapDifferential": "Handicap differential = {p0}",
+      "unroundedValueFromAScore": "Unrounded value: {p0} — from a score of {p1}, a course rating of {p2}, and a slope rating of {p3}.",
+      "adjustedGrossScore": "Adjusted gross score",
+      "courseRating": "Course rating",
+      "slopeRating": "Slope rating",
+      "handicapDifferential2": "Handicap differential",
+      "unroundedDifferential": "Unrounded differential",
+      "step1ScaleTheHandicap": "Step 1: Scale the handicap index by the slope rating",
+      "handicapIndexSlopeRating113": "Handicap index × (Slope rating / 113)",
+      "113IsTheSlopeRating2": "113 is the slope rating of a course of standard difficulty. A slope rating above 113 raises the course handicap; below 113 lowers it.",
+      "step2AddTheDifference": "Step 2: Add the difference between course rating and par",
+      "courseHandicapHandicapIndexSlope": "Course handicap = Handicap index × (Slope rating / 113) + (Course rating − Par)",
+      "theCourseRatingMinusPar": "The course rating minus par adjusts for courses that play harder or easier than par for a scratch golfer.",
+      "courseHandicap": "Course handicap = {p0}",
+      "step3RoundToThe": "Step 3: Round to the nearest whole number",
+      "courseHandicapsAreWholeNumbers": "Course handicaps are whole numbers, so the result is rounded to the nearest integer.",
+      "unroundedValueFromAHandicap": "Unrounded value: {p0} — from a handicap index of {p1}, a slope rating of {p2}, a course rating of {p3}, and a par of {p4}.",
+      "handicapIndex": "Handicap index",
+      "par": "Par",
+      "courseRatingPar": "Course rating − Par",
+      "courseHandicapUnrounded": "Course handicap (unrounded)",
+      "courseHandicap2": "Course handicap",
+      "checkTheInputsAboveThe": "Check the inputs above — the result cannot be calculated yet.",
+      "noGaugeIsShownYet": "No gauge is shown yet. Enter a valid slope rating from 55 to 155.",
+      "lowerIsBetterADifferential": "Lower is better: a differential near 0 means the round was close to the score a scratch golfer is expected to shoot.",
+      "yourCourseHandicapIsThe": "Your course handicap is the number of strokes you receive on this course.",
+      "slopeRatingScaleFrom55": "Slope rating scale from 55 to 155. The marker is at {p0} ({p1}). The standard rating 113 is marked with a dashed line. Drag the marker or use the arrow keys to change the slope rating.",
+      "handicapDifferentialIs": "Handicap differential is {p0}.",
+      "courseHandicapIs": "Course handicap is {p0}.",
+      "enterYourScoreCourseRating": "Enter your score, course rating, and slope rating.",
+      "calculatorResetEnterValuesTo": "Calculator reset. Enter values to calculate.",
+      "golfSlopeCalculatorCalculatorSlope": "Golf Slope Calculator — CalculatorSlope",
+      "handicapDifferential3": "Handicap differential: {p0}",
+      "courseHandicap3": "Course handicap: {p0}",
+      "copiedToClipboard": "Copied to clipboard.",
+      "copyFailedSelectTheResults": "Copy failed — select the results manually.",
+      "graphGaugeMarkerAria": "Slope rating {value}, {label}. Use arrow keys to change it.",
+      "graphGaugeMarkerValueText": "{value}, {label}"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-golf-slope",
+      "h2": "What Is a Golf Slope Rating?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/golf-slope-calculator-diagram.svg",
+          "alt": "Golf Slope Calculator diagram: handicap differential 11.3 — (85 − 72) × 113 / 130",
+          "caption": "Golf Slope Calculator — handicap differential 11.3 — (85 − 72) × 113 / 130",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "A golf slope rating measures the relative difficulty of a course for a bogey golfer (a player with a handicap around 20) compared with a scratch golfer (a player with a handicap of 0). The USGA rates every course from 55 (the minimum) to 155, with 113 as the standard for a course of average difficulty. A higher slope rating means the course punishes higher-handicap players more: the obstacles, length, and hazards cost a bogey golfer more strokes than they cost a scratch golfer."
+        },
+        {
+          "type": "p",
+          "text": "The slope rating is used in two World Handicap System formulas. The handicap differential adjusts a single round’s score for the difficulty of the course it was shot on, so rounds on different courses can be compared. The course handicap converts your Handicap Index into the number of strokes you receive on one specific course."
+        }
+      ]
+    },
+    {
+      "id": "golf-slope-formula",
+      "h2": "USGA Slope Rating Formulas",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The handicap differential for one round is:"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Differential} = \\frac{(\\text{Adjusted gross score} - \\text{Course rating}) \\times 113}{\\text{Slope rating}}"
+        },
+        {
+          "type": "p",
+          "text": "The course handicap for a course is:"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Course handicap} = \\text{Handicap index} \\times \\frac{\\text{Slope rating}}{113} + (\\text{Course rating} - \\text{Par})"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Symbol",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "<em>Adjusted gross score</em>",
+              "Your score for the round, after the equitable stroke control adjustment for very high holes"
+            ],
+            [
+              "<em>Course rating</em>",
+              "The score a scratch golfer is expected to shoot on the course (usually around 68–74)"
+            ],
+            [
+              "<em>Slope rating</em>",
+              "Course difficulty for a bogey golfer versus a scratch golfer, from 55 to 155 (standard 113)"
+            ],
+            [
+              "<em>Handicap index</em>",
+              "Your portable handicap number, based on your best differentials"
+            ],
+            [
+              "<em>Par</em>",
+              "The par of the course (usually 70–72)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Differentials are rounded to one decimal place, and course handicaps are rounded to the nearest whole number."
+        }
+      ]
+    },
+    {
+      "id": "slope-rating-table",
+      "h2": "USGA Slope Rating Explained",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Slope rating",
+            "Difficulty",
+            "Description"
+          ],
+          "rows": [
+            [
+              "55 (minimum)",
+              "Very Easy",
+              "Flat executive course, minimal hazards"
+            ],
+            [
+              "90–100",
+              "Below Average",
+              "Forgiving municipal course"
+            ],
+            [
+              "113",
+              "Average",
+              "USGA standard (neutral course)"
+            ],
+            [
+              "120–135",
+              "Above Average",
+              "Challenging club course"
+            ],
+            [
+              "140–155",
+              "Very Difficult",
+              "Championship / tournament course"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "h2": "How to Use the Golf Slope Calculator",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Handicap differential"
+        },
+        {
+          "type": "p",
+          "text": "Enter your adjusted gross score for the round, the course rating, and the slope rating. The calculator returns your handicap differential for that round, rounded to one decimal place. Your Handicap Index is based on the best 8 of your most recent 20 differentials."
+        },
+        {
+          "type": "h3",
+          "text": "Course handicap"
+        },
+        {
+          "type": "p",
+          "text": "Enter your handicap index and the course’s slope rating, course rating, and par. The calculator returns your course handicap — the number of strokes you receive on that course, rounded to the nearest whole number."
+        },
+        {
+          "type": "h3",
+          "text": "Slope rating scale"
+        },
+        {
+          "type": "p",
+          "text": "The gauge shows where the course’s slope rating sits on the 55–155 scale, with the 113 standard marked. Drag the marker, or use the arrow keys when it is focused, to change the slope rating and watch the result update."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Golf Slope Calculator Examples",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Each example below shows the full calculation. Select &ldquo;Try This Example&rdquo; to load it into the calculator above."
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"example-list\">\n<article class=\"example-card\">\n<h3>Example 1 — Handicap differential</h3>\n<p class=\"example-given\">\nGiven: adjusted gross score 85, course rating 72.0,\nslope rating 130.\n</p>\n<ol>\n<li>\nSubtract the course rating: 85 − 72.0 = 13.\n</li>\n<li>\nMultiply by 113: 13 × 113 = 1469.\n</li>\n<li>\nDivide by the slope rating: 1469 / 130 = 11.3.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nAnswer: handicap differential 11.3. The round played\nabout 11 strokes above the scratch standard, adjusted\nfor the course’s difficulty.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-golf\ndata-mode=\"differential\"\ndata-score=\"85\"\ndata-rating=\"72.0\"\ndata-slope=\"130\"\n>\nTry This Example\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Example 2 — Course handicap</h3>\n<p class=\"example-given\">\nGiven: handicap index 18.2, slope rating 130, course\nrating 72.0, par 72.\n</p>\n<ol>\n<li>\nScale the index: 18.2 × (130 / 113) ≈ 20.94.\n</li>\n<li>\nAdd course rating minus par: 72.0 − 72 = 0.\n</li>\n<li>\nRound to the nearest whole number: 21.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nAnswer: course handicap 21. On this course, a player\nwith an 18.2 index receives 21 strokes.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-golf\ndata-mode=\"course-handicap\"\ndata-hi=\"18.2\"\ndata-slope=\"130\"\ndata-rating=\"72.0\"\ndata-par=\"72\"\n>\nTry This Example\n</button>\n</article>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Special Cases and Limitations",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Slope rating range.** Slope ratings run from 55 to 155. A value outside that range is not a valid USGA slope rating, and the calculator will not accept it."
+        },
+        {
+          "type": "p",
+          "text": "**Scores below the course rating.** A score below the course rating gives a negative differential. That is a good round: the player beat the scratch standard."
+        },
+        {
+          "type": "p",
+          "text": "**Adjusted gross score.** The score entered should be the adjusted gross score, with the equitable stroke control adjustment applied to very high holes. An unadjusted score gives a differential that is too high."
+        },
+        {
+          "type": "p",
+          "text": "**Handicap Index is not calculated here.** Your Handicap Index is based on the best 8 of your most recent 20 differentials, with further adjustments under the World Handicap System. This calculator computes single differentials and course handicaps only."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Related Calculators",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Slope Calculator",
+              "href": "/",
+              "description": "the geometric slope of a line: a different concept from the golf slope rating."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Frequently Asked Questions",
+    "items": [
+      {
+        "question": "What does slope rating mean in golf?",
+        "answer": "Slope rating (55–155) measures how much harder a course is for a bogey golfer compared to a scratch golfer. A higher slope means the course punishes higher-handicap players disproportionately. The standard is 113. It is used to convert your Handicap Index into a Course Handicap for a specific course. It is a difficulty rating, not the geometric slope of the ground."
+      },
+      {
+        "question": "What is the difference between course rating and slope rating?",
+        "answer": "Course Rating is the score a scratch golfer is expected to shoot (usually around 68–74). Slope Rating (55–155) measures relative difficulty for bogey golfers versus scratch golfers. A course with a 72.5 rating and a 135 slope is harder for high-handicappers than one with a 72.5 rating and a 110 slope, even though a scratch golfer would score similarly on both."
+      },
+      {
+        "question": "What is a handicap differential?",
+        "answer": "A handicap differential measures how well you played in a single round, adjusted for the difficulty of the course. It is (adjusted gross score − course rating) × 113 / slope rating. Your Handicap Index is based on the best 8 of your most recent 20 differentials. Lower differentials are better."
+      },
+      {
+        "question": "What is a good slope rating?",
+        "answer": "There is no good or bad slope rating — it describes the course, not the player. A rating near 113 is average. Below 100 is forgiving, 120–135 is challenging, and 140–155 is very difficult. Your course handicap goes up on higher-slope courses because the course is expected to play harder for you."
+      },
+      {
+        "question": "Why is 113 the standard slope rating?",
+        "answer": "113 is the slope rating the USGA assigned to a course of standard difficulty, and it is the reference point in the handicap formulas. A course rated 113 plays exactly as its course rating suggests for both scratch and bogey golfers, so the 113 cancels out of the differential formula for such a course."
+      },
+      {
+        "question": "How is a course handicap different from a handicap index?",
+        "answer": "Your Handicap Index is a portable number that travels with you from course to course. Your Course Handicap is the number of strokes you receive on one specific course, calculated from your index and that course’s slope rating, course rating, and par. The same index gives a different course handicap on different courses."
+      }
+    ]
+  },
+  "howto": {
+    "name": "How to Use the Golf Slope Calculator",
+    "steps": [
+      {
+        "name": "Handicap differential",
+        "text": "Enter your adjusted gross score for the round, the course rating, and the slope rating. The calculator returns your handicap differential for that round, rounded to one decimal place. Your Handicap Index is based on the best 8 of your most recent 20 differentials."
+      },
+      {
+        "name": "Course handicap",
+        "text": "Enter your handicap index and the course’s slope rating, course rating, and par. The calculator returns your course handicap — the number of strokes you receive on that course, rounded to the nearest whole number."
+      },
+      {
+        "name": "Slope rating scale",
+        "text": "The gauge shows where the course’s slope rating sits on the 55–155 scale, with the 113 standard marked. Drag the marker, or use the arrow keys when it is focused, to change the slope rating and watch the result update."
+      }
+    ]
+  },
+  "tryIt": "Try This Example",
+  "breadcrumbs": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Golf Slope Calculator"
+    }
+  ],
+  "authorNote": "<strong>Author: James Smith</strong><br />\nMathematical content on this page follows the CalculatorSlope\n<a href=\"/editorial-policy/\">editorial standards</a>: formulas are\nverified, examples are worked from the calculator itself, and\nspecial cases are stated plainly."
+}

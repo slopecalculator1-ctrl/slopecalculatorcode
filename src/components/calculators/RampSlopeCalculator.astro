@@ -1,0 +1,215 @@
+---
+/**
+ * RampSlopeCalculator.astro — rise + run -> slope length, angle, percent. Plain geometry only.
+ *
+ * i18n: all static labels/buttons/hints come from the `strings` prop
+ * (defaults to the merged conversions + shell EN_STRINGS). The prop is
+ * serialised into a <script type="application/json"> block and read by
+ * the module script, which passes it to initConversionCalculator() — so
+ * the client-side strings match the server-rendered ones. (Do NOT use
+ * define:vars here: Astro inlines those scripts verbatim inside an
+ * IIFE, which breaks the `import` and leaves the calculator dead.)
+ * Initial result label/value/note are the default-mode outcome for the
+ * worked-example values, computed from the same conversions functions,
+ * so the first paint is localised too — not English behind a JS run.
+ * The initial graph description is the published static wording: the
+ * lib's graphDescFor text is longer (extra sentence, capitalised
+ * subject) — a pre-existing static/JS wording difference, kept
+ * verbatim here for EN parity.
+ */
+import { Fraction } from '../../lib/math/index.js';
+import {
+	EN_STRINGS as CONV_STRINGS,
+	rampCalc,
+} from '../../lib/calculators/conversions.js';
+import { EN_ERRORS, type SharedErrors } from '../../i18n/errors.js';
+import { EN_STRINGS as SHELL_STRINGS } from '../../lib/calculators/conversionCalculator.js';
+import type { CalculatorStrings } from '../../i18n/content.js';
+
+export interface Props {
+	strings?: CalculatorStrings;
+	errors?: SharedErrors;
+}
+
+/** Merged English fallback: conversions templates + shell templates/ui. */
+const EN_STRINGS: CalculatorStrings = {
+	ui: { ...SHELL_STRINGS.ui, ...CONV_STRINGS.ui },
+	templates: { ...CONV_STRINGS.templates, ...SHELL_STRINGS.templates },
+};
+
+const { strings = EN_STRINGS, errors = EN_ERRORS } = Astro.props;
+const ui = (key: string): string => strings.ui[key] ?? EN_STRINGS.ui[key] ?? key;
+
+// Initial (worked-example) result text: the default-mode outcome.
+const initialOutcome = rampCalc(new Fraction(18), new Fraction(240), strings);
+const initialLabel = initialOutcome.primaryLabel;
+const initialValue = initialOutcome.primaryValue;
+const initialNote = initialOutcome.primaryNote;
+// NOTE: verbatim static graph description (see the comment above).
+const initialGraphDesc = "Graph of the ramp slope as a right triangle with rise 18 and run 240.";
+---
+
+
+<section
+	class="calc-section"
+	id="ramp-slope-calculator"
+	aria-labelledby="calculator-heading"
+>
+	<h2 id="calculator-heading" class="visually-hidden">{ui('calculatorHeading')}</h2>
+
+	<div class="calc-workspace">
+		<div class="calc-card" id="input-panel">
+			<div data-mode-panel="rise-run" id="panel-rise-run">
+				<div class="coord-grid">
+				<div class="field">
+					<label for="rise">{ui('riseInchesLabel')}</label>
+					<input
+						id="rise"
+						name="rise"
+						inputmode="decimal"
+						aria-describedby="rise-hint"
+						autocomplete="off"
+						value="18"
+					/>
+					<p class="field-hint" id="rise-hint">
+						{ui('inputHint')}
+					</p>
+				</div>
+				<div class="field">
+					<label for="run">{ui('runInchesLabel')}</label>
+					<input
+						id="run"
+						name="run"
+						inputmode="decimal"
+						aria-describedby="run-hint"
+						autocomplete="off"
+						value="240"
+					/>
+					<p class="field-hint" id="run-hint">
+						{ui('inputHint')}
+					</p>
+				</div>
+				</div>
+			</div>
+			<div class="calc-actions">
+				<button type="button" class="btn btn-primary" id="calculate-btn">
+					{ui('calculateButton')}
+				</button>
+				<button type="button" class="btn btn-secondary" id="reset-btn">
+					{ui('resetButton')}
+				</button>
+				<button type="button" class="btn btn-ghost" id="try-example-btn">
+					{ui('tryExampleButton')}
+				</button>
+			</div>
+
+			<div
+				id="calc-error"
+				class="validation-message"
+				role="alert"
+				hidden
+			></div>
+			<p id="result-status" class="visually-hidden" aria-live="polite"></p>
+		</div>
+
+		<div class="calc-card" id="results-panel" aria-labelledby="results-heading">
+			<h3 id="results-heading" class="visually-hidden">{ui('resultsHeading')}</h3>
+			<div id="result-empty" class="result-empty" hidden>{ui('resultEmptyInitial')}</div>
+			<div id="result-content">
+				<p class="result-label" id="primary-label">{initialLabel}</p>
+				<p class="result-primary" id="primary-result">{initialValue}</p>
+				<p class="result-note" id="primary-note">{initialNote}</p>
+				<div class="calc-actions">
+					<button type="button" class="btn btn-secondary" id="copy-btn">
+						{ui('copyButton')}
+					</button>
+					<span
+						id="copy-feedback"
+						class="text-small text-muted"
+						role="status"
+						aria-live="polite"
+					></span>
+				</div>
+			</div>
+
+			<details id="graph-details" open>
+				<summary>{ui('graphSummary')}</summary>
+				<div class="graph-wrap">
+					<div id="graph-container"></div>
+				</div>
+				<div class="graph-controls">
+					<button type="button" class="btn btn-secondary" id="zoom-in">
+						{ui('zoomInButton')}
+					</button>
+					<button type="button" class="btn btn-secondary" id="zoom-out">
+						{ui('zoomOutButton')}
+					</button>
+					<button type="button" class="btn btn-secondary" id="graph-reset">
+						{ui('graphResetButton')}
+					</button>
+				</div>
+				<p class="graph-desc" id="graph-desc">{initialGraphDesc}</p>
+			</details>
+
+			<details id="details-details" open>
+				<summary>{ui('detailsSummary')}</summary>
+				<dl class="result-grid" id="result-grid"></dl>
+			</details>
+		</div>
+	</div>
+
+	<section aria-labelledby="steps-heading" class="calc-card" id="steps-section">
+		<h2 id="steps-heading" class="visually-hidden">{ui('stepsHeading')}</h2>
+		<div id="steps-empty" class="result-empty" hidden>{ui('stepsEmpty')}</div>
+		<ol class="steps" id="steps-list"></ol>
+	</section>
+</section>
+
+<script type="application/json" id="ramp-slope-calculator-strings" set:html={JSON.stringify(strings)} />
+<script type="application/json" id="ramp-slope-calculator-errors" set:html={JSON.stringify(errors)} />
+
+<script>
+
+	import {
+		rampCalc,
+		fillRiseRun,
+	} from '../../lib/calculators/conversions.js';
+	import { initConversionCalculator } from '../../lib/calculators/conversionCalculator.js';
+
+	const stringsEl = document.getElementById('ramp-slope-calculator-strings');
+	const strings = stringsEl?.textContent
+		? JSON.parse(stringsEl.textContent)
+		: undefined;
+	const errorsEl = document.getElementById('ramp-slope-calculator-errors');
+	const errors = errorsEl?.textContent
+		? JSON.parse(errorsEl.textContent)
+		: undefined;
+	/** Client-side label lookup from the parsed strings. The
+	 * frontmatter `ui` helper is server-only and NOT in scope inside
+	 * this <script> (its top-level scope is the bundled module), so
+	 * the config labels below must read through this helper —
+	 * calling the frontmatter `ui` here throws `ui is not defined`
+	 * and the calculator never initialises. */
+	const ui = (key: string): string => strings?.ui?.[key] ?? key;
+	initConversionCalculator(
+		document.getElementById('ramp-slope-calculator'),
+		{
+			title: ui('copyTitle'),
+			defaultMode: 'rise-run',
+			modes: [
+				{
+					id: 'rise-run',
+					label: ui('modeRiseRun'),
+					fields: [
+						{ id: 'rise', example: '18' },
+						{ id: 'run', example: '240' },
+					],
+					compute: (v) => rampCalc(v.rise, v.run, strings),
+					fillFromRiseRun: fillRiseRun,
+				},
+			],
+		},
+		strings,
+		errors,
+	);
+</script>

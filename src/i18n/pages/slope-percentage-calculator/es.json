@@ -1,0 +1,414 @@
+{
+  "slug": "slope-percentage-calculator",
+  "title": "Calculadora de porcentaje de pendiente – Convierte la pendiente a porcentaje 2027",
+  "description": "Convierte una pendiente a porcentaje a partir de la subida y el recorrido, un decimal o una fracción en 2027, o convierte un porcentaje de pendiente de nuevo a decimal. Fracciones exactas.",
+  "h1": "Calculadora de porcentaje de pendiente",
+  "lead": "La **Calculadora de porcentaje de pendiente** convierte una pendiente en un porcentaje de subida y bajada, un decimal o una fracción, o convierte un porcentaje de pendiente nuevamente en una pendiente decimal.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Calculadora de porcentaje de pendiente",
+      "modeLabel": "Modo de calculadora",
+      "modeRiseRun": "Subida y recorrido",
+      "modeDecimal": "Pendiente decimal",
+      "modeFractional": "Pendiente de fracción",
+      "modePercentToDecimal": "Porcentaje a decimal",
+      "riseLabel": "Subida (cambio vertical)",
+      "runLabel": "Recorrido (cambio horizontal)",
+      "decimalLabel": "Pendiente (decimal)",
+      "numeratorLabel": "Numerador",
+      "denominatorLabel": "Denominador",
+      "percentLabel": "Porcentaje de pendiente",
+      "inputHintRiseRun": "Introduce un número, decimal o fracción. Utiliza la misma unidad para subir y correr.",
+      "inputHintDecimal": "Introduce la pendiente como decimal, por ejemplo 0.5 o -0.4.",
+      "inputHintFractional": "Introduce la pendiente como una fracción, por ejemplo 3 sobre 2.",
+      "inputHintPercent": "Introduce el porcentaje de pendiente como un número, por ejemplo 25 para 25%.",
+      "calculateButton": "Calcular porcentaje",
+      "resetButton": "Restablecer",
+      "tryExampleButton": "Probar un ejemplo",
+      "resultsHeading": "Resultado",
+      "resultLabel": "Porcentaje de pendiente",
+      "copyButton": "Copiar resultado",
+      "graphSummary": "Gráfica",
+      "detailsSummary": "Resultados detallados",
+      "detailSlopeExact": "Pendiente (fracción exacta)",
+      "detailSlopeDecimal": "Pendiente (decimal)",
+      "detailSlopePercent": "Porcentaje de pendiente",
+      "detailRise": "Subida",
+      "detailRun": "Recorrido",
+      "stepsHeading": "Solución paso a paso",
+      "stepsEmpty": "Los pasos de cálculo aparecerán aquí después de calcular el porcentaje de pendiente.",
+      "resultEmptyInitial": "Introduce la subida y el recorrido para calcular el porcentaje de pendiente.",
+      "graphTitle": "Triángulo de porcentaje de pendiente",
+      "graphDescription": "Triángulo de pendiente interactivo. Arrastra el punto final para cambiar la subida y el recorrido; el porcentaje de pendiente se actualiza con él.",
+      "graphOriginLabel": "O (0, 0)",
+      "graphEmptyText": "Introduce valores para dibujar el triángulo de pendiente."
+    },
+    "templates": {
+      "errorRunZero": "La pendiente no está definida porque el cambio horizontal es cero.",
+      "errorDenominatorZero": "El denominador de una fracción no puede ser cero.",
+      "errorEmpty": "Comprueba las entradas anteriores: el porcentaje de pendiente aún no se puede calcular.",
+      "graphDescEmpty": "Aún no se muestra ningún triángulo. Introduce valores válidos para dibujar el triángulo de pendiente.",
+      "primarySubDecimal": "Pendiente decimal: {slope} ({decimal})",
+      "primarySubPercentToDecimal": "Pendiente decimal: {slope}",
+      "noteNegative": "Porcentaje de pendiente negativa: la línea cae de izquierda a derecha.",
+      "noteZero": "Porcentaje de pendiente cero: la línea es horizontal.",
+      "notePositive": "Porcentaje de pendiente positiva: la línea sube de izquierda a derecha.",
+      "graphDescRiseRun": "Triángulo de pendiente con subida {rise} y recorrido {run}. El porcentaje de pendiente es {percent}.",
+      "graphDescSlope": "Triángulo de pendiente para una pendiente de {slope}, dibujado con recorrido 1 y subida {slope}. El porcentaje de pendiente es {percent}.",
+      "graphRunLabel": "Recorrido: {run}",
+      "graphRiseLabel": "Subida: {rise}",
+      "graphEndpointAriaDraggable": "Punto final del triángulo en el recorrido {run}, subida {rise}. Utiliza las teclas de flecha para moverlo.",
+      "graphEndpointAriaStatic": "Punto final del triángulo en el recorrido {run}, subida {rise}",
+      "graphEndpointValueText": "corre {run}, sube {rise}",
+      "statusResult": "El porcentaje de pendiente es {percent}.",
+      "statusReset": "Reinicio de la calculadora. Introduce valores para calcular el porcentaje de pendiente.",
+      "copyTitle": "Calculadora de porcentaje de pendiente — CalculatorSlope",
+      "copyPercent": "Porcentaje de pendiente: {percent}",
+      "copySlope": "Pendiente: {slope} (exacta), decimal {decimal}",
+      "copyRiseRun": "Subida: {rise}, Recorrido: {run}",
+      "copyRiseRunEmpty": "Levantarse/correr: -",
+      "copySuccess": "Copiado al portapapeles.",
+      "copyFailed": "No se pudo copiar; selecciona los resultados manualmente.",
+      "stepRiseRun1Title": "Paso 1: Identificar la subida y el recorrido",
+      "stepRiseRun1Detail": "La subida es {rise} y el recorrido es {run}. Ambos deben utilizar la misma unidad de longitud.",
+      "stepRiseRun1Result": "Subida = {rise}, Recorrido = {run}",
+      "stepRiseRun2Title": "Paso 2: escribe la fórmula del porcentaje de pendiente",
+      "stepRiseRun2Formula": "Pendiente % = (Subida / Marcha) × 100",
+      "stepRiseRun2Detail": "El porcentaje de pendiente es la pendiente (subida dividida por el recorrido) multiplicada por 100.",
+      "stepRiseRun3Title": "Paso 3: Sustituir los valores",
+      "stepRiseRun3Substitution": "Pendiente % = ({rise} / {run}) × 100",
+      "stepRiseRun3Detail": "Reemplace Rise con {rise} y Run con {run}.",
+      "stepRiseRun4Title": "Paso 4: Divide la subida por el recorrido",
+      "stepRiseRun4Detail": "La pendiente es {rise} / {run} = {slope}.",
+      "stepRiseRun4Result": "Pendiente = {slope}",
+      "stepRiseRun5Title": "Paso 5: multiplicar por 100 e indicar el resultado.",
+      "stepRiseRun5Detail": "{slope} × 100 = {percent}, por lo que el porcentaje de pendiente es {percentDisplay}.",
+      "stepRiseRun5Result": "Pendiente % = {percentDisplay}",
+      "stepSlope1Title": "Paso 1: Identificar la pendiente",
+      "stepSlope1Detail": "La pendiente es {slope}.",
+      "stepSlope1Result": "Pendiente = {slope}",
+      "stepSlope2Title": "Paso 2: escribe la fórmula del porcentaje de pendiente",
+      "stepSlope2Formula": "Pendiente % = m × 100",
+      "stepSlope2Detail": "El porcentaje de pendiente es la pendiente multiplicada por 100.",
+      "stepSlope3Title": "Paso 3: Sustituye y expresa el resultado",
+      "stepSlope3Substitution": "Pendiente % = {slope} × 100",
+      "stepSlope3Detail": "{slope} × 100 = {percent}, por lo que el porcentaje de pendiente es {percentDisplay}.",
+      "stepSlope3Result": "Pendiente % = {percentDisplay}",
+      "stepPercent1Title": "Paso 1: Identificar el porcentaje de pendiente",
+      "stepPercent1Detail": "El porcentaje de pendiente es {percentDisplay}.",
+      "stepPercent1Result": "Pendiente % = {percentDisplay}",
+      "stepPercent2Title": "Paso 2: Escribe la fórmula de conversión.",
+      "stepPercent2Formula": "Pendiente (decimal) = Pendiente % / 100",
+      "stepPercent2Detail": "Para convertir un porcentaje a una pendiente decimal, divide por 100.",
+      "stepPercent2Result": "Pendiente = Pendiente % / 100",
+      "stepPercent3Title": "Paso 3: Sustituye y expresa el resultado",
+      "stepPercent3Substitution": "Pendiente = {percent} / 100",
+      "stepPercent3Detail": "{percent} / 100 = {slope}, por lo que la pendiente decimal es {slope}.",
+      "stepPercent3Result": "Pendiente = {slope}"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-slope-percentage",
+      "h2": "¿Qué es un porcentaje de pendiente?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/slope-percentage-calculator-diagram.svg",
+          "alt": "Diagrama de la calculadora de porcentaje de pendiente: 25%: suba 5, ejecute 20",
+          "caption": "Calculadora de porcentaje de pendiente - 25% - suba 5, ejecute 20",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Un porcentaje de pendiente expresa la pendiente de una recta como porcentaje. Es la pendiente —la subida dividida por el recorrido— multiplicada por 100. Un porcentaje de pendiente del 25% significa que la recta sube 25 unidades por cada 100 unidades que recorre horizontalmente."
+        },
+        {
+          "type": "p",
+          "text": "Los porcentajes de pendiente son una forma compacta de describir la inclinación: 0% es plano, 100% aumenta exactamente tanto como se ejecuta y los valores por encima de 100% aumentan más de lo que se ejecuta. Un porcentaje de pendiente negativa describe una línea que cae de izquierda a derecha. Un porcentaje de pendiente no es un ángulo en grados; los dos miden la inclinación en diferentes escalas."
+        }
+      ]
+    },
+    {
+      "id": "slope-percentage-formula",
+      "h2": "Fórmula de porcentaje de pendiente",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{Pendiente \\%} = \\frac{\\text{Subida}}{\\text{Recorrido}} \\times 100"
+        },
+        {
+          "type": "p",
+          "text": "A partir de una pendiente decimal <em>m</em>, la fórmula es más sencilla:"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Pendiente \\%} = m \\times 100"
+        },
+        {
+          "type": "p",
+          "text": "Y para volver de un porcentaje a una pendiente decimal:"
+        },
+        {
+          "type": "formula",
+          "tex": "m = \\frac{\\text{Pendiente \\%}}{100}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Símbolo",
+            "Significado"
+          ],
+          "rows": [
+            [
+              "<em>Pendiente %</em>",
+              "Porcentaje de pendiente"
+            ],
+            [
+              "<em>Subida</em>",
+              "cambio vertical"
+            ],
+            [
+              "<em>Recorrido</em>",
+              "Cambio horizontal (no puede ser cero)"
+            ],
+            [
+              "<em>m</em>",
+              "Pendiente como decimal (subir/correr)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Subir y correr deben usar la misma unidad de longitud, porque el porcentaje es una proporción: las unidades se cancelan. El recorrido no puede ser cero: una línea vertical no tiene un porcentaje de pendiente finito."
+        }
+      ]
+    },
+    {
+      "id": "how-to-calculate",
+      "h2": "Cómo utilizar la calculadora de porcentaje de pendiente",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "A partir de la subida y el recorrido"
+        },
+        {
+          "type": "p",
+          "text": "Elige el modo de recorrido Rise &amp;, introduce la subida y el recorrido, luego pulsa Calcular porcentaje. La calculadora divide la subida por el recorrido y lo multiplica por 100."
+        },
+        {
+          "type": "h3",
+          "text": "Desde una pendiente decimal"
+        },
+        {
+          "type": "p",
+          "text": "Elige el modo Pendiente decimal e introduce la pendiente, por ejemplo 0.5 o −0.4. La calculadora lo multiplica por 100."
+        },
+        {
+          "type": "h3",
+          "text": "Desde una pendiente fraccionaria"
+        },
+        {
+          "type": "p",
+          "text": "Elige el modo Pendiente de fracción e introduce el numerador y el denominador, por ejemplo 3 sobre 2. La calculadora convierte la fracción en pendiente y la multiplica por 100."
+        },
+        {
+          "type": "h3",
+          "text": "De un porcentaje a un decimal"
+        },
+        {
+          "type": "p",
+          "text": "Elige el modo Porcentaje a decimal e introduce el porcentaje como un número, por ejemplo 25 para 25%. La calculadora divide por 100 para obtener la pendiente decimal."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Ejemplos de calculadora de porcentaje de pendiente",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cada ejemplo a continuación muestra el cálculo completo. Selecciona &ldquo;Try This Ejemplo&rdquo; para cargarlo en la calculadora de arriba."
+        },
+        {
+          "type": "example",
+          "title": "Ejemplo 1: suba 5, ejecute 20",
+          "given": "Dado: subir = 5 y correr = 20.",
+          "steps": [
+            "Sustituya en la fórmula: Pendiente % = (5 / 20) × 100.",
+            "Dividir: 5 / 20 = 1/4 = 0.25.",
+            "Multiplicar por 100: 0.25 × 100 = 25."
+          ],
+          "answer": "Respuesta: 25%. La pendiente decimal es 0.25.",
+          "mode": "rise-run",
+          "values": {
+            "rise": "5",
+            "run": "20"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Ejemplo 2: pendiente negativa",
+          "given": "Dado: pendiente = −0.4.",
+          "steps": [
+            "Sustituya en la fórmula: Pendiente % = −0.4 × 100.",
+            "Multiplicar: −0.4 × 100 = −40."
+          ],
+          "answer": "Respuesta: −40%. La línea cae de izquierda a derecha.",
+          "mode": "decimal",
+          "values": {
+            "value": "-0.4"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Ejemplo 3: más de 100%",
+          "given": "Dado: pendiente = 3/2.",
+          "steps": [
+            "Sustituya en la fórmula: Pendiente % = (3/2) × 100.",
+            "Convertir: 3/2 = 1.5.",
+            "Multiplicar: 1.5 × 100 = 150."
+          ],
+          "answer": "Respuesta: 150%. La subida es mayor que el recorrido, por lo que el porcentaje supera 100%.",
+          "mode": "fractional",
+          "values": {
+            "num": "3",
+            "den": "2"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Ejemplo 4: porcentaje decimal",
+          "given": "Dado: porcentaje de pendiente = 25%.",
+          "steps": [
+            "Sustituya en la fórmula: pendiente = 25 / 100.",
+            "Dividir: 25 / 100 = 1/4 = 0.25."
+          ],
+          "answer": "Respuesta: la pendiente decimal es 0.25.",
+          "mode": "percent-to-decimal",
+          "values": {
+            "percent": "25"
+          }
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Casos especiales y limitaciones",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Subida cero.** Una subida de 0 con un recorrido distinto de cero da un porcentaje de pendiente de 0%: la línea es horizontal."
+        },
+        {
+          "type": "p",
+          "text": "**Recorrido cero.** Un recorrido de 0 significa que la línea es vertical. La división por cero no está definida, por lo que no existe un porcentaje de pendiente finito; la calculadora informa esto en lugar de mostrar un número."
+        },
+        {
+          "type": "p",
+          "text": "**Valores negativos.** Una subida negativa o un recorrido negativa da un porcentaje de pendiente negativo. El letrero le indica si la línea sube o baja de izquierda a derecha."
+        },
+        {
+          "type": "p",
+          "text": "**Porcentajes superiores a 100%.** Un porcentaje de pendiente puede exceder 100% siempre que la elevación sea mayor que el recorrido. Esto es normal en líneas empinadas y no es un error."
+        },
+        {
+          "type": "p",
+          "text": "**El porcentaje no es un ángulo.** Un porcentaje de pendiente y un ángulo en grados son medidas diferentes de inclinación. La conversión entre ellos necesita el arcotangente, no un intercambio directo de porcentaje a grados."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Calculadoras relacionadas",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Calculadora de pendientes",
+              "href": "/",
+              "description": "encontrar la pendiente de una línea desde dos puntos, una ecuación, o subir y correr, con fracciones exactas y una gráfica."
+            },
+            {
+              "name": "Calculadora de pendiente a grados",
+              "href": "/slope-to-degrees-calculator/",
+              "description": "convertir una pendiente en un ángulo en grados, o un ángulo en una pendiente."
+            },
+            {
+              "name": "Calculadora de subida sobre recorrido",
+              "href": "/rise-over-run-calculator/",
+              "description": "encuentra la pendiente, la elevación o el recorrido de subida a recorrido."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Preguntas frecuentes",
+    "items": [
+      {
+        "question": "¿Cómo se convierte una pendiente a un porcentaje?",
+        "answer": "Multiplica la pendiente por 100. La pendiente es la subida dividida por el recorrido, por lo que el porcentaje de pendiente es (subida/recorrido) × 100. Por ejemplo, una subida de 5 y una racha de 20 dan una pendiente de 5 / 20 = 1/4 = 0.25, y 0.25 × 100 = 25%."
+      },
+      {
+        "question": "¿Puede un porcentaje de pendiente ser mayor que 100%?",
+        "answer": "Sí. Un porcentaje de pendiente superior a 100% simplemente significa que la subida es mayor que el recorrido. Una subida de 3 y un recorrido de 2 dan una pendiente de 3/2 = 1.5, que es un porcentaje de pendiente de 150%."
+      },
+      {
+        "question": "¿Puede un porcentaje de pendiente ser negativo?",
+        "answer": "Sí. Una pendiente negativa da un porcentaje de pendiente negativo. Una pendiente de −0.4 es un porcentaje de pendiente de −40% y describe una línea que cae de izquierda a derecha."
+      },
+      {
+        "question": "¿Cuál es el porcentaje de pendiente cuando la subida es cero?",
+        "answer": "Es 0%, siempre que el recorrido no sea cero. Una subida de 0 significa que la línea es horizontal y 0 dividido por cualquier recorrido distinto de cero es 0, por lo que el porcentaje de pendiente es 0%."
+      },
+      {
+        "question": "¿Qué sucede cuando el recorrido es cero?",
+        "answer": "No hay un porcentaje de pendiente finito. Un recorrido de cero significa que la línea es vertical y la división por cero no está definida, por lo que la pendiente (y por lo tanto el porcentaje de pendiente) no está definida."
+      },
+      {
+        "question": "¿Es lo mismo un porcentaje de pendiente que un ángulo en grados?",
+        "answer": "No. Un porcentaje de pendiente y un ángulo en grados miden la pendiente de diferentes maneras. Una pendiente 100% es un ángulo 45°, pero una pendiente 50% es aproximadamente 26.57°, no 50°. Utiliza la Calculadora de Pendiente a Grados <a href=\"/slope-to-degrees-calculator/\"></a> para convertir entre pendientes y ángulos."
+      },
+      {
+        "question": "¿Cómo se convierte un porcentaje de pendiente a decimal?",
+        "answer": "Divide el porcentaje por 100. Un porcentaje de pendiente de 25% es una pendiente decimal de 25 / 100 = 0.25, y un porcentaje de pendiente de 150% es una pendiente decimal de 1.5."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Cómo utilizar la calculadora de porcentaje de pendiente",
+    "steps": [
+      {
+        "name": "A partir de la subida y el recorrido",
+        "text": "Elige el modo Subida y recorrido, introduce la subida y el recorrido, luego pulsa Calcular porcentaje. La calculadora divide la subida por el recorrido y lo multiplica por 100."
+      },
+      {
+        "name": "Desde una pendiente decimal",
+        "text": "Elige el modo Pendiente decimal e introduce la pendiente, por ejemplo 0.5 o −0.4. La calculadora lo multiplica por 100."
+      },
+      {
+        "name": "Desde una pendiente fraccionaria",
+        "text": "Elige el modo Pendiente de fracción e introduce el numerador y el denominador, por ejemplo 3 sobre 2. La calculadora convierte la fracción en pendiente y la multiplica por 100."
+      },
+      {
+        "name": "De un porcentaje a un decimal",
+        "text": "Elige el modo Porcentaje a decimal e introduce el porcentaje como un número, por ejemplo 25 para 25%. La calculadora divide por 100 para obtener la pendiente decimal."
+      }
+    ]
+  },
+  "tryIt": "Prueba este ejemplo",
+  "breadcrumbs": [
+    {
+      "label": "Inicio",
+      "href": "/"
+    },
+    {
+      "label": "Calculadora de porcentaje de pendiente"
+    }
+  ],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nEl contenido matemático de esta página sigue el CalculatorSlope\n<a href=\"/editorial-policy/\">estándares editoriales</a>: las fórmulas son\nverificado, los ejemplos se trabajan desde la propia calculadora, y\nLos casos especiales se indican claramente."
+}

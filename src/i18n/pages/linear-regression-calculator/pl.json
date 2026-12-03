@@ -1,0 +1,375 @@
+{
+  "slug": "linear-regression-calculator",
+  "title": "Kalkulator regresji liniowej – linia najlepszego dopasowania i R² 2027",
+  "description": "Oblicz linię najlepszego dopasowania metodą najmniejszych kwadratów przechodzącą przez twoje punkty danych w 2027 roku. Uzyskaj nachylenie, przecięcie, R², korelację, błąd standardowy, reszty i wykres.",
+  "h1": "Kalkulator regresji liniowej",
+  "lead": "**Kalkulator regresji liniowej** znajduje linię najlepszego dopasowania metodą najmniejszych kwadratów przechodzącą przez zestaw punktów danych. Wpisz swoje punkty w tabeli, aby uzyskać nachylenie, przecięcie, R², korelację, błąd standardowy oraz interaktywny wykres rozrzutu z pokazanymi resztami.",
+  "introBlocks": [
+    {
+      "type": "lead",
+      "text": "Linia regresji to **najlepsze dopasowanie**, a nie dokładna prosta przechodząca przez dwa punkty. Gdy twoje punkty nie leżą wszystkie na jednej prostej, żadna pojedyncza prosta nie przechodzi przez każdy punkt — linia regresji to prosta, która jest najbliższa wszystkich punktów jednocześnie."
+    }
+  ],
+  "calculator": {
+    "ui": {
+      "graphBestFitLabel": "Linia najlepszego dopasowania",
+      "graphEmptyText": "Wpisz co najmniej dwa punkty, aby narysować wykres rozrzutu.",
+      "calculatorHeading": "Kalkulator regresji liniowej",
+      "tableHint": "Wpisz pary współrzędnych w tabeli. Kalkulator dopasowuje linię najlepszego dopasowania metodą najmniejszych kwadratów przechodzącą przez wszystkie punkty.",
+      "tablePointHeader": "Punkt",
+      "tableXHeader": "X",
+      "tableYHeader": "Y",
+      "tableRemoveHeader": "Usuń wiersz",
+      "addRowButton": "Dodaj wiersz",
+      "inputHint": "Wpisz liczbę, liczbę dziesiętną lub ułamek. Potrzebne są co najmniej dwa punkty, a wartości x nie mogą być wszystkie równe.",
+      "calculateButton": "Oblicz regresję",
+      "resetButton": "Resetuj",
+      "tryExampleButton": "Wypróbuj przykład",
+      "resultsHeading": "Wynik",
+      "resultEmptyInitial": "Wpisz co najmniej dwa punkty, aby obliczyć linię regresji.",
+      "copyButton": "Kopiuj wynik",
+      "graphSummary": "Wykres",
+      "detailsSummary": "Szczegółowe wyniki",
+      "detailSlope": "Nachylenie (dokładne)",
+      "detailIntercept": "Przecięcie z osią y (dokładne)",
+      "detailEquation": "Równanie regresji",
+      "detailRSquared": "R²",
+      "detailCorrelation": "Korelacja (r)",
+      "detailStdError": "Błąd standardowy",
+      "detailPointsUsed": "Użyte punkty",
+      "residualsHeading": "Przewidywane wartości i reszty",
+      "residualsPredictedHeader": "Przewidywana ŷ",
+      "residualsResidualHeader": "Reszta (y − ŷ)",
+      "stepsHeading": "Rozwiązanie krok po kroku",
+      "stepsEmpty": "Kroki obliczeń pojawią się tutaj po obliczeniu linii regresji."
+    },
+    "templates": {
+      "theRegressionCannotBeCalculated": "Nie można obliczyć regresji.",
+      "step1CountThePoints": "Krok 1: Policz punkty i zsumuj sumy",
+      "thereArePointsTheSums": "Jest {p0} punktów. Sumy potrzebne do metody najmniejszych kwadratów to Σx = {p1}, Σy = {p2}, Σxy = {p3} i Σx² = {p4}.",
+      "nΣxΣyΣxyΣx²": "N = {p0}, Σx = {p1}, Σy = {p2}, Σxy = {p3}, Σx² = {p4}",
+      "step2WriteTheLeast": "Krok 2: Zapisz wzór na nachylenie metodą najmniejszych kwadratów",
+      "mNΣxyΣxΣyNΣx²Σx": "m = (NΣxy − ΣxΣy) / (NΣx² − (Σx)²)",
+      "theLeastSquaresSlopeIs": "Nachylenie metodą najmniejszych kwadratów to wartość, która sprawia, że suma kwadratów pionowych odległości punktów od prostej jest jak najmniejsza.",
+      "step3SubstituteTheSums": "Krok 3: Podstaw sumy",
+      "m²": "m = ({p0} × {p1} − {p2} × {p3}) / ({p4} × {p5} − ({p6})²)",
+      "replaceNΣxΣyΣxy": "Zastąp N, Σx, Σy, Σxy i Σx² ich wartościami.",
+      "m": "m = {p0}",
+      "step4FindTheIntercept": "Krok 4: Znajdź przecięcie przez punkt średni",
+      "bȲMX": "b = ȳ − m·x̄",
+      "b": "b = {p0} − {p1} × {p2}",
+      "theBestFitLineAlways": "Linia najlepszego dopasowania zawsze przechodzi przez punkt średni (x̄, ȳ) = ({p0}, {p1}).",
+      "b2": "b = {p0}",
+      "step5WriteTheRegression": "Krok 5: Zapisz równanie regresji",
+      "substituteTheSlopeAndIntercept": "Podstaw nachylenie i przecięcie do y = mx + b.",
+      "step6MeasureTheFit": "Krok 6: Zmierz dopasowanie za pomocą R²",
+      "r²1SSresSStot": "R² = 1 − SSres / SStot",
+      "allYValuesAreEqual": "Wszystkie wartości y są równe, więc nie ma zmienności y, którą prosta mogłaby wyjaśnić. R² jest tutaj nieokreślone, a nie 0 ani 1.",
+      "r²MeansAboutOfThe": "R² = {p0} oznacza, że prosta wyjaśnia około {p1}% zmienności y. Pozostała zmienność znajduje się w resztach.",
+      "r²IsUndefinedAllY": "R² jest nieokreślone (wszystkie wartości y są równe).",
+      "r²": "R² = {p0}",
+      "scatterPlotWithBestFit": "Wykres rozrzutu z linią najlepszego dopasowania",
+      "scatterPlotOfTheData": "Wykres rozrzutu punktów danych z linią najlepszego dopasowania metodą najmniejszych kwadratów i przerywanymi odcinkami reszt. Przeciągnij punkt, aby go zmienić, albo użyj klawiszy strzałek, gdy punkt jest zaznaczony.",
+      "row": "Wiersz {p0}: {p1}",
+      "checkTheInputsAboveThe": "Sprawdź dane powyżej — regresji nie można jeszcze obliczyć.",
+      "noScatterPlotIsShown": "Nie pokazano jeszcze wykresu rozrzutu. Wpisz poprawne wartości, aby narysować punkty.",
+      "r²IsUndefinedHereAll": "R² jest tutaj nieokreślone (wszystkie wartości y są równe).",
+      "r²AboutOfTheVariation": "R² = {p0} — prosta wyjaśnia około {p1}% zmienności y.",
+      "strongLinearFitThePoints": "Silne dopasowanie liniowe — punkty leżą blisko linii najlepszego dopasowania.",
+      "moderateLinearFitThePoints": "Umiarkowane dopasowanie liniowe — punkty podążają za prostą, z zauważalnym rozrzutem.",
+      "weakLinearFitAStraight": "Słabe dopasowanie liniowe — prosta wyjaśnia tylko część zmienności.",
+      "theBestFitLineIs": "Linia najlepszego dopasowania jest pozioma, ponieważ każda wartość y jest taka sama.",
+      "undefined": "Nieokreślone",
+      "undefinedNeedsMoreThan2": "Nieokreślone (potrzeba więcej niż 2 punkty)",
+      "p": "P{p0} {p1}",
+      "scatterPlotOfPointsWith": "Wykres rozrzutu {p0} punktów z linią najlepszego dopasowania {p1}. ",
+      "r²IsUndefinedBecauseAll": "R² jest nieokreślone, ponieważ wszystkie wartości y są równe.",
+      "r²2": "R² = {p0}.",
+      "dashedRedSegmentsShowEach": " Przerywane czerwone odcinki pokazują resztę każdego punktu — pionową odległość punktu od prostej.",
+      "bestFitLineSlopeIntercept": "Linia najlepszego dopasowania: nachylenie {p0}, przecięcie {p1}",
+      "r²IsUndefined": ". R² jest nieokreślone.",
+      "r²3": ", R² {p0}.",
+      "p2": "P{p0}",
+      "pointXValue": "Wartość X punktu {p0}",
+      "pointYValue": "Wartość Y punktu {p0}",
+      "remove": "Usuń",
+      "removePoint": "Usuń punkt {p0}",
+      "enterAtLeastTwoPoints": "Wpisz co najmniej dwa punkty, aby obliczyć linię regresji.",
+      "calculatorResetEnterValuesTo": "Kalkulator zresetowany. Wpisz wartości, aby obliczyć linię regresji.",
+      "linearRegressionCalculatorCalculatorSlope": "Kalkulator regresji liniowej — CalculatorSlope",
+      "points": "Punkty: {p0}",
+      "bestFitLine": "Linia najlepszego dopasowania: {p0}",
+      "slope": "Nachylenie: {p0}",
+      "intercept": "Przecięcie: {p0}",
+      "r²UndefinedAllYValues": "R²: nieokreślone (wszystkie wartości y są równe)",
+      "r²4": "R²: {p0}",
+      "correlationRUndefined": "Korelacja r: nieokreślona",
+      "correlationR": "Korelacja r: {p0}",
+      "standardErrorUndefined": "Błąd standardowy: nieokreślony",
+      "standardError": "Błąd standardowy: {p0}",
+      "copiedToClipboard": "Skopiowano do schowka.",
+      "copyFailedSelectTheResults": "Kopiowanie nie powiodło się — zaznacz wyniki ręcznie.",
+      "graphPointAriaDraggable": "Punkt {n} w ({x}, {y}). Użyj klawiszy strzałek, aby go przesunąć.",
+      "graphPointAriaStatic": "Punkt {n} w ({x}, {y})",
+      "graphPointValueText": "({x}, {y})",
+      "graphPointLabel": "P{n} ({x}, {y})"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-linear-regression",
+      "h2": "Czym jest regresja liniowa?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/linear-regression-calculator-diagram.svg",
+          "alt": "Schemat kalkulatora regresji liniowej: y = 2x + 1, R² = 1 — punkty na prostej",
+          "caption": "Kalkulator regresji liniowej — y = 2x + 1, R² = 1 — punkty na prostej",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Regresja liniowa dopasowuje prostą, y = mx + b, do zestawu punktów danych (x, y). Prosta jest wybierana metodą najmniejszych kwadratów: minimalizuje sumę kwadratów pionowych odległości — reszt — między punktami a prostą. Wynikiem jest pojedyncza prosta, która najlepiej podsumowuje, jak y zmienia się wraz z x w całym zbiorze danych."
+        },
+        {
+          "type": "p",
+          "text": "Nachylenie m mówi, o ile y zmienia się przy każdym wzroście x o jedną jednostkę. Przecięcie b to wartość y, w której prosta przecina oś y. R², współczynnik determinacji, mówi, jaką część zmienności y wyjaśnia prosta: R² = 1 to dopasowanie idealne, a niższe wartości oznaczają większy rozrzut wokół prostej."
+        },
+        {
+          "type": "p",
+          "text": "Regresja liniowa jest używana wszędzie tam, gdzie zależność liniowa jest użytecznym podsumowaniem: analiza trendów, kalibracja przyrządów i proste prognozowanie. Opisuje wzorzec w danych; sama w sobie nie dowodzi, że x powoduje y."
+        }
+      ]
+    },
+    {
+      "id": "linear-regression-formula",
+      "h2": "Wzór na regresję liniową",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nachylenie i przecięcie metodą najmniejszych kwadratów są obliczane na podstawie czterech sum z danych:"
+        },
+        {
+          "type": "formula",
+          "tex": "m = \\frac{N\\sum xy - \\sum x \\sum y}{N\\sum x^2 - (\\sum x)^2}"
+        },
+        {
+          "type": "formula",
+          "tex": "b = \\bar{y} - m\\bar{x}"
+        },
+        {
+          "type": "formula",
+          "tex": "R^2 = 1 - \\frac{SS_{res}}{SS_{tot}}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Symbol",
+            "Znaczenie"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Nachylenie regresji (nachylenie najlepszego dopasowania)"
+            ],
+            [
+              "<em>b</em>",
+              "Przecięcie z osią y linii najlepszego dopasowania"
+            ],
+            [
+              "<em>N</em>",
+              "Liczba punktów danych"
+            ],
+            [
+              "<em>&Sigma;x, &Sigma;y, &Sigma;xy, &Sigma;x&sup2;</em>",
+              "Sumy ze wszystkich punktów"
+            ],
+            [
+              "<em>x&#772;, &#375;</em>",
+              "Średnia wartości x i średnia wartości y"
+            ],
+            [
+              "<em>SS<sub>res</sub></em>",
+              "Suma kwadratów reszt (rzeczywiste y minus przewidywane y)"
+            ],
+            [
+              "<em>SS<sub>tot</sub></em>",
+              "Suma kwadratów różnic od średniej y"
+            ],
+            [
+              "<em>R&sup2;</em>",
+              "Współczynnik determinacji, od 0 do 1 (nieokreślony, gdy wszystkie wartości y są równe)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Linia najlepszego dopasowania zawsze przechodzi przez punkt średni (x&#772;, &#375;). Współczynnik korelacji r to pierwiastek kwadratowy z R² ze znakiem: ma ten sam znak co nachylenie i mieści się w przedziale od −1 do +1."
+        }
+      ]
+    },
+    {
+      "id": "how-to-calculate",
+      "h2": "Jak korzystać z kalkulatora regresji liniowej",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Wpisz punkty danych"
+        },
+        {
+          "type": "p",
+          "text": "Dodaj wiersz dla każdego punktu i wpisz jego wartości x i y. Potrzebujesz co najmniej dwóch punktów, a wartości x nie mogą być wszystkie równe. Użyj opcji Dodaj wiersz, aby dodać więcej punktów, i Usuń, aby usunąć wiersz."
+        },
+        {
+          "type": "h3",
+          "text": "Odczytaj linię najlepszego dopasowania"
+        },
+        {
+          "type": "p",
+          "text": "Naciśnij Oblicz regresję. Kalkulator pokazuje nachylenie i przecięcie jako dokładne ułamki, o ile to możliwe, równanie regresji, R², korelację i błąd standardowy oszacowania."
+        },
+        {
+          "type": "h3",
+          "text": "Sprawdź wykres rozrzutu i reszty"
+        },
+        {
+          "type": "p",
+          "text": "Wykres rozrzutu rysuje punkty, linię najlepszego dopasowania oraz przerywany czerwony odcinek dla każdej reszty — pionowej odległości punktu od prostej. Przeciągnij punkt na wykresie, aby zobaczyć, jak reagują prosta i R². Tabela reszt zawiera przewidywaną wartość i resztę dla każdego punktu."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Przykłady kalkulatora regresji liniowej",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Każdy przykład poniżej pokazuje pełne obliczenie. Wybierz „Wypróbuj przykład”, aby wczytać go do kalkulatora powyżej."
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"example-list\">\n<article class=\"example-card\">\n<h3>Przykład 1 — Punkty na prostej</h3>\n<p class=\"example-given\">\nDane: (1, 3), (3, 7), (5, 11).\n</p>\n<ol>\n<li>\nSumy wynoszą N = 3, &Sigma;x = 9, &Sigma;y = 21,\n&Sigma;xy = 79, &Sigma;x&sup2; = 35.\n</li>\n<li>\nPodstaw do wzoru na nachylenie: m = (3 × 79 − 9 ×\n21) / (3 × 35 − 9&sup2;) = 48 / 24 = 2.\n</li>\n<li>\nPrzecięcie wynosi b = 7 − 2 × 3 = 1. Każdy punkt leży\ndokładnie na prostej, więc R² = 1.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nOdpowiedź: y = 2x + 1, nachylenie 2, przecięcie 1, R² = 1.\nProsta regresji to dokładna prosta przechodząca przez punkty.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-regression\ndata-points=\"1,3;3,7;5,11\"\n>\nWypróbuj przykład\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Przykład 2 — Punkty rozproszone</h3>\n<p class=\"example-given\">\nDane: (1, 2), (2, 4), (3, 5), (4, 4), (5, 5).\n</p>\n<ol>\n<li>\nSumy wynoszą N = 5, &Sigma;x = 15, &Sigma;y = 20,\n&Sigma;xy = 66, &Sigma;x&sup2; = 55.\n</li>\n<li>\nPodstaw do wzoru na nachylenie: m = (5 × 66 − 15 ×\n20) / (5 × 55 − 15&sup2;) = 30 / 50 = 3/5.\n</li>\n<li>\nPrzecięcie wynosi b = 4 − (3/5) × 3 = 11/5 = 2.2, więc\nprosta to y = (3/5)x + 11/5.\n</li>\n<li>\nReszty wynoszą −4/5, 3/5, 1, −3/5, −1/5, co daje\nR² = 3/5 = 0.6.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nOdpowiedź: y = (3/5)x + 11/5, nachylenie 0.6, przecięcie 2.2,\nR² = 0.6, r ≈ 0.7746. Żadna pojedyncza prosta nie przechodzi przez\nwszystkie pięć punktów — to najlepsze dopasowanie.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-regression\ndata-points=\"1,2;2,4;3,5;4,4;5,5\"\n>\nWypróbuj przykład\n</button>\n</article>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Przypadki szczególne i ograniczenia",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Dwa punkty.** Przy dokładnie dwóch punktach linia regresji jest dokładną prostą przechodzącą przez nie, a R² = 1. Błąd standardowy jest nieokreślony przy dwóch punktach, ponieważ po dopasowaniu prostej nie zostają żadne stopnie swobody."
+        },
+        {
+          "type": "p",
+          "text": "**Wszystkie y równe.** Linia najlepszego dopasowania jest pozioma, o nachyleniu 0. R² jest nieokreślone, a nie 0 ani 1, ponieważ nie ma zmienności y do wyjaśnienia."
+        },
+        {
+          "type": "p",
+          "text": "**Wszystkie x równe.** Punkty leżą na prostej pionowej. Nie istnieje jednoznaczna linia najmniejszych kwadratów, a kalkulator tak właśnie zgłasza zamiast pokazywać nachylenie."
+        },
+        {
+          "type": "p",
+          "text": "**Dane nieliniowe.** Prosta to zły model dla danych krzywoliniowych, a R² będzie niskie. Regresja zakłada, że zależność jest w przybliżeniu liniowa; niskie R² to znak, aby przed zaufaniem prostej spojrzeć na wykres rozrzutu."
+        },
+        {
+          "type": "p",
+          "text": "**Wartości odstające.** Jeden punkt daleko od pozostałych może pociągnąć prostą w swoją stronę, ponieważ metoda najmniejszych kwadratów surowo karze duże reszty. Sprawdź tabelę reszt pod kątem punktów o niezwykle dużych resztach."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Powiązane kalkulatory",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Kalkulator nachylenia",
+              "href": "/",
+              "description": "znajdź dokładne nachylenie między dwoma punktami, na podstawie równania albo wzrostu i biegu."
+            },
+            {
+              "name": "Kalkulator nachylenia z tabeli i wykresu",
+              "href": "/table-slope-calculator/",
+              "description": "znajdź nachylenie na podstawie tabeli wartości, sprawdź, czy punkty są współliniowe, i odczytaj nachylenia na przedziałach."
+            },
+            {
+              "name": "Kalkulator nachylenia NumPy",
+              "href": "/numpy-slope-calculator/",
+              "description": "to samo dopasowanie metodą najmniejszych kwadratów co np.polyfit, z uruchamialnym kodem w Pythonie."
+            },
+            {
+              "name": "Wszystkie kalkulatory nachylenia",
+              "href": "/calculators/",
+              "description": "przeglądaj wszystkie narzędzia na tej stronie."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Często zadawane pytania",
+    "items": [
+      {
+        "question": "Czym różni się nachylenie od nachylenia regresji liniowej?",
+        "answer": "Nachylenie z dwóch punktów daje dokładne nachylenie między dwoma konkretnymi punktami. Nachylenie regresji daje najlepsze ogólne nachylenie dla całego zbioru danych. Przy dokładnie dwóch punktach obie metody dają ten sam wynik. Przy trzech lub więcej punktach, które nie leżą wszystkie na jednej prostej, regresja znajduje nachylenie minimalizujące całkowity błąd kwadratowy we wszystkich punktach."
+      },
+      {
+        "question": "Co R² mówi o dopasowaniu?",
+        "answer": "R² to część zmienności y, którą wyjaśnia dopasowana prosta. R² = 1 oznacza, że każdy punkt leży dokładnie na prostej. R² = 0.6 oznacza, że prosta wyjaśnia około 60% zmienności. Niskie R² nie oznacza, że nachylenie jest błędne — oznacza, że prosta tylko częściowo opisuje dane, a mogą wchodzić w grę inne zmienne lub zależność krzywoliniowa."
+      },
+      {
+        "question": "Czym różni się r od R²?",
+        "answer": "r (współczynnik korelacji) mieści się w przedziale od −1 do +1 i pokazuje kierunek i siłę zależności liniowej. R² mieści się w przedziale od 0 do 1 i pokazuje tylko część wyjaśnionej wariancji. R² = r². Korelacja r = −0.9 (silnie ujemna) daje R² = 0.81, więc R² traci informację o kierunku."
+      },
+      {
+        "question": "Dlaczego R² jest nieokreślone, gdy wszystkie wartości y są równe?",
+        "answer": "Gdy każda wartość y jest taka sama, nie ma zmienności y, którą prosta mogłaby wyjaśnić — całkowita suma kwadratów wynosi zero, a R² wymagałoby dzielenia przez zero. Kalkulator zgłasza wtedy R² jako nieokreślone, zamiast wymyślać wartość 0 lub 1. Linia najlepszego dopasowania jest pozioma, o nachyleniu 0."
+      },
+      {
+        "question": "Czy mogę przewidywać przyszłe wartości za pomocą regresji liniowej?",
+        "answer": "Tak, z ostrożnością. Podstaw przyszłą wartość x do równania y = mx + b, aby uzyskać przewidywane y. Prognozy wewnątrz zakresu twoich danych (interpolacja) są bardziej wiarygodne niż prognozy poza nim (ekstrapolacja). Błąd standardowy daje wyobrażenie, jak daleko prognozy zwykle odbiegają od rzeczywistych wartości."
+      },
+      {
+        "question": "Co się dzieje, gdy wszystkie wartości x są równe?",
+        "answer": "Punkty leżą na prostej pionowej i nie istnieje jednoznaczna linia najmniejszych kwadratów przechodząca przez nie — nachylenie wymagałoby dzielenia przez zero. Kalkulator zgłasza, że żadna jednoznaczna prosta nie pasuje do punktów, zamiast pokazywać mylące nachylenie."
+      },
+      {
+        "question": "Czym jest błąd standardowy oszacowania?",
+        "answer": "Błąd standardowy to typowa odległość punktów danych od linii regresji, w tych samych jednostkach co y. Błąd standardowy 0.89 oznacza, że prognozy zwykle odbiegają o około 0.89 jednostki y. Oblicza się go jako pierwiastek kwadratowy z sumy kwadratów reszt podzielonej przez (N − 2), więc potrzeba więcej niż dwóch punktów."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Jak korzystać z kalkulatora regresji liniowej",
+    "steps": [
+      {
+        "name": "Wpisz punkty danych",
+        "text": "Dodaj wiersz dla każdego punktu i wpisz jego wartości x i y. Potrzebujesz co najmniej dwóch punktów, a wartości x nie mogą być wszystkie równe. Użyj opcji Dodaj wiersz, aby dodać więcej punktów, i Usuń, aby usunąć wiersz."
+      },
+      {
+        "name": "Odczytaj linię najlepszego dopasowania",
+        "text": "Naciśnij Oblicz regresję. Kalkulator pokazuje nachylenie i przecięcie jako dokładne ułamki, o ile to możliwe, równanie regresji, R², korelację i błąd standardowy oszacowania."
+      },
+      {
+        "name": "Sprawdź wykres rozrzutu i reszty",
+        "text": "Wykres rozrzutu rysuje punkty, linię najlepszego dopasowania oraz przerywany czerwony odcinek dla każdej reszty — pionowej odległości punktu od prostej. Przeciągnij punkt na wykresie, aby zobaczyć, jak reagują prosta i R². Tabela reszt zawiera przewidywaną wartość i resztę dla każdego punktu."
+      }
+    ]
+  },
+  "tryIt": "Wypróbuj przykład",
+  "breadcrumbs": [
+    {
+      "label": "Strona główna",
+      "href": "/"
+    },
+    {
+      "label": "Kalkulator regresji liniowej"
+    }
+  ],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nTreść matematyczna na tej stronie jest zgodna ze\n<a href=\"/editorial-policy/\">standardami redakcyjnymi CalculatorSlope</a>: wzory są\nzweryfikowane, przykłady są opracowane na podstawie samego kalkulatora, a\nprzypadki szczególne są podane wprost."
+}

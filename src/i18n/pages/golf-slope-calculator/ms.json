@@ -1,0 +1,366 @@
+{
+  "slug": "golf-slope-calculator",
+  "title": "Kalkulator Cerun Golf – Perbezaan Handicap 2027",
+  "description": "Kira perbezaan handicap golf dan handicap padang anda daripada penarafan cerun USGA pada 2027. Masukkan skor, penarafan padang dan penarafan cerun 55–155 anda.",
+  "h1": "Kalkulator Cerun Golf",
+  "lead": "**Kalkulator Cerun Golf** mengira perbezaan handicap golf dan handicap padang anda daripada penarafan cerun USGA.",
+  "introBlocks": [
+    {
+      "type": "lead",
+      "text": "Pertama, satu perbezaan penting: **penarafan cerun** golf ialah **konsep yang berbeza** daripada cerun geometri satu garis. Penarafan cerun (55–155) ialah penarafan kesukaran bagi padang golf — betapa lebih sukar ia dimainkan oleh pemain golf bogey berbanding pemain golf scratch. Ia bukan kenaikan atas larian, dan ia tidak diukur dalam darjah atau peratus."
+    }
+  ],
+  "calculator": {
+    "ui": {
+      "graphGaugeTitle": "Skala penarafan cerun",
+      "graphGaugeDescription": "Skala mengufuk daripada penarafan cerun 55 (sangat mudah) hingga 155 (sangat sukar). Penarafan piawai 113 ditandakan. Seret penanda atau gunakan kekunci anak panah untuk mengubah penarafan cerun.",
+      "graphGaugeAriaLabel": "Skala penarafan cerun dari 55 hingga 155",
+      "graphGaugeStandardLabel": "113 — piawai",
+      "graphGaugeBandEasier": "Lebih mudah",
+      "graphGaugeBandAverage": "Purata",
+      "graphGaugeBandHarder": "Lebih sukar",
+      "graphGaugeEmptyText": "Masukkan penarafan cerun dari 55 hingga 155.",
+      "graphGaugeVeryEasy": "Sangat Mudah",
+      "graphGaugeBelowAverage": "Di Bawah Purata",
+      "graphGaugeAverage": "Purata",
+      "graphGaugeAboveAverage": "Di Atas Purata",
+      "graphGaugeVeryDifficult": "Sangat Sukar",
+      "calculatorHeading": "Kalkulator cerun golf",
+      "modeLabel": "Mod kalkulator",
+      "modeDifferential": "Perbezaan Handicap",
+      "modeCourseHandicap": "Handicap Padang",
+      "hintDifferential": "Masukkan skor kasar terlaras anda bagi pusingan, penarafan padang, dan penarafan cerun padang (55–155).",
+      "scoreLabel": "Skor kasar terlaras",
+      "ratingLabel": "Penarafan padang",
+      "slopeLabel": "Penarafan cerun (55–155)",
+      "inputHint": "Masukkan nombor atau perpuluhan. Penarafan cerun mesti antara 55 dan 155.",
+      "hintCourseHandicap": "Masukkan indeks handicap dan penarafan cerun padang, penarafan padang dan par untuk mencari handicap padang anda.",
+      "handicapIndexLabel": "Indeks handicap",
+      "parLabel": "Par",
+      "calculateButton": "Kira",
+      "resetButton": "Set Semula",
+      "tryExampleButton": "Cuba Contoh",
+      "resultsHeading": "Keputusan",
+      "resultEmptyInitial": "Masukkan skor, penarafan padang dan penarafan cerun anda.",
+      "resultLabel": "Perbezaan handicap",
+      "copyButton": "Salin Keputusan",
+      "detailsSummary": "Keputusan terperinci",
+      "stepsHeading": "Penyelesaian langkah demi langkah",
+      "stepsEmpty": "Langkah pengiraan akan muncul di sini selepas anda mengira."
+    },
+    "templates": {
+      "enterASlopeRatingFrom": "Masukkan penarafan cerun dari 55 hingga 155.",
+      "enterAnAdjustedGrossScore": "Masukkan skor kasar terlaras lebih besar daripada sifar.",
+      "step1SubtractTheCourse": "Langkah 1: Tolak penarafan padang daripada skor",
+      "scoreCourseRating": "Skor − Penarafan padang",
+      "theCourseRatingIsThe": "Penarafan padang ialah skor yang dijangka dibuat oleh pemain golf scratch di padang itu. Perbezaan menunjukkan sejauh mana pusingan itu di atas atau di bawah piawaian itu.",
+      "scoreCourseRating2": "Skor − Penarafan padang = {p0}",
+      "step2MultiplyBy113": "Langkah 2: Darab dengan 113",
+      "scoreCourseRating113": "(Skor − Penarafan padang) × 113",
+      "113IsTheSlopeRating": "113 ialah penarafan cerun padang yang kesukarannya piawai. Mendarab dengan 113 menormalkan perbezaan supaya pusingan di padang yang kesukarannya berbeza boleh dibandingkan.",
+      "step3DivideByThe": "Langkah 3: Bahagi dengan penarafan cerun",
+      "differentialScoreCourseRating113": "Perbezaan = (Skor − Penarafan padang) × 113 / Penarafan cerun",
+      "dividingByTheCourseS": "Membahagi dengan penarafan cerun padang {p0} melaraskan betapa lebih sukar padang dimainkan oleh pemain golf bogey berbanding pemain golf scratch.",
+      "differential": "Perbezaan = {p0}",
+      "step4RoundToOne": "Langkah 4: Bundarkan kepada satu tempat perpuluhan",
+      "handicapDifferentialsAreRoundedTo": "Perbezaan handicap dibundarkan kepada persepuluh terdekat, seperti yang dilakukan oleh USGA apabila merekodkannya.",
+      "handicapDifferential": "Perbezaan handicap = {p0}",
+      "unroundedValueFromAScore": "Nilai tidak dibundarkan: {p0} — daripada skor {p1}, penarafan padang {p2}, dan penarafan cerun {p3}.",
+      "adjustedGrossScore": "Skor kasar terlaras",
+      "courseRating": "Penarafan padang",
+      "slopeRating": "Penarafan cerun",
+      "handicapDifferential2": "Perbezaan handicap",
+      "unroundedDifferential": "Perbezaan tidak dibundarkan",
+      "step1ScaleTheHandicap": "Langkah 1: Skalakan indeks handicap mengikut penarafan cerun",
+      "handicapIndexSlopeRating113": "Indeks handicap × (Penarafan cerun / 113)",
+      "113IsTheSlopeRating2": "113 ialah penarafan cerun padang yang kesukarannya piawai. Penarafan cerun melebihi 113 menaikkan handicap padang; di bawah 113 menurunkannya.",
+      "step2AddTheDifference": "Langkah 2: Tambah perbezaan antara penarafan padang dan par",
+      "courseHandicapHandicapIndexSlope": "Handicap padang = Indeks handicap × (Penarafan cerun / 113) + (Penarafan padang − Par)",
+      "theCourseRatingMinusPar": "Penarafan padang tolak par melaraskan padang yang dimainkan lebih sukar atau lebih mudah daripada par bagi pemain golf scratch.",
+      "courseHandicap": "Handicap padang = {p0}",
+      "step3RoundToThe": "Langkah 3: Bundarkan kepada nombor penuh terdekat",
+      "courseHandicapsAreWholeNumbers": "Handicap padang ialah nombor penuh, jadi hasil dibundarkan kepada integer terdekat.",
+      "unroundedValueFromAHandicap": "Nilai tidak dibundarkan: {p0} — daripada indeks handicap {p1}, penarafan cerun {p2}, penarafan padang {p3}, dan par {p4}.",
+      "handicapIndex": "Indeks handicap",
+      "par": "Par",
+      "courseRatingPar": "Penarafan padang − Par",
+      "courseHandicapUnrounded": "Handicap padang (tidak dibundarkan)",
+      "courseHandicap2": "Handicap padang",
+      "checkTheInputsAboveThe": "Semak input di atas — keputusan belum dapat dikira.",
+      "noGaugeIsShownYet": "Tiada tolok ditunjukkan lagi. Masukkan penarafan cerun yang sah dari 55 hingga 155.",
+      "lowerIsBetterADifferential": "Lebih rendah lebih baik: perbezaan berhampiran 0 bermaksud pusingan hampir dengan skor yang dijangka dibuat oleh pemain golf scratch.",
+      "yourCourseHandicapIsThe": "Handicap padang anda ialah bilangan pukulan yang anda terima di padang ini.",
+      "slopeRatingScaleFrom55": "Skala penarafan cerun dari 55 hingga 155. Penanda berada pada {p0} ({p1}). Penarafan piawai 113 ditandakan dengan garis putus-putus. Seret penanda atau gunakan kekunci anak panah untuk mengubah penarafan cerun.",
+      "handicapDifferentialIs": "Perbezaan handicap ialah {p0}.",
+      "courseHandicapIs": "Handicap padang ialah {p0}.",
+      "enterYourScoreCourseRating": "Masukkan skor, penarafan padang dan penarafan cerun anda.",
+      "calculatorResetEnterValuesTo": "Kalkulator ditetapkan semula. Masukkan nilai untuk mengira.",
+      "golfSlopeCalculatorCalculatorSlope": "Kalkulator Cerun Golf — CalculatorSlope",
+      "handicapDifferential3": "Perbezaan handicap: {p0}",
+      "courseHandicap3": "Handicap padang: {p0}",
+      "copiedToClipboard": "Disalin ke papan klip.",
+      "copyFailedSelectTheResults": "Salinan gagal — pilih keputusan secara manual.",
+      "graphGaugeMarkerAria": "Penarafan cerun {value}, {label}. Gunakan kekunci anak panah untuk mengubahnya.",
+      "graphGaugeMarkerValueText": "{value}, {label}"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-golf-slope",
+      "h2": "Apakah Penarafan Cerun Golf?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/golf-slope-calculator-diagram.svg",
+          "alt": "Gambar rajah Kalkulator Cerun Golf: perbezaan handicap 11.3 — (85 − 72) × 113 / 130",
+          "caption": "Kalkulator Cerun Golf — perbezaan handicap 11.3 — (85 − 72) × 113 / 130",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Penarafan cerun golf mengukur kesukaran relatif padang bagi pemain golf bogey (pemain dengan handicap sekitar 20) berbanding pemain golf scratch (pemain dengan handicap 0). USGA menilai setiap padang dari 55 (minimum) hingga 155, dengan 113 sebagai piawaian bagi padang yang kesukarannya purata. Penarafan cerun yang lebih tinggi bermaksud padang menghukum pemain yang handicapnya lebih tinggi dengan lebih teruk: halangan, panjang dan bahaya menyebabkan pemain golf bogey kehilangan lebih banyak pukulan berbanding pemain golf scratch."
+        },
+        {
+          "type": "p",
+          "text": "Penarafan cerun digunakan dalam dua formula Sistem Handicap Dunia. Perbezaan handicap melaraskan skor satu pusingan mengikut kesukaran padang ia dimainkan, supaya pusingan di padang yang berbeza boleh dibandingkan. Handicap padang menukar Indeks Handicap anda kepada bilangan pukulan yang anda terima di satu padang tertentu."
+        }
+      ]
+    },
+    {
+      "id": "golf-slope-formula",
+      "h2": "Formula Penarafan Cerun USGA",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Perbezaan handicap bagi satu pusingan ialah:"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Perbezaan} = \\frac{(\\text{Skor kasar terlaras} - \\text{Penarafan padang}) \\times 113}{\\text{Penarafan cerun}}"
+        },
+        {
+          "type": "p",
+          "text": "Handicap padang bagi satu padang ialah:"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Handicap padang} = \\text{Indeks handicap} \\times \\frac{\\text{Penarafan cerun}}{113} + (\\text{Penarafan padang} - \\text{Par})"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Simbol",
+            "Maksud"
+          ],
+          "rows": [
+            [
+              "<em>Skor kasar terlaras</em>",
+              "Skor anda bagi pusingan, selepas pelarasan kawalan pukulan saksama bagi lubang yang sangat tinggi"
+            ],
+            [
+              "<em>Penarafan padang</em>",
+              "Skor yang dijangka dibuat oleh pemain golf scratch di padang (biasanya sekitar 68–74)"
+            ],
+            [
+              "<em>Penarafan cerun</em>",
+              "Kesukaran padang bagi pemain golf bogey berbanding pemain golf scratch, dari 55 hingga 155 (piawai 113)"
+            ],
+            [
+              "<em>Indeks handicap</em>",
+              "Nombor handicap mudah alih anda, berdasarkan perbezaan terbaik anda"
+            ],
+            [
+              "<em>Par</em>",
+              "Par padang (biasanya 70–72)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Perbezaan dibundarkan kepada satu tempat perpuluhan, dan handicap padang dibundarkan kepada nombor penuh terdekat."
+        }
+      ]
+    },
+    {
+      "id": "slope-rating-table",
+      "h2": "Penarafan Cerun USGA Diterangkan",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Penarafan cerun",
+            "Kesukaran",
+            "Huraian"
+          ],
+          "rows": [
+            [
+              "55 (minimum)",
+              "Sangat Mudah",
+              "Padang eksekutif rata, bahaya minimum"
+            ],
+            [
+              "90–100",
+              "Di Bawah Purata",
+              "Padang perbandaran yang memaafkan"
+            ],
+            [
+              "113",
+              "Purata",
+              "Piawaian USGA (padang neutral)"
+            ],
+            [
+              "120–135",
+              "Di Atas Purata",
+              "Padang kelab yang mencabar"
+            ],
+            [
+              "140–155",
+              "Sangat Sukar",
+              "Padang kejohanan / pertandingan"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "h2": "Cara Menggunakan Kalkulator Cerun Golf",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Perbezaan handicap"
+        },
+        {
+          "type": "p",
+          "text": "Masukkan skor kasar terlaras anda bagi pusingan, penarafan padang dan penarafan cerun. Kalkulator mengembalikan perbezaan handicap anda bagi pusingan itu, dibundarkan kepada satu tempat perpuluhan. Indeks Handicap anda berdasarkan 8 terbaik daripada 20 perbezaan terkini anda."
+        },
+        {
+          "type": "h3",
+          "text": "Handicap padang"
+        },
+        {
+          "type": "p",
+          "text": "Masukkan indeks handicap dan penarafan cerun padang, penarafan padang dan par. Kalkulator mengembalikan handicap padang anda — bilangan pukulan yang anda terima di padang itu, dibundarkan kepada nombor penuh terdekat."
+        },
+        {
+          "type": "h3",
+          "text": "Skala penarafan cerun"
+        },
+        {
+          "type": "p",
+          "text": "Tolok menunjukkan di mana penarafan cerun padang berada pada skala 55–155, dengan piawaian 113 ditandakan. Seret penanda, atau gunakan kekunci anak panah apabila ia difokuskan, untuk mengubah penarafan cerun dan melihat hasil dikemas kini."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Contoh Kalkulator Cerun Golf",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Setiap contoh di bawah menunjukkan pengiraan penuh. Pilih &ldquo;Cuba Contoh Ini&rdquo; untuk memuatkannya ke dalam kalkulator di atas."
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"example-list\">\n<article class=\"example-card\">\n<h3>Contoh 1 — Perbezaan handicap</h3>\n<p class=\"example-given\">\nDiketahui: skor kasar terlaras 85, penarafan padang 72.0,\npenarafan cerun 130.\n</p>\n<ol>\n<li>\nTolak penarafan padang: 85 − 72.0 = 13.\n</li>\n<li>\nDarab dengan 113: 13 × 113 = 1469.\n</li>\n<li>\nBahagi dengan penarafan cerun: 1469 / 130 = 11.3.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nJawapan: perbezaan handicap 11.3. Pusingan dimainkan\nkira-kira 11 pukulan melebihi piawaian scratch, dilaraskan\nmengikut kesukaran padang.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-golf\ndata-mode=\"differential\"\ndata-score=\"85\"\ndata-rating=\"72.0\"\ndata-slope=\"130\"\n>\nCuba Contoh Ini\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Contoh 2 — Handicap padang</h3>\n<p class=\"example-given\">\nDiketahui: indeks handicap 18.2, penarafan cerun 130,\npenarafan padang 72.0, par 72.\n</p>\n<ol>\n<li>\nSkalakan indeks: 18.2 × (130 / 113) ≈ 20.94.\n</li>\n<li>\nTambah penarafan padang tolak par: 72.0 − 72 = 0.\n</li>\n<li>\nBundarkan kepada nombor penuh terdekat: 21.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nJawapan: handicap padang 21. Di padang ini, pemain\ndengan indeks 18.2 menerima 21 pukulan.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-golf\ndata-mode=\"course-handicap\"\ndata-hi=\"18.2\"\ndata-slope=\"130\"\ndata-rating=\"72.0\"\ndata-par=\"72\"\n>\nCuba Contoh Ini\n</button>\n</article>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Kes Khas dan Batasan",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Julat penarafan cerun.** Penarafan cerun berjulat dari 55 hingga 155. Nilai di luar julat itu bukan penarafan cerun USGA yang sah, dan kalkulator tidak akan menerimanya."
+        },
+        {
+          "type": "p",
+          "text": "**Skor di bawah penarafan padang.** Skor di bawah penarafan padang memberikan perbezaan negatif. Itu pusingan yang baik: pemain menewaskan piawaian scratch."
+        },
+        {
+          "type": "p",
+          "text": "**Skor kasar terlaras.** Skor yang dimasukkan haruslah skor kasar terlaras, dengan pelarasan kawalan pukulan saksama digunakan pada lubang yang sangat tinggi. Skor yang tidak dilaraskan memberikan perbezaan yang terlalu tinggi."
+        },
+        {
+          "type": "p",
+          "text": "**Indeks Handicap tidak dikira di sini.** Indeks Handicap anda berdasarkan 8 terbaik daripada 20 perbezaan terkini anda, dengan pelarasan lanjut di bawah Sistem Handicap Dunia. Kalkulator ini hanya mengira perbezaan tunggal dan handicap padang."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Kalkulator Berkaitan",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Kalkulator Cerun",
+              "href": "/",
+              "description": "cerun geometri satu garis: konsep yang berbeza daripada penarafan cerun golf."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Soalan Lazim",
+    "items": [
+      {
+        "question": "Apakah maksud penarafan cerun dalam golf?",
+        "answer": "Penarafan cerun (55–155) mengukur betapa lebih sukar padang bagi pemain golf bogey berbanding pemain golf scratch. Penarafan yang lebih tinggi bermaksud padang menghukum pemain yang handicapnya lebih tinggi secara tidak seimbang. Piawaiannya ialah 113. Ia digunakan untuk menukar Indeks Handicap anda kepada Handicap Padang bagi padang tertentu. Ia penarafan kesukaran, bukan cerun geometri tanah."
+      },
+      {
+        "question": "Apakah perbezaan antara penarafan padang dan penarafan cerun?",
+        "answer": "Penarafan Padang ialah skor yang dijangka dibuat oleh pemain golf scratch (biasanya sekitar 68–74). Penarafan Cerun (55–155) mengukur kesukaran relatif bagi pemain golf bogey berbanding pemain golf scratch. Padang dengan penarafan 72.5 dan cerun 135 lebih sukar bagi pemain yang handicapnya tinggi berbanding padang dengan penarafan 72.5 dan cerun 110, walaupun pemain golf scratch akan mendapat skor yang serupa pada kedua-duanya."
+      },
+      {
+        "question": "Apakah perbezaan handicap?",
+        "answer": "Perbezaan handicap mengukur sejauh mana anda bermain dalam satu pusingan, dilaraskan mengikut kesukaran padang. Ia ialah (skor kasar terlaras − penarafan padang) × 113 / penarafan cerun. Indeks Handicap anda berdasarkan 8 terbaik daripada 20 perbezaan terkini anda. Perbezaan yang lebih rendah lebih baik."
+      },
+      {
+        "question": "Apakah penarafan cerun yang baik?",
+        "answer": "Tiada penarafan cerun yang baik atau buruk — ia menghuraikan padang, bukan pemain. Penarafan berhampiran 113 ialah purata. Di bawah 100 memaafkan, 120–135 mencabar, dan 140–155 sangat sukar. Handicap padang anda naik di padang yang penarafan cerunnya lebih tinggi kerana padang dijangka dimainkan lebih sukar untuk anda."
+      },
+      {
+        "question": "Mengapa 113 penarafan cerun piawai?",
+        "answer": "113 ialah penarafan cerun yang diberikan oleh USGA kepada padang yang kesukarannya piawai, dan ia titik rujukan dalam formula handicap. Padang yang dinilai 113 dimainkan tepat seperti yang dicadangkan oleh penarafan padangnya bagi pemain golf scratch dan bogey, jadi 113 terhapus daripada formula perbezaan bagi padang sedemikian."
+      },
+      {
+        "question": "Bagaimanakah handicap padang berbeza daripada indeks handicap?",
+        "answer": "Indeks Handicap anda ialah nombor mudah alih yang mengikut anda dari padang ke padang. Handicap Padang anda ialah bilangan pukulan yang anda terima di satu padang tertentu, dikira daripada indeks anda dan penarafan cerun, penarafan padang dan par padang itu. Indeks yang sama memberikan handicap padang yang berbeza di padang yang berbeza."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Cara Menggunakan Kalkulator Cerun Golf",
+    "steps": [
+      {
+        "name": "Perbezaan handicap",
+        "text": "Masukkan skor kasar terlaras anda bagi pusingan, penarafan padang dan penarafan cerun. Kalkulator mengembalikan perbezaan handicap anda bagi pusingan itu, dibundarkan kepada satu tempat perpuluhan. Indeks Handicap anda berdasarkan 8 terbaik daripada 20 perbezaan terkini anda."
+      },
+      {
+        "name": "Handicap padang",
+        "text": "Masukkan indeks handicap dan penarafan cerun padang, penarafan padang dan par. Kalkulator mengembalikan handicap padang anda — bilangan pukulan yang anda terima di padang itu, dibundarkan kepada nombor penuh terdekat."
+      },
+      {
+        "name": "Skala penarafan cerun",
+        "text": "Tolok menunjukkan di mana penarafan cerun padang berada pada skala 55–155, dengan piawaian 113 ditandakan. Seret penanda, atau gunakan kekunci anak panah apabila ia difokuskan, untuk mengubah penarafan cerun dan melihat hasil dikemas kini."
+      }
+    ]
+  },
+  "tryIt": "Cuba Contoh Ini",
+  "breadcrumbs": [
+    {
+      "label": "Laman Utama",
+      "href": "/"
+    },
+    {
+      "label": "Kalkulator Cerun Golf"
+    }
+  ],
+  "authorNote": "<strong>Pengarang: James Smith</strong><br />\nKandungan matematik di halaman ini mengikut CalculatorSlope\n<a href=\"/editorial-policy/\">piawaian editorial</a>: formula\ndisahkan, contoh dikerjakan daripada kalkulator itu sendiri, dan\nkes-kes khas dinyatakan dengan jelas."
+}

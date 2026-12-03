@@ -1,0 +1,400 @@
+{
+  "slug": "rise-over-run-calculator",
+  "title": "Kalkulator Kenaikan Atas Jarak Datar – Temukan Kemiringan, Kenaikan, atau Jarak Datar 2027",
+  "description": "Temukan kemiringan, kenaikan, atau jarak datar dari kenaikan atas jarak datar pada 2027. Masukkan dua nilai mana pun untuk menemukan nilai ketiga, dengan pecahan eksak, langkah, dan segitiga interaktif.",
+  "h1": "Kalkulator Kenaikan per Jarak Datar",
+  "lead": "**Kalkulator Kenaikan Atas Jarak Datar** menemukan kemiringan, kenaikan, atau jarak datar dari kenaikan atas jarak datar. Masukkan dua nilai mana pun untuk menemukan nilai ketiga.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Kalkulator kenaikan atas jarak datar",
+      "modeLabel": "Mode kalkulator",
+      "modeFindSlope": "Temukan Kemiringan",
+      "modeFindRise": "Temukan Kenaikan",
+      "modeFindRun": "Temukan Jarak Datar",
+      "riseLabel": "Kenaikan (perubahan vertikal)",
+      "runLabel": "Jarak datar (perubahan horizontal)",
+      "slopeLabel": "Kemiringan",
+      "inputHint": "Masukkan angka, desimal, atau pecahan.",
+      "findRiseHint": "Masukkan kemiringan dan jarak datar untuk menemukan kenaikan.",
+      "findRunHint": "Masukkan kenaikan dan kemiringan untuk menemukan jarak datar.",
+      "calculateButton": "Hitung",
+      "resetButton": "Atur Ulang",
+      "tryExampleButton": "Coba Contoh",
+      "resultsHeading": "Hasil",
+      "resultEmptyInitial": "Masukkan kenaikan dan jarak datar untuk menemukan kemiringan.",
+      "resultLabel": "Kemiringan",
+      "copyButton": "Salin Hasil",
+      "graphSummary": "Grafik",
+      "detailsSummary": "Hasil terperinci",
+      "detailSlopeExact": "Kemiringan (pecahan eksak)",
+      "detailSlopeDecimal": "Kemiringan (desimal)",
+      "detailRise": "Kenaikan",
+      "detailRun": "Jarak datar",
+      "stepsHeading": "Solusi langkah demi langkah",
+      "stepsEmpty": "Langkah perhitungan akan muncul di sini setelah Anda menghitung.",
+      "graphTitle": "Segitiga kenaikan atas jarak datar",
+      "graphDescription": "Segitiga siku-siku interaktif. Seret titik ujung untuk mengubah kenaikan dan jarak datar; rasio kemiringan diperbarui bersamanya.",
+      "graphOriginLabel": "O (0, 0)"
+    },
+    "templates": {
+      "errorBothZero": "Kenaikan dan jarak datar keduanya nol, sehingga tidak ada arah yang unik dan tidak ada kemiringan untuk dihitung.",
+      "errorRunZero": "Kemiringan tidak terdefinisi karena perubahan horizontalnya nol.",
+      "errorRunUndetermined": "Dengan kemiringan 0 dan kenaikan 0, jarak datarnya tidak dapat ditentukan — jarak datar bukan nol mana pun menghasilkan kemiringan 0.",
+      "errorRunNoValid": "Dengan kemiringan 0, kenaikannya harus 0. Tidak ada jarak datar berhingga yang valid untuk kenaikan bukan nol.",
+      "errorRunRiseZero": "Dengan kenaikan 0 dan kemiringan bukan nol, tidak ada jarak datar berhingga yang valid — jarak datar 0 akan membuat arah tidak terdefinisi.",
+      "errorEmpty": "Periksa input di atas — perhitungan belum dapat diselesaikan.",
+      "graphDescEmpty": "Belum ada segitiga yang ditampilkan. Masukkan nilai yang valid untuk menggambar segitiga kenaikan atas jarak datar.",
+      "graphDesc": "Segitiga siku-siku dengan kenaikan {rise} dan jarak datar {run}. Kemiringannya adalah {slope}.",
+      "graphDescUndefined": "Segitiga siku-siku dengan kenaikan {rise} dan jarak datar {run}. Kemiringannya tidak terdefinisi.",
+      "noteRunZeroRise": "Dengan jarak datar 0, kenaikannya adalah 0 — tetapi kenaikan 0 dengan jarak datar 0 tidak menentukan arah yang unik.",
+      "primarySubDecimal": "Desimal: {decimal}",
+      "primaryNoteNegative": "Kemiringan negatif — garis turun dari kiri ke kanan.",
+      "primaryNoteZero": "Kemiringan nol — garis horizontal.",
+      "primaryNotePositive": "Kemiringan positif — garis naik dari kiri ke kanan.",
+      "primarySubSlopeRun": "Kemiringan: {slope} · Jarak datar: {run}",
+      "primaryNoteRise": "Kenaikan = kemiringan × jarak datar = {slope} × {run}.",
+      "primarySubSlopeRise": "Kemiringan: {slope} · Kenaikan: {rise}",
+      "primaryNoteRun": "Jarak datar = kenaikan / kemiringan = {rise} / {slope}.",
+      "detailSlopeUndefined": "Tidak terdefinisi",
+      "graphHypotenuse": "m = {slope}",
+      "graphHypotenuseUndefined": "Kemiringan tidak terdefinisi",
+      "statusSlope": "Kemiringannya adalah {slope}.",
+      "statusRise": "Kenaikannya adalah {rise}.",
+      "statusRun": "Jarak datarnya adalah {run}.",
+      "statusReset": "Kalkulator diatur ulang. Masukkan nilai untuk menghitung kenaikan, jarak datar, atau kemiringan.",
+      "copyTitle": "Kalkulator Kenaikan Atas Jarak Datar — CalculatorSlope",
+      "copySlope": "Kemiringan: {slope} (eksak), desimal {decimal}",
+      "copySlopeUndefined": "Kemiringan: Tidak terdefinisi",
+      "copyRise": "Kenaikan: {rise}",
+      "copyRiseEmpty": "Kenaikan: —",
+      "copyRun": "Jarak datar: {run}",
+      "copyRunEmpty": "Jarak datar: —",
+      "copySuccess": "Disalin ke papan klip.",
+      "copyFailed": "Penyalinan gagal — pilih hasilnya secara manual.",
+      "graphRunLabel": "Jarak datar: {run}",
+      "graphRiseLabel": "Kenaikan: {rise}",
+      "graphEmptyText": "Masukkan nilai untuk menggambar segitiga kemiringan.",
+      "graphEndpointAriaDraggable": "Titik ujung segitiga pada jarak datar {run}, kenaikan {rise}. Gunakan tombol panah untuk memindahkannya.",
+      "graphEndpointAriaStatic": "Titik ujung segitiga pada jarak datar {run}, kenaikan {rise}",
+      "graphEndpointValueText": "jarak datar {run}, kenaikan {rise}",
+      "stepTitleIdentifyRiseRun": "Langkah 1: Kenali kenaikan dan jarak datar",
+      "stepIdentifyRiseRunDetail": "Kenaikannya adalah {rise} dan jarak datarnya adalah {run}.",
+      "stepIdentifyRiseRunResult": "Kenaikan = {rise}, Jarak datar = {run}",
+      "stepTitleSlopeFormula": "Langkah 2: Tulis rumus kenaikan atas jarak datar",
+      "slopeFormula": "m = Kenaikan / Jarak Datar",
+      "stepSlopeFormulaDetail": "Kemiringan adalah perubahan vertikal dibagi perubahan horizontal.",
+      "stepTitleSubstituteSlope": "Langkah 3: Substitusikan nilai",
+      "stepSubstituteSlopeFormula": "m = {rise} / {run}",
+      "stepSubstituteSlopeDetail": "Ganti Kenaikan dengan {rise} dan Jarak Datar dengan {run}.",
+      "stepTitleSimplifySlope": "Langkah 4: Sederhanakan dan nyatakan hasil",
+      "stepSimplifySlopeDetail": "{rise} / {run} disederhanakan menjadi {slope}, sehingga kemiringannya adalah {slope}.",
+      "stepSimplifySlopeResult": "Kemiringan = {slope}",
+      "stepTitleIdentifySlopeRun": "Langkah 1: Identifikasi kemiringan dan jarak datar",
+      "stepIdentifySlopeRunDetail": "Kemiringannya adalah {slope} dan jarak datarnya adalah {run}.",
+      "stepIdentifySlopeRunResult": "Kemiringan = {slope}, Jarak datar = {run}",
+      "stepTitleRiseFormula": "Langkah 2: Tulis rumus kenaikan",
+      "riseFormula": "Kenaikan = m × Jarak Datar",
+      "stepRiseFormulaDetail": "Kenaikan atas jarak datar menyatakan m = Kenaikan / Jarak Datar, sehingga mengalikan kedua sisi dengan jarak datar menghasilkan Kenaikan = m × Jarak Datar.",
+      "stepTitleSubstituteRise": "Langkah 3: Substitusikan dan nyatakan hasil",
+      "stepSubstituteRiseFormula": "Kenaikan = {slope} × {run}",
+      "stepSubstituteRiseDetail": "{slope} × {run} = {rise}, sehingga kenaikannya adalah {rise}.",
+      "stepSubstituteRiseResult": "Kenaikan = {rise}",
+      "stepTitleIdentifyRiseSlope": "Langkah 1: Identifikasi kenaikan dan kemiringan",
+      "stepIdentifyRiseSlopeDetail": "Kenaikannya adalah {rise} dan kemiringannya adalah {slope}.",
+      "stepIdentifyRiseSlopeResult": "Kenaikan = {rise}, Kemiringan = {slope}",
+      "stepTitleRunFormula": "Langkah 2: Tulis rumus jarak datar",
+      "runFormula": "Jarak datar = Kenaikan / m",
+      "stepRunFormulaDetail": "Kenaikan atas jarak datar menyatakan m = Kenaikan / Jarak Datar, sehingga menata ulang menghasilkan Jarak Datar = Kenaikan / m.",
+      "stepTitleSubstituteRun": "Langkah 3: Substitusikan dan nyatakan hasil",
+      "stepSubstituteRunFormula": "Jarak datar = {rise} / {slope}",
+      "stepSubstituteRunDetail": "{rise} / {slope} = {run}, sehingga jarak datarnya adalah {run}.",
+      "stepSubstituteRunResult": "Jarak datar = {run}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Diagram Kalkulator Kenaikan Atas Jarak Datar: kemiringan 3/4 — kenaikan 3, jarak datar 4",
+          "caption": "Kalkulator Kenaikan Atas Jarak Datar — kemiringan 3/4 — kenaikan 3, jarak datar 4",
+          "height": 300,
+          "src": "/images/rise-over-run-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "Kenaikan atas jarak datar adalah kemiringan suatu garis yang dinyatakan sebagai rasio dua perubahan. **Kenaikan** adalah perubahan vertikal — seberapa jauh garis naik atau turun — dan **jarak datar** adalah perubahan horizontal — seberapa jauh garis melintang. Kemiringan adalah kenaikan dibagi jarak datar.",
+          "type": "p"
+        },
+        {
+          "text": "Rasio yang sama berlaku sebaliknya: jika Anda mengetahui kemiringan dan jarak datar, kenaikannya adalah kemiringan dikali jarak datar; jika Anda mengetahui kenaikan dan kemiringan, jarak datarnya adalah kenaikan dibagi kemiringan. Kalkulator ini menyelesaikan ketiga arah, dan menolak kombinasi yang tidak memiliki jawaban valid alih-alih menampilkan angka yang menyesatkan.",
+          "type": "p"
+        }
+      ],
+      "h2": "Apa Itu Kenaikan Atas Jarak Datar?",
+      "id": "what-is-rise-over-run"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "m = \\frac{\\text{Kenaikan}}{\\text{Jarak Datar}}",
+          "type": "formula"
+        },
+        {
+          "text": "Ditata ulang untuk menemukan kenaikan atau jarak datar:",
+          "type": "p"
+        },
+        {
+          "tex": "\\text{Kenaikan} = m \\times \\text{Jarak Datar}",
+          "type": "formula"
+        },
+        {
+          "tex": "\\text{Jarak Datar} = \\frac{\\text{Kenaikan}}{m}",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Simbol",
+            "Arti"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Kemiringan garis"
+            ],
+            [
+              "<em>Kenaikan</em>",
+              "Perubahan vertikal"
+            ],
+            [
+              "<em>Jarak datar</em>",
+              "Perubahan horizontal (tidak boleh nol saat menemukan kemiringan)"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "Jarak datar tidak boleh nol saat menemukan kemiringan: garis vertikal tidak memiliki kemiringan berhingga. Kenaikan dan jarak datar harus menggunakan satuan yang sama, karena kemiringan adalah rasio dan satuannya saling menghilangkan.",
+          "type": "p"
+        }
+      ],
+      "h2": "Rumus Kenaikan Atas Jarak Datar",
+      "id": "rise-over-run-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Temukan Kemiringan",
+          "type": "h3"
+        },
+        {
+          "text": "Pilih mode Temukan Kemiringan, masukkan kenaikan dan jarak datar, lalu tekan Hitung. Kalkulator membagi kenaikan dengan jarak datar dan menyederhanakan pecahan.",
+          "type": "p"
+        },
+        {
+          "text": "Temukan Kenaikan",
+          "type": "h3"
+        },
+        {
+          "text": "Pilih mode Temukan Kenaikan dan masukkan kemiringan dan jarak datar. Kalkulator mengalikannya untuk menghasilkan kenaikan.",
+          "type": "p"
+        },
+        {
+          "text": "Temukan Jarak Datar",
+          "type": "h3"
+        },
+        {
+          "text": "Pilih mode Temukan Jarak Datar dan masukkan kenaikan dan kemiringan. Kalkulator membagi kenaikan dengan kemiringan untuk menghasilkan jarak datar — tetapi hanya jika ada jarak datar yang valid.",
+          "type": "p"
+        }
+      ],
+      "h2": "Cara Menggunakan Kalkulator Kenaikan Atas Jarak Datar",
+      "id": "how-to-calculate"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Setiap contoh di bawah menunjukkan perhitungan lengkap. Pilih &ldquo;Coba Contoh Ini&rdquo; untuk memuatnya ke kalkulator di atas.",
+          "type": "p"
+        },
+        {
+          "type": "example",
+          "title": "Contoh 1 — Temukan kemiringan",
+          "given": "Diketahui: kenaikan = 6 dan jarak datar = 8.",
+          "answer": "Jawaban: m = 3/4 = 0.75.",
+          "steps": [
+            "Substitusikan ke dalam rumus: m = 6 / 8.",
+            "Sederhanakan: bagi pembilang dan penyebut dengan 2."
+          ],
+          "mode": "find-slope",
+          "values": {
+            "rise": "6",
+            "run": "8"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Contoh 2 — Temukan kenaikan",
+          "given": "Diketahui: kemiringan m = 2 dan jarak datar = 5.",
+          "answer": "Jawaban: kenaikan = 10.",
+          "steps": [
+            "Substitusikan ke dalam rumus: kenaikan = 2 × 5.",
+            "Kalikan: 2 × 5 = 10."
+          ],
+          "mode": "find-rise",
+          "values": {},
+          "attrs": {
+            "slope-rise": "2",
+            "run-rise": "5"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Contoh 3 — Temukan jarak datar",
+          "given": "Diketahui: kenaikan = 12 dan kemiringan m = 3.",
+          "answer": "Jawaban: jarak datar = 4.",
+          "steps": [
+            "Substitusikan ke dalam rumus: jarak datar = 12 / 3.",
+            "Bagi: 12 / 3 = 4."
+          ],
+          "mode": "find-run",
+          "values": {},
+          "attrs": {
+            "rise-run": "12",
+            "slope-run": "3"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Contoh 4 — Jarak datar nol tidak memiliki kemiringan",
+          "given": "Diketahui: kenaikan = 7 dan jarak datar = 0.",
+          "answer": "Jawaban: kemiringan tidak terdefinisi. Garisnya vertikal.",
+          "steps": [
+            "Substitusikan ke dalam rumus: m = 7 / 0.",
+            "Pembagian dengan nol tidak terdefinisi."
+          ],
+          "mode": "find-slope",
+          "values": {
+            "rise": "7",
+            "run": "0"
+          }
+        }
+      ],
+      "h2": "Contoh Kalkulator Kenaikan Atas Jarak Datar",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Jarak datar nol.** Jarak datar 0 tidak menghasilkan kemiringan berhingga. Garisnya vertikal, dan kemiringannya tidak terdefinisi.",
+          "type": "p"
+        },
+        {
+          "text": "**Kenaikan dan jarak datar keduanya nol.** Ketika kenaikan dan jarak datar keduanya 0, tidak ada arah yang unik dan tidak ada kemiringan untuk dihitung.",
+          "type": "p"
+        },
+        {
+          "text": "**Menemukan jarak datar dengan kemiringan nol.** Dengan kemiringan 0 dan kenaikan 0, jarak datarnya tidak dapat ditentukan — jarak datar bukan nol mana pun menghasilkan kemiringan 0. Dengan kemiringan 0 dan kenaikan bukan nol, tidak ada jarak datar berhingga yang valid.",
+          "type": "p"
+        },
+        {
+          "text": "**Menemukan jarak datar dengan kenaikan nol.** Dengan kenaikan 0 dan kemiringan bukan nol, tidak ada jarak datar berhingga yang valid: jarak datar 0 akan membuat arah tidak terdefinisi, dan jarak datar lain akan menghasilkan kemiringan 0, bukan kemiringan yang dimasukkan.",
+          "type": "p"
+        },
+        {
+          "text": "**Nilai negatif.** Kenaikan negatif atau jarak datar negatif menghasilkan kemiringan negatif. Segitiga menggambar arah bertanda, sehingga garis yang turun menampilkan kaki ke bawah.",
+          "type": "p"
+        }
+      ],
+      "h2": "Kasus Khusus dan Batasan",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "temukan kemiringan garis dari dua titik, persamaan, atau kenaikan dan jarak datar, dengan pecahan eksak dan grafik.",
+              "href": "/",
+              "name": "Kalkulator Kemiringan"
+            },
+            {
+              "description": "konversi kemiringan ke persentase, atau persentase kembali ke kemiringan desimal.",
+              "href": "/slope-percentage-calculator/",
+              "name": "Kalkulator Persentase Kemiringan"
+            },
+            {
+              "description": "ubah kemiringan menjadi sudut dalam derajat, atau sudut menjadi kemiringan.",
+              "href": "/slope-to-degrees-calculator/",
+              "name": "Kalkulator Kemiringan ke Derajat"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Kalkulator Terkait",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Pertanyaan yang Sering Diajukan",
+    "items": [
+      {
+        "answer": "Kenaikan atas jarak datar adalah kemiringan suatu garis yang ditulis sebagai rasio: perubahan vertikal (kenaikan) dibagi perubahan horizontal (jarak datar). Kenaikan 6 dan jarak datar 8 menghasilkan kemiringan 6 / 8 = 3/4.",
+        "question": "Apa itu kenaikan atas jarak datar?"
+      },
+      {
+        "answer": "Bagi kenaikan dengan jarak datar: m = kenaikan / jarak datar. Misalnya, kenaikan 6 dan jarak datar 8 menghasilkan m = 6 / 8 = 3/4 = 0.75.",
+        "question": "Bagaimana cara mencari kemiringan dari kenaikan dan jarak datar?"
+      },
+      {
+        "answer": "Kalikan kemiringan dengan jarak datar: kenaikan = m × jarak datar. Misalnya, kemiringan 2 dan jarak datar 5 menghasilkan kenaikan 2 × 5 = 10.",
+        "question": "Bagaimana cara mencari kenaikan jika Anda mengetahui kemiringan dan jarak datar?"
+      },
+      {
+        "answer": "Bagi kenaikan dengan kemiringan: jarak datar = kenaikan / m. Misalnya, kenaikan 12 dan kemiringan 3 menghasilkan jarak datar 12 / 3 = 4.",
+        "question": "Bagaimana cara mencari jarak datar jika Anda mengetahui kenaikan dan kemiringan?"
+      },
+      {
+        "answer": "Tidak ada kemiringan berhingga. Jarak datar nol berarti garisnya vertikal, dan pembagian dengan nol tidak terdefinisi, sehingga kemiringannya tidak terdefinisi.",
+        "question": "Apa yang terjadi jika jarak datarnya nol?"
+      },
+      {
+        "answer": "Hanya kadang-kadang. Dengan kemiringan 0 dan kenaikan 0, jarak datarnya tidak dapat ditentukan — jarak datar bukan nol mana pun menghasilkan kemiringan 0. Dengan kemiringan 0 dan kenaikan bukan nol, tidak ada jarak datar berhingga yang valid sama sekali.",
+        "question": "Bisakah jarak datar ditemukan ketika kemiringannya nol?"
+      },
+      {
+        "answer": "Kenaikan negatif berarti garis turun saat x bertambah; jarak datar negatif berarti perubahan horizontal diukur dalam arah yang berlawanan. Salah satu dari keduanya membuat kemiringan negatif, dan segitiga di halaman ini menggambar arah bertanda.",
+        "question": "Apa arti kenaikan atau jarak datar yang negatif?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Cara Menggunakan Kalkulator Kenaikan Atas Jarak Datar",
+    "steps": [
+      {
+        "name": "Temukan Kemiringan",
+        "text": "Pilih mode Temukan Kemiringan, masukkan kenaikan dan jarak datar, lalu tekan Hitung. Kalkulator membagi kenaikan dengan jarak datar dan menyederhanakan pecahan."
+      },
+      {
+        "name": "Temukan Kenaikan",
+        "text": "Pilih mode Temukan Kenaikan dan masukkan kemiringan dan jarak datar. Kalkulator mengalikannya untuk menghasilkan kenaikan."
+      },
+      {
+        "name": "Temukan Jarak Datar",
+        "text": "Pilih mode Temukan Jarak Datar dan masukkan kenaikan dan kemiringan. Kalkulator membagi kenaikan dengan kemiringan untuk menghasilkan jarak datar — tetapi hanya jika ada jarak datar yang valid."
+      }
+    ]
+  },
+  "tryIt": "Coba Contoh Ini",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Beranda"
+    },
+    {
+      "label": "Kalkulator Kenaikan per Jarak Datar"
+    }
+  ],
+  "authorNote": "<strong>Penulis: James Smith</strong><br />\nKonten matematika di halaman ini mengikuti CalculatorSlope\n<a href=\"/editorial-policy/\">standar editorial</a>: rumus\ndiverifikasi, contoh dikerjakan dari kalkulator itu sendiri, dan\nkasus-kasus khusus dinyatakan dengan jelas."
+}

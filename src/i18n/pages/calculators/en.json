@@ -1,0 +1,266 @@
+{
+  "slug": "calculators",
+  "title": "All Slope Calculators – 28 Tools, Steps & Graphs 2027",
+  "description": "Browse every slope calculator on CalculatorSlope in 2027: core math, conversions, construction, accessibility, measurement and data tools, each with steps.",
+  "h1": "All Slope Calculators",
+  "lead": "All <strong>Slope Calculators</strong> on CalculatorSlope, grouped by what each is for. Each tool is interactive, shows its working step by step, and is free to use.",
+  "leadInReading": true,
+  "introBlocks": [
+    {
+      "type": "visual",
+      "src": "/images/slope-calculators-diagram.svg",
+      "alt": "Slope Calculators diagram: 28 calculators — core math, conversions, construction and more",
+      "caption": "Slope Calculators — 28 calculators — core math, conversions, construction and more",
+      "width": 480,
+      "height": 300
+    },
+    {
+      "type": "p",
+      "text": "Some entries below point to the same calculator, because they ask for the same thing. One tool serves each intent — there are no duplicate pages for two-point slope, slope from coordinates, or slope with a graph; they all live in the main Slope Calculator."
+    },
+    {
+      "type": "search"
+    }
+  ],
+  "sections": [],
+  "tryIt": "Try This Example",
+  "breadcrumbs": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Slope Calculators"
+    }
+  ],
+  "authorNote": "<strong>Author: James Smith</strong><br />\nMathematical content on this website follows the\nCalculatorSlope\n<a href=\"/editorial-policy/\">editorial standards</a>: formulas\nare verified, examples are worked from the calculator itself,\nand special cases are stated plainly.",
+  "relatedGroups": [
+    {
+      "heading": "Core Math",
+      "entries": [
+        {
+          "name": "Slope Calculator",
+          "href": "/",
+          "description": "Find the slope of a line from two points, an equation, a graph, or rise and run — with exact fractions, steps, and an interactive graph."
+        },
+        {
+          "name": "Two-Point Slope Calculator",
+          "href": "/",
+          "description": "Find the slope between two points. Served by the main Slope Calculator.",
+          "sameIntent": "Slope Calculator"
+        },
+        {
+          "name": "Slope Calculator from Coordinates",
+          "href": "/",
+          "description": "Find the slope from the coordinates of two points. Served by the main Slope Calculator.",
+          "sameIntent": "Slope Calculator"
+        },
+        {
+          "name": "Slope Calculator with Graph",
+          "href": "/",
+          "description": "Find the slope on an interactive graph with draggable points. Served by the Graph mode of the main Slope Calculator.",
+          "sameIntent": "Slope Calculator"
+        },
+        {
+          "name": "Linear Slope Calculator",
+          "href": "/",
+          "description": "Find the slope of a straight line. Served by the main Slope Calculator.",
+          "sameIntent": "Slope Calculator"
+        },
+        {
+          "name": "Geometry Slope Calculator",
+          "href": "/",
+          "description": "Find the slope of a line in the coordinate plane. Served by the main Slope Calculator.",
+          "sameIntent": "Slope Calculator"
+        },
+        {
+          "name": "Negative Slope Calculator",
+          "href": "/",
+          "description": "Find and understand negative slopes — lines that fall from left to right. Served by the Types of Slope section of the main Slope Calculator.",
+          "sameIntent": "Slope Calculator"
+        },
+        {
+          "name": "Slope Intercept Form Calculator",
+          "href": "/slope-intercept-form-calculator/",
+          "description": "Find the slope and y-intercept of a line in y = mx + b form."
+        },
+        {
+          "name": "Point Slope Form Calculator",
+          "href": "/point-slope-form-calculator/",
+          "description": "Write a line in point-slope form from a point and a slope."
+        },
+        {
+          "name": "Equation of a Line Calculator",
+          "href": "/line-equation-calculator/",
+          "description": "Find the equation of a line from two points, in slope-intercept, point-slope, and standard form."
+        },
+        {
+          "name": "Parallel and Perpendicular Line Calculator",
+          "href": "/parallel-perpendicular-line-calculator/",
+          "description": "Find a line parallel or perpendicular to a given line through a point."
+        },
+        {
+          "name": "Slope from Table Calculator",
+          "href": "/table-slope-calculator/",
+          "description": "Find slope from a table of values, with the graph alongside."
+        },
+        {
+          "name": "Rise Over Run Calculator",
+          "href": "/rise-over-run-calculator/",
+          "description": "Find slope, rise, or run from the other two values."
+        },
+        {
+          "name": "Rate of Change Calculator",
+          "href": "/average-rate-change-calculator/",
+          "description": "Find the average rate of change of a function over an interval."
+        }
+      ]
+    },
+    {
+      "heading": "Conversions",
+      "entries": [
+        {
+          "name": "Slope Percentage Calculator",
+          "href": "/slope-percentage-calculator/",
+          "description": "Convert a slope to a percent grade, and a percent grade back to a slope."
+        },
+        {
+          "name": "Slope to Degrees Calculator",
+          "href": "/slope-to-degrees-calculator/",
+          "description": "Convert a slope to an angle in degrees, and degrees back to a slope."
+        },
+        {
+          "name": "Slope Ratio Calculator",
+          "href": "/slope-ratio-calculator/",
+          "description": "Express a slope as a ratio, such as 1:12."
+        },
+        {
+          "name": "Slope Conversion Calculator",
+          "href": "/slope-conversion-calculator/",
+          "description": "Convert a slope between percent, degrees, ratio, and decimal."
+        },
+        {
+          "name": "Slope Grade Calculator",
+          "href": "/slope-grade-calculator/",
+          "description": "Find the grade of a slope as a percent, from rise and run."
+        },
+        {
+          "name": "Engineering Slope Calculator",
+          "href": "/slope-percentage-calculator/",
+          "description": "Find a slope as a percent grade for engineering work. Served by the Slope Percentage Calculator.",
+          "sameIntent": "Slope Percentage Calculator"
+        },
+        {
+          "name": "Construction Slope Calculator",
+          "href": "/slope-percentage-calculator/",
+          "description": "Find a slope as a percent grade for construction work. Served by the Slope Percentage Calculator.",
+          "sameIntent": "Slope Percentage Calculator"
+        }
+      ]
+    },
+    {
+      "heading": "Construction & Building",
+      "entries": [
+        {
+          "name": "Roof Pitch Calculator",
+          "href": "/roof-pitch-calculator/",
+          "description": "Find roof pitch from rise and run, as a ratio or an angle."
+        },
+        {
+          "name": "Ramp Slope Calculator",
+          "href": "/ramp-slope-calculator/",
+          "description": "Check the slope of a ramp from its rise and run."
+        },
+        {
+          "name": "Road Slope Calculator",
+          "href": "/road-slope-calculator/",
+          "description": "Find the grade of a road from its rise and run."
+        },
+        {
+          "name": "Drainage Slope Calculator",
+          "href": "/drainage-slope-calculator/",
+          "description": "Find the slope needed for water to drain, from drop and distance."
+        },
+        {
+          "name": "Pipe Slope Calculator",
+          "href": "/pipe-slope-calculator/",
+          "description": "Find the slope of a pipe run from its drop and distance."
+        },
+        {
+          "name": "Landscape Slope Calculator",
+          "href": "/landscape-slope-calculator/",
+          "description": "Find the slope of ground for landscaping and grading."
+        }
+      ]
+    },
+    {
+      "heading": "Accessibility",
+      "entries": [
+        {
+          "name": "ADA Ramp Calculator",
+          "href": "/ada-ramp-calculator/",
+          "description": "Check a ramp against the ADA maximum slope of 1:12 (8.33%)."
+        }
+      ]
+    },
+    {
+      "heading": "Measurement & Units",
+      "entries": [
+        {
+          "name": "Height Distance Slope Calculator",
+          "href": "/height-distance-slope-calculator/",
+          "description": "Find height, distance, or slope from the other two values."
+        },
+        {
+          "name": "Feet and Inches Slope Calculator",
+          "href": "/feet-inches-slope-calculator/",
+          "description": "Calculate slope with feet and inches inputs."
+        },
+        {
+          "name": "Metric Slope Calculator",
+          "href": "/metric-slope-calculator/",
+          "description": "Calculate slope with metric units."
+        }
+      ]
+    },
+    {
+      "heading": "Data & Specialized",
+      "entries": [
+        {
+          "name": "Linear Regression Calculator",
+          "href": "/linear-regression-calculator/",
+          "description": "Fit the least-squares best-fit line to a set of data points, with R² and residuals."
+        },
+        {
+          "name": "NumPy Slope Calculator",
+          "href": "/numpy-slope-calculator/",
+          "description": "Find slope the NumPy way, with runnable np.polyfit code for your data."
+        },
+        {
+          "name": "QGIS Slope Calculator",
+          "href": "/qgis-slope-calculator/",
+          "description": "Calculate terrain slope from elevation data, as QGIS does."
+        },
+        {
+          "name": "Desmos Slope Calculator",
+          "href": "/desmos-slope-calculator/",
+          "description": "Find slope from points or equations, the Desmos way, with a draggable graph."
+        },
+        {
+          "name": "Golf Slope Calculator",
+          "href": "/golf-slope-calculator/",
+          "description": "Calculate a golf handicap differential or course handicap from the slope rating."
+        }
+      ]
+    }
+  ],
+  "relatedGroupsStyle": "list",
+  "search": {
+    "label": "Search calculators",
+    "placeholder": "Search calculators…",
+    "clearLabel": "Clear search",
+    "countTemplate": "Showing {shown} of {total} calculators",
+    "noResultsTemplate": "No calculators match “{query}”. Try a different search.",
+    "targetId": "directory-groups"
+  }
+}

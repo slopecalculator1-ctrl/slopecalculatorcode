@@ -1,0 +1,477 @@
+{
+  "slug": "slope-intercept-form-calculator",
+  "title": "Calculadora da forma inclinação-intercepto (y = mx + b) – Passos 2027",
+  "description": "Encontre a forma inclinação-intercepto y = mx + b a partir de uma inclinação e um intercepto, uma inclinação e um ponto, dois pontos ou uma equação na forma padrão em 2027, com passos.",
+  "h1": "Calculadora da forma inclinação-intercepto",
+  "lead": "A **Calculadora de formulário de interceptação de inclinação** escreve qualquer linha reta como y = mx + b. Insira uma inclinação e uma interceptação em y, uma inclinação e um ponto, dois pontos ou uma equação de forma padrão e obtenha a forma de interceptação de inclinação com as interceptações, etapas e um gráfico.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Calculadora de formulário de interceptação de inclinação",
+      "modeLabel": "Modo da calculadora",
+      "modeSlopeIntercept": "Inclinação e interceptação",
+      "modeSlopePoint": "Inclinação e Ponto",
+      "modeTwoPoints": "Dois pontos",
+      "modeConvert": "Converter equação",
+      "modeYIntercept": "Encontre a interceptação Y",
+      "slopeLabel": "Inclinação (m)",
+      "yInterceptLabel": "Intercepto y (b)",
+      "slopeSliderLabel": "Ajustar inclinação (m)",
+      "yInterceptSliderLabel": "Ajuste a interceptação y (b)",
+      "inputHint": "Insira um número, um decimal ou uma fração.",
+      "slopePointHint": "Insira a inclinação e um ponto na linha.",
+      "twoPointsHint": "Insira as coordenadas de dois pontos na linha.",
+      "pointALabel": "Ponto A",
+      "pointBLabel": "Ponto B",
+      "convertLabel": "Equação linear",
+      "convertHint": "Insira uma equação como y = 2x + 1, 2x + 4y = 12 ou x = 4.",
+      "yintHint": "Insira uma equação como y = 2x + 1 ou 2x + 4y = 12 para encontrar sua interceptação y.",
+      "calculateButton": "Calcular",
+      "resetButton": "Redefinir",
+      "tryExampleButton": "Testar um exemplo",
+      "resultsHeading": "Resultado",
+      "resultEmptyInitial": "Insira uma inclinação e uma interceptação em y para calcular a forma de interceptação de inclinação.",
+      "resultLabel": "Forma inclinação-intercepto",
+      "copyButton": "Copiar resultado",
+      "graphSummary": "Gráfico",
+      "zoomInButton": "Aproximar",
+      "zoomOutButton": "Afastar",
+      "graphResetButton": "Redefinir gráfico",
+      "detailsSummary": "Resultados detalhados",
+      "detailSlope": "Inclinação (m)",
+      "detailYIntercept": "Intercepto y (b)",
+      "detailXIntercept": "Intercepto x",
+      "detailStandard": "Forma padrão",
+      "detailPointSlope": "Forma ponto-inclinação",
+      "detailClassification": "Classificação",
+      "stepsHeading": "Solução passo a passo",
+      "stepsEmpty": "As etapas de cálculo aparecerão aqui após você calcular a forma de interceptação de inclinação.",
+      "graphTitle": "Gráfico de linha",
+      "graphDescription": "Gráfico interativo mostrando a linha. Arraste um ponto para alterá-lo ou use as teclas de seta quando um ponto estiver em foco.",
+      "graphAriaLabel": "Gráfico de coordenadas interativo",
+      "graphEmptyText": "Insira valores para desenhar a linha."
+    },
+    "templates": {
+      "errorDistinctPoints": "Insira dois pontos distintos para determinar uma única reta.",
+      "errorDegenerateAll": "Esta equação é satisfeita por todos os pontos, portanto não determina uma linha reta única.",
+      "errorDegenerateNone": "Esta equação não tem solução, portanto não representa uma linha reta.",
+      "errorNoUniqueLine": "Esta equação não representa uma única reta.",
+      "errorEmpty": "Verifique as entradas acima — a forma de interceptação de inclinação ainda não pode ser calculada.",
+      "graphDescEmpty": "Nenhum gráfico é exibido ainda. Insira valores válidos para desenhar a reta.",
+      "graphDescLine": "Gráfico da reta {equation}. Ele cruza o eixo y em (0, {yInt}) e o eixo x em ({xInt}, 0).",
+      "graphDescLineNoXInt": "Gráfico da reta {equation}. Ele cruza o eixo y em (0, {yInt}).",
+      "graphDescVertical": "Gráfico da reta vertical {equation}. Não pode ser escrito como y = mx + b.",
+      "noteNoYIntercept": "Uma linha vertical nunca cruza o eixo y, portanto não tem interceptação em y.",
+      "noteVertical": "Uma linha vertical não pode ser escrita na forma de interceptação de inclinação, porque sua inclinação é indefinida.",
+      "noteHorizontal": "Linha horizontal — a inclinação é 0.",
+      "noteNegative": "Inclinação negativa — a reta desce da esquerda para a direita.",
+      "notePositive": "Inclinação positiva — a reta sobe da esquerda para a direita.",
+      "classificationVertical": "Linha vertical",
+      "classificationZero": "Inclinação zero",
+      "classificationNegative": "Inclinação negativa",
+      "classificationPositive": "Inclinação positiva",
+      "primaryNoYIntercept": "Sem interceptação y",
+      "statusNoYIntercept": "Sem interceptação em y: a linha é vertical.",
+      "statusVertical": "Linha vertical {equation}. Não possui forma de interceptação de declive.",
+      "statusResult": "A forma de interceptação de inclinação é {equation}.",
+      "statusReset": "Reinicialização da calculadora. Insira valores para calcular a forma de interceptação de inclinação.",
+      "copyTitle": "Calculadora de formulário de interceptação de inclinação - CalculatorSlope",
+      "copySlopeIntercept": "Formulário de interceptação de inclinação: {equation}",
+      "copyLineNoForm": "Linha: {equation} (sem forma de interceptação de inclinação)",
+      "copySlope": "Inclinação: {slope}",
+      "copySlopeUndefined": "Inclinação: indefinida",
+      "copyYIntercept": "Interceptação Y: {value}",
+      "copyYInterceptEmpty": "Interceptação Y: -",
+      "copyXIntercept": "Interceptação X: {value}",
+      "copyXInterceptEmpty": "Interceptação X: -",
+      "copyStandard": "Formulário padrão: {equation}",
+      "copyPointSlope": "Forma ponto-inclinação: {form}",
+      "copyPointSlopeEmpty": "Forma ponto-inclinação: -",
+      "copySuccess": "Copiado para a área de transferência.",
+      "copyFailed": "Falha ao copiar — selecione os resultados manualmente.",
+      "detailSlopeUndefined": "Indefinida",
+      "detailSlopeApprox": "{slope} (≈ {decimal})",
+      "detailXInterceptEvery": "Cada ponto na linha",
+      "graphRunLabel": "Execute: {run}",
+      "graphRiseLabel": "Elevação: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphUndefinedSlope": "Inclinação indefinida",
+      "graphYIntPrefix": "y-int",
+      "graphXIntPrefix": "x-int",
+      "graphPointAriaDraggable": "Aponte {name} para ({x}, {y}). Use as setas para movê-lo.",
+      "graphPointAriaStatic": "Aponte {name} em ({x}, {y})",
+      "stepTitleFindXInt": "Etapa {n}: Encontre a interceptação x",
+      "stepXInterceptInfiniteDetail": "A reta é y = 0, o próprio eixo x, então cada ponto da reta é uma interceptação x. Não existe um único valor de interceptação x.",
+      "stepXInterceptInfiniteResult": "Infinitas interceptações x",
+      "stepXInterceptNoneDetail": "A linha é horizontal e nunca cruza o eixo x, portanto não tem interceptação x.",
+      "stepXInterceptNoneResult": "Sem interceptação x",
+      "stepXInterceptFormula": "x = −b/m",
+      "stepXInterceptSubstitution": "x = {negB} / {m} = {xInt}",
+      "stepXInterceptDetail": "A interceptação x é onde y = 0. Defina y = 0 em y = mx + be resolva para x.",
+      "stepXInterceptResult": "interceptação x = {xInt}",
+      "stepTitleStateResult": "Etapa {n}: indique o resultado",
+      "stepStateResultDetail": "A forma de interceptação de inclinação é {equation}. A inclinação é {m}, então a linha {classification}.",
+      "stepClassificationHorizontal": "horizontal",
+      "stepClassificationFalls": "cai da esquerda para a direita",
+      "stepClassificationRises": "sobe da esquerda para a direita",
+      "stepTitleIdentifySI": "Etapa 1: Identifique a inclinação e a interceptação y",
+      "stepIdentifySIDetail": "A inclinação é m = {m} e a interceptação y é b = {b}. A linha cruza o eixo y em (0, {b}).",
+      "stepIdentifySIResult": "m = {m}, b = {b}",
+      "stepTitleWriteForm": "Etapa {n}: Escreva a forma de interceptação de inclinação",
+      "stepWriteFormFormula": "y = mx + b",
+      "stepWriteFormDetail": "Em y = mx + b, m é a inclinação eb é a interceptação y.",
+      "stepWriteFormResult": "y = mx + b",
+      "stepTitleSubstitute": "Etapa 3: Substitua m e b",
+      "stepSubstituteDetail": "Substitua m por {m} e b por {b}.",
+      "stepTitleIdentifySP": "Etapa 1: Identifique a inclinação e o ponto",
+      "stepIdentifySPDetail": "A inclinação é m = {m} e a linha passa por {point}, então x₁ = {x1} e y₁ = {y1}.",
+      "stepIdentifySPResult": "m = {m}, ponto {point}",
+      "stepTitleFindB": "Etapa {n}: Encontre a interceptação y",
+      "stepFindBFormula": "b = y₁ − mx₁",
+      "stepFindBSubstitution": "b = {y1} − {m} × {x1} = {y1} − {mx1} = {b}",
+      "stepFindBDetail": "A interceptação y b é o valor de y quando x = 0. Substitua o ponto conhecido em y = mx + b e resolva b.",
+      "stepFindBResult": "b = {b}",
+      "stepTwoPointsFindBDetail": "Substitua o primeiro ponto em y = mx + b e resolva b.",
+      "stepIdenticalDetail": "Dois pontos idênticos não determinam uma linha única, portanto não há forma de interceptação de inclinação para escrever.",
+      "stepIdenticalResult": "Nenhuma linha única",
+      "stepVerticalDetail": "Uma linha vertical não pode ser escrita como y = mx + b, porque sua inclinação é indefinida. A linha é {standard}.",
+      "stepVerticalResult": "Sem forma de interceptação de inclinação",
+      "stepTitleCheck": "Etapa 1: verifique a equação",
+      "stepCheckDetail": "Esta equação não representa uma linha reta única, portanto não há forma de interceptação de inclinação a ser encontrada.",
+      "stepCheckResult": "Nenhuma linha única",
+      "stepTitleIdentifyLine": "Etapa 1: Identifique a linha",
+      "stepIdentifyLineDetail": "A equação descreve a linha vertical {standard}. Uma linha vertical tem uma inclinação indefinida.",
+      "stepIdentifyLineDetailYInt": "A equação descreve a linha vertical {standard}.",
+      "stepWriteFormVerticalDetail": "Uma linha vertical não pode ser escrita como y = mx + b, porque essa forma requer uma inclinação definida. A linha é {standard}.",
+      "stepWriteFormVerticalResult": "Sem forma de interceptação de inclinação",
+      "stepTitleRead": "Etapa 1: leia a inclinação e a interceptação y",
+      "stepReadDetail": "A equação já está na forma de interceptação de inclinação, então a inclinação é m = {m} e a interceptação de y é b = {b}.",
+      "stepReadDetailPlain": "A inclinação é m = {m} e a interceptação y é b = {b}.",
+      "stepTitleIdentifyABC": "Etapa 1: Identifique A, B e C",
+      "stepIdentifyABCDetail": "Na forma padrão Ax + By = C, A = {a}, B = {b} e C = {c}.",
+      "stepIdentifyABCResult": "A = {a}, B = {b}, C = {c}",
+      "stepTitleFindSlopeB": "Etapa 2: Encontre a inclinação e a interceptação y",
+      "stepFindSlopeBFormula": "m = −A/B, b = C/B (B ≠ 0)",
+      "stepFindSlopeBSubstitution": "m = −({a}) / {b} = {m}; b = {c} / {b} = {bVal}",
+      "stepFindSlopeBDetail": "Resolva Ax + By = C para y: By = −Ax + C e divida por B.",
+      "stepFindSlopeBResult": "m = {m}, b = {bVal}",
+      "stepCheckYIntDetail": "Esta equação não representa uma linha reta única, portanto não há interceptação em y a ser encontrada.",
+      "stepFindYIntVerticalDetail": "Uma linha vertical nunca cruza o eixo y, portanto não tem interceptação em y. Sua interceptação x é {xInt}.",
+      "stepFindYIntVerticalResult": "Sem interceptação y",
+      "stepTitleIdentifyBC": "Etapa 1: Identifique B e C",
+      "stepIdentifyBCDetail": "Na forma padrão Ax + By = C, B = {b} e C = {c}.",
+      "stepIdentifyBCResult": "B = {b}, C = {c}",
+      "stepTitleSolveYInt": "Etapa 2: Resolva a interceptação y",
+      "stepSolveYIntFormula": "b = C / B (B ≠ 0)",
+      "stepSolveYIntSubstitution": "b = {c} / {b} = {bVal}",
+      "stepSolveYIntDetail": "A interceptação y é o valor de y quando x = 0. Definir x = 0 em Ax + By = C dá By = C, então b = C / B.",
+      "stepSolveYIntResult": "b = {bVal}",
+      "stepStateYIntDetail": "A linha cruza o eixo y em (0, {b}).",
+      "stepStateYIntResult": "interceptação y = {b}",
+      "stepTitleReadYInt": "Etapa 1: leia a interceptação y",
+      "stepReadYIntDetail": "A equação está na forma de interceptação de inclinação, então a interceptação em y é o termo constante: b = {b}.",
+      "stepReadYIntResult": "b = {b}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Diagrama da calculadora do formulário de interceptação de inclinação: y = 3x + 1 - inclinação 3, interceptação y 1",
+          "caption": "Calculadora de formulário de interceptação de inclinação - y = 3x + 1 - inclinação 3, interceptação y 1",
+          "height": 300,
+          "src": "/images/slope-intercept-form-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "A forma de interceptação de inclinação escreve a equação de uma linha reta como y = mx + b. O número m é a inclinação: indica a inclinação da linha e se ela sobe ou desce da esquerda para a direita. O número b é a interceptação y: a linha cruza o eixo y no ponto (0, b).",
+          "type": "p"
+        },
+        {
+          "text": "É a forma mais direta de ler uma reta de sua equação. Quando você vê y = 3x + 1, você sabe imediatamente que a inclinação é 3 e a linha cruza o eixo y em (0, 1) – nenhum cálculo é necessário. Toda linha reta, exceto uma linha vertical, pode ser escrita na forma de interceptação de inclinação.",
+          "type": "p"
+        }
+      ],
+      "h2": "O que é o formulário de interceptação de inclinação?",
+      "id": "what-is-slope-intercept-form"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "y = mx + b",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Símbolo",
+            "Significado"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Inclinação da reta"
+            ],
+            [
+              "<em>b</em>",
+              "Interceptação Y - o valor y onde a linha cruza o eixo y"
+            ],
+            [
+              "<em>x</em>",
+              "Coordenada horizontal de um ponto na linha"
+            ],
+            [
+              "<em>y</em>",
+              "Coordenada vertical de um ponto na linha"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "Quando a inclinação e um ponto são conhecidos, a interceptação y vem de b = y₁ − mx₁. Quando dois pontos são conhecidos, a inclinação vem primeiro de m = (y₂ − y₁) / (x₂ − x₁) e então b segue da mesma fórmula.",
+          "type": "p"
+        },
+        {
+          "tex": "b = y_1 - mx_1",
+          "type": "formula"
+        },
+        {
+          "text": "A partir de uma equação padrão Ax + By = C com B ≠ 0, a inclinação e a interceptação são m = −A / B e b = C / B.",
+          "type": "p"
+        },
+        {
+          "tex": "m = -\\frac{A}{B}, \\quad b = \\frac{C}{B} \\quad (B \\neq 0)",
+          "type": "formula"
+        }
+      ],
+      "h2": "Fórmula de formulário de interceptação de inclinação",
+      "id": "slope-intercept-form-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "De uma inclinação e uma interceptação em Y",
+          "type": "h3"
+        },
+        {
+          "text": "Escolha o modo Slope &amp; Intercept e insira m e b. A calculadora escreve y = mx + b de uma só vez. Arraste os controles deslizantes para ver a linha girar em torno da interceptação y conforme m muda e mover para cima ou para baixo conforme b muda.",
+          "type": "p"
+        },
+        {
+          "text": "De uma inclinação e de um ponto",
+          "type": "h3"
+        },
+        {
+          "text": "Escolha o modo Slope &amp; Point e insira a inclinação e um ponto na linha. A calculadora encontra b = y₁ − mx₁ e então escreve a equação.",
+          "type": "p"
+        },
+        {
+          "text": "A partir de dois pontos",
+          "type": "h3"
+        },
+        {
+          "text": "Escolha o modo Dois Pontos e insira ambos os pontos. A calculadora encontra a inclinação dos dois pontos, depois a interceptação y e depois a equação.",
+          "type": "p"
+        },
+        {
+          "text": "Converter uma equação",
+          "type": "h3"
+        },
+        {
+          "text": "Escolha o modo Converter equação e insira uma equação linear em qualquer formato aceito, por exemplo 2x + 4y = 12. A calculadora reescreve como y = mx + b e mostra a inclinação e as interceptações.",
+          "type": "p"
+        },
+        {
+          "text": "Encontre a interceptação Y",
+          "type": "h3"
+        },
+        {
+          "text": "Escolha o modo Find Y-Intercept e insira uma equação linear. A calculadora retorna b — o valor de y onde a linha cruza o eixo y — com o funcionamento mostrado.",
+          "type": "p"
+        }
+      ],
+      "h2": "Como usar a calculadora do formulário de interceptação de inclinação",
+      "id": "how-to-use"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Cada exemplo abaixo mostra o cálculo completo. Selecione &ldquo;Tente este exemplo&rdquo; para carregá-lo na calculadora acima.",
+          "type": "p"
+        },
+        {
+          "answer": "Resposta: y = 3x + 1. A interceptação y é 1 e a interceptação x é −1/3.",
+          "given": "Dado: inclinação m = 3 e o ponto (2, 7).",
+          "mode": "two-points",
+          "steps": [
+            "Encontre a interceptação y: b = y₁ − mx₁ = 7 − 3 × 2 = 7 − 6 = 1.",
+            "Substitua m = 3 e b = 1 em y = mx + b.",
+            "A interceptação x é −b / m = −1 / 3."
+          ],
+          "title": "Exemplo 1 — Inclinação e um ponto",
+          "type": "example",
+          "values": {
+            "x1": "2",
+            "x2": "0",
+            "y1": "7",
+            "y2": "1"
+          }
+        },
+        {
+          "answer": "Resposta: y = −0.5x + 3. A inclinação é −1/2 e a interceptação y é 3.",
+          "given": "Dado: 2x + 4y = 12.",
+          "mode": "two-points",
+          "steps": [
+            "Identifique A = 2, B = 4 e C = 12.",
+            "Encontre a inclinação: m = −A / B = −2 / 4 = −1/2.",
+            "Encontre a interceptação y: b = C / B = 12 / 4 = 3."
+          ],
+          "title": "Exemplo 2 — Converta uma equação de formato padrão",
+          "type": "example",
+          "values": {
+            "x1": "0",
+            "x2": "6",
+            "y1": "3",
+            "y2": "0"
+          }
+        },
+        {
+          "answer": "Resposta: y = −0.5x. A reta passa pela origem.",
+          "given": "Dado: inclinação m = −1/2 e interceptação y b = 0.",
+          "mode": "two-points",
+          "steps": [
+            "Substitua m = −1/2 e b = 0 em y = mx + b.",
+            "A equação é y = −0.5x.",
+            "A linha passa pela origem (0, 0)."
+          ],
+          "title": "Exemplo 3 — Linha que passa pela origem",
+          "type": "example",
+          "values": {
+            "x1": "0",
+            "x2": "2",
+            "y1": "0",
+            "y2": "-1"
+          }
+        }
+      ],
+      "h2": "Exemplos de calculadora de formulário de interceptação de inclinação",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Linhas verticais.** Uma linha vertical tem uma inclinação indefinida, portanto não pode ser escrita como y = mx + b. Sua equação é x = a, onde a é a coordenada x compartilhada. A calculadora informa isso em vez de uma forma de interceptação de inclinação.",
+          "type": "p"
+        },
+        {
+          "text": "**Linhas horizontais.** Uma linha horizontal tem uma inclinação de 0, portanto sua forma de interceptação de inclinação é y = b. Não tem interceptação x, a menos que b = 0.",
+          "type": "p"
+        },
+        {
+          "text": "**Interceptações X.** Quando a inclinação não é zero, a interceptação x é −b / m. A reta y = 0 é o próprio eixo x, então cada ponto nela é uma interceptação x; uma linha horizontal diferente de zero não tem nenhuma interceptação x.",
+          "type": "p"
+        },
+        {
+          "text": "**Equações degeneradas.** Uma equação como 0x + 0y = 0 é satisfeita por todos os pontos, e 0x + 0y = 5 não tem solução alguma. Nenhum deles determina uma linha reta única, portanto nenhum deles tem uma forma de interceptação de inclinação.",
+          "type": "p"
+        }
+      ],
+      "h2": "Casos especiais e limitações",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "encontre a inclinação de uma linha de dois pontos, uma equação ou elevação e percurso.",
+              "href": "/",
+              "name": "Calculadora de inclinação"
+            },
+            {
+              "description": "escreva uma linha que passa por um ponto conhecido com uma inclinação conhecida.",
+              "href": "/point-slope-form-calculator/",
+              "name": "Calculadora da forma ponto-inclinação"
+            },
+            {
+              "description": "encontre todas as formas de uma reta a partir de dois pontos.",
+              "href": "/line-equation-calculator/",
+              "name": "Calculadora de equação da reta"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Calculadoras relacionadas",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Perguntas frequentes",
+    "items": [
+      {
+        "answer": "A forma de interceptação de inclinação é y = mx + b, onde m é a inclinação da linha e b é a interceptação de y. A linha cruza o eixo y em (0, b). É a maneira mais direta de ler a inclinação e a interceptação y de uma equação.",
+        "question": "Qual é a forma de interceptação de inclinação de uma linha?"
+      },
+      {
+        "answer": "Use b = y₁ − mx₁. Substitua a inclinação e o ponto em y = mx + b e resolva b. Por exemplo, com uma inclinação de 3 e o ponto (2, 7): b = 7 − 3 × 2 = 7 − 6 = 1, então a linha é y = 3x + 1.",
+        "question": "Como você encontra b quando conhece a inclinação e um ponto?"
+      },
+      {
+        "answer": "Quando B não é zero, a inclinação é m = −A / B e a interceptação y é b = C / B. Por exemplo, 2x + 4y = 12 dá m = −2 / 4 = −1/2 e b = 12 / 4 = 3, então a forma de interceptação de inclinação é y = −0.5x + 3.",
+        "question": "Como você converte a forma padrão Ax + By = C na forma de interceptação de inclinação?"
+      },
+      {
+        "answer": "Uma linha vertical tem uma inclinação indefinida, porque a mudança horizontal entre quaisquer dois dos seus pontos é zero e a divisão por zero não está definida. A forma de interceptação de inclinação requer uma inclinação definida, portanto, uma linha vertical é escrita como x = a, onde a é a coordenada x compartilhada.",
+        "question": "Por que uma linha vertical não pode ser escrita como y = mx + b?"
+      },
+      {
+        "answer": "Quando a inclinação não é zero, a interceptação x é x = −b/m. Para y = 3x + 1, a interceptação x é −1/3. Uma linha horizontal diferente de y = 0 não tem interceptação x, e a linha y = 0 tem infinitas interceptações x porque é o próprio eixo x.",
+        "question": "Qual é a interceptação x de y = mx + b?"
+      },
+      {
+        "answer": "Uma linha horizontal tem uma inclinação de 0, portanto sua forma inclinação-interseção é y = b, onde b é a altura da linha. Por exemplo, a linha através de (0, 5) e (3, 5) é y = 5.",
+        "question": "Qual é a aparência da forma de interceptação de inclinação de uma linha horizontal?"
+      },
+      {
+        "answer": "Se a equação já estiver na forma y = mx + b, a interceptação y é o termo constante b. Se estiver no formato padrão Ax + By = C, a interceptação y é b = C / B. Você também pode usar o modo Encontrar interceptação Y desta calculadora e inserir a equação diretamente.",
+        "question": "Como você encontra a interceptação y de uma equação?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Como usar a calculadora do formulário de interceptação de inclinação",
+    "steps": [
+      {
+        "name": "De uma inclinação e uma interceptação em Y",
+        "text": "Escolha o modo Slope & Intercept e insira m e b. A calculadora escreve y = mx + b de uma só vez. Arraste os controles deslizantes para ver a linha girar em torno da interceptação y conforme m muda e mover para cima ou para baixo conforme b muda."
+      },
+      {
+        "name": "De uma inclinação e de um ponto",
+        "text": "Escolha o modo Inclinação e Ponto e insira a inclinação e um ponto na linha. A calculadora encontra b = y₁ − mx₁ e então escreve a equação."
+      },
+      {
+        "name": "A partir de dois pontos",
+        "text": "Escolha o modo Dois Pontos e insira ambos os pontos. A calculadora encontra a inclinação dos dois pontos, depois a interceptação y e depois a equação."
+      },
+      {
+        "name": "Converter uma equação",
+        "text": "Escolha o modo Converter equação e insira uma equação linear em qualquer formato aceito, por exemplo 2x + 4y = 12. A calculadora reescreve como y = mx + b e mostra a inclinação e as interceptações."
+      },
+      {
+        "name": "Encontre a interceptação Y",
+        "text": "Escolha o modo Find Y-Intercept e insira uma equação linear. A calculadora retorna b — o valor de y onde a linha cruza o eixo y — com o funcionamento mostrado."
+      }
+    ]
+  },
+  "tryIt": "Teste este exemplo",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Início"
+    },
+    {
+      "label": "Calculadora da forma inclinação-intercepto"
+    }
+  ],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nO conteúdo matemático desta página segue o CalculatorSlope\npadrões editoriais: fórmulas são verificadas, exemplos são trabalhados\nda própria calculadora, e casos especiais são indicados claramente.\nConsulte a Política Editorial <a href=\"/editorial-policy/\">E</a> para saber como\nfórmulas e exemplos são verificados."
+}

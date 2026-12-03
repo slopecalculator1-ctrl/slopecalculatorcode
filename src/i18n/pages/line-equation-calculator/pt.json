@@ -1,0 +1,412 @@
+{
+  "slug": "line-equation-calculator",
+  "title": "Calculadora de equação da reta – As quatro formas 2027",
+  "description": "Encontre a equação de uma reta a partir de dois pontos ou de um ponto e uma inclinação em 2027. Obtenha as formas inclinação-intercepto, ponto-inclinação, padrão e geral com passos.",
+  "h1": "Calculadora de equação da reta",
+  "lead": "A **Calculadora de equação de uma reta** encontra a equação da reta que passa por dois pontos ou por um ponto com inclinação conhecida. Obtenha todas as formas da mesma reta — inclinação-interseção, inclinação de ponto, padrão e geral — com etapas e um gráfico interativo.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Equação de uma calculadora de linha",
+      "modeLabel": "Modo da calculadora",
+      "modeTwoPoints": "Dois pontos",
+      "modePointSlope": "Ponto e Inclinação",
+      "dragTip": "Dica: arraste os pontos no gráfico ou use as teclas de seta quando um ponto estiver em foco. As coordenadas abaixo são atualizadas automaticamente.",
+      "pointALabel": "Ponto A",
+      "pointBLabel": "Ponto B",
+      "pointLabel": "Apontar",
+      "slopeLabel": "Inclinação (m)",
+      "inputHint": "Insira um número, um decimal ou uma fração.",
+      "pointSlopeHint": "Insira um ponto na linha e a inclinação.",
+      "calculateButton": "Calcular",
+      "resetButton": "Redefinir",
+      "tryExampleButton": "Testar um exemplo",
+      "resultsHeading": "Resultado",
+      "resultEmptyInitial": "Insira as coordenadas de dois pontos para calcular a equação da reta.",
+      "resultLabel": "Equação da linha",
+      "copyButton": "Copiar resultado",
+      "graphSummary": "Gráfico",
+      "zoomInButton": "Aproximar",
+      "zoomOutButton": "Afastar",
+      "graphResetButton": "Redefinir gráfico",
+      "detailsSummary": "Resultados detalhados",
+      "detailSlope": "Inclinação (m)",
+      "detailSlopeIntercept": "Forma inclinação-intercepto",
+      "detailPointSlope": "Forma ponto-inclinação",
+      "detailStandard": "Forma padrão",
+      "detailGeneral": "Formulário geral",
+      "detailYIntercept": "Intercepto y (b)",
+      "detailXIntercept": "Intercepto x",
+      "detailClassification": "Classificação",
+      "stepsHeading": "Solução passo a passo",
+      "stepsEmpty": "As etapas de cálculo aparecerão aqui depois de calcular a equação da reta.",
+      "graphTitle": "Gráfico de linha",
+      "graphDescription": "Gráfico interativo mostrando a linha. Arraste um ponto para alterá-lo ou use as teclas de seta quando um ponto estiver em foco.",
+      "graphAriaLabel": "Gráfico de coordenadas interativo",
+      "graphEmptyText": "Insira valores para desenhar a linha."
+    },
+    "templates": {
+      "errorDistinctPoints": "Insira dois pontos distintos para determinar uma única reta.",
+      "errorEmpty": "Verifique as entradas acima — a equação da reta ainda não pode ser calculada.",
+      "graphDescEmpty": "Nenhum gráfico é exibido ainda. Insira valores válidos para desenhar a reta.",
+      "graphDescVertical": "Gráfico da reta vertical {equation} através de {pointA} e {pointB}. A inclinação é indefinida.",
+      "graphDescLine": "Gráfico da reta através de {pointA} e {pointB}. Sua equação é {equation}.",
+      "noteVertical": "Linha vertical — a inclinação é indefinida, portanto não há forma de interceptação de inclinação ou inclinação de ponto.",
+      "noteHorizontal": "Linha horizontal — a inclinação é 0.",
+      "noteNegative": "Inclinação negativa — a reta desce da esquerda para a direita.",
+      "notePositive": "Inclinação positiva — a reta sobe da esquerda para a direita.",
+      "classificationVertical": "Linha vertical",
+      "classificationZero": "Inclinação zero",
+      "classificationNegative": "Inclinação negativa",
+      "classificationPositive": "Inclinação positiva",
+      "statusVertical": "Linha vertical {equation}. A inclinação é indefinida.",
+      "statusResult": "A equação da reta é {equation}.",
+      "statusReset": "Reinicialização da calculadora. Insira valores para calcular a equação da reta.",
+      "copyTitle": "Calculadora de equação de linha - CalculatorSlope",
+      "copyPoints": "Pontos: A {pointA}, B {pointB}",
+      "copySlope": "Inclinação: {slope}",
+      "copySlopeUndefined": "Inclinação: indefinida",
+      "copySlopeIntercept": "Formulário de interceptação de inclinação: {form}",
+      "copySlopeInterceptEmpty": "Forma de interceptação de inclinação: -",
+      "copyPointSlope": "Forma ponto-inclinação: {form}",
+      "copyPointSlopeEmpty": "Forma ponto-inclinação: -",
+      "copyStandard": "Formulário padrão: {equation}",
+      "copyGeneral": "Forma geral: {equation}",
+      "copyYIntercept": "Interceptação Y: {value}",
+      "copyYInterceptEmpty": "Interceptação Y: -",
+      "copyXIntercept": "Interceptação X: {value}",
+      "copyXInterceptEmpty": "Interceptação X: -",
+      "copySuccess": "Copiado para a área de transferência.",
+      "copyFailed": "Falha ao copiar — selecione os resultados manualmente.",
+      "detailSlopeUndefined": "Indefinida",
+      "detailSlopeApprox": "{slope} (≈ {decimal})",
+      "detailXInterceptEvery": "Cada ponto na linha",
+      "graphRunLabel": "Execute: {run}",
+      "graphRiseLabel": "Elevação: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphUndefinedSlope": "Inclinação indefinida",
+      "graphYIntPrefix": "y-int",
+      "graphXIntPrefix": "x-int",
+      "graphPointAriaDraggable": "Aponte {name} para ({x}, {y}). Use as setas para movê-lo.",
+      "graphPointAriaStatic": "Aponte {name} em ({x}, {y})",
+      "stepTitleFindB": "Etapa {n}: Encontre a interceptação y",
+      "stepFindBFormula": "b = y₁ − mx₁",
+      "stepFindBSubstitution": "b = {y1} − {m} × {x1} = {y1} − {mx1} = {b}",
+      "stepFindBDetail": "Substitua o primeiro ponto em y = mx + b e resolva b.",
+      "stepFindBResult": "b = {b}",
+      "stepTitleGeneralForm": "Etapa {n}: Escreva os formulários padrão e geral",
+      "stepGeneralFormFormula": "(y₁ − y₂)x + (x₂ − x₁)y = x₂y₁ − x₁y₂",
+      "stepGeneralFormSubstitution": "({y1} − {y2})x + ({x2} − {x1})y = {x2} × {y1} − {x1} × {y2}",
+      "stepGeneralFormSubstitutionRaw": "({y1} − {y2})x + ({x2} − {x1})y = {x2} × {y1} − {x1} × {y2} - isto é, {raw}",
+      "stepGeneralFormDetail": "A forma geral vem diretamente dos dois pontos. A simplificação fornece a forma padrão Ax + By = C.",
+      "stepTitleStateResult": "Etapa {n}: indique o resultado",
+      "stepStateResultDetail": "Todas essas formas descrevem a mesma linha: inclinação-interceptação {slopeIntercept}, inclinação do ponto {pointSlope} e forma padrão {standard}.",
+      "stepTitleIdentifyPS": "Etapa {n}: Identifique o ponto e a inclinação",
+      "stepIdentifyPSDetail": "A linha passa por {point}, então x₁ = {x1} e y₁ = {y1}. A inclinação é m = {m}.",
+      "stepIdentifyPSResult": "Ponto {point}, m = {m}",
+      "stepTitleWriteSI": "Etapa {n}: Escreva a forma de interceptação de inclinação",
+      "stepWriteSIFormula": "y = mx + b",
+      "stepWriteSIDetail": "Substitua m por {m} e b por {b}.",
+      "stepTitleWritePS": "Etapa {n}: Escreva a forma ponto-inclinação",
+      "stepWritePSFormula": "y − y₁ = m(x − x₁)",
+      "stepWritePSDetailTwoPoints": "Use o ponto A {point} como âncora.",
+      "stepWritePSDetailPoint": "Use {point} como ponto de ancoragem.",
+      "stepTitleWriteEquation": "Etapa {n}: Escreva a equação da reta",
+      "stepIdenticalDetail": "Dois pontos idênticos não determinam uma reta única, portanto não há equação para escrever.",
+      "stepIdenticalResult": "Nenhuma linha única",
+      "stepVerticalStateDetail": "Uma linha vertical não tem inclinação, portanto não tem forma de interceptação de inclinação ou inclinação de ponto. Sua equação é {standard}."
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Equação de um diagrama de calculadora de linha: y = 2x + 1 através de (1, 3) e (4, 9)",
+          "caption": "Calculadora de equação de linha - y = 2x + 1 através de (1, 3) e (4, 9)",
+          "height": 300,
+          "src": "/images/line-equation-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "A equação de uma reta é uma equação cujas soluções são exatamente os pontos dessa reta. Um ponto está na reta quando suas coordenadas satisfazem a equação, e nenhum outro ponto o faz. Dois pontos distintos determinam exatamente uma reta, então dois pontos são suficientes para encontrar sua equação.",
+          "type": "p"
+        },
+        {
+          "text": "Uma linha pode ser escrita de diversas formas. A forma de interceptação de inclinação mostra a inclinação e a interceptação em y. A forma ponto-inclinação mostra um ponto e a inclinação. A forma padrão e a forma geral usam coeficientes inteiros. Eles parecem diferentes, mas descrevem a mesma reta – qualquer ponto que satisfaça uma forma satisfaz todas elas.",
+          "type": "p"
+        }
+      ],
+      "h2": "Qual é a equação de uma linha?",
+      "id": "what-is-the-equation-of-a-line"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Tudo começa com a inclinação entre os dois pontos:",
+          "type": "p"
+        },
+        {
+          "tex": "m = \\frac{y_2 - y_1}{x_2 - x_1}",
+          "type": "formula"
+        },
+        {
+          "text": "Então a interceptação y vem do primeiro ponto:",
+          "type": "p"
+        },
+        {
+          "tex": "b = y_1 - mx_1",
+          "type": "formula"
+        },
+        {
+          "text": "Com m e b conhecidos, a reta pode ser escrita na forma inclinação-interseção e na forma ponto-inclinação:",
+          "type": "p"
+        },
+        {
+          "tex": "y = mx + b",
+          "type": "formula"
+        },
+        {
+          "tex": "y - y_1 = m(x - x_1)",
+          "type": "formula"
+        },
+        {
+          "text": "A forma padrão usa coeficientes inteiros, Ax + By = C:",
+          "type": "p"
+        },
+        {
+          "tex": "Ax + By = C",
+          "type": "formula"
+        },
+        {
+          "text": "A forma geral é construída diretamente a partir dos dois pontos e funciona também para linhas verticais, porque nunca se divide pela mudança horizontal:",
+          "type": "p"
+        },
+        {
+          "tex": "(y_1 - y_2)x + (x_2 - x_1)y = x_2y_1 - x_1y_2",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Símbolo",
+            "Significado"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Inclinação da reta"
+            ],
+            [
+              "<em>b</em>",
+              "Intercepto y"
+            ],
+            [
+              "<em>x&#8321;, y&#8321;</em>",
+              "Coordenadas do primeiro ponto"
+            ],
+            [
+              "<em>x&#8322;, y&#8322;</em>",
+              "Coordenadas do segundo ponto"
+            ],
+            [
+              "<em>A, B, C</em>",
+              "Coeficientes inteiros do formulário padrão"
+            ]
+          ],
+          "type": "table"
+        }
+      ],
+      "h2": "Fórmulas de equação de uma linha",
+      "id": "equation-of-a-line-formulas"
+    },
+    {
+      "blocks": [
+        {
+          "text": "A partir de dois pontos",
+          "type": "h3"
+        },
+        {
+          "text": "Escolha o modo Dois Pontos e insira ambos os pontos. A calculadora encontra a inclinação, depois a interceptação em y e, em seguida, escreve a linha na forma inclinação-interceptação, ponto-inclinação, padrão e geral. Arraste qualquer ponto do gráfico para alterar a linha e observe todos os quatro formulários serem atualizados juntos.",
+          "type": "p"
+        },
+        {
+          "text": "A partir de um ponto e uma inclinação",
+          "type": "h3"
+        },
+        {
+          "text": "Escolha o modo Ponto e Inclinação e insira um ponto e a inclinação. A calculadora encontra a interceptação y de b = y₁ − mx₁ e escreve as mesmas quatro formas.",
+          "type": "p"
+        }
+      ],
+      "h2": "Como usar a equação de uma calculadora linear",
+      "id": "how-to-use"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Cada exemplo abaixo mostra o cálculo completo. Selecione &ldquo;Tente este exemplo&rdquo; para carregá-lo na calculadora acima.",
+          "type": "p"
+        },
+        {
+          "answer": "Resposta: y = 2x + 1, y − 3 = 2(x − 1) e 2x − y = −1 - todos na mesma linha.",
+          "given": "Dado: (1, 3) e (4, 9).",
+          "mode": "two-points",
+          "steps": [
+            "Encontre a inclinação: m = (9 − 3) / (4 − 1) = 6 / 3 = 2.",
+            "Encontre a interceptação y: b = 3 − 2 × 1 = 1.",
+            "Forma de interceptação de inclinação: y = 2x + 1.",
+            "Forma ponto-inclinação: y − 3 = 2(x − 1).",
+            "Forma padrão e geral: 2x − y = −1."
+          ],
+          "title": "Exemplo 1 — Dois pontos, todas as quatro formas",
+          "type": "example",
+          "values": {
+            "x1": "1",
+            "x2": "4",
+            "y1": "3",
+            "y2": "9"
+          }
+        },
+        {
+          "answer": "Resposta: x = 4. A inclinação é indefinida.",
+          "given": "Dado: (4, 1) e (4, 7).",
+          "mode": "two-points",
+          "steps": [
+            "As coordenadas x são iguais, portanto o percurso é 0 e a inclinação é indefinida.",
+            "A linha é vertical, portanto não tem forma de interceptação de inclinação ou inclinação de ponto.",
+            "A forma geral dá x = 4."
+          ],
+          "title": "Exemplo 2 — linha vertical",
+          "type": "example",
+          "values": {
+            "x1": "4",
+            "x2": "4",
+            "y1": "1",
+            "y2": "7"
+          }
+        },
+        {
+          "answer": "Resposta: y = 5. A inclinação é 0 e a linha é horizontal.",
+          "given": "Dado: (0, 5) e (3, 5).",
+          "mode": "two-points",
+          "steps": [
+            "Encontre a inclinação: m = (5 − 5) / (3 − 0) = 0 / 3 = 0.",
+            "Encontre a interceptação y: b = 5 − 0 × 0 = 5.",
+            "A forma de interceptação de inclinação é y = 0x + 5, que simplifica para y = 5."
+          ],
+          "title": "Exemplo 3 — linha horizontal",
+          "type": "example",
+          "values": {
+            "x1": "0",
+            "x2": "3",
+            "y1": "5",
+            "y2": "5"
+          }
+        }
+      ],
+      "h2": "Exemplos de calculadora de equação de linha",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Linhas verticais.** Quando ambos os pontos compartilham a mesma coordenada x, a inclinação é indefinida e a reta é x = a. Não existe forma de interceptação de inclinação ou inclinação de ponto, mas as formas padrão e geral ainda funcionam.",
+          "type": "p"
+        },
+        {
+          "text": "**Linhas horizontais.** Quando ambos os pontos compartilham a mesma coordenada y, a inclinação é 0 e a linha é y = b. Não tem nenhuma interceptação x única, a menos que b = 0, caso em que a linha é o próprio eixo x.",
+          "type": "p"
+        },
+        {
+          "text": "**Pontos idênticos.** Dois pontos idênticos não determinam uma linha única, portanto não há equação a ser encontrada.",
+          "type": "p"
+        }
+      ],
+      "h2": "Casos especiais e limitações",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "encontre a inclinação de uma linha de dois pontos, uma equação ou elevação e percurso.",
+              "href": "/",
+              "name": "Calculadora de inclinação"
+            },
+            {
+              "description": "escreva uma linha que passa por um ponto conhecido com uma inclinação conhecida.",
+              "href": "/point-slope-form-calculator/",
+              "name": "Calculadora da forma ponto-inclinação"
+            },
+            {
+              "description": "escreva uma linha como y = mx + b.",
+              "href": "/slope-intercept-form-calculator/",
+              "name": "Calculadora da forma inclinação-intercepto"
+            },
+            {
+              "description": "encontrar uma linha paralela ou perpendicular a uma determinada linha que passa por um ponto.",
+              "href": "/parallel-perpendicular-line-calculator/",
+              "name": "Calculadora de retas paralelas e perpendiculares"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Calculadoras relacionadas",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Perguntas frequentes",
+    "items": [
+      {
+        "answer": "Primeiro encontre a inclinação com m = (y₂ − y₁) / (x₂ − x₁). Em seguida, encontre a interceptação y com b = y₁ − mx₁. A equação é y = mx + b. Por exemplo, os pontos (1, 3) e (4, 9) fornecem m = 2 eb = 1, então a equação é y = 2x + 1.",
+        "question": "Como você encontra a equação de uma reta de dois pontos?"
+      },
+      {
+        "answer": "A mesma linha pode ser escrita na forma inclinação-interceptação (y = mx + b), forma ponto-inclinação (y − y₁ = m(x − x₁)), forma padrão (Ax + By = C) e forma geral ((y₁ − y₂)x + (x₂ − x₁)y = x₂y₁ − x₁y₂). Cada forma mostra a mesma linha de um ângulo diferente: a forma inclinação-interceptação mostra a inclinação e a interceptação, a forma ponto-inclinação mostra um ponto e a inclinação, e as formas padrão e gerais usam coeficientes inteiros.",
+        "question": "Quais são as diferentes formas da equação de uma reta?"
+      },
+      {
+        "answer": "Uma linha vertical tem a equação x = a, onde a é a coordenada x compartilhada por todos os pontos da linha. Por exemplo, os pontos (4, 1) e (4, 7) fornecem a reta x = 4. Uma linha vertical não tem inclinação, portanto não tem forma de interceptação de inclinação ou inclinação de ponto.",
+        "question": "Como você encontra a equação de uma linha vertical?"
+      },
+      {
+        "answer": "A forma geral construída a partir de dois pontos (x₁, y₁) e (x₂, y₂) é (y₁ − y₂)x + (x₂ − x₁)y = x₂y₁ − x₁y₂. Funciona para todas as linhas, inclusive linhas verticais, porque nunca se divide pela mudança horizontal. Após simplificar, corresponde à forma padrão Ax + By = C.",
+        "question": "Qual é a forma geral de uma linha?"
+      },
+      {
+        "answer": "Sim. As formas são rearranjos umas das outras, e não linhas diferentes. Para os pontos (1, 3) e (4, 9), y = 2x + 1, y − 3 = 2(x − 1) e 2x − y = −1 todos descrevem a mesma linha: qualquer ponto que satisfaça um satisfaz todos eles.",
+        "question": "Todos os formulários descrevem a mesma linha?"
+      },
+      {
+        "answer": "Dois pontos idênticos não determinam uma reta única – um número infinito de retas passa por um único ponto – portanto não há equação a ser encontrada. A calculadora informa que os pontos não determinam uma linha única.",
+        "question": "E se os dois pontos forem iguais?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Como usar a equação de uma calculadora linear",
+    "steps": [
+      {
+        "name": "A partir de dois pontos",
+        "text": "Escolha o modo Dois Pontos e insira ambos os pontos. A calculadora encontra a inclinação, depois a interceptação em y e, em seguida, escreve a linha na forma inclinação-interceptação, ponto-inclinação, padrão e geral. Arraste qualquer ponto do gráfico para alterar a linha e observe todos os quatro formulários serem atualizados juntos."
+      },
+      {
+        "name": "A partir de um ponto e uma inclinação",
+        "text": "Escolha o modo Ponto e Inclinação e insira um ponto e a inclinação. A calculadora encontra a interceptação y de b = y₁ − mx₁ e escreve as mesmas quatro formas."
+      }
+    ]
+  },
+  "tryIt": "Teste este exemplo",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Início"
+    },
+    {
+      "label": "Calculadora de equação da reta"
+    }
+  ],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nO conteúdo matemático desta página segue o CalculatorSlope\npadrões editoriais: fórmulas são verificadas, exemplos são trabalhados\nda própria calculadora, e casos especiais são indicados claramente.\nConsulte a Política Editorial <a href=\"/editorial-policy/\">E</a> para saber como\nfórmulas e exemplos são verificados."
+}

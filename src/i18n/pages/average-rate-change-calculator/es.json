@@ -1,0 +1,321 @@
+{
+  "slug": "average-rate-change-calculator",
+  "title": "Calculadora de tasa media de cambio – Pasos y gráfica 2027",
+  "description": "Calcula la tasa media de cambio de una función en un intervalo, o entre dos puntos, en 2027. Observa f(a), f(b), Δx, Δy, la recta secante y los pasos.",
+  "h1": "Calculadora de tasa media de cambio",
+  "lead": "La **Calculadora de tasa de cambio promedio** encuentra la tasa de cambio promedio de una función en un intervalo o entre dos puntos. Ve los valores de la función en ambos puntos finales, los cambios en x y f(x), la recta secante y el funcionamiento completo paso a paso.",
+  "calculator": {
+    "ui": {
+      "heading": "Calculadora de tasa de cambio promedio",
+      "modeTabsLabel": "Modo de calculadora",
+      "functionTab": "Función + Intervalo",
+      "twoPointsTab": "Dos puntos",
+      "functionLabel": "Función f(x)",
+      "functionHint": "Introduce una función de x, por ejemplo x^2, 2x + 3, sin(x) o sqrt(x). Soportado: + − × ÷ ^, paréntesis, sin, cos, tan, sqrt, abs, log, ln, exp, pi, e.",
+      "aLabel": "a (inicio del intervalo)",
+      "bLabel": "b (fin del intervalo)",
+      "labelA": "a",
+      "labelFa": "f(a)",
+      "labelB": "b",
+      "labelFb": "f(b)",
+      "inputFormatHint": "Introduce un número, decimal o fracción. Los puntos finales deben ser diferentes y la función debe estar definida en ambos.",
+      "twoPointsHint": "Introduce los valores de x de los dos puntos finales y los valores de la función en esos puntos. La tasa promedio es el cambio en el valor de la función dividido por el cambio en x.",
+      "firstPointLegend": "Primer punto (a, f(a))",
+      "secondPointLegend": "Segundo punto (b, f(b))",
+      "calculate": "Calcular la tasa de cambio",
+      "reset": "Restablecer",
+      "tryExample": "Probar un ejemplo",
+      "resultsHeading": "Resultado",
+      "resultEmpty": "Introduce una función y un intervalo para calcular la tasa de cambio promedio.",
+      "resultLabel": "Tasa media de cambio",
+      "primaryNote": "Tasa de cambio promedio durante el intervalo: la pendiente de la recta secante, no la tasa instantánea.",
+      "copyButton": "Copiar resultado",
+      "graphSummary": "Gráfica",
+      "zoomIn": "Acercar",
+      "zoomOut": "Alejar",
+      "graphReset": "Restablecer gráfica",
+      "detailsSummary": "Resultados detallados",
+      "resFunctionLabel": "Función",
+      "resFaLabel": "f(a)",
+      "resFbLabel": "f(b)",
+      "resDeltaXLabel": "Cambio en x (Δx)",
+      "resDeltaYLabel": "Cambio en f(x) (Δy)",
+      "resRateLabel": "Tasa media de cambio",
+      "resRateDecimalLabel": "Tasa media (decimal)",
+      "stepsHeading": "Solución paso a paso",
+      "stepsEmpty": "Los pasos de cálculo aparecerán aquí después de calcular la tasa de cambio promedio.",
+      "copySuccess": "Copiado al portapapeles.",
+      "copyFailed": "No se pudo copiar; selecciona los resultados manualmente.",
+      "copyTitle": "Calculadora de tasa de cambio promedio - CalculatorSlope",
+      "errorEmpty": "Comprueba los datos anteriores: la tarifa promedio aún no se puede calcular.",
+      "graphDescEmpty": "Aún no se muestra ningún gráfico. Introduce valores válidos para dibujar la función.",
+      "statusReset": "Reinicio de la calculadora. Introduce valores para calcular la tasa de cambio promedio.",
+      "graphAriaLabel": "Gráfico de funciones interactivo",
+      "graphTitle": "Gráfico de funciones",
+      "graphDescription": "Gráfico interactivo que muestra la función y la recta secante que pasa por los dos puntos finales del intervalo. Arrastra un punto final a lo largo de la curva para cambiar el intervalo o use las teclas de flecha cuando un punto esté enfocado.",
+      "graphRateLabel": "Tasa promedio = {rate}",
+      "graphEndpointAriaDraggable": "Punto final {tag} en ({x}, {y}). Utiliza las teclas de flecha para moverlo a lo largo de la curva.",
+      "graphEndpointAriaStatic": "Punto final {tag} en ({x}, {y})",
+      "graphEmptyText": "Introduce una función y un intervalo para dibujar la gráfica."
+    },
+    "templates": {
+      "errorEndpointsEqual": "Los extremos del intervalo deben ser diferentes.",
+      "errorFunctionUndefined": "La función no está definida en uno o ambos extremos del intervalo.",
+      "errorEndpointA": "Punto final a: {error}",
+      "errorEndpointB": "Punto final b: {error}",
+      "stepNumberedTitle": "Paso {n}: {title}",
+      "stepTitleIdentifyPoints": "Identifica los dos puntos.",
+      "stepIdentifyPointsDetail": "El intervalo va desde a = {a} hasta b = {b}, siendo f(a) = {fa} y f(b) = {fb}. Los dos puntos son ({a}, {fa}) y ({b}, {fb}).",
+      "stepTitleRateFormula": "Escribe la fórmula de la tasa de cambio promedio.",
+      "rateFormula": "Tasa de cambio promedio = [f(b) − f(a)] / (b − a)",
+      "stepRateFormulaDetail": "La tasa de cambio promedio es el cambio en el valor de la función dividido por el cambio en x.",
+      "stepTitleSubstitute": "Sustituir los valores",
+      "stepSubstituteSub": "[f(b) − f(a)] / (b − a) = ({fb} − {fa}) / ({b} − {a}).",
+      "stepSubstituteDetail": "Reemplace f(a) y f(b) con los valores de la función en los puntos finales.",
+      "stepTitleChanges": "Calcular los cambios",
+      "stepChangesSub": "Δy = f(b) − f(a) = {deltaY}; Δx = b − a = {deltaX}.",
+      "stepChangesDetail": "Δy es el cambio en el valor de la función; Δx es la longitud del intervalo.",
+      "stepTitleDivide": "Divide y expresa el resultado.",
+      "stepDivideSub": "Tasa promedio = Δy / Δx = {deltaY} / {deltaX} = {rate}.",
+      "stepDivideDetail": "Ésta es la tasa de cambio promedio durante el intervalo (la pendiente de la recta secante), no la tasa de cambio instantánea en un solo punto.",
+      "stepDivideResult": "Tasa de cambio promedio = {rate}.",
+      "stepTitleIdentifyFunction": "Identificar la función y el intervalo.",
+      "stepIdentifyFunctionDetail": "La función es f(x) = {fn} y el intervalo es [{a}, {b}].",
+      "stepTitleEvaluate": "Evaluar la función en los puntos finales.",
+      "stepEvaluateSub": "f({a}) = {fa}; f({b}) = {fb}.",
+      "stepEvaluateDetail": "Ambos puntos finales deben estar dentro del dominio de la función; de lo contrario, no se podrá calcular la tasa promedio.",
+      "stepSubstituteFunctionDetail": "Reemplace f(a) y f(b) con los valores que se encuentran en el paso 2.",
+      "primaryDecimal": "Aproximación decimal: {value}",
+      "graphDescFunction": "Gráfica de f(x) = {fn} con la recta secante que pasa por ({ax}, {ay}) y ({bx}, {by}). La tasa de cambio promedio es {rate}.",
+      "graphDescTwoPoints": "Gráfica de los puntos ({ax}, {ay}) y ({bx}, {by}) con la recta secante entre ellos. La tasa de cambio promedio es {rate}.",
+      "resFunction": "f(x) = {fn}",
+      "resFa": "f({a}) = {fa}",
+      "resFb": "f({b}) = {fb}",
+      "statusRate": "La tasa de cambio promedio es {rate}.",
+      "copyFunction": "Función: f(x) = {fn}",
+      "copyModeTwoPoints": "Modo: Dos Puntos",
+      "copyInterval": "Intervalo: [{a}, {b}]",
+      "copyValues": "f(a) = {fa}, f(b) = {fb}",
+      "copyDeltas": "Δx = {dx}, Δy = {dy}",
+      "copyRate": "Tasa de cambio promedio: {rate}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Diagrama de la calculadora de tasa de cambio promedio: tasa de cambio promedio 4 sobre [1, 3] para f(x) = x²",
+          "caption": "Calculadora de tasa de cambio promedio: tasa de cambio promedio 4 sobre [1, 3] para f(x) = x²",
+          "height": 300,
+          "src": "/images/average-rate-change-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "La tasa de cambio promedio de una función durante un intervalo indica qué tan rápido cambia, en promedio, el valor de la función a medida que x se mueve de un extremo del intervalo al otro. Es el cambio en el valor de la función dividido por el cambio en x: la misma idea que la pendiente, aplicada a una función en un intervalo en lugar de una línea recta entre dos puntos.",
+          "type": "p"
+        },
+        {
+          "text": "En el gráfico, la tasa de cambio promedio es la pendiente de la línea secante: la línea recta que une los dos puntos (a, f(a)) y (b, f(b)) de la curva. Una tasa promedio positiva significa que la función aumentó en equilibrio durante el intervalo; uno negativo significa que cayó; cero significa que terminó en el mismo valor en el que comenzó.",
+          "type": "p"
+        }
+      ],
+      "h2": "¿Cuál es la tasa de cambio promedio?",
+      "id": "what-is-average-rate-of-change"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "\\text{Tasa media de cambio} = \\frac{f(b) - f(a)}{b - a}",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Símbolo",
+            "Significado"
+          ],
+          "rows": [
+            [
+              "<em>f(x)</em>",
+              "La función cuya tasa de cambio se mide."
+            ],
+            [
+              "<em>a</em>",
+              "Inicio del intervalo (primer valor de x)"
+            ],
+            [
+              "<em>b</em>",
+              "Fin del intervalo (segundo valor de x)"
+            ],
+            [
+              "<em>f(a), f(b)</em>",
+              "Valores de función en los puntos finales."
+            ],
+            [
+              "<em>&Delta;y = f(b) &minus; f(a)</em>",
+              "Cambio en el valor de la función."
+            ],
+            [
+              "<em>&Delta;x = b &minus; a</em>",
+              "Longitud del intervalo (no debe ser cero)"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "Los puntos finales deben ser diferentes (a &ne; b) y la función debe estar definida y finita en ambos puntos finales. El resultado es un promedio de todo el intervalo: no dice nada sobre cómo se comportó la función en el medio.",
+          "type": "p"
+        }
+      ],
+      "h2": "Fórmula de tasa de cambio promedio",
+      "id": "average-rate-of-change-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "De una función y un intervalo",
+          "type": "h3"
+        },
+        {
+          "text": "Elige el modo Función + Intervalo, introduce la función, por ejemplo x^2 o 2x + 3, luego introduce los puntos finales ayby ​​pulsa Calcular tasa de cambio. La calculadora evalúa f(a) y f(b), los sustituye en la fórmula y muestra los cambios &Delta;x y &Delta;y junto a la recta secante en el gráfico. Arrastra cualquiera de los puntos finales a lo largo de la curva para cambiar el intervalo o edite los puntos finales directamente.",
+          "type": "p"
+        },
+        {
+          "text": "A partir de dos puntos",
+          "type": "h3"
+        },
+        {
+          "text": "Elige el modo Dos puntos e introduce a y f(a) para el primer punto, luego b y f(b) para el segundo. La tasa promedio es (f(b) &minus; f(a)) / (b &minus; a): la pendiente entre los dos puntos. Utiliza este modo cuando ya conozca los valores de la función y no necesite ingresar la función en sí.",
+          "type": "p"
+        }
+      ],
+      "h2": "Cómo utilizar la calculadora de tasa de cambio promedio",
+      "id": "how-to-calculate-average-rate-of-change"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Cada ejemplo a continuación muestra el cálculo completo. Selecciona &ldquo;Try This Ejemplo&rdquo; para cargarlo en la calculadora de arriba.",
+          "type": "p"
+        },
+        {
+          "html": "<div class=\"example-list\"><article class=\"example-card\"><h3>Ejemplo 1: función cuadrática</h3><p class=\"example-given\">Dado: f(x) = x&sup2;, en el intervalo [1, 3].</p><ol><li>Evaluar en los puntos finales: f(1) = 1&sup2; = 1; f(3) = 3&sup2; = 9.</li><li>Sustituya en la fórmula: [f(3) &minus; f(1)] / (3 &minus; 1) = (9 &minus; 1) / (3 &minus; 1).</li><li>Calcula los cambios: &Delta;y = 8, &Delta;x = 2.</li><li>Dividir: 8 / 2 = 4.</li></ol><p><span class=\"example-answer\">Respuesta: la tasa de cambio promedio es 4.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-rate-example=\"quadratic\">Prueba este ejemplo</button></article><article class=\"example-card\"><h3>Ejemplo 2: función lineal, tasa constante</h3><p class=\"example-given\">Dado: f(x) = 2x + 3, en el intervalo [0, 4].</p><ol><li>Evaluar en los puntos finales: f(0) = 3; f(4) = 2 &times; 4 + 3 = 11.</li><li>Sustituya en la fórmula: [f(4) &minus; f(0)] / (4 &minus; 0) = (11 &minus; 3) / (4 &minus; 0).</li><li>Calcula los cambios: &Delta;y = 8, &Delta;x = 4.</li><li>Dividir: 8 / 4 = 2.</li></ol><p><span class=\"example-answer\">Respuesta: la tasa de cambio promedio es 2. Una función lineal tiene la misma tasa promedio en cada intervalo.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-rate-example=\"linear\">Prueba este ejemplo</button></article><article class=\"example-card\"><h3>Ejemplo 3: dos puntos</h3><p class=\"example-given\">Dados: los puntos (0, 3) y (4, 11).</p><ol><li>El cambio en el valor de la función es &Delta;y = 11 &minus; 3 = 8.</li><li>El cambio en x es &Delta;x = 4 &minus; 0 = 4.</li><li>Dividir: tasa promedio = &Delta;y / &Delta;x = 8 / 4 = 2.</li></ol><p><span class=\"example-answer\">Respuesta: la tasa de cambio promedio es 2.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-rate-example=\"two-points\">Prueba este ejemplo</button></article></div>",
+          "type": "html"
+        }
+      ],
+      "h2": "Ejemplos de calculadora de tasa de cambio promedio",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "La tasa de cambio promedio se mide durante un intervalo y su gráfica es la recta secante que pasa por los dos puntos finales. La tasa de cambio instantánea (la derivada) se mide en un solo punto y su gráfica es la línea tangente en ese punto. Los dos concuerdan sólo cuando la función es lineal, o en el límite cuando el intervalo se reduce a un punto. Esta calculadora encuentra únicamente la tasa promedio; no calcula derivadas.",
+          "type": "p"
+        }
+      ],
+      "h2": "Tasa promedio versus tasa instantánea",
+      "id": "average-vs-instantaneous"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Puntos finales iguales.** Cuando a = b, el intervalo tiene longitud cero y la fórmula se divide por cero. Los puntos finales deben ser diferentes.",
+          "type": "p"
+        },
+        {
+          "text": "**Indefinido en un punto final.** Si f no está definido o no es finito en aob (por ejemplo, 1/x en x = 0, o sqrt(x) en un x negativo), la tasa promedio no se puede calcular en ese intervalo. Elige puntos finales dentro del dominio de la función.",
+          "type": "p"
+        },
+        {
+          "text": "**Discontinuidades dentro del intervalo.** La tasa promedio todavía está definida cuando la función se define en ambos puntos finales, incluso si salta entre ellos, pero el número único dice muy poco sobre el comportamiento dentro del intervalo. El gráfico rompe la curva en los espacios en lugar de unirse a través de ellos.",
+          "type": "p"
+        },
+        {
+          "text": "**Redondeo.** Los valores de las funciones se calculan en aritmética de punto flotante. Los resultados que no se pueden escribir exactamente en unos pocos decimales se marcan con &asymp;, por lo que un valor redondeado nunca se presenta como exacto.",
+          "type": "p"
+        }
+      ],
+      "h2": "Casos especiales y limitaciones",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "encuentra la pendiente desde dos puntos, una ecuación o levántese y corra, con un gráfico interactivo y soluciones paso a paso.",
+              "href": "/",
+              "name": "Calculadora de pendientes"
+            },
+            {
+              "description": "encuentra la pendiente a partir de una tabla de valores, comprueba si los puntos son colineales y lee las pendientes de los intervalos.",
+              "href": "/table-slope-calculator/",
+              "name": "Calculadora de pendiente a partir de tabla y gráfica"
+            },
+            {
+              "description": "halla todas las formas de una recta a partir de dos puntos.",
+              "href": "/line-equation-calculator/",
+              "name": "Calculadora de ecuación de una recta"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Calculadoras relacionadas",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Preguntas frecuentes",
+    "items": [
+      {
+        "answer": "La tasa de cambio promedio de una función f durante el intervalo [a, b] es [f(b) − f(a)] / (b − a): el cambio en el valor de la función dividido por el cambio en x. Es la pendiente de la recta secante que une los puntos (a, f(a)) y (b, f(b)) en la gráfica de la función.",
+        "question": "¿Cuál es la tasa de cambio promedio?"
+      },
+      {
+        "answer": "La tasa de cambio promedio describe un intervalo completo: es la pendiente de la recta secante entre los dos puntos finales. La tasa de cambio instantánea (la derivada) describe un solo punto: es la pendiente de la recta tangente en ese punto. A medida que el intervalo se reduce hacia un punto, la tasa promedio se acerca a la tasa instantánea, pero no son lo mismo.",
+        "question": "¿En qué se diferencia la tasa de cambio promedio de la tasa de cambio instantánea?"
+      },
+      {
+        "answer": "La tasa promedio no se puede calcular porque f(a) o f(b) no existe. Por ejemplo, f(x) = 1/x no está definido en x = 0, y f(x) = sqrt(x) no está definido para x negativo. Elige un intervalo cuyos puntos finales estén ambos dentro del dominio de la función.",
+        "question": "¿Qué sucede cuando la función no está definida en un punto final?"
+      },
+      {
+        "answer": "Sí. Una tasa promedio negativa significa que la función disminuyó durante el intervalo en balance; una tasa promedio cero significa f(b) = f(a), por lo que la función terminó donde comenzó, incluso si subió y bajó en el medio.",
+        "question": "¿Puede la tasa de cambio promedio ser negativa o cero?"
+      },
+      {
+        "answer": "Para una función lineal como f(x) = 2x + 3, la gráfica es una línea recta con pendiente 2, por lo que la línea secante entre dos puntos cualesquiera es esa misma línea. La tasa promedio es 2 en cada intervalo, que también es la pendiente de la función.",
+        "question": "¿Por qué la tasa promedio de una función lineal es siempre la misma?"
+      },
+      {
+        "answer": "Cuando a = b, la fórmula se convierte en [f(a) − f(a)] / (a ​​− a) = 0 / 0, que no está definida. Los puntos finales del intervalo deben ser diferentes. La calculadora informa esto como un error en lugar de mostrar un número.",
+        "question": "¿Qué sucede cuando los dos puntos finales son iguales?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Cómo utilizar la calculadora de tasa de cambio promedio",
+    "steps": [
+      {
+        "name": "De una función y un intervalo",
+        "text": "Elige el modo Función + Intervalo, introduce la función, por ejemplo x^2 o 2x + 3, luego introduce los puntos finales ayby ​​pulsa Calcular tasa de cambio. La calculadora evalúa f(a) y f(b), los sustituye en la fórmula y muestra los cambios Δx y Δy junto a la recta secante en el gráfico. Arrastra cualquiera de los puntos finales a lo largo de la curva para cambiar el intervalo o edite los puntos finales directamente."
+      },
+      {
+        "name": "A partir de dos puntos",
+        "text": "Elige el modo Dos puntos e introduce a y f(a) para el primer punto, luego b y f(b) para el segundo. La tasa promedio es (f(b) − f(a)) / (b − a): la pendiente entre los dos puntos. Utiliza este modo cuando ya conozca los valores de la función y no necesite ingresar la función en sí."
+      }
+    ]
+  },
+  "tryIt": "Prueba este ejemplo",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Inicio"
+    },
+    {
+      "label": "Calculadora de tasa media de cambio"
+    }
+  ],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nEl contenido matemático de esta página sigue el CalculatorSlope\nEstándares editoriales: se verifican fórmulas, se trabajan ejemplos\ndesde la propia calculadora, y los casos especiales se indican claramente."
+}

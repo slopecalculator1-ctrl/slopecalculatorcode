@@ -1,0 +1,434 @@
+{
+  "slug": "parallel-perpendicular-line-calculator",
+  "title": "Kalkulator Garis Sejajar dan Tegak Lurus – Panduan 2027",
+  "description": "Temukan garis yang sejajar atau tegak lurus dengan garis acuan melalui titik yang diberikan pada 2027. Masukkan kemiringan, persamaan, atau dua titik — dengan langkah dan grafik.",
+  "h1": "Kalkulator Garis Sejajar dan Tegak Lurus",
+  "lead": "**Kalkulator Garis Sejajar dan Tegak Lurus** menemukan garis yang sejajar atau tegak lurus dengan garis acuan melalui titik yang diberikan. Masukkan garis acuan sebagai kemiringan, persamaan, atau dua titik.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Kalkulator garis sejajar dan tegak lurus",
+      "modeLabel": "Mode kalkulator",
+      "modeParallel": "Sejajar",
+      "modePerpendicular": "Tegak Lurus",
+      "refLabel": "Input garis acuan",
+      "refSlopePoint": "Kemiringan & Titik",
+      "refEquationPoint": "Persamaan & Titik",
+      "refTwoPoints": "Dua Titik",
+      "refSlopeLabel": "Kemiringan acuan",
+      "refVerticalLabel": "Garis acuan vertikal",
+      "inputHint": "Masukkan angka, desimal, atau pecahan. Centang kotak sebagai gantinya jika garis acuannya vertikal.",
+      "refPointLegend": "Titik pada garis acuan",
+      "refEqLabel": "Persamaan acuan",
+      "equationHint": "Masukkan persamaan seperti y = 2x + 1, 2x + 4y = 12, atau x = 4.",
+      "refFirstLegend": "Titik pertama pada garis acuan",
+      "refSecondLegend": "Titik kedua pada garis acuan",
+      "twoPointsHint": "Masukkan dua titik berbeda pada garis acuan.",
+      "throughLegend": "Titik yang dilewati garis baru",
+      "calculateButton": "Hitung Garis",
+      "resetButton": "Atur Ulang",
+      "tryExampleButton": "Coba Contoh",
+      "resultsHeading": "Hasil",
+      "resultEmptyInitial": "Masukkan garis acuan dan satu titik untuk menghitung garis baru.",
+      "resultLabel": "Garis baru",
+      "copyButton": "Salin Hasil",
+      "graphSummary": "Grafik",
+      "detailsSummary": "Hasil terperinci",
+      "detailRefSlope": "Kemiringan acuan",
+      "detailRefEquation": "Persamaan acuan",
+      "detailNewSlope": "Kemiringan baru",
+      "detailNewEquation": "Persamaan baru",
+      "detailRelationship": "Hubungan",
+      "detailIntersection": "Titik potong",
+      "stepsHeading": "Solusi langkah demi langkah",
+      "stepsEmpty": "Langkah perhitungan akan muncul di sini setelah Anda menghitung garis.",
+      "graphAriaLabel": "Grafik interaktif garis sejajar dan tegak lurus",
+      "graphTitle": "Grafik garis sejajar dan tegak lurus",
+      "graphDescription": "Grafik interaktif yang menampilkan garis acuan dan garis sejajar atau tegak lurus yang dihitung. Seret titik yang dilewati untuk memindahkan garis baru.",
+      "graphEmptyText": "Masukkan nilai untuk menggambar garis."
+    },
+    "templates": {
+      "errorDegenerateAll": "Persamaan ini dipenuhi oleh setiap titik, sehingga tidak menentukan satu garis lurus yang unik.",
+      "errorDegenerateNone": "Persamaan ini tidak memiliki solusi, sehingga tidak mewakili garis lurus.",
+      "errorNotUniqueLine": "Persamaan ini tidak mewakili garis lurus yang unik.",
+      "errorDistinctPoints": "Masukkan dua titik berbeda untuk menentukan garis yang unik.",
+      "errorEmpty": "Periksa input di atas — garis baru belum dapat dihitung.",
+      "graphDescEmpty": "Belum ada garis yang ditampilkan. Masukkan nilai yang valid untuk menggambar garis acuan dan garis baru.",
+      "graphDescCoincident": "Grafik garis acuan {ref} dan garis {mode} {new} melalui {point}. Garis-garis itu berimpit.",
+      "graphDescIntersection": "Grafik garis acuan {ref} dan garis {mode} {new} melalui {point}. Garis-garis itu berpotongan di {intersection}.",
+      "graphDescParallel": "Grafik garis acuan {ref} dan garis {mode} {new} melalui {point}. Garis-garis itu sejajar dan tidak pernah berpotongan.",
+      "graphModeParallel": "sejajar",
+      "graphModePerpendicular": "tegak lurus",
+      "primarySubVertical": "Kemiringan baru: tidak terdefinisi (garis vertikal)",
+      "primarySub": "Kemiringan baru: {slope} (desimal {decimal})",
+      "primaryNoteCoincident": "Berimpit — garis baru adalah garis yang sama dengan garis acuan.",
+      "primaryNoteParallel": "Garis sejajar — kemiringan yang sama, dan garis-garis tidak pernah berpotongan.",
+      "primaryNotePerp": "Garis tegak lurus — bertemu pada sudut siku-siku di {point}.",
+      "detailSlopeUndefined": "Tidak terdefinisi",
+      "relationshipCoincident": "Berimpit",
+      "relationshipParallel": "Sejajar",
+      "relationshipPerp": "Tegak Lurus",
+      "intersectionCoincident": "Tak berhingga (garis yang sama)",
+      "intersectionNone": "Tidak ada (garis sejajar tidak pernah bertemu)",
+      "statusResult": "Garis baru: {equation}.",
+      "statusReset": "Kalkulator diatur ulang. Masukkan nilai untuk menghitung garis sejajar atau tegak lurus.",
+      "copyTitle": "Kalkulator Garis Sejajar dan Tegak Lurus — CalculatorSlope",
+      "copyRef": "Garis acuan: {equation}",
+      "copyNewSlopeVertical": "Kemiringan baru: Tidak terdefinisi (garis vertikal)",
+      "copyNewSlope": "Kemiringan baru: {slope}",
+      "copyNewLine": "Garis baru: {equation}",
+      "copyThrough": "Titik yang dilewati: {point}",
+      "copyRelationshipCoincident": "Hubungan: Berimpit",
+      "copyIntersection": "Titik potong: {point}",
+      "copyRelationshipParallel": "Hubungan: Sejajar (tidak ada titik potong)",
+      "copySuccess": "Disalin ke papan klip.",
+      "copyFailed": "Penyalinan gagal — pilih hasilnya secara manual.",
+      "graphRefLabel": "Acuan: {equation}",
+      "graphNewLabel": "Baru: {equation}",
+      "graphIntersectionLabel": "Titik potong {point}",
+      "graphThroughAriaDraggable": "Titik yang dilewati di {point}. Gunakan tombol panah untuk memindahkannya.",
+      "graphThroughAriaStatic": "Titik yang dilewati di {point}",
+      "graphPointLabel": "P {point}",
+      "slopeTextUndefined": "tidak terdefinisi (vertikal)",
+      "stepTitleIdentifyRef": "Langkah 1: Identifikasi garis acuan",
+      "stepIdentifyRefDetail": "Garis acuannya adalah {equation}, dengan kemiringan {slope}.",
+      "stepIdentifyRefResult": "Acuan: {equation}",
+      "stepTitleParallelSlope": "Langkah 2: Temukan kemiringan sejajar",
+      "stepTitlePerpendicularSlope": "Langkah 2: Temukan kemiringan tegak lurus",
+      "formulaParallel": "m₂ = m₁",
+      "formulaPerpendicular": "m₂ = −1 / m₁",
+      "stepParallelDetail": "Garis sejajar memiliki kemiringan yang sama, sehingga kemiringan baru sama dengan kemiringan acuan.",
+      "stepPerpVerticalDetail": "Garis acuannya vertikal, sehingga garis tegak lurusnya horizontal dengan kemiringan 0. Resiprokal negatif tidak diterapkan pada kemiringan yang tidak terdefinisi.",
+      "stepPerpZeroDetail": "Garis acuannya horizontal (kemiringan 0), sehingga garis tegak lurusnya vertikal dengan kemiringan yang tidak terdefinisi. Resiprokal negatif tidak diterapkan pada kemiringan nol.",
+      "stepPerpDetail": "Kemiringan tegak lurus adalah resiprokal negatif: m₂ = −1 / {slope} = {newSlope}, dan m₁ × m₂ = −1.",
+      "stepSlopeResult": "Kemiringan baru = {slope}",
+      "stepTitlePointSlope": "Langkah 3: Gunakan bentuk titik-kemiringan melalui titik yang diberikan",
+      "formulaPointSlope": "y − y₁ = m₂(x − x₁)",
+      "stepPointSlopeVerticalSub": "Garis baru vertikal melalui {point}.",
+      "stepPointSlopeSub": "y − {y} = {slope}(x − {x})",
+      "stepPointSlopeDetail": "Garis baru melalui {point}.",
+      "stepPointSlopeResult": "Garis baru: {equation}",
+      "stepTitleRelationship": "Langkah 4: Nyatakan hubungan",
+      "stepRelationshipCoincidentDetail": "Titik yang dilewati terletak pada garis acuan dan kemiringannya sama, sehingga garis baru berimpit dengan garis acuan — garis itu sama, bukan garis sejajar yang berbeda.",
+      "stepRelationshipParallelDetail": "Kedua garis memiliki kemiringan yang sama tetapi berbeda, sehingga keduanya sejajar dan tidak pernah berpotongan.",
+      "stepRelationshipPerpDetail": "Kedua garis bertemu pada sudut siku-siku di {point}.",
+      "stepRelationshipCoincidentResult": "Garis berimpit",
+      "stepRelationshipParallelResult": "Garis sejajar — tidak ada titik potong",
+      "stepRelationshipPerpResult": "Titik potong: {point}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Diagram Kalkulator Garis Sejajar dan Tegak Lurus: garis sejajar y = 2x − 2, kemiringan tegak lurus −1/2",
+          "caption": "Kalkulator Garis Sejajar dan Tegak Lurus — garis sejajar y = 2x − 2, kemiringan tegak lurus −1/2",
+          "height": 300,
+          "src": "/images/parallel-perpendicular-line-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "**Garis sejajar** berjalan ke arah yang sama dan tidak pernah bertemu. Garis-garis itu memiliki kemiringan yang sama: jika satu garis memiliki kemiringan m, setiap garis yang sejajar dengannya juga memiliki kemiringan m. Garis sejajar yang berbeda memiliki perpotongan yang berbeda; ketika perpotongannya juga sama, garis-garis itu berimpit — garis itu sama, bukan dua garis sejajar.",
+          "type": "p"
+        },
+        {
+          "text": "**Garis tegak lurus** bertemu pada sudut siku-siku (90°). Untuk garis dengan kemiringan berhingga bukan nol, kemiringannya adalah resiprokal negatif: jika satu garis memiliki kemiringan m, garis yang tegak lurus dengannya memiliki kemiringan −1/m, dan kedua kemiringan dikalikan menjadi −1. Garis horizontal dan vertikal adalah kasus khusus: tegak lurus terhadap garis horizontal adalah vertikal, dan tegak lurus terhadap garis vertikal adalah horizontal.",
+          "type": "p"
+        }
+      ],
+      "h2": "Apa Itu Garis Sejajar dan Tegak Lurus?",
+      "id": "what-is-parallel-perpendicular"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Untuk garis sejajar, kemiringan tidak berubah:",
+          "type": "p"
+        },
+        {
+          "tex": "m_2 = m_1",
+          "type": "formula"
+        },
+        {
+          "text": "Untuk garis tegak lurus, dengan kemiringan acuan berhingga bukan nol:",
+          "type": "p"
+        },
+        {
+          "tex": "m_2 = -\\frac{1}{m_1} \\qquad m_1 m_2 = -1",
+          "type": "formula"
+        },
+        {
+          "text": "Setelah kemiringan baru m₂ diketahui, garis baru melalui titik (x₁, y₁) berasal dari bentuk titik-kemiringan:",
+          "type": "p"
+        },
+        {
+          "tex": "y - y_1 = m_2(x - x_1)",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Simbol",
+            "Arti"
+          ],
+          "rows": [
+            [
+              "<em>m₁</em>",
+              "Kemiringan garis acuan"
+            ],
+            [
+              "<em>m₂</em>",
+              "Kemiringan garis baru"
+            ],
+            [
+              "<em>x₁, y₁</em>",
+              "Titik yang dilewati garis baru"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "Resiprokal negatif hanya berlaku untuk kemiringan berhingga bukan nol. Resiprokal ini tidak pernah diterapkan pada kemiringan nol atau kemiringan yang tidak terdefinisi: tegak lurus terhadap horizontal adalah vertikal, dan tegak lurus terhadap vertikal adalah horizontal.",
+          "type": "p"
+        }
+      ],
+      "h2": "Rumus Garis Sejajar dan Tegak Lurus",
+      "id": "parallel-perpendicular-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Pilih Sejajar atau Tegak Lurus",
+          "type": "h3"
+        },
+        {
+          "text": "Gunakan tab Sejajar untuk garis dengan kemiringan yang sama, atau tab Tegak Lurus untuk garis pada sudut siku-siku terhadap garis acuan.",
+          "type": "p"
+        },
+        {
+          "text": "Jelaskan Garis Acuan",
+          "type": "h3"
+        },
+        {
+          "text": "Gunakan Kemiringan & Titik ketika Anda mengetahui kemiringan acuan dan titik pada garis; centang kotak vertikal sebagai gantinya jika garis acuannya vertikal. Gunakan Persamaan & Titik ketika Anda memiliki persamaan seperti y = 2x + 1. Gunakan Dua Titik ketika Anda memiliki dua titik pada garis acuan.",
+          "type": "p"
+        },
+        {
+          "text": "Masukkan Titik dan Hitung",
+          "type": "h3"
+        },
+        {
+          "text": "Masukkan titik yang dilewati garis baru, lalu tekan Hitung Garis. Kalkulator menampilkan kemiringan baru, persamaan garis baru, hubungan, dan titik potong saat garis bertemu. Seret titik pada grafik untuk memindahkan garis baru.",
+          "type": "p"
+        }
+      ],
+      "h2": "Cara Menggunakan Kalkulator Garis Sejajar dan Tegak Lurus",
+      "id": "how-to-calculate"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Setiap contoh di bawah menunjukkan perhitungan lengkap. Pilih &ldquo;Coba Contoh Ini&rdquo; untuk memuatnya ke kalkulator di atas.",
+          "type": "p"
+        },
+        {
+          "type": "example",
+          "title": "Contoh 1 — Garis sejajar",
+          "given": "Diketahui: garis acuan y = 2x + 1 dan titik (3, 4).",
+          "answer": "Jawaban: y = 2x − 2. Garis-garis itu sejajar dan tidak pernah berpotongan.",
+          "steps": [
+            "Kemiringan acuannya adalah 2, sehingga kemiringan sejajarnya juga 2.",
+            "Substitusikan ke dalam bentuk titik-kemiringan: y − 4 = 2(x − 3).",
+            "Sederhanakan: y = 2x − 2."
+          ],
+          "mode": "parallel",
+          "values": {},
+          "attrs": {
+            "ref": "slope-point",
+            "slope": "2",
+            "refx": "0",
+            "refy": "1",
+            "px": "3",
+            "py": "4"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Contoh 2 — Garis tegak lurus",
+          "given": "Diketahui: garis acuan y = 2x + 1 dan titik (3, 4).",
+          "answer": "Jawaban: y = −1/2x + 11/2 (ditampilkan kalkulator sebagai y = −0.5x + 5.5). Garis-garis itu bertemu di (9/5, 23/5).",
+          "steps": [
+            "Kemiringan acuannya adalah 2, sehingga kemiringan tegak lurusnya adalah −1/2.",
+            "Substitusikan ke dalam bentuk titik-kemiringan: y − 4 = −1/2(x − 3).",
+            "Sederhanakan: y = −1/2x + 11/2."
+          ],
+          "mode": "perpendicular",
+          "values": {},
+          "attrs": {
+            "ref": "slope-point",
+            "slope": "2",
+            "refx": "0",
+            "refy": "1",
+            "px": "3",
+            "py": "4"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Contoh 3 — Tegak lurus terhadap garis horizontal",
+          "given": "Diketahui: garis acuan y = 3 dan titik (2, 5).",
+          "answer": "Jawaban: x = 2. Garis-garis itu bertemu pada sudut siku-siku di (2, 3).",
+          "steps": [
+            "Kemiringan acuannya adalah 0, sehingga garisnya horizontal.",
+            "Garis tegak lurusnya vertikal melalui x = 2."
+          ],
+          "mode": "perpendicular",
+          "values": {},
+          "attrs": {
+            "ref": "slope-point",
+            "slope": "0",
+            "refx": "0",
+            "refy": "3",
+            "px": "2",
+            "py": "5"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Contoh 4 — Sejajar dengan garis vertikal",
+          "given": "Diketahui: garis acuan x = 4 dan titik (1, 2).",
+          "answer": "Jawaban: x = 1. Garis-garis itu sejajar dan tidak pernah berpotongan.",
+          "steps": [
+            "Garis acuannya vertikal, sehingga kemiringannya tidak terdefinisi.",
+            "Garis sejajar juga vertikal, melalui x = 1."
+          ],
+          "mode": "parallel",
+          "values": {},
+          "attrs": {
+            "ref": "slope-point",
+            "vertical": "true",
+            "refx": "4",
+            "refy": "0",
+            "px": "1",
+            "py": "2"
+          }
+        }
+      ],
+      "h2": "Contoh Kalkulator Garis Sejajar dan Tegak Lurus",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Garis sejajar yang berbeda tidak pernah berpotongan.** Garis sejajar dengan perpotongan berbeda tetap berjauhan selamanya. Kalkulator melaporkan tidak ada titik potong untuk mereka.",
+          "type": "p"
+        },
+        {
+          "text": "**Garis berimpit.** Ketika titik yang dilewati terletak pada garis acuan dan modenya adalah Sejajar, garis baru adalah garis yang sama dengan garis acuan — kalkulator menyatakan hal itu secara eksplisit alih-alih menyebutnya garis sejajar yang berbeda.",
+          "type": "p"
+        },
+        {
+          "text": "**Garis horizontal dan vertikal.** Tegak lurus terhadap horizontal adalah vertikal, dan tegak lurus terhadap vertikal adalah horizontal. Resiprokal negatif tidak pernah diterapkan pada kemiringan nol atau tidak terdefinisi.",
+          "type": "p"
+        },
+        {
+          "text": "**Sudut siku-siku membutuhkan skala yang sama.** Grafik menggunakan skala yang sama pada kedua sumbu, sehingga penanda sudut siku-siku untuk garis tegak lurus adalah sudut siku-siku yang sebenarnya — grafik yang diregangkan akan membuatnya tampak salah.",
+          "type": "p"
+        }
+      ],
+      "h2": "Kasus Khusus dan Batasan",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "temukan kemiringan garis dari dua titik, persamaan, atau kenaikan dan jarak datar, dengan pecahan eksak dan grafik.",
+              "href": "/",
+              "name": "Kalkulator Kemiringan"
+            },
+            {
+              "description": "temukan setiap bentuk garis dari dua titik.",
+              "href": "/line-equation-calculator/",
+              "name": "Kalkulator Persamaan Garis"
+            },
+            {
+              "description": "tulis garis melalui titik yang diketahui dengan kemiringan yang diketahui.",
+              "href": "/point-slope-form-calculator/",
+              "name": "Kalkulator Bentuk Titik-Kemiringan"
+            },
+            {
+              "description": "tulis garis sebagai y = mx + b.",
+              "href": "/slope-intercept-form-calculator/",
+              "name": "Kalkulator Bentuk Slope-Intercept"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Kalkulator Terkait",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Pertanyaan yang Sering Diajukan",
+    "items": [
+      {
+        "answer": "Gunakan kemiringan yang sama. Garis sejajar memiliki kemiringan yang sama, sehingga jika garis acuan memiliki kemiringan m, garis sejajar melalui titik (x₁, y₁) adalah y − y₁ = m(x − x₁). Misalnya, garis yang sejajar dengan y = 2x + 1 melalui (3, 4) adalah y = 2x − 2.",
+        "question": "Bagaimana cara mencari garis yang sejajar dengan garis yang diberikan?"
+      },
+      {
+        "answer": "Gunakan resiprokal negatif dari kemiringan. Jika garis acuan memiliki kemiringan berhingga bukan nol m, kemiringan tegak lurusnya adalah −1/m. Garis yang tegak lurus dengan y = 2x + 1 melalui (3, 4) memiliki kemiringan −1/2 dan persamaan y = −0.5x + 5.5.",
+        "question": "Bagaimana cara mencari garis yang tegak lurus dengan garis yang diberikan?"
+      },
+      {
+        "answer": "Garis vertikal. Garis horizontal memiliki kemiringan 0, dan resiprokal negatif tidak diterapkan pada kemiringan nol — garis tegak lurusnya vertikal, dengan kemiringan yang tidak terdefinisi. Misalnya, garis yang tegak lurus dengan y = 3 melalui (2, 5) adalah x = 2.",
+        "question": "Apa yang tegak lurus terhadap garis horizontal?"
+      },
+      {
+        "answer": "Garis horizontal. Garis vertikal memiliki kemiringan yang tidak terdefinisi, sehingga resiprokal negatif tidak diterapkan padanya — garis tegak lurusnya horizontal, dengan kemiringan 0. Misalnya, garis yang tegak lurus dengan x = 4 melalui (1, 2) adalah y = 2.",
+        "question": "Apa yang tegak lurus terhadap garis vertikal?"
+      },
+      {
+        "answer": "Garis vertikal lain. Garis yang sejajar dengan x = 4 melalui (1, 2) adalah x = 1: koordinat-x tetap konstan dan kemiringan tetap tidak terdefinisi.",
+        "question": "Apa yang sejajar dengan garis vertikal?"
+      },
+      {
+        "answer": "Garis sejajar yang berbeda tidak pernah berpotongan — garis-garis itu memiliki kemiringan yang sama tetapi perpotongan yang berbeda, sehingga tetap berjarak sama. Satu pengecualian adalah garis berimpit: ketika garis baru melewati titik pada garis acuan dengan kemiringan yang sama, garis itu sama, bukan garis sejajar yang berbeda.",
+        "question": "Apakah garis sejajar pernah berpotongan?"
+      },
+      {
+        "answer": "Garis tegak lurus selalu berpotongan di tepat satu titik, dan bertemu pada sudut siku-siku (90°). Kalkulator menampilkan titik potong dan menandai sudut siku-siku pada grafik.",
+        "question": "Di mana garis tegak lurus berpotongan?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Cara Menggunakan Kalkulator Garis Sejajar dan Tegak Lurus",
+    "steps": [
+      {
+        "name": "Pilih Sejajar atau Tegak Lurus",
+        "text": "Gunakan tab Sejajar untuk garis dengan kemiringan yang sama, atau tab Tegak Lurus untuk garis pada sudut siku-siku terhadap garis acuan."
+      },
+      {
+        "name": "Jelaskan Garis Acuan",
+        "text": "Gunakan Kemiringan & Titik ketika Anda mengetahui kemiringan acuan dan titik pada garis; centang kotak vertikal sebagai gantinya jika garis acuannya vertikal. Gunakan Persamaan & Titik ketika Anda memiliki persamaan seperti y = 2x + 1. Gunakan Dua Titik ketika Anda memiliki dua titik pada garis acuan."
+      },
+      {
+        "name": "Masukkan Titik dan Hitung",
+        "text": "Masukkan titik yang dilewati garis baru, lalu tekan Hitung Garis. Kalkulator menampilkan kemiringan baru, persamaan garis baru, hubungan, dan titik potong saat garis bertemu. Seret titik pada grafik untuk memindahkan garis baru."
+      }
+    ]
+  },
+  "tryIt": "Coba Contoh Ini",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Beranda"
+    },
+    {
+      "label": "Kalkulator Garis Sejajar dan Tegak Lurus"
+    }
+  ],
+  "authorNote": "<strong>Penulis: James Smith</strong><br />\nKonten matematika di halaman ini mengikuti CalculatorSlope\n<a href=\"/editorial-policy/\">standar editorial</a>: rumus\ndiverifikasi, contoh dikerjakan dari kalkulator itu sendiri, dan\nkasus-kasus khusus dinyatakan dengan jelas."
+}

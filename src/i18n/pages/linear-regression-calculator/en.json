@@ -1,0 +1,375 @@
+{
+  "slug": "linear-regression-calculator",
+  "title": "Linear Regression Calculator – Best-Fit Line & R² 2027",
+  "description": "Calculate the least-squares best-fit line through your data points in 2027. Get the slope, intercept, R², correlation, standard error, residuals, and plot.",
+  "h1": "Linear Regression Calculator",
+  "lead": "The **Linear Regression Calculator** finds the least-squares best-fit line through a set of data points. Enter your points in the table to get the slope, the intercept, R², the correlation, the standard error, and an interactive scatter plot with the residuals shown.",
+  "introBlocks": [
+    {
+      "type": "lead",
+      "text": "A regression line is a **best fit**, not an exact line through two points. When your points do not all lie on one straight line, no single line passes through every point — the regression line is the line that comes closest to all of them at once."
+    }
+  ],
+  "calculator": {
+    "ui": {
+      "graphBestFitLabel": "Best-fit line",
+      "graphEmptyText": "Enter at least two points to draw the scatter plot.",
+      "calculatorHeading": "Linear regression calculator",
+      "tableHint": "Enter coordinate pairs in the table. The calculator fits the least-squares best-fit line through all of them.",
+      "tablePointHeader": "Point",
+      "tableXHeader": "X",
+      "tableYHeader": "Y",
+      "tableRemoveHeader": "Remove row",
+      "addRowButton": "Add row",
+      "inputHint": "Enter a number, decimal, or fraction. At least two points are needed, and the x values cannot all be equal.",
+      "calculateButton": "Calculate Regression",
+      "resetButton": "Reset",
+      "tryExampleButton": "Try an Example",
+      "resultsHeading": "Result",
+      "resultEmptyInitial": "Enter at least two points to calculate the regression line.",
+      "copyButton": "Copy Result",
+      "graphSummary": "Graph",
+      "detailsSummary": "Detailed results",
+      "detailSlope": "Slope (exact)",
+      "detailIntercept": "Y-intercept (exact)",
+      "detailEquation": "Regression equation",
+      "detailRSquared": "R²",
+      "detailCorrelation": "Correlation (r)",
+      "detailStdError": "Standard error",
+      "detailPointsUsed": "Points used",
+      "residualsHeading": "Predicted values and residuals",
+      "residualsPredictedHeader": "Predicted ŷ",
+      "residualsResidualHeader": "Residual (y − ŷ)",
+      "stepsHeading": "Step-by-step solution",
+      "stepsEmpty": "Calculation steps will appear here after you calculate the regression line."
+    },
+    "templates": {
+      "theRegressionCannotBeCalculated": "The regression cannot be calculated.",
+      "step1CountThePoints": "Step 1: Count the points and add up the sums",
+      "thereArePointsTheSums": "There are {p0} points. The sums needed for least squares are Σx = {p1}, Σy = {p2}, Σxy = {p3}, and Σx² = {p4}.",
+      "nΣxΣyΣxyΣx²": "N = {p0}, Σx = {p1}, Σy = {p2}, Σxy = {p3}, Σx² = {p4}",
+      "step2WriteTheLeast": "Step 2: Write the least-squares slope formula",
+      "mNΣxyΣxΣyNΣx²Σx": "m = (NΣxy − ΣxΣy) / (NΣx² − (Σx)²)",
+      "theLeastSquaresSlopeIs": "The least-squares slope is the value that makes the sum of squared vertical distances from the points to the line as small as possible.",
+      "step3SubstituteTheSums": "Step 3: Substitute the sums",
+      "m²": "m = ({p0} × {p1} − {p2} × {p3}) / ({p4} × {p5} − ({p6})²)",
+      "replaceNΣxΣyΣxy": "Replace N, Σx, Σy, Σxy, and Σx² with their values.",
+      "m": "m = {p0}",
+      "step4FindTheIntercept": "Step 4: Find the intercept through the mean point",
+      "bȲMX": "b = ȳ − m·x̄",
+      "b": "b = {p0} − {p1} × {p2}",
+      "theBestFitLineAlways": "The best-fit line always passes through the mean point (x̄, ȳ) = ({p0}, {p1}).",
+      "b2": "b = {p0}",
+      "step5WriteTheRegression": "Step 5: Write the regression equation",
+      "substituteTheSlopeAndIntercept": "Substitute the slope and intercept into y = mx + b.",
+      "step6MeasureTheFit": "Step 6: Measure the fit with R²",
+      "r²1SSresSStot": "R² = 1 − SSres / SStot",
+      "allYValuesAreEqual": "All y values are equal, so there is no variation in y for the line to explain. R² is undefined here, not 0 or 1.",
+      "r²MeansAboutOfThe": "R² = {p0} means about {p1}% of the variation in y is explained by the line. The remaining variation is in the residuals.",
+      "r²IsUndefinedAllY": "R² is undefined (all y values are equal).",
+      "r²": "R² = {p0}",
+      "scatterPlotWithBestFit": "Scatter plot with best-fit line",
+      "scatterPlotOfTheData": "Scatter plot of the data points with the least-squares best-fit line and dashed residual segments. Drag a point to change it, or use the arrow keys when a point is focused.",
+      "row": "Row {p0}: {p1}",
+      "checkTheInputsAboveThe": "Check the inputs above — the regression cannot be calculated yet.",
+      "noScatterPlotIsShown": "No scatter plot is shown yet. Enter valid values to draw the points.",
+      "r²IsUndefinedHereAll": "R² is undefined here (all y values are equal).",
+      "r²AboutOfTheVariation": "R² = {p0} — about {p1}% of the variation in y is explained by the line.",
+      "strongLinearFitThePoints": "Strong linear fit — the points lie close to the best-fit line.",
+      "moderateLinearFitThePoints": "Moderate linear fit — the points follow a line, with noticeable scatter.",
+      "weakLinearFitAStraight": "Weak linear fit — a straight line explains only part of the variation.",
+      "theBestFitLineIs": "The best-fit line is horizontal because every y value is the same.",
+      "undefined": "Undefined",
+      "undefinedNeedsMoreThan2": "Undefined (needs more than 2 points)",
+      "p": "P{p0} {p1}",
+      "scatterPlotOfPointsWith": "Scatter plot of {p0} points with the best-fit line {p1}. ",
+      "r²IsUndefinedBecauseAll": "R² is undefined because all y values are equal.",
+      "r²2": "R² = {p0}.",
+      "dashedRedSegmentsShowEach": " Dashed red segments show each point’s residual, the vertical distance from the point to the line.",
+      "bestFitLineSlopeIntercept": "Best-fit line: slope {p0}, intercept {p1}",
+      "r²IsUndefined": ". R² is undefined.",
+      "r²3": ", R² {p0}.",
+      "p2": "P{p0}",
+      "pointXValue": "Point {p0} X value",
+      "pointYValue": "Point {p0} Y value",
+      "remove": "Remove",
+      "removePoint": "Remove point {p0}",
+      "enterAtLeastTwoPoints": "Enter at least two points to calculate the regression line.",
+      "calculatorResetEnterValuesTo": "Calculator reset. Enter values to calculate the regression line.",
+      "linearRegressionCalculatorCalculatorSlope": "Linear Regression Calculator — CalculatorSlope",
+      "points": "Points: {p0}",
+      "bestFitLine": "Best-fit line: {p0}",
+      "slope": "Slope: {p0}",
+      "intercept": "Intercept: {p0}",
+      "r²UndefinedAllYValues": "R²: undefined (all y values are equal)",
+      "r²4": "R²: {p0}",
+      "correlationRUndefined": "Correlation r: undefined",
+      "correlationR": "Correlation r: {p0}",
+      "standardErrorUndefined": "Standard error: undefined",
+      "standardError": "Standard error: {p0}",
+      "copiedToClipboard": "Copied to clipboard.",
+      "copyFailedSelectTheResults": "Copy failed — select the results manually.",
+      "graphPointAriaDraggable": "Point {n} at ({x}, {y}). Use arrow keys to move it.",
+      "graphPointAriaStatic": "Point {n} at ({x}, {y})",
+      "graphPointValueText": "({x}, {y})",
+      "graphPointLabel": "P{n} ({x}, {y})"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-linear-regression",
+      "h2": "What Is Linear Regression?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/linear-regression-calculator-diagram.svg",
+          "alt": "Linear Regression Calculator diagram: y = 2x + 1, R² = 1 — points on a straight line",
+          "caption": "Linear Regression Calculator — y = 2x + 1, R² = 1 — points on a straight line",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Linear regression fits a straight line, y = mx + b, to a set of data points (x, y). The line is chosen by the method of least squares: it minimizes the sum of the squared vertical distances — the residuals — between the points and the line. The result is the single straight line that best summarizes how y changes with x across the whole dataset."
+        },
+        {
+          "type": "p",
+          "text": "The slope m tells you how much y changes for each one-unit increase in x. The intercept b is the y value where the line crosses the y-axis. R², the coefficient of determination, tells you how much of the variation in y the line explains: R² = 1 is a perfect fit, and lower values mean more scatter around the line."
+        },
+        {
+          "type": "p",
+          "text": "Linear regression is used wherever a straight-line relationship is a useful summary: trend analysis, calibration of instruments, and simple prediction. It describes the pattern in the data; it does not by itself prove that x causes y."
+        }
+      ]
+    },
+    {
+      "id": "linear-regression-formula",
+      "h2": "Linear Regression Formula",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The least-squares slope and intercept are calculated from four sums over the data:"
+        },
+        {
+          "type": "formula",
+          "tex": "m = \\frac{N\\sum xy - \\sum x \\sum y}{N\\sum x^2 - (\\sum x)^2}"
+        },
+        {
+          "type": "formula",
+          "tex": "b = \\bar{y} - m\\bar{x}"
+        },
+        {
+          "type": "formula",
+          "tex": "R^2 = 1 - \\frac{SS_{res}}{SS_{tot}}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Symbol",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Regression slope (best-fit slope)"
+            ],
+            [
+              "<em>b</em>",
+              "Y-intercept of the best-fit line"
+            ],
+            [
+              "<em>N</em>",
+              "Number of data points"
+            ],
+            [
+              "<em>&Sigma;x, &Sigma;y, &Sigma;xy, &Sigma;x&sup2;</em>",
+              "Sums over all points"
+            ],
+            [
+              "<em>x&#772;, &#375;</em>",
+              "Mean of the x values and mean of the y values"
+            ],
+            [
+              "<em>SS<sub>res</sub></em>",
+              "Sum of squared residuals (actual y minus predicted y)"
+            ],
+            [
+              "<em>SS<sub>tot</sub></em>",
+              "Sum of squared differences from the mean of y"
+            ],
+            [
+              "<em>R&sup2;</em>",
+              "Coefficient of determination, from 0 to 1 (undefined when all y values are equal)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The best-fit line always passes through the mean point (x&#772;, &#375;). The correlation coefficient r is the signed square root of R²: it has the same sign as the slope and ranges from −1 to +1."
+        }
+      ]
+    },
+    {
+      "id": "how-to-calculate",
+      "h2": "How to Use the Linear Regression Calculator",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Enter the data points"
+        },
+        {
+          "type": "p",
+          "text": "Add a row for each point and enter its x and y values. You need at least two points, and the x values cannot all be equal. Use Add row for more points and Remove to drop a row."
+        },
+        {
+          "type": "h3",
+          "text": "Read the best-fit line"
+        },
+        {
+          "type": "p",
+          "text": "Press Calculate Regression. The calculator shows the slope and intercept as exact fractions where possible, the regression equation, R², the correlation, and the standard error of the estimate."
+        },
+        {
+          "type": "h3",
+          "text": "Check the scatter plot and residuals"
+        },
+        {
+          "type": "p",
+          "text": "The scatter plot draws the points, the best-fit line, and a dashed red segment for each residual — the vertical distance from a point to the line. Drag a point on the graph to see how the line and R² respond. The residuals table lists the predicted value and residual for every point."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Linear Regression Calculator Examples",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Each example below shows the full calculation. Select &ldquo;Try This Example&rdquo; to load it into the calculator above."
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"example-list\">\n<article class=\"example-card\">\n<h3>Example 1 — Points on a straight line</h3>\n<p class=\"example-given\">\nGiven: (1, 3), (3, 7), (5, 11).\n</p>\n<ol>\n<li>\nThe sums are N = 3, &Sigma;x = 9, &Sigma;y = 21,\n&Sigma;xy = 79, &Sigma;x&sup2; = 35.\n</li>\n<li>\nSubstitute into the slope formula: m = (3 × 79 − 9 ×\n21) / (3 × 35 − 9&sup2;) = 48 / 24 = 2.\n</li>\n<li>\nThe intercept is b = 7 − 2 × 3 = 1. Every point lies\nexactly on the line, so R² = 1.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nAnswer: y = 2x + 1, slope 2, intercept 1, R² = 1. The\nregression line is the exact line through the points.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-regression\ndata-points=\"1,3;3,7;5,11\"\n>\nTry This Example\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Example 2 — Scattered points</h3>\n<p class=\"example-given\">\nGiven: (1, 2), (2, 4), (3, 5), (4, 4), (5, 5).\n</p>\n<ol>\n<li>\nThe sums are N = 5, &Sigma;x = 15, &Sigma;y = 20,\n&Sigma;xy = 66, &Sigma;x&sup2; = 55.\n</li>\n<li>\nSubstitute into the slope formula: m = (5 × 66 − 15 ×\n20) / (5 × 55 − 15&sup2;) = 30 / 50 = 3/5.\n</li>\n<li>\nThe intercept is b = 4 − (3/5) × 3 = 11/5 = 2.2, so\nthe line is y = (3/5)x + 11/5.\n</li>\n<li>\nThe residuals are −4/5, 3/5, 1, −3/5, −1/5, giving\nR² = 3/5 = 0.6.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nAnswer: y = (3/5)x + 11/5, slope 0.6, intercept 2.2,\nR² = 0.6, r ≈ 0.7746. No single line passes through\nall five points — this is the best fit.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-regression\ndata-points=\"1,2;2,4;3,5;4,4;5,5\"\n>\nTry This Example\n</button>\n</article>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Special Cases and Limitations",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Two points.** With exactly two points, the regression line is the exact line through them, and R² = 1. The standard error is undefined with two points, because there are no degrees of freedom left after fitting a line."
+        },
+        {
+          "type": "p",
+          "text": "**All y equal.** The best-fit line is horizontal with a slope of 0. R² is undefined, not 0 or 1, because there is no variation in y to explain."
+        },
+        {
+          "type": "p",
+          "text": "**All x equal.** The points lie on a vertical line. No unique least-squares line exists, and the calculator says so instead of showing a slope."
+        },
+        {
+          "type": "p",
+          "text": "**Non-linear data.** A straight line is the wrong model for curved data, and R² will be low. Regression assumes the relationship is approximately linear; a low R² is a sign to look at the scatter plot before trusting the line."
+        },
+        {
+          "type": "p",
+          "text": "**Outliers.** A single point far from the rest can pull the line toward itself, because least squares penalizes large residuals heavily. Check the residuals table for points with unusually large residuals."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Related Calculators",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Slope Calculator",
+              "href": "/",
+              "description": "find the exact slope between two points, from an equation, or from rise and run."
+            },
+            {
+              "name": "Slope from Table & Graph Calculator",
+              "href": "/table-slope-calculator/",
+              "description": "find the slope from a table of values, check whether the points are collinear, and read the interval slopes."
+            },
+            {
+              "name": "NumPy Slope Calculator",
+              "href": "/numpy-slope-calculator/",
+              "description": "the same least-squares fit as np.polyfit, with runnable Python code."
+            },
+            {
+              "name": "All Slope Calculators",
+              "href": "/calculators/",
+              "description": "browse every tool on this website."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Frequently Asked Questions",
+    "items": [
+      {
+        "question": "What is the difference between slope and linear regression slope?",
+        "answer": "Two-point slope gives the exact slope between two specific points. Regression slope gives the best overall slope for an entire dataset. With exactly two points, both methods give the same result. With three or more points that do not all lie on one line, regression finds the slope that minimizes the total squared error across all the points."
+      },
+      {
+        "question": "What does R² tell me about the fit?",
+        "answer": "R² is the proportion of the variation in y that the fitted line explains. R² = 1 means every point lies exactly on the line. R² = 0.6 means the line explains about 60% of the variation. A low R² does not mean the slope is wrong — it means a straight line only partly describes the data, and other variables or a curved relationship may be involved."
+      },
+      {
+        "question": "What is the difference between r and R²?",
+        "answer": "r (the correlation coefficient) ranges from −1 to +1 and shows the direction and strength of the linear relationship. R² ranges from 0 to 1 and shows only the proportion of variance explained. R² = r². A correlation of r = −0.9 (strong negative) gives R² = 0.81, so R² loses the direction information."
+      },
+      {
+        "question": "Why is R² undefined when all y values are equal?",
+        "answer": "When every y value is the same, there is no variation in y for the line to explain — the total sum of squares is zero, and R² would require dividing by zero. The calculator reports R² as undefined in that case, rather than inventing a value of 0 or 1. The best-fit line is horizontal, with a slope of 0."
+      },
+      {
+        "question": "Can I predict future values with linear regression?",
+        "answer": "Yes, with caution. Substitute a future x value into the equation y = mx + b to get a predicted y. Predictions inside the range of your data (interpolation) are more reliable than predictions outside it (extrapolation). The standard error gives an idea of how far predictions typically fall from the actual values."
+      },
+      {
+        "question": "What happens when all x values are equal?",
+        "answer": "The points lie on a vertical line, and there is no unique least-squares line through them — the slope would require dividing by zero. The calculator reports that no unique line fits the points, instead of showing a misleading slope."
+      },
+      {
+        "question": "What is the standard error of the estimate?",
+        "answer": "The standard error is the typical distance of the data points from the regression line, in the same units as y. A standard error of 0.89 means predictions are typically off by about 0.89 y-units. It is calculated as the square root of the sum of squared residuals divided by (N − 2), so it needs more than two points."
+      }
+    ]
+  },
+  "howto": {
+    "name": "How to Use the Linear Regression Calculator",
+    "steps": [
+      {
+        "name": "Enter the data points",
+        "text": "Add a row for each point and enter its x and y values. You need at least two points, and the x values cannot all be equal. Use Add row for more points and Remove to drop a row."
+      },
+      {
+        "name": "Read the best-fit line",
+        "text": "Press Calculate Regression. The calculator shows the slope and intercept as exact fractions where possible, the regression equation, R², the correlation, and the standard error of the estimate."
+      },
+      {
+        "name": "Check the scatter plot and residuals",
+        "text": "The scatter plot draws the points, the best-fit line, and a dashed red segment for each residual — the vertical distance from a point to the line. Drag a point on the graph to see how the line and R² respond. The residuals table lists the predicted value and residual for every point."
+      }
+    ]
+  },
+  "tryIt": "Try This Example",
+  "breadcrumbs": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Linear Regression Calculator"
+    }
+  ],
+  "authorNote": "<strong>Author: James Smith</strong><br />\nMathematical content on this page follows the CalculatorSlope\n<a href=\"/editorial-policy/\">editorial standards</a>: formulas are\nverified, examples are worked from the calculator itself, and\nspecial cases are stated plainly."
+}

@@ -1,0 +1,321 @@
+{
+  "slug": "average-rate-change-calculator",
+  "title": "Calculadora de taxa média de variação – Passos e gráfico 2027",
+  "description": "Calcule a taxa média de variação de uma função em um intervalo, ou entre dois pontos, em 2027. Veja f(a), f(b), Δx, Δy, a reta secante e os passos.",
+  "h1": "Calculadora de taxa média de variação",
+  "lead": "A **Calculadora da taxa média de variação** encontra a taxa média de variação de uma função durante um intervalo ou entre dois pontos. Veja os valores da função em ambos os pontos finais, as mudanças em x e f(x), a linha secante e o trabalho passo a passo completo.",
+  "calculator": {
+    "ui": {
+      "heading": "Calculadora da taxa média de variação",
+      "modeTabsLabel": "Modo da calculadora",
+      "functionTab": "Função + Intervalo",
+      "twoPointsTab": "Dois pontos",
+      "functionLabel": "Função f(x)",
+      "functionHint": "Insira uma função de x, por exemplo x^2, 2x + 3, sin(x) ou sqrt(x). Suportado: + − × ÷ ^, parênteses, sin, cos, tan, sqrt, abs, log, ln, exp, pi, e.",
+      "aLabel": "a (início do intervalo)",
+      "bLabel": "b (fim do intervalo)",
+      "labelA": "um",
+      "labelFa": "f(a)",
+      "labelB": "b",
+      "labelFb": "f(b)",
+      "inputFormatHint": "Insira um número, decimal ou fração. Os pontos finais devem ser diferentes e a função deve ser definida em ambos.",
+      "twoPointsHint": "Insira os valores x dos dois pontos finais e os valores da função nesses pontos. A taxa média é a mudança no valor da função dividida pela mudança em x.",
+      "firstPointLegend": "Primeiro ponto (a, f(a))",
+      "secondPointLegend": "Segundo ponto (b, f(b))",
+      "calculate": "Calcular taxa de mudança",
+      "reset": "Redefinir",
+      "tryExample": "Testar um exemplo",
+      "resultsHeading": "Resultado",
+      "resultEmpty": "Insira uma função e um intervalo para calcular a taxa média de mudança.",
+      "resultLabel": "Taxa média de variação",
+      "primaryNote": "Taxa média de variação ao longo do intervalo — a inclinação da linha secante, não a taxa instantânea.",
+      "copyButton": "Copiar resultado",
+      "graphSummary": "Gráfico",
+      "zoomIn": "Aproximar",
+      "zoomOut": "Afastar",
+      "graphReset": "Redefinir gráfico",
+      "detailsSummary": "Resultados detalhados",
+      "resFunctionLabel": "Função",
+      "resFaLabel": "f(a)",
+      "resFbLabel": "f(b)",
+      "resDeltaXLabel": "Mudança em x (Δx)",
+      "resDeltaYLabel": "Mudança em f(x) (Δy)",
+      "resRateLabel": "Taxa média de variação",
+      "resRateDecimalLabel": "Taxa média (decimal)",
+      "stepsHeading": "Solução passo a passo",
+      "stepsEmpty": "As etapas de cálculo aparecerão aqui depois de você calcular a taxa média de variação.",
+      "copySuccess": "Copiado para a área de transferência.",
+      "copyFailed": "Falha ao copiar — selecione os resultados manualmente.",
+      "copyTitle": "Calculadora da taxa média de variação - CalculatorSlope",
+      "errorEmpty": "Verifique os dados acima – a taxa média ainda não pode ser calculada.",
+      "graphDescEmpty": "Nenhum gráfico é mostrado ainda. Insira valores válidos para desenhar a função.",
+      "statusReset": "Reinicialização da calculadora. Insira valores para calcular a taxa média de mudança.",
+      "graphAriaLabel": "Gráfico de função interativo",
+      "graphTitle": "Gráfico de função",
+      "graphDescription": "Gráfico interativo mostrando a função e a reta secante através dos dois pontos finais do intervalo. Arraste um ponto final ao longo da curva para alterar o intervalo ou use as teclas de seta quando um ponto estiver em foco.",
+      "graphRateLabel": "Taxa média = {rate}",
+      "graphEndpointAriaDraggable": "Ponto final {tag} em ({x}, {y}). Use as teclas de seta para movê-lo ao longo da curva.",
+      "graphEndpointAriaStatic": "Ponto final {tag} em ({x}, {y})",
+      "graphEmptyText": "Insira uma função e um intervalo para desenhar o gráfico."
+    },
+    "templates": {
+      "errorEndpointsEqual": "Os extremos do intervalo devem ser diferentes.",
+      "errorFunctionUndefined": "A função não está definida em um ou ambos os extremos do intervalo.",
+      "errorEndpointA": "Ponto final a: {error}",
+      "errorEndpointB": "Ponto final b: {error}",
+      "stepNumberedTitle": "Etapa {n}: {title}",
+      "stepTitleIdentifyPoints": "Identifique os dois pontos",
+      "stepIdentifyPointsDetail": "O intervalo vai de a = {a} a b = {b}, com f(a) = {fa} e f(b) = {fb}. Os dois pontos são ({a}, {fa}) e ({b}, {fb}).",
+      "stepTitleRateFormula": "Escreva a fórmula da taxa média de mudança",
+      "rateFormula": "Taxa média de variação = [f(b) − f(a)] / (b − a)",
+      "stepRateFormulaDetail": "A taxa média de mudança é a mudança no valor da função dividida pela mudança em x.",
+      "stepTitleSubstitute": "Substitua os valores",
+      "stepSubstituteSub": "[f(b) − f(a)] / (b − a) = ({fb} − {fa}) / ({b} − {a}).",
+      "stepSubstituteDetail": "Substitua f(a) e f(b) pelos valores da função nos terminais.",
+      "stepTitleChanges": "Calcule as mudanças",
+      "stepChangesSub": "Δy = f(b) − f(a) = {deltaY}; Δx = b − a = {deltaX}.",
+      "stepChangesDetail": "Δy é a mudança no valor da função; Δx é a duração do intervalo.",
+      "stepTitleDivide": "Divida e indique o resultado",
+      "stepDivideSub": "Taxa média = Δy / Δx = {deltaY} / {deltaX} = {rate}.",
+      "stepDivideDetail": "Esta é a taxa média de variação ao longo do intervalo – a inclinação da linha secante – e não a taxa instantânea de variação num único ponto.",
+      "stepDivideResult": "Taxa média de variação = {rate}.",
+      "stepTitleIdentifyFunction": "Identifique a função e o intervalo",
+      "stepIdentifyFunctionDetail": "A função é f(x) = {fn} e o intervalo é [{a}, {b}].",
+      "stepTitleEvaluate": "Avalie a função nos pontos finais",
+      "stepEvaluateSub": "f({a}) = {fa}; f({b}) = {fb}.",
+      "stepEvaluateDetail": "Ambos os pontos finais devem estar dentro do domínio da função; caso contrário, a taxa média não poderá ser calculada.",
+      "stepSubstituteFunctionDetail": "Substitua f(a) e f(b) pelos valores encontrados na Etapa 2.",
+      "primaryDecimal": "Aproximação decimal: {value}",
+      "graphDescFunction": "Gráfico de f(x) = {fn} com a reta secante passando por ({ax}, {ay}) e ({bx}, {by}). A taxa média de variação é {rate}.",
+      "graphDescTwoPoints": "Gráfico dos pontos ({ax}, {ay}) e ({bx}, {by}) com a reta secante entre eles. A taxa média de mudança é {rate}.",
+      "resFunction": "f(x) = {fn}",
+      "resFa": "f({a}) = {fa}",
+      "resFb": "f({b}) = {fb}",
+      "statusRate": "A taxa média de mudança é {rate}.",
+      "copyFunction": "Função: f(x) = {fn}",
+      "copyModeTwoPoints": "Modo: Dois Pontos",
+      "copyInterval": "Intervalo: [{a}, {b}]",
+      "copyValues": "f(a) = {fa}, f(b) = {fb}",
+      "copyDeltas": "Δx = {dx}, Δy = {dy}",
+      "copyRate": "Taxa média de variação: {rate}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Diagrama da calculadora da taxa média de mudança: taxa média de mudança 4 sobre [1, 3] para f(x) = x²",
+          "caption": "Calculadora da taxa média de mudança - taxa média de mudança 4 sobre [1, 3] para f(x) = x²",
+          "height": 300,
+          "src": "/images/average-rate-change-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "A taxa média de variação de uma função ao longo de um intervalo informa a rapidez com que o valor da função muda, em média, à medida que x se move de uma extremidade a outra do intervalo. É a mudança no valor da função dividida pela mudança em x — a mesma ideia da inclinação, aplicada a uma função ao longo de um intervalo em vez de uma linha reta entre dois pontos.",
+          "type": "p"
+        },
+        {
+          "text": "No gráfico, a taxa média de variação é a inclinação da reta secante: a reta que une os dois pontos (a, f(a)) e (b, f(b)) da curva. Uma taxa média positiva significa que a funçãa elevaçãou no equilíbrio durante o intervalo; um negativo significa que caiu; zero significa que terminou no mesmo valor em que começou.",
+          "type": "p"
+        }
+      ],
+      "h2": "Qual é a taxa média de mudança?",
+      "id": "what-is-average-rate-of-change"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "\\text{Taxa média de variação} = \\frac{f(b) - f(a)}{b - a}",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Símbolo",
+            "Significado"
+          ],
+          "rows": [
+            [
+              "<em>f(x)</em>",
+              "A função cuja taxa de mudança é medida"
+            ],
+            [
+              "<em>a</em>",
+              "Início do intervalo (primeiro valor x)"
+            ],
+            [
+              "<em>b</em>",
+              "Fim do intervalo (segundo valor de x)"
+            ],
+            [
+              "<em>f(a), f(b)</em>",
+              "Valores de função nos pontos finais"
+            ],
+            [
+              "<em>&Delta;y = f(b) &minus; f(a)</em>",
+              "Mudança no valor da função"
+            ],
+            [
+              "<em>&Delta;x = b &minus; a</em>",
+              "Comprimento do intervalo (não deve ser zero)"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "Os pontos finais devem ser diferentes (a &ne; b) e a função deve ser definida e finita em ambos os pontos finais. O resultado é uma média de todo o intervalo: não diz nada sobre como a função se comportou no meio.",
+          "type": "p"
+        }
+      ],
+      "h2": "Fórmula da taxa média de mudança",
+      "id": "average-rate-of-change-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "De uma função e um intervalo",
+          "type": "h3"
+        },
+        {
+          "text": "Escolha o modo Função + Intervalo, insira a função - por exemplo x^2 ou 2x + 3 - em seguida, insira os pontos finais aeb e pressione Calcular taxa de mudança. A calculadora avalia f(a) e f(b), substitui-os na fórmula e mostra as alterações &Delta;x e &Delta;y ao lado da linha secante no gráfico. Arraste qualquer ponto final ao longo da curva para alterar o intervalo ou edite os pontos finais diretamente.",
+          "type": "p"
+        },
+        {
+          "text": "A partir de dois pontos",
+          "type": "h3"
+        },
+        {
+          "text": "Escolha o modo Dois pontos e insira a e f(a) para o primeiro ponto, depois b e f(b) para o segundo. A taxa média é (f(b) &minus; f(a)) / (b &minus; a) — a inclinação entre os dois pontos. Use este modo quando você já conhece os valores da função e não precisa inserir a função em si.",
+          "type": "p"
+        }
+      ],
+      "h2": "Como usar a calculadora da taxa média de variação",
+      "id": "how-to-calculate-average-rate-of-change"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Cada exemplo abaixo mostra o cálculo completo. Selecione &ldquo;Tente este exemplo&rdquo; para carregá-lo na calculadora acima.",
+          "type": "p"
+        },
+        {
+          "html": "<div class=\"example-list\"><article class=\"example-card\"><h3>Exemplo 1 — Função quadrática</h3><p class=\"example-given\">Dado: f(x) = x&sup2;, no intervalo [1, 3].</p><ol><li>Avalie nos endpoints: f(1) = 1&sup2; = 1; f(3) = 3&sup2; = 9.</li><li>Substitua na fórmula: [f(3) &minus; f(1)] / (3 &minus; 1) = (9 &minus; 1) / (3 &minus; 1).</li><li>Calcule as alterações: &Delta;y = 8, &Delta;x = 2.</li><li>Divisão: 8 / 2 = 4.</li></ol><p><span class=\"example-answer\">Resposta: a taxa média de variação é 4.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-rate-example=\"quadratic\">Teste este exemplo</button></article><article class=\"example-card\"><h3>Exemplo 2 — Função linear, taxa constante</h3><p class=\"example-given\">Dado: f(x) = 2x + 3, no intervalo [0, 4].</p><ol><li>Avalie nos endpoints: f(0) = 3; f(4) = 2 &times; 4 + 3 = 11.</li><li>Substitua na fórmula: [f(4) &minus; f(0)] / (4 &minus; 0) = (11 &minus; 3) / (4 &minus; 0).</li><li>Calcule as alterações: &Delta;y = 8, &Delta;x = 4.</li><li>Divisão: 8 / 4 = 2.</li></ol><p><span class=\"example-answer\">Resposta: a taxa média de variação é 2. Uma função linear tem a mesma taxa média em todos os intervalos.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-rate-example=\"linear\">Teste este exemplo</button></article><article class=\"example-card\"><h3>Exemplo 3 — Dois pontos</h3><p class=\"example-given\">Dados: os pontos (0, 3) e (4, 11).</p><ol><li>A mudança no valor da função é &Delta;y = 11 &minus; 3 = 8.</li><li>A mudança em x é &Delta;x = 4 &minus; 0 = 4.</li><li>Divisão: taxa média = &Delta;y / &Delta;x = 8 / 4 = 2.</li></ol><p><span class=\"example-answer\">Resposta: a taxa média de variação é 2.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-rate-example=\"two-points\">Teste este exemplo</button></article></div>",
+          "type": "html"
+        }
+      ],
+      "h2": "Exemplos de calculadora de taxa média de mudança",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "A taxa média de mudança é medida ao longo de um intervalo e seu gráfico é a linha secante que passa pelos dois pontos finais. A taxa instantânea de variação — a derivada — é medida em um único ponto e seu gráfico é a reta tangente nesse ponto. Os dois concordam apenas quando a função é linear ou no limite quando o intervalo diminui até um ponto. Esta calculadora encontra apenas a taxa média; não calcula derivadas.",
+          "type": "p"
+        }
+      ],
+      "h2": "Taxa Média vs Taxa Instantânea",
+      "id": "average-vs-instantaneous"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Extremidades iguais.** Quando a = b, o intervalo tem comprimento zero e a fórmula é dividida por zero. Os pontos finais devem ser diferentes.",
+          "type": "p"
+        },
+        {
+          "text": "**Indefinido em um ponto final.** Se f for indefinido ou não finito em a ou b — por exemplo 1/x em x = 0, ou sqrt(x) em um x negativo — a taxa média não pode ser calculada nesse intervalo. Escolha pontos finais dentro do domínio da função.",
+          "type": "p"
+        },
+        {
+          "text": "**Descontinuidades dentro do intervalo.** A taxa média ainda é definida quando a função é definida em ambos os pontos finais, mesmo que salte entre eles — mas o número único diz muito pouco sobre o comportamento dentro do intervalo. O gráfico quebra a curva nas lacunas em vez de juntá-las.",
+          "type": "p"
+        },
+        {
+          "text": "**Arredondamento.** Os valores da função são calculados em aritmética de ponto flutuante. Os resultados que não podem ser escritos exatamente em algumas casas decimais são marcados com &asymp; para que um valor arredondado nunca seja apresentado como exato.",
+          "type": "p"
+        }
+      ],
+      "h2": "Casos especiais e limitações",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "encontre a inclinação de dois pontos, uma equação, ou elevação e percurso, com um gráfico interativo e soluções passo a passo.",
+              "href": "/",
+              "name": "Calculadora de inclinação"
+            },
+            {
+              "description": "encontre a inclinação em uma tabela de valores, verifique se os pontos são colineares e leia as inclinações do intervalo.",
+              "href": "/table-slope-calculator/",
+              "name": "Calculadora de inclinação a partir de tabela e gráfico"
+            },
+            {
+              "description": "encontre todas as formas de uma reta a partir de dois pontos.",
+              "href": "/line-equation-calculator/",
+              "name": "Calculadora de equação da reta"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Calculadoras relacionadas",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Perguntas frequentes",
+    "items": [
+      {
+        "answer": "A taxa média de variação de uma função f no intervalo [a, b] é [f(b) − f(a)] / (b − a): a variação no valor da função dividida pela variação em x. É a inclinação da reta secante que une os pontos (a, f(a)) e (b, f(b)) no gráfico da função.",
+        "question": "Qual é a taxa média de mudança?"
+      },
+      {
+        "answer": "A taxa média de variação descreve um intervalo inteiro: é a inclinação da linha secante entre os dois pontos finais. A taxa de variação instantânea (a derivada) descreve um único ponto: é a inclinação da reta tangente naquele ponto. À medida que o intervalo diminui em direção a um ponto, a taxa média se aproxima da taxa instantânea, mas não são a mesma coisa.",
+        "question": "Como a taxa média de variação difere da taxa de variação instantânea?"
+      },
+      {
+        "answer": "A taxa média não pode ser calculada porque f(a) ou f(b) não existe. Por exemplo, f(x) = 1/x é indefinido em x = 0 e f(x) = sqrt(x) é indefinido para x negativo. Escolha um intervalo cujos extremos estejam dentro do domínio da função.",
+        "question": "O que acontece quando a função é indefinida em um ponto final?"
+      },
+      {
+        "answer": "Sim. Uma taxa média negativa significa que a função diminuiu ao longo do intervalo de equilíbrio; uma taxa média zero significa f(b) = f(a), então a função terminou onde começou – mesmo que subisse e descesse no meio.",
+        "question": "A taxa média de variação pode ser negativa ou zero?"
+      },
+      {
+        "answer": "Para uma função linear como f(x) = 2x + 3, o gráfico é uma linha reta com inclinação 2, portanto, a linha secante entre quaisquer dois pontos é a mesma linha. A taxa média é 2 em cada intervalo, que também é a inclinação da função.",
+        "question": "Por que a taxa média de uma função linear é sempre a mesma?"
+      },
+      {
+        "answer": "Quando a = b, a fórmula se torna [f(a) − f(a)] / (a ​​− a) = 0 / 0, que não está definida. Os pontos finais do intervalo devem ser diferentes. A calculadora relata isso como um erro em vez de mostrar um número.",
+        "question": "O que acontece quando os dois pontos finais são iguais?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Como usar a calculadora da taxa média de variação",
+    "steps": [
+      {
+        "name": "De uma função e um intervalo",
+        "text": "Escolha o modo Função + Intervalo, insira a função - por exemplo x^2 ou 2x + 3 - em seguida, insira os pontos finais aeb e pressione Calcular taxa de mudança. A calculadora avalia f(a) e f(b), substitui-os na fórmula e mostra as alterações Δx e Δy ao lado da linha secante no gráfico. Arraste qualquer ponto final ao longo da curva para alterar o intervalo ou edite os pontos finais diretamente."
+      },
+      {
+        "name": "A partir de dois pontos",
+        "text": "Escolha o modo Dois Pontos e insira a e f(a) para o primeiro ponto, depois b e f(b) para o segundo. A taxa média é (f(b) − f(a)) / (b − a) — a inclinação entre os dois pontos. Use este modo quando você já conhece os valores da função e não precisa inserir a função em si."
+      }
+    ]
+  },
+  "tryIt": "Teste este exemplo",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Início"
+    },
+    {
+      "label": "Calculadora de taxa média de variação"
+    }
+  ],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nO conteúdo matemático desta página segue o CalculatorSlope\npadrões editoriais: fórmulas são verificadas, exemplos são trabalhados\nda própria calculadora, e casos especiais são indicados claramente."
+}

@@ -1,0 +1,375 @@
+{
+  "slug": "linear-regression-calculator",
+  "title": "Calculadora de regresión lineal – Recta de mejor ajuste y R² 2027",
+  "description": "Calcula la recta de mejor ajuste por mínimos cuadrados a través de tus puntos de datos en 2027. Obtén la pendiente, la intersección, R², la correlación, el error estándar, los residuos y la gráfica.",
+  "h1": "Calculadora de regresión lineal",
+  "lead": "La **Calculadora de regresión lineal** encuentra la línea de mínimos cuadrados que mejor se ajusta a través de un conjunto de puntos de datos. Introduce sus puntos en la tabla para obtener la pendiente, la intersección, R², la correlación, el error estándar y un diagrama de dispersión interactivo con los residuos mostrados.",
+  "introBlocks": [
+    {
+      "type": "lead",
+      "text": "Una línea de regresión es el **mejor ajuste**, no una línea exacta que pasa por dos puntos. Cuando no todos los puntos se encuentran en una línea recta, ninguna línea pasa por cada punto; la línea de regresión es la línea que se acerca más a todos ellos a la vez."
+    }
+  ],
+  "calculator": {
+    "ui": {
+      "graphBestFitLabel": "Línea de mejor ajuste",
+      "graphEmptyText": "Introduce al menos dos puntos para dibujar el diagrama de dispersión.",
+      "calculatorHeading": "Calculadora de regresión lineal",
+      "tableHint": "Introduce pares de coordenadas en la tabla. La calculadora ajusta la línea de mejor ajuste de mínimos cuadrados a través de todos ellos.",
+      "tablePointHeader": "Punto",
+      "tableXHeader": "incógnita",
+      "tableYHeader": "Y",
+      "tableRemoveHeader": "Quitar fila",
+      "addRowButton": "Agregar fila",
+      "inputHint": "Introduce un número, decimal o fracción. Se necesitan al menos dos puntos y los valores de x no pueden ser todos iguales.",
+      "calculateButton": "Calcular regresión",
+      "resetButton": "Restablecer",
+      "tryExampleButton": "Probar un ejemplo",
+      "resultsHeading": "Resultado",
+      "resultEmptyInitial": "Introduce al menos dos puntos para calcular la línea de regresión.",
+      "copyButton": "Copiar resultado",
+      "graphSummary": "Gráfica",
+      "detailsSummary": "Resultados detallados",
+      "detailSlope": "Pendiente (exacta)",
+      "detailIntercept": "Intersección en Y (exacta)",
+      "detailEquation": "Ecuación de regresión",
+      "detailRSquared": "R²",
+      "detailCorrelation": "Correlación (r)",
+      "detailStdError": "error estándar",
+      "detailPointsUsed": "Puntos utilizados",
+      "residualsHeading": "Valores previstos y residuos.",
+      "residualsPredictedHeader": "Previsto ŷ",
+      "residualsResidualHeader": "Residual (y − ŷ)",
+      "stepsHeading": "Solución paso a paso",
+      "stepsEmpty": "Los pasos de cálculo aparecerán aquí después de calcular la línea de regresión."
+    },
+    "templates": {
+      "theRegressionCannotBeCalculated": "La regresión no se puede calcular.",
+      "step1CountThePoints": "Paso 1: Cuente los puntos y sume las sumas",
+      "thereArePointsTheSums": "Hay puntos {p0}. Las sumas necesarias para los mínimos cuadrados son Σx = {p1}, Σy = {p2}, Σxy = {p3} y Σx² = {p4}.",
+      "nΣxΣyΣxyΣx²": "N = {p0}, Σx = {p1}, Σy = {p2}, Σxy = {p3}, Σx² = {p4}",
+      "step2WriteTheLeast": "Paso 2: escribe la fórmula de pendiente de mínimos cuadrados",
+      "mNΣxyΣxΣyNΣx²Σx": "m = (NΣxy − ΣxΣy) / (NΣx² − (Σx)²)",
+      "theLeastSquaresSlopeIs": "La pendiente de mínimos cuadrados es el valor que hace que la suma de las distancias verticales al cuadrado desde los puntos hasta la línea sea lo más pequeña posible.",
+      "step3SubstituteTheSums": "Paso 3: Sustituir las sumas",
+      "m²": "m = ({p0} × {p1} − {p2} × {p3}) / ({p4} × {p5} − ({p6})²)",
+      "replaceNΣxΣyΣxy": "Reemplace N, Σx, Σy, Σxy y Σx² con sus valores.",
+      "m": "m = {p0}",
+      "step4FindTheIntercept": "Paso 4: Encuentra la intersección a través del punto medio",
+      "bȲMX": "b = ȳ − m·x̄",
+      "b": "b = {p0} − {p1} × {p2}",
+      "theBestFitLineAlways": "La recta de mejor ajuste siempre pasa por el punto medio (x̄, ȳ) = ({p0}, {p1}).",
+      "b2": "b = {p0}",
+      "step5WriteTheRegression": "Paso 5: Escribe la ecuación de regresión.",
+      "substituteTheSlopeAndIntercept": "Sustituye la pendiente y la intersección en y = mx + b.",
+      "step6MeasureTheFit": "Paso 6: Mida el ajuste con R²",
+      "r²1SSresSStot": "R² = 1 − SSres / SStot",
+      "allYValuesAreEqual": "Todos los valores de y son iguales, por lo que no hay variación en y que la línea pueda explicar. R² no está definido aquí, no 0 o 1.",
+      "r²MeansAboutOfThe": "R² = {p0} significa que aproximadamente {p1}% de la variación en y se explica por la línea. La variación restante está en los residuos.",
+      "r²IsUndefinedAllY": "R² no está definido (todos los valores de y son iguales).",
+      "r²": "R² = {p0}",
+      "scatterPlotWithBestFit": "Diagrama de dispersión con línea de mejor ajuste",
+      "scatterPlotOfTheData": "Gráfico de dispersión de los puntos de datos con la línea de mejor ajuste de mínimos cuadrados y segmentos residuales discontinuos. Arrastra un punto para cambiarlo o use las teclas de flecha cuando un punto esté enfocado.",
+      "row": "Fila {p0}: {p1}",
+      "checkTheInputsAboveThe": "Comprueba las entradas anteriores: la regresión aún no se puede calcular.",
+      "noScatterPlotIsShown": "Aún no se muestra ningún diagrama de dispersión. Introduce valores válidos para dibujar los puntos.",
+      "r²IsUndefinedHereAll": "R² no está definido aquí (todos los valores de y son iguales).",
+      "r²AboutOfTheVariation": "R² = {p0}: aproximadamente el {p1}% de la variación en y se explica por la línea.",
+      "strongLinearFitThePoints": "Ajuste lineal fuerte: los puntos se encuentran cerca de la línea de mejor ajuste.",
+      "moderateLinearFitThePoints": "Ajuste lineal moderado: los puntos siguen una línea, con una dispersión notable.",
+      "weakLinearFitAStraight": "Ajuste lineal débil: una línea recta explica sólo una parte de la variación.",
+      "theBestFitLineIs": "La línea de mejor ajuste es horizontal porque cada valor de y es el mismo.",
+      "undefined": "No definida",
+      "undefinedNeedsMoreThan2": "Indefinido (necesita más de puntos 2)",
+      "p": "P{p0} {p1}",
+      "scatterPlotOfPointsWith": "Diagrama de dispersión de puntos {p0} con la línea de mejor ajuste {p1}. ",
+      "r²IsUndefinedBecauseAll": "R² no está definido porque todos los valores de y son iguales.",
+      "r²2": "R² = {p0}.",
+      "dashedRedSegmentsShowEach": " Los segmentos rojos discontinuos muestran el residuo de cada punto, la distancia vertical desde el punto hasta la línea.",
+      "bestFitLineSlopeIntercept": "Línea de mejor ajuste: pendiente {p0}, intersección {p1}",
+      "r²IsUndefined": ". R² no está definido.",
+      "r²3": ", R² {p0}.",
+      "p2": "P{p0}",
+      "pointXValue": "Punto {p0} Valor X",
+      "pointYValue": "Valor del punto {p0} Y",
+      "remove": "Eliminar",
+      "removePoint": "Quitar punto {p0}",
+      "enterAtLeastTwoPoints": "Introduce al menos dos puntos para calcular la línea de regresión.",
+      "calculatorResetEnterValuesTo": "Reinicio de la calculadora. Introduce valores para calcular la línea de regresión.",
+      "linearRegressionCalculatorCalculatorSlope": "Calculadora de regresión lineal — CalculatorSlope",
+      "points": "Puntos: {p0}",
+      "bestFitLine": "Línea de mejor ajuste: {p0}",
+      "slope": "Pendiente: {p0}",
+      "intercept": "Intercepción: {p0}",
+      "r²UndefinedAllYValues": "R²: indefinido (todos los valores de y son iguales)",
+      "r²4": "R²: {p0}",
+      "correlationRUndefined": "Correlación r: indefinida",
+      "correlationR": "Correlación r: {p0}",
+      "standardErrorUndefined": "Error estándar: indefinido",
+      "standardError": "Error estándar: {p0}",
+      "copiedToClipboard": "Copiado al portapapeles.",
+      "copyFailedSelectTheResults": "No se pudo copiar; selecciona los resultados manualmente.",
+      "graphPointAriaDraggable": "Apunte {n} a ({x}, {y}). Utiliza las teclas de flecha para moverlo.",
+      "graphPointAriaStatic": "Punto {n} en ({x}, {y})",
+      "graphPointValueText": "({x}, {y})",
+      "graphPointLabel": "P{n} ({x}, {y})"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-linear-regression",
+      "h2": "¿Qué es la regresión lineal?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/linear-regression-calculator-diagram.svg",
+          "alt": "Diagrama de la calculadora de regresión lineal: y = 2x + 1, R² = 1 — puntos en una línea recta",
+          "caption": "Calculadora de regresión lineal — y = 2x + 1, R² = 1 — puntos en línea recta",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "La regresión lineal ajusta una línea recta, y = mx + b, a un conjunto de puntos de datos (x, y). La línea se elige mediante el método de mínimos cuadrados: minimiza la suma de las distancias verticales al cuadrado (los residuos) entre los puntos y la línea. El resultado es la única línea recta que resume mejor cómo cambia y con x en todo el conjunto de datos."
+        },
+        {
+          "type": "p",
+          "text": "La pendiente m te indica cuánto cambia y por cada subida de una unidad en x. La intersección b es el valor de y donde la línea cruza el eje y. R², el coeficiente de determinación, le indica qué parte de la variación en y explica la línea: R² = 1 es un ajuste perfecto, y valores más bajos significan más dispersión alrededor de la línea."
+        },
+        {
+          "type": "p",
+          "text": "La regresión lineal se utiliza siempre que una relación lineal sea un resumen útil: análisis de tendencias, calibración de instrumentos y predicción simple. Describe el patrón en los datos; no prueba por sí solo que x cause y."
+        }
+      ]
+    },
+    {
+      "id": "linear-regression-formula",
+      "h2": "Fórmula de regresión lineal",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "La pendiente y la intersección de mínimos cuadrados se calculan a partir de cuatro sumas de los datos:"
+        },
+        {
+          "type": "formula",
+          "tex": "m = \\frac{N\\sum xy - \\sum x \\sum y}{N\\sum x^2 - (\\sum x)^2}"
+        },
+        {
+          "type": "formula",
+          "tex": "b = \\bar{y} - m\\bar{x}"
+        },
+        {
+          "type": "formula",
+          "tex": "R^2 = 1 - \\frac{SS_{res}}{SS_{tot}}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Símbolo",
+            "Significado"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Pendiente de regresión (pendiente de mejor ajuste)"
+            ],
+            [
+              "<em>b</em>",
+              "Intersección en Y de la línea de mejor ajuste"
+            ],
+            [
+              "<em>N</em>",
+              "Número de puntos de datos"
+            ],
+            [
+              "<em>&Sigma;x, &Sigma;y, &Sigma;xy, &Sigma;x&sup2;</em>",
+              "Sumas de todos los puntos"
+            ],
+            [
+              "<em>x&#772;, &#375;</em>",
+              "Media de los valores de x y media de los valores de y"
+            ],
+            [
+              "<em>SS<sub>res</sub></em>",
+              "Suma de residuos al cuadrado (y real menos y previsto)"
+            ],
+            [
+              "<em>SS<sub>tot</sub></em>",
+              "Suma de diferencias al cuadrado de la media de y"
+            ],
+            [
+              "<em>R&sup2;</em>",
+              "Coeficiente de determinación, de 0 a 1 (indefinido cuando todos los valores de y son iguales)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "La recta de mejor ajuste siempre pasa por el punto medio (x&#772;, &#375;). El coeficiente de correlación r es la raíz cuadrada con signo de R²: tiene el mismo signo que la pendiente y varía de −1 a +1."
+        }
+      ]
+    },
+    {
+      "id": "how-to-calculate",
+      "h2": "Cómo utilizar la calculadora de regresión lineal",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Introduce los puntos de datos"
+        },
+        {
+          "type": "p",
+          "text": "Agregue una fila para cada punto e introduce sus valores xey. Necesita al menos dos puntos y los valores de x no pueden ser todos iguales. Utiliza Agregar fila para obtener más puntos y Eliminar para eliminar una fila."
+        },
+        {
+          "type": "h3",
+          "text": "Lee la línea que mejor se adapta"
+        },
+        {
+          "type": "p",
+          "text": "Pulsa Calcular regresión. La calculadora muestra la pendiente y la intersección como fracciones exactas cuando sea posible, la ecuación de regresión, R², la correlación y el error estándar de la estimación."
+        },
+        {
+          "type": "h3",
+          "text": "Comprueba el diagrama de dispersión y los residuos."
+        },
+        {
+          "type": "p",
+          "text": "El diagrama de dispersión dibuja los puntos, la línea de mejor ajuste y un segmento rojo discontinuo para cada residual: la distancia vertical desde un punto a la línea. Arrastra un punto en el gráfico para ver cómo responden la línea y R². La tabla de residuos enumera el valor previsto y el residual para cada punto."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Ejemplos de calculadora de regresión lineal",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cada ejemplo a continuación muestra el cálculo completo. Selecciona &ldquo;Try This Ejemplo&rdquo; para cargarlo en la calculadora de arriba."
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"example-list\">\n<article class=\"example-card\">\n<h3>Ejemplo 1: puntos en línea recta</h3>\n<p class=\"example-given\">\nDado: (1, 3), (3, 7), (5, 11).\n</p>\n<ol>\n<li>\nLas sumas son N = 3, &Sigma;x = 9, &Sigma;y = 21,\n&Sigma;xy = 79, &Sigma;x&sup2; = 35.\n</li>\n<li>\nSustituya en la fórmula de la pendiente: m = (3 × 79 − 9 ×\n21) / (3 × 35 − 9&sup2;) = 48 / 24 = 2.\n</li>\n<li>\nLa intersección es b = 7 − 2 × 3 = 1. Cada punto miente\nexactamente en la línea, entonces R² = 1.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nRespuesta: y = 2x + 1, pendiente 2, intersección 1, R² = 1. el\nLa recta de regresión es la recta exacta que pasa por los puntos.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-regression\ndata-points=\"1,3;3,7;5,11\"\n>\nPruebe este ejemplo\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Ejemplo 2: puntos dispersos</h3>\n<p class=\"example-given\">\nDado: (1, 2), (2, 4), (3, 5), (4, 4), (5, 5).\n</p>\n<ol>\n<li>\nLas sumas son N = 5, &Sigma;x = 15, &Sigma;y = 20,\n&Sigma;xy = 66, &Sigma;x&sup2; = 55.\n</li>\n<li>\nSustituya en la fórmula de la pendiente: m = (5 × 66 − 15 ×\n20) / (5 × 55 − 15&sup2;) = 30 / 50 = 3/5.\n</li>\n<li>\nLa intersección es b = 4 − (3/5) × 3 = 11/5 = 2.2, entonces\nla línea es y = (3/5)x + 11/5.\n</li>\n<li>\nLos residuales son −4/5, 3/5, 1, −3/5, −1/5, dando\nR² = 3/5 = 0.6.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nRespuesta: y = (3/5)x + 11/5, pendiente 0.6, intersección 2.2,\nR² = 0.6, r ≈ 0.7746. No pasa ninguna línea\nlos cinco puntos: esta es la mejor opción.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-regression\ndata-points=\"1,2;2,4;3,5;4,4;5,5\"\n>\nPruebe este ejemplo\n</button>\n</article>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Casos especiales y limitaciones",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Dos puntos.** Con exactamente dos puntos, la línea de regresión es la línea exacta que los pasa, y R² = 1. El error estándar no está definido con dos puntos, porque no quedan grados de libertad después de ajustar una línea."
+        },
+        {
+          "type": "p",
+          "text": "**Todos y iguales.** La línea de mejor ajuste es horizontal con una pendiente de 0. R² no está definido, ni 0 ni 1, porque no hay ninguna variación en y que explicar."
+        },
+        {
+          "type": "p",
+          "text": "**Todos x iguales.** Los puntos se encuentran en una línea vertical. No existe una línea de mínimos cuadrados única y la calculadora lo dice en lugar de mostrar una pendiente."
+        },
+        {
+          "type": "p",
+          "text": "**Datos no lineales.** Una línea recta es el modelo incorrecto para datos curvos y R² será bajo. La regresión supone que la relación es aproximadamente lineal; un R² bajo es una señal para mirar el diagrama de dispersión antes de confiar en la línea."
+        },
+        {
+          "type": "p",
+          "text": "**Valores atípicos.** Un solo punto alejado del resto puede tirar de la línea hacia sí mismo, porque los mínimos cuadrados penalizan fuertemente los residuos grandes. Consulta la tabla de residuos para detectar puntos con residuos inusualmente grandes."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Calculadoras relacionadas",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Calculadora de pendientes",
+              "href": "/",
+              "description": "encuentra la pendiente exacta entre dos puntos, a partir de una ecuación o de subir y correr."
+            },
+            {
+              "name": "Calculadora de pendiente a partir de tabla y gráfica",
+              "href": "/table-slope-calculator/",
+              "description": "encuentra la pendiente a partir de una tabla de valores, comprueba si los puntos son colineales y lee las pendientes de los intervalos."
+            },
+            {
+              "name": "Calculadora de pendiente NumPy",
+              "href": "/numpy-slope-calculator/",
+              "description": "Los mismos ajustes de mínimos cuadrados que np.polyfit, con código Python ejecutable."
+            },
+            {
+              "name": "Todas las calculadoras de pendientes",
+              "href": "/calculators/",
+              "description": "explore todas las herramientas de este sitio web."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Preguntas frecuentes",
+    "items": [
+      {
+        "question": "¿Cuál es la diferencia entre pendiente y pendiente de regresión lineal?",
+        "answer": "La pendiente de dos puntos proporciona la pendiente exacta entre dos puntos específicos. La pendiente de regresión proporciona la mejor pendiente general para un conjunto de datos completo. Con exactamente dos puntos, ambos métodos dan el mismo resultado. Con tres o más puntos que no se encuentran todos en una línea, la regresión encuentra la pendiente que minimiza el error cuadrático total en todos los puntos."
+      },
+      {
+        "question": "¿Qué me dice R² sobre el ajuste?",
+        "answer": "R² es la proporción de la variación en y que explica la línea ajustada. R² = 1 significa que cada punto se encuentra exactamente en la línea. R² = 0.6 significa que la línea explica aproximadamente 60% de la variación. Un R² bajo no significa que la pendiente sea incorrecta: significa que una línea recta describe solo parcialmente los datos y que pueden estar involucradas otras variables o una relación curva."
+      },
+      {
+        "question": "¿Cuál es la diferencia entre r y R²?",
+        "answer": "r (el coeficiente de correlación) varía de −1 a +1 y muestra la dirección y la fuerza de la relación lineal. R² varía de 0 a 1 y muestra solo la proporción de varianza explicada. R² = r². Una correlación de r = −0.9 (fuertemente negativa) da R² = 0.81, por lo que R² pierde la información de dirección."
+      },
+      {
+        "question": "¿Por qué R² no está definido cuando todos los valores de y son iguales?",
+        "answer": "Cuando cada valor de y es el mismo, no hay variación en y para que la línea lo explique: la suma total de cuadrados es cero y R² requeriría dividir por cero. En ese caso, la calculadora informa que R² no está definido, en lugar de inventar un valor de 0 o 1. La línea de mejor ajuste es la horizontal, con una pendiente de 0."
+      },
+      {
+        "question": "¿Puedo predecir valores futuros con regresión lineal?",
+        "answer": "Sí, con precaución. Sustituye un valor x futuro en la ecuación y = mx + b para obtener una y predicha. Las predicciones dentro del rango de sus datos (interpolación) son más confiables que las predicciones fuera de él (extrapolación). El error estándar da una idea de hasta qué punto las predicciones suelen alejarse de los valores reales."
+      },
+      {
+        "question": "¿Qué sucede cuando todos los valores de x son iguales?",
+        "answer": "Los puntos se encuentran en una línea vertical y no hay una línea única de mínimos cuadrados que los atraviese; la pendiente requeriría dividirse por cero. La calculadora informa que no hay una línea única que se ajuste a los puntos, en lugar de mostrar una pendiente engañosa."
+      },
+      {
+        "question": "¿Cuál es el error estándar de la estimación?",
+        "answer": "El error estándar es la distancia típica de los puntos de datos desde la línea de regresión, en las mismas unidades que y. Un error estándar de 0.89 significa que las predicciones suelen estar desviadas en aproximadamente unidades 0.89 y. Se calcula como la raíz cuadrada de la suma de los residuos al cuadrado dividida por (N − 2), por lo que necesita más de dos puntos."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Cómo utilizar la calculadora de regresión lineal",
+    "steps": [
+      {
+        "name": "Introduce los puntos de datos",
+        "text": "Agregue una fila para cada punto e introduce sus valores xey. Necesita al menos dos puntos y los valores de x no pueden ser todos iguales. Utiliza Agregar fila para obtener más puntos y Eliminar para eliminar una fila."
+      },
+      {
+        "name": "Lee la línea que mejor se adapta",
+        "text": "Pulsa Calcular regresión. La calculadora muestra la pendiente y la intersección como fracciones exactas cuando sea posible, la ecuación de regresión, R², la correlación y el error estándar de la estimación."
+      },
+      {
+        "name": "Comprueba el diagrama de dispersión y los residuos.",
+        "text": "El diagrama de dispersión dibuja los puntos, la línea de mejor ajuste y un segmento rojo discontinuo para cada residual: la distancia vertical desde un punto a la línea. Arrastra un punto en el gráfico para ver cómo responden la línea y R². La tabla de residuos enumera el valor previsto y el residual para cada punto."
+      }
+    ]
+  },
+  "tryIt": "Prueba este ejemplo",
+  "breadcrumbs": [
+    {
+      "label": "Inicio",
+      "href": "/"
+    },
+    {
+      "label": "Calculadora de regresión lineal"
+    }
+  ],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nEl contenido matemático de esta página sigue el CalculatorSlope\n<a href=\"/editorial-policy/\">estándares editoriales</a>: las fórmulas son\nverificado, los ejemplos se trabajan desde la propia calculadora, y\nLos casos especiales se indican claramente."
+}

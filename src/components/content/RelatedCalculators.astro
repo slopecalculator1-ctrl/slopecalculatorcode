@@ -1,0 +1,213 @@
+---
+/**
+ * RelatedCalculators.astro — grid of related-calculator cards.
+ *
+ * Each entry renders as a card with a small stroke SVG icon, the calculator
+ * name (a link to the tool), a one-line description, and a button whose
+ * label comes from the locale's chrome useButtonTemplate ("Use <name>"
+ * in English; verb-final languages put the verb after the name).
+ *
+ * Icons are inline stroke SVGs in the site palette only (indigo on
+ * soft indigo). No emoji, no external images.
+ */
+
+export interface RelatedEntry {
+	name: string;
+	href: string;
+	description: string;
+}
+
+export interface Props {
+	entries: RelatedEntry[];
+	/** Section heading. Defaults to "Related Calculators". Pass false to
+	 *  suppress it when the caller renders its own heading. */
+	heading?: string | false;
+	/** Heading tag for the calculator name inside each card. Use "h4" when
+	 *  the cards sit under a group h3 (homepage groups). */
+	titleTag?: 'h3' | 'h4';
+	/** Button label template with a {name} placeholder, from the page
+	 *  locale's chrome (useButtonTemplate). Defaults to the English
+	 *  "Use {name}" so English output is unchanged. */
+	useButtonTemplate?: string;
+}
+
+const {
+	entries,
+	heading = 'Related Calculators',
+	titleTag = 'h3',
+	useButtonTemplate = 'Use {name}',
+} = Astro.props;
+const TitleTag = titleTag;
+
+/** Inner markup of each 24x24 stroke icon (viewBox "0 0 24 24"). */
+const ICONS: Record<string, string> = {
+	line: '<path d="M4 4v16h16"/><path d="M6 18l12-12"/><circle cx="9" cy="15" r="1.4"/><circle cx="15" cy="9" r="1.4"/>',
+	angle:
+		'<path d="M3 20h18"/><path d="M5 20a7 7 0 0 1 14 0"/><path d="M12 20l4.5-5.5"/>',
+	percent:
+		'<circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/><path d="M19 5L5 19"/>',
+	divide:
+		'<path d="M6 12h12"/><circle cx="12" cy="6" r="1.6"/><circle cx="12" cy="18" r="1.6"/>',
+	convert:
+		'<path d="M4 7h13"/><path d="M14 3l4 4-4 4"/><path d="M20 17H7"/><path d="M10 13l-4 4 4 4"/>',
+	gauge:
+		'<path d="M5 19a9 9 0 1 1 14 0"/><path d="M12 15l4-5"/><circle cx="12" cy="15" r="1.4"/>',
+	table:
+		'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 10v10"/>',
+	curve: '<path d="M4 4v16h16"/><path d="M6 16c3-7 6-9 12-9"/>',
+	ruler:
+		'<rect x="3" y="9" width="18" height="7" rx="1"/><path d="M7 9v3M11 9v3M15 9v3"/>',
+	roof: '<path d="M4 12l8-7 8 7"/><path d="M6 10v9h12v-9"/>',
+	ramp: '<path d="M3 20h18"/><path d="M3 20L21 8"/><path d="M21 8v12"/>',
+	road: '<path d="M8 4L6 20M16 4l2 16"/><path d="M12 5v2.5M12 11v2.5M12 17v2.5"/>',
+	drop: '<path d="M12 4s6 6.6 6 10.6a6 6 0 0 1-12 0C6 10.6 12 4 12 4z"/>',
+	mountain: '<path d="M3 19l6-11 4 6 2.5-3.5L21 19H3z"/>',
+	triangle: '<path d="M5 19V6l14 13H5z"/>',
+	scatter:
+		'<path d="M4 4v16h16"/><path d="M6 17l12-10"/><circle cx="9" cy="13" r="1.3"/><circle cx="13" cy="11" r="1.3"/><circle cx="16" cy="8" r="1.3"/>',
+	code: '<path d="M8 7l-4 5 4 5M16 7l4 5-4 5"/>',
+	globe:
+		'<circle cx="12" cy="12" r="8"/><path d="M4 12h16"/><path d="M12 4c2.8 2.6 2.8 13.4 0 16M12 4c-2.8 2.6-2.8 13.4 0 16"/>',
+	flag: '<path d="M6 21V4"/><path d="M6 5h11l-2.5 3.5L17 12H6"/>',
+	grid: '<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>',
+};
+
+/** Which icon each calculator gets, by its URL. Unmapped URLs fall back
+ *  to the slope-line icon. */
+const ICON_BY_HREF: Record<string, string> = {
+	'/': 'line',
+	'/slope-intercept-form-calculator/': 'line',
+	'/point-slope-form-calculator/': 'line',
+	'/line-equation-calculator/': 'line',
+	'/parallel-perpendicular-line-calculator/': 'line',
+	'/table-slope-calculator/': 'table',
+	'/rise-over-run-calculator/': 'triangle',
+	'/average-rate-change-calculator/': 'curve',
+	'/slope-percentage-calculator/': 'percent',
+	'/slope-to-degrees-calculator/': 'angle',
+	'/slope-ratio-calculator/': 'divide',
+	'/slope-conversion-calculator/': 'convert',
+	'/slope-grade-calculator/': 'gauge',
+	'/roof-pitch-calculator/': 'roof',
+	'/ramp-slope-calculator/': 'ramp',
+	'/road-slope-calculator/': 'road',
+	'/drainage-slope-calculator/': 'drop',
+	'/pipe-slope-calculator/': 'drop',
+	'/landscape-slope-calculator/': 'mountain',
+	'/ada-ramp-calculator/': 'ramp',
+	'/height-distance-slope-calculator/': 'ruler',
+	'/feet-inches-slope-calculator/': 'ruler',
+	'/metric-slope-calculator/': 'ruler',
+	'/linear-regression-calculator/': 'scatter',
+	'/numpy-slope-calculator/': 'code',
+	'/qgis-slope-calculator/': 'globe',
+	'/desmos-slope-calculator/': 'curve',
+	'/golf-slope-calculator/': 'flag',
+	'/calculators/': 'grid',
+};
+---
+
+{heading !== false && <h2>{heading}</h2>}
+<div class="related-grid">
+	{
+		entries.map((entry) => {
+			const icon = ICON_BY_HREF[entry.href] ?? 'line';
+			return (
+				<article
+					class="related-card"
+					data-search-item
+					data-search-text={`${entry.name} ${entry.description}`}
+				>
+					<span class="related-icon" aria-hidden="true">
+						<svg
+							width="24"
+							height="24"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+							focusable="false"
+							set:html={ICONS[icon]}
+						/>
+					</span>
+					<TitleTag class="related-name">
+						<a href={entry.href}>{entry.name}</a>
+					</TitleTag>
+					<p class="related-desc">{entry.description}</p>
+					<a class="btn btn-primary" href={entry.href}>
+						{useButtonTemplate.replace('{name}', entry.name)}
+					</a>
+				</article>
+			);
+		})
+	}
+</div>
+
+<style>
+	.related-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+		gap: var(--space-4);
+		margin-top: var(--space-4);
+	}
+	.related-card {
+		display: flex;
+		flex-direction: column;
+		background: var(--color-white, #ffffff);
+		border: 1px solid var(--color-border, #e2e8f0);
+		border-radius: var(--radius-card, 12px);
+		padding: var(--space-5);
+		transition:
+			border-color 0.15s ease,
+			box-shadow 0.15s ease;
+	}
+	/* Guard: the flex display above would otherwise override the
+	 * [hidden] attribute the search box sets on filtered-out cards. */
+	.related-card[hidden] {
+		display: none;
+	}
+	.related-card:hover {
+		border-color: var(--color-indigo, #4f46e5);
+		box-shadow: var(
+			--shadow-card,
+			0 1px 2px rgba(15, 23, 42, 0.06),
+			0 1px 3px rgba(15, 23, 42, 0.05)
+		);
+	}
+	.related-icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 48px;
+		height: 48px;
+		border-radius: var(--radius-input, 8px);
+		background: var(--color-indigo-soft, #eef2ff);
+		color: var(--color-indigo, #4f46e5);
+		margin-bottom: var(--space-3);
+	}
+	.related-name {
+		margin: 0 0 var(--space-2);
+		font-size: var(--text-h3);
+		line-height: 1.35;
+	}
+	.related-name a {
+		color: var(--color-navy, #0f172a);
+		text-decoration: none;
+	}
+	.related-name a:hover {
+		color: var(--color-indigo, #4f46e5);
+		text-decoration: underline;
+	}
+	.related-desc {
+		margin: 0 0 var(--space-4);
+		color: var(--color-slate, #475569);
+		line-height: 1.6;
+	}
+	.related-card .btn {
+		margin-top: auto;
+		align-self: stretch;
+	}
+</style>

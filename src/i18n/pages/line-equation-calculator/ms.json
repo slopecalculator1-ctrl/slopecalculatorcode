@@ -1,0 +1,412 @@
+{
+  "slug": "line-equation-calculator",
+  "title": "Kalkulator Persamaan Garis – Keempat-empat Bentuk 2027",
+  "description": "Cari persamaan garis daripada dua titik atau daripada titik dan cerun pada 2027. Dapatkan bentuk pintasan cerun, titik-cerun, piawai, dan am dengan langkah.",
+  "h1": "Kalkulator Persamaan Garis",
+  "lead": "**Kalkulator Persamaan Garis** mencari persamaan garis melalui dua titik, atau melalui titik dengan cerun yang diketahui. Dapatkan setiap bentuk garis yang sama — pintasan cerun, titik-cerun, piawai, dan am — dengan langkah dan graf interaktif.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Kalkulator persamaan garis",
+      "modeLabel": "Mod kalkulator",
+      "modeTwoPoints": "Dua Titik",
+      "modePointSlope": "Titik & Cerun",
+      "dragTip": "Petua: seret titik pada graf, atau gunakan kekunci anak panah apabila titik difokuskan. Koordinat di bawah dikemas kini secara automatik.",
+      "pointALabel": "Titik A",
+      "pointBLabel": "Titik B",
+      "pointLabel": "Titik",
+      "slopeLabel": "Cerun (m)",
+      "inputHint": "Masukkan nombor, perpuluhan, atau pecahan.",
+      "pointSlopeHint": "Masukkan satu titik pada garis dan cerun.",
+      "calculateButton": "Kira",
+      "resetButton": "Set Semula",
+      "tryExampleButton": "Cuba Contoh",
+      "resultsHeading": "Keputusan",
+      "resultEmptyInitial": "Masukkan koordinat dua titik untuk mengira persamaan garis.",
+      "resultLabel": "Persamaan garis",
+      "copyButton": "Salin Keputusan",
+      "graphSummary": "Graf",
+      "zoomInButton": "Zum masuk",
+      "zoomOutButton": "Zum keluar",
+      "graphResetButton": "Set Semula Graf",
+      "detailsSummary": "Keputusan terperinci",
+      "detailSlope": "Cerun (m)",
+      "detailSlopeIntercept": "Bentuk pintasan cerun",
+      "detailPointSlope": "Bentuk titik-cerun",
+      "detailStandard": "Bentuk piawai",
+      "detailGeneral": "Bentuk am",
+      "detailYIntercept": "Pintasan-Y (b)",
+      "detailXIntercept": "Pintasan-X",
+      "detailClassification": "Pengelasan",
+      "stepsHeading": "Penyelesaian langkah demi langkah",
+      "stepsEmpty": "Langkah pengiraan akan muncul di sini selepas anda mengira persamaan garis.",
+      "graphTitle": "Graf garis",
+      "graphDescription": "Graf interaktif yang menunjukkan garis. Seret titik untuk mengubahnya, atau gunakan kekunci anak panah apabila titik difokuskan.",
+      "graphAriaLabel": "Graf koordinat interaktif",
+      "graphEmptyText": "Masukkan nilai untuk melukis garis."
+    },
+    "templates": {
+      "errorDistinctPoints": "Masukkan dua titik berbeza untuk menentukan garis yang unik.",
+      "errorEmpty": "Semak input di atas — persamaan garis belum dapat dikira.",
+      "graphDescEmpty": "Tiada graf dipaparkan lagi. Masukkan nilai yang sah untuk melukis garis.",
+      "graphDescVertical": "Graf garis menegak {equation} melalui {pointA} dan {pointB}. Cerun tidak tertakrif.",
+      "graphDescLine": "Graf garis melalui {pointA} dan {pointB}. Persamaannya ialah {equation}.",
+      "noteVertical": "Garis menegak — cerun tidak tertakrif, jadi tiada bentuk pintasan cerun atau titik-cerun.",
+      "noteHorizontal": "Garis mengufuk — cerun ialah 0.",
+      "noteNegative": "Cerun negatif — garis jatuh dari kiri ke kanan.",
+      "notePositive": "Cerun positif — garis naik dari kiri ke kanan.",
+      "classificationVertical": "Garis menegak",
+      "classificationZero": "Cerun sifar",
+      "classificationNegative": "Cerun negatif",
+      "classificationPositive": "Cerun positif",
+      "statusVertical": "Garis menegak {equation}. Cerun tidak tertakrif.",
+      "statusResult": "Persamaan garis ialah {equation}.",
+      "statusReset": "Kalkulator ditetapkan semula. Masukkan nilai untuk mengira persamaan garis.",
+      "copyTitle": "Kalkulator Persamaan Garis — CalculatorSlope",
+      "copyPoints": "Titik: A {pointA}, B {pointB}",
+      "copySlope": "Cerun: {slope}",
+      "copySlopeUndefined": "Cerun: tidak tertakrif",
+      "copySlopeIntercept": "Bentuk pintasan cerun: {form}",
+      "copySlopeInterceptEmpty": "Bentuk pintasan cerun: —",
+      "copyPointSlope": "Bentuk titik-cerun: {form}",
+      "copyPointSlopeEmpty": "Bentuk titik-cerun: —",
+      "copyStandard": "Bentuk piawai: {equation}",
+      "copyGeneral": "Bentuk am: {equation}",
+      "copyYIntercept": "Pintasan-Y: {value}",
+      "copyYInterceptEmpty": "Pintasan-Y: —",
+      "copyXIntercept": "Pintasan-X: {value}",
+      "copyXInterceptEmpty": "Pintasan-X: —",
+      "copySuccess": "Disalin ke papan klip.",
+      "copyFailed": "Salinan gagal — pilih keputusan secara manual.",
+      "detailSlopeUndefined": "Tidak tertakrif",
+      "detailSlopeApprox": "{slope} (≈ {decimal})",
+      "detailXInterceptEvery": "Setiap titik pada garis",
+      "graphRunLabel": "Larian: {run}",
+      "graphRiseLabel": "Kenaikan: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphUndefinedSlope": "Cerun tidak tertakrif",
+      "graphYIntPrefix": "pintasan-y",
+      "graphXIntPrefix": "pintasan-x",
+      "graphPointAriaDraggable": "Titik {name} pada ({x}, {y}). Gunakan kekunci anak panah untuk mengalihkannya.",
+      "graphPointAriaStatic": "Titik {name} pada ({x}, {y})",
+      "stepTitleFindB": "Langkah {n}: Cari pintasan-y",
+      "stepFindBFormula": "b = y₁ − mx₁",
+      "stepFindBSubstitution": "b = {y1} − {m} × {x1} = {y1} − {mx1} = {b}",
+      "stepFindBDetail": "Gantikan titik pertama ke dalam y = mx + b dan selesaikan untuk b.",
+      "stepFindBResult": "b = {b}",
+      "stepTitleGeneralForm": "Langkah {n}: Tulis bentuk piawai dan am",
+      "stepGeneralFormFormula": "(y₁ − y₂)x + (x₂ − x₁)y = x₂y₁ − x₁y₂",
+      "stepGeneralFormSubstitution": "({y1} − {y2})x + ({x2} − {x1})y = {x2} × {y1} − {x1} × {y2}",
+      "stepGeneralFormSubstitutionRaw": "({y1} − {y2})x + ({x2} − {x1})y = {x2} × {y1} − {x1} × {y2} — iaitu, {raw}",
+      "stepGeneralFormDetail": "Bentuk am diperoleh terus daripada kedua-dua titik. Permudahkan memberikan bentuk piawai Ax + By = C.",
+      "stepTitleStateResult": "Langkah {n}: Nyatakan keputusan",
+      "stepStateResultDetail": "Semua bentuk ini menerangkan garis yang sama: pintasan cerun {slopeIntercept}, titik-cerun {pointSlope}, dan bentuk piawai {standard}.",
+      "stepTitleIdentifyPS": "Langkah {n}: Kenal pasti titik dan cerun",
+      "stepIdentifyPSDetail": "Garis melalui {point}, jadi x₁ = {x1} dan y₁ = {y1}. Cerun ialah m = {m}.",
+      "stepIdentifyPSResult": "Titik {point}, m = {m}",
+      "stepTitleWriteSI": "Langkah {n}: Tulis bentuk pintasan cerun",
+      "stepWriteSIFormula": "y = mx + b",
+      "stepWriteSIDetail": "Gantikan m dengan {m} dan b dengan {b}.",
+      "stepTitleWritePS": "Langkah {n}: Tulis bentuk titik-cerun",
+      "stepWritePSFormula": "y − y₁ = m(x − x₁)",
+      "stepWritePSDetailTwoPoints": "Gunakan titik A {point} sebagai sauh.",
+      "stepWritePSDetailPoint": "Gunakan {point} sebagai titik sauh.",
+      "stepTitleWriteEquation": "Langkah {n}: Tulis persamaan garis",
+      "stepIdenticalDetail": "Dua titik yang sama tidak menentukan garis yang unik, jadi tiada persamaan untuk ditulis.",
+      "stepIdenticalResult": "Tiada garis unik",
+      "stepVerticalStateDetail": "Garis menegak tiada cerun, jadi ia tiada bentuk pintasan cerun atau titik-cerun. Persamaannya ialah {standard}."
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Gambar rajah Kalkulator Persamaan Garis: y = 2x + 1 melalui (1, 3) dan (4, 9)",
+          "caption": "Kalkulator Persamaan Garis — y = 2x + 1 melalui (1, 3) dan (4, 9)",
+          "height": 300,
+          "src": "/images/line-equation-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "Persamaan garis ialah persamaan yang penyelesaiannya tepat titik-titik pada garis itu. Titik terletak pada garis apabila koordinatnya memenuhi persamaan, dan tiada titik lain yang berbuat demikian. Dua titik berbeza menentukan tepat satu garis, jadi dua titik cukup untuk mencari persamaannya.",
+          "type": "p"
+        },
+        {
+          "text": "Satu garis boleh ditulis dalam beberapa bentuk. Bentuk pintasan cerun menunjukkan cerun dan pintasan-y. Bentuk titik-cerun menunjukkan titik dan cerun. Bentuk piawai dan bentuk am menggunakan pekali integer. Ia kelihatan berbeza, tetapi ia menerangkan garis yang sama — mana-mana titik yang memenuhi satu bentuk memenuhi semuanya.",
+          "type": "p"
+        }
+      ],
+      "h2": "Apakah Persamaan Garis?",
+      "id": "what-is-the-equation-of-a-line"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Semuanya bermula dengan cerun antara kedua-dua titik:",
+          "type": "p"
+        },
+        {
+          "tex": "m = \\frac{y_2 - y_1}{x_2 - x_1}",
+          "type": "formula"
+        },
+        {
+          "text": "Kemudian pintasan-y diperoleh daripada titik pertama:",
+          "type": "p"
+        },
+        {
+          "tex": "b = y_1 - mx_1",
+          "type": "formula"
+        },
+        {
+          "text": "Dengan m dan b diketahui, garis boleh ditulis dalam bentuk pintasan cerun dan dalam bentuk titik-cerun:",
+          "type": "p"
+        },
+        {
+          "tex": "y = mx + b",
+          "type": "formula"
+        },
+        {
+          "tex": "y - y_1 = m(x - x_1)",
+          "type": "formula"
+        },
+        {
+          "text": "Bentuk piawai menggunakan pekali integer, Ax + By = C:",
+          "type": "p"
+        },
+        {
+          "tex": "Ax + By = C",
+          "type": "formula"
+        },
+        {
+          "text": "Bentuk am dibina terus daripada kedua-dua titik, dan ia berfungsi untuk garis menegak juga, kerana ia tidak pernah membahagikan dengan perubahan mengufuk:",
+          "type": "p"
+        },
+        {
+          "tex": "(y_1 - y_2)x + (x_2 - x_1)y = x_2y_1 - x_1y_2",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Simbol",
+            "Maksud"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Cerun garis"
+            ],
+            [
+              "<em>b</em>",
+              "Pintasan-Y"
+            ],
+            [
+              "<em>x&#8321;, y&#8321;</em>",
+              "Koordinat titik pertama"
+            ],
+            [
+              "<em>x&#8322;, y&#8322;</em>",
+              "Koordinat titik kedua"
+            ],
+            [
+              "<em>A, B, C</em>",
+              "Pekali integer bentuk piawai"
+            ]
+          ],
+          "type": "table"
+        }
+      ],
+      "h2": "Formula Persamaan Garis",
+      "id": "equation-of-a-line-formulas"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Daripada Dua Titik",
+          "type": "h3"
+        },
+        {
+          "text": "Pilih mod Dua Titik dan masukkan kedua-dua titik. Kalkulator mencari cerun, kemudian pintasan-y, kemudian menulis garis dalam bentuk pintasan cerun, titik-cerun, piawai, dan am. Seret mana-mana titik pada graf untuk mengubah garis dan lihat keempat-empat bentuk dikemas kini bersama-sama.",
+          "type": "p"
+        },
+        {
+          "text": "Daripada Titik dan Cerun",
+          "type": "h3"
+        },
+        {
+          "text": "Pilih mod Titik & Cerun dan masukkan satu titik dan cerun. Kalkulator mencari pintasan-y daripada b = y₁ − mx₁ dan menulis empat bentuk yang sama.",
+          "type": "p"
+        }
+      ],
+      "h2": "Cara Menggunakan Kalkulator Persamaan Garis",
+      "id": "how-to-use"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Setiap contoh di bawah menunjukkan pengiraan penuh. Pilih &ldquo;Cuba Contoh Ini&rdquo; untuk memuatkannya ke dalam kalkulator di atas.",
+          "type": "p"
+        },
+        {
+          "answer": "Jawapan: y = 2x + 1, y − 3 = 2(x − 1), dan 2x − y = −1 — semuanya garis yang sama.",
+          "given": "Diberi: (1, 3) dan (4, 9).",
+          "mode": "two-points",
+          "steps": [
+            "Cari cerun: m = (9 − 3) / (4 − 1) = 6 / 3 = 2.",
+            "Cari pintasan-y: b = 3 − 2 × 1 = 1.",
+            "Bentuk pintasan cerun: y = 2x + 1.",
+            "Bentuk titik-cerun: y − 3 = 2(x − 1).",
+            "Bentuk piawai dan am: 2x − y = −1."
+          ],
+          "title": "Contoh 1 — Dua titik, keempat-empat bentuk",
+          "type": "example",
+          "values": {
+            "x1": "1",
+            "x2": "4",
+            "y1": "3",
+            "y2": "9"
+          }
+        },
+        {
+          "answer": "Jawapan: x = 4. Cerun tidak tertakrif.",
+          "given": "Diberi: (4, 1) dan (4, 7).",
+          "mode": "two-points",
+          "steps": [
+            "Koordinat-x adalah sama, jadi lariannya ialah 0 dan cerun tidak tertakrif.",
+            "Garis itu menegak, jadi ia tiada bentuk pintasan cerun atau titik-cerun.",
+            "Bentuk am memberikan x = 4."
+          ],
+          "title": "Contoh 2 — Garis menegak",
+          "type": "example",
+          "values": {
+            "x1": "4",
+            "x2": "4",
+            "y1": "1",
+            "y2": "7"
+          }
+        },
+        {
+          "answer": "Jawapan: y = 5. Cerun ialah 0 dan garis mengufuk.",
+          "given": "Diberi: (0, 5) dan (3, 5).",
+          "mode": "two-points",
+          "steps": [
+            "Cari cerun: m = (5 − 5) / (3 − 0) = 0 / 3 = 0.",
+            "Cari pintasan-y: b = 5 − 0 × 0 = 5.",
+            "Bentuk pintasan cerun ialah y = 0x + 5, yang dipermudahkan menjadi y = 5."
+          ],
+          "title": "Contoh 3 — Garis mengufuk",
+          "type": "example",
+          "values": {
+            "x1": "0",
+            "x2": "3",
+            "y1": "5",
+            "y2": "5"
+          }
+        }
+      ],
+      "h2": "Contoh Kalkulator Persamaan Garis",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Garis menegak.** Apabila kedua-dua titik berkongsi koordinat-x yang sama, cerun tidak tertakrif dan garis ialah x = a. Tiada bentuk pintasan cerun atau titik-cerun, tetapi bentuk piawai dan am masih berfungsi.",
+          "type": "p"
+        },
+        {
+          "text": "**Garis mengufuk.** Apabila kedua-dua titik berkongsi koordinat-y yang sama, cerun ialah 0 dan garis ialah y = b. Ia tiada satu pintasan-x melainkan b = 0, dalam hal ini garis itu ialah paksi-x itu sendiri.",
+          "type": "p"
+        },
+        {
+          "text": "**Titik yang sama.** Dua titik yang sama tidak menentukan garis yang unik, jadi tiada persamaan untuk dicari.",
+          "type": "p"
+        }
+      ],
+      "h2": "Kes Khas dan Batasan",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "cari cerun garis daripada dua titik, persamaan, atau kenaikan dan larian.",
+              "href": "/",
+              "name": "Kalkulator Cerun"
+            },
+            {
+              "description": "tulis garis melalui titik yang diketahui dengan cerun yang diketahui.",
+              "href": "/point-slope-form-calculator/",
+              "name": "Kalkulator Bentuk Titik Cerun"
+            },
+            {
+              "description": "tulis garis sebagai y = mx + b.",
+              "href": "/slope-intercept-form-calculator/",
+              "name": "Kalkulator Bentuk Pintasan Cerun"
+            },
+            {
+              "description": "cari garis selari atau serenjang dengan garis yang diberi melalui satu titik.",
+              "href": "/parallel-perpendicular-line-calculator/",
+              "name": "Kalkulator Garis Selari dan Serenjang"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Kalkulator Berkaitan",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Soalan Lazim",
+    "items": [
+      {
+        "answer": "Mula-mula cari cerun dengan m = (y₂ − y₁) / (x₂ − x₁). Kemudian cari pintasan-y dengan b = y₁ − mx₁. Persamaan ialah y = mx + b. Contohnya, titik (1, 3) dan (4, 9) memberikan m = 2 dan b = 1, jadi persamaan ialah y = 2x + 1.",
+        "question": "Bagaimanakah anda mencari persamaan garis daripada dua titik?"
+      },
+      {
+        "answer": "Garis yang sama boleh ditulis dalam bentuk pintasan cerun (y = mx + b), bentuk titik-cerun (y − y₁ = m(x − x₁)), bentuk piawai (Ax + By = C), dan bentuk am ((y₁ − y₂)x + (x₂ − x₁)y = x₂y₁ − x₁y₂). Setiap bentuk menunjukkan garis yang sama dari sudut berbeza: bentuk pintasan cerun menunjukkan cerun dan pintasan, bentuk titik-cerun menunjukkan titik dan cerun, dan bentuk piawai dan am menggunakan pekali integer.",
+        "question": "Apakah bentuk-bentuk persamaan garis yang berbeza?"
+      },
+      {
+        "answer": "Garis menegak mempunyai persamaan x = a, dengan a ialah koordinat-x yang dikongsi oleh setiap titik pada garis. Contohnya, titik (4, 1) dan (4, 7) memberikan garis x = 4. Garis menegak tiada cerun, jadi ia tiada bentuk pintasan cerun atau titik-cerun.",
+        "question": "Bagaimanakah anda mencari persamaan garis menegak?"
+      },
+      {
+        "answer": "Bentuk am yang dibina daripada dua titik (x₁, y₁) dan (x₂, y₂) ialah (y₁ − y₂)x + (x₂ − x₁)y = x₂y₁ − x₁y₂. Ia berfungsi untuk setiap garis, termasuk garis menegak, kerana ia tidak pernah membahagikan dengan perubahan mengufuk. Selepas dipermudahkan, ia sepadan dengan bentuk piawai Ax + By = C.",
+        "question": "Apakah bentuk am garis?"
+      },
+      {
+        "answer": "Ya. Bentuk-bentuk itu ialah penyusunan semula antara satu sama lain, bukan garis yang berbeza. Bagi titik (1, 3) dan (4, 9), y = 2x + 1, y − 3 = 2(x − 1), dan 2x − y = −1 semuanya menerangkan garis yang sama: mana-mana titik yang memenuhi satu bentuk memenuhi semuanya.",
+        "question": "Adakah semua bentuk menerangkan garis yang sama?"
+      },
+      {
+        "answer": "Dua titik yang sama tidak menentukan garis yang unik — terdapat garis yang tidak terhingga melalui satu titik — jadi tiada persamaan untuk dicari. Kalkulator melaporkan bahawa titik-titik itu tidak menentukan garis yang unik.",
+        "question": "Bagaimana jika kedua-dua titik adalah sama?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Cara Menggunakan Kalkulator Persamaan Garis",
+    "steps": [
+      {
+        "name": "Daripada Dua Titik",
+        "text": "Pilih mod Dua Titik dan masukkan kedua-dua titik. Kalkulator mencari cerun, kemudian pintasan-y, kemudian menulis garis dalam bentuk pintasan cerun, titik-cerun, piawai, dan am. Seret mana-mana titik pada graf untuk mengubah garis dan lihat keempat-empat bentuk dikemas kini bersama-sama."
+      },
+      {
+        "name": "Daripada Titik dan Cerun",
+        "text": "Pilih mod Titik & Cerun dan masukkan satu titik dan cerun. Kalkulator mencari pintasan-y daripada b = y₁ − mx₁ dan menulis empat bentuk yang sama."
+      }
+    ]
+  },
+  "tryIt": "Cuba Contoh Ini",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Laman Utama"
+    },
+    {
+      "label": "Kalkulator Persamaan Garis"
+    }
+  ],
+  "authorNote": "<strong>Pengarang: James Smith</strong><br />\nKandungan matematik di halaman ini mengikut piawaian editorial CalculatorSlope: formula disahkan, contoh dikerjakan\ndaripada kalkulator itu sendiri, dan kes-kes khas dinyatakan dengan jelas.\nLihat <a href=\"/editorial-policy/\">Dasar Editorial</a> untuk mengetahui cara\nformula dan contoh disemak."
+}

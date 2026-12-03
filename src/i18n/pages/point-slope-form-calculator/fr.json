@@ -1,0 +1,355 @@
+{
+  "slug": "point-slope-form-calculator",
+  "title": "Calculateur de forme point-pente – Étapes, formes et graphique 2027",
+  "description": "Trouvez la forme point-pente y − y₁ = m(x − x₁) à partir d’un point et d’une pente ou de deux points en 2027. Obtenez la forme pente-ordonnée à l’origine, la forme standard et les étapes.",
+  "h1": "Calculateur de forme point-pente",
+  "lead": "Le **Calculateur de forme point-pente** écrit l’équation d’une droite passant par un point connu avec une pente connue. Entrez un point et une pente, ou deux points, et obtenez la forme point-pente avec les formes pente-ordonnée à l’origine et standard équivalentes, les étapes et un graphique.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Calculateur de forme de pente de point",
+      "modeLabel": "Mode calculatrice",
+      "modePointSlope": "Point et pente",
+      "modeTwoPoints": "Deux points",
+      "dragTip": "Astuce : faites glisser le point d'ancrage sur le graphique ou utilisez les touches fléchées lorsqu'il est mis au point. Les coordonnées ci-dessous se mettent à jour automatiquement.",
+      "pointLabel": "Indiquer",
+      "pointALabel": "Point A",
+      "pointBLabel": "Point B",
+      "slopeLabel": "Pente (m)",
+      "slopeSliderLabel": "Ajuster la pente (m)",
+      "inputHint": "Entrez un nombre, un nombre décimal ou une fraction.",
+      "twoPointsHint": "Entrez les coordonnées de deux points sur la ligne.",
+      "calculateButton": "Calculer",
+      "resetButton": "Réinitialiser",
+      "tryExampleButton": "Essayez un exemple",
+      "resultsHeading": "Résultat",
+      "resultEmptyInitial": "Entrez un point et une pente pour calculer la forme point-pente.",
+      "resultLabel": "Forme point-pente",
+      "copyButton": "Copier le résultat",
+      "graphSummary": "Graphique",
+      "zoomInButton": "Zoomer",
+      "zoomOutButton": "Zoom arrière",
+      "graphResetButton": "Réinitialiser le graphique",
+      "detailsSummary": "Résultats détaillés",
+      "detailSlope": "Pente (m)",
+      "detailSlopeIntercept": "Forme pente-ordonnée à l’origine",
+      "detailStandard": "Forme standard",
+      "detailYIntercept": "Interception Y (b)",
+      "detailXIntercept": "Interception X",
+      "detailClassification": "Classification",
+      "stepsHeading": "Solution étape par étape",
+      "stepsEmpty": "Les étapes de calcul apparaîtront ici après avoir calculé la forme point-pente.",
+      "graphTitle": "Graphique linéaire",
+      "graphDescription": "Graphique interactif montrant la ligne. Faites glisser un point pour le modifier ou utilisez les touches fléchées lorsqu'un point est mis au point.",
+      "graphAriaLabel": "Graphique de coordonnées interactif",
+      "graphEmptyText": "Entrez des valeurs pour tracer la ligne."
+    },
+    "templates": {
+      "errorDistinctPoints": "Entrez deux points distincts pour déterminer une ligne unique.",
+      "errorEmpty": "Vérifiez les entrées ci-dessus - la forme point-pente ne peut pas encore être calculée.",
+      "graphDescEmpty": "Aucun graphique n'est encore affiché. Entrez des valeurs valides pour tracer la ligne.",
+      "graphDescVertical": "Graphique de la ligne verticale {equation} passant par le point d'ancrage {anchor}. Il n’a pas de forme ponctuelle-pente.",
+      "graphDescLine": "Graphique de la droite passant par le point d'ancrage {anchor} de pente {slope}. Sa forme point-pente est {equation}.",
+      "noteVertical": "Une ligne verticale n’a pas de pente finie, elle n’a donc pas la forme d’une forme point-pente. La ligne est x = la coordonnée x du point d’ancrage.",
+      "noteHorizontal": "Ligne horizontale — la pente est 0.",
+      "noteNegative": "Pente négative — la ligne tombe de gauche à droite.",
+      "notePositive": "Pente positive — la ligne monte de gauche à droite.",
+      "classificationVertical": "Ligne verticale",
+      "classificationZero": "Pente nulle",
+      "classificationNegative": "Pente négative",
+      "classificationPositive": "Pente positive",
+      "statusVertical": "Ligne verticale {equation}. Il n’a pas de forme ponctuelle-pente.",
+      "statusResult": "La forme point-pente est {equation}.",
+      "statusReset": "Réinitialisation de la calculatrice. Entrez des valeurs pour calculer la forme point-pente.",
+      "copyTitle": "Calculateur de forme de pente de point — CalculatorSlope",
+      "copyAnchor": "Point d'ancrage : {point}",
+      "copyPointSlope": "Forme point-pente : {equation}",
+      "copyLineNoForm": "Ligne : {equation} (pas de forme point-pente)",
+      "copySlope": "Pente : {slope}",
+      "copySlopeUndefined": "Pente : indéfinie",
+      "copySlopeIntercept": "Forme d'pente-ordonnée à l’origine : {form}",
+      "copySlopeInterceptEmpty": "Forme d'pente-ordonnée à l’origine : -",
+      "copyStandard": "Forme standard : {equation}",
+      "copyYIntercept": "Interception Y : {value}",
+      "copyYInterceptEmpty": "Interception Y : –",
+      "copyXIntercept": "Interception X : {value}",
+      "copyXInterceptEmpty": "Interception X : –",
+      "copySuccess": "Copié dans le presse-papiers.",
+      "copyFailed": "Échec de la copie : sélectionnez les résultats manuellement.",
+      "detailSlopeUndefined": "Indéfini",
+      "detailSlopeApprox": "{slope} (≈ {decimal})",
+      "detailXInterceptEvery": "Chaque point sur la ligne",
+      "graphRunLabel": "Course : {run}",
+      "graphRiseLabel": "Montée : {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphUndefinedSlope": "Pente indéfinie",
+      "graphYIntPrefix": "y-int",
+      "graphXIntPrefix": "x-int",
+      "graphPointAriaDraggable": "Pointez {name} sur ({x}, {y}). Utilisez les touches fléchées pour le déplacer.",
+      "graphPointAriaStatic": "Pointez {name} sur ({x}, {y})",
+      "stepTitleIdentifyPS": "Etape {n} : Identifier le point et la pente",
+      "stepIdentifyPSDetail": "La droite passe par {point}, donc x₁ = {x1} et y₁ = {y1}. La pente est m = {m}.",
+      "stepIdentifyPSResult": "Point {point}, m = {m}",
+      "stepTitleWritePS": "Étape {n} : Écrire la forme point-pente",
+      "stepWritePSFormula": "y − y₁ = m(x − x₁)",
+      "stepWritePSDetail": "La forme point-pente est construite autour d'un point connu (x₁, y₁) et de la pente m.",
+      "stepWritePSResult": "y − y₁ = m(x − x₁)",
+      "stepTitleSubstitutePS": "Étape {n} : Remplacer le point et la pente",
+      "stepSubstitutePSDetail": "Remplacez x₁ par {x1}, y₁ par {y1} et m par {m}.",
+      "stepTitleConvert": "Étape {n} : Convertir en forme d'pente-ordonnée à l’origine",
+      "stepConvertDetail": "Ajoutez y₁ aux deux côtés pour résoudre y, puis combinez les termes constants.",
+      "stepTitleStateResult": "Étape {n} : énoncer le résultat",
+      "stepStateResultDetail": "La forme point-pente est {pointSlope}. La même ligne sous forme d'pente-ordonnée à l’origine est {slopeIntercept} et sous forme standard, elle est {standard}.",
+      "stepIdenticalDetail": "Deux points identiques ne déterminent pas une ligne unique, il n’y a donc pas de forme point-pente à écrire.",
+      "stepIdenticalResult": "Pas de ligne unique",
+      "stepVerticalDetail": "Une ligne verticale n’a pas de pente finie, elle n’a donc pas la forme d’une forme point-pente. La ligne est {standard}.",
+      "stepVerticalResult": "Pas de forme point-pente",
+      "stepWritePSAnchorDetail": "Utilisez l’un ou l’autre point comme point d’ancrage. Au point A {pointA} : remplacer x₁ par {x1}, y₁ par {y1} et m par {m}."
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Diagramme du calculateur de forme de pente de point : y − 5 = 3(x − 2) à travers l'ancre (2, 5)",
+          "caption": "Calculateur de forme de pente de point — y − 5 = 3 (x − 2) à travers l'ancre (2, 5)",
+          "height": 300,
+          "src": "/images/point-slope-form-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "La forme point-pente écrit l'équation d'une ligne droite autour d'un point qui s'y trouve. Si la droite passe par le point (x₁, y₁) et a une pente m, sa forme point-pente est y − y₁ = m(x − x₁). Le point est sur la droite par construction : remplacez x = x₁ et le côté droit devient nul, laissant y = y₁.",
+          "type": "p"
+        },
+        {
+          "text": "C'est la forme naturelle lorsque vous connaissez un point et une pente mais pas l'ordonnée à l'origine. Trouver d'abord l’ordonnée à l’origine serait une étape supplémentaire ; la forme point-pente l'ignore. Une fois que vous l'avez, un seul réarrangement donne la forme à l'origine de la pente, et le déplacement des termes donne la forme standard.",
+          "type": "p"
+        }
+      ],
+      "h2": "Qu'est-ce que la forme point-pente ?",
+      "id": "what-is-point-slope-form"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "y - y_1 = m(x - x_1)",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Symbole",
+            "Signification"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Pente de la ligne"
+            ],
+            [
+              "<em>x&#8321;, y&#8321;</em>",
+              ""
+            ],
+            [
+              "<em>x, y</em>",
+              "Coordonnées de tout autre point sur la ligne"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "La pente m doit être un nombre fini. Une ligne verticale n’a pas de pente finie, elle n’a donc pas la forme d’une forme point-pente. Lorsque le point d'ancrage a des coordonnées négatives, la soustraction devient addition : pour le point (−2, 4), la forme s'écrit y − 4 = m(x + 2), jamais avec un double négatif.",
+          "type": "p"
+        }
+      ],
+      "h2": "Formule de forme point-pente",
+      "id": "point-slope-form-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "A partir d'un point et d'une pente",
+          "type": "h3"
+        },
+        {
+          "text": "Choisissez le mode Point &amp; Pente et saisissez le point d'ancrage et la pente. La calculatrice écrit la forme point-pente, puis la forme pente à l’origine et la forme standard. Faites glisser le point d'ancrage sur le graphique pour repositionner la ligne ou utilisez le curseur d'inclinaison pour la faire pivoter autour de l'ancre.",
+          "type": "p"
+        },
+        {
+          "text": "À partir de deux points",
+          "type": "h3"
+        },
+        {
+          "text": "Choisissez le mode Deux points et saisissez les deux points. La calculatrice trouve la pente à partir des deux points et écrit la forme point-pente en utilisant le premier point comme point d’ancrage. L’un ou l’autre point conviendrait — les deux donnent la même droite.",
+          "type": "p"
+        }
+      ],
+      "h2": "Comment utiliser le Calculateur de forme point-pente",
+      "id": "how-to-use"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Chaque exemple ci-dessous montre le calcul complet. Sélectionnez &ldquo;Try This Sample&rdquo; pour le charger dans la calculatrice ci-dessus.",
+          "type": "p"
+        },
+        {
+          "answer": "Réponse : y − 5 = 3(x − 2). Sous forme d'ordonnée à l'origine, y = 3x − 1.",
+          "given": "Donnés : point (2, 5) et pente m = 3.",
+          "mode": "two-points",
+          "steps": [
+            "Remplacer par y − y₁ = m(x − x₁) : y − 5 = 3(x − 2).",
+            "Résolvez y : y = 3(x − 2) + 5 = 3x − 6 + 5 = 3x − 1.",
+            "La forme standard est 3x − y = 1."
+          ],
+          "title": "Exemple 1 — Point et pente",
+          "type": "example",
+          "values": {
+            "x1": "2",
+            "x2": "3",
+            "y1": "5",
+            "y2": "8"
+          }
+        },
+        {
+          "answer": "Réponse : y − 4 = −0.5(x + 2). In slope-intercept form, y = −0.5x + 3.",
+          "given": "Étant donné : point (−2, 4) et pente m = −1/2.",
+          "mode": "two-points",
+          "steps": [
+            "Remplacer par y − y₁ = m(x − x₁) : y − 4 = −1/2(x − (−2)).",
+            "Soustraire −2 revient à ajouter 2 : y − 4 = −0.5(x + 2).",
+            "Résolvez y : y = −0.5(x + 2) + 4 = −0.5x − 1 + 4 = −0.5x + 3."
+          ],
+          "title": "Exemple 2 — Coordonnées négatives et pente",
+          "type": "example",
+          "values": {
+            "x1": "-2",
+            "x2": "0",
+            "y1": "4",
+            "y2": "3"
+          }
+        },
+        {
+          "answer": "Réponse : y − 4 = 2(x − 0). Sous forme d'ordonnée à l'origine, y = 2x + 4.",
+          "given": "Donnés : point (0, 4) et pente m = 2.",
+          "mode": "two-points",
+          "steps": [
+            "Remplacer par y − y₁ = m(x − x₁) : y − 4 = 2(x − 0).",
+            "Le point (0, 4) est l'ordonnée à l'origine, donc b = 4.",
+            "Résolvez pour y : y = 2x + 4."
+          ],
+          "title": "Exemple 3 — Ancre sur l'axe y",
+          "type": "example",
+          "values": {
+            "x1": "0",
+            "x2": "1",
+            "y1": "4",
+            "y2": "6"
+          }
+        }
+      ],
+      "h2": "Exemples de calculateur de forme de pente de point",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Pente finie requise.** La forme point-pente nécessite une pente finie m. Une ligne verticale n’a pas de pente finie, elle n’a donc pas la forme d’une forme point-pente ; son équation est x = x₁.",
+          "type": "p"
+        },
+        {
+          "text": "**Points identiques.** Deux points identiques ne déterminent pas une ligne unique, il n'y a donc pas de pente ni de forme point-pente à écrire.",
+          "type": "p"
+        },
+        {
+          "text": "**Lignes horizontales.** Une ligne horizontale a une pente de 0, donc sa forme point-pente est y − y₁ = 0, ce qui se simplifie en y = y₁.",
+          "type": "p"
+        },
+        {
+          "text": "**Coordonnées négatives.** La soustraction d'une coordonnée négative s'écrit sous forme d'addition — y + 2, et non y − −2 — afin que la forme reste lisible.",
+          "type": "p"
+        }
+      ],
+      "h2": "Cas particuliers et limitations",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "trouver la pente d’une droite à partir de deux points, d’une équation, ou de la montée et de la course.",
+              "href": "/",
+              "name": "Calculateur de pente"
+            },
+            {
+              "description": "écrivez une ligne sous la forme y = mx + b.",
+              "href": "/slope-intercept-form-calculator/",
+              "name": "Calculateur de forme pente-ordonnée à l’origine"
+            },
+            {
+              "description": "trouver toutes les formes d'une ligne à partir de deux points.",
+              "href": "/line-equation-calculator/",
+              "name": "Calculateur d’équation de droite"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Calculatrices associées",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Questions fréquentes",
+    "items": [
+      {
+        "answer": "La forme point-pente est utilisée lorsque vous connaissez un point sur une ligne et la pente, mais pas l'ordonnée à l'origine. Il vous permet d'écrire l'équation de la droite en une seule fois, sans trouver au préalable l'origine.",
+        "question": "A quoi sert la forme point-pente ?"
+      },
+      {
+        "answer": "Résolvez y : ajoutez y₁ des deux côtés et développez. Par exemple, y − 5 = 3(x − 2) devient y = 3(x − 2) + 5 = 3x − 6 + 5 = 3x − 1. La forme d'origine de la pente est y = 3x − 1.",
+        "question": "Comment convertir la forme point-pente en forme pente-ordonnée à l’origine ?"
+      },
+      {
+        "answer": "La soustraction d'un nombre négatif devient une addition : y − (−2) s'écrit y + 2, et (x − (−3)) s'écrit (x + 3). La calculatrice écrit la forme de cette façon, de sorte que vous ne voyez jamais de double négatif déroutant.",
+        "question": "Et si le point a des coordonnées négatives ?"
+      },
+      {
+        "answer": "Non. Une ligne verticale n’a pas de pente finie, et la forme point-pente en nécessite une. Une ligne verticale passant par le point (x₁, y₁) s’écrit plutôt sous la forme x = x₁.",
+        "question": "Pouvez-vous utiliser la forme point-pente pour une ligne verticale ?"
+      },
+      {
+        "answer": "L’un ou l’autre point fonctionne comme l’ancre. Les deux équations point-pente semblent différentes — par exemple, y − 3 = 2(x − 1) et y − 9 = 2(x − 4) — mais toutes deux se simplifient pour obtenir la même forme d'origine de pente, y = 2x + 1, car elles décrivent la même ligne.",
+        "question": "Quel point utilisez-vous lorsque vous avez deux points ?"
+      },
+      {
+        "answer": "La forme point-pente est construite autour d'un point connu et d'une pente : y − y₁ = m(x − x₁). La forme de l'ordonnée à l'origine de la pente est construite autour de la pente et de l'ordonnée à l'origine : y = mx + b. La forme point-pente est le choix naturel lorsque l’ordonnée à l’origine est inconnue ; La forme d'pente-ordonnée à l’origine est le choix naturel lorsque vous souhaitez lire la pente et l'intercepter directement.",
+        "question": "En quoi la forme point-pente est-elle différente de la forme pente à l’origine ?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Comment utiliser le Calculateur de forme point-pente",
+    "steps": [
+      {
+        "name": "A partir d'un point et d'une pente",
+        "text": "Choisissez le mode Point & Pente et entrez le point d'ancrage et la pente. La calculatrice écrit la forme point-pente, puis la forme pente à l’origine et la forme standard. Faites glisser le point d'ancrage sur le graphique pour repositionner la ligne ou utilisez le curseur d'inclinaison pour la faire pivoter autour de l'ancre."
+      },
+      {
+        "name": "À partir de deux points",
+        "text": "Choisissez le mode Deux points et saisissez les deux points. La calculatrice trouve la pente à partir des deux points et écrit la forme point-pente en utilisant le premier point comme point d’ancrage. L’un ou l’autre point conviendrait — les deux donnent la même droite."
+      }
+    ]
+  },
+  "tryIt": "Essayer cet exemple",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Accueil"
+    },
+    {
+      "label": "Calculateur de forme point-pente"
+    }
+  ],
+  "authorNote": "<strong>Auteur : James Smith</strong><br />\nLe contenu mathématique de cette page suit les normes éditoriales de CalculatorSlope : les formules sont vérifiées, les exemples sont tirés de la calculatrice elle-même et les cas particuliers sont indiqués clairement.\nConsultez la <a href=\"/editorial-policy/\">politique éditoriale</a> pour savoir comment les formules et les exemples sont vérifiés."
+}

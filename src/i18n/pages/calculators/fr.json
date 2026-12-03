@@ -1,0 +1,266 @@
+{
+  "slug": "calculators",
+  "title": "Toutes les calculatrices de pente – 28 outils, étapes et graphiques 2027",
+  "description": "Parcourez toutes les calculatrices de pente de CalculatorSlope en 2027 : mathématiques de base, conversions, construction, accessibilité, mesures et outils de données, chacun avec des étapes.",
+  "h1": "Toutes les calculatrices de pente",
+  "lead": "Tous les calculateurs de pente <strong></strong> sur CalculatorSlope, regroupés en fonction de leur utilité. Chaque outil est interactif, montre son fonctionnement étape par étape et son utilisation est gratuite.",
+  "leadInReading": true,
+  "introBlocks": [
+    {
+      "type": "visual",
+      "src": "/images/slope-calculators-diagram.svg",
+      "alt": "Diagramme des calculateurs de pente : calculateurs 28 – mathématiques de base, conversions, construction et plus encore",
+      "caption": "Calculateurs de pente — Calculateurs 28 — Mathématiques de base, conversions, construction et plus encore",
+      "width": 480,
+      "height": 300
+    },
+    {
+      "type": "p",
+      "text": "Certaines entrées ci-dessous pointent vers la même calculatrice, car elles demandent la même chose. Un outil sert chaque intention : il n'y a pas de pages en double pour la pente à deux points, la pente à partir de coordonnées ou la pente avec un graphique ; ils vivent tous dans le calculateur de pente principal."
+    },
+    {
+      "type": "search"
+    }
+  ],
+  "sections": [],
+  "tryIt": "Essayer cet exemple",
+  "breadcrumbs": [
+    {
+      "label": "Accueil",
+      "href": "/"
+    },
+    {
+      "label": "Calculateurs de pente"
+    }
+  ],
+  "authorNote": "<strong>Auteur : James Smith</strong><br />\nLe contenu mathématique de ce site web suit les <a href=\"/editorial-policy/\">normes éditoriales</a> de CalculatorSlope : les formules sont vérifiées, les exemples sont tirés de la calculatrice elle-même et les cas particuliers sont indiqués clairement.",
+  "relatedGroups": [
+    {
+      "heading": "Mathématiques de base",
+      "entries": [
+        {
+          "name": "Calculateur de pente",
+          "href": "/",
+          "description": "Trouvez la pente d'une ligne à partir de deux points, d'une équation, d'un graphique ou montez et courez - avec des fractions exactes, des étapes et un graphique interactif."
+        },
+        {
+          "name": "Calculateur de pente à deux points",
+          "href": "/",
+          "description": "Trouvez la pente entre deux points. Servi par le calculateur de pente principal.",
+          "sameIntent": "Slope Calculator"
+        },
+        {
+          "name": "Calculateur de pente à partir de coordonnées",
+          "href": "/",
+          "description": "Trouvez la pente à partir des coordonnées de deux points. Servi par le calculateur de pente principal.",
+          "sameIntent": "Slope Calculator"
+        },
+        {
+          "name": "Calculateur de pente avec graphique",
+          "href": "/",
+          "description": "Trouvez la pente sur un graphique interactif avec des points déplaçables. Servi par le mode Graphique du calculateur de pente principal.",
+          "sameIntent": "Slope Calculator"
+        },
+        {
+          "name": "Calculateur de pente linéaire",
+          "href": "/",
+          "description": "Trouvez la pente d'une droite. Servi par le calculateur de pente principal.",
+          "sameIntent": "Slope Calculator"
+        },
+        {
+          "name": "Calculateur de pente géométrique",
+          "href": "/",
+          "description": "Trouvez la pente d'une ligne dans le plan de coordonnées. Servi par le calculateur de pente principal.",
+          "sameIntent": "Slope Calculator"
+        },
+        {
+          "name": "Calculateur de pente négative",
+          "href": "/",
+          "description": "Trouvez et comprenez les pentes négatives, c'est-à-dire les lignes qui tombent de gauche à droite. Servi par la section Types de pente du calculateur de pente principal.",
+          "sameIntent": "Slope Calculator"
+        },
+        {
+          "name": "Calculateur de forme pente-ordonnée à l’origine",
+          "href": "/slope-intercept-form-calculator/",
+          "description": "Trouvez la pente et l'ordonnée à l'origine d'une ligne sous la forme y = mx + b."
+        },
+        {
+          "name": "Calculateur de forme point-pente",
+          "href": "/point-slope-form-calculator/",
+          "description": "Écrivez une ligne sous forme de point-pente à partir d'un point et d'une pente."
+        },
+        {
+          "name": "Calculateur d’équation de droite",
+          "href": "/line-equation-calculator/",
+          "description": "Trouvez l'équation d'une droite à partir de deux points, sous forme de pente à l'origine, de point-pente et sous forme standard."
+        },
+        {
+          "name": "Calculateur de droites parallèles et perpendiculaires",
+          "href": "/parallel-perpendicular-line-calculator/",
+          "description": "Trouver une ligne parallèle ou perpendiculaire à une ligne donnée passant par un point."
+        },
+        {
+          "name": "Calculateur de pente à partir d’un tableau",
+          "href": "/table-slope-calculator/",
+          "description": "Trouvez la pente à partir d’un tableau de valeurs, avec le graphique à côté."
+        },
+        {
+          "name": "Calculateur de pente par montée et course",
+          "href": "/rise-over-run-calculator/",
+          "description": "Recherchez la pente, la montée ou la course à partir des deux autres valeurs."
+        },
+        {
+          "name": "Calculateur de taux de variation moyen",
+          "href": "/average-rate-change-calculator/",
+          "description": "Trouvez le taux de changement moyen d’une fonction sur un intervalle."
+        }
+      ]
+    },
+    {
+      "heading": "Conversions",
+      "entries": [
+        {
+          "name": "Calculateur de pente en pourcentage",
+          "href": "/slope-percentage-calculator/",
+          "description": "Convertissez une pente en pourcentage et une nouvelle pente en pourcentage."
+        },
+        {
+          "name": "Calculateur de conversion pente en degrés",
+          "href": "/slope-to-degrees-calculator/",
+          "description": "Convertissez une pente en angle en degrés, puis reconvertissez les degrés en pente."
+        },
+        {
+          "name": "Calculateur de ratio de pente",
+          "href": "/slope-ratio-calculator/",
+          "description": "Exprimez une pente sous forme de rapport, tel que 1:12."
+        },
+        {
+          "name": "Calculateur de conversion de pente",
+          "href": "/slope-conversion-calculator/",
+          "description": "Convertissez une pente entre pourcentage, degrés, rapport et décimal."
+        },
+        {
+          "name": "Calculateur de déclivité de pente",
+          "href": "/slope-grade-calculator/",
+          "description": "Trouvez la pente d'une pente en pourcentage, à partir de la montée et de la course."
+        },
+        {
+          "name": "Calculateur de pente pour ingénieurs",
+          "href": "/slope-percentage-calculator/",
+          "description": "Trouvez une pente en pourcentage pour les travaux d'ingénierie. Servi par le Calculateur de pente en pourcentage.",
+          "sameIntent": "Slope Percentage Calculator"
+        },
+        {
+          "name": "Calculateur de pente pour la construction",
+          "href": "/slope-percentage-calculator/",
+          "description": "Trouvez une pente en pourcentage pour les travaux de construction. Servi par le Calculateur de pente en pourcentage.",
+          "sameIntent": "Slope Percentage Calculator"
+        }
+      ]
+    },
+    {
+      "heading": "Construction et bâtiment",
+      "entries": [
+        {
+          "name": "Calculateur de pente de toit",
+          "href": "/roof-pitch-calculator/",
+          "description": "Déterminez la pente du toit à partir de la montée et de la course, sous forme de rapport ou d'angle."
+        },
+        {
+          "name": "Calculateur de pente de rampe",
+          "href": "/ramp-slope-calculator/",
+          "description": "Vérifiez la pente d'une rampe depuis sa montée et sa course."
+        },
+        {
+          "name": "Calculateur de pente de route",
+          "href": "/road-slope-calculator/",
+          "description": "Trouvez la pente d'une route à partir de sa montée et de son parcours."
+        },
+        {
+          "name": "Calculateur de pente de drainage",
+          "href": "/drainage-slope-calculator/",
+          "description": "Trouvez la pente nécessaire pour que l'eau s'écoule, en fonction de la chute et de la distance."
+        },
+        {
+          "name": "Calculateur de pente de tuyau",
+          "href": "/pipe-slope-calculator/",
+          "description": "Trouvez la pente d'un tuyau à partir de sa chute et de sa distance."
+        },
+        {
+          "name": "Calculateur de pente paysagère",
+          "href": "/landscape-slope-calculator/",
+          "description": "Trouvez la pente du terrain pour l'aménagement paysager et le nivellement."
+        }
+      ]
+    },
+    {
+      "heading": "Accessibilité",
+      "entries": [
+        {
+          "name": "Calculateur de rampe ADA",
+          "href": "/ada-ramp-calculator/",
+          "description": "Vérifiez une rampe par rapport à la pente maximale ADA de 1:12 (8.33%)."
+        }
+      ]
+    },
+    {
+      "heading": "Mesures et unités",
+      "entries": [
+        {
+          "name": "Calculateur de pente de distance de hauteur",
+          "href": "/height-distance-slope-calculator/",
+          "description": "Recherchez la hauteur, la distance ou la pente à partir des deux autres valeurs."
+        },
+        {
+          "name": "Calculateur de pente en pieds et en pouces",
+          "href": "/feet-inches-slope-calculator/",
+          "description": "Calculez la pente avec des entrées en pieds et en pouces."
+        },
+        {
+          "name": "Calculateur de pente métrique",
+          "href": "/metric-slope-calculator/",
+          "description": "Calculez la pente avec des unités métriques."
+        }
+      ]
+    },
+    {
+      "heading": "Données et spécialisé",
+      "entries": [
+        {
+          "name": "Calculateur de régression linéaire",
+          "href": "/linear-regression-calculator/",
+          "description": "Ajustez la ligne la mieux ajustée des moindres carrés à un ensemble de points de données, avec R² et les résidus."
+        },
+        {
+          "name": "Calculateur de pente NumPy",
+          "href": "/numpy-slope-calculator/",
+          "description": "Trouvez la pente à la manière NumPy, avec du code np.polyfit exécutable pour vos données."
+        },
+        {
+          "name": "Calculateur de pente QGIS",
+          "href": "/qgis-slope-calculator/",
+          "description": "Calculez la pente du terrain à partir des données d'élévation, comme le fait QGIS."
+        },
+        {
+          "name": "Calculateur de pente Desmos",
+          "href": "/desmos-slope-calculator/",
+          "description": "Trouvez la pente à partir de points ou d'équations, à la manière Desmos, avec un graphique déplaçable."
+        },
+        {
+          "name": "Calculateur de pente de golf",
+          "href": "/golf-slope-calculator/",
+          "description": "Calculez un différentiel de handicap de golf ou un handicap de parcours à partir de l'slope rating."
+        }
+      ]
+    }
+  ],
+  "relatedGroupsStyle": "list",
+  "search": {
+    "label": "Rechercher une calculatrice",
+    "placeholder": "Rechercher une calculatrice…",
+    "clearLabel": "Effacer la recherche",
+    "countTemplate": "Affichage de {shown} calculatrices sur {total}",
+    "noResultsTemplate": "Aucune calculatrice ne correspond à « {query} ». Essayez une autre recherche.",
+    "targetId": "directory-groups"
+  }
+}

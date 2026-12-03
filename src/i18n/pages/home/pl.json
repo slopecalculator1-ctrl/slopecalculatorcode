@@ -1,0 +1,688 @@
+{
+  "slug": "",
+  "title": "Kalkulator nachylenia z krokami i wykresem 2027 | CalculatorSlope",
+  "description": "Oblicz nachylenie prostej na podstawie dwóch punktów, równania albo wzrostu i biegu. Uzyskaj dokładne ułamki, liczby dziesiętne, wykresy i rozwiązania krok po kroku w 2027 roku.",
+  "h1": "Kalkulator nachylenia z krokami i wykresem",
+  "lead": "Znajdź nachylenie prostej na podstawie dwóch punktów, równania, wykresu albo wzrostu i biegu. Uzyskaj natychmiastowe wyniki, interaktywne wykresy i rozwiązania krok po kroku.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Kalkulator nachylenia",
+      "modeLabel": "Tryb kalkulatora",
+      "modeTwoPoints": "Dwa punkty",
+      "modeEquation": "Równanie",
+      "modeRiseRun": "Wzrost i bieg",
+      "modeGraph": "Wykres",
+      "modeTable": "Tabela",
+      "graphModeHint": "Wskazówka: przeciągnij punkty na wykresie lub kliknij wykres, aby przesunąć najbliższy punkt. Współrzędne poniżej aktualizują się automatycznie.",
+      "pointALegend": "Punkt A",
+      "pointBLegend": "Punkt B",
+      "x1Label": "X₁",
+      "y1Label": "Y₁",
+      "x2Label": "X₂",
+      "y2Label": "Y₂",
+      "inputHintPoints": "Wpisz liczbę, ułamek dziesiętny lub zwykły.",
+      "equationLabel": "Równanie liniowe",
+      "equationHint": "Wpisz równanie, na przykład y = 2x + 1, y = −1/2x + 3, 2x + 4y = 12 lub x = 4.",
+      "riseLabel": "Wzrost (zmiana pionowa)",
+      "runLabel": "Bieg (zmiana pozioma)",
+      "tableHint": "Wpisz pary współrzędnych w tabeli, a następnie wybierz, które dwa wiersze mają być punktem A i punktem B.",
+      "tableHeaderA": "Punkt A",
+      "tableHeaderB": "Punkt B",
+      "tableHeaderX": "X",
+      "tableHeaderY": "Y",
+      "tableRemoveHeader": "Usuń wiersz",
+      "addRowButton": "Dodaj wiersz",
+      "calculateButton": "Oblicz nachylenie",
+      "resetButton": "Resetuj",
+      "tryExampleButton": "Wypróbuj przykład",
+      "resultsHeading": "Wynik",
+      "resultEmptyInitial": "Wpisz współrzędne dwóch punktów, aby obliczyć nachylenie.",
+      "resultLabel": "Nachylenie",
+      "primaryUndefined": "Nieokreślone",
+      "copyButton": "Kopiuj wynik",
+      "graphSummary": "Wykres",
+      "zoomInButton": "Przybliż",
+      "zoomOutButton": "Oddal",
+      "graphResetButton": "Resetuj wykres",
+      "detailsSummary": "Szczegółowe wyniki",
+      "detailExactSlope": "Dokładne nachylenie",
+      "detailDecimalSlope": "Nachylenie dziesiętne",
+      "detailClassification": "Klasyfikacja",
+      "detailRise": "Wzrost",
+      "detailRun": "Bieg",
+      "detailLineEquation": "Równanie prostej",
+      "detailYIntercept": "Przecięcie z osią y",
+      "detailXIntercept": "Przecięcie z osią x",
+      "detailSlopePercentage": "Procent nachylenia",
+      "detailSignedAngle": "Kąt nachylenia ze znakiem",
+      "stepsHeading": "Rozwiązanie krok po kroku",
+      "stepsEmpty": "Kroki obliczeń pojawią się tutaj po obliczeniu nachylenia.",
+      "classificationPositive": "Nachylenie dodatnie",
+      "classificationNegative": "Nachylenie ujemne",
+      "classificationZero": "Nachylenie zerowe",
+      "classificationUndefined": "Nachylenie nieokreślone",
+      "classificationIdentical": "Brak jednoznacznej prostej",
+      "graphTitle": "Wykres nachylenia",
+      "graphDescription": "Interaktywny wykres przedstawiający prostą przechodzącą przez dwa punkty. Przeciągnij punkt, aby go zmienić, lub użyj klawiszy strzałek, gdy punkt jest zaznaczony.",
+      "graphAriaLabel": "Interaktywny wykres współrzędnych",
+      "graphUndefinedSlopeLabel": "Nachylenie nieokreślone",
+      "graphEmptyText": "Wpisz dwa punkty, aby narysować prostą."
+    },
+    "templates": {
+      "step1Title": "Krok 1: Określ dwa punkty",
+      "step1Detail": "Dwa punkty to A {pointA} i B {pointB}. Punkt A daje x₁ = {x1} i y₁ = {y1}; punkt B daje x₂ = {x2} i y₂ = {y2}.",
+      "step1Result": "A {pointA}, B {pointB}",
+      "stepIdenticalTitle": "Krok 2: Sprawdź, czy punkty wyznaczają prostą",
+      "stepIdenticalDetail": "Oba punkty to {pointA}, więc x₂ − x₁ = 0 i y₂ − y₁ = 0. Dwa identyczne punkty nie wyznaczają jednoznacznej prostej — przez jeden punkt przechodzi nieskończenie wiele prostych, więc nie ma jednego nachylenia do obliczenia.",
+      "stepIdenticalResult": "Brak jednoznacznej prostej",
+      "step2Title": "Krok 2: Zapisz wzór na nachylenie",
+      "step2Formula": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "step2Detail": "Nachylenie m to zmiana y (wzrost) podzielona przez zmianę x (bieg).",
+      "step2Result": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "step3Title": "Krok 3: Podstaw współrzędne",
+      "step3Substitution": "m = ({y2} − {y1}) / ({x2} − {x1})",
+      "step3Detail": "Zastąp y₂ przez {y2}, y₁ przez {y1}, x₂ przez {x2} i x₁ przez {x1}.",
+      "step3Result": "m = ({y2} − {y1}) / ({x2} − {x1})",
+      "step4Title": "Krok 4: Oblicz wzrost i bieg",
+      "step4Detail": "Wzrost = y₂ − y₁ = {y2} − {y1} = {rise}. Bieg = x₂ − x₁ = {x2} − {x1} = {run}.",
+      "step4Result": "Wzrost = {rise}, bieg = {run}",
+      "step5UndefinedTitle": "Krok 5: Podziel wzrost przez bieg",
+      "step5UndefinedDetail": "Bieg wynosi 0, więc nachylenie byłoby m = {rise} / 0. Dzielenie przez zero jest nieokreślone, więc tego nachylenia nie można obliczyć jako liczby.",
+      "step5UndefinedResult": "m = nieokreślone",
+      "step6UndefinedTitle": "Krok 6: Podaj wynik",
+      "step6UndefinedDetail": "Prosta przechodząca przez dwa punkty jest pionowa, a prosta pionowa ma nieokreślone nachylenie.",
+      "step6UndefinedResult": "Nachylenie jest nieokreślone",
+      "step5Title": "Krok 5: Uprość ułamek",
+      "step5ZeroDetail": "Wzrost wynosi 0, więc m = 0 / {run} = 0. Zerowy licznik zawsze daje nachylenie 0.",
+      "step5ZeroResult": "m = 0",
+      "step5GcdDetail": "Podziel licznik i mianownik przez ich największy wspólny dzielnik, {gcd}: {rise} / {run} = {slope}.",
+      "step5GcdResult": "m = {slope}",
+      "step5SimpleDetail": "Ułamek {rise} / {run} jest już w najprostszej postaci.",
+      "step5SimpleResult": "m = {slope}",
+      "step5ExactDetail": "Nachylenie jest już w najprostszej postaci jako dokładny ułamek {slope}.",
+      "step5ExactResult": "m = {slope}",
+      "step6Title": "Krok 6: Podaj wynik",
+      "step6Detail": "Nachylenie prostej przechodzącej przez {pointA} i {pointB} wynosi {slope}.",
+      "step6Result": "m = {slope}",
+      "step6ApproxDetail": "Nachylenie prostej przechodzącej przez {pointA} i {pointB} wynosi {slope}, co w przybliżeniu wynosi {decimal} w postaci dziesiętnej.",
+      "step6ApproxResult": "m = {slope} ≈ {decimal}",
+      "primaryDecimalExact": "Przybliżenie dziesiętne: {decimal}",
+      "primaryDecimalApprox": "Przybliżenie dziesiętne: ≈ {decimal}",
+      "primaryNotePositive": "Nachylenie dodatnie — prosta wznosi się od lewej do prawej.",
+      "primaryNoteNegative": "Nachylenie ujemne — prosta opada od lewej do prawej.",
+      "primaryNoteZero": "Nachylenie zerowe — prosta jest pozioma.",
+      "primaryNoteUndefined": "Nachylenie nieokreślone — prosta jest pionowa. Nachylenie jest nieokreślone, ponieważ zmiana pozioma wynosi zero.",
+      "primaryNoteIdentical": "Punkty są identyczne, więc nie wyznaczają jednoznacznej prostej.",
+      "errorEmpty": "Sprawdź dane powyżej — nachylenia nie można jeszcze obliczyć.",
+      "errorDegenerateAll": "To równanie spełnia każdy punkt, więc nie wyznacza jednoznacznej prostej.",
+      "errorDegenerateNone": "To równanie nie ma rozwiązania, więc nie przedstawia prostej.",
+      "errorNoUniqueLine": "To równanie nie przedstawia jednoznacznej prostej.",
+      "errorChooseTwoRows": "Wybierz dwa wiersze tabeli, aby obliczyć nachylenie.",
+      "graphDescEmpty": "Nie pokazano jeszcze wykresu. Wpisz prawidłowe wartości, aby narysować prostą.",
+      "graphDescIdentical": "Oba punkty to {pointA}, więc nie można narysować jednoznacznej prostej.",
+      "graphDescUndefined": "Wykres prostej pionowej przechodzącej przez {pointA} i {pointB}. Nachylenie jest nieokreślone.",
+      "graphDescLine": "Wykres prostej przechodzącej przez {pointA} i {pointB}. Prosta {direction} o nachyleniu {slope}.",
+      "directionPositive": "wznosi się od lewej do prawej",
+      "directionNegative": "opada od lewej do prawej",
+      "directionZero": "jest pozioma",
+      "graphRunLabel": "Bieg: {run}",
+      "graphRiseLabel": "Wzrost: {rise}",
+      "graphPointAriaDraggable": "Punkt {point} w ({x}, {y}). Użyj klawiszy strzałek, aby go przesunąć.",
+      "graphPointAriaStatic": "Punkt {point} w ({x}, {y})",
+      "statusIdentical": "Brak jednoznacznej prostej: punkty są identyczne.",
+      "statusUndefined": "Nachylenie jest nieokreślone. Prosta jest pionowa.",
+      "statusResult": "Nachylenie wynosi {slope}. {classification}.",
+      "statusReset": "Kalkulator zresetowany. Wpisz wartości, aby obliczyć nachylenie.",
+      "copyTitle": "Kalkulator nachylenia — CalculatorSlope",
+      "copyPoints": "Punkty: A {pointA}, B {pointB}",
+      "copySlope": "Nachylenie: {slope} (dokładne), dziesiętne {decimal}",
+      "copySlopeClassification": "Nachylenie: {classification}",
+      "copyClassification": "Klasyfikacja: {classification}",
+      "copyRiseRun": "Wzrost: {rise}, bieg: {run}",
+      "copyEquation": "Równanie: {equation}",
+      "copyEquationEmpty": "Równanie: —",
+      "copyYIntercept": "Przecięcie z osią y: {value}",
+      "copyXIntercept": "Przecięcie z osią x: {value}",
+      "copyPercent": "Procent nachylenia: {value}",
+      "copyAngle": "Kąt nachylenia ze znakiem: {value}",
+      "copySuccess": "Skopiowano do schowka.",
+      "copyFailed": "Kopiowanie nie powiodło się — zaznacz wyniki ręcznie.",
+      "tableRowAAria": "Użyj wiersza {row} jako punktu A",
+      "tableRowBAria": "Użyj wiersza {row} jako punktu B",
+      "tableRowXAria": "Wartość X wiersza {row}",
+      "tableRowYAria": "Wartość Y wiersza {row}",
+      "tableRemoveAria": "Usuń wiersz {row}",
+      "tableRemoveButton": "Usuń",
+      "intervalSlope": "Wiersze {a} → {b}: nachylenie {slope}",
+      "intervalSlopeEmpty": "Wiersze {a} → {b}: —",
+      "intervalSlopesPrefix": "Nachylenia na przedziałach — {intervals}"
+    }
+  },
+  "webAppName": "Kalkulator nachylenia",
+  "includeWebSite": true,
+  "sections": [
+    {
+      "id": "what-is-a-slope-calculator",
+      "h2": "Czym jest kalkulator nachylenia?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/slope-calculator-diagram.svg",
+          "alt": "Schemat kalkulatora nachylenia: m = 2 — prosta y = 2x − 1 przechodząca przez (2, 3) i (6, 11)",
+          "caption": "Kalkulator nachylenia — m = 2 — prosta y = 2x − 1 przechodząca przez (2, 3) i (6, 11)",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "**Kalkulator nachylenia** znajduje nachylenie prostej — liczbę opisującą, jak stroma jest prosta i czy wznosi się, czy opada, gdy poruszasz się od lewej do prawej. Podaj kalkulatorowi dwa punkty na prostej, a zwróci nachylenie jako dokładny ułamek i liczbę dziesiętną, wraz z równaniem prostej i interaktywnym wykresem."
+        },
+        {
+          "type": "p",
+          "text": "Nachylenie jest używane w algebrze i geometrii wszędzie tam, gdzie liczy się zależność liniowa: znajdowanie równania prostej, porównywanie szybkości zmian lub odczytywanie wartości z wykresu. Im bardziej stroma prosta, tym większe nachylenie; płaska prosta ma nachylenie zero, a prosta pionowa nie ma nachylenia w ogóle."
+        }
+      ]
+    },
+    {
+      "id": "slope-formula",
+      "h2": "Wzór na nachylenie",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "m = \\frac{y_2 - y_1}{x_2 - x_1}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Symbol",
+            "Znaczenie"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Nachylenie prostej"
+            ],
+            [
+              "<em>x&#8321;, y&#8321;</em>",
+              "Współrzędne pierwszego punktu"
+            ],
+            [
+              "<em>x&#8322;, y&#8322;</em>",
+              "Współrzędne drugiego punktu"
+            ],
+            [
+              "<em>&Delta;y = y&#8322; &minus; y&#8321;</em>",
+              "Zmiana pionowa (wzrost)"
+            ],
+            [
+              "<em>&Delta;x = x&#8322; &minus; x&#8321;</em>",
+              "Zmiana pozioma (bieg)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nachylenie to stosunek zmiany pionowej do zmiany poziomej. Mianownik nie może wynosić zero: gdy x&#8322; = x&#8321;, dwa punkty mają tę samą współrzędną x, prosta jest pionowa, a nachylenie jest nieokreślone."
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "h2": "Jak korzystać z kalkulatora nachylenia",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Obliczanie nachylenia na podstawie dwóch punktów"
+        },
+        {
+          "type": "p",
+          "text": "Wybierz tryb Dwa punkty, wpisz współrzędne punktu A i punktu B, a następnie naciśnij Oblicz nachylenie. Kalkulator pokaże dokładny ułamek, wartość dziesiętną, równanie prostej i wykres."
+        },
+        {
+          "type": "h3",
+          "text": "Obliczanie nachylenia na podstawie równania"
+        },
+        {
+          "type": "p",
+          "text": "Wybierz tryb Równanie i wpisz równanie liniowe, na przykład y = 2x + 1. Kalkulator odczyta nachylenie z równania i narysuje odpowiadającą prostą."
+        },
+        {
+          "type": "h3",
+          "text": "Obliczanie nachylenia na podstawie wzrostu i biegu"
+        },
+        {
+          "type": "p",
+          "text": "Wybierz tryb Wzrost i bieg i wpisz wzrost (zmianę pionową) oraz bieg (zmianę poziomą). Nachylenie to wzrost podzielony przez bieg."
+        },
+        {
+          "type": "h3",
+          "text": "Obliczanie nachylenia na podstawie wykresu lub tabeli"
+        },
+        {
+          "type": "p",
+          "text": "W trybie wykresu przeciągnij dwa punkty na wykresie lub kliknij wykres, aby przesunąć najbliższy punkt. W trybie tabeli wpisz pary współrzędnych w tabeli i wybierz dwa wiersze jako punkty. Oba tryby aktualizują wynik, kroki i wykres razem."
+        }
+      ]
+    },
+    {
+      "id": "types-of-slope",
+      "h2": "Rodzaje nachylenia",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Każda prosta należy do jednego z czterech rodzajów, określonych przez znak jej nachylenia."
+        },
+        {
+          "type": "typeGrid",
+          "cards": [
+            {
+              "src": "/images/slope-calculator-positive-slope-graph.svg",
+              "alt": "Schemat kalkulatora nachylenia: wykres prostej o dodatnim nachyleniu, wznoszącej się od lewej do prawej",
+              "width": 320,
+              "height": 200,
+              "heading": "Nachylenie dodatnie",
+              "text": "Prosta o dodatnim nachyleniu wznosi się od lewej do prawej. Gdy x rośnie, y rośnie. Prosta przechodząca przez (2, 3) i (6, 11) ma nachylenie 2."
+            },
+            {
+              "src": "/images/slope-calculator-negative-slope-graph.svg",
+              "alt": "Schemat kalkulatora nachylenia: wykres prostej o ujemnym nachyleniu, opadającej od lewej do prawej",
+              "width": 320,
+              "height": 200,
+              "heading": "Nachylenie ujemne",
+              "text": "Prosta o ujemnym nachyleniu opada od lewej do prawej. Gdy x rośnie, y maleje. Prosta przechodząca przez (1, 5) i (4, &minus;1) ma nachylenie &minus;2."
+            },
+            {
+              "src": "/images/slope-calculator-horizontal-line-zero-slope.svg",
+              "alt": "Schemat kalkulatora nachylenia: wykres prostej poziomej o zerowym nachyleniu",
+              "width": 320,
+              "height": 200,
+              "heading": "Nachylenie zerowe",
+              "text": "Prosta pozioma ma nachylenie zero. Wartość y nigdy się nie zmienia, więc wzrost wynosi 0, a 0 podzielone przez dowolny niezerowy bieg to 0. Punkty (2, 4) i (7, 4) dają nachylenie 0."
+            },
+            {
+              "src": "/images/slope-calculator-vertical-line-undefined-slope.svg",
+              "alt": "Schemat kalkulatora nachylenia: wykres prostej pionowej o nieokreślonym nachyleniu",
+              "width": 320,
+              "height": 200,
+              "heading": "Nachylenie nieokreślone",
+              "text": "Prosta pionowa ma nieokreślone nachylenie. Wartość x nigdy się nie zmienia, więc bieg wynosi 0, a dzielenie przez zero jest nieokreślone. Punkty (3, 1) i (3, 8) tworzą prostą pionową."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Przykłady kalkulatora nachylenia",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Każdy przykład poniżej pokazuje pełne obliczenie. Wybierz „Wypróbuj przykład”, aby wczytać go do kalkulatora powyżej."
+        },
+        {
+          "type": "example",
+          "title": "Przykład 1 — Nachylenie dodatnie",
+          "given": "Dane: A = (2, 3) i B = (6, 11).",
+          "steps": [
+            "Podstaw do wzoru na nachylenie: m = (11 − 3) / (6 − 2).",
+            "Oblicz wzrost i bieg: wzrost = 8, bieg = 4.",
+            "Uprość: m = 8 / 4 = 2."
+          ],
+          "answer": "Odpowiedź: m = 2. Równanie prostej to y = 2x − 1.",
+          "mode": "two-points",
+          "values": {
+            "x1": "2",
+            "y1": "3",
+            "x2": "6",
+            "y2": "11"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Przykład 2 — Nachylenie ujemne",
+          "given": "Dane: A = (1, 5) i B = (4, −1).",
+          "steps": [
+            "Podstaw do wzoru na nachylenie: m = (−1 − 5) / (4 − 1).",
+            "Oblicz wzrost i bieg: wzrost = −6, bieg = 3.",
+            "Uprość: m = −6 / 3 = −2."
+          ],
+          "answer": "Odpowiedź: m = −2. Prosta opada od lewej do prawej.",
+          "mode": "two-points",
+          "values": {
+            "x1": "1",
+            "y1": "5",
+            "x2": "4",
+            "y2": "-1"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Przykład 3 — Nachylenie ułamkowe",
+          "given": "Dane: A = (1, 2) i B = (5, 5).",
+          "steps": [
+            "Podstaw do wzoru na nachylenie: m = (5 − 2) / (5 − 1).",
+            "Oblicz wzrost i bieg: wzrost = 3, bieg = 4.",
+            "Ułamek 3 / 4 jest już w najprostszej postaci."
+          ],
+          "answer": "Odpowiedź: m = 3/4 = 0.75.",
+          "mode": "two-points",
+          "values": {
+            "x1": "1",
+            "y1": "2",
+            "x2": "5",
+            "y2": "5"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Przykład 4 — Prosta pozioma",
+          "given": "Dane: A = (2, 4) i B = (7, 4).",
+          "steps": [
+            "Podstaw do wzoru na nachylenie: m = (4 − 4) / (7 − 2).",
+            "Wzrost wynosi 0, a bieg 5.",
+            "Uprość: m = 0 / 5 = 0."
+          ],
+          "answer": "Odpowiedź: m = 0. Prosta jest pozioma.",
+          "mode": "two-points",
+          "values": {
+            "x1": "2",
+            "y1": "4",
+            "x2": "7",
+            "y2": "4"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Przykład 5 — Prosta pionowa",
+          "given": "Dane: A = (3, 1) i B = (3, 8).",
+          "steps": [
+            "Podstaw do wzoru na nachylenie: m = (8 − 1) / (3 − 3).",
+            "Wzrost wynosi 7, a bieg 0.",
+            "Dzielenie przez zero jest nieokreślone, więc nie ma nachylenia."
+          ],
+          "answer": "Odpowiedź: nachylenie jest nieokreślone. Prosta jest pionowa.",
+          "mode": "two-points",
+          "values": {
+            "x1": "3",
+            "y1": "1",
+            "x2": "3",
+            "y2": "8"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Przykład 6 — Identyczne punkty",
+          "given": "Dane: A = (2, 3) i B = (2, 3).",
+          "steps": [
+            "Wzrost wynosi 3 − 3 = 0, a bieg 2 − 2 = 0.",
+            "Dwa identyczne punkty nie wyznaczają jednoznacznej prostej."
+          ],
+          "answer": "Odpowiedź: nie ma nachylenia do obliczenia. Punkty nie wyznaczają jednoznacznej prostej.",
+          "mode": "two-points",
+          "values": {
+            "x1": "2",
+            "y1": "3",
+            "x2": "2",
+            "y2": "3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Powiązane kalkulatory",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Każdy kalkulator na CalculatorSlope, pogrupowany według przeznaczenia. Każde narzędzie jest interaktywne i pokazuje rozwiązanie krok po kroku."
+        },
+        {
+          "type": "search"
+        },
+        {
+          "type": "relatedGroups"
+        },
+        {
+          "type": "p",
+          "text": "<a href=\"/calculators/\">Przeglądaj wszystkie kalkulatory nachylenia</a> na jednej stronie."
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Często zadawane pytania",
+    "items": [
+      {
+        "question": "Jak znaleźć nachylenie między dwoma punktami?",
+        "answer": "Użyj wzoru m = (y₂ − y₁) / (x₂ − x₁). Odejmij współrzędne y, odejmij współrzędne x, a następnie podziel. Na przykład punkty (2, 3) i (6, 11) dają (11 − 3) / (6 − 2) = 8 / 4 = 2."
+      },
+      {
+        "question": "Jaki jest wzór na nachylenie?",
+        "answer": "Wzór na nachylenie to m = (y₂ − y₁) / (x₂ − x₁), gdzie (x₁, y₁) i (x₂, y₂) to dwa punkty na prostej. Słownie nachylenie to wzrost na bieg: zmiana pionowa podzielona przez zmianę poziomą."
+      },
+      {
+        "question": "Czy nachylenie może być ujemne?",
+        "answer": "Tak. Ujemne nachylenie oznacza, że prosta opada, gdy poruszasz się od lewej do prawej. Na przykład prosta przechodząca przez (1, 5) i (4, −1) ma nachylenie −2."
+      },
+      {
+        "question": "Jakie jest nachylenie prostej poziomej?",
+        "answer": "Nachylenie prostej poziomej wynosi 0. Wartości y są równe, więc wzrost wynosi 0, a 0 podzielone przez dowolny niezerowy bieg to 0."
+      },
+      {
+        "question": "Dlaczego nachylenie prostej pionowej jest nieokreślone?",
+        "answer": "Prosta pionowa ma tę samą współrzędną x w każdym punkcie, więc zmiana pozioma (bieg) wynosi 0. Nachylenie to wzrost podzielony przez bieg, a dzielenie przez zero jest nieokreślone, więc prosta pionowa nie ma nachylenia."
+      },
+      {
+        "question": "Czy mogę obliczyć nachylenie przy użyciu ułamków i liczb dziesiętnych?",
+        "answer": "Tak. Wpisz ułamki takie jak 1/2 lub liczby dziesiętne takie jak 0.75 w dowolnym polu współrzędnych. Kalkulator zwróci dokładny uproszczony ułamek wraz z wartością dziesiętną."
+      },
+      {
+        "question": "Jak znaleźć nachylenie na podstawie równania liniowego?",
+        "answer": "Jeśli równanie jest zapisane jako y = mx + b, nachylenie to m, liczba pomnożona przez x. Na przykład y = 2x + 1 ma nachylenie 2. Możesz też przełączyć ten kalkulator w tryb Równanie i wpisać równanie bezpośrednio."
+      },
+      {
+        "question": "Co się dzieje, gdy oba punkty współrzędnych są identyczne?",
+        "answer": "Dwa identyczne punkty nie wyznaczają jednoznacznej prostej — przez jeden punkt przechodzi nieskończenie wiele prostych — więc nie ma nachylenia do obliczenia. Kalkulator zgłasza „Brak jednoznacznej prostej” zamiast nachylenia."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Jak korzystać z kalkulatora nachylenia",
+    "steps": [
+      {
+        "name": "Obliczanie nachylenia na podstawie dwóch punktów",
+        "text": "Wybierz tryb Dwa punkty, wpisz współrzędne punktu A i punktu B, a następnie naciśnij Oblicz nachylenie. Kalkulator pokaże dokładny ułamek, wartość dziesiętną, równanie prostej i wykres."
+      },
+      {
+        "name": "Obliczanie nachylenia na podstawie równania",
+        "text": "Wybierz tryb Równanie i wpisz równanie liniowe, na przykład y = 2x + 1. Kalkulator odczyta nachylenie z równania i narysuje odpowiadającą prostą."
+      },
+      {
+        "name": "Obliczanie nachylenia na podstawie wzrostu i biegu",
+        "text": "Wybierz tryb Wzrost i bieg i wpisz wzrost (zmianę pionową) oraz bieg (zmianę poziomą). Nachylenie to wzrost podzielony przez bieg."
+      },
+      {
+        "name": "Obliczanie nachylenia na podstawie wykresu lub tabeli",
+        "text": "W trybie wykresu przeciągnij dwa punkty na wykresie lub kliknij wykres, aby przesunąć najbliższy punkt. W trybie tabeli wpisz pary współrzędnych w tabeli i wybierz dwa wiersze jako punkty. Oba tryby aktualizują wynik, kroki i wykres razem."
+      }
+    ]
+  },
+  "tryIt": "Wypróbuj przykład",
+  "breadcrumbs": [],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nTreść matematyczna na tej stronie jest zgodna ze standardami redakcyjnymi CalculatorSlope: wzory są\nzweryfikowane, przykłady są opracowane na podstawie samego kalkulatora, a\nprzypadki szczególne są podane wprost.",
+  "relatedGroups": [
+    {
+      "heading": "Matematyka podstawowa",
+      "entries": [
+        {
+          "name": "Kalkulator postaci kierunkowej prostej",
+          "href": "/slope-intercept-form-calculator/",
+          "description": "Znajdź nachylenie i przecięcie z osią y prostej w postaci y = mx + b."
+        },
+        {
+          "name": "Kalkulator postaci punktowo-kierunkowej prostej",
+          "href": "/point-slope-form-calculator/",
+          "description": "Zapisz prostą w postaci punktowo-kierunkowej na podstawie punktu i nachylenia."
+        },
+        {
+          "name": "Kalkulator równania prostej",
+          "href": "/line-equation-calculator/",
+          "description": "Znajdź równanie prostej na podstawie dwóch punktów, w postaci kierunkowej, punktowo-kierunkowej i ogólnej."
+        },
+        {
+          "name": "Kalkulator prostych równoległych i prostopadłych",
+          "href": "/parallel-perpendicular-line-calculator/",
+          "description": "Znajdź prostą równoległą lub prostopadłą do danej prostej przechodzącą przez punkt."
+        },
+        {
+          "name": "Kalkulator nachylenia z tabeli",
+          "href": "/table-slope-calculator/",
+          "description": "Znajdź nachylenie na podstawie tabeli wartości, z wykresem obok."
+        },
+        {
+          "name": "Kalkulator wzrostu na bieg",
+          "href": "/rise-over-run-calculator/",
+          "description": "Znajdź nachylenie, wzrost lub bieg na podstawie dwóch pozostałych wartości."
+        },
+        {
+          "name": "Kalkulator szybkości zmian",
+          "href": "/average-rate-change-calculator/",
+          "description": "Znajdź średnią szybkość zmian funkcji na przedziale."
+        }
+      ]
+    },
+    {
+      "heading": "Przeliczenia",
+      "entries": [
+        {
+          "name": "Kalkulator procentu nachylenia",
+          "href": "/slope-percentage-calculator/",
+          "description": "Przelicz nachylenie na spadek procentowy, a spadek procentowy z powrotem na nachylenie."
+        },
+        {
+          "name": "Kalkulator nachylenia w stopniach",
+          "href": "/slope-to-degrees-calculator/",
+          "description": "Przelicz nachylenie na kąt w stopniach, a stopnie z powrotem na nachylenie."
+        },
+        {
+          "name": "Kalkulator stosunku nachylenia",
+          "href": "/slope-ratio-calculator/",
+          "description": "Wyraź nachylenie jako stosunek, na przykład 1:12."
+        },
+        {
+          "name": "Kalkulator przeliczania nachylenia",
+          "href": "/slope-conversion-calculator/",
+          "description": "Przelicz nachylenie między procentami, stopniami, stosunkiem i liczbą dziesiętną."
+        },
+        {
+          "name": "Kalkulator spadku nachylenia",
+          "href": "/slope-grade-calculator/",
+          "description": "Znajdź spadek nachylenia w procentach, na podstawie wzrostu i biegu."
+        }
+      ]
+    },
+    {
+      "heading": "Budownictwo",
+      "entries": [
+        {
+          "name": "Kalkulator nachylenia dachu",
+          "href": "/roof-pitch-calculator/",
+          "description": "Znajdź nachylenie dachu na podstawie wzrostu i biegu, jako stosunek lub kąt."
+        },
+        {
+          "name": "Kalkulator nachylenia rampy",
+          "href": "/ramp-slope-calculator/",
+          "description": "Sprawdź nachylenie rampy na podstawie jej wzrostu i biegu."
+        },
+        {
+          "name": "Kalkulator nachylenia drogi",
+          "href": "/road-slope-calculator/",
+          "description": "Znajdź spadek drogi na podstawie jej wzrostu i biegu."
+        },
+        {
+          "name": "Kalkulator nachylenia odwadniania",
+          "href": "/drainage-slope-calculator/",
+          "description": "Znajdź nachylenie potrzebne do odprowadzania wody, na podstawie spadku i odległości."
+        },
+        {
+          "name": "Kalkulator nachylenia rury",
+          "href": "/pipe-slope-calculator/",
+          "description": "Znajdź nachylenie odcinka rury na podstawie jego spadku i odległości."
+        },
+        {
+          "name": "Kalkulator nachylenia terenu",
+          "href": "/landscape-slope-calculator/",
+          "description": "Znajdź nachylenie terenu do kształtowania krajobrazu i niwelacji."
+        }
+      ]
+    },
+    {
+      "heading": "Dostępność",
+      "entries": [
+        {
+          "name": "Kalkulator rampy ADA",
+          "href": "/ada-ramp-calculator/",
+          "description": "Sprawdź rampę względem maksymalnego nachylenia ADA 1:12 (8.33%)."
+        }
+      ]
+    },
+    {
+      "heading": "Pomiary i jednostki",
+      "entries": [
+        {
+          "name": "Kalkulator nachylenia wysokości i odległości",
+          "href": "/height-distance-slope-calculator/",
+          "description": "Znajdź wysokość, odległość lub nachylenie na podstawie dwóch pozostałych wartości."
+        },
+        {
+          "name": "Kalkulator nachylenia w stopach i calach",
+          "href": "/feet-inches-slope-calculator/",
+          "description": "Oblicz nachylenie na podstawie danych w stopach i calach."
+        },
+        {
+          "name": "Kalkulator nachylenia metrycznego",
+          "href": "/metric-slope-calculator/",
+          "description": "Oblicz nachylenie w jednostkach metrycznych."
+        }
+      ]
+    },
+    {
+      "heading": "Dane i narzędzia specjalistyczne",
+      "entries": [
+        {
+          "name": "Kalkulator regresji liniowej",
+          "href": "/linear-regression-calculator/",
+          "description": "Dopasuj prostą najlepszego dopasowania metodą najmniejszych kwadratów do zestawu punktów danych, z R² i resztami."
+        },
+        {
+          "name": "Kalkulator nachylenia NumPy",
+          "href": "/numpy-slope-calculator/",
+          "description": "Znajdź nachylenie metodą NumPy, z gotowym do uruchomienia kodem np.polyfit dla swoich danych."
+        },
+        {
+          "name": "Kalkulator nachylenia QGIS",
+          "href": "/qgis-slope-calculator/",
+          "description": "Oblicz nachylenie terenu na podstawie danych wysokościowych, tak jak QGIS."
+        },
+        {
+          "name": "Kalkulator nachylenia Desmos",
+          "href": "/desmos-slope-calculator/",
+          "description": "Znajdź nachylenie na podstawie punktów lub równań, metodą Desmos, z przeciąganym wykresem."
+        },
+        {
+          "name": "Kalkulator nachylenia golfowego",
+          "href": "/golf-slope-calculator/",
+          "description": "Oblicz różnicę handicapu golfowego lub handicap pola na podstawie oceny nachylenia."
+        }
+      ]
+    }
+  ],
+  "search": {
+    "label": "Szukaj kalkulatorów",
+    "placeholder": "Szukaj kalkulatorów…",
+    "clearLabel": "Wyczyść wyszukiwanie",
+    "countTemplate": "Wyświetlanie {shown} z {total} kalkulatorów",
+    "noResultsTemplate": "Żaden kalkulator nie pasuje do „{query}”. Spróbuj innego wyszukiwania.",
+    "targetId": "related-calculators"
+  }
+}

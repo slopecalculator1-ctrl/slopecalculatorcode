@@ -1,0 +1,355 @@
+{
+  "slug": "point-slope-form-calculator",
+  "title": "点斜式計算機 – ステップ、形、グラフ 2027",
+  "description": "2027年、点と傾き、または2点から点斜式y − y₁ = m(x − x₁)を求めます。傾き切片形、標準形、ステップを取得します。",
+  "h1": "点斜式計算機",
+  "lead": "**点斜式計算機**は、既知の点と既知の傾きを通る直線の方程式を書きます。点と傾き、または2点を入力し、点斜式と等価な傾き切片形および標準形、ステップ、グラフを取得します。",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "点斜式計算機",
+      "modeLabel": "計算機モード",
+      "modePointSlope": "点と傾き",
+      "modeTwoPoints": "2点",
+      "dragTip": "ヒント: グラフ上の基準点をドラッグするか、フォーカスした状態で矢印キーを使ってください。下の座標は自動的に更新されます。",
+      "pointLabel": "点",
+      "pointALabel": "点A",
+      "pointBLabel": "点B",
+      "slopeLabel": "傾き (m)",
+      "slopeSliderLabel": "傾き (m) を調整する",
+      "inputHint": "数値、小数、または分数を入力してください。",
+      "twoPointsHint": "直線上の2点の座標を入力してください。",
+      "calculateButton": "計算",
+      "resetButton": "リセット",
+      "tryExampleButton": "例を試す",
+      "resultsHeading": "結果",
+      "resultEmptyInitial": "点と傾きを入力して点斜式を計算してください。",
+      "resultLabel": "点斜式",
+      "copyButton": "結果をコピー",
+      "graphSummary": "グラフ",
+      "zoomInButton": "拡大",
+      "zoomOutButton": "縮小",
+      "graphResetButton": "グラフをリセット",
+      "detailsSummary": "詳細な結果",
+      "detailSlope": "傾き (m)",
+      "detailSlopeIntercept": "傾き切片形",
+      "detailStandard": "標準形",
+      "detailYIntercept": "y切片 (b)",
+      "detailXIntercept": "x切片",
+      "detailClassification": "分類",
+      "stepsHeading": "ステップバイステップの解法",
+      "stepsEmpty": "計算ステップは、点斜式を計算した後にここに表示されます。",
+      "graphTitle": "直線グラフ",
+      "graphDescription": "直線を示すインタラクティブなグラフ。点をドラッグして変更するか、点にフォーカスした状態で矢印キーを使ってください。",
+      "graphAriaLabel": "インタラクティブな座標グラフ",
+      "graphEmptyText": "値を入力して直線を描いてください。"
+    },
+    "templates": {
+      "errorDistinctPoints": "一意の直線を決定するには、2つの異なる点を入力してください。",
+      "errorEmpty": "上の入力を確認してください — 点斜式はまだ計算できません。",
+      "graphDescEmpty": "グラフはまだ表示されていません。有効な値を入力して直線を描きます。",
+      "graphDescVertical": "基準点{anchor}を通る垂直な直線{equation}のグラフ。点斜式はありません。",
+      "graphDescLine": "基準点{anchor}、傾き{slope}の直線のグラフ。その点斜式は{equation}です。",
+      "noteVertical": "垂直な直線には有限の傾きがないため、点斜式はありません。直線はx = 基準点のx座標です。",
+      "noteHorizontal": "水平な直線 — 傾きは0です。",
+      "noteNegative": "負の傾き — 直線は左から右へ下降します。",
+      "notePositive": "正の傾き — 直線は左から右へ上昇します。",
+      "classificationVertical": "垂直な直線",
+      "classificationZero": "傾きゼロ",
+      "classificationNegative": "負の傾き",
+      "classificationPositive": "正の傾き",
+      "statusVertical": "垂直な直線{equation}。点斜式はありません。",
+      "statusResult": "点斜式は{equation}です。",
+      "statusReset": "計算機がリセットされました。値を入力して点斜式を計算してください。",
+      "copyTitle": "点斜式計算機 — CalculatorSlope",
+      "copyAnchor": "基準点: {point}",
+      "copyPointSlope": "点斜式: {equation}",
+      "copyLineNoForm": "直線: {equation}（点斜式なし）",
+      "copySlope": "傾き: {slope}",
+      "copySlopeUndefined": "傾き: 未定義",
+      "copySlopeIntercept": "傾き切片形: {form}",
+      "copySlopeInterceptEmpty": "傾き切片形: —",
+      "copyStandard": "標準形: {equation}",
+      "copyYIntercept": "y切片: {value}",
+      "copyYInterceptEmpty": "y切片: —",
+      "copyXIntercept": "x切片: {value}",
+      "copyXInterceptEmpty": "x切片: —",
+      "copySuccess": "クリップボードにコピーしました。",
+      "copyFailed": "コピーに失敗しました — 結果を手動で選択してください。",
+      "detailSlopeUndefined": "未定義",
+      "detailSlopeApprox": "{slope} (≈ {decimal})",
+      "detailXInterceptEvery": "直線上のすべての点",
+      "graphRunLabel": "水平距離: {run}",
+      "graphRiseLabel": "上昇: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphUndefinedSlope": "未定義の傾き",
+      "graphYIntPrefix": "y切片",
+      "graphXIntPrefix": "x切片",
+      "graphPointAriaDraggable": "点{name}（{x}, {y}）。矢印キーを使って移動してください。",
+      "graphPointAriaStatic": "点{name}（{x}, {y}）",
+      "stepTitleIdentifyPS": "ステップ{n}: 点と傾きを特定する",
+      "stepIdentifyPSDetail": "直線は{point}を通るため、x₁ = {x1}、y₁ = {y1}です。傾きはm = {m}です。",
+      "stepIdentifyPSResult": "点{point}、m = {m}",
+      "stepTitleWritePS": "ステップ{n}: 点斜式を書く",
+      "stepWritePSFormula": "y − y₁ = m(x − x₁)",
+      "stepWritePSDetail": "点斜式は、1つの既知の点(x₁, y₁)と傾きmを中心に作られます。",
+      "stepWritePSResult": "y − y₁ = m(x − x₁)",
+      "stepTitleSubstitutePS": "ステップ{n}: 点と傾きを代入する",
+      "stepSubstitutePSDetail": "x₁を{x1}に、y₁を{y1}に、mを{m}に置き換えます。",
+      "stepTitleConvert": "ステップ{n}: 傾き切片形に変換する",
+      "stepConvertDetail": "両辺にy₁を加えてyについて解き、定数項をまとめます。",
+      "stepTitleStateResult": "ステップ{n}: 結果を述べる",
+      "stepStateResultDetail": "点斜式は{pointSlope}です。同じ直線の傾き切片形は{slopeIntercept}で、標準形は{standard}です。",
+      "stepIdenticalDetail": "2つの同一の点では一意の直線は決まらないため、書くべき点斜式はありません。",
+      "stepIdenticalResult": "一意の直線なし",
+      "stepVerticalDetail": "垂直な直線には有限の傾きがないため、点斜式はありません。直線は{standard}です。",
+      "stepVerticalResult": "点斜式なし",
+      "stepWritePSAnchorDetail": "どちらの点を基準点として使ってもかまいません。点A{pointA}を使う場合: x₁を{x1}に、y₁を{y1}に、mを{m}に置き換えます。"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "点斜式計算機の図: 基準点(2, 5)を通るy − 5 = 3(x − 2)",
+          "caption": "点斜式計算機 — 基準点(2, 5)を通るy − 5 = 3(x − 2)",
+          "height": 300,
+          "src": "/images/point-slope-form-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "点斜式は、その上にある1点の周りに直線の方程式を書きます。直線が点(x₁, y₁)を通り、傾きmを持つ場合、その点斜式はy − y₁ = m(x − x₁)です。点は作り方上、直線上にあります。x = x₁を代入すると、右辺はゼロになり、y = y₁が残ります。",
+          "type": "p"
+        },
+        {
+          "text": "点と傾きは分かっているがy切片は分からない場合に自然な形です。先に切片を求めるのは余分なステップになります。点斜式はそれを省きます。点斜式が得られれば、1回の変形で傾き切片形が得られ、項を移動すると標準形が得られます。",
+          "type": "p"
+        }
+      ],
+      "h2": "点斜式とは何ですか？",
+      "id": "what-is-point-slope-form"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "y - y_1 = m(x - x_1)",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "記号",
+            "意味"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "直線の傾き"
+            ],
+            [
+              "<em>x&#8321;, y&#8321;</em>",
+              "直線上の既知の点の座標（基準点）"
+            ],
+            [
+              "<em>x, y</em>",
+              "直線上の他の任意の点の座標"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "傾きmは有限の数でなければなりません。垂直な直線には有限の傾きがないため、点斜式はありません。基準点の座標が負の場合、減算は加算になります。点(−2, 4)の場合、式はy − 4 = m(x + 2)と書かれ、二重否定には決してなりません。",
+          "type": "p"
+        }
+      ],
+      "h2": "点斜式の公式",
+      "id": "point-slope-form-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "点と傾きから",
+          "type": "h3"
+        },
+        {
+          "text": "点と傾きモードを選択し、基準点と傾きを入力します。計算機は点斜式を書き、次に傾き切片形と標準形を書きます。グラフ上の基準点をドラッグして直線の位置を変えるか、傾きスライダーを使って基準点の周りで回転させます。",
+          "type": "p"
+        },
+        {
+          "text": "2点から",
+          "type": "h3"
+        },
+        {
+          "text": "2点モードを選択し、両方の点を入力します。計算機は2点から傾きを求め、最初の点を基準点として点斜式を書きます。どちらの点でもかまいません — 両方とも同じ直線を与えます。",
+          "type": "p"
+        }
+      ],
+      "h2": "点斜式計算機の使い方",
+      "id": "how-to-use"
+    },
+    {
+      "blocks": [
+        {
+          "text": "以下の各例は、完全な計算を示しています。上の計算機に読み込むには&ldquo;この例を試す&rdquo;を選択してください。",
+          "type": "p"
+        },
+        {
+          "answer": "答え: y − 5 = 3(x − 2)。傾き切片形では、y = 3x − 1です。",
+          "given": "与えられた条件: 点(2, 5)と傾きm = 3。",
+          "mode": "two-points",
+          "steps": [
+            "y − y₁ = m(x − x₁)に代入する: y − 5 = 3(x − 2)。",
+            "yについて解く: y = 3(x − 2) + 5 = 3x − 6 + 5 = 3x − 1。",
+            "標準形は3x − y = 1です。"
+          ],
+          "title": "例1 — 点と傾き",
+          "type": "example",
+          "values": {
+            "x1": "2",
+            "x2": "3",
+            "y1": "5",
+            "y2": "8"
+          }
+        },
+        {
+          "answer": "答え: y − 4 = −0.5(x + 2)。傾き切片形では、y = −0.5x + 3です。",
+          "given": "与えられた条件: 点(−2, 4)と傾きm = −1/2。",
+          "mode": "two-points",
+          "steps": [
+            "y − y₁ = m(x − x₁)に代入する: y − 4 = −1/2(x − (−2))。",
+            "−2を引くことは2を加えることと同じです: y − 4 = −0.5(x + 2)。",
+            "yについて解く: y = −0.5(x + 2) + 4 = −0.5x − 1 + 4 = −0.5x + 3。"
+          ],
+          "title": "例2 — 負の座標と傾き",
+          "type": "example",
+          "values": {
+            "x1": "-2",
+            "x2": "0",
+            "y1": "4",
+            "y2": "3"
+          }
+        },
+        {
+          "answer": "答え: y − 4 = 2(x − 0)。傾き切片形では、y = 2x + 4です。",
+          "given": "与えられた条件: 点(0, 4)と傾きm = 2。",
+          "mode": "two-points",
+          "steps": [
+            "y − y₁ = m(x − x₁)に代入する: y − 4 = 2(x − 0)。",
+            "点(0, 4)はy切片であるため、b = 4です。",
+            "yについて解く: y = 2x + 4。"
+          ],
+          "title": "例3 — y軸上の基準点",
+          "type": "example",
+          "values": {
+            "x1": "0",
+            "x2": "1",
+            "y1": "4",
+            "y2": "6"
+          }
+        }
+      ],
+      "h2": "点斜式計算機の例",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**有限の傾きが必要です。** 点斜式には有限の傾きmが必要です。垂直な直線には有限の傾きがないため、点斜式はありません。その方程式はx = x₁です。",
+          "type": "p"
+        },
+        {
+          "text": "**同一の点。** 2つの同一の点では一意の直線は決まらないため、傾きも書くべき点斜式もありません。",
+          "type": "p"
+        },
+        {
+          "text": "**水平な直線。** 水平な直線の傾きは0であるため、その点斜式はy − y₁ = 0で、簡約するとy = y₁になります。",
+          "type": "p"
+        },
+        {
+          "text": "**負の座標。** 負の座標を引くことは加算として書かれます — y + 2であり、y − −2ではありません — そのため、式は読みやすいままです。",
+          "type": "p"
+        }
+      ],
+      "h2": "特殊なケースと制限",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "2点、方程式、または上昇と水平距離から直線の傾きを求めます。",
+              "href": "/",
+              "name": "傾き計算機"
+            },
+            {
+              "description": "直線をy = mx + bとして書きます。",
+              "href": "/slope-intercept-form-calculator/",
+              "name": "傾き切片形計算機"
+            },
+            {
+              "description": "2点から直線のあらゆる形を求めます。",
+              "href": "/line-equation-calculator/",
+              "name": "直線の方程式計算機"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "関連する計算機",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "よくある質問",
+    "items": [
+      {
+        "answer": "点斜式は、直線上の1点と傾きは分かっているが、y切片は分からない場合に使われます。先に切片を求めることなく、直線の方程式をすぐに書くことができます。",
+        "question": "点斜式は何に使われますか？"
+      },
+      {
+        "answer": "yについて解きます。両辺にy₁を加えて展開します。例えば、y − 5 = 3(x − 2)はy = 3(x − 2) + 5 = 3x − 6 + 5 = 3x − 1になります。傾き切片形はy = 3x − 1です。",
+        "question": "点斜式を傾き切片形にどう変換しますか？"
+      },
+      {
+        "answer": "負の数を引くことは加算になります。y − (−2)はy + 2と書かれ、(x − (−3))は(x + 3)と書かれます。計算機はこのように式を書くため、混乱する二重否定を見ることは決してありません。",
+        "question": "点の座標が負の場合はどうなりますか？"
+      },
+      {
+        "answer": "いいえ。垂直な直線には有限の傾きがなく、点斜式にはそれが必要です。点(x₁, y₁)を通る垂直な直線は、代わりにx = x₁と書かれます。",
+        "question": "点斜式を垂直な直線に使うことはできますか？"
+      },
+      {
+        "answer": "どちらの点でも基準点として使えます。2つの点斜式の方程式は異なって見えます — 例えば、y − 3 = 2(x − 1)とy − 9 = 2(x − 4) — しかし、両方とも同じ傾き切片形y = 2x + 1に簡約されます。同じ直線を表しているためです。",
+        "question": "2点がある場合、どちらの点を使いますか？"
+      },
+      {
+        "answer": "点斜式は、既知の点と傾きを中心に作られます。y − y₁ = m(x − x₁)です。傾き切片形は、傾きとy切片を中心に作られます。y = mx + bです。点斜式は、切片が未知の場合に自然な選択です。傾き切片形は、傾きと切片を直接読み取りたい場合に自然な選択です。",
+        "question": "点斜式は傾き切片形とどう違いますか？"
+      }
+    ]
+  },
+  "howto": {
+    "name": "点斜式計算機の使い方",
+    "steps": [
+      {
+        "name": "点と傾きから",
+        "text": "点と傾きモードを選択し、基準点と傾きを入力します。計算機は点斜式を書き、次に傾き切片形と標準形を書きます。グラフ上の基準点をドラッグして直線の位置を変えるか、傾きスライダーを使って基準点の周りで回転させます。"
+      },
+      {
+        "name": "2点から",
+        "text": "2点モードを選択し、両方の点を入力します。計算機は2点から傾きを求め、最初の点を基準点として点斜式を書きます。どちらの点でもかまいません — 両方とも同じ直線を与えます。"
+      }
+    ]
+  },
+  "tryIt": "この例を試す",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "ホーム"
+    },
+    {
+      "label": "点斜式計算機"
+    }
+  ],
+  "authorNote": "<strong>著者: James Smith</strong><br />\nこのページの数学コンテンツは、CalculatorSlopeの\n編集基準に従っています。公式は検証され、例は計算機自体から作成され、\n特殊なケースは明確に述べられています。\n<a href=\"/editorial-policy/\">編集ポリシー</a>で、\n公式と例がどのようにチェックされるかをご覧ください。"
+}

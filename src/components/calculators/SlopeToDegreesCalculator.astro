@@ -1,0 +1,254 @@
+---
+/**
+ * SlopeToDegreesCalculator.astro — slope to degrees calculator shell (P04).
+ * Static HTML rendered by Astro; interactivity is wired by
+ * src/lib/calculators/slopeToDegrees.ts (single shared state, math engine
+ * as the source of truth). Initial values are the worked example
+ * slope 1 → 45°.
+ *
+ * i18n: all static labels come from the `strings` prop (defaults to
+ * EN_STRINGS); initial rendered result text is produced from the same
+ * templates with the worked-example values, so the no-JS render matches
+ * what init() computes. Strings reach the client script through the
+ * JSON script block below — never define:vars (Astro inlines
+ * define:vars scripts verbatim inside an IIFE, so the `import`
+ * statements inside them never run).
+ */
+import {
+	EN_STRINGS,
+	fillTemplate,
+	type SlopeToDegreesStrings,
+} from '../../lib/calculators/slopeToDegrees.js';
+import { EN_ERRORS, type SharedErrors } from '../../i18n/errors.js';
+
+interface Props {
+	strings?: SlopeToDegreesStrings;
+	errors?: SharedErrors;
+}
+const { strings = EN_STRINGS, errors = EN_ERRORS } = Astro.props;
+
+const ui = (key: string): string => strings.ui[key] ?? EN_STRINGS.ui[key] ?? key;
+const tpl = (key: string, vars: Record<string, string> = {}): string =>
+	fillTemplate(strings.templates[key] ?? EN_STRINGS.templates[key] ?? key, vars);
+---
+
+<section class="calc-section" id="slope-to-degrees-calculator" aria-labelledby="calculator-heading">
+	<h2 id="calculator-heading" class="visually-hidden">{ui('calculatorHeading')}</h2>
+
+	<div
+		class="mode-tabs"
+		role="tablist"
+		aria-label={ui('modeLabel')}
+		id="mode-tabs"
+	>
+		<button
+			type="button"
+			role="tab"
+			id="tab-slope-to-degrees"
+			aria-selected="true"
+			aria-controls="panel-slope-to-degrees"
+			data-mode-tab="slope-to-degrees"
+		>
+			{ui('modeSlopeToDegrees')}
+		</button>
+		<button
+			type="button"
+			role="tab"
+			id="tab-degrees-to-slope"
+			aria-selected="false"
+			aria-controls="panel-degrees-to-slope"
+			data-mode-tab="degrees-to-slope"
+			tabindex="-1"
+		>
+			{ui('modeDegreesToSlope')}
+		</button>
+		<button
+			type="button"
+			role="tab"
+			id="tab-percent-to-degrees"
+			aria-selected="false"
+			aria-controls="panel-percent-to-degrees"
+			data-mode-tab="percent-to-degrees"
+			tabindex="-1"
+		>
+			{ui('modePercentToDegrees')}
+		</button>
+	</div>
+
+	<div class="calc-workspace">
+		<div class="calc-card" id="input-panel">
+			<div data-mode-panel="slope-to-degrees" id="panel-slope-to-degrees">
+				<div class="field">
+					<label for="slope-input">{ui('slopeLabel')}</label>
+					<input
+						id="slope-input"
+						name="slope"
+						inputmode="decimal"
+						autocomplete="off"
+						value="1"
+						aria-describedby="input-format-hint"
+					/>
+					<p class="field-hint" id="input-format-hint">
+						{ui('inputHint')}
+					</p>
+				</div>
+			</div>
+
+			<div data-mode-panel="degrees-to-slope" id="panel-degrees-to-slope" hidden>
+				<div class="field">
+					<label for="angle-input">{ui('angleLabel')}</label>
+					<input
+						id="angle-input"
+						name="angle"
+						inputmode="decimal"
+						autocomplete="off"
+						value="30"
+						aria-describedby="angle-hint"
+					/>
+					<p class="field-hint" id="angle-hint">
+						{ui('angleHint')}
+					</p>
+				</div>
+				<div class="field">
+					<label for="angle-slider">{ui('sliderLabel')}</label>
+					<input
+						id="angle-slider"
+						name="angle-slider"
+						type="range"
+						min="-89.9"
+						max="89.9"
+						step="0.1"
+						value="30"
+					/>
+				</div>
+			</div>
+
+			<div data-mode-panel="percent-to-degrees" id="panel-percent-to-degrees" hidden>
+				<div class="field">
+					<label for="percent-input">{ui('percentLabel')}</label>
+					<input
+						id="percent-input"
+						name="percent"
+						inputmode="decimal"
+						autocomplete="off"
+						value="100"
+						aria-describedby="input-format-hint"
+					/>
+					<p class="field-hint">
+						{ui('percentHint')}
+					</p>
+				</div>
+			</div>
+
+			<div class="calc-actions">
+				<button type="button" class="btn btn-primary" id="calculate-btn">
+					{ui('calculateButton')}
+				</button>
+				<button type="button" class="btn btn-secondary" id="reset-btn">
+					{ui('resetButton')}
+				</button>
+				<button type="button" class="btn btn-ghost" id="try-example-btn">
+					{ui('tryExampleButton')}
+				</button>
+			</div>
+
+			<div
+				id="calc-error"
+				class="validation-message"
+				role="alert"
+				hidden
+			></div>
+			<p id="result-status" class="visually-hidden" aria-live="polite"></p>
+		</div>
+
+		<div class="calc-card" id="results-panel" aria-labelledby="results-heading">
+			<h3 id="results-heading" class="visually-hidden">{ui('resultsHeading')}</h3>
+			<div id="result-empty" class="result-empty" hidden>
+				{ui('resultEmptyInitial')}
+			</div>
+			<div id="result-content">
+				<p class="result-label">{ui('resultLabel')}</p>
+				<p class="result-primary" id="primary-result">45°</p>
+				<p class="text-small text-muted" id="primary-sub">
+					{tpl('primarySub', { inclination: '45°', slope: '1' })}
+				</p>
+				<p class="result-note" id="primary-note">
+					{tpl('primaryNotePositive')}
+				</p>
+				<div class="calc-actions">
+					<button type="button" class="btn btn-secondary" id="copy-btn">
+						{ui('copyButton')}
+					</button>
+					<span
+						id="copy-feedback"
+						class="text-small text-muted"
+						role="status"
+						aria-live="polite"
+					></span>
+				</div>
+			</div>
+
+			<details id="graph-details" open>
+				<summary>{ui('graphSummary')}</summary>
+				<div class="graph-wrap">
+					<div id="graph-container"></div>
+				</div>
+				<p class="graph-desc" id="graph-desc">
+					{tpl('graphDescLine', { slope: '1', signed: '45°', inclination: '45°' })}
+				</p>
+			</details>
+
+			<details id="details-details" open>
+				<summary>{ui('detailsSummary')}</summary>
+				<dl class="result-grid" id="result-grid">
+					<div class="result-item">
+						<dt>{ui('detailSlopeExact')}</dt>
+						<dd id="res-slope">1</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('detailSlopeDecimal')}</dt>
+						<dd id="res-slope-decimal">1</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('detailSigned')}</dt>
+						<dd id="res-signed">45°</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('detailInclination')}</dt>
+						<dd id="res-inclination">45°</dd>
+					</div>
+					<div class="result-item">
+						<dt>{ui('detailPercent')}</dt>
+						<dd id="res-percent">100%</dd>
+					</div>
+				</dl>
+			</details>
+		</div>
+	</div>
+
+	<section aria-labelledby="steps-heading" class="calc-card" id="steps-section">
+		<h2 id="steps-heading" class="visually-hidden">{ui('stepsHeading')}</h2>
+		<div id="steps-empty" class="result-empty" hidden>
+			{ui('stepsEmpty')}
+		</div>
+		<ol class="steps" id="steps-list"></ol>
+	</section>
+</section>
+
+<!-- Calculator strings for the client script (same object as the `strings` prop). Read by the module script below. NOT define:vars: Astro inlines define:vars scripts verbatim inside an IIFE, so the `import` inside the module script would never run. -->
+<script type="application/json" id="slope-to-degrees-strings" set:html={JSON.stringify(strings)} />
+<script type="application/json" id="slope-to-degrees-errors" set:html={JSON.stringify(errors)} />
+
+<script>
+	import { initSlopeToDegreesCalculator } from '../../lib/calculators/slopeToDegrees.js';
+
+	const el = document.getElementById('slope-to-degrees-strings');
+	const strings = el ? JSON.parse(el.textContent ?? '{}') : undefined;
+	const errorsEl = document.getElementById('slope-to-degrees-errors');
+	const errors = errorsEl ? JSON.parse(errorsEl.textContent ?? '{}') : undefined;
+	initSlopeToDegreesCalculator(
+		document.getElementById('slope-to-degrees-calculator'),
+		strings,
+		errors,
+	);
+</script>

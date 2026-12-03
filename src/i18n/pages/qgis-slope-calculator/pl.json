@@ -1,0 +1,504 @@
+{
+  "slug": "qgis-slope-calculator",
+  "title": "Kalkulator nachylenia QGIS – teren, DEM i profil 2027",
+  "description": "Oblicz nachylenie terenu na podstawie danych wysokościowych tak, jak robi to QGIS, w 2027 roku: wzrost na odległość poziomą, algorytm Horna na siatce DEM 3×3 albo profil.",
+  "h1": "Kalkulator nachylenia QGIS",
+  "lead": "**Kalkulator nachylenia QGIS** oblicza nachylenie terenu na podstawie danych wysokościowych tak, jak robi to QGIS — na podstawie dwóch punktów wysokościowych, siatki DEM 3×3 z algorytmem Horna albo wzdłuż profilu terenu.",
+  "introBlocks": [
+    {
+      "type": "lead",
+      "text": "Ta strona internetowa **nie uruchamia QGIS**. Oblicza te same liczby, które narzędzia nachylenia QGIS dają na podstawie danych wysokościowych, więc możesz sprawdzić wynik ręcznie albo nauczyć się metody przed uruchomieniem prawdziwego narzędzia na rastrze."
+    }
+  ],
+  "calculator": {
+    "ui": {
+      "graphTriangleTitle": "Trójkąt procentu nachylenia",
+      "graphTriangleDescription": "Interaktywny trójkąt nachylenia. Przeciągnij koniec, aby zmienić wzrost i bieg; procent nachylenia aktualizuje się wraz z nim.",
+      "graphTriangleOriginLabel": "O (0, 0)",
+      "graphTriangleEmptyText": "Wpisz wartości, aby narysować trójkąt nachylenia.",
+      "graphDemTitle": "Siatka wysokości DEM 3×3",
+      "graphDemDescription": "Siatka dziewięciu komórek wysokości. Ciemniejsze komórki są wyższe. Strzałka od środkowej komórki pokazuje kierunek ekspozycji — kierunek w dół stoku.",
+      "graphDemAriaLabel": "Siatka wysokości DEM 3 na 3",
+      "graphDemEmptyText": "Wpisz dziewięć wysokości, aby narysować siatkę DEM.",
+      "calculatorHeading": "Kalkulator nachylenia QGIS",
+      "modeLabel": "Tryb kalkulatora",
+      "modeTwoPoint": "Dwa punkty wysokościowe",
+      "modeDem": "Siatka DEM 3×3",
+      "modeProfile": "Profil terenu",
+      "hintTwoPoint": "Wpisz dwa punkty wysokościowe wraz ze współrzędnymi, tak jak robi to narzędzie Profile Tool w QGIS. Współrzędna wschodnia i północna używają tej samej jednostki (zwykle metrów); wysokość używa tej samej jednostki.",
+      "pointALegend": "Punkt A",
+      "pointBLegend": "Punkt B",
+      "eastingLabel": "Współrzędna wschodnia (X)",
+      "northingLabel": "Współrzędna północna (Y)",
+      "elevationLabel": "Wysokość (Z)",
+      "inputHint": "Wpisz liczbę, ułamek dziesiętny lub zwykły.",
+      "hintDem": "Wpisz siatkę wysokości DEM 3×3, tak jak QGIS odczytuje ją z rastra. Nachylenie jest obliczane dla środkowej komórki algorytmem Horna, przy użyciu jej ośmiu sąsiadów.",
+      "demNwLabel": "NW",
+      "demNLabel": "N",
+      "demNeLabel": "NE",
+      "demWLabel": "W",
+      "demCenterLabel": "Środek",
+      "demELabel": "E",
+      "demSwLabel": "SW",
+      "demSLabel": "S",
+      "demSeLabel": "SE",
+      "cellSizeLabel": "Rozmiar komórki (m)",
+      "cellHint": "Odległość w terenie pokrywana przez jedną komórkę rastra, w tej samej jednostce co wysokości.",
+      "hintProfile": "Wpisz początkową i końcową wysokość profilu terenu oraz odległość poziomą między nimi.",
+      "startElevationLabel": "Wysokość początkowa (m)",
+      "endElevationLabel": "Wysokość końcowa (m)",
+      "horizontalDistanceLabel": "Odległość pozioma (m)",
+      "calculateButton": "Oblicz nachylenie",
+      "resetButton": "Resetuj",
+      "tryExampleButton": "Wypróbuj przykład",
+      "resultsHeading": "Wynik",
+      "resultEmptyInitial": "Wpisz dane wysokościowe, aby obliczyć nachylenie.",
+      "resultLabel": "Spadek nachylenia",
+      "copyButton": "Kopiuj wynik",
+      "graphSummary": "Wykres",
+      "detailsSummary": "Szczegółowe wyniki",
+      "stepsHeading": "Rozwiązanie krok po kroku",
+      "stepsEmpty": "Kroki obliczeń pojawią się tutaj po obliczeniu nachylenia."
+    },
+    "templates": {
+      "nE": "N {p0}° E",
+      "sE": "S {p0}° E",
+      "sW": "S {p0}° W",
+      "nW": "N {p0}° W",
+      "aNearlyLevel03": "A — Prawie poziomy (0–3%)",
+      "bGentlySloping38": "B — Łagodnie nachylony (3–8%)",
+      "cStronglySloping815": "C — Silnie nachylony (8–15%)",
+      "dModeratelySteep1530": "D — Umiarkowanie stromy (15–30%)",
+      "eSteep3060": "E — Stromy (30–60%)",
+      "fVerySteep60": "F — Bardzo stromy (60%+)",
+      "theTwoPointsShareThe": "Dwa punkty mają tę samą współrzędną wschodnią i północną, więc nie ma odległości poziomej ani nachylenia do obliczenia.",
+      "step1FindTheHorizontal": "Krok 1: Znajdź odległość poziomą",
+      "horizontalDistanceΔE²ΔN²": "Odległość pozioma = √(ΔE² + ΔN²)",
+      "horizontalDistance²²": "Odległość pozioma = √({p0}² + {p1}²)",
+      "theEastingChangesByM": "Współrzędna wschodnia zmienia się o {p0} m, a północna o {p1} m.",
+      "horizontalDistanceM": "Odległość pozioma = {p0} m",
+      "step2FindTheElevation": "Krok 2: Znajdź zmianę wysokości",
+      "elevationChangeZ₂Z₁": "Zmiana wysokości = Z₂ − Z₁",
+      "elevationChange": "Zmiana wysokości = {p0} − {p1}",
+      "theElevationFallsFromA": "Wysokość spada od A do B, więc spadek jest ujemny (w dół stoku).",
+      "bothPointsHaveTheSame": "Oba punkty mają tę samą wysokość, więc teren między nimi jest poziomy.",
+      "theElevationRisesFromA": "Wysokość rośnie od A do B, więc spadek jest dodatni (pod górę).",
+      "elevationChangeM": "Zmiana wysokości = {p0} m",
+      "step3DivideTheElevation": "Krok 3: Podziel zmianę wysokości przez odległość poziomą",
+      "slopeElevationChangeHorizontalDistance": "Nachylenie % = (zmiana wysokości / odległość pozioma) × 100",
+      "slope100": "Nachylenie % = ({p0} / {p1}) × 100",
+      "theSlopeGradeIsThe": "Spadek nachylenia to wzrost na bieg poziomy, wyrażony w procentach. To nie kąt w stopniach.",
+      "slopeGrade": "Spadek nachylenia = {p0}%",
+      "step4ConvertTheGrade": "Krok 4: Przelicz spadek na kąt",
+      "angleArctanSlope100": "Kąt = arctan(spadek % / 100)",
+      "angleArctan100": "Kąt = arctan({p0} / 100)",
+      "theAngleIsTheArctangent": "Kąt to arcus tangens nachylenia w postaci dziesiętnej.",
+      "angle": "Kąt = {p0}°",
+      "horizontalDistance": "Odległość pozioma",
+      "m": "{p0} m",
+      "elevationChange2": "Zmiana wysokości",
+      "3dDistance": "Odległość 3D",
+      "slopeGrade2": "Spadek nachylenia",
+      "slopeAngle": "Kąt nachylenia",
+      "directionBearing": "Kierunek (azymut)",
+      "terrainClassUSDA": "Klasa terenu (USDA)",
+      "enterACellSizeGreater": "Wpisz rozmiar komórki większy od zera.",
+      "step1ApplyHornS": "Krok 1: Zastosuj wzór Horna na dz/dx",
+      "dzDxNE2E": "dz/dx = ((NE + 2×E + SE) − (NW + 2×W + SW)) / (8 × rozmiar komórki)",
+      "dzDx228": "dz/dx = (({p0} + 2×{p1} + {p2}) − ({p3} + 2×{p4} + {p5})) / (8 × {p6})",
+      "theEastColumnMinusThe": "Kolumna wschodnia minus kolumna zachodnia, ważona tak, aby komórki obok środka liczyły się podwójnie, daje tempo zmiany wysokości z zachodu na wschód.",
+      "dzDx": "dz/dx = {p0}",
+      "step2ApplyHornS": "Krok 2: Zastosuj wzór Horna na dz/dy",
+      "dzDyNW2N": "dz/dy = ((NW + 2×N + NE) − (SW + 2×S + SE)) / (8 × rozmiar komórki)",
+      "dzDy228": "dz/dy = (({p0} + 2×{p1} + {p2}) − ({p3} + 2×{p4} + {p5})) / (8 × {p6})",
+      "theNorthRowMinusThe": "Wiersz północny minus wiersz południowy daje tempo zmiany wysokości z południa na północ.",
+      "dzDy": "dz/dy = {p0}",
+      "step3CombineTheTwo": "Krok 3: Połącz oba gradienty",
+      "slopeDzDx²DzDy²": "Nachylenie = √(dz/dx² + dz/dy²)",
+      "slope²²": "Nachylenie = √({p0}² + {p1}²)",
+      "theSlopeIsTheMagnitude": "Nachylenie to długość wektora gradientu: największe tempo zmiany wysokości w środkowej komórce.",
+      "slope": "Nachylenie = {p0}",
+      "step4ExpressTheSlope": "Krok 4: Wyraź nachylenie w procentach i jako kąt",
+      "slopeSlope100AngleArctan": "Nachylenie % = nachylenie × 100; kąt = arctan(nachylenie)",
+      "percentGradeIsTheSlope": "Spadek procentowy to nachylenie razy 100. Kąt to arcus tangens nachylenia.",
+      "slopeAngle2": "Nachylenie = {p0}%, kąt = {p1}°",
+      "step5FindTheAspect": "Krok 5: Znajdź ekspozycję (kierunek w dół stoku)",
+      "theCenterCellIsFlat": "Środkowa komórka jest płaska (oba gradienty wynoszą zero), więc nie ma kierunku w dół stoku, a ekspozycja jest nieokreślona.",
+      "theDownhillDirectionIsOpposite": "Kierunek w dół stoku jest przeciwny do gradientu. Ekspozycja = {p0}° zgodnie z ruchem wskazówek zegara od północy, co oznacza kierunek na {p1}.",
+      "aspectIsUndefinedFlatCell": "Ekspozycja jest nieokreślona (płaska komórka).",
+      "aspect": "Ekspozycja = {p0}° ({p1})",
+      "dzDxWestToEast": "dz/dx (z zachodu na wschód)",
+      "dzDySouthToNorth": "dz/dy (z południa na północ)",
+      "aspect2": "Ekspozycja",
+      "undefinedFlatCell": "Nieokreślone (płaska komórka)",
+      "facing": "{p0}° (skierowany na {p1})",
+      "cellSize": "Rozmiar komórki",
+      "enterAHorizontalDistanceGreater": "Wpisz odległość poziomą większą od zera.",
+      "step1FindTheElevation": "Krok 1: Znajdź zmianę wysokości",
+      "theEndElevationIsLower": "Wysokość końcowa jest niższa niż początkowa, więc profil opada.",
+      "startAndEndElevationsAre": "Wysokości początkowa i końcowa są równe, więc profil jest poziomy.",
+      "theEndElevationIsHigher": "Wysokość końcowa jest wyższa niż początkowa, więc profil wznosi się.",
+      "step2DivideByThe": "Krok 2: Podziel przez odległość poziomą",
+      "averageGradeElevationChangeHorizontal": "Średni spadek = (zmiana wysokości / odległość pozioma) × 100",
+      "averageGrade100": "Średni spadek = ({p0} / {p1}) × 100",
+      "thisIsTheAverageGrade": "To średni spadek wzdłuż całego profilu, a nie jego najbardziej stroma część.",
+      "averageGrade": "Średni spadek = {p0}%",
+      "step3ConvertTheGrade": "Krok 3: Przelicz spadek na kąt",
+      "angleArctanAverageGrade100": "Kąt = arctan(średni spadek / 100)",
+      "theAngleIsTheArctangent2": "Kąt to arcus tangens spadku w postaci dziesiętnej.",
+      "averageGrade2": "Średni spadek",
+      "cell": "Komórka {p0}: {p1}",
+      "checkTheInputsAboveThe": "Sprawdź dane powyżej — nachylenia nie można jeszcze obliczyć.",
+      "noGraphIsShownYet": "Nie pokazano jeszcze wykresu. Wpisz poprawne wartości, aby narysować teren.",
+      "slopeAngle3": "Kąt nachylenia: {p0}°",
+      "horn1981SlopeForThe": "Nachylenie Horna (1981) dla środkowej komórki okna DEM 3×3 — metoda używana przez QGIS za pośrednictwem GDAL.",
+      "averageGradeAlongTheWhole": "Średni spadek wzdłuż całego profilu, a nie w jego najbardziej stromym punkcie.",
+      "slopeGradeBetweenTheTwo": "Spadek nachylenia między dwoma punktami wysokościowymi, na podstawie wzrostu na odległość poziomą.",
+      "33DEMGridThe": "Siatka DEM 3×3. Środkowa komórka jest płaska, więc nie ma kierunku ekspozycji.",
+      "33DEMGridShaded": "Siatka DEM 3×3, cieniowana według wysokości. Czerwona strzałka od środkowej komórki wskazuje {p0}° zgodnie z ruchem wskazówek zegara od północy (skierowana na {p1}) — kierunek w dół stoku.",
+      "terrainProfileTriangleWithHorizontal": "Trójkąt profilu terenu o odległości poziomej {p0} m i zmianie wysokości {p1} m. Przeciągnij koniec, aby zmienić odległość lub wysokość końcową. Średni spadek wynosi {p2}%.",
+      "slopeTriangleWithHorizontalDistance": "Trójkąt nachylenia o odległości poziomej {p0} m i zmianie wysokości {p1} m. Spadek nachylenia wynosi {p2}%.",
+      "slopeGradeIsAngle": "Spadek nachylenia wynosi {p0}%, kąt {p1}°.",
+      "enterElevationDataToCalculate": "Wpisz dane wysokościowe, aby obliczyć nachylenie.",
+      "calculatorResetEnterValuesTo": "Kalkulator zresetowany. Wpisz wartości, aby obliczyć nachylenie.",
+      "qgisSlopeCalculatorCalculatorSlope": "Kalkulator nachylenia QGIS — CalculatorSlope",
+      "slopeGrade3": "Spadek nachylenia: {p0}%",
+      "copiedToClipboard": "Skopiowano do schowka.",
+      "copyFailedSelectTheResults": "Kopiowanie nie powiodło się — zaznacz wyniki ręcznie.",
+      "graphTriangleRunLabel": "Bieg: {run}",
+      "graphTriangleRiseLabel": "Wzrost: {rise}",
+      "graphTriangleEndpointAriaDraggable": "Koniec trójkąta przy biegu {run}, wzroście {rise}. Użyj klawiszy strzałek, aby go przesunąć.",
+      "graphTriangleEndpointAriaStatic": "Koniec trójkąta przy biegu {run}, wzroście {rise}",
+      "graphTriangleEndpointValueText": "bieg {run}, wzrost {rise}"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-qgis-slope",
+      "h2": "Czym jest nachylenie QGIS?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/qgis-slope-calculator-diagram.svg",
+          "alt": "Schemat kalkulatora nachylenia QGIS: spadek 26%, 14.57° — nachylenie terenu na podstawie wysokości",
+          "caption": "Kalkulator nachylenia QGIS — spadek 26%, 14.57° — nachylenie terenu na podstawie wysokości",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "W QGIS nachylenie jest pomiarem terenu: jak stromo teren wznosi się lub opada w każdej komórce cyfrowego modelu wysokości (DEM). Narzędzie nachylenia QGIS odczytuje raster DEM i tworzy nowy raster, w którym każda komórka zawiera nachylenie w danym miejscu, w stopniach lub procentach. Obliczenie wykorzystuje algorytm Horna (1981), ruchome okno 3×3, które porównuje każdą komórkę z jej ośmioma sąsiadami."
+        },
+        {
+          "type": "p",
+          "text": "Dla dwóch punktów na terenie nachylenie jest prostsze: zmiana wysokości podzielona przez odległość poziomą między nimi — ta sama idea wzrostu na bieg co nachylenie prostej, zastosowana do terenu. Wzdłuż profilu średni spadek to całkowita zmiana wysokości podzielona przez całkowitą odległość poziomą. Ta strona oblicza wszystkie trzy: dwa punkty, okno DEM 3×3 i średnią profilu."
+        }
+      ]
+    },
+    {
+      "id": "how-qgis-calculates-slope",
+      "h2": "Jak QGIS oblicza nachylenie (metoda Horna)",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "QGIS przetwarza rastrowy DEM przy użyciu jądra 3×3, aby obliczyć pochodne kierunkowe dz/dx i dz/dy w środkowej komórce. Dla okna 3×3 o rozmiarze komórki L QGIS oblicza nachylenie jako:"
+        },
+        {
+          "type": "formula",
+          "tex": "dz/dx = \\frac{(NE + 2 \\times E + SE) - (NW + 2 \\times W + SW)}{8 \\times L}"
+        },
+        {
+          "type": "formula",
+          "tex": "dz/dy = \\frac{(NW + 2 \\times N + NE) - (SW + 2 \\times S + SE)}{8 \\times L}"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{nachylenie (stopnie)} = \\arctan\\left(\\sqrt{(dz/dx)^2 + (dz/dy)^2}\\right)"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{procent nachylenia} = \\tan(\\text{nachylenie (stopnie)}) \\times 100"
+        },
+        {
+          "type": "p",
+          "text": "Ekspozycja — kierunek w dół stoku — to azymut zgodny z ruchem wskazówek zegara od północy dla kierunku przeciwnego do gradientu. Płaska komórka ma nachylenie 0° i nie ma ekspozycji."
+        },
+        {
+          "type": "h3",
+          "text": "Uruchamianie narzędzia nachylenia w QGIS"
+        },
+        {
+          "type": "p",
+          "text": "W QGIS wczytaj raster DEM, a następnie otwórz Raster &rarr; Analysis &rarr; Slope (lub Processing &rarr; Toolbox &rarr; Slope). Wybierz warstwę DEM, wybierz wyjście w stopniach (domyślne) lub w procentach, ustaw współczynnik Z — 1.0 dla układu współrzędnych rzutowanych, 111120 dla układu geograficznego (szerokość i długość geograficzna) — i uruchom. Wynikiem jest raster nachylenia z wartością dla każdej komórki."
+        }
+      ]
+    },
+    {
+      "id": "slope-formula",
+      "h2": "Wzór na nachylenie dla dwóch punktów wysokościowych",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Między dwoma punktami A i B, o współrzędnej wschodniej, północnej i wysokości, spadek nachylenia to zmiana wysokości podzielona przez odległość poziomą:"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Odległość pozioma} = \\sqrt{(E_B - E_A)^2 + (N_B - N_A)^2}"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Nachylenie \\%} = \\frac{Z_B - Z_A}{\\text{Odległość pozioma}} \\times 100"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Kąt} = \\arctan\\left(\\frac{Z_B - Z_A}{\\text{Odległość pozioma}}\\right)"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Symbol",
+            "Znaczenie"
+          ],
+          "rows": [
+            [
+              "<em>E, N</em>",
+              "Współrzędna wschodnia i północna (współrzędne poziome)"
+            ],
+            [
+              "<em>Z</em>",
+              "Wysokość"
+            ],
+            [
+              "<em>L</em>",
+              "Rozmiar komórki DEM, w tej samej jednostce co wysokości"
+            ],
+            [
+              "<em>dz/dx, dz/dy</em>",
+              "Tempo zmiany wysokości z zachodu na wschód oraz z południa na północ (algorytm Horna)"
+            ],
+            [
+              "<em>Aspect</em>",
+              "Kierunek w dół stoku, jako azymut zgodny z ruchem wskazówek zegara od północy"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slope-classification",
+      "h2": "Schematy klasyfikacji nachylenia",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Klasy badania gleb USDA, pokazane w wynikach, grupują nachylenia według spadku procentowego:"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Klasa",
+            "Spadek",
+            "Opis"
+          ],
+          "rows": [
+            [
+              "A",
+              "0–3%",
+              "Prawie poziomy"
+            ],
+            [
+              "B",
+              "3–8%",
+              "Łagodnie nachylony"
+            ],
+            [
+              "C",
+              "8–15%",
+              "Silnie nachylony"
+            ],
+            [
+              "D",
+              "15–30%",
+              "Umiarkowanie stromy"
+            ],
+            [
+              "E",
+              "30–60%",
+              "Stromy"
+            ],
+            [
+              "F",
+              "60%+",
+              "Bardzo stromy"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Wytyczne FAO używają podobnej skali do globalnego mapowania gleb i przydatności gruntów: 0–2% poziomy, do 30%+ stromy. Klasy są podsumowaniem, a nie oceną bezpieczeństwa czy inżynieryjną — stabilność nachylenia zależy od gleby, wody i roślinności, a także od jego spadku."
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "h2": "Jak korzystać z kalkulatora nachylenia QGIS",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Dwa punkty wysokościowe"
+        },
+        {
+          "type": "p",
+          "text": "Wpisz współrzędną wschodnią, północną i wysokość punktów A i B. Kalkulator zwraca odległość poziomą, zmianę wysokości, odległość 3D, spadek i kąt nachylenia oraz azymut od A do B."
+        },
+        {
+          "type": "h3",
+          "text": "Siatka DEM 3×3"
+        },
+        {
+          "type": "p",
+          "text": "Wpisz dziewięć wysokości okna DEM i rozmiar komórki. Kalkulator stosuje algorytm Horna do środkowej komórki i zwraca dz/dx, dz/dy, spadek i kąt nachylenia oraz ekspozycję. Schemat siatki cieniuje komórki według wysokości i rysuje strzałkę w kierunku ekspozycji."
+        },
+        {
+          "type": "h3",
+          "text": "Profil terenu"
+        },
+        {
+          "type": "p",
+          "text": "Wpisz wysokość początkową i końcową oraz odległość poziomą. Kalkulator zwraca średni spadek wzdłuż profilu. Przeciągnij koniec trójkąta, aby zmienić odległość lub wysokość końcową."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Przykłady kalkulatora nachylenia QGIS",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Każdy przykład poniżej pokazuje pełne obliczenie. Wybierz „Wypróbuj przykład”, aby wczytać go do kalkulatora powyżej."
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"example-list\">\n<article class=\"example-card\">\n<h3>Przykład 1 — Dwa punkty wysokościowe</h3>\n<p class=\"example-given\">\nDane: A = (0, 0, 50 m), B = (120, 160, 102 m).\n</p>\n<ol>\n<li>\nOdległość pozioma = √(120² + 160²) = 200 m.\n</li>\n<li>\nZmiana wysokości = 102 − 50 = 52 m.\n</li>\n<li>\nSpadek nachylenia = (52 / 200) × 100 = 26%. Kąt =\narctan(0.26) ≈ 14.57°.\n</li>\n<li>\nAzymut z A do B = atan2(120, 160) ≈ 36.87°,\nczyli N 36.9° E.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nOdpowiedź: spadek nachylenia 26%, kąt 14.57°, odległość 3D\n206.65 m, azymut N 36.9° E.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-qgis\ndata-mode=\"two-point\"\n>\nWypróbuj przykład\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Przykład 2 — Siatka DEM 3×3 (Horn)</h3>\n<p class=\"example-given\">\nDane: NW 100, N 102, NE 105, W 101, środek 103, E 106,\nSW 102, S 104, SE 107; rozmiar komórki 10 m.\n</p>\n<ol>\n<li>\ndz/dx = ((105 + 2×106 + 107) − (100 + 2×101 + 102)) /\n(8 × 10) = 20 / 80 = 0.25.\n</li>\n<li>\ndz/dy = ((100 + 2×102 + 105) − (102 + 2×104 + 107)) /\n(8 × 10) = −8 / 80 = −0.1.\n</li>\n<li>\nNachylenie = √(0.25² + (−0.1)²) ≈ 0.2693, więc spadek wynosi\nokoło 26.93%, a kąt około 15.07°.\n</li>\n<li>\nKierunek zjazdu to 248.2° od północy\n(ku WSW).\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nOdpowiedź: dz/dx 0.25, dz/dy −0.1, spadek nachylenia 26.93%,\nkąt 15.07°, ekspozycja 248.2° (WSW).\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-qgis\ndata-mode=\"dem\"\n>\nWypróbuj przykład\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Przykład 3 — Profil terenu</h3>\n<p class=\"example-given\">\nDane: wysokość początkowa 120 m, wysokość końcowa 490 m,\nodległość pozioma 2000 m.\n</p>\n<ol>\n<li>\nZmiana wysokości = 490 − 120 = 370 m.\n</li>\n<li>\nŚredni spadek = (370 / 2000) × 100 = 18.5%.\n</li>\n<li>\nKąt = arctan(0.185) ≈ 10.48°. Odległość 3D ≈\n2033.94 m.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nOdpowiedź: średni spadek 18.5%, kąt 10.48° — klasa USDA\nD, umiarkowanie strome.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-qgis\ndata-mode=\"profile\"\n>\nWypróbuj przykład\n</button>\n</article>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Typowe problemy z nachyleniem QGIS",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Pomieszanie współczynnika Z.** Użyj 1.0 dla układu współrzędnych rzutowanych (UTM, State Plane). Użyj 111120 dla układu współrzędnych geograficznych (EPSG:4326), aby przeliczyć stopnie na metry."
+        },
+        {
+          "type": "p",
+          "text": "**Efekty brzegowe.** Nachylenia nie można obliczyć dla skrajnego wiersza lub kolumny komórek — nie mają sąsiadów z jednej strony."
+        },
+        {
+          "type": "p",
+          "text": "**Rozdzielczość ma znaczenie.** Grubsze DEM (90 m SRTM) zaniżają strome nachylenia i pomijają wąskie obiekty, takie jak grzbiety i wąwozy."
+        },
+        {
+          "type": "p",
+          "text": "**Obszary płaskie.** Idealnie płaskie komórki DEM dają nachylenie 0° i nieokreśloną ekspozycję — odfiltruj je w analizie."
+        },
+        {
+          "type": "p",
+          "text": "**Obsługa NoData.** Upewnij się, że wartości NoData są ustawione prawidłowo; w przeciwnym razie tworzą sztuczne urwiska na krawędziach danych."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Powiązane kalkulatory",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Kalkulator nachylenia",
+              "href": "/",
+              "description": "znajdź dokładne nachylenie między dwoma punktami, na podstawie równania albo wzrostu i biegu."
+            },
+            {
+              "name": "Kalkulator nachylenia z tabeli i wykresu",
+              "href": "/table-slope-calculator/",
+              "description": "znajdź nachylenie na podstawie tabeli wartości, sprawdź, czy punkty są współliniowe, i odczytaj nachylenia na przedziałach."
+            },
+            {
+              "name": "Kalkulator nachylenia Desmos",
+              "href": "/desmos-slope-calculator/",
+              "description": "nachylenie na podstawie dwóch punktów lub równania, z interaktywnym wykresem."
+            },
+            {
+              "name": "Wszystkie kalkulatory nachylenia",
+              "href": "/calculators/",
+              "description": "przeglądaj wszystkie narzędzia na tej stronie."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Często zadawane pytania",
+    "items": [
+      {
+        "question": "Jakiego algorytmu używa QGIS do obliczania nachylenia?",
+        "answer": "QGIS używa algorytmu Horna (1981) za pośrednictwem narzędzia gdaldem slope w GDAL. Stosuje ruchome okno 3×3 na rastrze DEM, obliczając tempo zmiany wysokości w kierunkach wschód–zachód i północ–południe dla każdej komórki. Nachylenie to arcus tangens połączonego gradientu. Tego samego algorytmu używają ArcGIS, GRASS GIS i większość oprogramowania do analizy terenu."
+      },
+      {
+        "question": "Czym jest współczynnik Z w analizie nachylenia QGIS?",
+        "answer": "Współczynnik Z uwzględnia różnice między jednostkami poziomymi (XY) a pionowymi (Z). Jeśli twój DEM jest w układzie współrzędnych rzutowanych (metry zarówno dla XY, jak i Z), użyj współczynnika Z równego 1.0. Jeśli twój układ współrzędnych jest geograficzny (stopnie dla XY, metry dla Z), użyj 111120, aby przeliczyć stopnie na metry na równiku. Dla wyższych szerokości geograficznych dostosuj za pomocą 111120 × cos(szerokość geograficzna)."
+      },
+      {
+        "question": "Czy do wyjścia nachylenia użyć stopni czy procentów?",
+        "answer": "Użyj stopni do klasyfikacji i wizualizacji terenu, a procentów do prac inżynieryjnych. Stopnie są ograniczone (0–90°), co ułatwia ich kolorowanie i klasyfikowanie. Procenty mogą przekraczać 100% na stromych nachyleniach. W budownictwie, projektowaniu dróg i niwelacji spadek procentowy jest standardem branżowym."
+      },
+      {
+        "question": "Jakiej rozdzielczości DEM użyć?",
+        "answer": "Użyj najwyższej rozdzielczości dostępnej dla twojego obszaru badań. Dane SRTM 30 m są wystarczające do regionalnej analizy krajobrazu. Do planowania terenu użyj DEM pochodzących z LiDAR (1–5 m). Do niwelacji budowlanej użyj danych geodezyjnych (poniżej 1 m). Wyższa rozdzielczość uchwyca więcej szczegółów terenu, ale daje większe pliki i wolniejsze przetwarzanie, więc dopasuj rozdzielczość do potrzeb analizy."
+      },
+      {
+        "question": "Czym różni się nachylenie od ekspozycji?",
+        "answer": "Nachylenie mierzy stromość — o ile teren wznosi się lub opada — i jest wyrażane w stopniach (0–90°) lub procentach. Ekspozycja mierzy kierunek — w którą stronę zwrócone jest nachylenie — i jest wyrażana jako azymut kompasu (0–360°, przy 0° = północ). Oba są obliczane na podstawie tego samego okna DEM 3×3. Ekspozycja jest nieokreślona dla obszarów płaskich, gdzie nachylenie wynosi 0°."
+      },
+      {
+        "question": "Czy ta strona uruchamia QGIS?",
+        "answer": "Nie. To strona internetowa, a nie QGIS, i nie może otwierać ani przetwarzać plików rastrowych. Oblicza te same liczby, które dają narzędzia nachylenia QGIS — spadek między dwoma punktami wysokościowymi, nachylenie Horna dla okna DEM 3×3 i średni spadek wzdłuż profilu — więc możesz sprawdzić wynik ręcznie albo nauczyć się metody przed uruchomieniem prawdziwego narzędzia w QGIS."
+      },
+      {
+        "question": "Dlaczego nie można obliczyć nachylenia na krawędzi DEM?",
+        "answer": "Algorytm Horna potrzebuje wszystkich ośmiu sąsiadów komórki. Skrajny wiersz i kolumna rastra nie mają sąsiadów z jednej strony, więc QGIS nie może tam obliczyć nachylenia, a te komórki nie otrzymują wartości. To samo dotyczy komórek sąsiadujących z wartościami NoData."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Jak korzystać z kalkulatora nachylenia QGIS",
+    "steps": [
+      {
+        "name": "Dwa punkty wysokościowe",
+        "text": "Wpisz współrzędną wschodnią, północną i wysokość punktów A i B. Kalkulator zwraca odległość poziomą, zmianę wysokości, odległość 3D, spadek i kąt nachylenia oraz azymut od A do B."
+      },
+      {
+        "name": "Siatka DEM 3×3",
+        "text": "Wpisz dziewięć wysokości okna DEM i rozmiar komórki. Kalkulator stosuje algorytm Horna do środkowej komórki i zwraca dz/dx, dz/dy, spadek i kąt nachylenia oraz ekspozycję. Schemat siatki cieniuje komórki według wysokości i rysuje strzałkę w kierunku ekspozycji."
+      },
+      {
+        "name": "Profil terenu",
+        "text": "Wpisz wysokość początkową i końcową oraz odległość poziomą. Kalkulator zwraca średni spadek wzdłuż profilu. Przeciągnij koniec trójkąta, aby zmienić odległość lub wysokość końcową."
+      }
+    ]
+  },
+  "tryIt": "Wypróbuj przykład",
+  "breadcrumbs": [
+    {
+      "label": "Strona główna",
+      "href": "/"
+    },
+    {
+      "label": "Kalkulator nachylenia QGIS"
+    }
+  ],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nTreść matematyczna na tej stronie jest zgodna ze\n<a href=\"/editorial-policy/\">standardami redakcyjnymi CalculatorSlope</a>: wzory są\nzweryfikowane, przykłady są opracowane na podstawie samego kalkulatora, a\nprzypadki szczególne są podane wprost."
+}

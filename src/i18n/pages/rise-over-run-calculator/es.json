@@ -1,0 +1,400 @@
+{
+  "slug": "rise-over-run-calculator",
+  "title": "Calculadora de subida sobre recorrido – Halla pendiente, subida o recorrido 2027",
+  "description": "Halla la pendiente, la subida o el recorrido a partir de la subida sobre el recorrido en 2027. Introduce dos valores cualesquiera para hallar el tercero, con fracciones exactas, pasos y un triángulo interactivo.",
+  "h1": "Calculadora de subida sobre recorrido",
+  "lead": "La **Calculadora de elevación sobre recorrido** encuentra la pendiente, la elevación o el recorrido de elevación sobre recorrido. Introduce dos valores cualesquiera para encontrar el tercero.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Calculadora de subida sobre el recorrido",
+      "modeLabel": "Modo de calculadora",
+      "modeFindSlope": "Hallar pendiente",
+      "modeFindRise": "Hallar subida",
+      "modeFindRun": "Hallar recorrido",
+      "riseLabel": "Subida (cambio vertical)",
+      "runLabel": "Recorrido (cambio horizontal)",
+      "slopeLabel": "Pendiente",
+      "inputHint": "Introduce un número, un decimal o una fracción.",
+      "findRiseHint": "Entra en la pendiente y corre para encontrar la subida.",
+      "findRunHint": "Introduce la subida y la pendiente para encontrar la pista.",
+      "calculateButton": "Calcular",
+      "resetButton": "Restablecer",
+      "tryExampleButton": "Probar un ejemplo",
+      "resultsHeading": "Resultado",
+      "resultEmptyInitial": "Introduce la subida y el recorrido para encontrar la pendiente.",
+      "resultLabel": "Pendiente",
+      "copyButton": "Copiar resultado",
+      "graphSummary": "Gráfica",
+      "detailsSummary": "Resultados detallados",
+      "detailSlopeExact": "Pendiente (fracción exacta)",
+      "detailSlopeDecimal": "Pendiente (decimal)",
+      "detailRise": "Subida",
+      "detailRun": "Recorrido",
+      "stepsHeading": "Solución paso a paso",
+      "stepsEmpty": "Los pasos de cálculo aparecerán aquí después de realizar el cálculo.",
+      "graphTitle": "Triángulo de subida sobre recorrido",
+      "graphDescription": "Triángulo rectángulo interactivo. Arrastra el punto final para cambiar la subida y el recorrido; la razón de pendiente se actualiza con él.",
+      "graphOriginLabel": "O (0, 0)"
+    },
+    "templates": {
+      "errorBothZero": "Tanto la subida como el recorrido son cero, por lo que no hay una dirección única ni una pendiente que calcular.",
+      "errorRunZero": "La pendiente no está definida porque el cambio horizontal es cero.",
+      "errorRunUndetermined": "Con una pendiente de 0 y una subida de 0, el recorrido es indeterminado: cualquier recorrido distinto de cero da una pendiente de 0.",
+      "errorRunNoValid": "Con una pendiente de 0, la subida debe ser 0. No existe un recorrido finita válida para una subida distinto de cero.",
+      "errorRunRiseZero": "Con una subida de 0 y una pendiente distinta de cero, no existe un recorrido finito válido: un recorrido de 0 dejaría la dirección indefinida.",
+      "errorEmpty": "Comprueba las entradas anteriores: el cálculo aún no se puede completar.",
+      "graphDescEmpty": "Aún no se muestra ningún triángulo. Introduce valores válidos para dibujar el triángulo de subida sobre recorrido.",
+      "graphDesc": "Triángulo rectángulo con subida {rise} y recorrido {run}. La pendiente es {slope}.",
+      "graphDescUndefined": "Triángulo rectángulo con subida {rise} y recorrido {run}. La pendiente no está definida.",
+      "noteRunZeroRise": "Con un recorrido de 0, la subida es 0, pero la subida 0 con un recorrido 0 no determina una dirección única.",
+      "primarySubDecimal": "Decimal: {decimal}",
+      "primaryNoteNegative": "Pendiente negativa: la recta baja de izquierda a derecha.",
+      "primaryNoteZero": "Pendiente cero: la línea es horizontal.",
+      "primaryNotePositive": "Pendiente positiva: la recta sube de izquierda a derecha.",
+      "primarySubSlopeRun": "Pendiente: {slope} · Recorrido: {run}",
+      "primaryNoteRise": "Subida = pendiente × recorrido = {slope} × {run}.",
+      "primarySubSlopeRise": "Pendiente: {slope} · Subida: {rise}",
+      "primaryNoteRun": "Recorrido = subida / pendiente = {rise} / {slope}.",
+      "detailSlopeUndefined": "No definida",
+      "graphHypotenuse": "m = {slope}",
+      "graphHypotenuseUndefined": "Pendiente no definida",
+      "statusSlope": "La pendiente es {slope}.",
+      "statusRise": "La subida es {rise}.",
+      "statusRun": "El recorrido es {run}.",
+      "statusReset": "Reinicio de la calculadora. Introduce valores para calcular la elevación, el recorrido o la pendiente.",
+      "copyTitle": "Calculadora de subida sobre el recorrido - CalculatorSlope",
+      "copySlope": "Pendiente: {slope} (exacta), decimal {decimal}",
+      "copySlopeUndefined": "Pendiente: Indefinida",
+      "copyRise": "Subida: {rise}",
+      "copyRiseEmpty": "Elevar: -",
+      "copyRun": "Recorrido: {run}",
+      "copyRunEmpty": "Correr: -",
+      "copySuccess": "Copiado al portapapeles.",
+      "copyFailed": "No se pudo copiar; selecciona los resultados manualmente.",
+      "graphRunLabel": "Recorrido: {run}",
+      "graphRiseLabel": "Subida: {rise}",
+      "graphEmptyText": "Introduce valores para dibujar el triángulo de pendiente.",
+      "graphEndpointAriaDraggable": "Punto final del triángulo en el recorrido {run}, subida {rise}. Utiliza las teclas de flecha para moverlo.",
+      "graphEndpointAriaStatic": "Punto final del triángulo en el recorrido {run}, subida {rise}",
+      "graphEndpointValueText": "corre {run}, sube {rise}",
+      "stepTitleIdentifyRiseRun": "Paso 1: Identificar la subida y el recorrido",
+      "stepIdentifyRiseRunDetail": "La subida es {rise} y el recorrido es {run}.",
+      "stepIdentifyRiseRunResult": "Subida = {rise}, Recorrido = {run}",
+      "stepTitleSlopeFormula": "Paso 2: escribe la fórmula de subida sobre el recorrido",
+      "slopeFormula": "m = Subir / Correr",
+      "stepSlopeFormulaDetail": "La pendiente es el cambio vertical dividido por el cambio horizontal.",
+      "stepTitleSubstituteSlope": "Paso 3: Sustituir los valores",
+      "stepSubstituteSlopeFormula": "m = {rise} / {run}",
+      "stepSubstituteSlopeDetail": "Reemplace Rise con {rise} y Run con {run}.",
+      "stepTitleSimplifySlope": "Paso 4: Simplificar y expresar el resultado.",
+      "stepSimplifySlopeDetail": "{rise} / {run} se simplifica a {slope}, por lo que la pendiente es {slope}.",
+      "stepSimplifySlopeResult": "Pendiente = {slope}",
+      "stepTitleIdentifySlopeRun": "Paso 1: Identificar la pendiente y el recorrido",
+      "stepIdentifySlopeRunDetail": "La pendiente es {slope} y el recorrido es {run}.",
+      "stepIdentifySlopeRunResult": "Pendiente = {slope}, Recorrido = {run}",
+      "stepTitleRiseFormula": "Paso 2: escribe la fórmula de subida",
+      "riseFormula": "Subida = m × Recorrido",
+      "stepRiseFormulaDetail": "Rise over run dice m = Rise / Run, por lo que multiplicar ambos lados por el recorrido da Rise = m × Run.",
+      "stepTitleSubstituteRise": "Paso 3: Sustituye y expresa el resultado",
+      "stepSubstituteRiseFormula": "Subida = {slope} × {run}",
+      "stepSubstituteRiseDetail": "{slope} × {run} = {rise}, por lo que la subida es {rise}.",
+      "stepSubstituteRiseResult": "Subida = {rise}",
+      "stepTitleIdentifyRiseSlope": "Paso 1: Identificar la subida y la pendiente.",
+      "stepIdentifyRiseSlopeDetail": "La subida es {rise} y la pendiente es {slope}.",
+      "stepIdentifyRiseSlopeResult": "Subida = {rise}, Pendiente = {slope}",
+      "stepTitleRunFormula": "Paso 2: escribir la fórmula de recorrido",
+      "runFormula": "Recorrido = Subir / m",
+      "stepRunFormulaDetail": "Subir sobre correr dice m = Subir / Correr, por lo que reorganizar da Recorrido = Subir / m.",
+      "stepTitleSubstituteRun": "Paso 3: Sustituye y expresa el resultado",
+      "stepSubstituteRunFormula": "Recorrido = {rise} / {slope}",
+      "stepSubstituteRunDetail": "{rise} / {slope} = {run}, por lo que el recorrido es {run}.",
+      "stepSubstituteRunResult": "Recorrido = {run}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Diagrama de la calculadora Rise Over Run: pendiente 3/4 - subida 3, recorrido 4",
+          "caption": "Calculadora de subida sobre recorrido - pendiente 3/4 - subida 3, recorrido 4",
+          "height": 300,
+          "src": "/images/rise-over-run-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "La subida sobre el recorrido es la pendiente de una línea expresada como una razón de dos cambios. El **subida** es el cambio vertical (hasta dónde sube o baja la línea) y el **recorrido** es el cambio horizontal (hasta dónde llega). La pendiente es la subida dividida por la pista.",
+          "type": "p"
+        },
+        {
+          "text": "La misma proporción funciona a la inversa: si conoces la pendiente y el recorrido, la subida es pendiente multiplicada por el recorrido; Si conoces la subida y la pendiente, el recorrido se divide entre subida y pendiente. Esta calculadora resuelve las tres direcciones y rechaza las combinaciones que no tienen una respuesta válida en lugar de mostrar un número engañoso.",
+          "type": "p"
+        }
+      ],
+      "h2": "¿Qué es Rise Over Run?",
+      "id": "what-is-rise-over-run"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "m = \\frac{\\text{Subida}}{\\text{Recorrido}}",
+          "type": "formula"
+        },
+        {
+          "text": "Reordenado para encontrar la subida o el recorrido:",
+          "type": "p"
+        },
+        {
+          "tex": "\\text{Subida} = m \\times \\text{Recorrido}",
+          "type": "formula"
+        },
+        {
+          "tex": "\\text{Recorrido} = \\frac{\\text{Subida}}{m}",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Símbolo",
+            "Significado"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Pendiente de la recta"
+            ],
+            [
+              "<em>Subida</em>",
+              "cambio vertical"
+            ],
+            [
+              "<em>Recorrido</em>",
+              "Cambio horizontal (no puede ser cero al encontrar la pendiente)"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "El recorrido no puede ser cero al encontrar una pendiente: una línea vertical no tiene pendiente finita. Subir y correr deben usar la misma unidad, porque la pendiente es una proporción y las unidades se cancelan.",
+          "type": "p"
+        }
+      ],
+      "h2": "Fórmula de subida sobre recorrido",
+      "id": "rise-over-run-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Encuentra la pendiente",
+          "type": "h3"
+        },
+        {
+          "text": "Elige el modo Buscar pendiente, introduce la elevación y el recorrido, luego pulsa Calcular. La calculadora divide la subida por el recorrido y simplifica la fracción.",
+          "type": "p"
+        },
+        {
+          "text": "Encuentra la subida",
+          "type": "h3"
+        },
+        {
+          "text": "Elige el modo Buscar subida e introduce la pendiente y el recorrido. La calculadora los multiplica para dar la subida.",
+          "type": "p"
+        },
+        {
+          "text": "Encuentra el recorrido",
+          "type": "h3"
+        },
+        {
+          "text": "Elige el modo Buscar recorrido e introduce la subida y la pendiente. La calculadora divide la elevación por la pendiente para obtener el recorrido, pero sólo cuando existe un recorrido válido.",
+          "type": "p"
+        }
+      ],
+      "h2": "Cómo utilizar la calculadora de subida sobre el recorrido",
+      "id": "how-to-calculate"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Cada ejemplo a continuación muestra el cálculo completo. Selecciona &ldquo;Try This Ejemplo&rdquo; para cargarlo en la calculadora de arriba.",
+          "type": "p"
+        },
+        {
+          "type": "example",
+          "title": "Ejemplo 1: encontrar la pendiente",
+          "given": "Dado: subir = 6 y correr = 8.",
+          "answer": "Respuesta: m = 3/4 = 0.75.",
+          "steps": [
+            "Sustituya en la fórmula: m = 6 / 8.",
+            "Simplificar: dividir el numerador y el denominador por 2."
+          ],
+          "mode": "find-slope",
+          "values": {
+            "rise": "6",
+            "run": "8"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Ejemplo 2: encontrar la subida",
+          "given": "Dado: pendiente m = 2 y recorrido = 5.",
+          "answer": "Respuesta: subida = 10.",
+          "steps": [
+            "Sustituya en la fórmula: subida = 2 × 5.",
+            "Multiplicar: 2 × 5 = 10."
+          ],
+          "mode": "find-rise",
+          "values": {},
+          "attrs": {
+            "slope-rise": "2",
+            "run-rise": "5"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Ejemplo 3: encontrar el recorrido",
+          "given": "Dado: subida = 12 y pendiente m = 3.",
+          "answer": "Respuesta: ejecutar = 4.",
+          "steps": [
+            "Sustituya en la fórmula: ejecutar = 12 / 3.",
+            "Dividir: 12 / 3 = 4."
+          ],
+          "mode": "find-run",
+          "values": {},
+          "attrs": {
+            "rise-run": "12",
+            "slope-run": "3"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Ejemplo 4: el recorrido de cero no tiene pendiente",
+          "given": "Dado: subir = 7 y correr = 0.",
+          "answer": "Respuesta: la pendiente no está definida. La línea es vertical.",
+          "steps": [
+            "Sustituya en la fórmula: m = 7 / 0.",
+            "La división por cero no está definida."
+          ],
+          "mode": "find-slope",
+          "values": {
+            "rise": "7",
+            "run": "0"
+          }
+        }
+      ],
+      "h2": "Ejemplos de calculadoras de subida sobre recorrido",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Recorrido de cero.** Un recorrido de 0 no da una pendiente finita. La línea es vertical y la pendiente no está definida.",
+          "type": "p"
+        },
+        {
+          "text": "**La subida y el recorrido son cero.** Cuando la subida y el recorrido son ambos 0, no hay una dirección única ni una pendiente que calcular.",
+          "type": "p"
+        },
+        {
+          "text": "**Encontrar el recorrido con pendiente cero.** Con una pendiente de 0 y una subida de 0, el recorrido es indeterminado: cualquier recorrido distinto de cero da una pendiente de 0. Con una pendiente de 0 y una elevación distinta de cero, no existe un recorrido finita válida.",
+          "type": "p"
+        },
+        {
+          "text": "**Encontrar el recorrido con una elevación de cero.** Con una subida de 0 y una pendiente distinta de cero, no hay un recorrido finito válido: un recorrido de 0 dejaría la dirección sin definir, y cualquier otro recorrido daría una pendiente de 0, no la pendiente ingresada.",
+          "type": "p"
+        },
+        {
+          "text": "**Valores negativos.** Una subida negativa o una corrida negativa da una pendiente negativa. El triángulo dibuja la dirección con signo, por lo que una línea descendente muestra un cateto descendente.",
+          "type": "p"
+        }
+      ],
+      "h2": "Casos especiales y limitaciones",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "encontrar la pendiente de una línea desde dos puntos, una ecuación, o subir y correr, con fracciones exactas y una gráfica.",
+              "href": "/",
+              "name": "Calculadora de pendientes"
+            },
+            {
+              "description": "convierta una pendiente a un porcentaje, o un porcentaje a una pendiente decimal.",
+              "href": "/slope-percentage-calculator/",
+              "name": "Calculadora de porcentaje de pendiente"
+            },
+            {
+              "description": "convertir una pendiente en un ángulo en grados, o un ángulo en una pendiente.",
+              "href": "/slope-to-degrees-calculator/",
+              "name": "Calculadora de pendiente a grados"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Calculadoras relacionadas",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Preguntas frecuentes",
+    "items": [
+      {
+        "answer": "La subida sobre el recorrido es la pendiente de una línea escrita como una proporción: el cambio vertical (subida) dividido por el cambio horizontal (recorrido). Una subida de 6 y una subida de 8 dan una pendiente de 6 / 8 = 3/4.",
+        "question": "¿Qué es la subida sobre el recorrido?"
+      },
+      {
+        "answer": "Divide la subida por el recorrido: m = subida / recorrido. Por ejemplo, una subida de 6 y una racha de 8 dan m = 6 / 8 = 3/4 = 0.75.",
+        "question": "¿Cómo encuentras la pendiente desde subir y correr?"
+      },
+      {
+        "answer": "Multiplica la pendiente por el recorrido: subida = m × recorrido. Por ejemplo, una pendiente de 2 y un recorrido de 5 dan una subida de 2 × 5 = 10.",
+        "question": "¿Cómo encuentras la subida cuando conoces la pendiente y el recorrido?"
+      },
+      {
+        "answer": "Dividir la subida por la pendiente: recorrido = subida/m. Por ejemplo, una subida de 12 y una pendiente de 3 dan una racha de 12 / 3 = 4.",
+        "question": "¿Cómo encuentras el recorrido cuando conoces la subida y la pendiente?"
+      },
+      {
+        "answer": "No hay pendiente finita. Un recorrido de cero significa que la línea es vertical y la división por cero no está definida, por lo que la pendiente no está definida.",
+        "question": "¿Qué sucede cuando el recorrido es cero?"
+      },
+      {
+        "answer": "Sólo a veces. Con una pendiente de 0 y una subida de 0, el recorrido es indeterminado: cualquier recorrido distinto de cero da una pendiente de 0. Con una pendiente de 0 y una elevación distinta de cero, no existe ningún recorrido finito válido.",
+        "question": "¿Se puede encontrar el recorrido cuando la pendiente es cero?"
+      },
+      {
+        "answer": "Una subida negativo significa que la línea desciende a medida que x aumenta; un recorrido negativa significa que el cambio horizontal se mide en la dirección opuesta. Cualquiera de los dos hace que la pendiente sea negativa y el triángulo de esta página dibuja la dirección con signo.",
+        "question": "¿Qué significa una subida o corrida negativa?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Cómo utilizar la calculadora de subida sobre el recorrido",
+    "steps": [
+      {
+        "name": "Encuentra la pendiente",
+        "text": "Elige el modo Buscar pendiente, introduce la elevación y el recorrido, luego pulsa Calcular. La calculadora divide la subida por el recorrido y simplifica la fracción."
+      },
+      {
+        "name": "Encuentra la subida",
+        "text": "Elige el modo Buscar subida e introduce la pendiente y el recorrido. La calculadora los multiplica para dar la subida."
+      },
+      {
+        "name": "Encuentra el recorrido",
+        "text": "Elige el modo Buscar recorrido e introduce la subida y la pendiente. La calculadora divide la elevación por la pendiente para obtener el recorrido, pero sólo cuando existe un recorrido válido."
+      }
+    ]
+  },
+  "tryIt": "Prueba este ejemplo",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Inicio"
+    },
+    {
+      "label": "Calculadora de subida sobre recorrido"
+    }
+  ],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nEl contenido matemático de esta página sigue el CalculatorSlope\n<a href=\"/editorial-policy/\">estándares editoriales</a>: las fórmulas son\nverificado, los ejemplos se trabajan desde la propia calculadora, y\nLos casos especiales se indican claramente."
+}

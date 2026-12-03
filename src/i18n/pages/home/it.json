@@ -1,0 +1,688 @@
+{
+  "slug": "",
+  "title": "Calcolatore di pendenza con passaggi e grafico 2027 | CalculatorSlope",
+  "description": "Calcola la pendenza di una retta da due punti, un’equazione o dislivello e distanza. Ottieni frazioni esatte, decimali, grafici e soluzioni passo passo nel 2027.",
+  "h1": "Calcolatore di pendenza con passaggi e grafico",
+  "lead": "Trova la pendenza di una linea da due punti, un'equazione, un grafico o alza e distanza. Ottieni risultati immediati, grafici interattivi e soluzioni dettagliate.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Calcolatore della pendenza",
+      "modeLabel": "Modalità calcolatrice",
+      "modeTwoPoints": "Due punti",
+      "modeEquation": "Equazione",
+      "modeRiseRun": "Dislivello e distanza",
+      "modeGraph": "Grafico",
+      "modeTable": "Tavolo",
+      "graphModeHint": "Suggerimento: trascina i punti sul grafico o fai clic sul grafico per spostare il punto più vicino. Le coordinate sottostanti si aggiornano automaticamente.",
+      "pointALegend": "Punto A",
+      "pointBLegend": "Punto B",
+      "x1Label": "X₁",
+      "y1Label": "Sì₁",
+      "x2Label": "X₂",
+      "y2Label": "Y₂",
+      "inputHintPoints": "Inserisci un numero, un decimale o una frazione.",
+      "equationLabel": "Equazione lineare",
+      "equationHint": "Inserisci un'equazione come y = 2x + 1, y = −1/2x + 3, 2x + 4y = 12 o x = 4.",
+      "riseLabel": "Dislivello (variazione verticale)",
+      "runLabel": "Distanza (variazione orizzontale)",
+      "tableHint": "Inserisci le coppie di coordinate nella tabella, quindi scegli quali due righe utilizzare come Punto A e Punto B.",
+      "tableHeaderA": "Punto A",
+      "tableHeaderB": "Punto B",
+      "tableHeaderX": "X",
+      "tableHeaderY": "Y",
+      "tableRemoveHeader": "Rimuovi riga",
+      "addRowButton": "Aggiungi riga",
+      "calculateButton": "Calcola la pendenza",
+      "resetButton": "Reset",
+      "tryExampleButton": "Prova un esempio",
+      "resultsHeading": "Risultato",
+      "resultEmptyInitial": "Immettere le coordinate di due punti per calcolare la pendenza.",
+      "resultLabel": "Pendenza",
+      "primaryUndefined": "Indefinito",
+      "copyButton": "Copia risultato",
+      "graphSummary": "Grafico",
+      "zoomInButton": "Ingrandisci",
+      "zoomOutButton": "Rimpicciolisci",
+      "graphResetButton": "Reimposta il grafico",
+      "detailsSummary": "Risultati dettagliati",
+      "detailExactSlope": "Pendenza esatta",
+      "detailDecimalSlope": "Pendenza decimale",
+      "detailClassification": "Classificazione",
+      "detailRise": "Dislivello",
+      "detailRun": "Distanza",
+      "detailLineEquation": "Equazione della linea",
+      "detailYIntercept": "Intercetta Y",
+      "detailXIntercept": "Intercetta X",
+      "detailSlopePercentage": "Percentuale di pendenza",
+      "detailSignedAngle": "Angolo di pendenza con segno",
+      "stepsHeading": "Soluzione passo dopo passo",
+      "stepsEmpty": "I passaggi del calcolo verranno visualizzati qui dopo aver calcolato la pendenza.",
+      "classificationPositive": "Pendenza positiva",
+      "classificationNegative": "Pendenza negativa",
+      "classificationZero": "Pendenza nulla",
+      "classificationUndefined": "Pendenza non definita",
+      "classificationIdentical": "Nessuna linea unica",
+      "graphTitle": "Grafico della pendenza",
+      "graphDescription": "Grafico interattivo che mostra la linea che passa per i due punti. Trascina un punto per modificarlo oppure utilizza i tasti freccia quando un punto è focalizzato.",
+      "graphAriaLabel": "Grafico delle coordinate interattivo",
+      "graphUndefinedSlopeLabel": "Pendenza non definita",
+      "graphEmptyText": "Immettere due punti per tracciare la linea."
+    },
+    "templates": {
+      "step1Title": "Passaggio 1: identificare i due punti",
+      "step1Detail": "I due punti sono A {pointA} e B {pointB}. Il punto A dà x₁ = {x1} e y₁ = {y1}; il punto B dà x₂ = {x2} e y₂ = {y2}.",
+      "step1Result": "A {pointA}, B {pointB}",
+      "stepIdenticalTitle": "Passaggio 2: verificare se i punti determinano una linea",
+      "stepIdenticalDetail": "Entrambi i punti sono {pointA}, quindi x₂ − x₁ = 0 e y₂ − y₁ = 0. Due punti identici non determinano una linea unica: infinite linee passano per un singolo punto, quindi non esiste un'unica pendenza da calcolare.",
+      "stepIdenticalResult": "Nessuna linea unica",
+      "step2Title": "Passaggio 2: scrivere la formula della pendenza",
+      "step2Formula": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "step2Detail": "La pendenza m è la variazione di y (il dislivello) divisa per la variazione di x (la distanza).",
+      "step2Result": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "step3Title": "Passaggio 3: sostituire le coordinate",
+      "step3Substitution": "m = ({y2} − {y1}) / ({x2} − {x1})",
+      "step3Detail": "Sostituisci y₂ con {y2}, y₁ con {y1}, x₂ con {x2} e x₁ con {x1}.",
+      "step3Result": "m = ({y2} − {y1}) / ({x2} − {x1})",
+      "step4Title": "Passo 4: calcola il dislivello e la distanza",
+      "step4Detail": "Dislivello = y₂ − y₁ = {y2} − {y1} = {rise}. Distanza = x₂ − x₁ = {x2} − {x1} = {run}.",
+      "step4Result": "Dislivello = {rise}, Distanza = {run}",
+      "step5UndefinedTitle": "Passo 5: dividi il dislivello per la distanza",
+      "step5UndefinedDetail": "La distanza è 0, quindi la pendenza sarebbe m = {rise} / 0. La divisione per zero non è definita, quindi questa pendenza non può essere calcolata come numero.",
+      "step5UndefinedResult": "m = indefinito",
+      "step6UndefinedTitle": "Passaggio 6: indicare il risultato",
+      "step6UndefinedDetail": "La linea che passa attraverso i due punti è verticale e una linea verticale ha una pendenza indefinita.",
+      "step6UndefinedResult": "La pendenza non è definita",
+      "step5Title": "Passaggio 5: semplifica la frazione",
+      "step5ZeroDetail": "Il dislivello è 0, quindi m = 0 / {run} = 0. Un numeratore zero dà sempre una pendenza di 0.",
+      "step5ZeroResult": "m = 0",
+      "step5GcdDetail": "Dividi il numeratore e il denominatore per il loro massimo comune divisore, {gcd}: {rise} / {run} = {slope}.",
+      "step5GcdResult": "m = {slope}",
+      "step5SimpleDetail": "La frazione {rise}/{run} è già nella sua forma più semplice.",
+      "step5SimpleResult": "m = {slope}",
+      "step5ExactDetail": "La pendenza è già nella sua forma più semplice come frazione esatta {slope}.",
+      "step5ExactResult": "m = {slope}",
+      "step6Title": "Passaggio 6: indicare il risultato",
+      "step6Detail": "La pendenza della retta passante per {pointA} e {pointB} è {slope}.",
+      "step6Result": "m = {slope}",
+      "step6ApproxDetail": "La pendenza della linea che passa da {pointA} e {pointB} è {slope}, che equivale approssimativamente a {decimal} come decimale.",
+      "step6ApproxResult": "m = {slope} ≈ {decimal}",
+      "primaryDecimalExact": "Approssimazione decimale: {decimal}",
+      "primaryDecimalApprox": "Approssimazione decimale: ≈ {decimal}",
+      "primaryNotePositive": "Pendenza positiva: la linea sale da sinistra a destra.",
+      "primaryNoteNegative": "Pendenza negativa: la linea cade da sinistra a destra.",
+      "primaryNoteZero": "Pendenza zero: la linea è orizzontale.",
+      "primaryNoteUndefined": "Pendenza non definita: la linea è verticale. La pendenza non è definita perché la variazione orizzontale è zero.",
+      "primaryNoteIdentical": "I punti sono identici, quindi non determinano una linea unica.",
+      "errorEmpty": "Controlla gli input sopra: la pendenza non può ancora essere calcolata.",
+      "errorDegenerateAll": "Questa equazione è soddisfatta da ogni punto, quindi non determina un'unica retta.",
+      "errorDegenerateNone": "Questa equazione non ha soluzione, quindi non rappresenta una linea retta.",
+      "errorNoUniqueLine": "Questa equazione non rappresenta una linea retta unica.",
+      "errorChooseTwoRows": "Scegli due righe della tabella per calcolare la pendenza.",
+      "graphDescEmpty": "Nessun grafico è ancora mostrato. Immettere valori validi per tracciare la linea.",
+      "graphDescIdentical": "Entrambi i punti sono {pointA}, quindi non è possibile tracciare una linea univoca.",
+      "graphDescUndefined": "Grafico della linea verticale passante per {pointA} e {pointB}. La pendenza non è definita.",
+      "graphDescLine": "Grafico della retta passante per {pointA} e {pointB}. La linea {direction} con pendenza {slope}.",
+      "directionPositive": "sale da sinistra a destra",
+      "directionNegative": "cade da sinistra a destra",
+      "directionZero": "è orizzontale",
+      "graphRunLabel": "Distanza: {run}",
+      "graphRiseLabel": "Dislivello: {rise}",
+      "graphPointAriaDraggable": "Puntare {point} in ({x}, {y}). Usa i tasti freccia per spostarlo.",
+      "graphPointAriaStatic": "Punto {point} in ({x}, {y})",
+      "statusIdentical": "Nessuna linea unica: i punti sono identici.",
+      "statusUndefined": "La pendenza non è definita. La linea è verticale.",
+      "statusResult": "La pendenza è {slope}. {classification}.",
+      "statusReset": "Reimpostazione della calcolatrice. Immettere i valori per calcolare la pendenza.",
+      "copyTitle": "Calcolatore della pendenza — CalculatorSlope",
+      "copyPoints": "Punti: A {pointA}, B {pointB}",
+      "copySlope": "Pendenza: {slope} (esatta), decimale {decimal}",
+      "copySlopeClassification": "Pendenza: {classification}",
+      "copyClassification": "Classificazione: {classification}",
+      "copyRiseRun": "Dislivello: {rise}, Distanza: {run}",
+      "copyEquation": "Equazione: {equation}",
+      "copyEquationEmpty": "Equazione: —",
+      "copyYIntercept": "Intercetta Y: {value}",
+      "copyXIntercept": "Intercetta X: {value}",
+      "copyPercent": "Percentuale pendenza: {value}",
+      "copyAngle": "Angolo di inclinazione segnato: {value}",
+      "copySuccess": "Copiato negli appunti.",
+      "copyFailed": "Copia non riuscita: seleziona i risultati manualmente.",
+      "tableRowAAria": "Utilizza la riga {row} come punto A",
+      "tableRowBAria": "Utilizza la riga {row} come punto B",
+      "tableRowXAria": "Riga {row} Valore X",
+      "tableRowYAria": "Riga {row} Valore Y",
+      "tableRemoveAria": "Rimuovi la riga {row}",
+      "tableRemoveButton": "Rimuovere",
+      "intervalSlope": "Righe {a} → {b}: pendenza {slope}",
+      "intervalSlopeEmpty": "Righe {a} → {b}: —",
+      "intervalSlopesPrefix": "Pendenze dell'intervallo — {intervals}"
+    }
+  },
+  "webAppName": "Calcolatore di pendenza",
+  "includeWebSite": true,
+  "sections": [
+    {
+      "id": "what-is-a-slope-calculator",
+      "h2": "Cos'è un calcolatore di pendenza?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/slope-calculator-diagram.svg",
+          "alt": "Diagramma del calcolatore della pendenza: m = 2 — la linea y = 2x − 1 attraverso (2, 3) e (6, 11)",
+          "caption": "Calcolatore della pendenza — m = 2 — la linea y = 2x − 1 attraverso (2, 3) e (6, 11)",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Un **Calcolatore di pendenza** trova la pendenza di una linea retta, un numero che descrive quanto è ripida la linea e se sale o scende mentre ti sposti da sinistra a destra. Assegna alla calcolatrice due punti sulla linea e restituirà la pendenza come frazione esatta e un decimale, insieme all'equazione line&rsquo;s e a un grafico interattivo."
+        },
+        {
+          "type": "p",
+          "text": "La pendenza viene utilizzata in algebra e geometria ogni volta che è importante una relazione in linea retta: trovare l'equazione di una linea, confrontare i tassi di variazione o leggere valori da un grafico. Più ripida è la linea, maggiore è la pendenza; una linea piatta ha pendenza pari a zero, mentre una linea verticale non ha alcuna pendenza."
+        }
+      ]
+    },
+    {
+      "id": "slope-formula",
+      "h2": "Formula della pendenza",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "m = \\frac{y_2 - y_1}{x_2 - x_1}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Simbolo",
+            "Senso"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Pendenza della linea"
+            ],
+            [
+              "<em>x&#8321;, y&#8321;</em>",
+              "Coordinate del primo punto"
+            ],
+            [
+              "<em>x&#8322;, y&#8322;</em>",
+              "Coordinate del secondo punto"
+            ],
+            [
+              "<em>&Delta;y = y&#8322; &minus; y&#8321;</em>",
+              "Variazione verticale (dislivello)"
+            ],
+            [
+              "<em>&Delta;x = x&#8322; &minus; x&#8321;</em>",
+              "Variazione orizzontale (distanza)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "La pendenza è il rapporto tra la variazione verticale e la variazione orizzontale. Il denominatore non può essere zero: quando x&#8322; = x&#8321;, i due punti condividono la stessa coordinata x, la linea è verticale e la pendenza non è definita."
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "h2": "Come utilizzare il Calcolatore di pendenza",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Calcola la pendenza da due punti"
+        },
+        {
+          "type": "p",
+          "text": "Scegliere la modalità Due punti, inserire le coordinate del Punto A e del Punto B, quindi premere Calcola pendenza. La calcolatrice mostra la frazione esatta, il valore decimale, l'equazione della linea e il grafico."
+        },
+        {
+          "type": "h3",
+          "text": "Calcolare la pendenza da un'equazione"
+        },
+        {
+          "type": "p",
+          "text": "Scegli la modalità Equazione e inserisci un'equazione lineare, ad esempio y = 2x + 1. La calcolatrice legge la pendenza dall'equazione e disegna la linea corrispondente."
+        },
+        {
+          "type": "h3",
+          "text": "Calcola la pendenza usando dislivello e distanza"
+        },
+        {
+          "type": "p",
+          "text": "Scegli la modalità Dislivello e distanza e inserisci il dislivello (variazione verticale) e la distanza (variazione orizzontale). La pendenza è il dislivello diviso per la distanza."
+        },
+        {
+          "type": "h3",
+          "text": "Calcolare la pendenza da un grafico o una tabella"
+        },
+        {
+          "type": "p",
+          "text": "In modalità Grafico, trascina i due punti sul grafico o fai clic sul grafico per spostare il punto più vicino. In modalità Tabella, inserisci le coppie di coordinate nella tabella e scegli due righe da utilizzare come punti. Entrambe le modalità aggiornano insieme il risultato, i passaggi e il grafico."
+        }
+      ]
+    },
+    {
+      "id": "types-of-slope",
+      "h2": "Tipi di pendenza",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ogni linea retta rientra in uno dei quattro tipi, determinati dal segno della sua pendenza."
+        },
+        {
+          "type": "typeGrid",
+          "cards": [
+            {
+              "src": "/images/slope-calculator-positive-slope-graph.svg",
+              "alt": "Diagramma del calcolatore della pendenza: grafico di una linea con pendenza positiva, che sale da sinistra a destra",
+              "width": 320,
+              "height": 200,
+              "heading": "Pendenza positiva",
+              "text": "Una linea con pendenza positiva sale da sinistra a destra. All'aumentare di x, aumenta y. La linea che passa attraverso (2, 3) e (6, 11) ha una pendenza di 2."
+            },
+            {
+              "src": "/images/slope-calculator-negative-slope-graph.svg",
+              "alt": "Diagramma del calcolatore della pendenza: grafico di una linea con pendenza negativa, che cade da sinistra a destra",
+              "width": 320,
+              "height": 200,
+              "heading": "Pendenza negativa",
+              "text": "Una linea con pendenza negativa cade da sinistra a destra. All'aumentare di x, y diminuisce. La linea che attraversa (1, 5) e (4, &minus;1) ha una pendenza di &minus;2."
+            },
+            {
+              "src": "/images/slope-calculator-horizontal-line-zero-slope.svg",
+              "alt": "Diagramma del calcolatore di pendenza: grafico di una linea orizzontale con pendenza zero",
+              "width": 320,
+              "height": 200,
+              "heading": "Pendenza zero",
+              "text": "Una retta orizzontale ha pendenza zero. Il valore y non cambia mai, quindi il dislivello è 0 e 0 diviso per qualsiasi distanza diversa da zero è 0. I punti (2, 4) e (7, 4) danno una pendenza di 0."
+            },
+            {
+              "src": "/images/slope-calculator-vertical-line-undefined-slope.svg",
+              "alt": "Diagramma del calcolatore di pendenza: grafico di una linea verticale con pendenza indefinita",
+              "width": 320,
+              "height": 200,
+              "heading": "Pendenza non definita",
+              "text": "Una linea verticale ha una pendenza indefinita. Il valore x non cambia mai, quindi la distanza è 0 e la divisione per zero non è definita. I punti (3, 1) e (3, 8) formano una linea verticale."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Esempi di calcolatori di pendenza",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ciascun esempio riportato di seguito mostra il calcolo completo. Seleziona &ldquo;Tprova questo esempio&rdquo; per caricarlo nella calcolatrice sopra."
+        },
+        {
+          "type": "example",
+          "title": "Esempio 1 — Pendenza positiva",
+          "given": "Dati: A = (2, 3) e B = (6, 11).",
+          "steps": [
+            "Sostituisci nella formula della pendenza: m = (11 − 3) / (6 − 2).",
+            "Calcola il dislivello e la distanza: dislivello = 8, distanza = 4.",
+            "Semplifica: m = 8 / 4 = 2."
+          ],
+          "answer": "Risposta: m = 2. L'equazione della retta è y = 2x − 1.",
+          "mode": "two-points",
+          "values": {
+            "x1": "2",
+            "y1": "3",
+            "x2": "6",
+            "y2": "11"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Esempio 2 — Pendenza negativa",
+          "given": "Dati: A = (1, 5) e B = (4, −1).",
+          "steps": [
+            "Sostituisci nella formula della pendenza: m = (−1 − 5) / (4 − 1).",
+            "Calcola il dislivello e la distanza: dislivello = −6, distanza = 3.",
+            "Semplifica: m = −6 / 3 = −2."
+          ],
+          "answer": "Risposta: m = −2. La linea cade da sinistra a destra.",
+          "mode": "two-points",
+          "values": {
+            "x1": "1",
+            "y1": "5",
+            "x2": "4",
+            "y2": "-1"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Esempio 3 — Pendenza frazionaria",
+          "given": "Dati: A = (1, 2) e B = (5, 5).",
+          "steps": [
+            "Sostituisci nella formula della pendenza: m = (5 − 2) / (5 − 1).",
+            "Calcola il dislivello e la distanza: dislivello = 3, distanza = 4.",
+            "La frazione 3/4 è già nella forma più semplice."
+          ],
+          "answer": "Risposta: m = 3/4 = 0.75.",
+          "mode": "two-points",
+          "values": {
+            "x1": "1",
+            "y1": "2",
+            "x2": "5",
+            "y2": "5"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Esempio 4 — Linea orizzontale",
+          "given": "Dati: A = (2, 4) e B = (7, 4).",
+          "steps": [
+            "Sostituisci nella formula della pendenza: m = (4 − 4) / (7 − 2).",
+            "Il dislivello è 0 e la distanza è 5.",
+            "Semplifica: m = 0 / 5 = 0."
+          ],
+          "answer": "Risposta: m = 0. La linea è orizzontale.",
+          "mode": "two-points",
+          "values": {
+            "x1": "2",
+            "y1": "4",
+            "x2": "7",
+            "y2": "4"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Esempio 5 — Linea verticale",
+          "given": "Dati: A = (3, 1) e B = (3, 8).",
+          "steps": [
+            "Sostituisci nella formula della pendenza: m = (8 − 1) / (3 − 3).",
+            "Il dislivello è 7 e la distanza è 0.",
+            "La divisione per zero non è definita, quindi non c'è pendenza."
+          ],
+          "answer": "Risposta: la pendenza non è definita. La linea è verticale.",
+          "mode": "two-points",
+          "values": {
+            "x1": "3",
+            "y1": "1",
+            "x2": "3",
+            "y2": "8"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Esempio 6 — Punti identici",
+          "given": "Dati: A = (2, 3) e B = (2, 3).",
+          "steps": [
+            "Il dislivello è 3 − 3 = 0 e la distanza è 2 − 2 = 0.",
+            "Due punti identici non determinano un'unica linea."
+          ],
+          "answer": "Risposta: non c'è alcuna pendenza da calcolare. I punti non determinano una linea univoca.",
+          "mode": "two-points",
+          "values": {
+            "x1": "2",
+            "y1": "3",
+            "x2": "2",
+            "y2": "3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Calcolatori correlati",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ogni calcolatrice su CalculatorSlope, raggruppata per cosa serve. Ogni strumento è interattivo e mostra il suo funzionamento passo dopo passo."
+        },
+        {
+          "type": "search"
+        },
+        {
+          "type": "relatedGroups"
+        },
+        {
+          "type": "p",
+          "text": "<a href=\"/calculators/\">Sfoglia tutti i calcolatori di pendenza</a> in un'unica pagina."
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Domande frequenti",
+    "items": [
+      {
+        "question": "Come si trova la pendenza tra due punti?",
+        "answer": "Utilizza la formula m = (y₂ − y₁) / (x₂ − x₁). Sottrai le coordinate y, sottrai le coordinate x, quindi dividi. Ad esempio, i punti (2, 3) e (6, 11) danno (11 − 3) / (6 − 2) = 8 / 4 = 2."
+      },
+      {
+        "question": "Qual è la formula della pendenza?",
+        "answer": "La formula della pendenza è m = (y₂ − y₁) / (x₂ − x₁), dove (x₁, y₁) e (x₂, y₂) sono due punti sulla retta. In parole povere, la pendenza è il dislivello sulla distanza: la variazione verticale divisa per la variazione orizzontale."
+      },
+      {
+        "question": "Una pendenza può essere negativa?",
+        "answer": "SÌ. Una pendenza negativa significa che la linea cade mentre ti sposti da sinistra a destra. Ad esempio, la linea che attraversa (1, 5) e (4, −1) ha una pendenza di −2."
+      },
+      {
+        "question": "Qual è la pendenza di una linea orizzontale?",
+        "answer": "La pendenza di una retta orizzontale è 0. I valori y sono uguali, quindi il dislivello è 0 e 0 diviso per qualsiasi distanza diversa da zero è 0."
+      },
+      {
+        "question": "Perché la pendenza di una linea verticale non è definita?",
+        "answer": "Una retta verticale ha la stessa coordinata x in ogni punto, quindi la variazione orizzontale (distanza) è 0. La pendenza è il dislivello diviso per la distanza, e la divisione per zero non è definita, quindi una retta verticale non ha pendenza."
+      },
+      {
+        "question": "Posso calcolare la pendenza utilizzando frazioni e decimali?",
+        "answer": "SÌ. Inserisci frazioni come 1/2 o decimali come 0.75 in qualsiasi campo di coordinate. La calcolatrice restituisce l'esatta frazione semplificata insieme al valore decimale."
+      },
+      {
+        "question": "Come trovo la pendenza da un'equazione lineare?",
+        "answer": "Se l'equazione è scritta come y = mx + b, la pendenza è m, il numero moltiplicato per x. Ad esempio, y = 2x + 1 ha una pendenza di 2. Puoi anche passare la calcolatrice alla modalità Equazione e inserire direttamente l'equazione."
+      },
+      {
+        "question": "Cosa succede quando entrambi i punti di coordinate sono identici?",
+        "answer": "Due punti identici non determinano una linea unica – infinite linee passano per un singolo punto – quindi non c’è pendenza da calcolare. La calcolatrice riporta \"Nessuna linea univoca\" invece di una pendenza."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Come utilizzare il Calcolatore di pendenza",
+    "steps": [
+      {
+        "name": "Calcola la pendenza da due punti",
+        "text": "Scegliere la modalità Due punti, inserire le coordinate del Punto A e del Punto B, quindi premere Calcola pendenza. La calcolatrice mostra la frazione esatta, il valore decimale, l'equazione della linea e il grafico."
+      },
+      {
+        "name": "Calcolare la pendenza da un'equazione",
+        "text": "Scegli la modalità Equazione e inserisci un'equazione lineare, ad esempio y = 2x + 1. La calcolatrice legge la pendenza dall'equazione e disegna la linea corrispondente."
+      },
+      {
+        "name": "Calcola la pendenza usando dislivello e distanza",
+        "text": "Scegli la modalità Dislivello e distanza e inserisci il dislivello (variazione verticale) e la distanza (variazione orizzontale). La pendenza è il dislivello diviso per la distanza."
+      },
+      {
+        "name": "Calcolare la pendenza da un grafico o una tabella",
+        "text": "In modalità Grafico, trascina i due punti sul grafico o fai clic sul grafico per spostare il punto più vicino. In modalità Tabella, inserisci le coppie di coordinate nella tabella e scegli due righe da utilizzare come punti. Entrambe le modalità aggiornano insieme il risultato, i passaggi e il grafico."
+      }
+    ]
+  },
+  "tryIt": "Prova questo esempio",
+  "breadcrumbs": [],
+  "authorNote": "<strong>Autore: James Smith</strong><br />\nI contenuti matematici di questa pagina seguono gli standard editoriali di CalculatorSlope: le formule sono verificate, gli esempi sono ricavati dalla calcolatrice stessa e i casi particolari sono indicati chiaramente.",
+  "relatedGroups": [
+    {
+      "heading": "Matematica di base",
+      "entries": [
+        {
+          "name": "Calcolatore della forma pendenza-intercetta",
+          "href": "/slope-intercept-form-calculator/",
+          "description": "Trova la pendenza e l'intercetta y di una retta nella forma y = mx + b."
+        },
+        {
+          "name": "Calcolatore della forma punto-pendenza",
+          "href": "/point-slope-form-calculator/",
+          "description": "Scrivi una linea in forma punto-pendenza da un punto e una pendenza."
+        },
+        {
+          "name": "Calcolatore dell’equazione di una retta",
+          "href": "/line-equation-calculator/",
+          "description": "Trova l'equazione di una retta che parte da due punti, in forma intercetta-pendenza, pendenza-punto e forma standard."
+        },
+        {
+          "name": "Calcolatore di rette parallele e perpendicolari",
+          "href": "/parallel-perpendicular-line-calculator/",
+          "description": "Trovare una retta parallela o perpendicolare ad una retta data passante per un punto."
+        },
+        {
+          "name": "Calcolatore di pendenza da tabella",
+          "href": "/table-slope-calculator/",
+          "description": "Trova la pendenza da una tabella di valori, con il grafico a fianco."
+        },
+        {
+          "name": "Calcolatore di pendenza (dislivello su distanza)",
+          "href": "/rise-over-run-calculator/",
+          "description": "Trova la pendenza, il dislivello o la distanza dagli altri due valori."
+        },
+        {
+          "name": "Calcolatore del tasso medio di variazione",
+          "href": "/average-rate-change-calculator/",
+          "description": "Trovare il tasso medio di variazione di una funzione in un intervallo."
+        }
+      ]
+    },
+    {
+      "heading": "Conversioni",
+      "entries": [
+        {
+          "name": "Calcolatore di pendenza percentuale",
+          "href": "/slope-percentage-calculator/",
+          "description": "Convertire una pendenza in una pendenza percentuale e una pendenza percentuale nuovamente in una pendenza."
+        },
+        {
+          "name": "Calcolatore di conversione da pendenza a gradi",
+          "href": "/slope-to-degrees-calculator/",
+          "description": "Convertire una pendenza in un angolo in gradi e i gradi nuovamente in una pendenza."
+        },
+        {
+          "name": "Calcolatore di rapporto di pendenza",
+          "href": "/slope-ratio-calculator/",
+          "description": "Esprimere una pendenza come rapporto, ad esempio 1:12."
+        },
+        {
+          "name": "Calcolatore di conversione di pendenza",
+          "href": "/slope-conversion-calculator/",
+          "description": "Convertire una pendenza tra percentuale, gradi, rapporto e decimale."
+        },
+        {
+          "name": "Calcolatore di grado di pendenza",
+          "href": "/slope-grade-calculator/",
+          "description": "Trova il grado di una pendenza in percentuale, dal dislivello e dalla distanza."
+        }
+      ]
+    },
+    {
+      "heading": "Costruzione ed edilizia",
+      "entries": [
+        {
+          "name": "Calcolatore di pendenza del tetto",
+          "href": "/roof-pitch-calculator/",
+          "description": "Trova l’inclinazione del tetto dal dislivello e dalla distanza, come rapporto o angolo."
+        },
+        {
+          "name": "Calcolatore di pendenza di rampa",
+          "href": "/ramp-slope-calculator/",
+          "description": "Controlla la pendenza di una rampa dal suo dislivello e dalla sua distanza."
+        },
+        {
+          "name": "Calcolatore di pendenza stradale",
+          "href": "/road-slope-calculator/",
+          "description": "Trova il grado di una strada dal suo dislivello e dalla sua distanza."
+        },
+        {
+          "name": "Calcolatore di pendenza di drenaggio",
+          "href": "/drainage-slope-calculator/",
+          "description": "Trovare la pendenza necessaria per il deflusso dell'acqua, in base al dislivello e alla distanza."
+        },
+        {
+          "name": "Calcolatore di pendenza di tubazioni",
+          "href": "/pipe-slope-calculator/",
+          "description": "Trovare la pendenza di una tubazione in base al dislivello e alla distanza."
+        },
+        {
+          "name": "Calcolatore di pendenza per paesaggistica",
+          "href": "/landscape-slope-calculator/",
+          "description": "Trova la pendenza del terreno per l'abbellimento e la classificazione."
+        }
+      ]
+    },
+    {
+      "heading": "Accessibilità",
+      "entries": [
+        {
+          "name": "Calcolatore di rampa ADA",
+          "href": "/ada-ramp-calculator/",
+          "description": "Confrontare una rampa con la pendenza massima ADA di 1:12 (8.33%)."
+        }
+      ]
+    },
+    {
+      "heading": "Misure e unità",
+      "entries": [
+        {
+          "name": "Calcolatore di pendenza da altezza e distanza",
+          "href": "/height-distance-slope-calculator/",
+          "description": "Trova altezza, distanza o pendenza dagli altri due valori."
+        },
+        {
+          "name": "Calcolatore di pendenza in piedi e pollici",
+          "href": "/feet-inches-slope-calculator/",
+          "description": "Calcola la pendenza con input in piedi e pollici."
+        },
+        {
+          "name": "Calcolatore di pendenza metrico",
+          "href": "/metric-slope-calculator/",
+          "description": "Calcolare la pendenza con unità metriche."
+        }
+      ]
+    },
+    {
+      "heading": "Dati e strumenti specializzati",
+      "entries": [
+        {
+          "name": "Calcolatore di regressione lineare",
+          "href": "/linear-regression-calculator/",
+          "description": "Adatta la linea di adattamento dei minimi quadrati a un insieme di punti dati, con R² e residui."
+        },
+        {
+          "name": "Calcolatore di pendenza NumPy",
+          "href": "/numpy-slope-calculator/",
+          "description": "Trova la pendenza nel modo NumPy, con il codice np.polyfit eseguibile per i tuoi dati."
+        },
+        {
+          "name": "Calcolatore di pendenza QGIS",
+          "href": "/qgis-slope-calculator/",
+          "description": "Calcola la pendenza del terreno dai dati di elevazione, come fa QGIS."
+        },
+        {
+          "name": "Calcolatore di pendenza Desmos",
+          "href": "/desmos-slope-calculator/",
+          "description": "Trova la pendenza da punti o equazioni, nel modo Desmos, con un grafico trascinabile."
+        },
+        {
+          "name": "Calcolatore di pendenza da golf",
+          "href": "/golf-slope-calculator/",
+          "description": "Calcolare un differenziale di handicap di golf o un handicap di campo dallo slope rating."
+        }
+      ]
+    }
+  ],
+  "search": {
+    "label": "Cerca calcolatori",
+    "placeholder": "Cerca calcolatori…",
+    "clearLabel": "Cancella ricerca",
+    "countTemplate": "Visualizzazione di {shown} calcolatori su {total}",
+    "noResultsTemplate": "Nessun calcolatore corrisponde a “{query}”. Prova un’altra ricerca.",
+    "targetId": "related-calculators"
+  }
+}

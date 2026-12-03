@@ -1,0 +1,688 @@
+{
+  "slug": "",
+  "title": "Slope Calculator with Steps & Graph 2027 | CalculatorSlope",
+  "description": "Calculate the slope of a line from two points, an equation, or rise and run. Get exact fractions, decimals, graphs and step-by-step solutions in 2027.",
+  "h1": "Slope Calculator with Steps & Graph",
+  "lead": "Find the slope of a line from two points, an equation, a graph, or rise and run. Get instant results, interactive graphs, and step-by-step solutions.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Slope calculator",
+      "modeLabel": "Calculator mode",
+      "modeTwoPoints": "Two Points",
+      "modeEquation": "Equation",
+      "modeRiseRun": "Rise & Run",
+      "modeGraph": "Graph",
+      "modeTable": "Table",
+      "graphModeHint": "Tip: drag the points on the graph, or click the graph to move the nearest point. The coordinates below update automatically.",
+      "pointALegend": "Point A",
+      "pointBLegend": "Point B",
+      "x1Label": "X₁",
+      "y1Label": "Y₁",
+      "x2Label": "X₂",
+      "y2Label": "Y₂",
+      "inputHintPoints": "Enter a number, decimal, or fraction.",
+      "equationLabel": "Linear equation",
+      "equationHint": "Enter an equation such as y = 2x + 1, y = −1/2x + 3, 2x + 4y = 12, or x = 4.",
+      "riseLabel": "Rise (vertical change)",
+      "runLabel": "Run (horizontal change)",
+      "tableHint": "Enter coordinate pairs in the table, then choose which two rows to use as Point A and Point B.",
+      "tableHeaderA": "Point A",
+      "tableHeaderB": "Point B",
+      "tableHeaderX": "X",
+      "tableHeaderY": "Y",
+      "tableRemoveHeader": "Remove row",
+      "addRowButton": "Add row",
+      "calculateButton": "Calculate Slope",
+      "resetButton": "Reset",
+      "tryExampleButton": "Try an Example",
+      "resultsHeading": "Result",
+      "resultEmptyInitial": "Enter the coordinates of two points to calculate the slope.",
+      "resultLabel": "Slope",
+      "primaryUndefined": "Undefined",
+      "copyButton": "Copy Result",
+      "graphSummary": "Graph",
+      "zoomInButton": "Zoom in",
+      "zoomOutButton": "Zoom out",
+      "graphResetButton": "Reset graph",
+      "detailsSummary": "Detailed results",
+      "detailExactSlope": "Exact slope",
+      "detailDecimalSlope": "Decimal slope",
+      "detailClassification": "Classification",
+      "detailRise": "Rise",
+      "detailRun": "Run",
+      "detailLineEquation": "Line equation",
+      "detailYIntercept": "Y-intercept",
+      "detailXIntercept": "X-intercept",
+      "detailSlopePercentage": "Slope percentage",
+      "detailSignedAngle": "Signed slope angle",
+      "stepsHeading": "Step-by-step solution",
+      "stepsEmpty": "Calculation steps will appear here after you calculate the slope.",
+      "classificationPositive": "Positive slope",
+      "classificationNegative": "Negative slope",
+      "classificationZero": "Zero slope",
+      "classificationUndefined": "Undefined slope",
+      "classificationIdentical": "No unique line",
+      "graphTitle": "Slope graph",
+      "graphDescription": "Interactive graph showing the line through the two points. Drag a point to change it, or use the arrow keys when a point is focused.",
+      "graphAriaLabel": "Interactive coordinate graph",
+      "graphUndefinedSlopeLabel": "Undefined slope",
+      "graphEmptyText": "Enter two points to draw the line."
+    },
+    "templates": {
+      "step1Title": "Step 1: Identify the two points",
+      "step1Detail": "The two points are A {pointA} and B {pointB}. Point A gives x₁ = {x1} and y₁ = {y1}; point B gives x₂ = {x2} and y₂ = {y2}.",
+      "step1Result": "A {pointA}, B {pointB}",
+      "stepIdenticalTitle": "Step 2: Check whether the points determine a line",
+      "stepIdenticalDetail": "Both points are {pointA}, so x₂ − x₁ = 0 and y₂ − y₁ = 0. Two identical points do not determine a unique line — infinitely many lines pass through a single point, so there is no single slope to calculate.",
+      "stepIdenticalResult": "No unique line",
+      "step2Title": "Step 2: Write the slope formula",
+      "step2Formula": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "step2Detail": "The slope m is the change in y (the rise) divided by the change in x (the run).",
+      "step2Result": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "step3Title": "Step 3: Substitute the coordinates",
+      "step3Substitution": "m = ({y2} − {y1}) / ({x2} − {x1})",
+      "step3Detail": "Replace y₂ with {y2}, y₁ with {y1}, x₂ with {x2} and x₁ with {x1}.",
+      "step3Result": "m = ({y2} − {y1}) / ({x2} − {x1})",
+      "step4Title": "Step 4: Calculate the rise and the run",
+      "step4Detail": "Rise = y₂ − y₁ = {y2} − {y1} = {rise}. Run = x₂ − x₁ = {x2} − {x1} = {run}.",
+      "step4Result": "Rise = {rise}, Run = {run}",
+      "step5UndefinedTitle": "Step 5: Divide the rise by the run",
+      "step5UndefinedDetail": "The run is 0, so the slope would be m = {rise} / 0. Division by zero is undefined, so this slope cannot be calculated as a number.",
+      "step5UndefinedResult": "m = undefined",
+      "step6UndefinedTitle": "Step 6: State the result",
+      "step6UndefinedDetail": "The line through the two points is vertical, and a vertical line has an undefined slope.",
+      "step6UndefinedResult": "Slope is undefined",
+      "step5Title": "Step 5: Simplify the fraction",
+      "step5ZeroDetail": "The rise is 0, so m = 0 / {run} = 0. A zero numerator always gives a slope of 0.",
+      "step5ZeroResult": "m = 0",
+      "step5GcdDetail": "Divide the numerator and the denominator by their greatest common divisor, {gcd}: {rise} / {run} = {slope}.",
+      "step5GcdResult": "m = {slope}",
+      "step5SimpleDetail": "The fraction {rise} / {run} is already in its simplest form.",
+      "step5SimpleResult": "m = {slope}",
+      "step5ExactDetail": "The slope is already in its simplest form as the exact fraction {slope}.",
+      "step5ExactResult": "m = {slope}",
+      "step6Title": "Step 6: State the result",
+      "step6Detail": "The slope of the line through {pointA} and {pointB} is {slope}.",
+      "step6Result": "m = {slope}",
+      "step6ApproxDetail": "The slope of the line through {pointA} and {pointB} is {slope}, which is approximately {decimal} as a decimal.",
+      "step6ApproxResult": "m = {slope} ≈ {decimal}",
+      "primaryDecimalExact": "Decimal approximation: {decimal}",
+      "primaryDecimalApprox": "Decimal approximation: ≈ {decimal}",
+      "primaryNotePositive": "Positive slope — the line rises from left to right.",
+      "primaryNoteNegative": "Negative slope — the line falls from left to right.",
+      "primaryNoteZero": "Zero slope — the line is horizontal.",
+      "primaryNoteUndefined": "Undefined slope — the line is vertical. The slope is undefined because the horizontal change is zero.",
+      "primaryNoteIdentical": "The points are identical, so they do not determine a unique line.",
+      "errorEmpty": "Check the inputs above — the slope cannot be calculated yet.",
+      "errorDegenerateAll": "This equation is satisfied by every point, so it does not determine a unique straight line.",
+      "errorDegenerateNone": "This equation has no solution, so it does not represent a straight line.",
+      "errorNoUniqueLine": "This equation does not represent a unique straight line.",
+      "errorChooseTwoRows": "Choose two table rows to calculate the slope.",
+      "graphDescEmpty": "No graph is shown yet. Enter valid values to draw the line.",
+      "graphDescIdentical": "Both points are {pointA}, so no unique line can be drawn.",
+      "graphDescUndefined": "Graph of the vertical line through {pointA} and {pointB}. The slope is undefined.",
+      "graphDescLine": "Graph of the line through {pointA} and {pointB}. The line {direction} with a slope of {slope}.",
+      "directionPositive": "rises from left to right",
+      "directionNegative": "falls from left to right",
+      "directionZero": "is horizontal",
+      "graphRunLabel": "Run: {run}",
+      "graphRiseLabel": "Rise: {rise}",
+      "graphPointAriaDraggable": "Point {point} at ({x}, {y}). Use arrow keys to move it.",
+      "graphPointAriaStatic": "Point {point} at ({x}, {y})",
+      "statusIdentical": "No unique line: the points are identical.",
+      "statusUndefined": "Slope is undefined. The line is vertical.",
+      "statusResult": "Slope is {slope}. {classification}.",
+      "statusReset": "Calculator reset. Enter values to calculate the slope.",
+      "copyTitle": "Slope Calculator — CalculatorSlope",
+      "copyPoints": "Points: A {pointA}, B {pointB}",
+      "copySlope": "Slope: {slope} (exact), decimal {decimal}",
+      "copySlopeClassification": "Slope: {classification}",
+      "copyClassification": "Classification: {classification}",
+      "copyRiseRun": "Rise: {rise}, Run: {run}",
+      "copyEquation": "Equation: {equation}",
+      "copyEquationEmpty": "Equation: —",
+      "copyYIntercept": "Y-intercept: {value}",
+      "copyXIntercept": "X-intercept: {value}",
+      "copyPercent": "Slope percentage: {value}",
+      "copyAngle": "Signed slope angle: {value}",
+      "copySuccess": "Copied to clipboard.",
+      "copyFailed": "Copy failed — select the results manually.",
+      "tableRowAAria": "Use row {row} as Point A",
+      "tableRowBAria": "Use row {row} as Point B",
+      "tableRowXAria": "Row {row} X value",
+      "tableRowYAria": "Row {row} Y value",
+      "tableRemoveAria": "Remove row {row}",
+      "tableRemoveButton": "Remove",
+      "intervalSlope": "Rows {a} → {b}: slope {slope}",
+      "intervalSlopeEmpty": "Rows {a} → {b}: —",
+      "intervalSlopesPrefix": "Interval slopes — {intervals}"
+    }
+  },
+  "webAppName": "Slope Calculator",
+  "includeWebSite": true,
+  "sections": [
+    {
+      "id": "what-is-a-slope-calculator",
+      "h2": "What Is a Slope Calculator?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/slope-calculator-diagram.svg",
+          "alt": "Slope Calculator diagram: m = 2 — the line y = 2x − 1 through (2, 3) and (6, 11)",
+          "caption": "Slope Calculator — m = 2 — the line y = 2x − 1 through (2, 3) and (6, 11)",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "A **Slope Calculator** finds the slope of a straight line — a number that describes how steep the line is and whether it rises or falls as you move from left to right. Give the calculator two points on the line, and it returns the slope as an exact fraction and a decimal, along with the line&rsquo;s equation and an interactive graph."
+        },
+        {
+          "type": "p",
+          "text": "Slope is used throughout algebra and geometry whenever a straight-line relationship matters: finding the equation of a line, comparing rates of change, or reading values from a graph. The steeper the line, the larger the slope; a flat line has a slope of zero, and a vertical line has no slope at all."
+        }
+      ]
+    },
+    {
+      "id": "slope-formula",
+      "h2": "Slope Formula",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "m = \\frac{y_2 - y_1}{x_2 - x_1}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Symbol",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Slope of the line"
+            ],
+            [
+              "<em>x&#8321;, y&#8321;</em>",
+              "Coordinates of the first point"
+            ],
+            [
+              "<em>x&#8322;, y&#8322;</em>",
+              "Coordinates of the second point"
+            ],
+            [
+              "<em>&Delta;y = y&#8322; &minus; y&#8321;</em>",
+              "Vertical change (rise)"
+            ],
+            [
+              "<em>&Delta;x = x&#8322; &minus; x&#8321;</em>",
+              "Horizontal change (run)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Slope is the ratio of vertical change to horizontal change. The denominator cannot be zero: when x&#8322; = x&#8321;, the two points share the same x-coordinate, the line is vertical, and the slope is undefined."
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "h2": "How to Use the Slope Calculator",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Calculate Slope from Two Points"
+        },
+        {
+          "type": "p",
+          "text": "Choose the Two Points mode, enter the coordinates of Point A and Point B, then press Calculate Slope. The calculator shows the exact fraction, the decimal value, the line equation, and the graph."
+        },
+        {
+          "type": "h3",
+          "text": "Calculate Slope from an Equation"
+        },
+        {
+          "type": "p",
+          "text": "Choose the Equation mode and enter a linear equation, for example y = 2x + 1. The calculator reads the slope from the equation and draws the corresponding line."
+        },
+        {
+          "type": "h3",
+          "text": "Calculate Slope Using Rise and Run"
+        },
+        {
+          "type": "p",
+          "text": "Choose the Rise &amp; Run mode and enter the rise (vertical change) and the run (horizontal change). The slope is rise divided by run."
+        },
+        {
+          "type": "h3",
+          "text": "Calculate Slope from a Graph or Table"
+        },
+        {
+          "type": "p",
+          "text": "In Graph mode, drag the two points on the graph or click the graph to move the nearest point. In Table mode, enter coordinate pairs in the table and choose two rows to use as the points. Both modes update the result, the steps, and the graph together."
+        }
+      ]
+    },
+    {
+      "id": "types-of-slope",
+      "h2": "Types of Slope",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Every straight line falls into one of four types, determined by the sign of its slope."
+        },
+        {
+          "type": "typeGrid",
+          "cards": [
+            {
+              "src": "/images/slope-calculator-positive-slope-graph.svg",
+              "alt": "Slope Calculator diagram: graph of a line with positive slope, rising from left to right",
+              "width": 320,
+              "height": 200,
+              "heading": "Positive Slope",
+              "text": "A line with positive slope rises from left to right. As x increases, y increases. The line through (2, 3) and (6, 11) has a slope of 2."
+            },
+            {
+              "src": "/images/slope-calculator-negative-slope-graph.svg",
+              "alt": "Slope Calculator diagram: graph of a line with negative slope, falling from left to right",
+              "width": 320,
+              "height": 200,
+              "heading": "Negative Slope",
+              "text": "A line with negative slope falls from left to right. As x increases, y decreases. The line through (1, 5) and (4, &minus;1) has a slope of &minus;2."
+            },
+            {
+              "src": "/images/slope-calculator-horizontal-line-zero-slope.svg",
+              "alt": "Slope Calculator diagram: graph of a horizontal line with zero slope",
+              "width": 320,
+              "height": 200,
+              "heading": "Zero Slope",
+              "text": "A horizontal line has a slope of zero. The y-value never changes, so the rise is 0, and 0 divided by any nonzero run is 0. The points (2, 4) and (7, 4) give a slope of 0."
+            },
+            {
+              "src": "/images/slope-calculator-vertical-line-undefined-slope.svg",
+              "alt": "Slope Calculator diagram: graph of a vertical line with undefined slope",
+              "width": 320,
+              "height": 200,
+              "heading": "Undefined Slope",
+              "text": "A vertical line has an undefined slope. The x-value never changes, so the run is 0, and division by zero is not defined. The points (3, 1) and (3, 8) form a vertical line."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Slope Calculator Examples",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Each example below shows the full calculation. Select &ldquo;Try This Example&rdquo; to load it into the calculator above."
+        },
+        {
+          "type": "example",
+          "title": "Example 1 — Positive slope",
+          "given": "Given: A = (2, 3) and B = (6, 11).",
+          "steps": [
+            "Substitute into the slope formula: m = (11 − 3) / (6 − 2).",
+            "Calculate the rise and the run: rise = 8, run = 4.",
+            "Simplify: m = 8 / 4 = 2."
+          ],
+          "answer": "Answer: m = 2. The equation of the line is y = 2x − 1.",
+          "mode": "two-points",
+          "values": {
+            "x1": "2",
+            "y1": "3",
+            "x2": "6",
+            "y2": "11"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Example 2 — Negative slope",
+          "given": "Given: A = (1, 5) and B = (4, −1).",
+          "steps": [
+            "Substitute into the slope formula: m = (−1 − 5) / (4 − 1).",
+            "Calculate the rise and the run: rise = −6, run = 3.",
+            "Simplify: m = −6 / 3 = −2."
+          ],
+          "answer": "Answer: m = −2. The line falls from left to right.",
+          "mode": "two-points",
+          "values": {
+            "x1": "1",
+            "y1": "5",
+            "x2": "4",
+            "y2": "-1"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Example 3 — Fractional slope",
+          "given": "Given: A = (1, 2) and B = (5, 5).",
+          "steps": [
+            "Substitute into the slope formula: m = (5 − 2) / (5 − 1).",
+            "Calculate the rise and the run: rise = 3, run = 4.",
+            "The fraction 3 / 4 is already in simplest form."
+          ],
+          "answer": "Answer: m = 3/4 = 0.75.",
+          "mode": "two-points",
+          "values": {
+            "x1": "1",
+            "y1": "2",
+            "x2": "5",
+            "y2": "5"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Example 4 — Horizontal line",
+          "given": "Given: A = (2, 4) and B = (7, 4).",
+          "steps": [
+            "Substitute into the slope formula: m = (4 − 4) / (7 − 2).",
+            "The rise is 0 and the run is 5.",
+            "Simplify: m = 0 / 5 = 0."
+          ],
+          "answer": "Answer: m = 0. The line is horizontal.",
+          "mode": "two-points",
+          "values": {
+            "x1": "2",
+            "y1": "4",
+            "x2": "7",
+            "y2": "4"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Example 5 — Vertical line",
+          "given": "Given: A = (3, 1) and B = (3, 8).",
+          "steps": [
+            "Substitute into the slope formula: m = (8 − 1) / (3 − 3).",
+            "The rise is 7 and the run is 0.",
+            "Division by zero is not defined, so there is no slope."
+          ],
+          "answer": "Answer: the slope is undefined. The line is vertical.",
+          "mode": "two-points",
+          "values": {
+            "x1": "3",
+            "y1": "1",
+            "x2": "3",
+            "y2": "8"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Example 6 — Identical points",
+          "given": "Given: A = (2, 3) and B = (2, 3).",
+          "steps": [
+            "The rise is 3 − 3 = 0 and the run is 2 − 2 = 0.",
+            "Two identical points do not determine a unique line."
+          ],
+          "answer": "Answer: there is no slope to calculate. The points do not determine a unique line.",
+          "mode": "two-points",
+          "values": {
+            "x1": "2",
+            "y1": "3",
+            "x2": "2",
+            "y2": "3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Related Calculators",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Every calculator on CalculatorSlope, grouped by what it is for. Each tool is interactive and shows its working step by step."
+        },
+        {
+          "type": "search"
+        },
+        {
+          "type": "relatedGroups"
+        },
+        {
+          "type": "p",
+          "text": "<a href=\"/calculators/\">Browse all slope calculators</a> on one page."
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Frequently Asked Questions",
+    "items": [
+      {
+        "question": "How do you find the slope between two points?",
+        "answer": "Use the formula m = (y₂ − y₁) / (x₂ − x₁). Subtract the y-coordinates, subtract the x-coordinates, then divide. For example, the points (2, 3) and (6, 11) give (11 − 3) / (6 − 2) = 8 / 4 = 2."
+      },
+      {
+        "question": "What is the formula for slope?",
+        "answer": "The slope formula is m = (y₂ − y₁) / (x₂ − x₁), where (x₁, y₁) and (x₂, y₂) are two points on the line. In words, slope is rise over run: the vertical change divided by the horizontal change."
+      },
+      {
+        "question": "Can a slope be negative?",
+        "answer": "Yes. A negative slope means the line falls as you move from left to right. For example, the line through (1, 5) and (4, −1) has a slope of −2."
+      },
+      {
+        "question": "What is the slope of a horizontal line?",
+        "answer": "The slope of a horizontal line is 0. The y-values are equal, so the rise is 0, and 0 divided by any nonzero run is 0."
+      },
+      {
+        "question": "Why is the slope of a vertical line undefined?",
+        "answer": "A vertical line has the same x-coordinate at every point, so the horizontal change (run) is 0. Slope is rise divided by run, and division by zero is not defined, so a vertical line has no slope."
+      },
+      {
+        "question": "Can I calculate slope using fractions and decimals?",
+        "answer": "Yes. Enter fractions such as 1/2 or decimals such as 0.75 in any coordinate field. The calculator returns the exact simplified fraction together with the decimal value."
+      },
+      {
+        "question": "How do I find the slope from a linear equation?",
+        "answer": "If the equation is written as y = mx + b, the slope is m, the number multiplied by x. For example, y = 2x + 1 has a slope of 2. You can also switch this calculator to Equation mode and enter the equation directly."
+      },
+      {
+        "question": "What happens when both coordinate points are identical?",
+        "answer": "Two identical points do not determine a unique line — infinitely many lines pass through a single point — so there is no slope to calculate. The calculator reports \"No unique line\" instead of a slope."
+      }
+    ]
+  },
+  "howto": {
+    "name": "How to Use the Slope Calculator",
+    "steps": [
+      {
+        "name": "Calculate Slope from Two Points",
+        "text": "Choose the Two Points mode, enter the coordinates of Point A and Point B, then press Calculate Slope. The calculator shows the exact fraction, the decimal value, the line equation, and the graph."
+      },
+      {
+        "name": "Calculate Slope from an Equation",
+        "text": "Choose the Equation mode and enter a linear equation, for example y = 2x + 1. The calculator reads the slope from the equation and draws the corresponding line."
+      },
+      {
+        "name": "Calculate Slope Using Rise and Run",
+        "text": "Choose the Rise & Run mode and enter the rise (vertical change) and the run (horizontal change). The slope is rise divided by run."
+      },
+      {
+        "name": "Calculate Slope from a Graph or Table",
+        "text": "In Graph mode, drag the two points on the graph or click the graph to move the nearest point. In Table mode, enter coordinate pairs in the table and choose two rows to use as the points. Both modes update the result, the steps, and the graph together."
+      }
+    ]
+  },
+  "tryIt": "Try This Example",
+  "breadcrumbs": [],
+  "authorNote": "<strong>Author: James Smith</strong><br />\nMathematical content on this page follows the CalculatorSlope editorial standards: formulas are\nverified, examples are worked from the calculator itself, and\nspecial cases are stated plainly.",
+  "relatedGroups": [
+    {
+      "heading": "Core Math",
+      "entries": [
+        {
+          "name": "Slope Intercept Form Calculator",
+          "href": "/slope-intercept-form-calculator/",
+          "description": "Find the slope and y-intercept of a line in y = mx + b form."
+        },
+        {
+          "name": "Point Slope Form Calculator",
+          "href": "/point-slope-form-calculator/",
+          "description": "Write a line in point-slope form from a point and a slope."
+        },
+        {
+          "name": "Equation of a Line Calculator",
+          "href": "/line-equation-calculator/",
+          "description": "Find the equation of a line from two points, in slope-intercept, point-slope, and standard form."
+        },
+        {
+          "name": "Parallel and Perpendicular Line Calculator",
+          "href": "/parallel-perpendicular-line-calculator/",
+          "description": "Find a line parallel or perpendicular to a given line through a point."
+        },
+        {
+          "name": "Slope from Table Calculator",
+          "href": "/table-slope-calculator/",
+          "description": "Find slope from a table of values, with the graph alongside."
+        },
+        {
+          "name": "Rise Over Run Calculator",
+          "href": "/rise-over-run-calculator/",
+          "description": "Find slope, rise, or run from the other two values."
+        },
+        {
+          "name": "Rate of Change Calculator",
+          "href": "/average-rate-change-calculator/",
+          "description": "Find the average rate of change of a function over an interval."
+        }
+      ]
+    },
+    {
+      "heading": "Conversions",
+      "entries": [
+        {
+          "name": "Slope Percentage Calculator",
+          "href": "/slope-percentage-calculator/",
+          "description": "Convert a slope to a percent grade, and a percent grade back to a slope."
+        },
+        {
+          "name": "Slope to Degrees Calculator",
+          "href": "/slope-to-degrees-calculator/",
+          "description": "Convert a slope to an angle in degrees, and degrees back to a slope."
+        },
+        {
+          "name": "Slope Ratio Calculator",
+          "href": "/slope-ratio-calculator/",
+          "description": "Express a slope as a ratio, such as 1:12."
+        },
+        {
+          "name": "Slope Conversion Calculator",
+          "href": "/slope-conversion-calculator/",
+          "description": "Convert a slope between percent, degrees, ratio, and decimal."
+        },
+        {
+          "name": "Slope Grade Calculator",
+          "href": "/slope-grade-calculator/",
+          "description": "Find the grade of a slope as a percent, from rise and run."
+        }
+      ]
+    },
+    {
+      "heading": "Construction & Building",
+      "entries": [
+        {
+          "name": "Roof Pitch Calculator",
+          "href": "/roof-pitch-calculator/",
+          "description": "Find roof pitch from rise and run, as a ratio or an angle."
+        },
+        {
+          "name": "Ramp Slope Calculator",
+          "href": "/ramp-slope-calculator/",
+          "description": "Check the slope of a ramp from its rise and run."
+        },
+        {
+          "name": "Road Slope Calculator",
+          "href": "/road-slope-calculator/",
+          "description": "Find the grade of a road from its rise and run."
+        },
+        {
+          "name": "Drainage Slope Calculator",
+          "href": "/drainage-slope-calculator/",
+          "description": "Find the slope needed for water to drain, from drop and distance."
+        },
+        {
+          "name": "Pipe Slope Calculator",
+          "href": "/pipe-slope-calculator/",
+          "description": "Find the slope of a pipe run from its drop and distance."
+        },
+        {
+          "name": "Landscape Slope Calculator",
+          "href": "/landscape-slope-calculator/",
+          "description": "Find the slope of ground for landscaping and grading."
+        }
+      ]
+    },
+    {
+      "heading": "Accessibility",
+      "entries": [
+        {
+          "name": "ADA Ramp Calculator",
+          "href": "/ada-ramp-calculator/",
+          "description": "Check a ramp against the ADA maximum slope of 1:12 (8.33%)."
+        }
+      ]
+    },
+    {
+      "heading": "Measurement & Units",
+      "entries": [
+        {
+          "name": "Height & Distance Slope Calculator",
+          "href": "/height-distance-slope-calculator/",
+          "description": "Find height, distance, or slope from the other two values."
+        },
+        {
+          "name": "Feet & Inches Slope Calculator",
+          "href": "/feet-inches-slope-calculator/",
+          "description": "Calculate slope with feet and inches inputs."
+        },
+        {
+          "name": "Metric Slope Calculator",
+          "href": "/metric-slope-calculator/",
+          "description": "Calculate slope with metric units."
+        }
+      ]
+    },
+    {
+      "heading": "Data & Specialized",
+      "entries": [
+        {
+          "name": "Linear Regression Calculator",
+          "href": "/linear-regression-calculator/",
+          "description": "Fit the least-squares best-fit line to a set of data points, with R² and residuals."
+        },
+        {
+          "name": "NumPy Slope Calculator",
+          "href": "/numpy-slope-calculator/",
+          "description": "Find slope the NumPy way, with runnable np.polyfit code for your data."
+        },
+        {
+          "name": "QGIS Slope Calculator",
+          "href": "/qgis-slope-calculator/",
+          "description": "Calculate terrain slope from elevation data, as QGIS does."
+        },
+        {
+          "name": "Desmos Slope Calculator",
+          "href": "/desmos-slope-calculator/",
+          "description": "Find slope from points or equations, the Desmos way, with a draggable graph."
+        },
+        {
+          "name": "Golf Slope Calculator",
+          "href": "/golf-slope-calculator/",
+          "description": "Calculate a golf handicap differential or course handicap from the slope rating."
+        }
+      ]
+    }
+  ],
+  "search": {
+    "label": "Search calculators",
+    "placeholder": "Search calculators…",
+    "clearLabel": "Clear search",
+    "countTemplate": "Showing {shown} of {total} calculators",
+    "noResultsTemplate": "No calculators match “{query}”. Try a different search.",
+    "targetId": "related-calculators"
+  }
+}

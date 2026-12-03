@@ -1,0 +1,400 @@
+{
+  "slug": "rise-over-run-calculator",
+  "title": "Calculadora de elevação sobre percurso – Encontre inclinação, elevação ou percurso 2027",
+  "description": "Encontre a inclinação, a elevação ou o percurso a partir da elevação sobre o percurso em 2027. Insira quaisquer dois valores para encontrar o terceiro, com frações exatas, passos e um triângulo interativo.",
+  "h1": "Calculadora de elevação sobre percurso",
+  "lead": "A **Calculadora de subida sobre percurso** encontra a inclinação, subida ou percurso de subida sobre percurso. Insira quaisquer dois valores para encontrar o terceiro.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Calculadora de subida ao longo do percurso",
+      "modeLabel": "Modo da calculadora",
+      "modeFindSlope": "Encontrar inclinação",
+      "modeFindRise": "Encontre elevação",
+      "modeFindRun": "Encontre o percurso",
+      "riseLabel": "Elevação (variação vertical)",
+      "runLabel": "Percurso (variação horizontal)",
+      "slopeLabel": "Inclinação",
+      "inputHint": "Insira um número, um decimal ou uma fração.",
+      "findRiseHint": "Insira a inclinação e o percurso para encontrar a elevação.",
+      "findRunHint": "Insira a elevação e a inclinação para encontrar o percurso.",
+      "calculateButton": "Calcular",
+      "resetButton": "Redefinir",
+      "tryExampleButton": "Testar um exemplo",
+      "resultsHeading": "Resultado",
+      "resultEmptyInitial": "Insira a elevação e o percurso para encontrar a inclinação.",
+      "resultLabel": "Inclinação",
+      "copyButton": "Copiar resultado",
+      "graphSummary": "Gráfico",
+      "detailsSummary": "Resultados detalhados",
+      "detailSlopeExact": "Inclinação (fração exata)",
+      "detailSlopeDecimal": "Inclinação (decimal)",
+      "detailRise": "Elevação",
+      "detailRun": "Percurso",
+      "stepsHeading": "Solução passo a passo",
+      "stepsEmpty": "As etapas de cálculo aparecerão aqui após você calcular.",
+      "graphTitle": "Elevação sobre o triângulo de percurso",
+      "graphDescription": "Triângulo retângulo interativo. Arraste o ponto final para alterar a elevação e o percurso; a razão de inclinação é atualizada com ele.",
+      "graphOriginLabel": "O (0, 0)"
+    },
+    "templates": {
+      "errorBothZero": "A subida e o percurso são zero, portanto não há direção única nem inclinação para calcular.",
+      "errorRunZero": "A inclinação é indefinida porque a mudança horizontal é zero.",
+      "errorRunUndetermined": "Com uma inclinação de 0 e uma subida de 0, o percurso é indeterminada – qualquer percurso diferente de zero dá uma inclinação de 0.",
+      "errorRunNoValid": "Com uma inclinação de 0, a subida deve ser 0. Não existe umo percurso finita válida para uma elevação diferente de zero.",
+      "errorRunRiseZero": "Com uma subida de 0 e uma inclinação diferente de zero, não existe umo percurso finita válida – umo percurso de 0 deixaria a direção indefinida.",
+      "errorEmpty": "Verifique as entradas acima — o cálculo ainda não pode ser concluído.",
+      "graphDescEmpty": "Nenhum triângulo é mostrado ainda. Insira valores válidos para desenhar o triângulo ascendente.",
+      "graphDesc": "Triângulo retângulo com elevação {rise} e percurso {run}. A inclinação é {slope}.",
+      "graphDescUndefined": "Triângulo retângulo com elevação {rise} e percurso {run}. A inclinação é indefinida.",
+      "noteRunZeroRise": "Com umo percurso de 0, a subida é 0 — mas a subida 0 com o percurso de 0 não determina uma direção única.",
+      "primarySubDecimal": "Decimal: {decimal}",
+      "primaryNoteNegative": "Inclinação negativa — a reta desce da esquerda para a direita.",
+      "primaryNoteZero": "Inclinação zero — a linha é horizontal.",
+      "primaryNotePositive": "Inclinação positiva — a reta sobe da esquerda para a direita.",
+      "primarySubSlopeRun": "Inclinação: {slope} · Percurso: {run}",
+      "primaryNoteRise": "Subida = inclinação × percurso = {slope} × {run}.",
+      "primarySubSlopeRise": "Inclinação: {slope} · Elevação: {rise}",
+      "primaryNoteRun": "Percurso = subida / inclinação = {rise} / {slope}.",
+      "detailSlopeUndefined": "Indefinida",
+      "graphHypotenuse": "m = {slope}",
+      "graphHypotenuseUndefined": "Inclinação indefinida",
+      "statusSlope": "A inclinação é {slope}.",
+      "statusRise": "Elevação é {rise}.",
+      "statusRun": "A percurso é {run}.",
+      "statusReset": "Reinicialização da calculadora. Insira valores para calcular subida, percurso ou inclinação.",
+      "copyTitle": "Calculadora de elevação de percurso - CalculatorSlope",
+      "copySlope": "Inclinação: {slope} (exato), decimal {decimal}",
+      "copySlopeUndefined": "Inclinação: Indefinida",
+      "copyRise": "Elevação: {rise}",
+      "copyRiseEmpty": "Ascender: -",
+      "copyRun": "Execute: {run}",
+      "copyRunEmpty": "Correr: -",
+      "copySuccess": "Copiado para a área de transferência.",
+      "copyFailed": "Falha ao copiar — selecione os resultados manualmente.",
+      "graphRunLabel": "Execute: {run}",
+      "graphRiseLabel": "Elevação: {rise}",
+      "graphEmptyText": "Insira valores para desenhar o triângulo de inclinação.",
+      "graphEndpointAriaDraggable": "Ponto final do triângulo no percurso {run}, subida {rise}. Use as setas para movê-lo.",
+      "graphEndpointAriaStatic": "Ponto final do triângulo no percurso {run}, subida {rise}",
+      "graphEndpointValueText": "execute {run}, suba {rise}",
+      "stepTitleIdentifyRiseRun": "Etapa 1: Identifique a elevação e o percurso",
+      "stepIdentifyRiseRunDetail": "A subida é {rise} e o percurso é {run}.",
+      "stepIdentifyRiseRunResult": "Subir = {rise}, Percurso = {run}",
+      "stepTitleSlopeFormula": "Etapa 2: Escreva a fórmula de elevação ao longo do tempo",
+      "slopeFormula": "m = Subir / Correr",
+      "stepSlopeFormulaDetail": "A inclinação é a mudança vertical dividida pela mudança horizontal.",
+      "stepTitleSubstituteSlope": "Etapa 3: Substitua os valores",
+      "stepSubstituteSlopeFormula": "m = {rise} / {run}",
+      "stepSubstituteSlopeDetail": "Substitua Rise por {rise} e Run por {run}.",
+      "stepTitleSimplifySlope": "Etapa 4: Simplifique e indique o resultado",
+      "stepSimplifySlopeDetail": "{rise}/{run} simplifica para {slope}, então a inclinação é {slope}.",
+      "stepSimplifySlopeResult": "Inclinação = {slope}",
+      "stepTitleIdentifySlopeRun": "Etapa 1: Identifique a inclinação e o percurso",
+      "stepIdentifySlopeRunDetail": "A inclinação é {slope} e o percurso é {run}.",
+      "stepIdentifySlopeRunResult": "Inclinação = {slope}, Percurso = {run}",
+      "stepTitleRiseFormula": "Etapa 2: Escreva a fórmula de elevação",
+      "riseFormula": "Elevação = m × Percurso",
+      "stepRiseFormulaDetail": "Rise over run diz m = Rise / Run, então multiplicar ambos os lados pelo percurso dá Rise = m × Run.",
+      "stepTitleSubstituteRise": "Passo 3: Substitua e apresente o resultado",
+      "stepSubstituteRiseFormula": "Elevação = {slope} × {run}",
+      "stepSubstituteRiseDetail": "{slope} × {run} = {rise}, então a elevação é {rise}.",
+      "stepSubstituteRiseResult": "Elevação = {rise}",
+      "stepTitleIdentifyRiseSlope": "Etapa 1: Identifique a subida e a inclinação",
+      "stepIdentifyRiseSlopeDetail": "A subida é {rise} e a inclinação é {slope}.",
+      "stepIdentifyRiseSlopeResult": "Subida = {rise}, Inclinação = {slope}",
+      "stepTitleRunFormula": "Etapa 2: Escreva a fórmula de percurso",
+      "runFormula": "Percurso = Subida / m",
+      "stepRunFormulaDetail": "Rise over run diz m = Rise / Run, então reorganizar dá Run = Rise / m.",
+      "stepTitleSubstituteRun": "Passo 3: Substitua e apresente o resultado",
+      "stepSubstituteRunFormula": "Percurso = {rise} / {slope}",
+      "stepSubstituteRunDetail": "{rise} / {slope} = {run}, então o percurso é {run}.",
+      "stepSubstituteRunResult": "Percurso ={run}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Diagrama da calculadora Rise Over Run: inclinação 3/4 - subida 3, percurso 4",
+          "caption": "Calculadora Rise Over Run - inclinação 3/4 - subida 3, percurso 4",
+          "height": 300,
+          "src": "/images/rise-over-run-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "A subida ao longo do percurso é a inclinação de uma linha expressa como uma razão de duas mudanças. A **elevação** é a mudança vertical — até que ponto a linha sobe ou desce — e a **descida** é a mudança horizontal — até que ponto ela atravessa. A inclinação é a subida dividida pelo percurso.",
+          "type": "p"
+        },
+        {
+          "text": "A mesma razão funciona ao contrário: se você conhece a inclinação e o percurso, a subida é a inclinação vezes o percurso; se você conhece a subida e a inclinação, o percurso é a subida dividida pela inclinação. Esta calculadora resolve todas as três direções e recusa as combinações que não têm resposta válida em vez de mostrar um número enganoso.",
+          "type": "p"
+        }
+      ],
+      "h2": "O que é Rise Over Run?",
+      "id": "what-is-rise-over-run"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "m = \\frac{\\text{Elevação}}{\\text{Percurso}}",
+          "type": "formula"
+        },
+        {
+          "text": "Reorganizado para encontrar a subida ou o percurso:",
+          "type": "p"
+        },
+        {
+          "tex": "\\text{Elevação} = m \\times \\text{Percurso}",
+          "type": "formula"
+        },
+        {
+          "tex": "\\text{Percurso} = \\frac{\\text{Elevação}}{m}",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Símbolo",
+            "Significado"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Inclinação da reta"
+            ],
+            [
+              "<em>Elevação</em>",
+              "Mudança vertical"
+            ],
+            [
+              "<em>Percurso</em>",
+              "Mudança horizontal (não pode ser zero ao encontrar a inclinação)"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "O percurso não pode ser zero ao encontrar uma inclinação: uma linha vertical não tem inclinação finita. Elevação e percurso devem usar a mesma unidade, porque a inclinação é uma razão e as unidades são canceladas.",
+          "type": "p"
+        }
+      ],
+      "h2": "Fórmula de subida ao longo do percurso",
+      "id": "rise-over-run-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Encontre a inclinação",
+          "type": "h3"
+        },
+        {
+          "text": "Escolha o modo Encontrar Inclinação, insira a subida e o percurso e pressione Calcular. A calculadora divide a elevação pelo percurso e simplifica a fração.",
+          "type": "p"
+        },
+        {
+          "text": "Encontre a elevação",
+          "type": "h3"
+        },
+        {
+          "text": "Escolha o modo Find Rise e insira a inclinação e o percurso. A calculadora os multiplica para dar a elevação.",
+          "type": "p"
+        },
+        {
+          "text": "Encontre o percurso",
+          "type": "h3"
+        },
+        {
+          "text": "Escolha o modo Find Run e insira a subida e a inclinação. A calculadora divide a subida pela inclinação para fornecer o percurso – mas apenas quando existe umo percurso válida.",
+          "type": "p"
+        }
+      ],
+      "h2": "Como usar a calculadora Rise Over Run",
+      "id": "how-to-calculate"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Cada exemplo abaixo mostra o cálculo completo. Selecione &ldquo;Tente este exemplo&rdquo; para carregá-lo na calculadora acima.",
+          "type": "p"
+        },
+        {
+          "type": "example",
+          "title": "Exemplo 1 — Encontre a inclinação",
+          "given": "Dado: elevação = 6 e percurso = 8.",
+          "answer": "Resposta: m = 3/4 = 0.75.",
+          "steps": [
+            "Substitua na fórmula: m = 6 / 8.",
+            "Simplifique: divida o numerador e o denominador por 2."
+          ],
+          "mode": "find-slope",
+          "values": {
+            "rise": "6",
+            "run": "8"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Exemplo 2 – Encontre a elevação",
+          "given": "Dado: inclinação m = 2 e percurso = 5.",
+          "answer": "Resposta: elevação = 10.",
+          "steps": [
+            "Substitua na fórmula: elevação = 2 × 5.",
+            "Multiplique: 2 × 5 = 10."
+          ],
+          "mode": "find-rise",
+          "values": {},
+          "attrs": {
+            "slope-rise": "2",
+            "run-rise": "5"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Exemplo 3 – Encontre o percurso",
+          "given": "Dado: subida = 12 e inclinação m = 3.",
+          "answer": "Resposta: executar = 4.",
+          "steps": [
+            "Substitua na fórmula: run = 12 / 3.",
+            "Divisão: 12 / 3 = 4."
+          ],
+          "mode": "find-run",
+          "values": {},
+          "attrs": {
+            "rise-run": "12",
+            "slope-run": "3"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Exemplo 4 — A percurso de zero não tem inclinação",
+          "given": "Dado: elevação = 7 e percurso = 0.",
+          "answer": "Resposta: a inclinação é indefinida. A linha é vertical.",
+          "steps": [
+            "Substitua na fórmula: m = 7 / 0.",
+            "A divisão por zero não está definida."
+          ],
+          "mode": "find-slope",
+          "values": {
+            "rise": "7",
+            "run": "0"
+          }
+        }
+      ],
+      "h2": "Exemplos de calculadora Rise Over Run",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Percurso de zero.** Umo percurso de 0 não fornece inclinação finita. A linha é vertical e a inclinação é indefinida.",
+          "type": "p"
+        },
+        {
+          "text": "**Elevação e percurso ambos zero.** Quando a elevação e o percurso são ambas 0, não há direção única nem inclinação para calcular.",
+          "type": "p"
+        },
+        {
+          "text": "**Encontrando o percurso com inclinação zero.** Com uma inclinação de 0 e uma subida de 0, o percurso é indeterminado — qualquer percurso diferente de zero fornece uma inclinação de 0. Com uma inclinação de 0 e uma subida diferente de zero, não existe umo percurso finita válida.",
+          "type": "p"
+        },
+        {
+          "text": "**Encontrando o percurso com subida de zero.** Com uma subida de 0 e uma inclinação diferente de zero, não há percurso finita válida: umo percurso de 0 deixaria a direção indefinida, e qualquer outro percurso daria uma inclinação de 0, e não a inclinação inserida.",
+          "type": "p"
+        },
+        {
+          "text": "**Valores negativos.** Uma elevação negativo ou umo percurso negativa resulta em uma inclinação negativa. O triângulo desenha a direção sinalizada, então uma linha descendente mostra uma perna descendente.",
+          "type": "p"
+        }
+      ],
+      "h2": "Casos especiais e limitações",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "encontre a inclinação de uma reta a partir de dois pontos, uma equação, ou elevação e percurso, com frações exatas e um gráfico.",
+              "href": "/",
+              "name": "Calculadora de inclinação"
+            },
+            {
+              "description": "converter uma inclinação em uma porcentagem ou uma porcentagem de volta em uma inclinação decimal.",
+              "href": "/slope-percentage-calculator/",
+              "name": "Calculadora de porcentagem de inclinação"
+            },
+            {
+              "description": "converter uma inclinação em um ângulo em graus ou um ângulo em uma inclinação.",
+              "href": "/slope-to-degrees-calculator/",
+              "name": "Calculadora de inclinação para graus"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Calculadoras relacionadas",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Perguntas frequentes",
+    "items": [
+      {
+        "answer": "A subida ao longo do percurso é a inclinação de uma linha escrita como uma razão: a mudança vertical (elevação) dividida pela mudança horizontal (elevação). Uma subida de 6 e umo percurso de 8 fornecem uma inclinação de 6 / 8 = 3/4.",
+        "question": "O que é elevação ao longo do tempo?"
+      },
+      {
+        "answer": "Divida a subida pelo percurso: m = subida/percurso. Por exemplo, uma elevação de 6 e umo percurso de 8 fornecem m = 6 / 8 = 3/4 = 0.75.",
+        "question": "Como você encontra a inclinação da subida e do percurso?"
+      },
+      {
+        "answer": "Multiplique a inclinação pelo percurso: subida = m percurso ×. Por exemplo, uma inclinação de 2 e umo percurso de 5 dão uma elevação de 2 × 5 = 10.",
+        "question": "Como você encontra a subida quando conhece a inclinação e o percurso?"
+      },
+      {
+        "answer": "Divida a subida pela inclinação: percurso = subida / m. Por exemplo, uma subida de 12 e uma inclinação de 3 resultam em umo percurso de 12 / 3 = 4.",
+        "question": "Como você encontra o percurso quando conhece a subida e a inclinação?"
+      },
+      {
+        "answer": "Não existe inclinação finita. Uma sequência de zero significa que a linha é vertical e a divisão por zero não está definida, portanto a inclinação é indefinida.",
+        "question": "O que acontece quando o percurso é zero?"
+      },
+      {
+        "answer": "Só às vezes. Com uma inclinação de 0 e uma subida de 0, o percurso é indeterminada – qualquer percurso diferente de zero dá uma inclinação de 0. Com uma inclinação de 0 e uma subida diferente de zero, não existe nenhumo percurso finita válida.",
+        "question": "O percurso pode ser encontrada quando a inclinação é zero?"
+      },
+      {
+        "answer": "Uma elevação negativo significa que a linha desce à medida que x aumenta; umo percurso negativa significa que a mudança horizontal é medida na direção oposta. Qualquer um torna a inclinação negativa e o triângulo nesta página desenha a direção sinalizada.",
+        "question": "O que significa uma elevação ou percurso negativa?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Como usar a calculadora Rise Over Run",
+    "steps": [
+      {
+        "name": "Encontre a inclinação",
+        "text": "Escolha o modo Encontrar Inclinação, insira a subida e o percurso e pressione Calcular. A calculadora divide a elevação pelo percurso e simplifica a fração."
+      },
+      {
+        "name": "Encontre a elevação",
+        "text": "Escolha o modo Find Rise e insira a inclinação e o percurso. A calculadora os multiplica para dar a elevação."
+      },
+      {
+        "name": "Encontre o percurso",
+        "text": "Escolha o modo Find Run e insira a subida e a inclinação. A calculadora divide a subida pela inclinação para fornecer o percurso – mas apenas quando existe umo percurso válida."
+      }
+    ]
+  },
+  "tryIt": "Teste este exemplo",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Início"
+    },
+    {
+      "label": "Calculadora de elevação sobre percurso"
+    }
+  ],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nO conteúdo matemático desta página segue o CalculatorSlope\n<a href=\"/editorial-policy/\">padrões editoriais</a>: as fórmulas são\nverificados, exemplos são trabalhados na própria calculadora e\ncasos especiais são declarados claramente."
+}

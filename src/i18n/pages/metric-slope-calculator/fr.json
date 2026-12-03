@@ -1,0 +1,630 @@
+{
+  "slug": "metric-slope-calculator",
+  "title": "Calculateur de pente métrique – Mètres et millimètres 2027",
+  "description": "Calculez la pente avec des mesures métriques en mètres, centimètres et millimètres en 2027. Obtenez la déclivité en pourcentage, l’angle, le ratio et les millimètres par mètre.",
+  "h1": "Calculateur de pente métrique",
+  "lead": "Le **Calculateur de pente métrique** calcule la pente avec des mesures métriques. Entrez la montée et la course en mètres, centimètres ou millimètres, et la calculatrice vous donne la pente en pourcentage, l'angle, le rapport et la chute en millimètres par mètre.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Calculateur de pente métrique",
+      "riseLegend": "Montée (changement vertical)",
+      "metricRiseLabel": "Montée",
+      "riseMetricHint": "Entrez dans la montée.",
+      "unitLabel": "Unité",
+      "optionMetres": "mètres (m)",
+      "optionCentimetres": "centimètres (cm)",
+      "optionMillimetres": "millimètres (mm)",
+      "runLegend": "Course (distance horizontale)",
+      "metricRunLabel": "Course",
+      "runMetricHint": "Entrez dans la course.",
+      "calculateButton": "Calculer la pente",
+      "modeLabel": "Mode calculatrice",
+      "resetButton": "Réinitialiser",
+      "tryExampleButton": "Essayez un exemple",
+      "resultsHeading": "Résultat",
+      "copyButton": "Copier le résultat",
+      "graphSummary": "Graphique",
+      "zoomInButton": "Zoomer",
+      "zoomOutButton": "Zoom arrière",
+      "graphResetButton": "Réinitialiser le graphique",
+      "detailsSummary": "Résultats détaillés",
+      "stepsHeading": "Solution étape par étape",
+      "modeMetric": "Métrique",
+      "copyTitle": "Calculateur de pente métrique — CalculatorSlope",
+      "resultEmptyInitial": "Entrez la montée et la course en unités métriques pour calculer la pente.",
+      "stepsEmpty": "Les étapes de calcul apparaîtront ici après avoir calculé le résultat.",
+      "graphTitle": "Graphique de pente",
+      "graphDescription": "Graphique interactif montrant la ligne passant par les deux points. Faites glisser un point pour le modifier ou utilisez les touches fléchées lorsqu'un point est mis au point.",
+      "graphAriaLabel": "Graphique de coordonnées interactif",
+      "graphUndefinedSlopeLabel": "Pente indéfinie",
+      "graphEmptyText": "Entrez deux points pour tracer la ligne."
+    },
+    "templates": {
+      "inFt": "{p0} po/pi",
+      "uphill": "montée",
+      "downhill": "descente",
+      "level": "niveau",
+      "noLine": "pas de ligne",
+      "identifyTheRiseAndThe": "Identifiez la montée et la course",
+      "riseRun": "Montée = {p0}, course = {p1} ({p2}).",
+      "noUniqueLine": "Pas de ligne unique",
+      "riseAndRunAreBoth": "La montée et la course sont toutes deux nulles, donc les deux points sont identiques et il n'existe pas de pente unique.",
+      "divideRiseByRun": "Diviser la montée par la course",
+      "mRiseRun": "m = montée / course",
+      "m0": "m = {p0} / 0",
+      "divisionByZeroIsNot": "La division par zéro n'est pas définie, donc la pente n'est pas définie. La ligne est verticale.",
+      "slopeUndefined": "Pente : indéfinie",
+      "divideRiseByRunTo": "Divisez la montée par la course pour obtenir la pente",
+      "m": "m = {p0} / {p1} = {p2}",
+      "asADecimalM": "Sous forme décimale, m ≈ {p0}.",
+      "asADecimalM2": "Sous forme décimale, m = {p0}.",
+      "slopeM": "Pente m = {p0}",
+      "convertTheSlopeToA": "Convertir la pente en pourcentage",
+      "gradeM100": "déclivité % = m × 100",
+      "grade100": "déclivité % = {p0} × 100 = {p1}",
+      "grade": "Déclivité : {p0}",
+      "convertTheSlopeToAn": "Convertir la pente en angle",
+      "θArctanM": "θ = arctan(m)",
+      "θArctan": "θ = arctan({p0}) = {p1}",
+      "theSignedAngleIsThe": "L'angle signé est {p0} ; l'inclinaison de la ligne est {p1}.",
+      "angleSigned": "Angle : {p0} (signé)",
+      "slopeM2": "Pente (m)",
+      "decimalSlope": "Pente décimale",
+      "percentGrade": "Déclivité en pourcentage",
+      "signedAngle": "Angle signé",
+      "lineInclination": "Inclinaison de la ligne",
+      "ratio1N": "Rapport (1:N)",
+      "ratioHV": "Rapport (H:V)",
+      "inchesPerFoot": "Pouces par pied",
+      "millimetresPerMetre": "Millimètres par mètre",
+      "mmM": "{p0}mm/m",
+      "undefined": "Indéfini",
+      "noLineIsDrawnRise": "Aucune ligne n'est tracée : la montée et la course sont toutes deux nulles, donc aucune ligne unique n'existe.",
+      "graphOfTheVerticalRise": "Graphique de la verticale {p0} : montée de {p1} avec course nulle. La pente n'est pas définie.",
+      "graphOfTheAsA": "Graphique du {p0} sous forme de triangle rectangle avec la montée {p1} ",
+      "andRunTheSlopeIs": "et une course de {p0}. La pente est {p1} ",
+      "gradeSignedAngle": "(Déclivité {p0}, angle signé {p1}).",
+      "riseAndRunAreBoth2": "La montée et la course sont toutes deux nulles, il n'y a donc pas de pente à calculer.",
+      "undefinedSlopeTheLineIs": "Pente non définie — la ligne est verticale. La pente n'est pas définie car le changement horizontal est nul.",
+      "zeroSlopeTheSurfaceIs": "Pente nulle : la surface est plane.",
+      "gradeSignedAngleInclination": "Nuance {p0}, {p1} (angle signé {p2}, inclinaison {p3}).",
+      "calculatorslope": "{p0} — CalculatorSlope",
+      "riseRun2": "Montée : {p0}, Course : {p1}",
+      "slope": "Pente : {p0} ({p1})",
+      "slope2": "Pente : {p0}",
+      "signedAngle2": "Angle signé : {p0}",
+      "ratio": "Rapport : {p0}",
+      "slopeRatio": "Rapport de pente",
+      "slopeLength": "Longueur de la pente",
+      "riseOverRun": "montée sur course",
+      "1Level": "1:∞ (niveau)",
+      "theSurfaceIsLevelThere": "La surface est plane : il n'y a pas d'élévation pour aucun passage, donc le rapport n'a pas de N fini.",
+      "1UnitOfRiseFor": "Unité d'montée 1 pour chaque unité de course {p0} (grade {p1}, {p2}).",
+      "percentGradeConvertedToA": "pourcentage de pente converti en pente",
+      "convertThePercentGradeTo": "Convertir la déclivité en pourcentage en pente décimale",
+      "mPercent100": "m = pourcentage / 100",
+      "m100": "m = {p0} / 100 = {p1}",
+      "decimalSlopeM": "Pente décimale m = {p0}",
+      "expressTheSlopeAsA": "Exprimer la pente sous forme de rapport",
+      "a0GradeIsLevel": "Une déclivité 0% est un niveau : il n'y a pas d'montée pour aucune course, donc le rapport n'a pas de N fini.",
+      "ratio1Level": "Rapport : 1 : ∞ (niveau)",
+      "1NWhereN1": "1:N, où N = 1 / m",
+      "n1": "N = 1 / {p0} = {p1}",
+      "ratioLevelNoRise": "Ratio : niveau (pas de montée)",
+      "gradeRatio": "Déclivité {p0} = rapport {p1} ({p2}).",
+      "a0GradeIsLevel2": "Une déclivité 0% est un niveau, il n'y a donc aucune montée pour aucune course.",
+      "a90AngleIsA": "Un angle 90° est une ligne verticale, il n’a donc pas de rapport fini. Entrez un angle sous 90°.",
+      "thatAngleHasNoDefined": "Cet angle n'a pas de pente définie. Entrez un angle entre −90° et 90°.",
+      "angleConvertedToASlope": "angle converti en pente",
+      "convertTheAngleToA": "Convertir l'angle en pente décimale",
+      "mTanΘ": "m = tan(θ)",
+      "mTan": "m = tan({p0}°) = {p1}",
+      "a0AngleIsLevel": "Un angle 0° est de niveau : il n'y a pas d'montée pour aucune course, donc le rapport n'a pas de N fini.",
+      "ratioGrade": "{p0} = rapport {p1} (grade {p2}).",
+      "a0AngleIsLevel2": "Un angle 0° est de niveau, il n'y a donc aucune montée pour aucune course.",
+      "degrees": "Degrés",
+      "decimalSlopeM2": "Pente décimale (m)",
+      "risePer100Ft": "Montée par 100 pi",
+      "ft": "{p0} pi",
+      "signedAngleInclinationDecimalSlope": "Angle signé {p0} (inclinaison {p1}), pente décimale {p2}{p3}.",
+      "ratio2": ", rapport {p0}",
+      "graphOfTheConvertedSlope": "Graphique de la pente convertie sous forme de triangle rectangle avec élévation {p0} ",
+      "overARunOf1": "sur une course de 1. La pente est {p0} ",
+      "grade2": "(Déclivité {p0}, {p1}).",
+      "slopeConversionCalculatorSlope": "Conversion de pente — CalculatorSlope",
+      "source": "Source : {p0}",
+      "degrees2": "Diplômes : {p0}",
+      "percentGrade2": "Déclivité en pourcentage : {p0}",
+      "decimalSlope2": "Pente décimale : {p0}",
+      "inchesPerFoot2": "Pouces par pied : {p0}",
+      "aZeroSlopeIsLevel": "Une pente nulle est plane : il n'y a pas d'montée pour aucun passage, donc le rapport n'a pas de N fini.",
+      "levelNoRise": "niveau (pas de montée)",
+      "a90AngleIsA2": "Un angle 90° est une ligne verticale, il n'a donc pas de pente finie à convertir. Entrez un angle sous 90°.",
+      "convertDegreesToADecimal": "Convertir les degrés en pente décimale",
+      "convertTheDecimalSlopeTo": "Convertir la pente décimale en pourcentage",
+      "convertTheDecimalSlopeTo2": "Convertir la pente décimale en angle",
+      "angle": "Angle : {p0}",
+      "aRatioOf10": "Un rapport 1:0 signifierait une montée verticale sans course. Entrez une course non nulle.",
+      "convertTheRatioToA": "Convertir le rapport en pente décimale",
+      "m1N": "m = 1/N",
+      "m1": "m = 1 / {p0} = {p1}",
+      "m2": "m = {p0}",
+      "convertInchesPerFootTo": "Convertir les pouces par pied en pente décimale",
+      "mInFt12": "m = (po/pi) / 12",
+      "m12": "m = {p0} / 12 = {p1}",
+      "grade3": "Grade",
+      "slopeGrade": "Niveau de pente",
+      "elevationChangeOverHorizontalDistance": "changement d'altitude sur une distance horizontale",
+      "gradeSignedAngleInclinationFt": "Déclivité {p0} = angle signé {p1} (inclinaison {p2}) {p3}, {p4} pieds d'élévation par 100 pieds de course.",
+      "readTheRisePer100": "Lire l'montée par unités 100 d'course",
+      "risePer100Percent": "montée par 100 = pourcentage",
+      "meansUnitsOfRisePer": "{p0} signifie unités d'montée {p1} par unités d'course 100.",
+      "risePer100FtFt": "Montée par 100 pi : {p0} pi",
+      "heightAndDistanceSlope": "Hauteur et distance de pente",
+      "heightChangeOverHorizontalDistance": "changement de hauteur sur la distance horizontale",
+      "findTheTrueSlopeLength": "Trouver la vraie longueur de la pente (hypoténuse)",
+      "lRise²Run²": "L = √(montée² + course²)",
+      "l²²": "L = √({p0}² + {p1}²) = √{p2} = {p3}",
+      "slopeLength2": "Longueur de la pente : {p0}",
+      "theHorizontalDistanceCannotBe": "La distance horizontale ne peut pas être nulle. Entrez une distance non nulle.",
+      "multiplyTheSlopeByThe": "Multipliez la pente par la distance horizontale",
+      "heightMDistance": "hauteur = m × distance",
+      "height": "height = {p0} × {p1} = {p2}",
+      "heightChange": "Changement de hauteur : {p0}",
+      "roofPitch": "Pente du toit",
+      "angle2": "Angle",
+      "rafterFactor": "Facteur de chevron",
+      "pitchGradeDecimalSlopeRafter": "Pente {p0} = déclivité {p1}, pente décimale {p2}, facteur de chevron {p3}.",
+      "convertThePitchToA": "Convertir la pente du toit en pente décimale",
+      "mX12": "m = X / 12",
+      "findTheRafterFactor": "Trouver le facteur de chevron",
+      "rafterFactor1M²": "facteur de chevron = √(1 + m²)",
+      "rafterFactor1²": "facteur de chevron = √(1 + {p0}²) = {p1}",
+      "multiplyTheHorizontalRunBy": "Multipliez la course horizontale par le facteur de chevron pour obtenir la longueur du chevron le long de la pente.",
+      "rafterFactor2": "Facteur de chevron : {p0}",
+      "graphOfTheRoofSlope": "Graphique de la pente du toit sous forme de triangle rectangle avec élévation {p0} ",
+      "overA12InchRun": "sur une course de 12 pouces (pas {p0}, {p1}).",
+      "roofPitchCalculatorSlope": "Pente du toit — CalculatorSlope",
+      "pitch": "Pente : {p0}",
+      "theHorizontalRunCannotBe": "La course horizontale ne peut pas être nulle. Entrez une course non nulle en pieds.",
+      "rafterLength": "Longueur des chevrons",
+      "forAPitchOverA": "Pour une pente {p0} sur une course horizontale de {p1} pi : montée totale {p2} pi, angle {p3}.",
+      "horizontalRun": "Course horizontale",
+      "totalRise": "Montée totale",
+      "multiplyTheRunByThe": "Multipliez la course par le facteur de chevron",
+      "rafterLengthRunRafterFactor": "longueur du chevron = course × facteur de chevron",
+      "rafterLengthFt": "longueur du chevron = {p0} × {p1} = {p2} pi",
+      "rafterLengthFt2": "Longueur du chevron : {p0} pi",
+      "findTheTotalRise": "Trouver la montée totale",
+      "totalRiseRunM": "montée totale = course × m",
+      "totalRiseFt": "élévation totale = {p0} × {p1} = {p2} pi",
+      "totalRiseFt2": "Montée totale : {p0} pi",
+      "rampSlope": "Pente de la rampe",
+      "rampLength": "Longueur de la rampe",
+      "findTheRampLengthHypotenuse": "Trouver la longueur de la rampe (hypoténuse)",
+      "l²²2": "L = √({p0}² + {p1}²) = {p2}",
+      "rampLength2": "Longueur de la rampe : {p0}",
+      "enterAPositiveTotalRise": "Entrez une montée totale positive en pouces.",
+      "minimumHorizontalRun": "Course horizontale minimale",
+      "atTheADAMaximumSlope": "À la pente maximale ADA de 1:12 (8.33%, 4.76°), un {p0} po de montée nécessite au moins {p1} po ({p2} pi) de course horizontale.",
+      "in": "{p0} po",
+      "maximumSlope": "Pente maximale",
+      "inFt2": "{p0} po ({p1} pieds)",
+      "rampSurfaceLength": "Longueur de la surface de la rampe",
+      "runsNeeded": "Courses nécessaires",
+      "intermediateLandings": "Paliers intermédiaires",
+      "totalFootprintWithLandings": "Empreinte totale avec paliers",
+      "minimumClearWidth": "Largeur libre minimale",
+      "36In": "36 po",
+      "maximumCrossSlope": "Pente transversale maximale",
+      "handrails": "Mains courantes",
+      "requiredOnBothSidesRise": "Obligatoire des deux côtés (montée au-dessus de 6 po)",
+      "notRequiredBy4058": "Non requis par §405.8 (augmente 6 ou moins)",
+      "applyTheADAMaximumSlope": "Appliquer la pente maximale ADA de 1:12",
+      "minimumRunRise12": "course minimale = montée × 12",
+      "minimumRun12In": "course minimale = {p0} × 12 = {p1} po",
+      "minimumRunInFt": "Longueur minimale : {p0} po ({p1} pi)",
+      "splitTheRiseIntoRuns": "Divisez la montée en courses d’au plus 30 po",
+      "runsCeilRise30": "courses = ceil(montée / 30)",
+      "runsCeil30": "courses = ceil({p0} / 30) = {p1}",
+      "ada4056LimitsThe": "ADA §405.6 limite l'montée de n'importe quel passage unique à 30 pouces. Chaque course après la première nécessite un palier en palier.",
+      "runIntermediateLanding": "{p0} course{p1}, {p2} palier{p3} intermédiaire{p3}",
+      "findTheRampSurfaceLength": "Trouver la longueur de la surface de la rampe",
+      "l²²In": "L = √({p0}² + {p1}²) = {p2} po",
+      "surfaceLengthIn": "Longueur de la surface : {p0} po",
+      "addTheLandingsToGet": "Ajoutez les paliers pour obtenir l'empreinte totale",
+      "footprintRunIntermediateTopBottom": "empreinte = course + (paliers intermédiaires + haut + bas) × 60 po",
+      "footprint60In": "empreinte = {p0} + {p1} × 60 = {p2} po",
+      "landingsAreAtLeast60": "Les paliers mesurent au moins 60 pouces de long (§405.7) : un en haut, un en bas et un entre les courses.",
+      "totalFootprintInFt": "Empreinte totale : {p0} po ({p1} pi)",
+      "graphOfTheADARamp": "Graphique de la rampe ADA sous forme de triangle rectangle avec une montée {p0} po ",
+      "overAMinimumRunOf": "sur une course minimale de {p0} po (pente 1:12, 8.33%, 4.76°).",
+      "adaRampCalculatorSlope": "Rampe ADA — CalculatorSlope",
+      "totalRiseIn": "Montée totale : {p0} po",
+      "minimumRunAt112": "Course minimale à 1:12 : {p0} po ({p1} pi)",
+      "runsIntermediateLandings": "Courses : {p0}, paliers intermédiaires : {p1}",
+      "totalFootprintWithLandingsIn": "Empreinte totale avec paliers : {p0} po",
+      "enterAPositiveAvailableRun": "Entrez une course disponible positive en pieds.",
+      "maximumRiseAt112": "Montée maximale à 1:12",
+      "withFtOfRunAvailable": "Avec {p0} pi de course disponibles, la montée la plus élevée qui reste égale ou inférieure à la pente maximale ADA de 1:12 est de {p1} po ({p2} pi).",
+      "availableRun": "Course disponible",
+      "ftIn": "{p0} pieds ({p1} pouces)",
+      "maximumRise": "Montée maximale",
+      "landingNeeded": "Palier nécessaire",
+      "yesRiseOver30In": "Oui - dépasser 30 nécessite un palier intermédiaire",
+      "noRiseIs30In": "Non - l'montée est de 30 ou moins",
+      "convertTheAvailableRunTo": "Convertir la course disponible en pouces",
+      "ft12In": "{p0} avec × 12 = {p1} po",
+      "theRiseAndTheRun": "La montée et la course doivent être dans la même unité avant de se diviser.",
+      "maximumRiseRun12": "montée maximale = course / 12",
+      "maximumRise12In": "montée maximale = {p0} / 12 = {p1} po",
+      "maximumRiseIn": "Montée maximale : {p0} po",
+      "checkThe30InchLimit": "Vérifiez la limite 30-pouces par course",
+      "oneRunAllowsAtMost": "une course permet au plus 30 po de montée (§405.6)",
+      "inIsOver30In": "{p0} po est supérieur à 30 po, la rampe nécessite donc au moins un palier intermédiaire.",
+      "inIsWithinThe30": "{p0} po est dans la limite 30, donc une seule course suffit.",
+      "graphOfTheSteepestADA": "Graphique de la rampe ADA la plus raide correspondant à la course disponible : montez {p0} po ",
+      "overInOfRun1": "sur {p0} po de course (pente 1:12, 8.33 %).",
+      "availableRunFt": "Course disponible : {p0} pi",
+      "maximumRiseAt1122": "Montée maximale à 1:12 : {p0} po",
+      "enterAPositiveRiseIn": "Entrez une montée positive en pouces.",
+      "enterAPositiveRunIn": "Entrez une course positive en pouces.",
+      "complianceCheck": "Contrôle de conformité",
+      "compliant": "Conforme",
+      "notCompliant": "Non conforme",
+      "thisRampSSlopeIs": "La pente de cette rampe est {p0} ({p1}), qui est égale ou inférieure au maximum ADA de 1:12 (8.33 %).",
+      "thisRampSSlopeIs2": "La pente de cette rampe est {p0} ({p1}), plus raide que le maximum ADA de 1:12 (8.33%). La course est {p2} en bref.",
+      "rise": "Montée",
+      "run": "Course",
+      "actualSlope": "Pente réelle",
+      "actualAngle": "Angle réel",
+      "adaMaximumSlope": "Pente maximale ADA",
+      "minimumRunRequired": "Course minimale requise",
+      "verdict": "Verdict",
+      "compliantWith4052Slope": "Conforme à §405.2 (pente uniquement)",
+      "notCompliantRunIsIn": "Non conforme — la course est plus courte de {p0} po",
+      "maximumRisePerRun": "Montée maximale par course",
+      "30In4056": "30 po (§405.6)",
+      "36In4055": "36 po (§405.5)",
+      "calculateTheActualSlope": "Calculer la pente réelle",
+      "m3": "m = {p0} / {p1} = {p2} ({p3})",
+      "actualSlope2": "Pente réelle : {p0}",
+      "calculateTheMinimumRunThe": "Calculer l'course minimale autorisée par l'ADA",
+      "minimumRunIn": "Course minimale : {p0} po",
+      "compareTheActualRunWith": "Comparez l'course réelle avec l'course minimale",
+      "inInSoTheSlope": "{p0} po ≥ {p1} po, donc la pente est égale ou inférieure à 1:12.",
+      "inInSoTheSlope2": "{p0} po < {p1} po, donc la pente est plus raide que 1:12 de {p2} po of course.",
+      "thisCheckCoversTheRunning": "Ce contrôle porte uniquement sur la pente longitudinale. La largeur, la pente transversale, les paliers, les mains courantes et la protection des bords doivent également être conformes à l’ADA §405 — vérifiez les normes ADA actuelles.",
+      "verdictCompliantSlopeOnly": "Verdict : conforme (pente uniquement)",
+      "verdictNotCompliant": "Verdict : non conforme",
+      "graphOfTheCheckedRamp": "Graphique de la rampe vérifiée sous forme de triangle rectangle avec une montée {p0} po ",
+      "overARunOfIn": "sur une course de {p0} po (déclivité {p1}).",
+      "adaRampComplianceCheckCalculatorSlope": "Vérification de conformité de la rampe ADA — CalculatorSlope",
+      "riseInRunIn": "Montée : {p0} po, Course : {p1} po",
+      "actualSlope3": "Pente réelle : {p0} ({p1})",
+      "verdict2": "Verdict : {p0}",
+      "compliantSlopeOnly": "Conforme (pente uniquement)",
+      "roadGrade": "Déclivité de la route",
+      "risePerMile": "Montée par mile",
+      "ftMi": "{p0} pieds/mi",
+      "findTheRisePerMile": "Trouver la montée par mile",
+      "risePerMileGrade5": "élévation par mile = pente × 5,280 pi",
+      "risePerMile5280": "montée par mile = {p0} × 5,280 = {p1} pi",
+      "risePerMileFtMi": "Montée par mile : {p0} pi/mi",
+      "graphOfTheRoadGrade": "Graphique de la pente de la route sous la forme d'un triangle rectangle avec une élévation {p0} ",
+      "overARunOf12": "sur une course de 1 (déclivité {p0}, {p1}).",
+      "theDistanceCannotBeZero": "La distance ne peut pas être nulle. Entrez une distance non nulle en pieds.",
+      "drainageGrade": "Déclivité de drainage",
+      "dropOverDistance": "chuter à distance",
+      "falling": "chute",
+      "fallPerFoot": "Chute par pied",
+      "fallPer10Ft": "Chute par 10 pi",
+      "graphOfTheDrainageFall": "Graphique de la chute de drainage sous la forme d'un triangle rectangle avec une baisse de {p0} po ",
+      "overFtGrade": "sur {p0} pi (déclivité {p1}).",
+      "dropNeeded": "Dépôt nécessaire",
+      "aGradeOverFtNeeds": "Une déclivité {p0} sur {p1} pi nécessite une baisse de {p2} po ({p3} pi).",
+      "multiplyTheSlopeByThe2": "Multipliez la pente par la distance en pieds",
+      "dropFtMDistanceFt": "chute (pieds) = m distance × (pieds)",
+      "dropFt": "chute = {p0} × {p1} = {p2} pied",
+      "dropIn": "Déposer : {p0} po",
+      "thePipeLengthCannotBe": "La longueur du tuyau ne peut pas être nulle. Entrez une longueur non nulle en pieds.",
+      "pipeSlope": "Pente du tuyau",
+      "pipeLengthAlongTheSlope": "Longueur du tuyau le long de la pente",
+      "dropOverPipeLength": "chute sur la longueur du tuyau",
+      "graphOfThePipeFall": "Graphique de la chute du tuyau sous la forme d'un triangle rectangle avec une goutte de {p0} po ",
+      "enterAPositivePipeRun": "Entrez un tronçon de tuyau positif en pieds.",
+      "totalDrop": "Baisse totale",
+      "commonGuidanceForAInch": "Les indications courantes pour un tuyau de {p0} pouces sont de {p1} po/pi (déclivité {p2}). Sur {p3} pi, cela représente une chute totale de {p4} po. Vérifiez le code de plomberie local — il s’agit d’une indication, pas d’une exigence du code.",
+      "takeTheCommonGuidanceFor": "Suivez les conseils courants pour cette taille de tuyau",
+      "inchPipeInFtIs": "Tuyau de {p0} pouces : {p1} po/pi est la chute minimale couramment utilisée.",
+      "thisIsCommonGuidanceNot": "Il s’agit d’une orientation courante, pas d’une citation de code. Les codes de plomberie varient selon la juridiction – vérifiez le code local.",
+      "multiplyTheFallPerFoot": "Multipliez la chute par pied par la course",
+      "totalDropInFtRun": "chute totale = (po/pi) × course (pi)",
+      "totalDropIn": "chute totale = {p0} × {p1} = {p2} po",
+      "totalDropIn2": "Baisse totale : {p0} po",
+      "convertTheFallToA": "Convertir la chute en pourcentage",
+      "gradeInFt12100": "pente % = (po/pi ÷ 12) × 100",
+      "grade12100": "déclivité % = ({p0} ÷ 12) × 100 = {p1}",
+      "landscapeGrade": "Déclivité paysage",
+      "feetAndInchesSlope": "Pente en pieds et en pouces",
+      "riseOverRunInInches": "montée sur course en pouces",
+      "riseTotal": "Montée (totale)",
+      "in2": "{p0} ({p1} po)",
+      "runTotal": "Course (total)",
+      "metricSlope": "Pente métrique",
+      "slopeLengthM": "Longueur de la pente (m)",
+      "riseOverRunInMetres": "montée sur course en mètres",
+      "risePer100M": "Montée par 100 m",
+      "m4": "{p0} m",
+      "fallPer10M": "Chute par 10 m",
+      "mm": "{p0} mm",
+      "graphOfTheMetricSlope": "Graphique de la pente métrique sous forme de triangle rectangle d'élévation {p0} m ",
+      "overARunOfM": "sur une course de {p0} m (déclivité {p1}).",
+      "checkTheInputsAboveThe": "Vérifiez les entrées ci-dessus – le résultat ne peut pas encore être calculé.",
+      "noGraphIsShownYet": "Aucun graphique n'est encore affiché. Entrez des valeurs valides pour dessiner la pente.",
+      "enterValuesToCalculateThe": "Entrez des valeurs pour calculer le résultat.",
+      "calculatorResetEnterValuesTo": "Réinitialisation de la calculatrice. Entrez des valeurs pour calculer le résultat.",
+      "statusResult": "{label} : {value}.",
+      "copiedToClipboard": "Copié dans le presse-papiers.",
+      "copyFailedSelectTheResults": "Échec de la copie : sélectionnez les résultats manuellement.",
+      "graphRunLabel": "Course : {run}",
+      "graphRiseLabel": "Montée : {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphPointAriaDraggable": "Pointez {point} sur ({x}, {y}). Utilisez les touches fléchées pour le déplacer.",
+      "graphPointAriaStatic": "Pointez {point} sur ({x}, {y})",
+      "graphPointValueText": "({x}, {y})",
+      "graphPointLabel": "{point} ({x}, {y})"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is",
+      "h2": "Qu'est-ce qu'une pente métrique ?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/metric-slope-calculator-diagram.svg",
+          "alt": "Diagramme du calculateur de pente métrique : déclivité de 5% en mètres et millimètres",
+          "caption": "Calculateur de pente métrique – déclivité de 5% en mètres et millimètres",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Une pente métrique est le même calcul de montée sur course avec des unités métriques : une montée de 0.5 mètres sur une course de 10 mètres donne une pente de 0.05, une déclivité de 5% à 2.86°. La montée et la course peuvent être saisies dans des unités différentes — la calculatrice convertit les deux en mètres avant de diviser."
+        },
+        {
+          "type": "p",
+          "text": "Les millimètres par mètre (mm/m) sont l'équivalent métrique des pouces par pied : la chute en millimètres pour chaque mètre de course. Une nuance 5% est 50 mm/m et une nuance 2% est 20 mm/m. Le pourcentage de pente est le même dans chaque système : 5% est 5%, qu'il soit mesuré en mètres ou en pieds."
+        }
+      ]
+    },
+    {
+      "id": "formula",
+      "h2": "Formules de pente métrique",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{déclivité \\%} = \\frac{\\text{montée}}{\\text{course}} \\times 100 \\quad \\text{et} \\quad \\text{mm/m} = m \\times 1{,}000"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Symbole",
+            "Signification"
+          ],
+          "rows": [
+            [
+              "<em>montée</em>",
+              "Changement vertical, converti en mètres"
+            ],
+            [
+              "<em>course</em>",
+              "Changement horizontal, converti en mètres"
+            ],
+            [
+              "<em>m</em>",
+              "Pente décimale, m = montée / course"
+            ],
+            [
+              "<em>mm/m</em>",
+              "Millimètres par mètre – diminution en millimètres pour chaque mètre parcouru"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Convertissez d’abord les centimètres et les millimètres en mètres : divisez les centimètres par 100 et les millimètres par 1,000. Une montée de 80 millimètres vaut 0.08 mètres, et une course de 4 mètres reste 4 mètres — la déclivité est (0.08/4) × 100 = 2%."
+        }
+      ]
+    },
+    {
+      "id": "how-to",
+      "h2": "Comment utiliser le Calculateur de pente métrique",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Saisir des mesures métriques"
+        },
+        {
+          "type": "p",
+          "text": "Saisissez la montée et son unité, puis la course et son unité. Les unités peuvent différer : une montée en millimètres et une course en mètres conviennent, car la calculatrice convertit les deux en mètres avant de les diviser."
+        },
+        {
+          "type": "h3",
+          "text": "Lecture millimètres par mètre"
+        },
+        {
+          "type": "p",
+          "text": "Le résultat montre la chute en millimètres par mètre : multipliez la pente décimale par 1,000. Une pente 2% est 20 mm/m, ce qui signifie que la surface chute de 20 millimètres pour chaque mètre de course."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Exemples de calculateur de pente métrique",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Chaque exemple ci-dessous montre le calcul complet. Sélectionnez &ldquo;Try This Sample&rdquo; pour le charger dans la calculatrice ci-dessus."
+        },
+        {
+          "type": "example",
+          "title": "Exemple 1 — Une montée de 0.5 mètre sur 10 mètres",
+          "given": "Étant donné : montée = 0.5 m, course = 10 m.",
+          "steps": [
+            "Pente = 0.5 / 10 = 0.05.",
+            "Déclivité = 0.05 × 100 = 5%.",
+            "Angle = arctan(0.05) = 2.86°.",
+            "Millimètres par mètre : 0.05 × 1,000 = 50 mm/m."
+          ],
+          "answer": "Réponse : Tente 5 % à 2.86°, 50 mm/m.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "10",
+            "y2": "0.5"
+          },
+          "mode": "metric"
+        },
+        {
+          "type": "example",
+          "title": "Exemple 2 — Une chute millimétrique 80 sur des mètres 4",
+          "given": "Étant donné : chute = 80 mm, distance = 4 m.",
+          "steps": [
+            "Convertissez la chute en mètres : 80 / 1,000 = 0.08 m.",
+            "Pente = 0.08 / 4 = 0.02.",
+            "Déclivité = 0.02 × 100 = 2%.",
+            "Angle = arctan(0.02) = 1.15°.",
+            "Millimètres par mètre : 0.02 × 1,000 = 20 mm/m."
+          ],
+          "answer": "Réponse : Tente 2 % à 1.15°, 20 mm/m.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "4",
+            "y2": "0.08"
+          },
+          "mode": "metric"
+        },
+        {
+          "type": "example",
+          "title": "Exemple 3 — À partir de 20 mm/m",
+          "given": "Étant donné : pente = 20 mm/m.",
+          "steps": [
+            "Convertir en pente décimale : m = 20 / 1,000 = 0.02.",
+            "Déclivité = 0.02 × 100 = 2%.",
+            "Angle = arctan(0.02) = 1.15°.",
+            "Ratio : 1 / 0.02 = 50, donc le ratio est 1:50."
+          ],
+          "answer": "Réponse : 20 mm/m = 2% = 1.15° = 1:50.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "50",
+            "y2": "1"
+          },
+          "mode": "metric"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Cas particuliers et limitations",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "L'unité de montée et l'unité de course peuvent différer — la calculatrice convertit d'abord les deux en mètres. Ce qui compte, c'est que chaque mesure indique correctement sa propre unité."
+        },
+        {
+          "type": "p",
+          "text": "Lorsque la course est nulle, la pente n'est pas définie. Lorsque la montée est nulle, la pente est de 0% et la surface est plane."
+        },
+        {
+          "type": "p",
+          "text": "Le pourcentage de pente est sans unité : 5% est 5%, qu'il soit calculé en 0.5 m sur 10 m ou en 1.64 pi sur 32.8 pi. Seule la façon dont la pente est écrite localement diffère : mm/m en Europe, po/pi aux États-Unis, pourcentage partout."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Calculatrices associées",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Calculateur de pente",
+              "href": "/",
+              "description": "trouver la pente d’une droite à partir de deux points, d’une équation, ou de la montée et de la course."
+            },
+            {
+              "name": "Calculateur de pente à partir d’un tableau et d’un graphique",
+              "href": "/table-slope-calculator/",
+              "description": "trouvez la pente à partir d'un tableau de valeurs, vérifiez si les points sont colinéaires et lisez les pentes des intervalles."
+            },
+            {
+              "name": "Calculateur de pente en pieds et pouces",
+              "href": "/feet-inches-slope-calculator/",
+              "description": "travailler avec des mesures en pieds et en pouces."
+            },
+            {
+              "name": "Calculateur de conversion de pente",
+              "href": "/slope-conversion-calculator/",
+              "description": "convertir entre degrés, pourcentage, rapport et pouces par pied."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Questions fréquentes",
+    "items": [
+      {
+        "question": "Comment calculer la pente en mètres ?",
+        "answer": "Divisez la montée en mètres par la course en mètres et multipliez par 100 pour obtenir le pourcentage de déclivité. Par exemple, une élévation de 0.5 mètres sur une course de 10 mètres est (0.5/10) × 100 = 5 %."
+      },
+      {
+        "question": "Que signifie mm/m pour la pente ?",
+        "answer": "Les millimètres par mètre vous indiquent de combien de millimètres la surface monte ou descend pour chaque mètre de distance horizontale. Par exemple, 20 mm/m signifie que la surface chute de 20 millimètres (2 cm) pour chaque mètre de course, soit une pente 2%."
+      },
+      {
+        "question": "Comment convertir mm/m en pourcentage ?",
+        "answer": "Diviser par 10 : pourcentage = mm/m ÷ 10. Une pente de 20 mm/m est 2% et 50 mm/m est 5%."
+      },
+      {
+        "question": "Comment convertir mm/m en po/pi ?",
+        "answer": "Multipliez par 0.012 : po/pi = mm/m × 0.012. Par exemple, 20 mm/m équivaut à 0.24 pouces/pied, soit environ ¼ pouces par pied. Pour aller dans l’autre sens, multipliez po/pi par 83.33."
+      },
+      {
+        "question": "Le pourcentage de déclivité est-il le même partout dans le monde ?",
+        "answer": "Oui. La déclivité en pourcentage est la montée sur la course multipliée par 100, elle donne donc la même valeur dans n’importe quel système d’unités. Une pente de 5% est de 5%, qu’elle soit calculée comme 0.5 m sur 10 m ou comme 1.64 pi sur 32.8 pi."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Comment utiliser le Calculateur de pente métrique",
+    "steps": [
+      {
+        "name": "Saisir des mesures métriques",
+        "text": "Saisissez la montée et son unité, puis la course et son unité. Les unités peuvent différer : une montée en millimètres et une course en mètres conviennent, car la calculatrice convertit les deux en mètres avant de les diviser."
+      },
+      {
+        "name": "Lecture millimètres par mètre",
+        "text": "Le résultat montre la chute en millimètres par mètre : multipliez la pente décimale par 1,000. Une pente 2% est 20 mm/m, ce qui signifie que la surface chute de 20 millimètres pour chaque mètre de course."
+      }
+    ]
+  },
+  "tryIt": "Essayer cet exemple",
+  "breadcrumbs": [
+    {
+      "label": "Accueil",
+      "href": "/"
+    },
+    {
+      "label": "Calculateur de pente métrique"
+    }
+  ],
+  "authorNote": "<strong>Auteur : James Smith</strong><br />\nLe contenu mathématique de cette page suit les <a href=\"/editorial-policy/\">normes éditoriales</a> de CalculatorSlope : les formules sont vérifiées, les exemples sont tirés de la calculatrice elle-même et les cas particuliers sont indiqués clairement."
+}

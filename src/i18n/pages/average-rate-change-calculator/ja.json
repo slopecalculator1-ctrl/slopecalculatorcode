@@ -1,0 +1,321 @@
+{
+  "slug": "average-rate-change-calculator",
+  "title": "平均変化率計算機 – ステップとグラフ 2027",
+  "description": "2027年、区間または2点間の関数の平均変化率を計算します。f(a)、f(b)、Δx、Δy、割線、ステップを確認できます。",
+  "h1": "平均変化率計算機",
+  "lead": "この**平均変化率計算機**は、区間または2点間の関数の平均変化率を求めます。両端点での関数値、xとf(x)の変化量、割線、完全なステップバイステップの計算過程を確認できます。",
+  "calculator": {
+    "ui": {
+      "heading": "平均変化率計算機",
+      "modeTabsLabel": "計算機モード",
+      "functionTab": "関数 + 区間",
+      "twoPointsTab": "2点",
+      "functionLabel": "関数 f(x)",
+      "functionHint": "xの関数を入力してください。例: x^2、2x + 3、sin(x)、sqrt(x)。対応: + − × ÷ ^、かっこ、sin、cos、tan、sqrt、abs、log、ln、exp、pi、e。",
+      "aLabel": "a（区間の開始）",
+      "bLabel": "b（区間の終了）",
+      "labelA": "a",
+      "labelFa": "f(a)",
+      "labelB": "b",
+      "labelFb": "f(b)",
+      "inputFormatHint": "数値、小数、または分数を入力してください。端点は異なる必要があり、関数は両端点で定義されていなければなりません。",
+      "twoPointsHint": "2つの端点のx値と、それらの点での関数値を入力してください。平均変化率は、関数値の変化をxの変化で割ったものです。",
+      "firstPointLegend": "第1の点 (a, f(a))",
+      "secondPointLegend": "第2の点 (b, f(b))",
+      "calculate": "変化率を計算",
+      "reset": "リセット",
+      "tryExample": "例を試す",
+      "resultsHeading": "結果",
+      "resultEmpty": "関数と区間を入力して平均変化率を計算してください。",
+      "resultLabel": "平均変化率",
+      "primaryNote": "区間の平均変化率 — 割線の傾きであり、瞬間変化率ではありません。",
+      "copyButton": "結果をコピー",
+      "graphSummary": "グラフ",
+      "zoomIn": "拡大",
+      "zoomOut": "縮小",
+      "graphReset": "グラフをリセット",
+      "detailsSummary": "詳細な結果",
+      "resFunctionLabel": "関数",
+      "resFaLabel": "f(a)",
+      "resFbLabel": "f(b)",
+      "resDeltaXLabel": "xの変化（Δx）",
+      "resDeltaYLabel": "f(x)の変化（Δy）",
+      "resRateLabel": "平均変化率",
+      "resRateDecimalLabel": "平均変化率（小数）",
+      "stepsHeading": "ステップバイステップの解法",
+      "stepsEmpty": "計算ステップは、平均変化率を計算した後にここに表示されます。",
+      "copySuccess": "クリップボードにコピーしました。",
+      "copyFailed": "コピーに失敗しました — 結果を手動で選択してください。",
+      "copyTitle": "平均変化率計算機 — CalculatorSlope",
+      "errorEmpty": "上の入力を確認してください — 平均変化率はまだ計算できません。",
+      "graphDescEmpty": "グラフはまだ表示されていません。有効な値を入力して関数を描きます。",
+      "statusReset": "計算機がリセットされました。値を入力して平均変化率を計算してください。",
+      "graphAriaLabel": "インタラクティブな関数グラフ",
+      "graphTitle": "関数グラフ",
+      "graphDescription": "関数と、2つの区間の端点を通る割線を示すインタラクティブなグラフ。端点を曲線に沿ってドラッグして区間を変更するか、点にフォーカスした状態で矢印キーを使用してください。",
+      "graphRateLabel": "平均変化率 = {rate}",
+      "graphEndpointAriaDraggable": "端点{tag}（{x}, {y}）。曲線に沿って移動するには矢印キーを使用してください。",
+      "graphEndpointAriaStatic": "端点{tag}（{x}, {y}）",
+      "graphEmptyText": "関数と区間を入力してグラフを描きます。"
+    },
+    "templates": {
+      "errorEndpointsEqual": "区間の端点は異なる必要があります。",
+      "errorFunctionUndefined": "関数は、区間の端点の一方または両方で未定義です。",
+      "errorEndpointA": "端点a: {error}",
+      "errorEndpointB": "端点b: {error}",
+      "stepNumberedTitle": "ステップ{n}: {title}",
+      "stepTitleIdentifyPoints": "2点を特定する",
+      "stepIdentifyPointsDetail": "区間はa = {a}からb = {b}までで、f(a) = {fa}、f(b) = {fb}です。2点は({a}, {fa})と({b}, {fb})です。",
+      "stepTitleRateFormula": "平均変化率の公式を書く",
+      "rateFormula": "平均変化率 = [f(b) − f(a)] / (b − a)",
+      "stepRateFormulaDetail": "平均変化率は、関数値の変化をxの変化で割ったものです。",
+      "stepTitleSubstitute": "値を代入する",
+      "stepSubstituteSub": "[f(b) − f(a)] / (b − a) = ({fb} − {fa}) / ({b} − {a})。",
+      "stepSubstituteDetail": "f(a)とf(b)を端点での関数値に置き換えます。",
+      "stepTitleChanges": "変化量を計算する",
+      "stepChangesSub": "Δy = f(b) − f(a) = {deltaY}、Δx = b − a = {deltaX}。",
+      "stepChangesDetail": "Δyは関数値の変化、Δxは区間の長さです。",
+      "stepTitleDivide": "割って結果を述べる",
+      "stepDivideSub": "平均変化率 = Δy / Δx = {deltaY} / {deltaX} = {rate}。",
+      "stepDivideDetail": "これは区間の平均変化率であり、割線の傾きです。1点での瞬間変化率ではありません。",
+      "stepDivideResult": "平均変化率 = {rate}。",
+      "stepTitleIdentifyFunction": "関数と区間を特定する",
+      "stepIdentifyFunctionDetail": "関数はf(x) = {fn}で、区間は[{a}, {b}]です。",
+      "stepTitleEvaluate": "端点で関数を評価する",
+      "stepEvaluateSub": "f({a}) = {fa}、f({b}) = {fb}。",
+      "stepEvaluateDetail": "両端点は関数の定義域内になければなりません。そうでない場合、平均変化率は計算できません。",
+      "stepSubstituteFunctionDetail": "f(a)とf(b)をステップ2で求めた値に置き換えます。",
+      "primaryDecimal": "小数近似: {value}",
+      "graphDescFunction": "f(x) = {fn}のグラフ。({ax}, {ay})と({bx}, {by})を通る割線があります。平均変化率は{rate}です。",
+      "graphDescTwoPoints": "点({ax}, {ay})と({bx}, {by})のグラフ。2点間の割線があります。平均変化率は{rate}です。",
+      "resFunction": "f(x) = {fn}",
+      "resFa": "f({a}) = {fa}",
+      "resFb": "f({b}) = {fb}",
+      "statusRate": "平均変化率は{rate}です。",
+      "copyFunction": "関数: f(x) = {fn}",
+      "copyModeTwoPoints": "モード: 2点",
+      "copyInterval": "区間: [{a}, {b}]",
+      "copyValues": "f(a) = {fa}、f(b) = {fb}",
+      "copyDeltas": "Δx = {dx}、Δy = {dy}",
+      "copyRate": "平均変化率: {rate}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "平均変化率計算機の図: f(x) = x²、区間[1, 3]での平均変化率4",
+          "caption": "平均変化率計算機 — f(x) = x²、区間[1, 3]での平均変化率4",
+          "height": 300,
+          "src": "/images/average-rate-change-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "区間における関数の平均変化率は、関数の値が平均してどれだけ速く変化するかを表します。xが区間の一端から他端へ移動するにつれての変化です。これは関数値の変化をxの変化で割ったもので、直線上の2点間の傾きと同じ考え方を、直線ではなく区間における関数に適用したものです。",
+          "type": "p"
+        },
+        {
+          "text": "グラフでは、平均変化率は割線の傾きです。曲線上の2点(a, f(a))と(b, f(b))を結ぶ直線です。正の平均変化率は、区間全体で関数が上昇したことを意味し、負の場合は下降したこと、ゼロの場合は開始時と同じ値で終わったことを意味します。",
+          "type": "p"
+        }
+      ],
+      "h2": "平均変化率とは？",
+      "id": "what-is-average-rate-of-change"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "\\text{平均変化率} = \\frac{f(b) - f(a)}{b - a}",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "記号",
+            "意味"
+          ],
+          "rows": [
+            [
+              "<em>f(x)</em>",
+              "変化率を測定する関数"
+            ],
+            [
+              "<em>a</em>",
+              "区間の開始（最初のx値）"
+            ],
+            [
+              "<em>b</em>",
+              "区間の終了（2番目のx値）"
+            ],
+            [
+              "<em>f(a), f(b)</em>",
+              "端点での関数値"
+            ],
+            [
+              "<em>&Delta;y = f(b) &minus; f(a)</em>",
+              "関数値の変化"
+            ],
+            [
+              "<em>&Delta;x = b &minus; a</em>",
+              "区間の長さ（ゼロであってはなりません）"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "端点は異なる必要があり（a &ne; b）、関数は両端点で定義され、有限でなければなりません。結果は区間全体の平均です。区間の途中で関数がどのように振る舞ったかについては何も語りません。",
+          "type": "p"
+        }
+      ],
+      "h2": "平均変化率の公式",
+      "id": "average-rate-of-change-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "関数と区間から",
+          "type": "h3"
+        },
+        {
+          "text": "関数と区間モードを選択し、関数（例: x^2または2x + 3）を入力してから、端点aとbを入力し、変化率を計算を押します。計算機はf(a)とf(b)を評価し、公式に代入して、変化量&Delta;xと&Delta;yをグラフ上の割線とともに表示します。いずれかの端点を曲線に沿ってドラッグして区間を変更するか、端点を直接編集してください。",
+          "type": "p"
+        },
+        {
+          "text": "2点から",
+          "type": "h3"
+        },
+        {
+          "text": "2点モードを選択し、最初の点のaとf(a)、次に2番目の点のbとf(b)を入力します。平均変化率は(f(b) &minus; f(a)) / (b &minus; a) — 2点間の傾きです。関数値をすでに知っていて、関数自体を入力する必要がない場合にこのモードを使います。",
+          "type": "p"
+        }
+      ],
+      "h2": "平均変化率計算機の使い方",
+      "id": "how-to-calculate-average-rate-of-change"
+    },
+    {
+      "blocks": [
+        {
+          "text": "以下の各例は、完全な計算を示しています。上の計算機に読み込むには&ldquo;この例を試す&rdquo;を選択してください。",
+          "type": "p"
+        },
+        {
+          "html": "<div class=\"example-list\"><article class=\"example-card\"><h3>例1 — 二次関数</h3><p class=\"example-given\">与えられた条件: f(x) = x&sup2;、区間[1, 3]。</p><ol><li>端点で評価する: f(1) = 1&sup2; = 1、f(3) = 3&sup2; = 9。</li><li>公式に代入する: [f(3) &minus; f(1)] / (3 &minus; 1) = (9 &minus; 1) / (3 &minus; 1)。</li><li>変化量を計算する: &Delta;y = 8、&Delta;x = 2。</li><li>割る: 8 / 2 = 4。</li></ol><p><span class=\"example-answer\">答え: 平均変化率は4です。</span></p><button type=\"button\" class=\"btn btn-secondary\" data-rate-example=\"quadratic\">この例を試す</button></article><article class=\"example-card\"><h3>例2 — 一次関数、一定の変化率</h3><p class=\"example-given\">与えられた条件: f(x) = 2x + 3、区間[0, 4]。</p><ol><li>端点で評価する: f(0) = 3、f(4) = 2 &times; 4 + 3 = 11。</li><li>公式に代入する: [f(4) &minus; f(0)] / (4 &minus; 0) = (11 &minus; 3) / (4 &minus; 0)。</li><li>変化量を計算する: &Delta;y = 8、&Delta;x = 4。</li><li>割る: 8 / 4 = 2。</li></ol><p><span class=\"example-answer\">答え: 平均変化率は2です。一次関数は、どの区間でも同じ平均変化率になります。</span></p><button type=\"button\" class=\"btn btn-secondary\" data-rate-example=\"linear\">この例を試す</button></article><article class=\"example-card\"><h3>例3 — 2点</h3><p class=\"example-given\">与えられた条件: 点(0, 3)と(4, 11)。</p><ol><li>関数値の変化は&Delta;y = 11 &minus; 3 = 8です。</li><li>xの変化は&Delta;x = 4 &minus; 0 = 4です。</li><li>割る: 平均変化率 = &Delta;y / &Delta;x = 8 / 4 = 2。</li></ol><p><span class=\"example-answer\">答え: 平均変化率は2です。</span></p><button type=\"button\" class=\"btn btn-secondary\" data-rate-example=\"two-points\">この例を試す</button></article></div>",
+          "type": "html"
+        }
+      ],
+      "h2": "平均変化率計算機の例",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "平均変化率は区間にわたって測定され、そのグラフは2つの端点を通る割線です。瞬間変化率（微分係数）は1点で測定され、そのグラフはその点における接線です。両者は、関数が一次関数の場合、または区間が1点に縮む極限においてのみ一致します。この計算機は平均変化率のみを求めます。微分は計算しません。",
+          "type": "p"
+        }
+      ],
+      "h2": "平均変化率と瞬間変化率",
+      "id": "average-vs-instantaneous"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**端点が等しい。** a = bの場合、区間の長さはゼロで、公式はゼロで割ることになります。端点は異なる必要があります。",
+          "type": "p"
+        },
+        {
+          "text": "**端点で未定義。** aまたはbでfが未定義または有限でない場合（例: x = 0での1/x、負のxでのsqrt(x)）、その区間では平均変化率を計算できません。関数の定義域内の端点を選んでください。",
+          "type": "p"
+        },
+        {
+          "text": "**区間内の不連続性。** 両端点で関数が定義されていれば、途中でジャンプしても平均変化率は定義されます。ただし、その1つの数値は区間内の振る舞いについてほとんど何も語りません。グラフは、ギャップをまたいで結ぶのではなく、途切れたところで曲線を切ります。",
+          "type": "p"
+        },
+        {
+          "text": "**丸め。** 関数値は浮動小数点演算で計算されます。数桁の小数で正確に書けない結果には&asymp;が付けられ、丸めた値が正確な値として示されることはありません。",
+          "type": "p"
+        }
+      ],
+      "h2": "特殊なケースと制限",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "インタラクティブなグラフとステップバイステップの解法で、2点、方程式、または上昇と水平距離から傾きを求めます。",
+              "href": "/",
+              "name": "傾き計算機"
+            },
+            {
+              "description": "値の表から傾きを求め、点が同一直線上にあるかを確認し、区間の傾きを読み取ります。",
+              "href": "/table-slope-calculator/",
+              "name": "表とグラフによる傾き計算機"
+            },
+            {
+              "description": "2点から直線のあらゆる形を求めます。",
+              "href": "/line-equation-calculator/",
+              "name": "直線の方程式計算機"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "関連する計算機",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "よくある質問",
+    "items": [
+      {
+        "answer": "関数fの区間[a, b]における平均変化率は[f(b) − f(a)] / (b − a)です。関数値の変化をxの変化で割ったもので、関数のグラフ上の点(a, f(a))と(b, f(b))を結ぶ割線の傾きです。",
+        "question": "平均変化率とは何ですか？"
+      },
+      {
+        "answer": "平均変化率は区間全体を表します。2つの端点間の割線の傾きです。瞬間変化率（微分係数）は1点を表します。その点における接線の傾きです。区間が1点に縮むにつれて、平均変化率は瞬間変化率に近づきますが、両者は同じものではありません。",
+        "question": "平均変化率は瞬間変化率とどう違いますか？"
+      },
+      {
+        "answer": "f(a)またはf(b)が存在しないため、平均変化率は計算できません。例えば、f(x) = 1/xはx = 0で未定義であり、f(x) = sqrt(x)は負のxで未定義です。両端点が関数の定義域内にある区間を選んでください。",
+        "question": "関数が端点で未定義の場合、どうなりますか？"
+      },
+      {
+        "answer": "はい。負の平均変化率は、区間全体で関数が減少したことを意味し、平均変化率がゼロの場合はf(b) = f(a)であり、関数が途中で上がったり下がったりしても、開始時と同じ場所で終わったことを意味します。",
+        "question": "平均変化率は負またはゼロになることがありますか？"
+      },
+      {
+        "answer": "f(x) = 2x + 3のような一次関数では、グラフは傾き2の直線であるため、任意の2点間の割線はその直線そのものです。平均変化率はすべての区間で2であり、これは関数の傾きでもあります。",
+        "question": "一次関数の平均変化率が常に同じなのはなぜですか？"
+      },
+      {
+        "answer": "a = bの場合、公式は[f(a) − f(a)] / (a − a) = 0 / 0となり、定義されません。区間の端点は異なる必要があります。計算機は、数値を表示する代わりにこれをエラーとして報告します。",
+        "question": "2つの端点が同じ場合、どうなりますか？"
+      }
+    ]
+  },
+  "howto": {
+    "name": "平均変化率計算機の使い方",
+    "steps": [
+      {
+        "name": "関数と区間から",
+        "text": "関数と区間モードを選択し、関数（例: x^2または2x + 3）を入力してから、端点aとbを入力し、変化率を計算を押します。計算機はf(a)とf(b)を評価し、公式に代入して、変化量ΔxとΔyをグラフ上の割線とともに表示します。曲線に沿ってどちらかの端点をドラッグして区間を変更するか、端点を直接編集します。"
+      },
+      {
+        "name": "2点から",
+        "text": "2点モードを選択し、最初の点のaとf(a)、次に2番目の点のbとf(b)を入力します。平均変化率は(f(b) − f(a)) / (b − a) — 2点間の傾きです。関数値をすでに知っていて、関数自体を入力する必要がない場合にこのモードを使います。"
+      }
+    ]
+  },
+  "tryIt": "この例を試す",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "ホーム"
+    },
+    {
+      "label": "平均変化率計算機"
+    }
+  ],
+  "authorNote": "<strong>著者: James Smith</strong><br />\nこのページの数学コンテンツは、CalculatorSlopeの\n編集基準に従っています。公式は検証され、例は計算機自体から作成され、\n特殊なケースは明確に述べられています。"
+}

@@ -1,0 +1,655 @@
+{
+  "slug": "ada-ramp-calculator",
+  "title": "ADA Ramp Calculator – 1:12 Max Slope & Landings 2027",
+  "description": "Design a wheelchair ramp to ADA Standards 405 in 2027: minimum run at the 1:12 maximum slope, landings, and a full compliance check for an existing ramp.",
+  "h1": "ADA Ramp Calculator — 1:12 Maximum Slope",
+  "lead": "The **ADA Ramp Calculator** designs a wheelchair ramp to the ADA Standards for ramps (§405): the minimum run at the 1:12 maximum slope, the number of runs and landings, and a compliance check for an existing ramp.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "ADA ramp calculator",
+      "modeRise": "Total Rise",
+      "modeAvailableRun": "Available Run",
+      "modeCheck": "Check a Ramp",
+      "totalRiseLabel": "Total rise (inches)",
+      "totalRiseHint": "Enter the total height the ramp must climb, in inches.",
+      "availableRunLabel": "Available run (feet)",
+      "availableRunHint": "Enter the horizontal space available for the ramp, in feet.",
+      "riseInchesLabel": "Rise (inches)",
+      "checkRiseHint": "Enter the ramp rise in inches.",
+      "runInchesLabel": "Run (inches)",
+      "checkRunHint": "Enter the ramp run in inches.",
+      "calculateButton": "Calculate Ramp",
+      "modeLabel": "Calculator mode",
+      "resetButton": "Reset",
+      "tryExampleButton": "Try an Example",
+      "resultsHeading": "Result",
+      "copyButton": "Copy Result",
+      "graphSummary": "Graph",
+      "zoomInButton": "Zoom in",
+      "zoomOutButton": "Zoom out",
+      "graphResetButton": "Reset graph",
+      "detailsSummary": "Detailed results",
+      "stepsHeading": "Step-by-step solution",
+      "copyTitle": "ADA Ramp Calculator — CalculatorSlope",
+      "resultEmptyInitial": "Enter the total rise to calculate the minimum ADA ramp run.",
+      "stepsEmpty": "Calculation steps will appear here after you calculate the result.",
+      "graphTitle": "Slope graph",
+      "graphDescription": "Interactive graph showing the line through the two points. Drag a point to change it, or use the arrow keys when a point is focused.",
+      "graphAriaLabel": "Interactive coordinate graph",
+      "graphUndefinedSlopeLabel": "Undefined slope",
+      "graphEmptyText": "Enter two points to draw the line."
+    },
+    "templates": {
+      "inFt": "{p0} in/ft",
+      "uphill": "uphill",
+      "downhill": "downhill",
+      "level": "level",
+      "noLine": "no line",
+      "identifyTheRiseAndThe": "Identify the rise and the run",
+      "riseRun": "Rise = {p0}, run = {p1} ({p2}).",
+      "noUniqueLine": "No unique line",
+      "riseAndRunAreBoth": "Rise and run are both zero, so the two points are the same and no single slope exists.",
+      "divideRiseByRun": "Divide rise by run",
+      "mRiseRun": "m = rise / run",
+      "m0": "m = {p0} / 0",
+      "divisionByZeroIsNot": "Division by zero is not defined, so the slope is undefined. The line is vertical.",
+      "slopeUndefined": "Slope: undefined",
+      "divideRiseByRunTo": "Divide rise by run to get the slope",
+      "m": "m = {p0} / {p1} = {p2}",
+      "asADecimalM": "As a decimal, m ≈ {p0}.",
+      "asADecimalM2": "As a decimal, m = {p0}.",
+      "slopeM": "Slope m = {p0}",
+      "convertTheSlopeToA": "Convert the slope to a percent grade",
+      "gradeM100": "grade % = m × 100",
+      "grade100": "grade % = {p0} × 100 = {p1}",
+      "grade": "Grade: {p0}",
+      "convertTheSlopeToAn": "Convert the slope to an angle",
+      "θArctanM": "θ = arctan(m)",
+      "θArctan": "θ = arctan({p0}) = {p1}",
+      "theSignedAngleIsThe": "The signed angle is {p0}; the line inclination is {p1}.",
+      "angleSigned": "Angle: {p0} (signed)",
+      "slopeM2": "Slope (m)",
+      "decimalSlope": "Decimal slope",
+      "percentGrade": "Percent grade",
+      "signedAngle": "Signed angle",
+      "lineInclination": "Line inclination",
+      "ratio1N": "Ratio (1:N)",
+      "ratioHV": "Ratio (H:V)",
+      "inchesPerFoot": "Inches per foot",
+      "millimetresPerMetre": "Millimetres per metre",
+      "mmM": "{p0} mm/m",
+      "undefined": "Undefined",
+      "noLineIsDrawnRise": "No line is drawn: rise and run are both zero, so no unique line exists.",
+      "graphOfTheVerticalRise": "Graph of the vertical {p0}: rise {p1} with zero run. The slope is undefined.",
+      "graphOfTheAsA": "Graph of the {p0} as a right triangle with rise {p1} ",
+      "andRunTheSlopeIs": "and run {p0}. The slope is {p1} ",
+      "gradeSignedAngle": "({p0} grade, {p1} signed angle).",
+      "riseAndRunAreBoth2": "Rise and run are both zero, so there is no slope to calculate.",
+      "undefinedSlopeTheLineIs": "Undefined slope — the line is vertical. The slope is undefined because the horizontal change is zero.",
+      "zeroSlopeTheSurfaceIs": "Zero slope — the surface is level.",
+      "gradeSignedAngleInclination": "{p0} grade, {p1} ({p2} signed angle, {p3} inclination).",
+      "calculatorslope": "{p0} — CalculatorSlope",
+      "riseRun2": "Rise: {p0}, Run: {p1}",
+      "slope": "Slope: {p0} ({p1})",
+      "slope2": "Slope: {p0}",
+      "signedAngle2": "Signed angle: {p0}",
+      "ratio": "Ratio: {p0}",
+      "slopeRatio": "Slope ratio",
+      "slopeLength": "Slope length",
+      "riseOverRun": "rise over run",
+      "1Level": "1:∞ (level)",
+      "theSurfaceIsLevelThere": "The surface is level: there is no rise for any run, so the ratio has no finite N.",
+      "1UnitOfRiseFor": "1 unit of rise for every {p0} units of run ({p1} grade, {p2}).",
+      "percentGradeConvertedToA": "percent grade converted to a slope",
+      "convertThePercentGradeTo": "Convert the percent grade to a decimal slope",
+      "mPercent100": "m = percent / 100",
+      "m100": "m = {p0} / 100 = {p1}",
+      "decimalSlopeM": "Decimal slope m = {p0}",
+      "expressTheSlopeAsA": "Express the slope as a ratio",
+      "a0GradeIsLevel": "A 0% grade is level: there is no rise for any run, so the ratio has no finite N.",
+      "ratio1Level": "Ratio: 1:∞ (level)",
+      "1NWhereN1": "1:N, where N = 1 / m",
+      "n1": "N = 1 / {p0} = {p1}",
+      "ratioLevelNoRise": "Ratio: level (no rise)",
+      "gradeRatio": "{p0} grade = {p1} ratio ({p2}).",
+      "a0GradeIsLevel2": "A 0% grade is level, so there is no rise for any run.",
+      "a90AngleIsA": "A 90° angle is a vertical line, so it has no finite ratio. Enter an angle below 90°.",
+      "thatAngleHasNoDefined": "That angle has no defined slope. Enter an angle between −90° and 90°.",
+      "angleConvertedToASlope": "angle converted to a slope",
+      "convertTheAngleToA": "Convert the angle to a decimal slope",
+      "mTanΘ": "m = tan(θ)",
+      "mTan": "m = tan({p0}°) = {p1}",
+      "a0AngleIsLevel": "A 0° angle is level: there is no rise for any run, so the ratio has no finite N.",
+      "ratioGrade": "{p0} = {p1} ratio ({p2} grade).",
+      "a0AngleIsLevel2": "A 0° angle is level, so there is no rise for any run.",
+      "degrees": "Degrees",
+      "decimalSlopeM2": "Decimal slope (m)",
+      "risePer100Ft": "Rise per 100 ft",
+      "ft": "{p0} ft",
+      "signedAngleInclinationDecimalSlope": "{p0} signed angle ({p1} inclination), decimal slope {p2}{p3}.",
+      "ratio2": ", ratio {p0}",
+      "graphOfTheConvertedSlope": "Graph of the converted slope as a right triangle with rise {p0} ",
+      "overARunOf1": "over a run of 1. The slope is {p0} ",
+      "grade2": "({p0} grade, {p1}).",
+      "slopeConversionCalculatorSlope": "Slope conversion — CalculatorSlope",
+      "source": "Source: {p0}",
+      "degrees2": "Degrees: {p0}",
+      "percentGrade2": "Percent grade: {p0}",
+      "decimalSlope2": "Decimal slope: {p0}",
+      "inchesPerFoot2": "Inches per foot: {p0}",
+      "aZeroSlopeIsLevel": "A zero slope is level: there is no rise for any run, so the ratio has no finite N.",
+      "levelNoRise": "level (no rise)",
+      "a90AngleIsA2": "A 90° angle is a vertical line, so it has no finite slope to convert. Enter an angle below 90°.",
+      "convertDegreesToADecimal": "Convert degrees to a decimal slope",
+      "convertTheDecimalSlopeTo": "Convert the decimal slope to a percent grade",
+      "convertTheDecimalSlopeTo2": "Convert the decimal slope to an angle",
+      "angle": "Angle: {p0}",
+      "aRatioOf10": "A ratio of 1:0 would mean a vertical rise with no run. Enter a nonzero run.",
+      "convertTheRatioToA": "Convert the ratio to a decimal slope",
+      "m1N": "m = 1 / N",
+      "m1": "m = 1 / {p0} = {p1}",
+      "m2": "m = {p0}",
+      "convertInchesPerFootTo": "Convert inches per foot to a decimal slope",
+      "mInFt12": "m = (in/ft) / 12",
+      "m12": "m = {p0} / 12 = {p1}",
+      "grade3": "Grade",
+      "slopeGrade": "Slope grade",
+      "elevationChangeOverHorizontalDistance": "elevation change over horizontal distance",
+      "gradeSignedAngleInclinationFt": "{p0} grade = {p1} signed angle ({p2} inclination){p3}, {p4} ft of rise per 100 ft of run.",
+      "readTheRisePer100": "Read the rise per 100 units of run",
+      "risePer100Percent": "rise per 100 = percent",
+      "meansUnitsOfRisePer": "{p0} means {p1} units of rise per 100 units of run.",
+      "risePer100FtFt": "Rise per 100 ft: {p0} ft",
+      "heightAndDistanceSlope": "Height and distance slope",
+      "heightChangeOverHorizontalDistance": "height change over horizontal distance",
+      "findTheTrueSlopeLength": "Find the true slope length (hypotenuse)",
+      "lRise²Run²": "L = √(rise² + run²)",
+      "l²²": "L = √({p0}² + {p1}²) = √{p2} = {p3}",
+      "slopeLength2": "Slope length: {p0}",
+      "theHorizontalDistanceCannotBe": "The horizontal distance cannot be zero. Enter a nonzero distance.",
+      "multiplyTheSlopeByThe": "Multiply the slope by the horizontal distance",
+      "heightMDistance": "height = m × distance",
+      "height": "height = {p0} × {p1} = {p2}",
+      "heightChange": "Height change: {p0}",
+      "roofPitch": "Roof pitch",
+      "angle2": "Angle",
+      "rafterFactor": "Rafter factor",
+      "pitchGradeDecimalSlopeRafter": "{p0} pitch = {p1} grade, decimal slope {p2}, rafter factor {p3}.",
+      "convertThePitchToA": "Convert the pitch to a decimal slope",
+      "mX12": "m = X / 12",
+      "findTheRafterFactor": "Find the rafter factor",
+      "rafterFactor1M²": "rafter factor = √(1 + m²)",
+      "rafterFactor1²": "rafter factor = √(1 + {p0}²) = {p1}",
+      "multiplyTheHorizontalRunBy": "Multiply the horizontal run by the rafter factor to get the rafter length along the slope.",
+      "rafterFactor2": "Rafter factor: {p0}",
+      "graphOfTheRoofSlope": "Graph of the roof slope as a right triangle with rise {p0} ",
+      "overA12InchRun": "over a 12-inch run ({p0} pitch, {p1}).",
+      "roofPitchCalculatorSlope": "Roof pitch — CalculatorSlope",
+      "pitch": "Pitch: {p0}",
+      "theHorizontalRunCannotBe": "The horizontal run cannot be zero. Enter a nonzero run in feet.",
+      "rafterLength": "Rafter length",
+      "forAPitchOverA": "For a {p0} pitch over a {p1} ft horizontal run: total rise {p2} ft, angle {p3}.",
+      "horizontalRun": "Horizontal run",
+      "totalRise": "Total rise",
+      "multiplyTheRunByThe": "Multiply the run by the rafter factor",
+      "rafterLengthRunRafterFactor": "rafter length = run × rafter factor",
+      "rafterLengthFt": "rafter length = {p0} × {p1} = {p2} ft",
+      "rafterLengthFt2": "Rafter length: {p0} ft",
+      "findTheTotalRise": "Find the total rise",
+      "totalRiseRunM": "total rise = run × m",
+      "totalRiseFt": "total rise = {p0} × {p1} = {p2} ft",
+      "totalRiseFt2": "Total rise: {p0} ft",
+      "rampSlope": "Ramp slope",
+      "rampLength": "Ramp length",
+      "findTheRampLengthHypotenuse": "Find the ramp length (hypotenuse)",
+      "l²²2": "L = √({p0}² + {p1}²) = {p2}",
+      "rampLength2": "Ramp length: {p0}",
+      "enterAPositiveTotalRise": "Enter a positive total rise in inches.",
+      "minimumHorizontalRun": "Minimum horizontal run",
+      "atTheADAMaximumSlope": "At the ADA maximum slope of 1:12 (8.33%, 4.76°), a {p0} in rise needs at least {p1} in ({p2} ft) of horizontal run.",
+      "in": "{p0} in",
+      "maximumSlope": "Maximum slope",
+      "inFt2": "{p0} in ({p1} ft)",
+      "rampSurfaceLength": "Ramp surface length",
+      "runsNeeded": "Runs needed",
+      "intermediateLandings": "Intermediate landings",
+      "totalFootprintWithLandings": "Total footprint with landings",
+      "minimumClearWidth": "Minimum clear width",
+      "36In": "36 in",
+      "maximumCrossSlope": "Maximum cross slope",
+      "handrails": "Handrails",
+      "requiredOnBothSidesRise": "Required on both sides (rise over 6 in)",
+      "notRequiredBy4058": "Not required by §405.8 (rise 6 in or less)",
+      "applyTheADAMaximumSlope": "Apply the ADA maximum slope of 1:12",
+      "minimumRunRise12": "minimum run = rise × 12",
+      "minimumRun12In": "minimum run = {p0} × 12 = {p1} in",
+      "minimumRunInFt": "Minimum run: {p0} in ({p1} ft)",
+      "splitTheRiseIntoRuns": "Split the rise into runs of at most 30 in",
+      "runsCeilRise30": "runs = ceil(rise / 30)",
+      "runsCeil30": "runs = ceil({p0} / 30) = {p1}",
+      "ada4056LimitsThe": "ADA §405.6 limits the rise of any single run to 30 inches. Each run after the first needs a level landing.",
+      "runIntermediateLanding": "{p0} run{p1}, {p2} intermediate landing{p3}",
+      "findTheRampSurfaceLength": "Find the ramp surface length",
+      "l²²In": "L = √({p0}² + {p1}²) = {p2} in",
+      "surfaceLengthIn": "Surface length: {p0} in",
+      "addTheLandingsToGet": "Add the landings to get the total footprint",
+      "footprintRunIntermediateTopBottom": "footprint = run + (intermediate + top + bottom landings) × 60 in",
+      "footprint60In": "footprint = {p0} + {p1} × 60 = {p2} in",
+      "landingsAreAtLeast60": "Landings are at least 60 inches long (§405.7): one at the top, one at the bottom, and one between runs.",
+      "totalFootprintInFt": "Total footprint: {p0} in ({p1} ft)",
+      "graphOfTheADARamp": "Graph of the ADA ramp as a right triangle with rise {p0} in ",
+      "overAMinimumRunOf": "over a minimum run of {p0} in (1:12 slope, 8.33%, 4.76°).",
+      "adaRampCalculatorSlope": "ADA ramp — CalculatorSlope",
+      "totalRiseIn": "Total rise: {p0} in",
+      "minimumRunAt112": "Minimum run at 1:12: {p0} in ({p1} ft)",
+      "runsIntermediateLandings": "Runs: {p0}, intermediate landings: {p1}",
+      "totalFootprintWithLandingsIn": "Total footprint with landings: {p0} in",
+      "enterAPositiveAvailableRun": "Enter a positive available run in feet.",
+      "maximumRiseAt112": "Maximum rise at 1:12",
+      "withFtOfRunAvailable": "With {p0} ft of run available, the highest rise that stays at or below the ADA maximum slope of 1:12 is {p1} in ({p2} ft).",
+      "availableRun": "Available run",
+      "ftIn": "{p0} ft ({p1} in)",
+      "maximumRise": "Maximum rise",
+      "landingNeeded": "Landing needed",
+      "yesRiseOver30In": "Yes — rise over 30 in needs an intermediate landing",
+      "noRiseIs30In": "No — rise is 30 in or less",
+      "convertTheAvailableRunTo": "Convert the available run to inches",
+      "ft12In": "{p0} ft × 12 = {p1} in",
+      "theRiseAndTheRun": "The rise and the run must be in the same unit before dividing.",
+      "maximumRiseRun12": "maximum rise = run / 12",
+      "maximumRise12In": "maximum rise = {p0} / 12 = {p1} in",
+      "maximumRiseIn": "Maximum rise: {p0} in",
+      "checkThe30InchLimit": "Check the 30-inch limit per run",
+      "oneRunAllowsAtMost": "one run allows at most 30 in of rise (§405.6)",
+      "inIsOver30In": "{p0} in is over 30 in, so the ramp needs at least one intermediate landing.",
+      "inIsWithinThe30": "{p0} in is within the 30 in limit, so a single run is enough.",
+      "graphOfTheSteepestADA": "Graph of the steepest ADA ramp that fits the available run: rise {p0} in ",
+      "overInOfRun1": "over {p0} in of run (1:12 slope, 8.33%).",
+      "availableRunFt": "Available run: {p0} ft",
+      "maximumRiseAt1122": "Maximum rise at 1:12: {p0} in",
+      "enterAPositiveRiseIn": "Enter a positive rise in inches.",
+      "enterAPositiveRunIn": "Enter a positive run in inches.",
+      "complianceCheck": "Compliance check",
+      "compliant": "Compliant",
+      "notCompliant": "Not compliant",
+      "thisRampSSlopeIs": "This ramp's slope is {p0} ({p1}), which is at or below the ADA maximum of 1:12 (8.33%).",
+      "thisRampSSlopeIs2": "This ramp's slope is {p0} ({p1}), steeper than the ADA maximum of 1:12 (8.33%). The run is {p2} in short.",
+      "rise": "Rise",
+      "run": "Run",
+      "actualSlope": "Actual slope",
+      "actualAngle": "Actual angle",
+      "adaMaximumSlope": "ADA maximum slope",
+      "minimumRunRequired": "Minimum run required",
+      "verdict": "Verdict",
+      "compliantWith4052Slope": "Compliant with §405.2 (slope only)",
+      "notCompliantRunIsIn": "Not compliant — run is {p0} in short",
+      "maximumRisePerRun": "Maximum rise per run",
+      "30In4056": "30 in (§405.6)",
+      "36In4055": "36 in (§405.5)",
+      "calculateTheActualSlope": "Calculate the actual slope",
+      "m3": "m = {p0} / {p1} = {p2} ({p3})",
+      "actualSlope2": "Actual slope: {p0}",
+      "calculateTheMinimumRunThe": "Calculate the minimum run the ADA allows",
+      "minimumRunIn": "Minimum run: {p0} in",
+      "compareTheActualRunWith": "Compare the actual run with the minimum",
+      "inInSoTheSlope": "{p0} in ≥ {p1} in, so the slope is at or below 1:12.",
+      "inInSoTheSlope2": "{p0} in < {p1} in, so the slope is steeper than 1:12 by {p2} in of run.",
+      "thisCheckCoversTheRunning": "This check covers the running slope only. Width, cross slope, landings, handrails, and edge protection must also meet ADA §405 — check the current ADA Standards.",
+      "verdictCompliantSlopeOnly": "Verdict: compliant (slope only)",
+      "verdictNotCompliant": "Verdict: not compliant",
+      "graphOfTheCheckedRamp": "Graph of the checked ramp as a right triangle with rise {p0} in ",
+      "overARunOfIn": "over a run of {p0} in ({p1} grade).",
+      "adaRampComplianceCheckCalculatorSlope": "ADA ramp compliance check — CalculatorSlope",
+      "riseInRunIn": "Rise: {p0} in, Run: {p1} in",
+      "actualSlope3": "Actual slope: {p0} ({p1})",
+      "verdict2": "Verdict: {p0}",
+      "compliantSlopeOnly": "Compliant (slope only)",
+      "roadGrade": "Road grade",
+      "risePerMile": "Rise per mile",
+      "ftMi": "{p0} ft/mi",
+      "findTheRisePerMile": "Find the rise per mile",
+      "risePerMileGrade5": "rise per mile = grade × 5,280 ft",
+      "risePerMile5280": "rise per mile = {p0} × 5,280 = {p1} ft",
+      "risePerMileFtMi": "Rise per mile: {p0} ft/mi",
+      "graphOfTheRoadGrade": "Graph of the road grade as a right triangle with rise {p0} ",
+      "overARunOf12": "over a run of 1 ({p0} grade, {p1}).",
+      "theDistanceCannotBeZero": "The distance cannot be zero. Enter a nonzero distance in feet.",
+      "drainageGrade": "Drainage grade",
+      "dropOverDistance": "drop over distance",
+      "falling": "falling",
+      "fallPerFoot": "Fall per foot",
+      "fallPer10Ft": "Fall per 10 ft",
+      "graphOfTheDrainageFall": "Graph of the drainage fall as a right triangle with a drop of {p0} in ",
+      "overFtGrade": "over {p0} ft ({p1} grade).",
+      "dropNeeded": "Drop needed",
+      "aGradeOverFtNeeds": "A {p0} grade over {p1} ft needs a drop of {p2} in ({p3} ft).",
+      "multiplyTheSlopeByThe2": "Multiply the slope by the distance in feet",
+      "dropFtMDistanceFt": "drop (ft) = m × distance (ft)",
+      "dropFt": "drop = {p0} × {p1} = {p2} ft",
+      "dropIn": "Drop: {p0} in",
+      "thePipeLengthCannotBe": "The pipe length cannot be zero. Enter a nonzero length in feet.",
+      "pipeSlope": "Pipe slope",
+      "pipeLengthAlongTheSlope": "Pipe length along the slope",
+      "dropOverPipeLength": "drop over pipe length",
+      "graphOfThePipeFall": "Graph of the pipe fall as a right triangle with a drop of {p0} in ",
+      "enterAPositivePipeRun": "Enter a positive pipe run in feet.",
+      "totalDrop": "Total drop",
+      "commonGuidanceForAInch": "Common guidance for a {p0}-inch pipe is {p1} in/ft ({p2} grade). Over {p3} ft that is a total drop of {p4} in. Check the local plumbing code — this is guidance, not a code requirement.",
+      "takeTheCommonGuidanceFor": "Take the common guidance for this pipe size",
+      "inchPipeInFtIs": "{p0}-inch pipe: {p1} in/ft is the commonly used minimum fall.",
+      "thisIsCommonGuidanceNot": "This is common guidance, not a code citation. Plumbing codes vary by jurisdiction — check the local code.",
+      "multiplyTheFallPerFoot": "Multiply the fall per foot by the run",
+      "totalDropInFtRun": "total drop = (in/ft) × run (ft)",
+      "totalDropIn": "total drop = {p0} × {p1} = {p2} in",
+      "totalDropIn2": "Total drop: {p0} in",
+      "convertTheFallToA": "Convert the fall to a percent grade",
+      "gradeInFt12100": "grade % = (in/ft ÷ 12) × 100",
+      "grade12100": "grade % = ({p0} ÷ 12) × 100 = {p1}",
+      "landscapeGrade": "Landscape grade",
+      "feetAndInchesSlope": "Feet and inches slope",
+      "riseOverRunInInches": "rise over run in inches",
+      "riseTotal": "Rise (total)",
+      "in2": "{p0} ({p1} in)",
+      "runTotal": "Run (total)",
+      "metricSlope": "Metric slope",
+      "slopeLengthM": "Slope length (m)",
+      "riseOverRunInMetres": "rise over run in metres",
+      "risePer100M": "Rise per 100 m",
+      "m4": "{p0} m",
+      "fallPer10M": "Fall per 10 m",
+      "mm": "{p0} mm",
+      "graphOfTheMetricSlope": "Graph of the metric slope as a right triangle with rise {p0} m ",
+      "overARunOfM": "over a run of {p0} m ({p1} grade).",
+      "checkTheInputsAboveThe": "Check the inputs above — the result cannot be calculated yet.",
+      "noGraphIsShownYet": "No graph is shown yet. Enter valid values to draw the slope.",
+      "enterValuesToCalculateThe": "Enter values to calculate the result.",
+      "calculatorResetEnterValuesTo": "Calculator reset. Enter values to calculate the result.",
+      "statusResult": "{label}: {value}.",
+      "copiedToClipboard": "Copied to clipboard.",
+      "copyFailedSelectTheResults": "Copy failed — select the results manually.",
+      "graphRunLabel": "Run: {run}",
+      "graphRiseLabel": "Rise: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphPointAriaDraggable": "Point {point} at ({x}, {y}). Use arrow keys to move it.",
+      "graphPointAriaStatic": "Point {point} at ({x}, {y})",
+      "graphPointValueText": "({x}, {y})",
+      "graphPointLabel": "{point} ({x}, {y})"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is",
+      "h2": "What Is an ADA Ramp?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/ada-ramp-calculator-diagram.svg",
+          "alt": "ADA Ramp Calculator diagram: 1:12 maximum slope — 30 in rise needs a 30 ft run",
+          "caption": "ADA Ramp Calculator — 1:12 maximum slope — 30 in rise needs a 30 ft run",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "The ADA Standards for Accessible Design, section 405, set the requirements for ramps on accessible routes. A ramp run may have a running slope no steeper than 1:12 — one inch of rise for every 12 inches of run, which is an 8.33% grade at 4.76°. The rise of any single run is limited to 30 inches, so taller rises need level landings between runs."
+        },
+        {
+          "type": "p",
+          "text": "The same section limits the cross slope to 1:48, requires a clear width of at least 36 inches, and requires handrails on both sides when the rise is over 6 inches. This calculator applies the slope and rise limits to find the minimum run, the number of runs, and the landings, and it checks an existing ramp against the 1:12 maximum."
+        }
+      ]
+    },
+    {
+      "id": "formula",
+      "h2": "ADA Ramp Formulas",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{minimum run} = \\text{rise} \\times 12 \\quad \\text{and} \\quad \\text{runs} = \\left\\lceil \\frac{\\text{rise}}{30} \\right\\rceil"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Symbol",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "<em>rise</em>",
+              "Total vertical rise in inches"
+            ],
+            [
+              "<em>minimum run</em>",
+              "Shortest horizontal run allowed at the 1:12 maximum slope, in inches"
+            ],
+            [
+              "<em>runs</em>",
+              "Number of ramp runs — each run allows at most 30 inches of rise (§405.6)"
+            ],
+            [
+              "<em>1:12</em>",
+              "ADA maximum running slope (§405.2): 8.33% grade, 4.76°"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The total footprint adds the landings: one at the top, one at the bottom, and one between runs, each at least 60 inches long (§405.7). A 36-inch rise needs 432 inches of run and one intermediate landing, giving a total footprint of 432 + 3 × 60 = 612 inches, or 51 feet."
+        }
+      ]
+    },
+    {
+      "id": "how-to",
+      "h2": "How to Use the ADA Ramp Calculator",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "From the Total Rise"
+        },
+        {
+          "type": "p",
+          "text": "Choose the Total Rise mode and enter the total height the ramp must climb, in inches. The calculator gives the minimum horizontal run at 1:12, the ramp surface length, the number of runs, the intermediate landings, and the total footprint with landings."
+        },
+        {
+          "type": "h3",
+          "text": "From the Available Run"
+        },
+        {
+          "type": "p",
+          "text": "Choose the Available Run mode and enter the horizontal space available, in feet. The calculator gives the highest rise that stays at or below 1:12, and whether that rise needs an intermediate landing."
+        },
+        {
+          "type": "h3",
+          "text": "Checking an Existing Ramp"
+        },
+        {
+          "type": "p",
+          "text": "Choose the Check a Ramp mode and enter the ramp’s rise and run in inches. The calculator gives the actual slope and ratio, the minimum run the ADA allows, and whether the slope complies with §405.2."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "ADA Ramp Calculator Examples",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Each example below shows the full calculation. Select &ldquo;Try This Example&rdquo; to load it into the calculator above."
+        },
+        {
+          "type": "example",
+          "title": "Example 1 — A 30-inch rise",
+          "given": "Given: total rise = 30 in.",
+          "steps": [
+            "Minimum run = 30 × 12 = 360 in (30 ft).",
+            "Runs = ceil(30 / 30) = 1, so no intermediate landing is needed.",
+            "Surface length = √(30² + 360²) = 361.25 in.",
+            "Footprint with top and bottom landings = 360 + 2 × 60 = 480 in (40 ft)."
+          ],
+          "answer": "Answer: minimum run 30 ft, one run, surface length 361.25 in.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "360",
+            "y2": "30"
+          },
+          "mode": "rise"
+        },
+        {
+          "type": "example",
+          "title": "Example 2 — A 36-inch rise",
+          "given": "Given: total rise = 36 in.",
+          "steps": [
+            "Minimum run = 36 × 12 = 432 in (36 ft).",
+            "Runs = ceil(36 / 30) = 2, so one intermediate landing is needed.",
+            "Each run climbs 18 in over 216 in of run.",
+            "Footprint with landings = 432 + 3 × 60 = 612 in (51 ft)."
+          ],
+          "answer": "Answer: minimum run 36 ft, two runs, one intermediate landing, 51 ft total.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "432",
+            "y2": "36"
+          },
+          "mode": "rise"
+        },
+        {
+          "type": "example",
+          "title": "Example 3 — Checking an existing ramp",
+          "given": "Given: rise = 9 in, run = 100 in.",
+          "steps": [
+            "Actual slope = 9 / 100 = 0.09, which is a 9% grade.",
+            "Ratio: 1 / 0.09 = 11.1, so the ratio is 1:11.1.",
+            "Minimum run at 1:12 = 9 × 12 = 108 in.",
+            "The run is 100 in, which is 8 in short — the ramp does not comply."
+          ],
+          "answer": "Answer: 9% slope, not compliant — the run is 8 in short of 1:12.",
+          "values": {
+            "x1": "0",
+            "y1": "0",
+            "x2": "100",
+            "y2": "9"
+          },
+          "mode": "rise"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Special Cases and Limitations",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "This page summarizes ADA Standards §405 for calculation purposes. It is not legal advice, and it does not approve a design. Requirements should be checked against the current ADA Standards, and local codes may add further requirements."
+        },
+        {
+          "type": "p",
+          "text": "The compliance check covers the running slope only. Width, cross slope, landings, handrails, edge protection, and surfaces must also meet §405 — a ramp that passes the slope check can still fail on another requirement."
+        },
+        {
+          "type": "p",
+          "text": "In existing buildings where 1:12 is not possible because of space limits, the ADA allows steeper slopes for short rises: 1:10 for rises up to 6 inches, and 1:8 for rises up to 3 inches. New construction must always meet 1:12."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Related Calculators",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Slope Calculator",
+              "href": "/",
+              "description": "find the slope of a line from two points, an equation, or rise and run."
+            },
+            {
+              "name": "Slope Percentage Calculator",
+              "href": "/slope-percentage-calculator/",
+              "description": "convert a slope to a percentage, or a percentage back to a decimal slope."
+            },
+            {
+              "name": "Slope to Degrees Calculator",
+              "href": "/slope-to-degrees-calculator/",
+              "description": "convert a slope to an angle in degrees, or an angle to a slope."
+            },
+            {
+              "name": "Ramp Slope Calculator",
+              "href": "/ramp-slope-calculator/",
+              "description": "calculate the grade, angle, and length of any ramp."
+            },
+            {
+              "name": "Slope Grade Calculator",
+              "href": "/slope-grade-calculator/",
+              "description": "work with percent grade directly."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Frequently Asked Questions",
+    "items": [
+      {
+        "question": "What is the maximum ADA slope for a wheelchair ramp?",
+        "answer": "The maximum running slope is 1:12 — 1 inch of rise for every 12 inches of horizontal run, an 8.33% grade at 4.76° (ADA §405.2). This is the steepest slope allowed for new construction."
+      },
+      {
+        "question": "How long should a ramp be for a 30-inch rise?",
+        "answer": "At 1:12, a 30-inch rise needs 360 inches (30 feet) of horizontal run. The ramp surface length is √(30² + 360²) = 361.25 inches. A single run is enough, since 30 inches is the maximum rise per run."
+      },
+      {
+        "question": "When are landings required on an ADA ramp?",
+        "answer": "A level landing is required at the top and bottom of every ramp, every 30 inches of rise, and at every change of direction. Landings are at least 60 inches long and as wide as the ramp."
+      },
+      {
+        "question": "Does the ADA require handrails on ramps?",
+        "answer": "Yes, on both sides of any ramp run with a rise greater than 6 inches (§405.8). Handrails are 34 to 38 inches high and extend 12 inches beyond the top and bottom of the ramp."
+      },
+      {
+        "question": "What is the maximum cross slope for an ADA ramp?",
+        "answer": "The cross slope — the slope across the width of the ramp — may not be steeper than 1:48, which is a 2.08% grade (§405.3)."
+      },
+      {
+        "question": "What is the minimum clear width of an ADA ramp?",
+        "answer": "The clear width is 36 inches minimum, measured between handrails where they are provided (§405.5)."
+      },
+      {
+        "question": "Are steeper slopes ever allowed under the ADA?",
+        "answer": "Only in existing buildings where a 1:12 slope is not possible because of space limits: 1:10 for rises up to 6 inches, and 1:8 for rises up to 3 inches. New construction must always meet 1:12."
+      }
+    ]
+  },
+  "howto": {
+    "name": "How to Use the ADA Ramp Calculator",
+    "steps": [
+      {
+        "name": "From the Total Rise",
+        "text": "Choose the Total Rise mode and enter the total height the ramp must climb, in inches. The calculator gives the minimum horizontal run at 1:12, the ramp surface length, the number of runs, the intermediate landings, and the total footprint with landings."
+      },
+      {
+        "name": "From the Available Run",
+        "text": "Choose the Available Run mode and enter the horizontal space available, in feet. The calculator gives the highest rise that stays at or below 1:12, and whether that rise needs an intermediate landing."
+      },
+      {
+        "name": "Checking an Existing Ramp",
+        "text": "Choose the Check a Ramp mode and enter the ramp’s rise and run in inches. The calculator gives the actual slope and ratio, the minimum run the ADA allows, and whether the slope complies with §405.2."
+      }
+    ]
+  },
+  "tryIt": "Try This Example",
+  "breadcrumbs": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "ADA Ramp Calculator"
+    }
+  ],
+  "authorNote": "<strong>Author: James Smith</strong><br />\nMathematical content on this page follows the CalculatorSlope\n<a href=\"/editorial-policy/\">editorial standards</a>: formulas are\nverified, examples are worked from the calculator itself, and\nspecial cases are stated plainly.",
+  "webAppName": "ADA Ramp Calculator"
+}

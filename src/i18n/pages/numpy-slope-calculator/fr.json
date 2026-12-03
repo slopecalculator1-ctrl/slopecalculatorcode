@@ -1,0 +1,391 @@
+{
+  "slug": "numpy-slope-calculator",
+  "title": "Calculateur de pente NumPy – Pente, ordonnée et R² avec polyfit 2027",
+  "description": "Calculez la pente à la façon NumPy en 2027 : l’ajustement des moindres carrés de np.polyfit(x, y, 1). Saisissez des points de données, obtenez la pente, l’ordonnée à l’origine, R² et copiez le code exécutable.",
+  "h1": "Calculateur de pente NumPy",
+  "lead": "Le **Calculateur de pente NumPy** calcule la pente à la manière NumPy. Entrez vos points de données et la calculatrice correspond à la ligne des moindres carrés – exactement ce que <code>np.polyfit(x, y, 1)</code> calcule – et vous montre le code Python exécutable pour les mêmes nombres.",
+  "calculator": {
+    "ui": {
+      "graphBestFitLabel": "Ligne la mieux adaptée",
+      "graphEmptyText": "Entrez au moins deux points pour dessiner le nuage de points.",
+      "calculatorHeading": "Calculateur de pente NumPy",
+      "modeLabel": "Mode calculatrice",
+      "modeData": "Points de données",
+      "modeTwoPoints": "Deux points",
+      "pointsLabel": "Points de données (x, y)",
+      "pointsHint": "Entrez un point par ligne sous la forme x, y — par exemple \"1, 1.9\". Les nombres, décimales et fractions sont acceptés.",
+      "hintTwoPoints": "Entrez deux points pour calculer la pente entre eux. Avec exactement deux points, np.polyfit renvoie la ligne exacte qui les traverse.",
+      "pointALegend": "Point A",
+      "pointBLegend": "Point B",
+      "inputHint": "Entrez un nombre, un nombre décimal ou une fraction.",
+      "calculateButton": "Calculer la pente",
+      "resetButton": "Réinitialiser",
+      "tryExampleButton": "Essayez un exemple",
+      "codeTitle": "Code Python pour ces numéros",
+      "copyCodeButton": "Copier le code",
+      "codeHint": "Exécutez ce code dans Python avec NumPy installé et il imprime la même pente et la même ordonnée à l’origine indiquées ci-dessus.",
+      "resultsHeading": "Résultat",
+      "resultEmptyInitial": "Entrez des points de données pour calculer la pente.",
+      "resultLabel": "Pente (np.polyfit)",
+      "copyButton": "Copier le résultat",
+      "graphSummary": "Graphique",
+      "detailsSummary": "Résultats détaillés",
+      "detailSlope": "Pente (exacte)",
+      "detailIntercept": "Interception Y (exacte)",
+      "detailEquation": "Ligne ajustée",
+      "detailRSquared": "R²",
+      "detailCorrelation": "Corrélation (r)",
+      "detailPointsUsed": "Points utilisés",
+      "stepsHeading": "Solution étape par étape",
+      "stepsEmpty": "Les étapes de calcul apparaîtront ici après avoir calculé la pente."
+    },
+    "templates": {
+      "lineEnterEachPointAs": "Ligne {p0} : saisissez chaque point sous la forme x, y (par exemple \"1, 1.9\").",
+      "line": "Ligne {p0} : {p1}",
+      "enterAtLeastTwoPoints": "Entrez au moins deux points, un par ligne.",
+      "step1ReadTheData": "Étape 1 : lire les données dans deux tableaux",
+      "thereArePointsInNumPy": "Il y a des points {p0}. Dans NumPy, ils deviennent x = {p1} et y = {p2}.",
+      "n": "N = {p0}",
+      "step2FitWithNp": "Étape 2 : Ajuster avec np.polyfit(x, y, 1)",
+      "mNΣxyΣxΣyNΣx²Σx": "m = (NΣxy − ΣxΣy) / (NΣx² − (Σx)²)",
+      "npPolyfitWithDegree1": "np.polyfit avec le degré 1 s'adapte à y = mx + b par les moindres carrés : il choisit la pente et l'origine qui minimisent la somme des carrés résiduels. La formule ci-dessus est ce qu'il calcule en interne.",
+      "slopeInterceptNpPolyfitX": "pente, origine = np.polyfit(x, y, 1)",
+      "step3StateTheSlope": "Étape 3 : énoncer la pente et l’ordonnée à l’origine",
+      "theFittedSlopeIsAnd": "La pente ajustée est {p0} et l'ordonnée à l'origine est {p1}.",
+      "slopeIntercept": "Pente = {p0}, Interception = {p1}",
+      "step4CheckTheFit": "Étape 4 : Vérifiez l'ajustement avec R²",
+      "r²1SSresSStot": "R² = 1 − SSres / SStot",
+      "allYValuesAreEqual": "Toutes les valeurs y sont égales, il n’y a donc aucune variation de y que la ligne puisse expliquer. R² n'est pas défini ici, pas 0 ou 1.",
+      "r²MeansAboutOfThe": "R² = {p0} signifie qu'environ {p1} % de la variation de y est expliquée par la ligne ajustée.",
+      "r²IsUndefinedAllY": "R² n'est pas défini (toutes les valeurs y sont égales).",
+      "r²": "R² = {p0}",
+      "enterTwoDistinctPointsTo": "Entrez deux points distincts pour déterminer une ligne unique.",
+      "theSlopeIsUndefinedBecause": "La pente n'est pas définie car le changement horizontal est nul.",
+      "step1ApplyTheSlope": "Étape 1 : Appliquer la formule de pente",
+      "mY₂Y₁X₂X₁": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "m": "m = ({p0} − {p1}) / ({p2} − {p3})",
+      "theRiseIsAndThe": "La montée est {p0} et la course est {p1}.",
+      "m2": "m = {p0}",
+      "step2FindTheIntercept": "Étape 2 : Trouver l’ordonnée à l’origine",
+      "bY₁MX₁": "b = y₁ − m·x₁",
+      "b": "b = {p0} − {p1} × {p2}",
+      "theInterceptIsTheY": "L'ordonnée à l'origine est la valeur y à l'endroit où la ligne croise l'axe y.",
+      "b2": "b = {p0}",
+      "step3CompareWithNp": "Étape 3 : comparer avec np.polyfit",
+      "withExactlyTwoPointsNp": "Avec exactement deux points, np.polyfit(x, y, 1) renvoie la ligne exacte qui les traverse, ce qui donne la même pente et la même ordonnée. R² est 1 car les deux points se trouvent exactement sur la ligne.",
+      "r²1": "{p0}, R² = 1",
+      "scatterPlotWithBestFit": "Nuage de points avec la ligne la mieux ajustée",
+      "scatterPlotOfTheData": "Nuage de points des points de données avec la ligne la mieux ajustée des moindres carrés. Faites glisser un point pour le modifier ou utilisez les touches fléchées lorsqu'un point est mis au point.",
+      "checkTheInputsAboveThe": "Vérifiez les entrées ci-dessus – la pente ne peut pas encore être calculée.",
+      "noScatterPlotIsShown": "Aucun nuage de points n'est encore affiché. Entrez des valeurs valides pour dessiner les points.",
+      "interceptTheFittedLineIs": "Interception : {p0} — la ligne ajustée est {p1}.",
+      "nearPerfectFitThePoints": "Ajustement presque parfait : les points se trouvent presque exactement sur la ligne ajustée, comme le rapporte np.polyfit.",
+      "moderateFitTheLineCaptures": "Ajustement modéré : la ligne capture la tendance, avec une dispersion autour d'elle.",
+      "weakFitAStraightLine": "Ajustement faible – une ligne droite n’explique qu’une partie de la variation.",
+      "theFittedLineIsHorizontal": "La ligne ajustée est horizontale car chaque valeur y est la même.",
+      "undefined": "Indéfini",
+      "scatterPlotOfPointsWith": "Nuage de points de points {p0} avec la ligne la mieux ajustée {p1}. ",
+      "r²IsUndefinedBecauseAll": "R² n'est pas défini car toutes les valeurs y sont égales.",
+      "r²2": "R² = {p0}.",
+      "slopeIs": "La pente est {p0}.",
+      "enterDataPointsToCalculate": "Entrez des points de données pour calculer la pente.",
+      "calculatorResetEnterValuesTo": "Réinitialisation de la calculatrice. Entrez des valeurs pour calculer la pente.",
+      "copiedToClipboard": "Copié dans le presse-papiers.",
+      "copyFailedSelectTheText": "Échec de la copie : sélectionnez le texte manuellement.",
+      "numpySlopeCalculatorCalculatorSlope": "Calculateur de pente NumPy — CalculatorSlope",
+      "points": "Points : {p0}",
+      "slope": "Pente : {p0}",
+      "intercept": "Interception : {p0}",
+      "equation": "Équation : {p0}",
+      "r²UndefinedAllYValues": "R² : non défini (toutes les valeurs y sont égales)",
+      "r²3": "R² : {p0}",
+      "methodLeastSquaresTheSame": "Méthode : moindres carrés, identique à np.polyfit(x, y, 1).",
+      "graphPointAriaDraggable": "Pointez {n} sur ({x}, {y}). Utilisez les touches fléchées pour le déplacer.",
+      "graphPointAriaStatic": "Pointez {n} sur ({x}, {y})",
+      "graphPointValueText": "({x}, {y})",
+      "graphPointLabel": "P{n} ({x}, {y})"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-numpy-slope",
+      "h2": "Qu'est-ce qu'une pente NumPy ?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/numpy-slope-calculator-diagram.svg",
+          "alt": "Diagramme du calculateur de pente NumPy : pente np.polyfit 2.01, R² = 0.9974",
+          "caption": "Calculateur de pente NumPy — pente np.polyfit 2.01, R² = 0.9974",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Dans NumPy, la pente d'un ensemble de données est généralement la pente de la ligne la mieux ajustée des moindres carrés, renvoyée par <code>np.polyfit(x, y, 1)</code>. Le <code>1</code> est le degré du polynôme : une droite, y = mx + b. La fonction renvoie les deux coefficients, la pente en premier et l'origine en second. Contrairement à la pente exacte entre deux points, la pente polyfit est la mieux adaptée à l'ensemble de l'ensemble de données : avec trois points dispersés ou plus, aucune ligne ne les traverse tous."
+        },
+        {
+          "type": "p",
+          "text": "Cette calculatrice effectue la même arithmétique des moindres carrés dans votre navigateur, de sorte que sa pente, son ordonnée à l’origine et R² correspondent à ce que polyfit renvoie pour les mêmes données. Le bloc de code Python sur la page utilise toujours les nombres actuellement dans la calculatrice et sa sortie imprimée correspond au résultat ci-dessus – exécutez-le dans Python pour vérifier."
+        }
+      ]
+    },
+    {
+      "id": "numpy-slope-formula",
+      "h2": "Formule des moindres carrés (ce que calcule polyfit)",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "<code>np.polyfit(x, y, 1)</code> minimise la somme des carrés des résidus. La pente renvoyée est :"
+        },
+        {
+          "type": "formula",
+          "tex": "m = \\frac{N\\sum xy - \\sum x \\sum y}{N\\sum x^2 - (\\sum x)^2}"
+        },
+        {
+          "type": "formula",
+          "tex": "b = \\bar{y} - m\\bar{x}"
+        },
+        {
+          "type": "formula",
+          "tex": "R^2 = 1 - \\frac{SS_{res}}{SS_{tot}}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Symbole",
+            "Signification"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Pente renvoyée par np.polyfit(x, y, 1) comme premier coefficient"
+            ],
+            [
+              "<em>b</em>",
+              "Interception renvoyée par np.polyfit(x, y, 1) comme deuxième coefficient"
+            ],
+            [
+              "<em>N</em>",
+              "Nombre de points de données"
+            ],
+            [
+              "<em>x&#772;, &#375;</em>",
+              "Moyenne des valeurs x et moyenne des valeurs y"
+            ],
+            [
+              "<em>R&sup2;</em>",
+              "Coefficient de détermination, de 0 à 1 (indéfini lorsque toutes les valeurs y sont égales)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "numpy-methods",
+      "h2": "Méthodes NumPy pour la pente",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "NumPy et SciPy proposent plusieurs façons d'obtenir une pente et répondent à différentes questions :"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Méthode",
+            "Fonction",
+            "Idéal pour"
+          ],
+          "rows": [
+            [
+              "np.polyfit",
+              "<code>polyfit(x, y, 1)</code>",
+              "Une seule pente la mieux adaptée ; renvoie [pente, ordonnée à l’origine]"
+            ],
+            [
+              "np.gradient",
+              "<code>gradient(y, x)</code>",
+              "Pente point par point (dérivée numérique) utilisant les différences centrales"
+            ],
+            [
+              "régression de ligne scipy",
+              "<code>linregress(x, y)</code>",
+              "Statistiques complètes : pente, ordonnée à l'origine, r, valeur p, erreur standard"
+            ],
+            [
+              "np.linalg.lstsq",
+              "<code>lstsq(A, y)</code>",
+              "Moindres carrés généraux, incluant plusieurs variables"
+            ],
+            [
+              "np.diff",
+              "<code>diff(y) / diff(x)</code>",
+              "Pente entre chaque paire de points consécutifs"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "<code>np.polyfit</code> et <code>linregress</code> donnent la même pente. <code>np.gradient</code> et <code>np.diff</code> donnent un type de réponse différent (une pente en chaque point ou entre chaque paire) plutôt qu'une pente la mieux ajustée pour l'ensemble de l'ensemble de données."
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "h2": "Comment utiliser le Calculateur de pente NumPy",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Ajuster les points de données"
+        },
+        {
+          "type": "p",
+          "text": "En mode Points de données, entrez un point par ligne sous la forme x, y. La calculatrice ajuste la ligne des moindres carrés et met à jour le bloc de code Python en conséquence. Faites glisser un point sur le nuage de points pour le modifier ou utilisez les touches fléchées lorsqu'un point est mis au point."
+        },
+        {
+          "type": "h3",
+          "text": "Deux points"
+        },
+        {
+          "type": "p",
+          "text": "En mode Deux points, entrez deux points. Avec exactement deux points, polyfit renvoie la ligne exacte qui les traverse, donc la pente est la même que celle de la montée sur course et R² est 1."
+        },
+        {
+          "type": "h3",
+          "text": "Copiez le code"
+        },
+        {
+          "type": "p",
+          "text": "Utilisez Copier le code pour copier l'extrait Python de vos données actuelles, puis exécutez-le dans Python avec NumPy installé. La pente et l’ordonnée à l’origine imprimées correspondront à la calculatrice."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Exemples de calculateur de pente NumPy",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Chaque exemple ci-dessous montre le calcul complet. Sélectionnez &ldquo;Try This Sample&rdquo; pour le charger dans la calculatrice ci-dessus."
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"example-list\">\n<article class=\"example-card\">\n<h3>Exemple 1 — polyfit sur cinq points</h3>\n<p class=\"example-given\">\nÉtant donné : x = [1, 2, 3, 4, 5], y = [1.9, 4.1, 5.8, 8.2, 9.9].\n</p>\n<ol>\n<li>\nLes sommes sont N = 5, &Sigma;x = 15, &Sigma;y = 29.9,\n&Sigma;xy = 109.8, &Sigma;x&sup2; = 55.\n</li>\n<li>\nPente : m = (5 × 109.8 − 15 × 29.9) / (5 × 55 − 15&sup2;)\n= 100.5 / 50 = 2.01.\n</li>\n<li>\nInterception : b = 5.98 − 2.01 × 3 = −0.05. R² ≈ 0.9974.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nRéponse : pente 2.01, ordonnée à l’origine −0.05, R² ≈ 0.9974.\nL'exécution de np.polyfit sur les mêmes tableaux imprime la pente :\n2.0100 et ordonnée à l’origine : −0.0500.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-numpy\ndata-mode=\"data\"\ndata-points=\"1, 1.9;2, 4.1;3, 5.8;4, 8.2;5, 9.9\"\n>\nEssayez cet exemple\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Exemple 2 — Deux points</h3>\n<p class=\"example-given\">\nÉtant donné : (1, 2) et (4, 8).\n</p>\n<ol>\n<li>\nPente : m = (8 − 2) / (4 − 1) = 6 / 3 = 2.\n</li>\n<li>\nInterception : b = 2 − 2 × 1 = 0, donc la ligne est y = 2x.\n</li>\n<li>\nAvec deux points, polyfit renvoie la ligne exacte et\nR² = 1.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nRéponse : pente 2, ordonnée à l’origine 0, y = 2x, R² = 1.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-numpy\ndata-mode=\"two-points\"\n>\nEssayez cet exemple\n</button>\n</article>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Cas particuliers et limitations",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Deux points.** polyfit avec deux points renvoie la ligne exacte qui les traverse, et R² = 1. La régression et la pente exacte concordent."
+        },
+        {
+          "type": "p",
+          "text": "**Tous y sont égaux.** La ligne ajustée est horizontale avec une pente de 0 et R² n'est pas défini — il n'y a aucune variation de y à expliquer."
+        },
+        {
+          "type": "p",
+          "text": "**Tous x sont égaux.** Les points se trouvent sur une ligne verticale. polyfit ne peut pas s'adapter à une ligne unique, et la calculatrice le dit au lieu d'afficher une pente."
+        },
+        {
+          "type": "p",
+          "text": "**Données non linéaires.** Un ajustement degré-1 n'est pas le bon modèle pour les données courbes. Utilisez polyfit avec un degré plus élevé, ou np.gradient pour la pente locale en chaque point."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Calculatrices associées",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Calculateur de pente",
+              "href": "/",
+              "description": "trouver la pente exacte entre deux points, à partir d'une équation ou à partir de la montée et de la course."
+            },
+            {
+              "name": "Calculateur de pente à partir d’un tableau et d’un graphique",
+              "href": "/table-slope-calculator/",
+              "description": "trouvez la pente à partir d'un tableau de valeurs, vérifiez si les points sont colinéaires et lisez les pentes des intervalles."
+            },
+            {
+              "name": "Calculateur de régression linéaire",
+              "href": "/linear-regression-calculator/",
+              "description": "la ligne la mieux ajustée, R², la corrélation et les résidus pour n'importe quel ensemble de données."
+            },
+            {
+              "name": "Toutes les calculatrices de pente",
+              "href": "/calculators/",
+              "description": "parcourez tous les outils de ce site Web."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Questions fréquentes",
+    "items": [
+      {
+        "question": "Que calcule réellement np.polyfit(x, y, 1) ?",
+        "answer": "Il ajuste un polynôme de degré 1 — une ligne droite y = mx + b — aux données par moindres carrés et renvoie les coefficients [pente, ordonnée à l'origine]. La pente est la pente des moindres carrés : la valeur qui minimise la somme des carrés des distances verticales entre les points et la ligne. Cette calculatrice effectue exactement le même calcul, son résultat correspond donc à polyfit pour les mêmes données."
+      },
+      {
+        "question": "Quelle est la différence entre polyfit et linregress ?",
+        "answer": "np.polyfit renvoie uniquement les coefficients (pente et intercept), tandis que scipy.stats.linregress renvoie également la valeur r, la valeur p et l'erreur type. Les deux calculent la même pente en utilisant les moindres carrés. Utilisez polyfit pour une pente rapide ; utilisez linregress lorsque vous avez également besoin des mesures statistiques."
+      },
+      {
+        "question": "Comment calculer la pente pour les données non linéaires avec NumPy ?",
+        "answer": "Utilisez np.gradient() pour la pente en chaque point, ou np.polyfit(x, y, n) avec n supérieur à 1 pour un ajustement polynomial. np.gradient utilise les différences centrales pour calculer dy/dx à chaque point de données, donnant une pente locale qui varie le long de la courbe. Pour les données exponentielles, ajustez log(y) à x pour le linéariser en premier."
+      },
+      {
+        "question": "Que me dit R² sur la pente ?",
+        "answer": "R² mesure dans quelle mesure le modèle linéaire avec cette pente s'adapte aux données. R² = 1.0 signifie que tous les points se situent exactement sur la ligne. R² = 0 signifie que la pente n'a aucune valeur prédictive. R² au-dessus de 0.95 est une relation linéaire forte. Un R² faible ne signifie pas que la pente est fausse, cela signifie que les données peuvent ne pas être linéaires."
+      },
+      {
+        "question": "Comment utiliser np.diff pour trouver la pente ?",
+        "answer": "Utilisez pentes = np.diff(y) / np.diff(x) pour calculer la pente entre chaque paire de points consécutifs. Cela donne (n − 1) valeurs de pente pour n points de données. C'est la dérivée numérique la plus simple mais elle est plus sensible au bruit que np.gradient. Utilisez np.gradient pour des résultats plus fluides, ou polyfit pour une seule pente la mieux adaptée."
+      },
+      {
+        "question": "Dois-je installer NumPy pour utiliser cette calculatrice ?",
+        "answer": "Non. Cette calculatrice fonctionne entièrement dans votre navigateur et effectue la même arithmétique des moindres carrés que Polyfit. Le bloc de code Python sur la page est destiné à être utilisé dans votre propre environnement, où NumPy doit être installé (pip install numpy)."
+      },
+      {
+        "question": "Pourquoi l'exemple de code change-t-il lorsque je modifie les données ?",
+        "answer": "Le bloc de code affiche toujours le code des nombres actuellement dans la calculatrice, de sorte que la sortie imprimée dans les commentaires correspond toujours au résultat ci-dessus. Copiez-le et exécutez-le dans Python pour vérifier la calculatrice par rapport au vrai NumPy."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Comment utiliser le Calculateur de pente NumPy",
+    "steps": [
+      {
+        "name": "Ajuster les points de données",
+        "text": "En mode Points de données, entrez un point par ligne sous la forme x, y. La calculatrice ajuste la ligne des moindres carrés et met à jour le bloc de code Python en conséquence. Faites glisser un point sur le nuage de points pour le modifier ou utilisez les touches fléchées lorsqu'un point est mis au point."
+      },
+      {
+        "name": "Deux points",
+        "text": "En mode Deux points, entrez deux points. Avec exactement deux points, polyfit renvoie la ligne exacte qui les traverse, donc la pente est la même que celle de la montée sur course et R² est 1."
+      },
+      {
+        "name": "Copiez le code",
+        "text": "Utilisez Copier le code pour copier l'extrait Python de vos données actuelles, puis exécutez-le dans Python avec NumPy installé. La pente et l’ordonnée à l’origine imprimées correspondront à la calculatrice."
+      }
+    ]
+  },
+  "tryIt": "Essayer cet exemple",
+  "breadcrumbs": [
+    {
+      "label": "Accueil",
+      "href": "/"
+    },
+    {
+      "label": "Calculateur de pente NumPy"
+    }
+  ],
+  "authorNote": "<strong>Auteur : James Smith</strong><br />\nLe contenu mathématique de cette page suit les <a href=\"/editorial-policy/\">normes éditoriales</a> de CalculatorSlope : les formules sont vérifiées, les exemples sont tirés de la calculatrice elle-même et les cas particuliers sont indiqués clairement."
+}

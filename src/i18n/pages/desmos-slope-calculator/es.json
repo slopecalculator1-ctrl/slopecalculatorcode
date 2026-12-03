@@ -1,0 +1,443 @@
+{
+  "slug": "desmos-slope-calculator",
+  "title": "Calculadora de pendiente Desmos – Puntos, ecuaciones y gráficas 2027",
+  "description": "Halla la pendiente al estilo Desmos en 2027: a partir de dos puntos, de una ecuación lineal o para rectas paralelas y perpendiculares. Arrastra puntos en la gráfica interactiva.",
+  "h1": "Calculadora de pendiente Desmos",
+  "lead": "La **Calculadora de pendiente Desmos** encuentra la pendiente en la forma Desmos (desde dos puntos, desde una ecuación lineal o para líneas paralelas y perpendiculares) con un gráfico que se puede arrastrar y que se actualiza a medida que trabaja.",
+  "introBlocks": [
+    {
+      "type": "lead",
+      "text": "Esta página **no está afiliada a Desmos** y no ejecuta la calculadora gráfica Desmos. Enseña el mismo método y realiza los mismos cálculos aquí, por lo que puedes comprobar el resultado sin salir de la página."
+    }
+  ],
+  "calculator": {
+    "ui": {
+      "graphTitle": "Gráfica de pendiente",
+      "graphDescription": "Gráfico interactivo que muestra la línea que pasa por los dos puntos. Arrastra un punto para cambiarlo o use las teclas de flecha cuando un punto esté enfocado.",
+      "graphAriaLabel": "Gráfica de coordenadas interactiva",
+      "graphUndefinedSlopeLabel": "Pendiente no definida",
+      "graphEmptyText": "Introduce dos puntos para trazar la recta.",
+      "graphDualGivenLabel": "Línea dada (discontinua)",
+      "graphDualResultLabel": "Nueva línea (sólida)",
+      "graphDualEmptyText": "Introduce una pendiente y un punto para dibujar las líneas.",
+      "calculatorHeading": "Calculadora de pendiente Desmos",
+      "modeLabel": "Modo de calculadora",
+      "modeTwoPoints": "Dos puntos",
+      "modeEquation": "Ecuación",
+      "modeParallelPerp": "Paralelo y perpendicular",
+      "graphModeHint": "Consejo: arrastra los puntos en el gráfico o haz clic en el gráfico para mover el punto más cercano. Las coordenadas a continuación se actualizan automáticamente.",
+      "pointALegend": "Punto A",
+      "pointBLegend": "Punto B",
+      "inputHint": "Introduce un número, un decimal o una fracción.",
+      "equationLabel": "ecuación lineal",
+      "equationHint": "Introduce una ecuación como y = 2x + 1, y = −1/2x + 3, 2x + 4y = 12 o x = 4.",
+      "ppHint": "Encuentra una recta paralela o perpendicular a una recta dada que pasa por un punto.",
+      "ppEquationLabel": "linea dada",
+      "ppEquationHint": "Introduce una ecuación lineal como y = 3x + 1 o x = 4.",
+      "ppLegend": "La nueva línea es",
+      "ppParallelLabel": "Paralelo a la línea dada",
+      "ppPerpendicularLabel": "Perpendicular a la recta dada",
+      "throughXLabel": "A través de X",
+      "throughYLabel": "A través de Y",
+      "calculateButton": "Calcular pendiente",
+      "resetButton": "Restablecer",
+      "tryExampleButton": "Probar un ejemplo",
+      "resultsHeading": "Resultado",
+      "resultEmptyInitial": "Introduce las coordenadas de dos puntos para calcular la pendiente.",
+      "resultLabel": "Pendiente",
+      "copyButton": "Copiar resultado",
+      "graphSummary": "Gráfica",
+      "detailsSummary": "Resultados detallados",
+      "stepsHeading": "Solución paso a paso",
+      "stepsEmpty": "Los pasos del cálculo aparecerán aquí después de calcular la pendiente."
+    },
+    "templates": {
+      "noUniqueLine": "Sin línea única",
+      "pointA": "Punto A",
+      "pointB": "Punto B",
+      "slope": "Pendiente",
+      "lineEquation": "Ecuación lineal",
+      "step1CompareTheTwo": "Paso 1: Compara los dos puntos",
+      "bothPointsAreTwoIdentical": "Ambos puntos son {p0}. Dos puntos idénticos no determinan una línea única: infinitas líneas pasan por un solo punto.",
+      "noUniqueLineSoThere": "No hay una línea única, por lo que no hay pendiente que calcular.",
+      "step1ApplyTheSlope": "Paso 1: aplicar la fórmula de pendiente",
+      "mY₂Y₁X₂X₁": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "m": "m = ({p0} − {p1}) / ({p2} − {p3})",
+      "theRiseIsAndThe": "La subida es {p0} y el recorrido es {p1}.",
+      "mIsUndefined": "m no está definido",
+      "m2": "m = {p0}",
+      "step2WriteTheEquation": "Paso 2: Escribe la ecuación de la recta.",
+      "theRunIs0So": "El recorrido es 0, por lo que la recta es vertical: cada punto tiene x = {p0}.",
+      "withSlopeAndYIntercept": "Con pendiente {p0} y intercepto en y {p1}, la recta es {p2}.",
+      "step3ReadTheSlope": "Paso 3: Lee la pendiente de la manera Desmos",
+      "inDesmosTypingX": "En Desmos, escribiendo x = ",
+      "drawsThisVerticalLineIt": " dibuja esta línea vertical. No tiene pendiente, porque el coeficiente de x en y = mx + b no existe para una recta vertical.",
+      "inDesmosTypingTheEquation": "En Desmos, al escribir la ecuación en la lista de expresiones se dibuja la línea y la pendiente es el coeficiente de x: ",
+      "plottingTheTwoPointsAnd": ". Trazar los dos puntos y leer la subida sobre el recorrido da el mismo número.",
+      "slopeUndefinedVerticalLine": "Pendiente: indefinida (línea vertical).",
+      "slope2": "Pendiente: {p0}",
+      "undefined": "No definida",
+      "classification": "Clasificación",
+      "rise": "Subida",
+      "run": "Recorrido",
+      "yIntercept": "Intersección con y",
+      "xIntercept": "Intersección con x",
+      "slopePercentage": "Porcentaje de pendiente",
+      "signedSlopeAngle": "Ángulo de pendiente firmado",
+      "degenerateAll": "degenerate-all",
+      "thisEquationIsSatisfiedBy": "Esta ecuación la satisfacen todos los puntos, por lo que no determina una línea recta única.",
+      "degenerateNone": "degenerate-none",
+      "thisEquationHasNoSolution": "Esta ecuación no tiene solución, por lo que no representa una línea recta.",
+      "thisEquationDoesNotRepresent": "Esta ecuación no representa una única recta.",
+      "equation": "Ecuación",
+      "undefinedSlope": "Pendiente no definida",
+      "step1RecognizeTheVertical": "Paso 1: Reconocer la línea vertical",
+      "theEquationHasNoY": "La ecuación {p0} no tiene término y, por lo que x es {p1} en cada punto de la recta.",
+      "verticalLineX": "Línea vertical x = {p0}",
+      "step2ReadTheSlope": "Paso 2: Leer la pendiente",
+      "aVerticalLineCannotBe": "Una línea vertical no se puede escribir como y = mx + b, por lo que no hay ningún coeficiente de x para leer. El recorrido es 0 y la división por cero no está definida.",
+      "slopeUndefined": "Pendiente: indefinida.",
+      "step1WriteTheEquation": "Paso 1: Escribe la ecuación en forma pendiente-intersección",
+      "yMxB": "y = mx + b",
+      "theEquationRearrangesTo": "La ecuación se reordena a {p0}.",
+      "step2ReadTheCoefficient": "Paso 2: Leer el coeficiente de x",
+      "inYMxBThe": "En y = mx + b, la pendiente es m, el número multiplicado por x. Ese es el número que Desmos muestra como la pendiente de la línea gráfica.",
+      "step3ReadTheIntercepts": "Paso 3: leer las intersecciones",
+      "theYInterceptIsThe": "La intersección con el eje y es {p0} (la línea cruza el eje y en (0, {p1})).{p2}",
+      "theXInterceptIs": " La intersección con el eje x es {p0}.",
+      "yIntercept2": "Intersección en Y: {p0}",
+      "equationEntered": "Ecuación ingresada",
+      "slopeInterceptForm": "Forma pendiente-intersección",
+      "standardForm": "Forma estándar",
+      "undefinedVerticalLine": "Indefinido (línea vertical)",
+      "parallelLinesHaveTheSame": "Las rectas paralelas tienen la misma pendiente.",
+      "perpendicularLinesMeetAt90": "Las rectas perpendiculares se encuentran en 90°, por lo que sus pendientes son recíprocas negativas (su producto es −1).",
+      "step1ReadTheSlope": "Paso 1: leer la pendiente de la línea dada",
+      "theGivenLineIsVertical": "La recta dada {p0} es vertical, por lo que su pendiente no está definida.",
+      "theGivenLineIsSo": "La recta dada es {p0}, por lo que su pendiente es {p1}.",
+      "givenSlopeUndefinedVerticalLine": "Pendiente dada: indefinida (línea vertical).",
+      "givenSlope": "Pendiente dada: {p0}",
+      "step2TheNewSlope": "Paso 2: La nueva pendiente es igual a la pendiente dada",
+      "step2TakeTheNegative": "Paso 2: toma el recíproco negativo de la pendiente dada",
+      "m₂M₁": "m₂ = m₁",
+      "m₂1M₁": "m₂ = −1 / m₁",
+      "aLineParallelToA": " Una recta paralela a una recta vertical también es vertical.",
+      "aLinePerpendicularToA": " Una recta perpendicular a una recta vertical es horizontal.",
+      "aLinePerpendicularToA2": " Una recta perpendicular a una recta horizontal es vertical.",
+      "newSlope": "Nueva pista: {p0}",
+      "step3PutTheNew": "Paso 3: Pasa la nueva línea por el punto.",
+      "yY₁M₂XX₁": "y − y₁ = m₂(x − x₁)",
+      "theNewLineIsVertical": "La nueva línea es vertical a través de {p0}, por lo que su ecuación es x = {p1}.",
+      "yX": "y − {p0} = {p1}(x − {p2})",
+      "theNewLinePassesThrough": "La nueva línea pasa por {p0}.",
+      "givenLine": "linea dada",
+      "givenSlope2": "pendiente dada",
+      "throughPoint": "A través del punto",
+      "parallelSlope": "Pendiente paralela",
+      "perpendicularSlope": "Pendiente perpendicular",
+      "parallelLine": "linea paralela",
+      "perpendicularLine": "recta perpendicular",
+      "parallelAndPerpendicularLinesGraph": "Gráfico de líneas paralelas y perpendiculares.",
+      "graphShowingTheGivenLine": "Gráfica que muestra la línea dada como una línea discontinua y la nueva línea paralela o perpendicular como una línea continua que pasa por el punto. Arrastra el punto para mover la nueva línea o use las teclas de flecha cuando el punto esté enfocado.",
+      "checkTheInputsAboveThe": "Comprueba las entradas anteriores: la pendiente aún no se puede calcular.",
+      "noGraphIsShownYet": "Aún no se muestra ninguna gráfica. Introduce valores válidos para trazar la recta.",
+      "perpendicularLinesMeetAt902": "Las líneas perpendiculares se encuentran en 90°: la gráfica marca el ángulo recto en la intersección.",
+      "parallelLinesHaveTheSame2": "Las rectas paralelas tienen la misma pendiente y nunca se encuentran.",
+      "undefinedSlopeTheLineIs": "Pendiente indefinida: la línea es vertical. La pendiente no está definida porque el cambio horizontal es cero.",
+      "thePointsAreIdenticalSo": "Los puntos son idénticos, por lo que no determinan una recta única.",
+      "theSlopeIsTheCoefficient": "La pendiente es el coeficiente de x en la ecuación de la recta.",
+      "graphOfTheGivenLine": "Gráfica de la línea dada (discontinua) y la línea {p0} (sólida) hasta {p1}. Arrastra el punto para mover la nueva línea.",
+      "thePoint": "el punto",
+      "bothPointsAreIdenticalSo": "Ambos puntos son idénticos, por lo que no se puede trazar una línea única.",
+      "graphOfTheLineThrough": "Gráfica de la recta que pasa por {p0} y {p1}.",
+      "theSlopeIs": " La pendiente es {p0}.",
+      "theSlopeIsUndefined": " La pendiente no está definida.",
+      "slopeIsUndefinedTheLine": "La pendiente no está definida. La línea es vertical.",
+      "noUniqueLineThePoints": "No hay línea única: los puntos son idénticos.",
+      "slopeIs": "La pendiente es {p0}.",
+      "enterTheCoordinatesOfTwo": "Introduce las coordenadas de dos puntos para calcular la pendiente.",
+      "calculatorResetEnterValuesTo": "Calculadora restablecida. Introduce valores para calcular la pendiente.",
+      "y2x1": "y = 2x + 1",
+      "y3x1": "y = 3x + 1",
+      "desmosSlopeCalculatorCalculatorSlope": "Calculadora de pendiente Desmos — CalculatorSlope",
+      "copiedToClipboard": "Copiado al portapapeles.",
+      "copyFailedSelectTheResults": "No se pudo copiar; selecciona los resultados manualmente.",
+      "graphRunLabel": "Recorrido: {run}",
+      "graphRiseLabel": "Subida: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphPointAriaDraggable": "Apunte {point} a ({x}, {y}). Utiliza las teclas de flecha para moverlo.",
+      "graphPointAriaStatic": "Punto {point} en ({x}, {y})",
+      "graphPointValueText": "({x}, {y})",
+      "graphPointLabel": "{point} ({x}, {y})",
+      "graphDualPointAriaDraggable": "Apunte a ({x}, {y}). Utiliza las teclas de flecha para moverlo.",
+      "graphDualPointAriaStatic": "Apunte a ({x}, {y})",
+      "graphDualPointValueText": "({x}, {y})",
+      "graphDualPointLabel": "P ({x}, {y})"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-desmos-slope",
+      "h2": "¿Qué es el método de pendiente Desmos?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/desmos-slope-calculator-diagram.svg",
+          "alt": "Diagrama de la calculadora de pendiente Desmos: pendiente 2 desde dos puntos, leída de la ecuación",
+          "caption": "Calculadora de pendiente Desmos: pendiente 2 desde dos puntos, leída de la ecuación",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "Desmos es una calculadora gráfica en línea gratuita. Para encontrar una pendiente en Desmos, escribe lo que sabe en la lista de expresiones (una ecuación, dos puntos o una tabla de datos) y Desmos la dibuja. Luego, la pendiente se lee en la gráfica o en la ecuación misma: en y = mx + b, la pendiente es m, el coeficiente de x."
+        },
+        {
+          "type": "p",
+          "text": "Los tres métodos de esta página reflejan ese flujo de trabajo. Two Points traza los puntos y traza la línea que los atraviesa. La ecuación toma una ecuación lineal y lee la pendiente de ella. Paralelo &amp; Perpendicular encuentra una nueva línea que pasa por un punto con la relación de pendiente correcta con respecto a una línea dada. En cada caso la gráfica y los números provienen del mismo cálculo, por lo que siempre coinciden."
+        }
+      ]
+    },
+    {
+      "id": "slope-formula",
+      "h2": "Conceptos clave de pendiente en álgebra",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Forma pendiente-intersección"
+        },
+        {
+          "type": "formula",
+          "tex": "y = mx + b"
+        },
+        {
+          "type": "p",
+          "text": "m = pendiente, b = intersección con el eje y."
+        },
+        {
+          "type": "h3",
+          "text": "Forma punto-pendiente"
+        },
+        {
+          "type": "formula",
+          "tex": "y - y_1 = m(x - x_1)"
+        },
+        {
+          "type": "p",
+          "text": "Dada la pendiente m que pasa por el punto (x₁, y₁)."
+        },
+        {
+          "type": "h3",
+          "text": "Fórmula de pendiente"
+        },
+        {
+          "type": "formula",
+          "tex": "m = \\frac{y_2 - y_1}{x_2 - x_1}"
+        },
+        {
+          "type": "p",
+          "text": "Subida sobre recorrido entre dos puntos."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Símbolo",
+            "Significado"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Pendiente de la recta"
+            ],
+            [
+              "<em>b</em>",
+              "Intersección en Y: donde la línea cruza el eje y"
+            ],
+            [
+              "<em>x&#8321;, y&#8321;</em>",
+              "Coordenadas de un punto conocido en la recta."
+            ],
+            [
+              "<em>x&#8322;, y&#8322;</em>",
+              "Coordenadas de un segundo punto de la recta."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "h2": "Cómo utilizar la calculadora de pendiente Desmos",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "De una ecuación"
+        },
+        {
+          "type": "p",
+          "text": "En Desmos, escribe la ecuación en la lista de expresiones; por ejemplo, y = 2x + 3. La línea aparece en el gráfico y la pendiente es el coeficiente de x: 2. Si la ecuación tiene otra forma, como 2x + 3y = 6, reorganícela primero a la forma pendiente-intersección, o deje que el modo Ecuación en esta página lo haz."
+        },
+        {
+          "type": "h3",
+          "text": "Desde dos puntos"
+        },
+        {
+          "type": "p",
+          "text": "Traza los dos puntos, luego escribe la fórmula de la pendiente (y₂ − y₁) / (x₂ − x₁) con las coordenadas sustituidas, o dibuja la línea que pasa por los puntos y lee su ecuación. Arrastrar los puntos en el gráfico de esta página hace lo mismo: la pendiente se actualiza a medida que se mueven los puntos."
+        },
+        {
+          "type": "h3",
+          "text": "De una tabla (regresión)"
+        },
+        {
+          "type": "p",
+          "text": "Introduce los datos como una tabla, luego escribe y₁ ~ mx₁ + b. Desmos ajusta la línea de mínimos cuadrados e informa la pendiente m y la intersección b de mejor ajuste. Ese es el mismo cálculo que la Calculadora de regresión lineal <a href=\"/linear-regression-calculator/\"></a> en este sitio web."
+        },
+        {
+          "type": "h3",
+          "text": "Rectas paralelas y perpendiculares"
+        },
+        {
+          "type": "p",
+          "text": "Una recta paralela a una recta dada tiene la misma pendiente. Una línea perpendicular a ella tiene pendiente recíproca negativa, por lo que m₁ × m₂ = −1. En Desmos, escribe la nueva ecuación a través de su punto; En esta página, el modo Perpendicular Paralelo &amp; lo encuentra por usted y marca el ángulo recto en el gráfico."
+        },
+        {
+          "type": "p",
+          "text": "Para probar estos pasos en la herramienta real, abra la calculadora gráfica <a href=\"https://www.desmos.com/calculator\" target=\"_blank\" rel=\"noopener\">Desmos</a>."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "Ejemplos de calculadora de pendiente Desmos",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cada ejemplo a continuación muestra el cálculo completo. Selecciona &ldquo;Try This Ejemplo&rdquo; para cargarlo en la calculadora de arriba."
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"example-list\">\n<article class=\"example-card\">\n<h3>Ejemplo 1: dos puntos</h3>\n<p class=\"example-given\">\nDado: (1, 2) y (4, 8).\n</p>\n<ol>\n<li>\nPendiente: m = (8 − 2) / (4 − 1) = 6 / 3 = 2.\n</li>\n<li>\nIntersección: b = 2 − 2 × 1 = 0, entonces la recta es y = 2x.\n</li>\n<li>\nEn Desmos, escribir y = 2x dibuja la misma línea y\nel coeficiente de x es 2.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nRespuesta: pendiente 2, recta y = 2x.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-desmos\ndata-mode=\"two-points\"\ndata-x1=\"1\"\ndata-y1=\"2\"\ndata-x2=\"4\"\ndata-y2=\"8\"\n>\nPruebe este ejemplo\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Ejemplo 2: a partir de una ecuación</h3>\n<p class=\"example-given\">\nDado: 2x + 4y = 12.\n</p>\n<ol>\n<li>\nReorganizar a la forma pendiente-intersección: 4y = −2x + 12,\nentonces y = −(1/2)x + 3.\n</li>\n<li>\nEl coeficiente de x es −1/2.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nRespuesta: pendiente −1/2, intersección con el eje y 3, línea y = −(1/2)x + 3.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-desmos\ndata-mode=\"equation\"\ndata-equation=\"2x + 4y = 12\"\n>\nPruebe este ejemplo\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Ejemplo 3: rectas paralelas y perpendiculares</h3>\n<p class=\"example-given\">\nDado: encuentra líneas paralelas y perpendiculares a y = 3x + 1\nque pasan por (2, 5).\n</p>\n<ol>\n<li>\nDada la pendiente m = 3.\n</li>\n<li>\nPendiente paralela = 3 (misma pendiente). Paralelo: y − 5 =\n3(x − 2), entonces y = 3x − 1.\n</li>\n<li>\nPendiente perpendicular = −1/3 (recíproco negativo).\nPerpendicular: y − 5 = −(1/3)(x − 2), entonces\ny = −(1/3)x + 17/3.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nRespuesta: recta paralela y = 3x − 1; línea perpendicular\ny = −(1/3)x + 17/3.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-desmos\ndata-mode=\"parallel-perp\"\ndata-equation=\"y = 3x + 1\"\ndata-px=\"2\"\ndata-py=\"5\"\ndata-kind=\"parallel\"\n>\nPruebe este ejemplo\n</button>\n</article>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Casos especiales y limitaciones",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Líneas verticales.** Una línea vertical, x = 4, no se puede escribir como y = mx + b, por lo que no hay ningún coeficiente de x para leer. Su pendiente es indefinida."
+        },
+        {
+          "type": "p",
+          "text": "**Líneas horizontales.** Una línea horizontal, y = 5, tiene una pendiente de 0. En Desmos aparece como una línea plana y su ecuación no tiene término x."
+        },
+        {
+          "type": "p",
+          "text": "**Puntos idénticos.** Dos puntos idénticos no determinan una línea única, por lo que no hay pendiente que calcular, ni en Desmos ni en ningún otro lugar."
+        },
+        {
+          "type": "p",
+          "text": "**Perpendicular a una línea horizontal o vertical.** La regla recíproca negativa se aplica solo a pendientes finitas distintas de cero. La perpendicular a una línea horizontal es vertical y la perpendicular a una línea vertical es horizontal."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "Calculadoras relacionadas",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Calculadora de pendientes",
+              "href": "/",
+              "description": "encuentra la pendiente exacta entre dos puntos, a partir de una ecuación o de subir y correr."
+            },
+            {
+              "name": "Calculadora de pendiente a partir de tabla y gráfica",
+              "href": "/table-slope-calculator/",
+              "description": "encuentra la pendiente a partir de una tabla de valores, comprueba si los puntos son colineales y lee las pendientes de los intervalos."
+            },
+            {
+              "name": "Calculadora de pendiente QGIS",
+              "href": "/qgis-slope-calculator/",
+              "description": "calcula la pendiente del terreno a partir de datos de elevación, como lo hace QGIS."
+            },
+            {
+              "name": "Todas las calculadoras de pendientes",
+              "href": "/calculators/",
+              "description": "explore todas las herramientas de este sitio web."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Preguntas frecuentes",
+    "items": [
+      {
+        "question": "¿Cómo encontrar la pendiente en Desmos?",
+        "answer": "En Desmos, introduce su ecuación (como y = 2x + 3) en la lista de expresiones. El coeficiente de x es la pendiente. Para dos puntos, escribe la fórmula de la pendiente (y₂ − y₁) / (x₂ − x₁). También puede usar la regresión Desmos: introduce una tabla de datos, luego escribe y₁ ~ mx₁ + b para obtener automáticamente la pendiente que mejor se ajuste."
+      },
+      {
+        "question": "¿Qué es una pendiente negativa?",
+        "answer": "Una pendiente negativa significa que la línea desciende de izquierda a derecha. A medida que x aumenta, y disminuye. Por ejemplo, y = −2x + 5 tiene una pendiente de −2, lo que significa que y disminuye en 2 por cada subida de unidad 1 en x. Gráficamente, las pendientes negativas se inclinan desde la esquina superior izquierda hacia la inferior derecha."
+      },
+      {
+        "question": "¿Qué es una pendiente indefinida?",
+        "answer": "Una línea vertical tiene una pendiente indefinida porque el recorrido (x₂ − x₁) es cero, lo que provoca la división por cero. La ecuación de una recta vertical es x = constante (por ejemplo, x = 3). Todos los puntos de la recta tienen el mismo valor de x. Por el contrario, una línea horizontal tiene una pendiente exactamente de 0 (y = constante)."
+      },
+      {
+        "question": "¿Por qué la pendiente perpendicular es el recíproco negativo?",
+        "answer": "Dos rectas son perpendiculares (se cruzan en 90°) cuando el producto de sus pendientes es igual a −1: m₁ × m₂ = −1. Esto significa m₂ = −1/m₁ (voltea la fracción y cambia el signo). Por ejemplo, si una línea tiene pendiente 3 (= 3/1), la pendiente perpendicular es −1/3. Esta relación proviene de la geometría de los ángulos rectos en el plano coordenado."
+      },
+      {
+        "question": "¿Esta calculadora está afiliada a Desmos?",
+        "answer": "No. Esta página no está afiliada a Desmos y no ejecuta la calculadora gráfica Desmos. Enseña el mismo método (escribe una ecuación o dos puntos y lee la pendiente) y realiza los cálculos aquí, con un gráfico que se puede arrastrar, para que pueda verificar el resultado sin salir de la página."
+      },
+      {
+        "question": "¿Cómo puedo graficar una línea desde su pendiente y su intersección con el eje y en Desmos?",
+        "answer": "Escribe la ecuación en forma pendiente-intersección, y = mx + b, en la lista de expresiones. Por ejemplo, y = 2x + 1 dibuja una línea con pendiente 2 que cruza el eje y en 1. También puede escribir un punto como (2, 5) y una línea a través de él, o usar un control deslizante para myb para observar cómo la línea se mueve a medida que cambian los valores."
+      },
+      {
+        "question": "¿Cuál es la sintaxis de regresión Desmos para una pendiente de mejor ajuste?",
+        "answer": "Introduce sus datos como una tabla, luego escribe y₁ ~ mx₁ + b en la lista de expresiones. Desmos ajusta la línea de mínimos cuadrados e informa la pendiente my la intersección b. Es el mismo cálculo de mínimos cuadrados que la calculadora de regresión lineal de este sitio web."
+      }
+    ]
+  },
+  "howto": {
+    "name": "Cómo utilizar la calculadora de pendiente Desmos",
+    "steps": [
+      {
+        "name": "De una ecuación",
+        "text": "En Desmos, escribe la ecuación en la lista de expresiones; por ejemplo, y = 2x + 3. La línea aparece en el gráfico y la pendiente es el coeficiente de x: 2. Si la ecuación tiene otra forma, como 2x + 3y = 6, reorganícela primero a la forma pendiente-intersección, o deje que el modo Ecuación en esta página lo haz."
+      },
+      {
+        "name": "Desde dos puntos",
+        "text": "Traza los dos puntos, luego escribe la fórmula de la pendiente (y₂ − y₁) / (x₂ − x₁) con las coordenadas sustituidas, o dibuja la línea que pasa por los puntos y lee su ecuación. Arrastrar los puntos en el gráfico de esta página hace lo mismo: la pendiente se actualiza a medida que se mueven los puntos."
+      },
+      {
+        "name": "De una tabla (regresión)",
+        "text": "Introduce los datos como una tabla, luego escribe y₁ ~ mx₁ + b. Desmos se ajusta a la línea de mínimos cuadrados e informa la pendiente m y la intersección b de mejor ajuste. Ese es el mismo cálculo que la Calculadora de regresión lineal de este sitio web."
+      },
+      {
+        "name": "Rectas paralelas y perpendiculares",
+        "text": "Una recta paralela a una recta dada tiene la misma pendiente. Una línea perpendicular a ella tiene pendiente recíproca negativa, por lo que m₁ × m₂ = −1. En Desmos, escribe la nueva ecuación a través de tu punto; En esta página, el modo Paralelo y Perpendicular lo encuentra por usted y marca el ángulo recto en el gráfico."
+      }
+    ]
+  },
+  "tryIt": "Prueba este ejemplo",
+  "breadcrumbs": [
+    {
+      "label": "Inicio",
+      "href": "/"
+    },
+    {
+      "label": "Calculadora de pendiente Desmos"
+    }
+  ],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nEl contenido matemático de esta página sigue el CalculatorSlope\n<a href=\"/editorial-policy/\">estándares editoriales</a>: las fórmulas son\nverificado, los ejemplos se trabajan desde la propia calculadora, y\nLos casos especiales se indican claramente."
+}

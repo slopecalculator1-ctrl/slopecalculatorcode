@@ -1,0 +1,386 @@
+{
+  "backToTop": "Retour en haut",
+  "breadcrumbHome": "Accueil",
+  "breadcrumbLabel": "Fil d’Ariane",
+  "footer": {
+    "allCalculators": "Toutes les calculatrices",
+    "browse": "Parcourir",
+    "calculators": "Calculatrices",
+    "company": "Entreprise",
+    "contact": "Contact",
+    "copyright": "© {year} CalculatorSlope. Tous droits réservés.",
+    "description": "Calculatrices de pente gratuites avec des fractions exactes, des solutions étape par étape et des graphiques interactifs.",
+    "legal": "Mentions légales"
+  },
+  "footerCalculators": [
+    {
+      "group": "Mathématiques de base",
+      "links": [
+        {
+          "label": "Calculateur de pente",
+          "href": "/"
+        },
+        {
+          "label": "Calculateur de forme pente-ordonnée à l’origine",
+          "href": "/slope-intercept-form-calculator/"
+        },
+        {
+          "label": "Calculateur de forme point-pente",
+          "href": "/point-slope-form-calculator/"
+        },
+        {
+          "label": "Calculateur d’équation de droite",
+          "href": "/line-equation-calculator/"
+        },
+        {
+          "label": "Calculateur de droites parallèles et perpendiculaires",
+          "href": "/parallel-perpendicular-line-calculator/"
+        },
+        {
+          "label": "Calculateur de pente à partir d’un tableau",
+          "href": "/table-slope-calculator/"
+        },
+        {
+          "label": "Calculateur de pente par montée et course",
+          "href": "/rise-over-run-calculator/"
+        },
+        {
+          "label": "Calculateur de taux de variation moyen",
+          "href": "/average-rate-change-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Conversions",
+      "links": [
+        {
+          "label": "Calculateur de pente en pourcentage",
+          "href": "/slope-percentage-calculator/"
+        },
+        {
+          "label": "Calculateur de conversion pente en degrés",
+          "href": "/slope-to-degrees-calculator/"
+        },
+        {
+          "label": "Calculateur de ratio de pente",
+          "href": "/slope-ratio-calculator/"
+        },
+        {
+          "label": "Calculateur de conversion de pente",
+          "href": "/slope-conversion-calculator/"
+        },
+        {
+          "label": "Calculateur de déclivité de pente",
+          "href": "/slope-grade-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Construction et bâtiment",
+      "links": [
+        {
+          "label": "Calculateur de pente de toit",
+          "href": "/roof-pitch-calculator/"
+        },
+        {
+          "label": "Calculateur de pente de rampe",
+          "href": "/ramp-slope-calculator/"
+        },
+        {
+          "label": "Calculateur de pente de route",
+          "href": "/road-slope-calculator/"
+        },
+        {
+          "label": "Calculateur de pente de drainage",
+          "href": "/drainage-slope-calculator/"
+        },
+        {
+          "label": "Calculateur de pente de tuyau",
+          "href": "/pipe-slope-calculator/"
+        },
+        {
+          "label": "Calculateur de pente paysagère",
+          "href": "/landscape-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Accessibilité",
+      "links": [
+        {
+          "label": "Calculateur de rampe ADA",
+          "href": "/ada-ramp-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Mesures et unités",
+      "links": [
+        {
+          "label": "Calculateur de pente par hauteur et distance",
+          "href": "/height-distance-slope-calculator/"
+        },
+        {
+          "label": "Calculateur de pente en pieds et pouces",
+          "href": "/feet-inches-slope-calculator/"
+        },
+        {
+          "label": "Calculateur de pente métrique",
+          "href": "/metric-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Données et spécialisé",
+      "links": [
+        {
+          "label": "Calculateur de régression linéaire",
+          "href": "/linear-regression-calculator/"
+        },
+        {
+          "label": "Calculateur de pente NumPy",
+          "href": "/numpy-slope-calculator/"
+        },
+        {
+          "label": "Calculateur de pente QGIS",
+          "href": "/qgis-slope-calculator/"
+        },
+        {
+          "label": "Calculateur de pente Desmos",
+          "href": "/desmos-slope-calculator/"
+        },
+        {
+          "label": "Calculateur de pente de golf",
+          "href": "/golf-slope-calculator/"
+        }
+      ]
+    }
+  ],
+  "footerCompany": [
+    {
+      "label": "À propos",
+      "href": "/about/"
+    },
+    {
+      "label": "Politique éditoriale",
+      "href": "/editorial-policy/"
+    },
+    {
+      "label": "Nous contacter",
+      "href": "/contact/"
+    }
+  ],
+  "footerLegal": [
+    {
+      "label": "Politique de confidentialité",
+      "href": "/privacy-policy/"
+    },
+    {
+      "label": "Conditions d’utilisation",
+      "href": "/terms-of-use/"
+    }
+  ],
+  "languageLabel": "Langue",
+  "mainNavLabel": "Navigation principale",
+  "nav": {
+    "about": "À propos",
+    "calculators": "Calculatrices",
+    "contact": "Nous contacter",
+    "home": "Accueil",
+    "menu": "Menu"
+  },
+  "navGroups": [
+    {
+      "group": "Mathématiques de base",
+      "links": [
+        {
+          "label": "Calculateur de pente",
+          "href": "/"
+        },
+        {
+          "label": "Calculateur de pente à deux points",
+          "href": "/"
+        },
+        {
+          "label": "Calculateur de pente à partir de coordonnées",
+          "href": "/"
+        },
+        {
+          "label": "Calculateur de pente avec graphique",
+          "href": "/"
+        },
+        {
+          "label": "Calculateur de pente linéaire",
+          "href": "/"
+        },
+        {
+          "label": "Calculateur de pente géométrique",
+          "href": "/"
+        },
+        {
+          "label": "Calculateur de pente négative",
+          "href": "/#types-of-slope"
+        },
+        {
+          "label": "Calculateur de forme pente-ordonnée à l’origine",
+          "href": "/slope-intercept-form-calculator/"
+        },
+        {
+          "label": "Calculateur de forme point-pente",
+          "href": "/point-slope-form-calculator/"
+        },
+        {
+          "label": "Calculateur d’équation de droite",
+          "href": "/line-equation-calculator/"
+        },
+        {
+          "label": "Calculateur de droites parallèles et perpendiculaires",
+          "href": "/parallel-perpendicular-line-calculator/"
+        },
+        {
+          "label": "Calculateur de pente à partir d’un tableau",
+          "href": "/table-slope-calculator/"
+        },
+        {
+          "label": "Calculateur de pente par montée et course",
+          "href": "/rise-over-run-calculator/"
+        },
+        {
+          "label": "Calculateur de taux de variation moyen",
+          "href": "/average-rate-change-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Conversions",
+      "links": [
+        {
+          "label": "Calculateur de pente en pourcentage",
+          "href": "/slope-percentage-calculator/"
+        },
+        {
+          "label": "Calculateur de conversion pente en degrés",
+          "href": "/slope-to-degrees-calculator/"
+        },
+        {
+          "label": "Calculateur de ratio de pente",
+          "href": "/slope-ratio-calculator/"
+        },
+        {
+          "label": "Calculateur de conversion de pente",
+          "href": "/slope-conversion-calculator/"
+        },
+        {
+          "label": "Calculateur de déclivité de pente",
+          "href": "/slope-grade-calculator/"
+        },
+        {
+          "label": "Calculateur de pente pour ingénieurs",
+          "href": "/slope-percentage-calculator/"
+        },
+        {
+          "label": "Calculateur de pente pour la construction",
+          "href": "/slope-percentage-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Construction et bâtiment",
+      "links": [
+        {
+          "label": "Calculateur de pente de toit",
+          "href": "/roof-pitch-calculator/"
+        },
+        {
+          "label": "Calculateur de pente de rampe",
+          "href": "/ramp-slope-calculator/"
+        },
+        {
+          "label": "Calculateur de pente de route",
+          "href": "/road-slope-calculator/"
+        },
+        {
+          "label": "Calculateur de pente de drainage",
+          "href": "/drainage-slope-calculator/"
+        },
+        {
+          "label": "Calculateur de pente de tuyau",
+          "href": "/pipe-slope-calculator/"
+        },
+        {
+          "label": "Calculateur de pente paysagère",
+          "href": "/landscape-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Accessibilité",
+      "links": [
+        {
+          "label": "Calculateur de rampe ADA",
+          "href": "/ada-ramp-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Mesures et unités",
+      "links": [
+        {
+          "label": "Calculateur de pente par hauteur et distance",
+          "href": "/height-distance-slope-calculator/"
+        },
+        {
+          "label": "Calculateur de pente en pieds et pouces",
+          "href": "/feet-inches-slope-calculator/"
+        },
+        {
+          "label": "Calculateur de pente métrique",
+          "href": "/metric-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Données et spécialisé",
+      "links": [
+        {
+          "label": "Calculateur de régression linéaire",
+          "href": "/linear-regression-calculator/"
+        },
+        {
+          "label": "Calculateur de pente NumPy",
+          "href": "/numpy-slope-calculator/"
+        },
+        {
+          "label": "Calculateur de pente QGIS",
+          "href": "/qgis-slope-calculator/"
+        },
+        {
+          "label": "Calculateur de pente Desmos",
+          "href": "/desmos-slope-calculator/"
+        },
+        {
+          "label": "Calculateur de pente de golf",
+          "href": "/golf-slope-calculator/"
+        }
+      ]
+    },
+    {
+      "group": "Parcourir",
+      "links": [
+        {
+          "label": "Toutes les calculatrices",
+          "href": "/calculators/"
+        }
+      ]
+    }
+  ],
+  "search": {
+    "clearLabel": "Effacer la recherche",
+    "countTemplate": "Affichage de {shown} calculatrices sur {total}",
+    "label": "Rechercher une calculatrice",
+    "noResultsTemplate": "Aucune calculatrice ne correspond à « {query} ». Essayez une autre recherche.",
+    "placeholder": "Rechercher une calculatrice…"
+  },
+  "skipLink": "Aller au contenu principal",
+  "useButtonTemplate": "Utiliser {name}"
+}

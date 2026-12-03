@@ -1,0 +1,339 @@
+---
+/**
+ * DesmosSlopeCalculator.astro — Desmos slope calculator shell.
+ * Static HTML rendered by Astro; interactivity is wired by
+ * src/lib/calculators/desmosSlopeCalculator.ts (single shared state, math
+ * engine as the source of truth). Initial values are the worked example
+ * A(1, 2), B(4, 8) — calculated on load.
+ * This page is not affiliated with Desmos and does not run Desmos; it
+ * teaches the Desmos-style method and performs the same calculations here.
+ *
+ * i18n: all static labels/buttons/hints come from the `strings` prop
+ * (defaults to EN_STRINGS). The prop is serialised into a
+ * <script type="application/json"> block and read by the module script,
+ * which passes it to initDesmosSlopeCalculator() — so the
+ * client-side strings match the server-rendered ones. (Do NOT use
+ * define:vars here: Astro inlines those scripts verbatim inside an
+ * IIFE, which breaks the `import` and leaves the calculator dead.)
+ * Initial result text is rendered from the same templates with the
+ * worked-example values, so the first paint is localised too — not
+ * English behind a JS run.
+ */
+import { EN_STRINGS, fillTemplate, type DesmosStrings } from '../../lib/calculators/desmosSlopeCalculator.js';
+import { EN_ERRORS, type SharedErrors } from '../../i18n/errors.js';
+
+export interface Props {
+	strings?: DesmosStrings;
+	errors?: SharedErrors;
+}
+
+const { strings = EN_STRINGS, errors = EN_ERRORS } = Astro.props;
+const ui = (key: string): string => strings.ui[key] ?? EN_STRINGS.ui[key] ?? key;
+const tpl = (key: string, vars: Record<string, string> = {}): string =>
+	fillTemplate(strings.templates[key] ?? EN_STRINGS.templates[key] ?? key, vars);
+
+// Initial (worked-example) result text, rendered from the templates.
+// The primary-sub is the computed line equation "y = 2x" (a value, not a
+// template), kept as in the source.
+const initialNote = tpl('theSlopeIsTheCoefficient');
+const initialGraphDesc =
+	tpl('graphOfTheLineThrough', { p0: '(1, 2)', p1: '(4, 8)' }) +
+	tpl('theSlopeIs', { p0: '2' });
+---
+
+<section class="calc-section" id="desmos-slope-calculator" aria-labelledby="calculator-heading">
+	<h2 id="calculator-heading" class="visually-hidden">{ui('calculatorHeading')}</h2>
+
+	<div
+		class="mode-tabs"
+		role="tablist"
+		aria-label={ui('modeLabel')}
+		id="mode-tabs"
+	>
+		<button
+			type="button"
+			role="tab"
+			id="tab-two-points"
+			aria-selected="true"
+			aria-controls="panel-two-points"
+			data-mode-tab="two-points"
+		>
+			{ui('modeTwoPoints')}
+		</button>
+		<button
+			type="button"
+			role="tab"
+			id="tab-equation"
+			aria-selected="false"
+			aria-controls="panel-equation"
+			data-mode-tab="equation"
+			tabindex="-1"
+		>
+			{ui('modeEquation')}
+		</button>
+		<button
+			type="button"
+			role="tab"
+			id="tab-parallel-perp"
+			aria-selected="false"
+			aria-controls="panel-parallel-perp"
+			data-mode-tab="parallel-perp"
+			tabindex="-1"
+		>
+			{ui('modeParallelPerp')}
+		</button>
+	</div>
+
+	<div class="calc-workspace">
+		<div class="calc-card" id="input-panel">
+			<div data-mode-panel="two-points" id="panel-two-points">
+				<p class="field-hint" id="graph-mode-hint">
+					{ui('graphModeHint')}
+				</p>
+				<div class="coord-grid">
+					<fieldset class="point-group">
+						<legend>{ui('pointALegend')}</legend>
+						<div class="coord-grid">
+							<div class="field">
+								<label for="x1">X₁</label>
+								<input
+									id="x1"
+									name="x1"
+									inputmode="decimal"
+									autocomplete="off"
+									value="1"
+									aria-describedby="input-format-hint"
+								/>
+							</div>
+							<div class="field">
+								<label for="y1">Y₁</label>
+								<input
+									id="y1"
+									name="y1"
+									inputmode="decimal"
+									autocomplete="off"
+									value="2"
+									aria-describedby="input-format-hint"
+								/>
+							</div>
+						</div>
+					</fieldset>
+					<fieldset class="point-group">
+						<legend>{ui('pointBLegend')}</legend>
+						<div class="coord-grid">
+							<div class="field">
+								<label for="x2">X₂</label>
+								<input
+									id="x2"
+									name="x2"
+									inputmode="decimal"
+									autocomplete="off"
+									value="4"
+									aria-describedby="input-format-hint"
+								/>
+							</div>
+							<div class="field">
+								<label for="y2">Y₂</label>
+								<input
+									id="y2"
+									name="y2"
+									inputmode="decimal"
+									autocomplete="off"
+									value="8"
+									aria-describedby="input-format-hint"
+								/>
+							</div>
+						</div>
+					</fieldset>
+				</div>
+				<p class="field-hint" id="input-format-hint">
+					{ui('inputHint')}
+				</p>
+			</div>
+
+			<div data-mode-panel="equation" id="panel-equation" hidden>
+				<div class="field">
+					<label for="equation-input">{ui('equationLabel')}</label>
+					<input
+						id="equation-input"
+						name="equation"
+						inputmode="text"
+						autocomplete="off"
+						value="y = 2x + 1"
+						aria-describedby="equation-hint"
+					/>
+					<p class="field-hint" id="equation-hint">
+						{ui('equationHint')}
+					</p>
+				</div>
+			</div>
+
+			<div data-mode-panel="parallel-perp" id="panel-parallel-perp" hidden>
+				<p class="field-hint">
+					{ui('ppHint')}
+				</p>
+				<div class="field">
+					<label for="pp-equation-input">{ui('ppEquationLabel')}</label>
+					<input
+						id="pp-equation-input"
+						name="pp-equation"
+						inputmode="text"
+						autocomplete="off"
+						value="y = 3x + 1"
+						aria-describedby="pp-equation-hint"
+					/>
+					<p class="field-hint" id="pp-equation-hint">
+						{ui('ppEquationHint')}
+					</p>
+				</div>
+				<fieldset class="point-group">
+					<legend>{ui('ppLegend')}</legend>
+					<label class="radio-row">
+						<input type="radio" name="pp-kind" value="parallel" checked />
+						{ui('ppParallelLabel')}
+					</label>
+					<label class="radio-row">
+						<input type="radio" name="pp-kind" value="perpendicular" />
+						{ui('ppPerpendicularLabel')}
+					</label>
+				</fieldset>
+				<div class="coord-grid">
+					<div class="field">
+						<label for="px-input">{ui('throughXLabel')}</label>
+						<input
+							id="px-input"
+							name="px"
+							inputmode="decimal"
+							autocomplete="off"
+							value="2"
+							aria-describedby="input-format-hint"
+						/>
+					</div>
+					<div class="field">
+						<label for="py-input">{ui('throughYLabel')}</label>
+						<input
+							id="py-input"
+							name="py"
+							inputmode="decimal"
+							autocomplete="off"
+							value="5"
+							aria-describedby="input-format-hint"
+						/>
+					</div>
+				</div>
+			</div>
+
+			<div class="calc-actions">
+				<button type="button" class="btn btn-primary" id="calculate-btn">
+					{ui('calculateButton')}
+				</button>
+				<button type="button" class="btn btn-secondary" id="reset-btn">
+					{ui('resetButton')}
+				</button>
+				<button type="button" class="btn btn-ghost" id="try-example-btn">
+					{ui('tryExampleButton')}
+				</button>
+			</div>
+
+			<div
+				id="calc-error"
+				class="validation-message"
+				role="alert"
+				hidden
+			></div>
+			<p id="result-status" class="visually-hidden" aria-live="polite"></p>
+		</div>
+
+		<div class="calc-card" id="results-panel" aria-labelledby="results-heading">
+			<h3 id="results-heading" class="visually-hidden">{ui('resultsHeading')}</h3>
+			<div id="result-empty" class="result-empty" hidden>
+				{ui('resultEmptyInitial')}
+			</div>
+			<div id="result-content">
+				<p class="result-label">{ui('resultLabel')}</p>
+				<p class="result-primary" id="primary-result">2</p>
+				<p class="text-small text-muted" id="primary-sub">
+					y = 2x
+				</p>
+				<p class="result-note" id="primary-note">
+					{initialNote}
+				</p>
+				<div class="calc-actions">
+					<button type="button" class="btn btn-secondary" id="copy-btn">
+						{ui('copyButton')}
+					</button>
+					<span
+						id="copy-feedback"
+						class="text-small text-muted"
+						role="status"
+						aria-live="polite"
+					></span>
+				</div>
+			</div>
+
+			<details id="graph-details" open>
+				<summary>{ui('graphSummary')}</summary>
+				<div class="graph-wrap">
+					<div id="graph-container-single"></div>
+					<div id="graph-container-dual" hidden></div>
+				</div>
+				<p class="graph-desc" id="graph-desc">
+					{initialGraphDesc}
+				</p>
+			</details>
+
+			<details id="details-details" open>
+				<summary>{ui('detailsSummary')}</summary>
+				<dl class="result-grid" id="result-grid"></dl>
+			</details>
+		</div>
+	</div>
+
+	<section aria-labelledby="steps-heading" class="calc-card" id="steps-section">
+		<h2 id="steps-heading" class="visually-hidden">{ui('stepsHeading')}</h2>
+		<div id="steps-empty" class="result-empty" hidden>
+			{ui('stepsEmpty')}
+		</div>
+		<ol class="steps" id="steps-list"></ol>
+	</section>
+</section>
+
+<style>
+	.radio-row {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin: 6px 0;
+		font-weight: 500;
+	}
+	.radio-row input {
+		width: auto;
+	}
+</style>
+
+<!-- Calculator strings for the client script (same object as the `strings`
+	prop). Read by the module script below. NOT define:vars: Astro inlines
+	define:vars scripts verbatim inside an IIFE, so the `import` inside
+	one is a syntax error and the calculator never initialises. A plain
+	module script is bundled normally and its import is rewritten to the
+	/_astro/ asset. -->
+<script type="application/json" id="desmos-slope-strings" set:html={JSON.stringify(strings)} />
+<script type="application/json" id="desmos-slope-errors" set:html={JSON.stringify(errors)} />
+
+<script>
+	import { initDesmosSlopeCalculator } from '../../lib/calculators/desmosSlopeCalculator.js';
+
+	const stringsEl = document.getElementById('desmos-slope-strings');
+	const strings = stringsEl?.textContent
+		? JSON.parse(stringsEl.textContent)
+		: undefined;
+	const errorsEl = document.getElementById('desmos-slope-errors');
+	const errors = errorsEl?.textContent
+		? JSON.parse(errorsEl.textContent)
+		: undefined;
+	initDesmosSlopeCalculator(
+		document.getElementById('desmos-slope-calculator'),
+		strings,
+		errors,
+	);
+</script>

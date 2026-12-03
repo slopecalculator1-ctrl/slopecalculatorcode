@@ -1,0 +1,374 @@
+{
+  "slug": "table-slope-calculator",
+  "title": "Calculateur de pente à partir d’un tableau et d’un graphique – Étapes et vérifications 2027",
+  "description": "Trouvez la pente à partir d’un tableau de valeurs ou d’un graphique en 2027. Voyez la pente entre les lignes consécutives, vérifiez si les points sont alignés et obtenez les étapes.",
+  "h1": "Calculateur de pente à partir d’un tableau et d’un graphique",
+  "lead": "Le **Calculateur de pente à partir d'un tableau et d'un graphique** trouve la pente à partir d'un tableau de valeurs x et y, ou à partir de points sur un graphique. Observez la pente entre chaque paire de lignes consécutives, vérifiez si les points sont colinéaires et obtenez des solutions étape par étape.",
+  "calculator": {
+    "ui": {
+      "heading": "Pente du calculateur de table",
+      "modeTabsLabel": "Mode calculatrice",
+      "tableTab": "Saisie du tableau",
+      "graphTab": "Entrée graphique",
+      "tableHint": "Entrez les paires de coordonnées dans le tableau, puis choisissez les deux lignes à utiliser comme point A et point B. La calculatrice affiche la pente entre chaque paire de lignes consécutives.",
+      "removeRowHidden": "Supprimer la ligne",
+      "addRow": "Ajouter une ligne",
+      "graphHint": "Astuce : faites glisser n'importe quel point sur le graphique, cliquez sur un point pour le sélectionner ou cliquez sur un espace vide pour ajouter un point. Les coordonnées ci-dessous sont les deux points sélectionnés et restent synchronisées avec le tableau.",
+      "pointALegend": "Point A (sélectionné)",
+      "pointBLegend": "Point B (sélectionné)",
+      "pointAHeader": "Point A",
+      "pointBHeader": "Point B",
+      "xLabel": "X",
+      "yLabel": "Oui",
+      "inputFormatHint": "Entrez un nombre, un nombre décimal ou une fraction.",
+      "calculate": "Calculer la pente",
+      "reset": "Réinitialiser",
+      "tryExample": "Essayez un exemple",
+      "resultEmpty": "Entrez au moins deux points dans le tableau pour trouver une pente.",
+      "resultLabel": "Pente",
+      "primaryNoteConstant": "Pente constante — chaque pente d'intervalle est la même, donc les points se trouvent sur une ligne droite.",
+      "resultsHeading": "Résultat",
+      "copyButton": "Copier le résultat",
+      "graphSummary": "Graphique",
+      "zoomIn": "Zoomer",
+      "zoomOut": "Zoom arrière",
+      "graphReset": "Réinitialiser le graphique",
+      "detailsSummary": "Résultats détaillés",
+      "resClassificationLabel": "Classification",
+      "resIntervalsLabel": "Pentes d'intervalle",
+      "resSelectedLabel": "Pente entre les points sélectionnés",
+      "resEquationLabel": "Équation de droite",
+      "resYInterceptLabel": "Interception Y",
+      "stepsHeading": "Solution étape par étape",
+      "stepsEmpty": "Les étapes de calcul apparaîtront ici après avoir calculé la pente.",
+      "copySuccess": "Copié dans le presse-papiers.",
+      "copyFailed": "Échec de la copie : sélectionnez les résultats manuellement.",
+      "copyTitle": "Pente à partir du calculateur de tableau et de graphique — CalculatorSlope",
+      "classificationConstant": "Pente constante (collinéaire)",
+      "classificationNonconstant": "Pentes non constantes (non colinéaires)",
+      "classificationVertical": "Intervalle vertical",
+      "classificationIdentical": "Points identiques",
+      "errorEmpty": "Vérifiez les entrées ci-dessus – la pente ne peut pas encore être calculée.",
+      "graphDescEmpty": "Aucun graphique n'est encore affiché. Entrez des valeurs valides pour dessiner les points.",
+      "statusReset": "Réinitialisation de la calculatrice. Entrez des valeurs pour trouver la pente.",
+      "removeButton": "Retirer",
+      "graphAriaLabel": "Graphique de coordonnées interactif du tableau",
+      "graphTitle": "Graphique du tableau",
+      "graphDescription": "Graphique interactif montrant chaque point du tableau. Faites glisser un point pour le modifier, cliquez sur un point pour le sélectionner ou cliquez sur un espace vide pour ajouter un point. Utilisez les touches fléchées lorsqu'un point est mis au point.",
+      "graphRunLabel": "Course : {run}",
+      "graphRiseLabel": "Montée : {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphUndefinedSlope": "Pente indéfinie",
+      "graphPointAriaDraggable": "Ligne {n} à ({x}, {y}){selected}. Utilisez les touches fléchées pour le déplacer, Entrée pour le sélectionner.",
+      "graphPointAriaStatic": "Ligne {n} à ({x}, {y})",
+      "graphPointSelectedSuffix": ", sélectionné comme point {tag}",
+      "graphEmptyText": "Entrez des points dans le tableau pour les dessiner."
+    },
+    "templates": {
+      "stepNumberedTitle": "Étape {n} : {title}",
+      "errorRowBoth": "Ligne {n} : saisissez une valeur X et une valeur Y.",
+      "errorRowX": "Ligne {n} (X) : {error}",
+      "errorRowY": "Ligne {n} (Y) : {error}",
+      "errorEmptyTable": "Le tableau est vide. Saisissez au moins deux points.",
+      "errorTooFewPoints": "Saisissez au moins deux points pour trouver une pente.",
+      "stepTitleReadPoints": "Lisez les points du tableau",
+      "stepReadDetail": "Le tableau contient les points {points}.",
+      "intervalIdentical": "Lignes {a} → {b} : {from} et {to} sont le même point, il n'y a donc pas de pente.",
+      "intervalVertical": "Lignes {a} → {b} : m = ({y2} − {y1}) / ({x2} − {x1}) = {rise} / 0 — non défini.",
+      "intervalSlope": "Lignes {a} → {b} : m = ({y2} − {y1}) / ({x2} − {x1}) = {rise} / {run} = {slope}.",
+      "stepTitleIntervals": "Trouver la pente entre chaque paire de lignes consécutives",
+      "intervalsFormula": "mᵢ = (yᵢ₊₁ − yᵢ) / (xᵢ₊₁ − xᵢ)",
+      "stepTitleCompare": "Comparez les pentes d'intervalle",
+      "stepCompareConstantDetail": "Chaque pente d'intervalle est {slope}, donc les points se trouvent sur une seule ligne droite.",
+      "stepCompareConstantResult": "Pente constante : m = {slope}.",
+      "stepTitleEquation": "Trouver l'équation de la droite",
+      "equationFormula": "y = mx + b",
+      "equationSubstitution": "b = y₁ − m·x₁ = {y} − {slope} × {x} = {b}.",
+      "equationDetail": "L'ordonnée à l'origine provient de n'importe quel point de la ligne.",
+      "equationResultFallback": "y = {slope}x + {b}",
+      "stepCompareNonconstantDetail": "Les pentes des intervalles sont {values}, donc les points ne se trouvent pas sur une seule ligne droite.",
+      "stepCompareNoSlopeResult": "Pas de pente constante.",
+      "stepCompareVerticalDetail": "Au moins un intervalle est vertical : deux lignes partagent la même valeur x avec des valeurs y différentes, de sorte que cet intervalle n'a pas de pente.",
+      "stepCompareIdenticalDetail": "Deux lignes consécutives contiennent le même point, cette paire n’a donc pas de pente et ne détermine pas de direction.",
+      "stepTitleSelected": "Pente entre les points sélectionnés",
+      "stepSelectedIdenticalDetail": "Les points sélectionnés {a} et {b} sont identiques, ils ne déterminent donc pas une ligne unique.",
+      "stepSelectedIdenticalResult": "Pas de ligne unique.",
+      "selectedFormula": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "stepSelectedUndefinedSub": "m = ({y2} − {y1}) / ({x2} − {x1}) = {rise} / 0.",
+      "stepSelectedUndefinedDetail": "La course est nulle, donc la division par zéro n'est pas définie et la pente n'est pas définie.",
+      "stepSelectedUndefinedResult": "Pente entre les points sélectionnés : non définie.",
+      "stepSelectedSub": "m = ({y2} − {y1}) / ({x2} − {x1}) = {rise} / {run} = {slope}.",
+      "stepSelectedDetail": "Les points sélectionnés sont {a} et {b}.",
+      "stepSelectedResult": "Pente entre les points sélectionnés : m = {slope}.",
+      "primaryDecimalExact": "Approximation décimale : {value}",
+      "primaryDecimalApprox": "Approximation décimale : ≈ {value}",
+      "primaryNoteNonconstant": "Pentes non constantes — les pentes des intervalles diffèrent, de sorte que les points ne se trouvent pas sur une seule ligne droite.",
+      "primaryNoteVertical": "Pente non définie : au moins un intervalle est vertical. La pente n'est pas définie car le changement horizontal est nul.",
+      "primaryNoteIdentical": "Deux lignes contiennent des points identiques, elles ne déterminent donc pas une ligne unique.",
+      "primaryNoSingleSlope": "Pas de pente unique",
+      "primaryUndefined": "Indéfini",
+      "primaryNoUniqueLine": "Pas de ligne unique",
+      "intervalNoSlope": "Lignes {a} → {b} : pas de pente",
+      "intervalUndefined": "Lignes {a} → {b} : non défini",
+      "intervalSlopeDetail": "Lignes {a} → {b} : {slope}",
+      "resSelectedWithClassification": "{slope} ({classification})",
+      "radioAriaA": "Utiliser la ligne {n} comme point A",
+      "radioAriaB": "Utiliser la ligne {n} comme point B",
+      "inputAriaX": "Ligne {n} Valeur X",
+      "inputAriaY": "Ligne {n} Valeur Y",
+      "removeAria": "Supprimer la ligne {n}",
+      "intervalSlopeWithLabel": "Lignes {a} → {b} : pente {slope}",
+      "intervalLabelPrefix": "Pentes d'intervalle — ",
+      "statusConstant": "La pente constante est {slope}. Les points sont colinéaires.",
+      "statusNonconstant": "Les pentes des intervalles diffèrent. Il n’existe pas de pente constante.",
+      "statusVertical": "La pente n'est pas définie. Au moins un intervalle est vertical.",
+      "statusIdentical": "Pas de ligne unique : deux lignes contiennent des points identiques.",
+      "copyPoints": "Points : {points}",
+      "copyClassification": "Classification : {classification}",
+      "copyIntervalSlope": "Lignes d'intervalle {a} → {b} : {slope}",
+      "copyIntervalIdentical": "Lignes d'intervalle {a} → {b} : pas de pente (points identiques)",
+      "copyIntervalUndefined": "Lignes d'intervalle {a} → {b} : non défini (vertical)",
+      "copyConstantSlope": "Pente constante : {slope}",
+      "copyConstantSlopeNone": "Pente constante : aucune",
+      "copySelectedSlope": "Pente entre les points sélectionnés : {slope}",
+      "copySelectedClassification": "Pente entre les points sélectionnés : {classification}",
+      "copyEquation": "Équation : {equation}",
+      "copyEquationEmpty": "Équation: -",
+      "graphDescConstant": "Graphique du tableau points {points}. Les points sont colinéaires avec une pente constante de {slope}.",
+      "graphDescNonconstant": "Graphique du tableau points {points}. Les points ne sont pas colinéaires, donc aucune ligne droite ne leur correspond.",
+      "graphDescVertical": "Graphique du tableau points {points}. Au moins un intervalle est vertical, sa pente n'est donc pas définie.",
+      "graphDescIdentical": "Graphique du tableau points {points}. Deux lignes contiennent des points identiques, aucune ligne unique n'est donc déterminée."
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Pente à partir d'un tableau et d'un graphique Diagramme du calculateur : pente 2 — points colinéaires d'un tableau",
+          "caption": "Pente à partir du calculateur de tableau et de graphique — pente 2 — points colinéaires d'un tableau",
+          "height": 300,
+          "src": "/images/table-slope-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "Un tableau de valeurs répertorie les paires de coordonnées x et y, généralement classées par x. La pente d'un tableau est trouvée en comparant des lignes consécutives : pour chaque paire de lignes, la pente entre elles est la variation de y divisée par la variation de x. Lorsque la pente de chaque intervalle est la même, les points se trouvent sur une seule ligne droite et cette valeur partagée est la pente de la ligne.",
+          "type": "p"
+        },
+        {
+          "text": "Lorsque les pentes des intervalles diffèrent, les points ne forment pas une ligne droite. Il n’y a pas de pente unique pour l’ensemble du tableau dans ce cas – mais la pente entre deux points choisis reste un nombre significatif : c’est le taux de variation moyen entre ces deux points.",
+          "type": "p"
+        }
+      ],
+      "h2": "Qu'est-ce qu'une pente d'une table ?",
+      "id": "what-is-slope-from-a-table"
+    },
+    {
+      "blocks": [
+        {
+          "text": "La pente entre les lignes consécutives i et i + 1 est :",
+          "type": "p"
+        },
+        {
+          "tex": "m_i = \\frac{y_{i+1} - y_i}{x_{i+1} - x_i}",
+          "type": "formula"
+        },
+        {
+          "text": "La pente entre deux points sélectionnés est la formule de pente habituelle :",
+          "type": "p"
+        },
+        {
+          "tex": "m = \\frac{y_2 - y_1}{x_2 - x_1}",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Symbole",
+            "Signification"
+          ],
+          "rows": [
+            [
+              "<em>m&#8322;</em>",
+              "Pente de l'intervalle entre les lignes i et i + 1"
+            ],
+            [
+              "<em>x&#8322;, y&#8322;</em>",
+              "Coordonnées dans la ligne i du tableau"
+            ],
+            [
+              "<em>x<sub>i+1</sub>, y<sub>i+1</sub></em>",
+              "Coordonnées dans la ligne suivante"
+            ],
+            [
+              "<em>y<sub>i+1</sub> &minus; y<sub>i</sub></em>",
+              "Changement vertical (montée) sur l'intervalle"
+            ],
+            [
+              "<em>x<sub>i+1</sub> &minus; x<sub>i</sub></em>",
+              "Changement horizontal (course) sur l'intervalle"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "Une table est colinéaire lorsque chaque pente d'intervalle est définie et égale. Ensuite, la pente commune m et n'importe quelle ligne donnent l'équation linéaire y = mx + b, avec b = y &minus; m&middot;x. Un tableau avec un intervalle vertical (même x, y différent) a une pente indéfinie pour cet intervalle, et les lignes identiques n'ont aucune pente.",
+          "type": "p"
+        }
+      ],
+      "h2": "Pente à partir d'une formule de table",
+      "id": "slope-from-a-table-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Entrez vos points dans le tableau ci-dessus, une paire par ligne, dans l'ordre. La calculatrice calcule la pente entre chaque paire de lignes consécutives et les compare :",
+          "type": "p"
+        },
+        {
+          "items": [
+            "**Entrez les lignes.** Tapez une valeur x et une valeur y dans chaque ligne. Utilisez Ajouter une ligne pour plus de points ou Supprimer pour supprimer une ligne. Les fractions et les décimales sont acceptées.",
+            "**Lisez les pentes d'intervalle.** Chaque paire consécutive donne une pente d'intervalle, indiquée sous le tableau et dans la solution étape par étape.",
+            "**Comparez-les.** Si toutes les pentes d'intervalle sont égales, le tableau est colinéaire et cette valeur est la pente de la ligne. S’ils diffèrent, il n’existe pas de pente constante unique.",
+            "**Sélectionnez deux points.** Utilisez les boutons radio Point A et Point B pour choisir deux lignes. La calculatrice montre la pente, la montée et la course entre exactement ces deux points, et le graphique les met en évidence."
+          ],
+          "type": "steps"
+        }
+      ],
+      "h2": "Comment utiliser le Calculateur de pente à partir d’un tableau et d’un graphique",
+      "id": "how-to-find-slope-from-a-table"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Passez en mode Graphique pour travailler directement avec les points tracés. Faites glisser n’importe quel point pour le déplacer – le tableau est mis à jour en conséquence. Cliquez sur un point pour le sélectionner comme point A, puis cliquez sur un autre pour le sélectionner comme point B ; le graphique dessine le segment entre eux avec un triangle de montée et de course, et la calculatrice affiche la pente. Cliquez sur un espace vide sur le graphique pour ajouter un nouveau point au tableau.",
+          "type": "p"
+        },
+        {
+          "text": "Chaque point du tableau est tracé. Les points sont joints dans l'ordre des lignes afin que vous puissiez voir la forme des données, mais le graphique ne trace une ligne droite complète passant par les points sélectionnés que lorsque le tableau est colinéaire. Les points non colinéaires ne sont jamais représentés par une seule ligne exacte.",
+          "type": "p"
+        }
+      ],
+      "h2": "Comment trouver la pente à partir d'un graphique",
+      "id": "how-to-find-slope-from-a-graph"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Chaque exemple ci-dessous montre le calcul complet. Sélectionnez &ldquo;Try This Sample&rdquo; pour le charger dans la calculatrice ci-dessus.",
+          "type": "p"
+        },
+        {
+          "html": "<div class=\"example-list\"><article class=\"example-card\"><h3>Exemple 1 — Table colinéaire</h3><p class=\"example-given\">Donné : le tableau (1, 3), (3, 7), (5, 11).</p><ol><li>Pentes d'intervalle : m&#8321; = (7 &minus; 3) / (3 &minus; 1) = 4 / 2 = 2 ; m&#8322; = (11 &minus; 7) / (5 &minus; 3) = 4 / 2 = 2.</li><li>Les deux pentes d'intervalle sont 2, donc les points sont colinéaires.</li><li>L'ordonnée à l'origine est b = 3 &minus; 2 &times; 1 = 1, donc la ligne est y = 2x + 1.</li></ol><p><span class=\"example-answer\">Réponse : m = 2. L'équation de la droite est y = 2x + 1.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-table-example=\"collinear\">Essayer cet exemple</button></article><article class=\"example-card\"><h3>Exemple 2 — Table non colinéaire</h3><p class=\"example-given\">Donné : le tableau (1, 3), (3, 7), (5, 12).</p><ol><li>Pentes d'intervalle : m&#8321; = (7 &minus; 3) / (3 &minus; 1) = 4 / 2 = 2 ; m&#8322; = (12 &minus; 7) / (5 &minus; 3) = 5 / 2.</li><li>Les pentes des intervalles 2 et 5/2 ne sont pas égales, donc les points ne se trouvent pas sur une seule ligne droite.</li><li>La pente entre le premier et le dernier point est (12 &minus; 3) / (5 &minus; 1) = 9 / 4, mais ce n'est que la pente du segment les joignant.</li></ol><p><span class=\"example-answer\">Réponse : pas de pente constante. Les pentes d'intervalle sont 2 et 5/2.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-table-example=\"noncollinear\">Essayer cet exemple</button></article><article class=\"example-card\"><h3>Exemple 3 — Table de constantes, pente nulle</h3><p class=\"example-given\">Donné : le tableau (0, 5), (2, 5), (4, 5).</p><ol><li>Pentes d'intervalle : m&#8321; = (5 &minus; 5) / (2 &minus; 0) = 0 / 2 = 0 ; m&#8322; = (5 &minus; 5) / (4 &minus; 2) = 0 / 2 = 0.</li><li>Les pentes des deux intervalles sont 0, donc les points sont colinéaires sur une ligne horizontale.</li></ol><p><span class=\"example-answer\">Réponse : m = 0. La ligne est y = 5.</span></p><button type=\"button\" class=\"btn btn-secondary\" data-table-example=\"constant-zero\">Essayer cet exemple</button></article></div>",
+          "type": "html"
+        }
+      ],
+      "h2": "Pente à partir d'exemples de calculateur de tableau et de graphique",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Tableaux non colinéaires.** Lorsque les pentes des intervalles diffèrent, le tableau ne décrit pas une seule ligne droite et il n'existe pas de pente unique. La calculatrice le signale clairement et donne toujours la pente entre deux points sélectionnés.",
+          "type": "p"
+        },
+        {
+          "text": "**Intervalles verticaux.** Deux lignes avec la même valeur x et des valeurs y différentes forment un intervalle vertical dont la pente n'est pas définie. Un tableau en contenant un n’a pas une seule pente constante.",
+          "type": "p"
+        },
+        {
+          "text": "**Lignes identiques.** Deux lignes avec le même x et le même y représentent un point, pas une direction. Ils n’ont pas de pente et ne déterminent pas eux-mêmes une ligne.",
+          "type": "p"
+        },
+        {
+          "text": "**Aucune ligne de régression.** Cette calculatrice indique les pentes exactes entre les points que vous saisissez. Elle ne correspond pas à une droite (de régression) la mieux ajustée passant par des points dispersés, car une droite de régression est une approximation et non la pente exacte des données.",
+          "type": "p"
+        },
+        {
+          "text": "**L'ordre des lignes est important.** Les pentes d'intervalle sont calculées entre les lignes consécutives dans l'ordre indiqué. La réorganisation des lignes modifie les paires comparées, conservez donc le tableau dans l'ordre dans lequel les valeurs ont été données.",
+          "type": "p"
+        }
+      ],
+      "h2": "Cas particuliers et limitations",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "trouvez la pente à partir de deux points, une équation, ou montez et courez, avec un graphique interactif et des solutions étape par étape.",
+              "href": "/",
+              "name": "Calculateur de pente"
+            },
+            {
+              "description": "trouver toutes les formes d'une ligne à partir de deux points.",
+              "href": "/line-equation-calculator/",
+              "name": "Calculateur d’équation de droite"
+            },
+            {
+              "description": "trouver le taux de variation moyen d’une fonction sur un intervalle ou entre deux points.",
+              "href": "/average-rate-change-calculator/",
+              "name": "Calculateur de taux de variation moyen"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Calculatrices associées",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Questions fréquentes",
+    "items": [
+      {
+        "answer": "Calculez la pente entre chaque paire de lignes consécutives : m = (y₂ − y₁) / (x₂ − x₁) pour les lignes 1 et 2, puis les lignes 2 et 3, et ainsi de suite. Si la pente de chaque intervalle est la même, cette valeur est la pente de la ligne passant par le tableau. Si les pentes des intervalles diffèrent, les points ne se trouvent pas sur une seule ligne droite.",
+        "question": "Comment trouver la pente à partir d’une table ?"
+      },
+      {
+        "answer": "Cela signifie que les points ne sont pas colinéaires – ils ne se trouvent pas sur une seule ligne droite – et qu’il n’y a donc pas de pente constante unique pour l’ensemble du tableau. Vous pouvez toujours trouver la pente entre deux points sélectionnés, mais cette pente décrit uniquement le segment entre ces deux points.",
+        "question": "Qu'est-ce que cela signifie si les pentes des intervalles sont différentes ?"
+      },
+      {
+        "answer": "Oui, lorsque le tableau est colinéaire. Une fois que vous connaissez la pente constante m, trouvez l'ordonnée à l'origine de n'importe quelle ligne avec b = y − m·x, puis écrivez y = mx + b. Par exemple, le tableau (1, 3), (3, 7), (5, 11) a une pente 2 et b = 3 − 2 × 1 = 1, donc l'équation est y = 2x + 1.",
+        "question": "Puis-je trouver l’équation de la droite à partir d’un tableau ?"
+      },
+      {
+        "answer": "Cet intervalle est vertical : la course est nulle, donc sa pente n'est pas définie. Un tableau contenant un intervalle vertical n’a pas de pente constante, car la division par zéro n’est pas définie.",
+        "question": "Que se passe-t-il lorsque deux lignes ont la même valeur x ?"
+      },
+      {
+        "answer": "Deux lignes identiques constituent le même point, elles n’ont donc pas de pente et ne déterminent pas de direction. La calculatrice signale qu'il n'y a pas de ligne unique pour cette paire au lieu d'afficher une pente.",
+        "question": "Que se passe-t-il lorsque deux lignes sont identiques ?"
+      },
+      {
+        "answer": "Choisissez deux points sur la ligne et utilisez la montée sur la course : pente = (changement en y) / (changement en x). En mode Graphique ci-dessus, faites glisser les points sur le graphique ou cliquez sur un point pour le sélectionner, et la calculatrice affiche la montée, la course et la pente entre les deux points sélectionnés.",
+        "question": "Comment trouver la pente à partir d’un graphique ?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Comment utiliser le Calculateur de pente à partir d’un tableau et d’un graphique",
+    "steps": [
+      {
+        "name": "Comment trouver la pente à partir d'une table",
+        "text": "Entrez vos points dans le tableau ci-dessus, une paire par ligne, dans l'ordre. La calculatrice calcule la pente entre chaque paire de lignes consécutives et les compare :"
+      },
+      {
+        "name": "Comment trouver la pente à partir d'un graphique",
+        "text": "Passez en mode Graphique pour travailler directement avec les points tracés. Faites glisser n’importe quel point pour le déplacer – le tableau est mis à jour en conséquence. Cliquez sur un point pour le sélectionner comme point A, puis cliquez sur un autre pour le sélectionner comme point B ; le graphique dessine le segment entre eux avec un triangle de montée et de course, et la calculatrice affiche la pente. Cliquez sur un espace vide sur le graphique pour ajouter un nouveau point au tableau."
+      }
+    ]
+  },
+  "tryIt": "Essayer cet exemple",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Accueil"
+    },
+    {
+      "label": "Calculateur de pente à partir d’un tableau et d’un graphique"
+    }
+  ],
+  "authorNote": "<strong>Auteur : James Smith</strong><br />\nLe contenu mathématique de cette page suit les normes éditoriales de CalculatorSlope : les formules sont vérifiées, les exemples sont tirés de la calculatrice elle-même et les cas particuliers sont indiqués clairement."
+}

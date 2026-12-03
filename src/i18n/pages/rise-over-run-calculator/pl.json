@@ -1,0 +1,400 @@
+{
+  "slug": "rise-over-run-calculator",
+  "title": "Kalkulator wzrostu na bieg – znajdź nachylenie, wzrost lub bieg 2027",
+  "description": "Znajdź nachylenie, wzrost lub bieg na podstawie wzrostu na bieg w 2027 roku. Wpisz dowolne dwie wartości, aby znaleźć trzecią, wraz z dokładnymi ułamkami, krokami i interaktywnym trójkątem.",
+  "h1": "Kalkulator wzrostu na bieg",
+  "lead": "**Kalkulator wzrostu na bieg** znajduje nachylenie, wzrost lub bieg na podstawie wzrostu na bieg. Wpisz dowolne dwie wartości, aby znaleźć trzecią.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Kalkulator wzrostu na bieg",
+      "modeLabel": "Tryb kalkulatora",
+      "modeFindSlope": "Znajdź nachylenie",
+      "modeFindRise": "Znajdź wzrost",
+      "modeFindRun": "Znajdź bieg",
+      "riseLabel": "Wzrost (zmiana pionowa)",
+      "runLabel": "Bieg (zmiana pozioma)",
+      "slopeLabel": "Nachylenie",
+      "inputHint": "Wpisz liczbę, ułamek dziesiętny lub zwykły.",
+      "findRiseHint": "Wpisz nachylenie i bieg, aby znaleźć wzrost.",
+      "findRunHint": "Wpisz wzrost i nachylenie, aby znaleźć bieg.",
+      "calculateButton": "Oblicz",
+      "resetButton": "Resetuj",
+      "tryExampleButton": "Wypróbuj przykład",
+      "resultsHeading": "Wynik",
+      "resultEmptyInitial": "Wpisz wzrost i bieg, aby znaleźć nachylenie.",
+      "resultLabel": "Nachylenie",
+      "copyButton": "Kopiuj wynik",
+      "graphSummary": "Wykres",
+      "detailsSummary": "Szczegółowe wyniki",
+      "detailSlopeExact": "Nachylenie (dokładny ułamek)",
+      "detailSlopeDecimal": "Nachylenie (dziesiętne)",
+      "detailRise": "Wzrost",
+      "detailRun": "Bieg",
+      "stepsHeading": "Rozwiązanie krok po kroku",
+      "stepsEmpty": "Kroki obliczeń pojawią się tutaj po obliczeniu.",
+      "graphTitle": "Trójkąt wzrostu na bieg",
+      "graphDescription": "Interaktywny trójkąt prostokątny. Przeciągnij koniec, aby zmienić wzrost i bieg; stosunek nachylenia aktualizuje się wraz z nim.",
+      "graphOriginLabel": "O (0, 0)"
+    },
+    "templates": {
+      "errorBothZero": "Wzrost i bieg są oba równe zero, więc nie ma jednoznacznego kierunku ani nachylenia do obliczenia.",
+      "errorRunZero": "Nachylenie jest nieokreślone, ponieważ zmiana pozioma wynosi zero.",
+      "errorRunUndetermined": "Przy nachyleniu 0 i wzroście 0 bieg jest nieokreślony — każdy niezerowy bieg daje nachylenie 0.",
+      "errorRunNoValid": "Przy nachyleniu 0 wzrost musi wynosić 0. Nie ma poprawnego skończonego biegu dla niezerowego wzrostu.",
+      "errorRunRiseZero": "Przy wzroście 0 i niezerowym nachyleniu nie ma poprawnego skończonego biegu — bieg 0 pozostawiłby kierunek nieokreślonym.",
+      "errorEmpty": "Sprawdź dane powyżej — obliczenia nie można jeszcze ukończyć.",
+      "graphDescEmpty": "Nie pokazano jeszcze trójkąta. Wpisz poprawne wartości, aby narysować trójkąt wzrostu na bieg.",
+      "graphDesc": "Trójkąt prostokątny o wzroście {rise} i biegu {run}. Nachylenie wynosi {slope}.",
+      "graphDescUndefined": "Trójkąt prostokątny o wzroście {rise} i biegu {run}. Nachylenie jest nieokreślone.",
+      "noteRunZeroRise": "Przy biegu 0 wzrost wynosi 0 — ale wzrost 0 przy biegu 0 nie wyznacza jednoznacznego kierunku.",
+      "primarySubDecimal": "Dziesiętne: {decimal}",
+      "primaryNoteNegative": "Nachylenie ujemne — prosta opada od lewej do prawej.",
+      "primaryNoteZero": "Nachylenie zerowe — prosta jest pozioma.",
+      "primaryNotePositive": "Nachylenie dodatnie — prosta wznosi się od lewej do prawej.",
+      "primarySubSlopeRun": "Nachylenie: {slope} · Bieg: {run}",
+      "primaryNoteRise": "Wzrost = nachylenie × bieg = {slope} × {run}.",
+      "primarySubSlopeRise": "Nachylenie: {slope} · Wzrost: {rise}",
+      "primaryNoteRun": "Bieg = wzrost / nachylenie = {rise} / {slope}.",
+      "detailSlopeUndefined": "Nieokreślone",
+      "graphHypotenuse": "m = {slope}",
+      "graphHypotenuseUndefined": "Nachylenie nieokreślone",
+      "statusSlope": "Nachylenie wynosi {slope}.",
+      "statusRise": "Wzrost wynosi {rise}.",
+      "statusRun": "Bieg wynosi {run}.",
+      "statusReset": "Kalkulator zresetowany. Wpisz wartości, aby obliczyć wzrost, bieg lub nachylenie.",
+      "copyTitle": "Kalkulator wzrostu na bieg — CalculatorSlope",
+      "copySlope": "Nachylenie: {slope} (dokładne), dziesiętne {decimal}",
+      "copySlopeUndefined": "Nachylenie: nieokreślone",
+      "copyRise": "Wzrost: {rise}",
+      "copyRiseEmpty": "Wzrost: —",
+      "copyRun": "Bieg: {run}",
+      "copyRunEmpty": "Bieg: —",
+      "copySuccess": "Skopiowano do schowka.",
+      "copyFailed": "Kopiowanie nie powiodło się — zaznacz wyniki ręcznie.",
+      "graphRunLabel": "Bieg: {run}",
+      "graphRiseLabel": "Wzrost: {rise}",
+      "graphEmptyText": "Wpisz wartości, aby narysować trójkąt nachylenia.",
+      "graphEndpointAriaDraggable": "Koniec trójkąta przy biegu {run}, wzroście {rise}. Użyj klawiszy strzałek, aby go przesunąć.",
+      "graphEndpointAriaStatic": "Koniec trójkąta przy biegu {run}, wzroście {rise}",
+      "graphEndpointValueText": "bieg {run}, wzrost {rise}",
+      "stepTitleIdentifyRiseRun": "Krok 1: Określ wzrost i bieg",
+      "stepIdentifyRiseRunDetail": "Wzrost wynosi {rise}, a bieg {run}.",
+      "stepIdentifyRiseRunResult": "Wzrost = {rise}, bieg = {run}",
+      "stepTitleSlopeFormula": "Krok 2: Zapisz wzór na wzrost na bieg",
+      "slopeFormula": "m = wzrost / bieg",
+      "stepSlopeFormulaDetail": "Nachylenie to zmiana pionowa podzielona przez zmianę poziomą.",
+      "stepTitleSubstituteSlope": "Krok 3: Podstaw wartości",
+      "stepSubstituteSlopeFormula": "m = {rise} / {run}",
+      "stepSubstituteSlopeDetail": "Zastąp wzrost przez {rise}, a bieg przez {run}.",
+      "stepTitleSimplifySlope": "Krok 4: Uprość i podaj wynik",
+      "stepSimplifySlopeDetail": "{rise} / {run} upraszcza się do {slope}, więc nachylenie wynosi {slope}.",
+      "stepSimplifySlopeResult": "Nachylenie = {slope}",
+      "stepTitleIdentifySlopeRun": "Krok 1: Określ nachylenie i bieg",
+      "stepIdentifySlopeRunDetail": "Nachylenie wynosi {slope}, a bieg {run}.",
+      "stepIdentifySlopeRunResult": "Nachylenie = {slope}, bieg = {run}",
+      "stepTitleRiseFormula": "Krok 2: Zapisz wzór na wzrost",
+      "riseFormula": "Wzrost = m × bieg",
+      "stepRiseFormulaDetail": "Wzrost na bieg mówi, że m = wzrost / bieg, więc pomnożenie obu stron przez bieg daje wzrost = m × bieg.",
+      "stepTitleSubstituteRise": "Krok 3: Podstaw i podaj wynik",
+      "stepSubstituteRiseFormula": "Wzrost = {slope} × {run}",
+      "stepSubstituteRiseDetail": "{slope} × {run} = {rise}, więc wzrost wynosi {rise}.",
+      "stepSubstituteRiseResult": "Wzrost = {rise}",
+      "stepTitleIdentifyRiseSlope": "Krok 1: Określ wzrost i nachylenie",
+      "stepIdentifyRiseSlopeDetail": "Wzrost wynosi {rise}, a nachylenie {slope}.",
+      "stepIdentifyRiseSlopeResult": "Wzrost = {rise}, nachylenie = {slope}",
+      "stepTitleRunFormula": "Krok 2: Zapisz wzór na bieg",
+      "runFormula": "Bieg = wzrost / m",
+      "stepRunFormulaDetail": "Wzrost na bieg mówi, że m = wzrost / bieg, więc przekształcenie daje bieg = wzrost / m.",
+      "stepTitleSubstituteRun": "Krok 3: Podstaw i podaj wynik",
+      "stepSubstituteRunFormula": "Bieg = {rise} / {slope}",
+      "stepSubstituteRunDetail": "{rise} / {slope} = {run}, więc bieg wynosi {run}.",
+      "stepSubstituteRunResult": "Bieg = {run}"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Schemat kalkulatora wzrostu na bieg: nachylenie 3/4 — wzrost 3, bieg 4",
+          "caption": "Kalkulator wzrostu na bieg — nachylenie 3/4 — wzrost 3, bieg 4",
+          "height": 300,
+          "src": "/images/rise-over-run-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "Wzrost na bieg to nachylenie prostej wyrażone jako stosunek dwóch zmian. **Wzrost** to zmiana pionowa — jak daleko prosta wznosi się lub opada — a **bieg** to zmiana pozioma — jak daleko prosta biegnie w poprzek. Nachylenie to wzrost podzielony przez bieg.",
+          "type": "p"
+        },
+        {
+          "text": "Ten sam stosunek działa w odwrotną stronę: jeśli znasz nachylenie i bieg, wzrost to nachylenie razy bieg; jeśli znasz wzrost i nachylenie, bieg to wzrost podzielony przez nachylenie. Ten kalkulator rozwiązuje wszystkie trzy kierunki i odrzuca kombinacje, które nie mają poprawnej odpowiedzi, zamiast pokazywać mylącą liczbę.",
+          "type": "p"
+        }
+      ],
+      "h2": "Czym jest wzrost na bieg?",
+      "id": "what-is-rise-over-run"
+    },
+    {
+      "blocks": [
+        {
+          "tex": "m = \\frac{\\text{Wzrost}}{\\text{Bieg}}",
+          "type": "formula"
+        },
+        {
+          "text": "Przekształcone, aby znaleźć wzrost lub bieg:",
+          "type": "p"
+        },
+        {
+          "tex": "\\text{Wzrost} = m \\times \\text{Bieg}",
+          "type": "formula"
+        },
+        {
+          "tex": "\\text{Bieg} = \\frac{\\text{Wzrost}}{m}",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Symbol",
+            "Znaczenie"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Nachylenie prostej"
+            ],
+            [
+              "<em>Wzrost</em>",
+              "Zmiana pionowa"
+            ],
+            [
+              "<em>Bieg</em>",
+              "Zmiana pozioma (nie może wynosić zero przy znajdowaniu nachylenia)"
+            ]
+          ],
+          "type": "table"
+        },
+        {
+          "text": "Bieg nie może wynosić zero przy znajdowaniu nachylenia: prosta pionowa nie ma skończonego nachylenia. Wzrost i bieg muszą używać tej samej jednostki, ponieważ nachylenie jest stosunkiem, a jednostki się skracają.",
+          "type": "p"
+        }
+      ],
+      "h2": "Wzór na wzrost na bieg",
+      "id": "rise-over-run-formula"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Znajdź nachylenie",
+          "type": "h3"
+        },
+        {
+          "text": "Wybierz tryb Znajdź nachylenie, wpisz wzrost i bieg, a następnie naciśnij Oblicz. Kalkulator dzieli wzrost przez bieg i upraszcza ułamek.",
+          "type": "p"
+        },
+        {
+          "text": "Znajdź wzrost",
+          "type": "h3"
+        },
+        {
+          "text": "Wybierz tryb Znajdź wzrost i wpisz nachylenie oraz bieg. Kalkulator mnoży je, aby podać wzrost.",
+          "type": "p"
+        },
+        {
+          "text": "Znajdź bieg",
+          "type": "h3"
+        },
+        {
+          "text": "Wybierz tryb Znajdź bieg i wpisz wzrost oraz nachylenie. Kalkulator dzieli wzrost przez nachylenie, aby podać bieg — ale tylko wtedy, gdy istnieje poprawny bieg.",
+          "type": "p"
+        }
+      ],
+      "h2": "Jak korzystać z kalkulatora wzrostu na bieg",
+      "id": "how-to-calculate"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Każdy przykład poniżej pokazuje pełne obliczenie. Wybierz „Wypróbuj przykład”, aby wczytać go do kalkulatora powyżej.",
+          "type": "p"
+        },
+        {
+          "type": "example",
+          "title": "Przykład 1 — Znajdź nachylenie",
+          "given": "Dane: wzrost = 6 i bieg = 8.",
+          "answer": "Odpowiedź: m = 3/4 = 0.75.",
+          "steps": [
+            "Podstaw do wzoru: m = 6 / 8.",
+            "Uprość: podziel licznik i mianownik przez 2."
+          ],
+          "mode": "find-slope",
+          "values": {
+            "rise": "6",
+            "run": "8"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Przykład 2 — Znajdź wzrost",
+          "given": "Dane: nachylenie m = 2 i bieg = 5.",
+          "answer": "Odpowiedź: wzrost = 10.",
+          "steps": [
+            "Podstaw do wzoru: wzrost = 2 × 5.",
+            "Pomnóż: 2 × 5 = 10."
+          ],
+          "mode": "find-rise",
+          "values": {},
+          "attrs": {
+            "slope-rise": "2",
+            "run-rise": "5"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Przykład 3 — Znajdź bieg",
+          "given": "Dane: wzrost = 12 i nachylenie m = 3.",
+          "answer": "Odpowiedź: bieg = 4.",
+          "steps": [
+            "Podstaw do wzoru: bieg = 12 / 3.",
+            "Podziel: 12 / 3 = 4."
+          ],
+          "mode": "find-run",
+          "values": {},
+          "attrs": {
+            "rise-run": "12",
+            "slope-run": "3"
+          }
+        },
+        {
+          "type": "example",
+          "title": "Przykład 4 — Bieg zerowy nie ma nachylenia",
+          "given": "Dane: wzrost = 7 i bieg = 0.",
+          "answer": "Odpowiedź: nachylenie jest nieokreślone. Prosta jest pionowa.",
+          "steps": [
+            "Podstaw do wzoru: m = 7 / 0.",
+            "Dzielenie przez zero jest nieokreślone."
+          ],
+          "mode": "find-slope",
+          "values": {
+            "rise": "7",
+            "run": "0"
+          }
+        }
+      ],
+      "h2": "Przykłady kalkulatora wzrostu na bieg",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Bieg zerowy.** Bieg 0 nie daje skończonego nachylenia. Prosta jest pionowa, a nachylenie jest nieokreślone.",
+          "type": "p"
+        },
+        {
+          "text": "**Wzrost i bieg oba zerowe.** Gdy wzrost i bieg są oba równe 0, nie ma jednoznacznego kierunku ani nachylenia do obliczenia.",
+          "type": "p"
+        },
+        {
+          "text": "**Znajdowanie biegu przy zerowym nachyleniu.** Przy nachyleniu 0 i wzroście 0 bieg jest nieokreślony — każdy niezerowy bieg daje nachylenie 0. Przy nachyleniu 0 i niezerowym wzroście nie ma poprawnego skończonego biegu.",
+          "type": "p"
+        },
+        {
+          "text": "**Znajdowanie biegu przy zerowym wzroście.** Przy wzroście 0 i niezerowym nachyleniu nie ma poprawnego skończonego biegu: bieg 0 pozostawiłby kierunek nieokreślonym, a każdy inny bieg dałby nachylenie 0, a nie wprowadzone nachylenie.",
+          "type": "p"
+        },
+        {
+          "text": "**Wartości ujemne.** Ujemny wzrost lub ujemny bieg daje ujemne nachylenie. Trójkąt rysuje kierunek ze znakiem, więc opadająca prosta pokazuje ramię skierowane w dół.",
+          "type": "p"
+        }
+      ],
+      "h2": "Przypadki szczególne i ograniczenia",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "znajdź nachylenie prostej na podstawie dwóch punktów, równania albo wzrostu i biegu, z dokładnymi ułamkami i wykresem.",
+              "href": "/",
+              "name": "Kalkulator nachylenia"
+            },
+            {
+              "description": "przelicz nachylenie na procent albo procent z powrotem na nachylenie dziesiętne.",
+              "href": "/slope-percentage-calculator/",
+              "name": "Kalkulator procentu nachylenia"
+            },
+            {
+              "description": "przelicz nachylenie na kąt w stopniach albo kąt na nachylenie.",
+              "href": "/slope-to-degrees-calculator/",
+              "name": "Kalkulator nachylenia w stopniach"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Powiązane kalkulatory",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Często zadawane pytania",
+    "items": [
+      {
+        "answer": "Wzrost na bieg to nachylenie prostej zapisane jako stosunek: zmiana pionowa (wzrost) podzielona przez zmianę poziomą (bieg). Wzrost 6 i bieg 8 dają nachylenie 6 / 8 = 3/4.",
+        "question": "Czym jest wzrost na bieg?"
+      },
+      {
+        "answer": "Podziel wzrost przez bieg: m = wzrost / bieg. Na przykład wzrost 6 i bieg 8 dają m = 6 / 8 = 3/4 = 0.75.",
+        "question": "Jak znaleźć nachylenie na podstawie wzrostu i biegu?"
+      },
+      {
+        "answer": "Pomnóż nachylenie przez bieg: wzrost = m × bieg. Na przykład nachylenie 2 i bieg 5 dają wzrost 2 × 5 = 10.",
+        "question": "Jak znaleźć wzrost, gdy znasz nachylenie i bieg?"
+      },
+      {
+        "answer": "Podziel wzrost przez nachylenie: bieg = wzrost / m. Na przykład wzrost 12 i nachylenie 3 dają bieg 12 / 3 = 4.",
+        "question": "Jak znaleźć bieg, gdy znasz wzrost i nachylenie?"
+      },
+      {
+        "answer": "Nie ma skończonego nachylenia. Bieg zerowy oznacza, że prosta jest pionowa, a dzielenie przez zero jest nieokreślone, więc nachylenie jest nieokreślone.",
+        "question": "Co się dzieje, gdy bieg wynosi zero?"
+      },
+      {
+        "answer": "Tylko czasami. Przy nachyleniu 0 i wzroście 0 bieg jest nieokreślony — każdy niezerowy bieg daje nachylenie 0. Przy nachyleniu 0 i niezerowym wzroście w ogóle nie ma poprawnego skończonego biegu.",
+        "question": "Czy można znaleźć bieg, gdy nachylenie wynosi zero?"
+      },
+      {
+        "answer": "Ujemny wzrost oznacza, że prosta opada wraz ze wzrostem x; ujemny bieg oznacza, że zmiana pozioma jest mierzona w przeciwnym kierunku. Każde z nich sprawia, że nachylenie jest ujemne, a trójkąt na tej stronie rysuje kierunek ze znakiem.",
+        "question": "Co oznacza ujemny wzrost lub bieg?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Jak korzystać z kalkulatora wzrostu na bieg",
+    "steps": [
+      {
+        "name": "Znajdź nachylenie",
+        "text": "Wybierz tryb Znajdź nachylenie, wpisz wzrost i bieg, a następnie naciśnij Oblicz. Kalkulator dzieli wzrost przez bieg i upraszcza ułamek."
+      },
+      {
+        "name": "Znajdź wzrost",
+        "text": "Wybierz tryb Znajdź wzrost i wpisz nachylenie oraz bieg. Kalkulator mnoży je, aby podać wzrost."
+      },
+      {
+        "name": "Znajdź bieg",
+        "text": "Wybierz tryb Znajdź bieg i wpisz wzrost oraz nachylenie. Kalkulator dzieli wzrost przez nachylenie, aby podać bieg — ale tylko wtedy, gdy istnieje poprawny bieg."
+      }
+    ]
+  },
+  "tryIt": "Wypróbuj przykład",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Strona główna"
+    },
+    {
+      "label": "Kalkulator wzrostu na bieg"
+    }
+  ],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nTreść matematyczna na tej stronie jest zgodna ze\n<a href=\"/editorial-policy/\">standardami redakcyjnymi CalculatorSlope</a>: wzory są\nzweryfikowane, przykłady są opracowane na podstawie samego kalkulatora, a\nprzypadki szczególne są podane wprost."
+}

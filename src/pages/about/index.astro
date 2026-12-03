@@ -1,0 +1,166 @@
+---
+import CalculatorLayout from '../../layouts/CalculatorLayout.astro';
+import { SITE } from '../../config/site';
+
+const title = 'About CalculatorSlope | Our Mathematical Calculators 2027';
+const description = 'Learn what CalculatorSlope is, how its slope calculators work in 2027, and how mathematical accuracy is checked before anything is published on the site.';
+
+const jsonLd = [
+	{
+		'@context': 'https://schema.org',
+		'@type': 'AboutPage',
+		name: title,
+		url: `${SITE.origin}/about/`,
+		description,
+		inLanguage: 'en-US',
+		isPartOf: { '@type': 'WebSite', name: SITE.name, url: `${SITE.origin}/` },
+	},
+	{
+		'@context': 'https://schema.org',
+		'@type': 'BreadcrumbList',
+		itemListElement: [
+			{
+				'@type': 'ListItem',
+				position: 1,
+				name: 'Home',
+				item: `${SITE.origin}/`,
+			},
+			{
+				'@type': 'ListItem',
+				position: 2,
+				name: 'About Us',
+				item: `${SITE.origin}/about/`,
+			},
+		],
+	},
+];
+---
+
+<CalculatorLayout
+	title={title}
+	description={description}
+	canonicalPath="/about/"
+	ogImage="/og-image.png"
+	jsonLd={jsonLd}
+	breadcrumbs={[
+		{ label: 'Home', href: '/' },
+		{ label: 'About Us' },
+	]}
+>
+	<div class="container">
+		<div class="reading">
+			<h1>About CalculatorSlope</h1>
+			<p class="lead"><strong>CalculatorSlope</strong> is a free educational website that helps students, teachers, and self-learners calculate the slope of a straight line and understand the mathematics behind the answer.</p>
+			<figure class="page-diagram">
+						<img src="/images/about-calculatorslope-diagram.svg" alt="CalculatorSlope diagram: free slope calculators with exact fractions and steps" width="480" height="300" loading="lazy" />
+						<figcaption>CalculatorSlope — free slope calculators with exact fractions and steps</figcaption>
+					</figure>
+
+			<section class="content-section">
+				<h2>What CalculatorSlope Is</h2>
+				<p>
+					CalculatorSlope provides interactive mathematical calculators that
+					run entirely in your browser. There is no account to create and no
+					sign-in required: open the calculator, enter your values, and get
+					an answer with the working shown. The website focuses on one topic
+					done well — the slope of a line — rather than covering every
+					branch of mathematics at once.
+				</p>
+				<p>
+					Every calculator on this website is free to use. The calculators
+					are built for quick, practical calculations and for learning: each
+					result comes with exact fractions where applicable, a decimal
+					value, a step-by-step solution, and an interactive graph, so you
+					can see how the numbers relate to the line they describe.
+				</p>
+			</section>
+
+			<section class="content-section">
+				<h2>Our Mathematical Calculators</h2>
+				<p>
+					The <a href="/">Slope Calculator</a> is the website's main tool.
+					It offers five ways to find a slope: from two points, from a
+					linear equation, from rise and run, from a graph, and from a
+					table of values. All five modes share the same calculation
+					engine, so the result, the graph, and the step-by-step solution
+					always agree with each other.
+				</p>
+				<p>
+					The calculator handles the cases that matter in practice:
+					positive and negative slopes, horizontal lines with a slope of
+					zero, vertical lines whose slope is undefined, and identical
+					points, which do not determine a unique line. Results are given
+					as exact simplified fractions whenever the inputs allow it, with
+					the decimal approximation shown alongside — and clearly marked
+					as an approximation when the value is rounded.
+				</p>
+				<p>
+					Additional slope calculators are being developed and will be
+					added to the website once they are built and tested. New tools
+					are published only when they are complete; unfinished calculators
+					are not listed on the website.
+				</p>
+			</section>
+
+			<section class="content-section">
+				<h2>Our Approach to Mathematical Accuracy</h2>
+				<p>
+					Accuracy is checked in three ways. First, every formula used on
+					this website is a standard mathematical definition, and each
+					worked example is computed by the calculator itself, so the
+					example and the tool cannot disagree. Second, the calculation
+					engine is covered by an automated test suite that checks the
+					standard cases and the edge cases — including fractions, negative
+					values, zero values, vertical lines, horizontal lines, and
+					identical points — every time the code changes. Third, special
+					cases are stated plainly on the page instead of being hidden: if
+					a slope is undefined, the calculator says so and explains why,
+					rather than showing a misleading number.
+				</p>
+				<p>
+					Where a calculation involves rounding, the result is labelled as
+					an approximation. Exact values are kept exact throughout the
+					calculation whenever the arithmetic allows it, and intermediate
+					values are not rounded before the final answer is produced.
+				</p>
+			</section>
+
+			<section class="content-section">
+				<h2>Who the Website Is For</h2>
+				<p>
+					CalculatorSlope is for anyone who needs to find the slope of a
+					line. Students use it to check homework and to see the steps
+					behind an answer. Teachers use it to demonstrate slope, rise
+					over run, and the equation of a line with a live graph. Adult
+					learners use it to refresh mathematics they have not used in
+					years. The explanations are written in plain language and assume
+					no more than basic algebra.
+				</p>
+				<p>
+					The website is a general educational resource. It does not
+					provide advice for construction, engineering, or any regulated
+					activity, and its calculators are not a substitute for
+					professional judgement where safety or compliance is involved.
+				</p>
+			</section>
+
+			<section class="content-section">
+				<h2>Contact and Feedback</h2>
+				<p>
+					If you find a mistake in a calculation, a formula, or an
+					example, or if a calculator does not behave as you expect, please
+					report it through the <a href="/contact/">Contact Us</a> page.
+					Include the values you entered and the calculator mode you were
+					using, so the problem can be reproduced and fixed. Corrections
+					are reviewed and, when confirmed, the affected page is updated.
+				</p>
+				<p>
+					General questions and suggestions about the website are also
+					welcome at the same address: <a href={`mailto:${SITE.supportEmail}`}
+						>{SITE.supportEmail}</a
+					>.
+				</p>
+			</section>
+		</div>
+	</div>
+</CalculatorLayout>

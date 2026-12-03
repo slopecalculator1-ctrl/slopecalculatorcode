@@ -1,0 +1,414 @@
+{
+  "slug": "slope-percentage-calculator",
+  "title": "傾きパーセント計算機 – 傾きをパーセントに変換 2027",
+  "description": "2027年、上昇と水平距離、小数、または分数から傾きをパーセントに変換します — または傾きパーセントを小数に戻します。正確な分数。",
+  "h1": "傾きパーセント計算機",
+  "lead": "**傾きパーセント計算機**は、上昇と水平距離、小数、または分数から傾きをパーセントに変換します — または傾きパーセントを小数の傾きに戻します。",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "傾きパーセント計算機",
+      "modeLabel": "計算機モード",
+      "modeRiseRun": "上昇と水平距離",
+      "modeDecimal": "小数の傾き",
+      "modeFractional": "分数の傾き",
+      "modePercentToDecimal": "パーセントを小数に",
+      "riseLabel": "上昇（垂直方向の変化）",
+      "runLabel": "水平距離（水平方向の変化）",
+      "decimalLabel": "傾き（小数）",
+      "numeratorLabel": "分子",
+      "denominatorLabel": "分母",
+      "percentLabel": "傾きパーセント",
+      "inputHintRiseRun": "数、小数、または分数を入力してください。上昇と水平距離には同じ単位を使ってください。",
+      "inputHintDecimal": "傾きを小数で入力してください。例えば0.5または-0.4です。",
+      "inputHintFractional": "傾きを分数で入力してください。例えば2分の3です。",
+      "inputHintPercent": "傾きパーセントを数値で入力してください。例えば25%の場合は25です。",
+      "calculateButton": "パーセントを計算",
+      "resetButton": "リセット",
+      "tryExampleButton": "例を試す",
+      "resultsHeading": "結果",
+      "resultLabel": "傾きパーセント",
+      "copyButton": "結果をコピー",
+      "graphSummary": "グラフ",
+      "detailsSummary": "詳細な結果",
+      "detailSlopeExact": "傾き（正確な分数）",
+      "detailSlopeDecimal": "傾き（小数）",
+      "detailSlopePercent": "傾きパーセント",
+      "detailRise": "上昇",
+      "detailRun": "水平距離",
+      "stepsHeading": "ステップバイステップの解法",
+      "stepsEmpty": "傾きパーセントを計算すると、計算ステップがここに表示されます。",
+      "resultEmptyInitial": "上昇と水平距離を入力して、傾きパーセントを計算してください。",
+      "graphTitle": "傾きパーセントの三角形",
+      "graphDescription": "インタラクティブな傾きの三角形。端点をドラッグして上昇と水平距離を変更すると、傾きパーセントも一緒に更新されます。",
+      "graphOriginLabel": "O (0, 0)",
+      "graphEmptyText": "値を入力して傾きの三角形を描いてください。"
+    },
+    "templates": {
+      "errorRunZero": "水平方向の変化がゼロであるため、傾きは未定義です。",
+      "errorDenominatorZero": "分数の分母はゼロにはなりません。",
+      "errorEmpty": "上の入力を確認してください — 傾きパーセントはまだ計算できません。",
+      "graphDescEmpty": "三角形はまだ表示されていません。有効な値を入力して、傾き三角形を描いてください。",
+      "primarySubDecimal": "小数の傾き: {slope} ({decimal})",
+      "primarySubPercentToDecimal": "小数の傾き: {slope}",
+      "noteNegative": "負の傾きパーセント — 直線は左から右へ下がります。",
+      "noteZero": "ゼロの傾きパーセント — 直線は水平です。",
+      "notePositive": "正の傾きパーセント — 直線は左から右へ上がります。",
+      "graphDescRiseRun": "上昇{rise}、水平距離{run}の傾き三角形。傾きパーセントは{percent}です。",
+      "graphDescSlope": "傾き{slope}の傾き三角形。水平距離1、上昇{slope}で描かれています。傾きパーセントは{percent}です。",
+      "graphRunLabel": "水平距離: {run}",
+      "graphRiseLabel": "上昇: {rise}",
+      "graphEndpointAriaDraggable": "三角形の端点は水平距離{run}、上昇{rise}にあります。矢印キーを使って移動してください。",
+      "graphEndpointAriaStatic": "三角形の端点は水平距離{run}、上昇{rise}にあります",
+      "graphEndpointValueText": "水平距離{run}、上昇{rise}",
+      "statusResult": "傾きパーセントは{percent}です。",
+      "statusReset": "計算機がリセットされました。値を入力して、傾きパーセントを計算してください。",
+      "copyTitle": "傾きパーセント計算機 — CalculatorSlope",
+      "copyPercent": "傾きパーセント: {percent}",
+      "copySlope": "傾き: {slope}（正確）、小数{decimal}",
+      "copyRiseRun": "上昇: {rise}、水平距離: {run}",
+      "copyRiseRunEmpty": "上昇/水平距離: —",
+      "copySuccess": "クリップボードにコピーしました。",
+      "copyFailed": "コピーに失敗しました — 結果を手動で選択してください。",
+      "stepRiseRun1Title": "ステップ1: 上昇と水平距離を特定する",
+      "stepRiseRun1Detail": "上昇は{rise}、水平距離は{run}です。両方とも同じ長さの単位を使わなければなりません。",
+      "stepRiseRun1Result": "上昇 = {rise}、水平距離 = {run}",
+      "stepRiseRun2Title": "ステップ2: 傾きパーセントの公式を書く",
+      "stepRiseRun2Formula": "傾き % = (上昇 / 水平距離) × 100",
+      "stepRiseRun2Detail": "傾きパーセントは、傾き（上昇を水平距離で割ったもの）に100を掛けたものです。",
+      "stepRiseRun3Title": "ステップ3: 値を代入する",
+      "stepRiseRun3Substitution": "傾き % = ({rise} / {run}) × 100",
+      "stepRiseRun3Detail": "上昇を{rise}に、水平距離を{run}に置き換えます。",
+      "stepRiseRun4Title": "ステップ4: 上昇を水平距離で割る",
+      "stepRiseRun4Detail": "傾きは{rise} / {run} = {slope}です。",
+      "stepRiseRun4Result": "傾き = {slope}",
+      "stepRiseRun5Title": "ステップ5: 100を掛けて結果を述べる",
+      "stepRiseRun5Detail": "{slope} × 100 = {percent}のため、傾きパーセントは{percentDisplay}です。",
+      "stepRiseRun5Result": "傾き % = {percentDisplay}",
+      "stepSlope1Title": "ステップ1: 傾きを特定する",
+      "stepSlope1Detail": "傾きは{slope}です。",
+      "stepSlope1Result": "傾き = {slope}",
+      "stepSlope2Title": "ステップ2: 傾きパーセントの公式を書く",
+      "stepSlope2Formula": "傾き % = m × 100",
+      "stepSlope2Detail": "傾きパーセントは、傾きに100を掛けたものです。",
+      "stepSlope3Title": "ステップ3: 代入して結果を述べる",
+      "stepSlope3Substitution": "傾き % = {slope} × 100",
+      "stepSlope3Detail": "{slope} × 100 = {percent}のため、傾きパーセントは{percentDisplay}です。",
+      "stepSlope3Result": "傾き % = {percentDisplay}",
+      "stepPercent1Title": "ステップ1: 傾きパーセントを特定する",
+      "stepPercent1Detail": "傾きパーセントは{percentDisplay}です。",
+      "stepPercent1Result": "傾き % = {percentDisplay}",
+      "stepPercent2Title": "ステップ2: 変換公式を書く",
+      "stepPercent2Formula": "傾き（小数）= 傾き % / 100",
+      "stepPercent2Detail": "パーセントを小数の傾きに戻すには、100で割ります。",
+      "stepPercent2Result": "傾き = 傾き % / 100",
+      "stepPercent3Title": "ステップ3: 代入して結果を述べる",
+      "stepPercent3Substitution": "傾き = {percent} / 100",
+      "stepPercent3Detail": "{percent} / 100 = {slope}のため、小数の傾きは{slope}です。",
+      "stepPercent3Result": "傾き = {slope}"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-slope-percentage",
+      "h2": "傾きパーセントとは何ですか？",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/slope-percentage-calculator-diagram.svg",
+          "alt": "傾きパーセント計算機の図: 25% — 上昇5、水平距離20",
+          "caption": "傾きパーセント計算機 — 25% — 上昇5、水平距離20",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "傾きパーセントは、直線の傾きをパーセントで表したものです。傾き — 上昇を水平距離で割ったもの — に100を掛けたものです。傾きパーセント25%は、直線が水平に100単位進むごとに25単位上昇することを意味します。"
+        },
+        {
+          "type": "p",
+          "text": "傾きパーセントは、急峻さを表すコンパクトな方法です: 0%は平ら、100%は進むのとちょうど同じだけ上昇し、100%を超える値は進むよりも多く上昇します。負の傾きパーセントは、左から右へ下がる直線を表します。傾きパーセントは度単位の角度ではありません — 両者は急峻さを異なる尺度で測ります。"
+        }
+      ]
+    },
+    {
+      "id": "slope-percentage-formula",
+      "h2": "傾きパーセントの公式",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{傾き \\%} = \\frac{\\text{上昇}}{\\text{水平距離}} \\times 100"
+        },
+        {
+          "type": "p",
+          "text": "小数の傾き<em>m</em>の場合、公式はもっとシンプルです:"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{傾き \\%} = m \\times 100"
+        },
+        {
+          "type": "p",
+          "text": "パーセントから小数の傾きに戻すには:"
+        },
+        {
+          "type": "formula",
+          "tex": "m = \\frac{\\text{傾き \\%}}{100}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "記号",
+            "意味"
+          ],
+          "rows": [
+            [
+              "<em>傾き %</em>",
+              "傾きパーセント"
+            ],
+            [
+              "<em>上昇</em>",
+              "垂直方向の変化"
+            ],
+            [
+              "<em>水平距離</em>",
+              "水平方向の変化（ゼロにはなりません）"
+            ],
+            [
+              "<em>m</em>",
+              "小数の傾き（上昇 / 水平距離）"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "上昇と水平距離は同じ長さの単位を使わなければなりません。パーセントは比率であり、単位は相殺されるためです。水平距離はゼロにはなりません: 垂直な直線には有限の傾きパーセントがありません。"
+        }
+      ]
+    },
+    {
+      "id": "how-to-calculate",
+      "h2": "傾きパーセント計算機の使い方",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "上昇と水平距離から"
+        },
+        {
+          "type": "p",
+          "text": "上昇と水平距離モードを選択し、上昇と水平距離を入力してから、パーセントを計算を押します。計算機は上昇を水平距離で割り、100を掛けます。"
+        },
+        {
+          "type": "h3",
+          "text": "小数の傾きから"
+        },
+        {
+          "type": "p",
+          "text": "小数の傾きモードを選択し、傾きを入力します。例えば0.5または−0.4です。計算機はそれに100を掛けます。"
+        },
+        {
+          "type": "h3",
+          "text": "分数の傾きから"
+        },
+        {
+          "type": "p",
+          "text": "分数の傾きモードを選択し、分子と分母を入力します。例えば2分の3です。計算機は分数を傾きに変換し、100を掛けます。"
+        },
+        {
+          "type": "h3",
+          "text": "パーセントから小数へ"
+        },
+        {
+          "type": "p",
+          "text": "パーセントを小数にモードを選択し、パーセントを数値で入力します。例えば25%の場合は25です。計算機は100で割って小数の傾きを与えます。"
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "傾きパーセント計算機の例",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "以下の各例は、完全な計算を示しています。上の計算機に読み込むには&ldquo;この例を試す&rdquo;を選択してください。"
+        },
+        {
+          "type": "example",
+          "title": "例1 — 上昇5、水平距離20",
+          "given": "与えられた条件: 上昇 = 5、水平距離 = 20。",
+          "steps": [
+            "公式に代入する: 傾き % = (5 / 20) × 100。",
+            "割る: 5 / 20 = 1/4 = 0.25。",
+            "100を掛ける: 0.25 × 100 = 25。"
+          ],
+          "answer": "答え: 25%。小数の傾きは0.25です。",
+          "mode": "rise-run",
+          "values": {
+            "rise": "5",
+            "run": "20"
+          }
+        },
+        {
+          "type": "example",
+          "title": "例2 — 負の傾き",
+          "given": "与えられた条件: 傾き = −0.4。",
+          "steps": [
+            "公式に代入する: 傾き % = −0.4 × 100。",
+            "掛ける: −0.4 × 100 = −40。"
+          ],
+          "answer": "答え: −40%。直線は左から右へ下がります。",
+          "mode": "decimal",
+          "values": {
+            "value": "-0.4"
+          }
+        },
+        {
+          "type": "example",
+          "title": "例3 — 100%を超える",
+          "given": "与えられた条件: 傾き = 3/2。",
+          "steps": [
+            "公式に代入する: 傾き % = (3/2) × 100。",
+            "変換する: 3/2 = 1.5。",
+            "掛ける: 1.5 × 100 = 150。"
+          ],
+          "answer": "答え: 150%。上昇が水平距離より大きいため、パーセントは100%を超えます。",
+          "mode": "fractional",
+          "values": {
+            "num": "3",
+            "den": "2"
+          }
+        },
+        {
+          "type": "example",
+          "title": "例4 — パーセントを小数に戻す",
+          "given": "与えられた条件: 傾きパーセント = 25%。",
+          "steps": [
+            "公式に代入する: 傾き = 25 / 100。",
+            "割る: 25 / 100 = 1/4 = 0.25。"
+          ],
+          "answer": "答え: 小数の傾きは0.25です。",
+          "mode": "percent-to-decimal",
+          "values": {
+            "percent": "25"
+          }
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "特殊なケースと制限",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**上昇ゼロ。** 上昇0で水平距離がゼロでない場合、傾きパーセントは0%になります — 直線は水平です。"
+        },
+        {
+          "type": "p",
+          "text": "**水平距離ゼロ。** 水平距離0は、直線が垂直であることを意味します。ゼロによる除算は定義されていないため、有限の傾きパーセントはありません。計算機は、数値を示す代わりにこれを報告します。"
+        },
+        {
+          "type": "p",
+          "text": "**負の値。** 負の上昇または負の水平距離は、負の傾きパーセントを与えます。符号は、直線が左から右へ上がるか下がるかを示します。"
+        },
+        {
+          "type": "p",
+          "text": "**100%を超えるパーセント。** 傾きパーセントは、上昇が水平距離より大きい場合に100%を超えることがあります。これは急な直線では普通のことで、エラーではありません。"
+        },
+        {
+          "type": "p",
+          "text": "**パーセントは角度ではありません。** 傾きパーセントと度単位の角度は、急峻さの異なる尺度です。それらの間の変換には、直接的なパーセントから度への置き換えではなく、逆正接が必要です。"
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "関連する計算機",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "傾き計算機",
+              "href": "/",
+              "description": "2点、方程式、または上昇と水平距離から直線の傾きを求めます。正確な分数とグラフ付きです。"
+            },
+            {
+              "name": "傾き角度計算機",
+              "href": "/slope-to-degrees-calculator/",
+              "description": "傾きを度単位の角度に変換するか、角度を傾きに変換します。"
+            },
+            {
+              "name": "上昇÷水平距離計算機",
+              "href": "/rise-over-run-calculator/",
+              "description": "上昇と水平距離から傾き、上昇、または水平距離を求めます。"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "よくある質問",
+    "items": [
+      {
+        "question": "傾きをパーセントにどう変換しますか？",
+        "answer": "傾きに100を掛けます。傾きは上昇を水平距離で割ったものであるため、傾きパーセントは(上昇 / 水平距離) × 100です。例えば、上昇5と水平距離20は傾き5 / 20 = 1/4 = 0.25を与え、0.25 × 100 = 25%です。"
+      },
+      {
+        "question": "傾きパーセントは100%を超えることがありますか？",
+        "answer": "はい。100%を超える傾きパーセントは、単に上昇が水平距離より大きいことを意味します。上昇3と水平距離2は傾き3/2 = 1.5を与え、これは傾きパーセント150%です。"
+      },
+      {
+        "question": "傾きパーセントは負になることがありますか？",
+        "answer": "はい。負の傾きは負の傾きパーセントを与えます。傾き−0.4は傾きパーセント−40%であり、左から右へ下がる直線を表します。"
+      },
+      {
+        "question": "上昇がゼロの場合、傾きパーセントはいくらですか？",
+        "answer": "水平距離がゼロでない限り、0%です。上昇0は直線が水平であることを意味し、0をゼロでない水平距離で割ると0になるため、傾きパーセントは0%です。"
+      },
+      {
+        "question": "水平距離がゼロの場合、どうなりますか？",
+        "answer": "有限の傾きパーセントはありません。水平距離ゼロは直線が垂直であることを意味し、ゼロによる除算は定義されていないため、傾き — したがって傾きパーセント — は未定義です。"
+      },
+      {
+        "question": "傾きパーセントは度単位の角度と同じですか？",
+        "answer": "いいえ。傾きパーセントと度単位の角度は、急峻さを異なる方法で測ります。100%の傾きは45°の角度ですが、50%の傾きは50°ではなく約26.57°です。<a href=\"/slope-to-degrees-calculator/\">傾きを度に変換する計算機</a>を使って、傾きと角度の間で変換してください。"
+      },
+      {
+        "question": "傾きパーセントを小数に戻すにはどうしますか？",
+        "answer": "パーセントを100で割ります。傾きパーセント25%は小数の傾き25 / 100 = 0.25であり、傾きパーセント150%は小数の傾き1.5です。"
+      }
+    ]
+  },
+  "howto": {
+    "name": "傾きパーセント計算機の使い方",
+    "steps": [
+      {
+        "name": "上昇と水平距離から",
+        "text": "上昇と水平距離モードを選択し、上昇と水平距離を入力してから、パーセントを計算を押します。計算機は上昇を水平距離で割り、100を掛けます。"
+      },
+      {
+        "name": "小数の傾きから",
+        "text": "小数の傾きモードを選択し、傾きを入力します。例えば0.5または−0.4です。計算機はそれに100を掛けます。"
+      },
+      {
+        "name": "分数の傾きから",
+        "text": "分数の傾きモードを選択し、分子と分母を入力します。例えば2分の3です。計算機は分数を傾きに変換し、100を掛けます。"
+      },
+      {
+        "name": "パーセントから小数へ",
+        "text": "パーセントを小数にモードを選択し、パーセントを数値で入力します。例えば25%の場合は25です。計算機は100で割って小数の傾きを与えます。"
+      }
+    ]
+  },
+  "tryIt": "この例を試す",
+  "breadcrumbs": [
+    {
+      "label": "ホーム",
+      "href": "/"
+    },
+    {
+      "label": "傾きパーセント計算機"
+    }
+  ],
+  "authorNote": "<strong>著者: James Smith</strong><br />\nこのページの数学コンテンツは、CalculatorSlopeの\n<a href=\"/editorial-policy/\">編集基準</a>に従っています。公式は\n検証され、例は計算機自体から作成され、\n特殊なケースは明確に述べられています。"
+}

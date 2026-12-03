@@ -1,0 +1,266 @@
+{
+  "slug": "calculators",
+  "title": "Semua Kalkulator Cerun – 28 Alat, Langkah & Graf 2027",
+  "description": "Lihat setiap kalkulator cerun di CalculatorSlope pada 2027: alat matematik teras, penukaran, pembinaan, kebolehcapaian, pengukuran dan data, setiap satunya dengan langkah.",
+  "h1": "Semua Kalkulator Cerun",
+  "lead": "Semua <strong>Kalkulator Cerun</strong> di CalculatorSlope, dikumpulkan mengikut kegunaan masing-masing. Setiap alat adalah interaktif, menunjukkan kerjanya langkah demi langkah, dan percuma digunakan.",
+  "leadInReading": true,
+  "introBlocks": [
+    {
+      "type": "visual",
+      "src": "/images/slope-calculators-diagram.svg",
+      "alt": "Gambar rajah Kalkulator Cerun: 28 kalkulator — matematik teras, penukaran, pembinaan dan banyak lagi",
+      "caption": "Kalkulator Cerun — 28 kalkulator — matematik teras, penukaran, pembinaan dan banyak lagi",
+      "width": 480,
+      "height": 300
+    },
+    {
+      "type": "p",
+      "text": "Sesetengah entri di bawah merujuk kepada kalkulator yang sama, kerana ia meminta perkara yang sama. Satu alat memenuhi setiap keperluan — tiada halaman pendua untuk cerun dua titik, cerun daripada koordinat, atau cerun dengan graf; semuanya terdapat dalam Kalkulator Cerun utama."
+    },
+    {
+      "type": "search"
+    }
+  ],
+  "sections": [],
+  "tryIt": "Cuba Contoh Ini",
+  "breadcrumbs": [
+    {
+      "label": "Laman Utama",
+      "href": "/"
+    },
+    {
+      "label": "Kalkulator Cerun"
+    }
+  ],
+  "authorNote": "<strong>Pengarang: James Smith</strong><br />\nKandungan matematik di laman web ini mengikut\nCalculatorSlope\n<a href=\"/editorial-policy/\">piawaian editorial</a>: formula\ndisahkan, contoh dikerjakan daripada kalkulator itu sendiri,\ndan kes-kes khas dinyatakan dengan jelas.",
+  "relatedGroups": [
+    {
+      "heading": "Matematik Teras",
+      "entries": [
+        {
+          "name": "Kalkulator Cerun",
+          "href": "/",
+          "description": "Cari cerun garis daripada dua titik, persamaan, graf, atau kenaikan dan larian — dengan pecahan tepat, langkah, dan graf interaktif."
+        },
+        {
+          "name": "Kalkulator Cerun Dua Titik",
+          "href": "/",
+          "description": "Cari cerun antara dua titik. Disediakan oleh Kalkulator Cerun utama.",
+          "sameIntent": "Kalkulator Cerun"
+        },
+        {
+          "name": "Kalkulator Cerun daripada Koordinat",
+          "href": "/",
+          "description": "Cari cerun daripada koordinat dua titik. Disediakan oleh Kalkulator Cerun utama.",
+          "sameIntent": "Kalkulator Cerun"
+        },
+        {
+          "name": "Kalkulator Cerun dengan Graf",
+          "href": "/",
+          "description": "Cari cerun pada graf interaktif dengan titik yang boleh diseret. Disediakan oleh mod Graf Kalkulator Cerun utama.",
+          "sameIntent": "Kalkulator Cerun"
+        },
+        {
+          "name": "Kalkulator Cerun Linear",
+          "href": "/",
+          "description": "Cari cerun garis lurus. Disediakan oleh Kalkulator Cerun utama.",
+          "sameIntent": "Kalkulator Cerun"
+        },
+        {
+          "name": "Kalkulator Cerun Geometri",
+          "href": "/",
+          "description": "Cari cerun garis dalam satah koordinat. Disediakan oleh Kalkulator Cerun utama.",
+          "sameIntent": "Kalkulator Cerun"
+        },
+        {
+          "name": "Kalkulator Cerun Negatif",
+          "href": "/",
+          "description": "Cari dan fahami cerun negatif — garis yang jatuh dari kiri ke kanan. Disediakan oleh bahagian Jenis Cerun Kalkulator Cerun utama.",
+          "sameIntent": "Kalkulator Cerun"
+        },
+        {
+          "name": "Kalkulator Bentuk Pintasan Cerun",
+          "href": "/slope-intercept-form-calculator/",
+          "description": "Cari cerun dan pintasan-y garis dalam bentuk y = mx + b."
+        },
+        {
+          "name": "Kalkulator Bentuk Titik Cerun",
+          "href": "/point-slope-form-calculator/",
+          "description": "Tulis garis dalam bentuk titik-cerun daripada satu titik dan cerun."
+        },
+        {
+          "name": "Kalkulator Persamaan Garis",
+          "href": "/line-equation-calculator/",
+          "description": "Cari persamaan garis daripada dua titik, dalam bentuk pintasan-cerun, bentuk titik-cerun, dan bentuk piawai."
+        },
+        {
+          "name": "Kalkulator Garis Selari dan Serenjang",
+          "href": "/parallel-perpendicular-line-calculator/",
+          "description": "Cari garis selari atau serenjang dengan garis yang diberi melalui satu titik."
+        },
+        {
+          "name": "Kalkulator Cerun daripada Jadual",
+          "href": "/table-slope-calculator/",
+          "description": "Cari cerun daripada jadual nilai, dengan graf di sebelahnya."
+        },
+        {
+          "name": "Kalkulator Kenaikan per Larian",
+          "href": "/rise-over-run-calculator/",
+          "description": "Cari cerun, kenaikan, atau larian daripada dua nilai yang lain."
+        },
+        {
+          "name": "Kalkulator Kadar Perubahan",
+          "href": "/average-rate-change-calculator/",
+          "description": "Cari kadar perubahan purata fungsi dalam suatu selang."
+        }
+      ]
+    },
+    {
+      "heading": "Penukaran",
+      "entries": [
+        {
+          "name": "Kalkulator Peratusan Cerun",
+          "href": "/slope-percentage-calculator/",
+          "description": "Tukar cerun kepada gred peratus, dan gred peratus kembali kepada cerun."
+        },
+        {
+          "name": "Kalkulator Cerun ke Darjah",
+          "href": "/slope-to-degrees-calculator/",
+          "description": "Tukar cerun kepada sudut dalam darjah, dan darjah kembali kepada cerun."
+        },
+        {
+          "name": "Kalkulator Nisbah Cerun",
+          "href": "/slope-ratio-calculator/",
+          "description": "Ungkapkan cerun sebagai nisbah, seperti 1:12."
+        },
+        {
+          "name": "Kalkulator Penukaran Cerun",
+          "href": "/slope-conversion-calculator/",
+          "description": "Tukar cerun antara peratus, darjah, nisbah, dan perpuluhan."
+        },
+        {
+          "name": "Kalkulator Gred Cerun",
+          "href": "/slope-grade-calculator/",
+          "description": "Cari gred cerun sebagai peratus, daripada kenaikan dan larian."
+        },
+        {
+          "name": "Kalkulator Cerun Kejuruteraan",
+          "href": "/slope-percentage-calculator/",
+          "description": "Cari cerun sebagai gred peratus untuk kerja kejuruteraan. Disediakan oleh Kalkulator Peratusan Cerun.",
+          "sameIntent": "Kalkulator Peratusan Cerun"
+        },
+        {
+          "name": "Kalkulator Cerun Pembinaan",
+          "href": "/slope-percentage-calculator/",
+          "description": "Cari cerun sebagai gred peratus untuk kerja pembinaan. Disediakan oleh Kalkulator Peratusan Cerun.",
+          "sameIntent": "Kalkulator Peratusan Cerun"
+        }
+      ]
+    },
+    {
+      "heading": "Pembinaan & Bangunan",
+      "entries": [
+        {
+          "name": "Kalkulator Kecerunan Bumbung",
+          "href": "/roof-pitch-calculator/",
+          "description": "Cari kecerunan bumbung daripada kenaikan dan larian, sebagai nisbah atau sudut."
+        },
+        {
+          "name": "Kalkulator Cerun Tanjakan",
+          "href": "/ramp-slope-calculator/",
+          "description": "Semak cerun tanjakan daripada kenaikan dan lariannya."
+        },
+        {
+          "name": "Kalkulator Cerun Jalan",
+          "href": "/road-slope-calculator/",
+          "description": "Cari gred jalan daripada kenaikan dan lariannya."
+        },
+        {
+          "name": "Kalkulator Cerun Saliran",
+          "href": "/drainage-slope-calculator/",
+          "description": "Cari cerun yang diperlukan untuk air mengalir keluar, daripada penurunan dan jarak."
+        },
+        {
+          "name": "Kalkulator Cerun Paip",
+          "href": "/pipe-slope-calculator/",
+          "description": "Cari cerun laluan paip daripada penurunan dan jaraknya."
+        },
+        {
+          "name": "Kalkulator Cerun Landskap",
+          "href": "/landscape-slope-calculator/",
+          "description": "Cari cerun tanah untuk landskap dan penggredan."
+        }
+      ]
+    },
+    {
+      "heading": "Kebolehcapaian",
+      "entries": [
+        {
+          "name": "Kalkulator Tanjakan ADA",
+          "href": "/ada-ramp-calculator/",
+          "description": "Semak tanjakan dengan cerun maksimum ADA 1:12 (8.33%)."
+        }
+      ]
+    },
+    {
+      "heading": "Pengukuran & Unit",
+      "entries": [
+        {
+          "name": "Kalkulator Cerun Ketinggian & Jarak",
+          "href": "/height-distance-slope-calculator/",
+          "description": "Cari ketinggian, jarak, atau cerun daripada dua nilai yang lain."
+        },
+        {
+          "name": "Kalkulator Cerun Kaki & Inci",
+          "href": "/feet-inches-slope-calculator/",
+          "description": "Kira cerun dengan input kaki dan inci."
+        },
+        {
+          "name": "Kalkulator Cerun Metrik",
+          "href": "/metric-slope-calculator/",
+          "description": "Kira cerun dengan unit metrik."
+        }
+      ]
+    },
+    {
+      "heading": "Data & Khusus",
+      "entries": [
+        {
+          "name": "Kalkulator Regresi Linear",
+          "href": "/linear-regression-calculator/",
+          "description": "Padankan garis penyesuaian terbaik kuasa dua terkecil kepada set titik data, dengan R² dan baki."
+        },
+        {
+          "name": "Kalkulator Cerun NumPy",
+          "href": "/numpy-slope-calculator/",
+          "description": "Cari cerun cara NumPy, dengan kod np.polyfit yang boleh dijalankan untuk data anda."
+        },
+        {
+          "name": "Kalkulator Cerun QGIS",
+          "href": "/qgis-slope-calculator/",
+          "description": "Kira cerun muka bumi daripada data ketinggian, seperti QGIS."
+        },
+        {
+          "name": "Kalkulator Cerun Desmos",
+          "href": "/desmos-slope-calculator/",
+          "description": "Cari cerun daripada titik atau persamaan, cara Desmos, dengan graf yang boleh diseret."
+        },
+        {
+          "name": "Kalkulator Cerun Golf",
+          "href": "/golf-slope-calculator/",
+          "description": "Kira pembezaan handicap golf atau handicap padang daripada penarafan cerun."
+        }
+      ]
+    }
+  ],
+  "relatedGroupsStyle": "list",
+  "search": {
+    "label": "Cari kalkulator",
+    "placeholder": "Cari kalkulator…",
+    "clearLabel": "Kosongkan carian",
+    "countTemplate": "Menunjukkan {shown} daripada {total} kalkulator",
+    "noResultsTemplate": "Tiada kalkulator sepadan dengan “{query}”. Cuba carian lain.",
+    "targetId": "directory-groups"
+  }
+}

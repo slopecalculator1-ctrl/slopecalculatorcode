@@ -1,0 +1,504 @@
+{
+  "slug": "qgis-slope-calculator",
+  "title": "QGIS Eğim Hesaplayıcı – Arazi, DEM ve Profil 2027",
+  "description": "2027'de arazi eğimini QGIS'in yaptığı gibi kot verilerinden hesaplayın: yatay mesafeye yükselme, 3×3 DEM ızgarasında Horn algoritması veya bir profil.",
+  "h1": "QGIS Eğim Hesaplayıcı",
+  "lead": "**QGIS Eğim Hesaplayıcı**, arazi eğimini QGIS'in yaptığı gibi kot verilerinden hesaplar — iki kot noktasından, Horn algoritmasıyla 3×3 DEM ızgarasından veya bir arazi profili boyunca.",
+  "introBlocks": [
+    {
+      "type": "lead",
+      "text": "Bu web sayfası QGIS **çalıştırmaz**. QGIS'in eğim araçlarının kot verilerinden ürettiği sayıları hesaplar; böylece bir sonucu elle kontrol edebilir veya gerçek aracı bir raster üzerinde çalıştırmadan önce yöntemi öğrenebilirsiniz."
+    }
+  ],
+  "calculator": {
+    "ui": {
+      "graphTriangleTitle": "Eğim yüzdesi üçgeni",
+      "graphTriangleDescription": "Etkileşimli eğim üçgeni. Yükselmeyi ve mesafeyi değiştirmek için uç noktayı sürükleyin; eğim yüzdesi onunla birlikte güncellenir.",
+      "graphTriangleOriginLabel": "O (0, 0)",
+      "graphTriangleEmptyText": "Eğim üçgenini çizmek için değerler girin.",
+      "graphDemTitle": "3×3 DEM kot ızgarası",
+      "graphDemDescription": "Dokuz kot hücresinden oluşan ızgara. Daha koyu hücreler daha yüksektir. Merkez hücreden çıkan bir ok, bakı yönünü, yokuş aşağı yönü gösterir.",
+      "graphDemAriaLabel": "3'e 3 DEM kot ızgarası",
+      "graphDemEmptyText": "DEM ızgarasını çizmek için dokuz kot girin.",
+      "calculatorHeading": "QGIS eğim hesaplayıcı",
+      "modeLabel": "Hesaplayıcı modu",
+      "modeTwoPoint": "İki Kot Noktası",
+      "modeDem": "3×3 DEM Izgarası",
+      "modeProfile": "Arazi Profili",
+      "hintTwoPoint": "QGIS Profil Aracı'nın yaptığı gibi koordinatlı iki kot noktası girin. Doğu ve kuzey aynı birimi kullanır (genellikle metre); kot aynı birimi kullanır.",
+      "pointALegend": "A Noktası",
+      "pointBLegend": "B Noktası",
+      "eastingLabel": "Doğu (X)",
+      "northingLabel": "Kuzey (Y)",
+      "elevationLabel": "Kot (Z)",
+      "inputHint": "Bir sayı, ondalık veya kesir girin.",
+      "hintDem": "QGIS'in bir rasterden okuduğu gibi 3×3 DEM kot ızgarası girin. Eğim, sekiz komşusunu kullanarak Horn algoritmasıyla merkez hücre için hesaplanır.",
+      "demNwLabel": "KB",
+      "demNLabel": "K",
+      "demNeLabel": "KD",
+      "demWLabel": "B",
+      "demCenterLabel": "Merkez",
+      "demELabel": "D",
+      "demSwLabel": "GB",
+      "demSLabel": "G",
+      "demSeLabel": "GD",
+      "cellSizeLabel": "Hücre boyutu (m)",
+      "cellHint": "Bir raster hücresinin kapsadığı zemin mesafesi, kotlarla aynı birimdedir.",
+      "hintProfile": "Bir arazi profilinin başlangıç ve bitiş kotlarını ve aralarındaki yatay mesafeyi girin.",
+      "startElevationLabel": "Başlangıç kotu (m)",
+      "endElevationLabel": "Bitiş kotu (m)",
+      "horizontalDistanceLabel": "Yatay mesafe (m)",
+      "calculateButton": "Eğimi Hesapla",
+      "resetButton": "Sıfırla",
+      "tryExampleButton": "Örnek Dene",
+      "resultsHeading": "Sonuç",
+      "resultEmptyInitial": "Eğimi hesaplamak için kot verileri girin.",
+      "resultLabel": "Eğim yüzdesi",
+      "copyButton": "Sonucu Kopyala",
+      "graphSummary": "Grafik",
+      "detailsSummary": "Ayrıntılı sonuçlar",
+      "stepsHeading": "Adım adım çözüm",
+      "stepsEmpty": "Hesaplama adımları, eğimi hesapladıktan sonra burada görünecek."
+    },
+    "templates": {
+      "nE": "K {p0}° D",
+      "sE": "G {p0}° D",
+      "sW": "G {p0}° B",
+      "nW": "K {p0}° B",
+      "aNearlyLevel03": "A — Neredeyse düz (0–3%)",
+      "bGentlySloping38": "B — Hafif eğimli (3–8%)",
+      "cStronglySloping815": "C — Güçlü eğimli (8–15%)",
+      "dModeratelySteep1530": "D — Orta derecede dik (15–30%)",
+      "eSteep3060": "E — Dik (30–60%)",
+      "fVerySteep60": "F — Çok dik (60%+)",
+      "theTwoPointsShareThe": "İki nokta aynı doğu ve kuzeyi paylaşır; bu nedenle yatay mesafe ve hesaplanacak eğim yoktur.",
+      "step1FindTheHorizontal": "Adım 1: Yatay mesafeyi bulun",
+      "horizontalDistanceΔE²ΔN²": "Yatay mesafe = √(ΔE² + ΔN²)",
+      "horizontalDistance²²": "Yatay mesafe = √({p0}² + {p1}²)",
+      "theEastingChangesByM": "Doğu {p0} m, kuzey {p1} m değişir.",
+      "horizontalDistanceM": "Yatay mesafe = {p0} m",
+      "step2FindTheElevation": "Adım 2: Kot değişimini bulun",
+      "elevationChangeZ₂Z₁": "Kot değişimi = Z₂ − Z₁",
+      "elevationChange": "Kot değişimi = {p0} − {p1}",
+      "theElevationFallsFromA": "Kot A'dan B'ye düşer; bu nedenle eğim negatiftir (yokuş aşağı).",
+      "bothPointsHaveTheSame": "Her iki noktanın kotu aynıdır; bu nedenle aralarındaki zemin düzdür.",
+      "theElevationRisesFromA": "Kot A'dan B'ye yükselir; bu nedenle eğim pozitiftir (yokuş yukarı).",
+      "elevationChangeM": "Kot değişimi = {p0} m",
+      "step3DivideTheElevation": "Adım 3: Kot değişimini yatay mesafeye bölün",
+      "slopeElevationChangeHorizontalDistance": "Eğim % = (Kot değişimi / Yatay mesafe) × 100",
+      "slope100": "Eğim % = ({p0} / {p1}) × 100",
+      "theSlopeGradeIsThe": "Eğim derecesi, yatay mesafeye yükselmenin yüzde olarak ifade edilmesidir. Derece cinsinden bir açı değildir.",
+      "slopeGrade": "Eğim derecesi = %{p0}",
+      "step4ConvertTheGrade": "Adım 4: Eğimi açıya dönüştürün",
+      "angleArctanSlope100": "Açı = arctan(Eğim % / 100)",
+      "angleArctan100": "Açı = arctan({p0} / 100)",
+      "theAngleIsTheArctangent": "Açı, ondalık olarak eğimin arktanjantıdır.",
+      "angle": "Açı = {p0}°",
+      "horizontalDistance": "Yatay mesafe",
+      "m": "{p0} m",
+      "elevationChange2": "Kot değişimi",
+      "3dDistance": "3B mesafe",
+      "slopeGrade2": "Eğim yüzdesi",
+      "slopeAngle": "Eğim açısı",
+      "directionBearing": "Yön (kerteriz)",
+      "terrainClassUSDA": "Arazi sınıfı (USDA)",
+      "enterACellSizeGreater": "Sıfırdan büyük bir hücre boyutu girin.",
+      "step1ApplyHornS": "Adım 1: dz/dx için Horn formülünü uygulayın",
+      "dzDxNE2E": "dz/dx = ((KD + 2×D + GD) − (KB + 2×B + GB)) / (8 × hücre boyutu)",
+      "dzDx228": "dz/dx = (({p0} + 2×{p1} + {p2}) − ({p3} + 2×{p4} + {p5})) / (8 × {p6})",
+      "theEastColumnMinusThe": "Doğu sütunu eksi batı sütunu, merkezin yanındaki hücreler çift sayılacak biçimde ağırlıklandırılmış olarak, batıdan doğuya kot değişim hızını verir.",
+      "dzDx": "dz/dx = {p0}",
+      "step2ApplyHornS": "Adım 2: dz/dy için Horn formülünü uygulayın",
+      "dzDyNW2N": "dz/dy = ((KB + 2×K + KD) − (GB + 2×G + GD)) / (8 × hücre boyutu)",
+      "dzDy228": "dz/dy = (({p0} + 2×{p1} + {p2}) − ({p3} + 2×{p4} + {p5})) / (8 × {p6})",
+      "theNorthRowMinusThe": "Kuzey satırı eksi güney satırı, güneyden kuzeye kot değişim hızını verir.",
+      "dzDy": "dz/dy = {p0}",
+      "step3CombineTheTwo": "Adım 3: İki gradyanı birleştirin",
+      "slopeDzDx²DzDy²": "Eğim = √(dz/dx² + dz/dy²)",
+      "slope²²": "Eğim = √({p0}² + {p1}²)",
+      "theSlopeIsTheMagnitude": "Eğim, gradyan vektörünün büyüklüğüdür: merkez hücredeki en dik kot değişim hızı.",
+      "slope": "Eğim = {p0}",
+      "step4ExpressTheSlope": "Adım 4: Eğimi yüzde ve açı olarak ifade edin",
+      "slopeSlope100AngleArctan": "Eğim % = Eğim × 100; Açı = arctan(Eğim)",
+      "percentGradeIsTheSlope": "Yüzde eğim, eğimin 100 ile çarpımıdır. Açı, eğimin arktanjantıdır.",
+      "slopeAngle2": "Eğim = %{p0}, Açı = {p1}°",
+      "step5FindTheAspect": "Adım 5: Bakıyı bulun (yokuş aşağı yön)",
+      "theCenterCellIsFlat": "Merkez hücre düzdür (her iki gradyan da sıfırdır); bu nedenle yokuş aşağı yön yoktur ve bakı tanımsızdır.",
+      "theDownhillDirectionIsOpposite": "Yokuş aşağı yön gradyanın tersidir. Bakı = kuzeyden saat yönünde {p0}°; bu {p1} yönüne bakar.",
+      "aspectIsUndefinedFlatCell": "Bakı tanımsızdır (düz hücre).",
+      "aspect": "Bakı = {p0}° ({p1})",
+      "dzDxWestToEast": "dz/dx (batıdan doğuya)",
+      "dzDySouthToNorth": "dz/dy (güneyden kuzeye)",
+      "aspect2": "Bakı",
+      "undefinedFlatCell": "Tanımsız (düz hücre)",
+      "facing": "{p0}° ({p1} yönünde)",
+      "cellSize": "Hücre boyutu",
+      "enterAHorizontalDistanceGreater": "Sıfırdan büyük bir yatay mesafe girin.",
+      "step1FindTheElevation": "Adım 1: Kot değişimini bulun",
+      "theEndElevationIsLower": "Bitiş kotu başlangıçtan daha düşüktür; bu nedenle profil alçalır.",
+      "startAndEndElevationsAre": "Başlangıç ve bitiş kotları eşittir; bu nedenle profil düzdür.",
+      "theEndElevationIsHigher": "Bitiş kotu başlangıçtan daha yüksektir; bu nedenle profil yükselir.",
+      "step2DivideByThe": "Adım 2: Yatay mesafeye bölün",
+      "averageGradeElevationChangeHorizontal": "Ortalama eğim = (Kot değişimi / Yatay mesafe) × 100",
+      "averageGrade100": "Ortalama eğim = ({p0} / {p1}) × 100",
+      "thisIsTheAverageGrade": "Bu, profilin tamamı boyunca ortalama eğimdir, en dik kısmı değildir.",
+      "averageGrade": "Ortalama eğim = %{p0}",
+      "step3ConvertTheGrade": "Adım 3: Eğimi açıya dönüştürün",
+      "angleArctanAverageGrade100": "Açı = arctan(Ortalama eğim / 100)",
+      "theAngleIsTheArctangent2": "Açı, ondalık olarak eğimin arktanjantıdır.",
+      "averageGrade2": "Ortalama eğim",
+      "cell": "{p0} hücre: {p1}",
+      "checkTheInputsAboveThe": "Yukarıdaki girdileri kontrol edin — eğim henüz hesaplanamaz.",
+      "noGraphIsShownYet": "Henüz grafik gösterilmiyor. Araziyi çizmek için geçerli değerler girin.",
+      "slopeAngle3": "Eğim açısı: {p0}°",
+      "horn1981SlopeForThe": "3×3 DEM penceresinin merkez hücresi için Horn (1981) eğimi — QGIS'in GDAL aracılığıyla kullandığı yöntem.",
+      "averageGradeAlongTheWhole": "Profilin tamamı boyunca ortalama eğim, üzerindeki en dik nokta değil.",
+      "slopeGradeBetweenTheTwo": "Yatay mesafeye yükselmeden, iki kot noktası arasındaki eğim derecesi.",
+      "33DEMGridThe": "3×3 DEM ızgarası. Merkez hücre düzdür; bu nedenle bakı yönü yoktur.",
+      "33DEMGridShaded": "Kota göre gölgeli 3×3 DEM ızgarası. Merkez hücreden çıkan kırmızı ok, kuzeyden saat yönünde {p0}° ({p1} yönüne) gösterir — yokuş aşağı yön.",
+      "terrainProfileTriangleWithHorizontal": "Yatay mesafesi {p0} m ve kot değişimi {p1} m olan arazi profili üçgeni. Mesafeyi veya bitiş kotunu değiştirmek için uç noktayı sürükleyin. Ortalama eğim %{p2}'dir.",
+      "slopeTriangleWithHorizontalDistance": "Yatay mesafesi {p0} m ve kot değişimi {p1} m olan eğim üçgeni. Eğim derecesi %{p2}'dir.",
+      "slopeGradeIsAngle": "Eğim derecesi %{p0}, açı {p1}°.",
+      "enterElevationDataToCalculate": "Eğimi hesaplamak için kot verileri girin.",
+      "calculatorResetEnterValuesTo": "Hesaplayıcı sıfırlandı. Eğimi hesaplamak için değerler girin.",
+      "qgisSlopeCalculatorCalculatorSlope": "QGIS Eğim Hesaplayıcı — CalculatorSlope",
+      "slopeGrade3": "Eğim derecesi: %{p0}",
+      "copiedToClipboard": "Panoya kopyalandı.",
+      "copyFailedSelectTheResults": "Kopyalama başarısız — sonuçları el ile seçin.",
+      "graphTriangleRunLabel": "Mesafe: {run}",
+      "graphTriangleRiseLabel": "Yükselme: {rise}",
+      "graphTriangleEndpointAriaDraggable": "Üçgen uç noktası, mesafe {run}, yükselme {rise} konumunda. Taşımak için ok tuşlarını kullanın.",
+      "graphTriangleEndpointAriaStatic": "Üçgen uç noktası, mesafe {run}, yükselme {rise} konumunda",
+      "graphTriangleEndpointValueText": "mesafe {run}, yükselme {rise}"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-qgis-slope",
+      "h2": "QGIS Eğimi Nedir?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/qgis-slope-calculator-diagram.svg",
+          "alt": "QGIS Eğim Hesaplayıcı şeması: %26 eğim, 14.57° — kottan arazi eğimi",
+          "caption": "QGIS Eğim Hesaplayıcı — %26 eğim, 14.57° — kottan arazi eğimi",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "QGIS'de eğim bir arazi ölçümüdür: sayısal yükseklik modelinin (DEM) her hücresinde zeminin ne kadar dik yükselip alçaldığı. QGIS'in eğim aracı bir DEM rasteri okur ve her hücrenin o konumdaki eğimi derece veya yüzde cinsinden tuttuğu yeni bir raster üretir. Hesaplama, her hücreyi sekiz komşusuyla karşılaştıran 3×3 hareketli pencere olan Horn (1981) algoritmasını kullanır."
+        },
+        {
+          "type": "p",
+          "text": "Zemin üzerindeki iki nokta için eğim daha basittir: kot değişiminin aralarındaki yatay mesafeye bölünmesi — bir doğrunun eğimindeki yükselme/mesafe fikrinin araziye uygulanmış hâli. Bir profil boyunca ortalama eğim, toplam kot değişiminin toplam yatay mesafeye bölünmesidir. Bu sayfa üçünü de hesaplar: iki nokta, 3×3 DEM penceresi ve profil ortalaması."
+        }
+      ]
+    },
+    {
+      "id": "how-qgis-calculates-slope",
+      "h2": "QGIS Eğimi Nasıl Hesaplar (Horn Yöntemi)",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "QGIS, merkez hücredeki yönlü türevler dz/dx ve dz/dy'yi hesaplamak için 3×3 çekirdek kullanarak bir raster DEM'i işler. Hücre boyutu L olan 3×3 pencere verildiğinde QGIS eğimi şöyle hesaplar:"
+        },
+        {
+          "type": "formula",
+          "tex": "dz/dx = \\frac{(NE + 2 \\times E + SE) - (NW + 2 \\times W + SW)}{8 \\times L}"
+        },
+        {
+          "type": "formula",
+          "tex": "dz/dy = \\frac{(NW + 2 \\times N + NE) - (SW + 2 \\times S + SE)}{8 \\times L}"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{eğim (derece)} = \\arctan\\left(\\sqrt{(dz/dx)^2 + (dz/dy)^2}\\right)"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{eğim yüzdesi} = \\tan(\\text{eğim (derece)}) \\times 100"
+        },
+        {
+          "type": "p",
+          "text": "Bakı — yokuş aşağı yön — gradyanın tersi yönün kuzeyden saat yönündeki kerterizidir. Düz bir hücrenin eğimi 0°'dir ve bakısı yoktur."
+        },
+        {
+          "type": "h3",
+          "text": "QGIS'de eğim aracını çalıştırma"
+        },
+        {
+          "type": "p",
+          "text": "QGIS'de DEM rasterini yükleyin, ardından Raster &rarr; Analysis &rarr; Slope (veya Processing &rarr; Toolbox &rarr; Slope) açın. DEM katmanını seçin, derece (varsayılan) veya yüzde çıktı seçin, Z faktörünü ayarlayın — izdüşümlü koordinat sistemi için 1.0, coğrafi (enlem ve boylam) sistem için 111120 — ve çalıştırın. Çıktı, her hücre için bir değere sahip bir eğim rasteridir."
+        }
+      ]
+    },
+    {
+      "id": "slope-formula",
+      "h2": "İki Kot Noktası için Eğim Formülü",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Doğu, kuzey ve kota sahip A ve B noktaları arasında eğim derecesi, kot değişiminin yatay mesafeye bölünmesidir:"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Yatay mesafe} = \\sqrt{(E_B - E_A)^2 + (N_B - N_A)^2}"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Eğim \\%} = \\frac{Z_B - Z_A}{\\text{Yatay mesafe}} \\times 100"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Açı} = \\arctan\\left(\\frac{Z_B - Z_A}{\\text{Yatay mesafe}}\\right)"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Sembol",
+            "Anlamı"
+          ],
+          "rows": [
+            [
+              "<em>E, N</em>",
+              "Doğu ve kuzey (yatay koordinatlar)"
+            ],
+            [
+              "<em>Z</em>",
+              "Kot"
+            ],
+            [
+              "<em>L</em>",
+              "DEM hücre boyutu, kotlarla aynı birimde"
+            ],
+            [
+              "<em>dz/dx, dz/dy</em>",
+              "Batıdan doğuya ve güneyden kuzeye kot değişim hızı (Horn algoritması)"
+            ],
+            [
+              "<em>Aspect</em>",
+              "Yokuş aşağı yön, kuzeyden saat yönünde bir kerteriz olarak"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slope-classification",
+      "h2": "Eğim Sınıflandırma Şemaları",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Sonuçlarda gösterilen USDA toprak etüdü sınıfları, eğimleri yüzde dereceye göre gruplar:"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Sınıf",
+            "Eğim",
+            "Açıklama"
+          ],
+          "rows": [
+            [
+              "A",
+              "0–3%",
+              "Neredeyse düz"
+            ],
+            [
+              "B",
+              "3–8%",
+              "Hafif eğimli"
+            ],
+            [
+              "C",
+              "8–15%",
+              "Güçlü eğimli"
+            ],
+            [
+              "D",
+              "15–30%",
+              "Orta derecede dik"
+            ],
+            [
+              "D",
+              "30–60%",
+              "Dik"
+            ],
+            [
+              "F",
+              "60%+",
+              "Çok dik"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "FAO kılavuzları, küresel toprak haritalama ve arazi yeteneği için benzer bir ölçek kullanır: 0–2% düz, 30%+'ya kadar dik. Sınıflar bir özettir, güvenlik veya mühendislik yargısı değildir — bir eğimin kararlılığı, derecesinin yanı sıra toprağa, suya ve bitki örtüsüne bağlıdır."
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "h2": "QGIS Eğim Hesaplayıcı Nasıl Kullanılır",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "İki kot noktası"
+        },
+        {
+          "type": "p",
+          "text": "A ve B noktalarının doğusunu, kuzeyini ve kotunu girin. Hesaplayıcı yatay mesafeyi, kot değişimini, 3B mesafeyi, eğim derecesini ve açısını ve A'dan B'ye kerterizi döndürür."
+        },
+        {
+          "type": "h3",
+          "text": "3×3 DEM ızgarası"
+        },
+        {
+          "type": "p",
+          "text": "Bir DEM penceresinin dokuz kotunu ve hücre boyutunu girin. Hesaplayıcı merkez hücreye Horn algoritmasını uygular ve dz/dx, dz/dy, eğim derecesi ve açısı ile bakıyı döndürür. Izgara şeması hücreleri kota göre gölgelendirir ve bakı yönünde bir ok çizer."
+        },
+        {
+          "type": "h3",
+          "text": "Arazi profili"
+        },
+        {
+          "type": "p",
+          "text": "Başlangıç ve bitiş kotlarını ve yatay mesafeyi girin. Hesaplayıcı profil boyunca ortalama eğimi döndürür. Mesafeyi veya bitiş kotunu değiştirmek için üçgen uç noktasını sürükleyin."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "QGIS Eğim Hesaplayıcı Örnekleri",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Aşağıdaki her örnek tam hesaplamayı gösterir. Yukarıdaki hesaplayıcıya yüklemek için “Örnek Dene”yi seçin."
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"example-list\">\n<article class=\"example-card\">\n<h3>Örnek 1 — İki yükseklik noktası</h3>\n<p class=\"example-given\">\nVerilen: A = (0, 0, 50 m), B = (120, 160, 102 m).\n</p>\n<ol>\n<li>\nYatay mesafe = √(120² + 160²) = 200 m.\n</li>\n<li>\nYükseklik değişimi = 102 − 50 = 52 m.\n</li>\n<li>\nEğim = (52 / 200) × 100 = %26. Açı =\narctan(0.26) ≈ 14.57°.\n</li>\n<li>\nA'dan B'ye kerteriz = atan2(120, 160) ≈ 36.87°,\nveya K 36.9° D.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nCevap: eğim %26, açı 14.57°, 3B mesafe\n206.65 m, kerteriz K 36.9° D.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-qgis\ndata-mode=\"two-point\"\n>\nÖrnek Dene\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Örnek 2 — 3×3 DEM ızgarası (Horn)</h3>\n<p class=\"example-given\">\nVerilen: KB 100, K 102, KD 105, B 101, Merkez 103, D 106,\nGB 102, G 104, GD 107; hücre boyutu 10 m.\n</p>\n<ol>\n<li>\ndz/dx = ((105 + 2×106 + 107) − (100 + 2×101 + 102)) /\n(8 × 10) = 20 / 80 = 0.25.\n</li>\n<li>\ndz/dy = ((100 + 2×102 + 105) − (102 + 2×104 + 107)) /\n(8 × 10) = −8 / 80 = −0.1.\n</li>\n<li>\nEğim = √(0.25² + (−0.1)²) ≈ 0.2693, yani eğim yaklaşık\n%26.93 ve açı yaklaşık 15.07°'dir.\n</li>\n<li>\nYokuş aşağı yön kuzeyden 248.2°'dir\n(BGB'ye bakan).\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nCevap: dz/dx 0.25, dz/dy −0.1, eğim %26.93,\naçı 15.07°, bakı 248.2° (BGB).\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-qgis\ndata-mode=\"dem\"\n>\nÖrnek Dene\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Örnek 3 — Arazi profili</h3>\n<p class=\"example-given\">\nVerilen: başlangıç yüksekliği 120 m, bitiş yüksekliği 490 m,\nyatay mesafe 2000 m.\n</p>\n<ol>\n<li>\nYükseklik değişimi = 490 − 120 = 370 m.\n</li>\n<li>\nOrtalama eğim = (370 / 2000) × 100 = %18.5.\n</li>\n<li>\nAçı = arctan(0.185) ≈ 10.48°. 3B mesafe ≈\n2033.94 m.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nCevap: ortalama eğim %18.5, açı 10.48° — USDA\nD sınıfı, orta derecede dik.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-qgis\ndata-mode=\"profile\"\n>\nÖrnek Dene\n</button>\n</article>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Yaygın QGIS Eğim Sorunları",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Z faktörü karışıklığı.** İzdüşümlü bir koordinat sistemi için 1.0 kullanın (UTM, State Plane). Dereceleri metreye dönüştürmek için coğrafi bir koordinat sistemi için 111120 kullanın (EPSG:4326)."
+        },
+        {
+          "type": "p",
+          "text": "**Kenar etkileri.** En dıştaki hücre satırı veya sütunu için eğim hesaplanamaz — bir tarafta komşuları yoktur."
+        },
+        {
+          "type": "p",
+          "text": "**Çözünürlük önemlidir.** Daha kaba DEM'ler (90 m SRTM) dik eğimleri olduğundan az tahmin eder ve sırtlar ve vadiler gibi dar özellikleri kaçırır."
+        },
+        {
+          "type": "p",
+          "text": "**Düz alanlar.** Tamamen düz DEM hücreleri 0° eğim ve tanımsız bakı üretir — analizde bunları filtreleyin."
+        },
+        {
+          "type": "p",
+          "text": "**NoData işleme.** NoData değerlerinin doğru ayarlandığından emin olun; aksi takdirde veri kenarlarında yapay uçurumlar oluştururlar."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "İlgili Hesaplayıcılar",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Eğim Hesaplayıcı",
+              "href": "/",
+              "description": "iki nokta arasında, bir denklemden veya yükselme ve mesafeden tam eğimi bulun."
+            },
+            {
+              "name": "Tablo ve Grafik Eğim Hesaplayıcı",
+              "href": "/table-slope-calculator/",
+              "description": "bir değer tablosundan eğimi bulun, noktaların doğrusal olup olmadığını kontrol edin ve aralık eğimlerini okuyun."
+            },
+            {
+              "name": "Desmos Eğim Hesaplayıcı",
+              "href": "/desmos-slope-calculator/",
+              "description": "iki noktadan veya bir denklemden eğim, etkileşimli bir grafikle."
+            },
+            {
+              "name": "Tüm Eğim Hesaplayıcıları",
+              "href": "/calculators/",
+              "description": "bu sitedeki tüm araçlara göz atın."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Sıkça Sorulan Sorular",
+    "items": [
+      {
+        "question": "QGIS eğim hesabı için hangi algoritmayı kullanır?",
+        "answer": "QGIS, GDAL'ın gdaldem slope aracı aracılığıyla Horn (1981) algoritmasını kullanır. DEM rasteri üzerinde 3×3 hareketli pencere uygular ve her hücre için doğu-batı ve kuzey-güney yönlerinde kot değişim hızını hesaplar. Eğim, birleşik gradyanın arktanjantıdır. Aynı algoritma ArcGIS, GRASS GIS ve çoğu arazi analiz yazılımı tarafından kullanılır."
+      },
+      {
+        "question": "QGIS eğim analizinde Z faktörü nedir?",
+        "answer": "Z faktörü, yatay (XY) ve dikey (Z) birimler arasındaki farkları hesaba katar. DEM'iniz izdüşümlü bir koordinat sistemindeyse (hem XY hem Z için metre), 1.0 Z faktörü kullanın. Koordinat sisteminiz coğrafiyse (XY için derece, Z için metre), ekvatorda dereceleri metreye dönüştürmek için 111120 kullanın. Daha yüksek enlemler için 111120 × cos(enlem) ile ayarlayın."
+      },
+      {
+        "question": "Eğim çıktısı için derece mi yoksa yüzde mi kullanmalıyım?",
+        "answer": "Arazi sınıflandırması ve görselleştirme için derece, mühendislik çalışmaları için yüzde kullanın. Dereceler sınırlıdır (0–90°); bu onları renklendirmeyi ve sınıflandırmayı kolaylaştırır. Yüzde, dik eğimlerde %100'ü aşabilir. İnşaat, yol tasarımı ve tesviye için yüzde eğim sektör standardıdır."
+      },
+      {
+        "question": "Hangi DEM çözünürlüğünü kullanmalıyım?",
+        "answer": "Çalışma alanınız için mevcut en yüksek çözünürlüğü kullanın. SRTM 30 m verileri bölgesel peyzaj analizi için yeterlidir. Saha planlaması için LiDAR türevli DEM'ler (1–5 m) kullanın. İnşaat tesviyesi için ölçüm kalitesinde veriler (1 m altı) kullanın. Daha yüksek çözünürlük daha fazla arazi detayı yakalar ama daha büyük dosyalar ve daha yavaş işleme üretir; bu nedenle çözünürlüğü analiz ihtiyaçlarınıza uydurun."
+      },
+      {
+        "question": "Eğim ile bakı arasındaki fark nedir?",
+        "answer": "Eğim dikliği ölçer — arazinin ne kadar yükselip alçaldığı — ve derece (0–90°) veya yüzde olarak ifade edilir. Bakı yönü ölçer — eğimin hangi yöne baktığı — ve pusula kerterizi olarak ifade edilir (0–360°, 0° = kuzey). İkisi de aynı 3×3 DEM penceresinden hesaplanır. Bakı, eğimin 0° olduğu düz alanlar için tanımsızdır."
+      },
+      {
+        "question": "Bu sayfa QGIS çalıştırır mı?",
+        "answer": "Hayır. Bu bir web sayfasıdır, QGIS değildir ve raster dosyalarını açamaz veya işleyemez. QGIS'in eğim araçlarının ürettiği sayıları hesaplar — iki kot noktası arasındaki derece, 3×3 DEM penceresi için Horn eğimi ve bir profil boyunca ortalama derece — böylece bir sonucu elle kontrol edebilir veya gerçek aracı QGIS'de çalıştırmadan önce yöntemi öğrenebilirsiniz."
+      },
+      {
+        "question": "DEM'in kenarında eğim neden hesaplanamaz?",
+        "answer": "Horn algoritması bir hücrenin sekiz komşusunun tümüne ihtiyaç duyar. Bir rasterin en dış satır ve sütununun bir tarafta komşusu yoktur; bu nedenle QGIS orada eğim hesaplayamaz ve bu hücreler değer almaz. Aynısı NoData değerlerinin yanındaki hücreler için de geçerlidir."
+      }
+    ]
+  },
+  "howto": {
+    "name": "QGIS Eğim Hesaplayıcı Nasıl Kullanılır",
+    "steps": [
+      {
+        "name": "İki kot noktası",
+        "text": "A ve B noktalarının doğusunu, kuzeyini ve kotunu girin. Hesaplayıcı yatay mesafeyi, kot değişimini, 3B mesafeyi, eğim derecesini ve açısını ve A'dan B'ye kerterizi döndürür."
+      },
+      {
+        "name": "3×3 DEM ızgarası",
+        "text": "Bir DEM penceresinin dokuz kotunu ve hücre boyutunu girin. Hesaplayıcı merkez hücreye Horn algoritmasını uygular ve dz/dx, dz/dy, eğim derecesi ve açısı ile bakıyı döndürür. Izgara şeması hücreleri kota göre gölgelendirir ve bakı yönünde bir ok çizer."
+      },
+      {
+        "name": "Arazi profili",
+        "text": "Başlangıç ve bitiş kotlarını ve yatay mesafeyi girin. Hesaplayıcı profil boyunca ortalama eğimi döndürür. Mesafeyi veya bitiş kotunu değiştirmek için üçgen uç noktasını sürükleyin."
+      }
+    ]
+  },
+  "tryIt": "Örnek Dene",
+  "breadcrumbs": [
+    {
+      "label": "Ana Sayfa",
+      "href": "/"
+    },
+    {
+      "label": "QGIS Eğim Hesaplayıcı"
+    }
+  ],
+  "authorNote": "<strong>Yazar: James Smith</strong><br />\nBu sayfadaki matematiksel içerik CalculatorSlope\n<a href=\"/editorial-policy/\">yayın standartlarına</a> uyar: formüller\ndoğrulanmıştır, örnekler hesaplayıcının kendisinden çalışılmıştır ve\nözel durumlar açıkça belirtilmiştir."
+}

@@ -1,0 +1,391 @@
+{
+  "slug": "numpy-slope-calculator",
+  "title": "NumPy Eğim Hesaplayıcı – polyfit Eğimi, Kesim Noktası ve R² 2027",
+  "description": "2027'de eğimi NumPy yöntemiyle hesaplayın: np.polyfit(x, y, 1) ile en küçük kareler uyumu. Veri noktalarını girin, eğimi, kesim noktasını, R²'yi alın ve çalıştırılabilir kodu kopyalayın.",
+  "h1": "NumPy Eğim Hesaplayıcı",
+  "lead": "**NumPy Eğim Hesaplayıcı**, eğimi NumPy yöntemiyle hesaplar. Veri noktalarınızı girin; hesaplayıcı en küçük kareler doğrusunu uydurur — tam olarak <code>np.polyfit(x, y, 1)</code>'in hesapladığı — ve aynı sayılar için çalıştırılabilir Python kodunu gösterir.",
+  "calculator": {
+    "ui": {
+      "graphBestFitLabel": "En iyi uyum doğrusu",
+      "graphEmptyText": "Saçılım grafiğini çizmek için en az iki nokta girin.",
+      "calculatorHeading": "NumPy eğim hesaplayıcı",
+      "modeLabel": "Hesaplayıcı modu",
+      "modeData": "Veri Noktaları",
+      "modeTwoPoints": "İki Nokta",
+      "pointsLabel": "Veri noktaları (x, y)",
+      "pointsHint": "Satır başına bir nokta girin, x, y olarak — örneğin \"1, 1.9\". Sayılar, ondalık sayılar ve kesirler kabul edilir.",
+      "hintTwoPoints": "Aralarındaki eğimi hesaplamak için iki nokta girin. Tam olarak iki noktayla np.polyfit onlardan geçen tam doğruyu döndürür.",
+      "pointALegend": "A Noktası",
+      "pointBLegend": "B Noktası",
+      "inputHint": "Bir sayı, ondalık veya kesir girin.",
+      "calculateButton": "Eğimi Hesapla",
+      "resetButton": "Sıfırla",
+      "tryExampleButton": "Örnek Dene",
+      "codeTitle": "Bu sayılar için Python kodu",
+      "copyCodeButton": "Kodu Kopyala",
+      "codeHint": "Bu kodu NumPy kurulu Python'da çalıştırın; yukarıda gösterilen aynı eğimi ve kesim noktasını yazdırır.",
+      "resultsHeading": "Sonuç",
+      "resultEmptyInitial": "Eğimi hesaplamak için veri noktaları girin.",
+      "resultLabel": "Eğim (np.polyfit)",
+      "copyButton": "Sonucu Kopyala",
+      "graphSummary": "Grafik",
+      "detailsSummary": "Ayrıntılı sonuçlar",
+      "detailSlope": "Eğim (tam)",
+      "detailIntercept": "Y-kesim noktası (tam)",
+      "detailEquation": "Uydurulan doğru",
+      "detailRSquared": "R²",
+      "detailCorrelation": "Korelasyon (r)",
+      "detailPointsUsed": "Kullanılan noktalar",
+      "stepsHeading": "Adım adım çözüm",
+      "stepsEmpty": "Hesaplama adımları, eğimi hesapladıktan sonra burada görünecek."
+    },
+    "templates": {
+      "lineEnterEachPointAs": "Satır {p0}: her noktayı x, y olarak girin (örneğin \"1, 1.9\").",
+      "line": "Satır {p0}: {p1}",
+      "enterAtLeastTwoPoints": "En az iki nokta girin, satır başına bir nokta.",
+      "step1ReadTheData": "Adım 1: Verileri iki diziye okuyun",
+      "thereArePointsInNumPy": "{p0} nokta vardır. NumPy'de bunlar x = {p1} ve y = {p2} olur.",
+      "n": "N = {p0}",
+      "step2FitWithNp": "Adım 2: np.polyfit(x, y, 1) ile uydurun",
+      "mNΣxyΣxΣyNΣx²Σx": "m = (NΣxy − ΣxΣy) / (NΣx² − (Σx)²)",
+      "npPolyfitWithDegree1": "Derece 1'li np.polyfit, y = mx + b'yi en küçük karelerle uydurur: artıkların kareleri toplamını en aza indiren eğimi ve kesim noktasını seçer. Yukarıdaki formül, dahili olarak hesapladığı şeydir.",
+      "slopeInterceptNpPolyfitX": "slope, intercept = np.polyfit(x, y, 1)",
+      "step3StateTheSlope": "Adım 3: Eğimi ve kesim noktasını belirtin",
+      "theFittedSlopeIsAnd": "Uydurulan eğim {p0} ve kesim noktası {p1}'dir.",
+      "slopeIntercept": "Eğim = {p0}, Kesim noktası = {p1}",
+      "step4CheckTheFit": "Adım 4: Uyumu R² ile kontrol edin",
+      "r²1SSresSStot": "R² = 1 − SSres / SStot",
+      "allYValuesAreEqual": "Tüm y değerleri eşittir; bu nedenle doğrunun açıklayacağı y değişimi yoktur. R² burada tanımsızdır, 0 veya 1 değildir.",
+      "r²MeansAboutOfThe": "R² = {p0}, y'deki değişimin yaklaşık %{p1}'inin uydurulan doğru tarafından açıklandığı anlamına gelir.",
+      "r²IsUndefinedAllY": "R² tanımsızdır (tüm y değerleri eşittir).",
+      "r²": "R² = {p0}",
+      "enterTwoDistinctPointsTo": "Tek bir doğru belirlemek için iki farklı nokta girin.",
+      "theSlopeIsUndefinedBecause": "Eğim tanımsızdır; çünkü yatay değişim sıfırdır.",
+      "step1ApplyTheSlope": "Adım 1: Eğim formülünü uygulayın",
+      "mY₂Y₁X₂X₁": "m = (y₂ − y₁) / (x₂ − x₁)",
+      "m": "m = ({p0} − {p1}) / ({p2} − {p3})",
+      "theRiseIsAndThe": "Yükselme {p0} ve mesafe {p1}.",
+      "m2": "m = {p0}",
+      "step2FindTheIntercept": "Adım 2: Kesim noktasını bulun",
+      "bY₁MX₁": "b = y₁ − m·x₁",
+      "b": "b = {p0} − {p1} × {p2}",
+      "theInterceptIsTheY": "Kesim noktası, doğrunun y eksenini kestiği y değeridir.",
+      "b2": "b = {p0}",
+      "step3CompareWithNp": "Adım 3: np.polyfit ile karşılaştırın",
+      "withExactlyTwoPointsNp": "Tam olarak iki noktayla np.polyfit(x, y, 1) onlardan geçen tam doğruyu döndürür; bu nedenle aynı eğimi ve kesim noktasını verir. R² 1'dir; çünkü her iki nokta da tam olarak doğru üzerinde yer alır.",
+      "r²1": "{p0}, R² = 1",
+      "scatterPlotWithBestFit": "En iyi uyum doğrusuyla saçılım grafiği",
+      "scatterPlotOfTheData": "Veri noktalarının en küçük kareler en iyi uyum doğrusuyla saçılım grafiği. Değiştirmek için bir noktayı sürükleyin veya bir nokta odaklandığında ok tuşlarını kullanın.",
+      "checkTheInputsAboveThe": "Yukarıdaki girdileri kontrol edin — eğim henüz hesaplanamaz.",
+      "noScatterPlotIsShown": "Henüz saçılım grafiği gösterilmiyor. Noktaları çizmek için geçerli değerler girin.",
+      "interceptTheFittedLineIs": "Kesim noktası: {p0} — uydurulan doğru {p1}'dir.",
+      "nearPerfectFitThePoints": "Neredeyse mükemmel uyum — noktalar, np.polyfit'in bildirdiği gibi, neredeyse tam olarak uydurulan doğru üzerinde yer alır.",
+      "moderateFitTheLineCaptures": "Orta düzeyde uyum — doğru eğilimi yakalar, etrafında saçılım vardır.",
+      "weakFitAStraightLine": "Zayıf uyum — düz bir doğru değişimin yalnızca bir kısmını açıklar.",
+      "theFittedLineIsHorizontal": "Uydurulan doğru yataydır; çünkü her y değeri aynıdır.",
+      "undefined": "Tanımsız",
+      "scatterPlotOfPointsWith": "En iyi uyum doğrusu {p1} ile {p0} noktanın saçılım grafiği. ",
+      "r²IsUndefinedBecauseAll": "R² tanımsızdır; çünkü tüm y değerleri eşittir.",
+      "r²2": "R² = {p0}.",
+      "slopeIs": "Eğim {p0}.",
+      "enterDataPointsToCalculate": "Eğimi hesaplamak için veri noktaları girin.",
+      "calculatorResetEnterValuesTo": "Hesaplayıcı sıfırlandı. Eğimi hesaplamak için değerler girin.",
+      "copiedToClipboard": "Panoya kopyalandı.",
+      "copyFailedSelectTheText": "Kopyalama başarısız — metni el ile seçin.",
+      "numpySlopeCalculatorCalculatorSlope": "NumPy Eğim Hesaplayıcı — CalculatorSlope",
+      "points": "Noktalar: {p0}",
+      "slope": "Eğim: {p0}",
+      "intercept": "Kesim noktası: {p0}",
+      "equation": "Denklem: {p0}",
+      "r²UndefinedAllYValues": "R²: tanımsız (tüm y değerleri eşittir)",
+      "r²3": "R²: {p0}",
+      "methodLeastSquaresTheSame": "Yöntem: en küçük kareler, np.polyfit(x, y, 1) ile aynı.",
+      "graphPointAriaDraggable": "{n}. nokta ({x}, {y}) konumunda. Taşımak için ok tuşlarını kullanın.",
+      "graphPointAriaStatic": "{n}. nokta ({x}, {y}) konumunda",
+      "graphPointValueText": "({x}, {y})",
+      "graphPointLabel": "P{n} ({x}, {y})"
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-numpy-slope",
+      "h2": "NumPy Eğimi Nedir?",
+      "blocks": [
+        {
+          "type": "visual",
+          "src": "/images/numpy-slope-calculator-diagram.svg",
+          "alt": "NumPy Eğim Hesaplayıcı şeması: np.polyfit eğimi 2.01, R² = 0.9974",
+          "caption": "NumPy Eğim Hesaplayıcı — np.polyfit eğimi 2.01, R² = 0.9974",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "type": "p",
+          "text": "NumPy'de bir veri kümesinin eğimi genellikle <code>np.polyfit(x, y, 1)</code> tarafından döndürülen en küçük kareler en iyi uyum doğrusunun eğimidir. <code>1</code>, polinomun derecesidir: düz bir doğru, y = mx + b. İşlev iki katsayıyı döndürür; önce eğim, sonra kesim noktası. İki nokta arasındaki tam eğimin aksine, polyfit eğimi tüm veri kümesi üzerinde en iyi uyumdur — üç veya daha fazla saçılmış noktayla hiçbir tek doğru hepsinden geçmez."
+        },
+        {
+          "type": "p",
+          "text": "Bu hesaplayıcı aynı en küçük kareler aritmetiğini tarayıcınızda yapar; bu nedenle eğimi, kesim noktası ve R²'si polyfit'in aynı veriler için döndürdüğüyle eşleşir. Sayfadaki Python kod bloğu her zaman hesaplayıcıda o anda bulunan sayıları kullanır ve yazdırılan çıktısı yukarıdaki sonuçla eşleşir — kontrol etmek için Python'da çalıştırın."
+        }
+      ]
+    },
+    {
+      "id": "numpy-slope-formula",
+      "h2": "En Küçük Kareler Formülü (polyfit'in Hesapladığı)",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "<code>np.polyfit(x, y, 1)</code>, artıkların kareleri toplamını en aza indirir. Döndürdüğü eğim şudur:"
+        },
+        {
+          "type": "formula",
+          "tex": "m = \\frac{N\\sum xy - \\sum x \\sum y}{N\\sum x^2 - (\\sum x)^2}"
+        },
+        {
+          "type": "formula",
+          "tex": "b = \\bar{y} - m\\bar{x}"
+        },
+        {
+          "type": "formula",
+          "tex": "R^2 = 1 - \\frac{SS_{res}}{SS_{tot}}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Sembol",
+            "Anlamı"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "np.polyfit(x, y, 1) tarafından ilk katsayı olarak döndürülen eğim"
+            ],
+            [
+              "<em>b</em>",
+              "np.polyfit(x, y, 1) tarafından ikinci katsayı olarak döndürülen kesim noktası"
+            ],
+            [
+              "<em>N</em>",
+              "Veri noktası sayısı"
+            ],
+            [
+              "<em>x&#772;, &#375;</em>",
+              "x değerlerinin ortalaması ve y değerlerinin ortalaması"
+            ],
+            [
+              "<em>R&sup2;</em>",
+              "Belirleme katsayısı, 0 ile 1 arasında (tüm y değerleri eşit olduğunda tanımsız)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "numpy-methods",
+      "h2": "Eğim için NumPy Yöntemleri",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "NumPy ve SciPy eğim elde etmenin birkaç yolunu sunar ve farklı soruları yanıtlarlar:"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Yöntem",
+            "Fonksiyon",
+            "En uygun olduğu durum"
+          ],
+          "rows": [
+            [
+              "np.polyfit",
+              "<code>polyfit(x, y, 1)</code>",
+              "Tek bir en iyi uyum eğimi; [slope, intercept] döndürür"
+            ],
+            [
+              "np.gradient",
+              "<code>gradient(y, x)</code>",
+              "Merkezi farklar kullanan nokta nokta eğim (sayısal türev)"
+            ],
+            [
+              "scipy linregress",
+              "<code>linregress(x, y)</code>",
+              "Tam istatistik: eğim, kesim noktası, r, p değeri, standart hata"
+            ],
+            [
+              "np.linalg.lstsq",
+              "<code>lstsq(A, y)</code>",
+              "Birden çok değişken dahil genel en küçük kareler"
+            ],
+            [
+              "np.diff",
+              "<code>diff(y) / diff(x)</code>",
+              "Ardışık her nokta çifti arasındaki eğim"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "<code>np.polyfit</code> ve <code>linregress</code> aynı eğimi verir. <code>np.gradient</code> ve <code>np.diff</code> farklı türde bir yanıt verir — her noktada veya her çift arasında bir eğim — tüm veri kümesi için tek bir en iyi uyum eğimi yerine."
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "h2": "NumPy Eğim Hesaplayıcı Nasıl Kullanılır",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Veri noktalarını uydurun"
+        },
+        {
+          "type": "p",
+          "text": "Veri Noktaları modunda, satır başına bir nokta girin, x, y olarak. Hesaplayıcı en küçük kareler doğrusunu uydurur ve Python kod bloğunu eşleşecek biçimde günceller. Değiştirmek için saçılım grafiğinde bir noktayı sürükleyin veya bir nokta odaklandığında ok tuşlarını kullanın."
+        },
+        {
+          "type": "h3",
+          "text": "İki nokta"
+        },
+        {
+          "type": "p",
+          "text": "İki Nokta modunda iki nokta girin. Tam olarak iki noktayla polyfit onlardan geçen tam doğruyu döndürür; bu nedenle eğim yükselme/mesafe ile aynıdır ve R² 1'dir."
+        },
+        {
+          "type": "h3",
+          "text": "Kodu kopyalayın"
+        },
+        {
+          "type": "p",
+          "text": "Mevcut verileriniz için Python parçacığını kopyalamak üzere Kodu Kopyala'yı kullanın, ardından NumPy kurulu Python'da çalıştırın. Yazdırılan eğim ve kesim noktası hesaplayıcıyla eşleşir."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "h2": "NumPy Eğim Hesaplayıcı Örnekleri",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Aşağıdaki her örnek tam hesaplamayı gösterir. Yukarıdaki hesaplayıcıya yüklemek için “Örnek Dene”yi seçin."
+        },
+        {
+          "type": "html",
+          "html": "<div class=\"example-list\">\n<article class=\"example-card\">\n<h3>Örnek 1 — Beş noktada polyfit</h3>\n<p class=\"example-given\">\nVerilen: x = [1, 2, 3, 4, 5], y = [1.9, 4.1, 5.8, 8.2, 9.9].\n</p>\n<ol>\n<li>\nToplamlar N = 5, &Sigma;x = 15, &Sigma;y = 29.9,\n&Sigma;xy = 109.8, &Sigma;x&sup2; = 55.\n</li>\n<li>\nEğim: m = (5 × 109.8 − 15 × 29.9) / (5 × 55 − 15&sup2;)\n= 100.5 / 50 = 2.01.\n</li>\n<li>\nKesim noktası: b = 5.98 − 2.01 × 3 = −0.05. R² ≈ 0.9974.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nCevap: eğim 2.01, kesim noktası −0.05, R² ≈ 0.9974.\nAynı dizilerde np.polyfit çalıştırmak Slope:\n2.0100 ve Intercept: −0.0500 yazdırır.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-numpy\ndata-mode=\"data\"\ndata-points=\"1, 1.9;2, 4.1;3, 5.8;4, 8.2;5, 9.9\"\n>\nÖrnek Dene\n</button>\n</article>\n<article class=\"example-card\">\n<h3>Örnek 2 — İki nokta</h3>\n<p class=\"example-given\">\nVerilen: (1, 2) ve (4, 8).\n</p>\n<ol>\n<li>\nEğim: m = (8 − 2) / (4 − 1) = 6 / 3 = 2.\n</li>\n<li>\nKesim noktası: b = 2 − 2 × 1 = 0, yani doğru y = 2x.\n</li>\n<li>\nİki noktayla polyfit tam doğruyu döndürür ve\nR² = 1.\n</li>\n</ol>\n<p>\n<span class=\"example-answer\">\nCevap: eğim 2, kesim noktası 0, y = 2x, R² = 1.\n</span>\n</p>\n<button\ntype=\"button\"\nclass=\"btn btn-secondary\"\ndata-try-numpy\ndata-mode=\"two-points\"\n>\nÖrnek Dene\n</button>\n</article>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "h2": "Özel Durumlar ve Sınırlamalar",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**İki nokta.** İki noktayla polyfit onlardan geçen tam doğruyu döndürür ve R² = 1'dir. Regresyon ve tam eğim uyuşur."
+        },
+        {
+          "type": "p",
+          "text": "**Tüm y eşit.** Uydurulan doğru eğimi 0 olan yatay bir doğrudur ve R² tanımsızdır — açıklanacak y değişimi yoktur."
+        },
+        {
+          "type": "p",
+          "text": "**Tüm x eşit.** Noktalar dik bir doğru üzerinde yer alır. polyfit tek bir doğru uyduramaz ve hesaplayıcı bir eğim göstermek yerine bunu söyler."
+        },
+        {
+          "type": "p",
+          "text": "**Doğrusal olmayan veriler.** Derece 1 uyumu, eğri veriler için yanlış modeldir. Daha yüksek dereceli polyfit kullanın veya her noktadaki yerel eğim için np.gradient kullanın."
+        }
+      ]
+    },
+    {
+      "id": "related-calculators",
+      "h2": "İlgili Hesaplayıcılar",
+      "blocks": [
+        {
+          "type": "related",
+          "items": [
+            {
+              "name": "Eğim Hesaplayıcı",
+              "href": "/",
+              "description": "iki nokta arasında, bir denklemden veya yükselme ve mesafeden tam eğimi bulun."
+            },
+            {
+              "name": "Tablo ve Grafik Eğim Hesaplayıcı",
+              "href": "/table-slope-calculator/",
+              "description": "bir değer tablosundan eğimi bulun, noktaların doğrusal olup olmadığını kontrol edin ve aralık eğimlerini okuyun."
+            },
+            {
+              "name": "Doğrusal Regresyon Hesaplayıcı",
+              "href": "/linear-regression-calculator/",
+              "description": "herhangi bir veri kümesi için en iyi uyum doğrusu, R², korelasyon ve artıklar."
+            },
+            {
+              "name": "Tüm Eğim Hesaplayıcıları",
+              "href": "/calculators/",
+              "description": "bu sitedeki tüm araçlara göz atın."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "heading": "Sıkça Sorulan Sorular",
+    "items": [
+      {
+        "question": "np.polyfit(x, y, 1) gerçekte ne hesaplar?",
+        "answer": "Verilere en küçük karelerle derece 1 bir polinom — y = mx + b düz doğrusu — uydurur ve [slope, intercept] katsayılarını döndürür. Eğim, en küçük kareler eğimidir: noktalardan doğruya olan dikey mesafelerin kareleri toplamını en aza indiren değer. Bu hesaplayıcı tam olarak aynı hesaplamayı yapar; bu nedenle sonucu aynı veriler için polyfit ile eşleşir."
+      },
+      {
+        "question": "polyfit ile linregress arasındaki fark nedir?",
+        "answer": "np.polyfit yalnızca katsayıları (eğim ve kesim noktası) döndürür; scipy.stats.linregress ise r değerini, p değerini ve standart hatayı da döndürür. İkisi de en küçük kareler kullanarak aynı eğimi hesaplar. Hızlı bir eğim için polyfit kullanın; istatistiksel ölçülere de ihtiyacınız olduğunda linregress kullanın."
+      },
+      {
+        "question": "NumPy ile doğrusal olmayan veriler için eğimi nasıl hesaplarım?",
+        "answer": "Her noktadaki eğim için np.gradient() kullanın veya polinom uyumu için n 1'den büyükken np.polyfit(x, y, n) kullanın. np.gradient, her veri noktasında dy/dx hesaplamak için merkezi farklar kullanır ve eğri boyunca değişen yerel bir eğim verir. Üstel veriler için önce doğrusallaştırmak üzere log(y)'yi x'e karşı uydurun."
+      },
+      {
+        "question": "R² eğim hakkında ne söyler?",
+        "answer": "R², o eğime sahip doğrusal modelin verilere ne kadar iyi uyduğunu ölçer. R² = 1.0, tüm noktaların tam olarak doğru üzerinde yer aldığı anlamına gelir. R² = 0, eğimin tahmin değeri olmadığı anlamına gelir. 0.95'in üzerindeki R² güçlü bir doğrusal ilişkidir. Düşük bir R², eğimin yanlış olduğu anlamına gelmez — verilerin doğrusal olmayabileceği anlamına gelir."
+      },
+      {
+        "question": "Eğimi bulmak için np.diff nasıl kullanılır?",
+        "answer": "Ardışık her nokta çifti arasındaki eğimi hesaplamak için slopes = np.diff(y) / np.diff(x) kullanın. Bu, n veri noktası için (n − 1) eğim değeri verir. En basit sayısal türevdir ama gürültüye np.gradient'ten daha duyarlıdır. Daha pürüzsüz sonuçlar için np.gradient, tek bir en iyi uyum eğimi için polyfit kullanın."
+      },
+      {
+        "question": "Bu hesaplayıcıyı kullanmak için NumPy kurulu olması gerekir mi?",
+        "answer": "Hayır. Bu hesaplayıcı tamamen tarayıcınızda çalışır ve polyfit'in yaptığı aynı en küçük kareler aritmetiğini yapar. Sayfadaki Python kod bloğu, NumPy'nin kurulu olması gereken kendi ortamınızda kullanılmak içindir (pip install numpy)."
+      },
+      {
+        "question": "Verileri düzenlediğimde kod örneği neden değişiyor?",
+        "answer": "Kod bloğu her zaman hesaplayıcıda o anda bulunan sayılar için kodu gösterir; bu nedenle yorumlardaki yazdırılan çıktı her zaman yukarıdaki sonuçla eşleşir. Gerçek NumPy'ye karşı hesaplayıcıyı kontrol etmek için kopyalayıp Python'da çalıştırın."
+      }
+    ]
+  },
+  "howto": {
+    "name": "NumPy Eğim Hesaplayıcı Nasıl Kullanılır",
+    "steps": [
+      {
+        "name": "Veri noktalarını uydurun",
+        "text": "Veri Noktaları modunda, satır başına bir nokta girin, x, y olarak. Hesaplayıcı en küçük kareler doğrusunu uydurur ve Python kod bloğunu eşleşecek biçimde günceller. Değiştirmek için saçılım grafiğinde bir noktayı sürükleyin veya bir nokta odaklandığında ok tuşlarını kullanın."
+      },
+      {
+        "name": "İki nokta",
+        "text": "İki Nokta modunda iki nokta girin. Tam olarak iki noktayla polyfit onlardan geçen tam doğruyu döndürür; bu nedenle eğim yükselme/mesafe ile aynıdır ve R² 1'dir."
+      },
+      {
+        "name": "Kodu kopyalayın",
+        "text": "Mevcut verileriniz için Python parçacığını kopyalamak üzere Kodu Kopyala'yı kullanın, ardından NumPy kurulu Python'da çalıştırın. Yazdırılan eğim ve kesim noktası hesaplayıcıyla eşleşir."
+      }
+    ]
+  },
+  "tryIt": "Örnek Dene",
+  "breadcrumbs": [
+    {
+      "label": "Ana Sayfa",
+      "href": "/"
+    },
+    {
+      "label": "NumPy Eğim Hesaplayıcı"
+    }
+  ],
+  "authorNote": "<strong>Yazar: James Smith</strong><br />\nBu sayfadaki matematiksel içerik CalculatorSlope\n<a href=\"/editorial-policy/\">yayın standartlarına</a> uyar: formüller\ndoğrulanmıştır, örnekler hesaplayıcının kendisinden çalışılmıştır ve\nözel durumlar açıkça belirtilmiştir."
+}

@@ -1,0 +1,412 @@
+{
+  "slug": "line-equation-calculator",
+  "title": "Calculadora de ecuación de una recta – Las cuatro formas 2027",
+  "description": "Halla la ecuación de una recta a partir de dos puntos o de un punto y una pendiente en 2027. Obtén las formas pendiente-intersección, punto-pendiente, estándar y general con pasos.",
+  "h1": "Calculadora de ecuación de una recta",
+  "lead": "La **Calculadora de ecuaciones de una línea** encuentra la ecuación de la línea que pasa por dos puntos o por un punto con una pendiente conocida. Obtén todas las formas de la misma línea (pendiente-intersección, punto-pendiente, estándar y general) con pasos y un gráfico interactivo.",
+  "calculator": {
+    "ui": {
+      "calculatorHeading": "Calculadora de ecuaciones de una recta",
+      "modeLabel": "Modo de calculadora",
+      "modeTwoPoints": "Dos puntos",
+      "modePointSlope": "Punto y pendiente",
+      "dragTip": "Consejo: arrastra los puntos en el gráfico o use las teclas de flecha cuando un punto esté enfocado. Las coordenadas a continuación se actualizan automáticamente.",
+      "pointALabel": "Punto A",
+      "pointBLabel": "Punto B",
+      "pointLabel": "Punto",
+      "slopeLabel": "Pendiente (m)",
+      "inputHint": "Introduce un número, un decimal o una fracción.",
+      "pointSlopeHint": "Introduce un punto en la línea y la pendiente.",
+      "calculateButton": "Calcular",
+      "resetButton": "Restablecer",
+      "tryExampleButton": "Probar un ejemplo",
+      "resultsHeading": "Resultado",
+      "resultEmptyInitial": "Introduce las coordenadas de dos puntos para calcular la ecuación de la línea.",
+      "resultLabel": "Ecuación de la recta",
+      "copyButton": "Copiar resultado",
+      "graphSummary": "Gráfica",
+      "zoomInButton": "Acercar",
+      "zoomOutButton": "Alejar",
+      "graphResetButton": "Restablecer gráfica",
+      "detailsSummary": "Resultados detallados",
+      "detailSlope": "Pendiente (m)",
+      "detailSlopeIntercept": "Forma pendiente-intersección",
+      "detailPointSlope": "Forma punto-pendiente",
+      "detailStandard": "Forma estándar",
+      "detailGeneral": "forma general",
+      "detailYIntercept": "Intersección con y (b)",
+      "detailXIntercept": "Intersección con x",
+      "detailClassification": "Clasificación",
+      "stepsHeading": "Solución paso a paso",
+      "stepsEmpty": "Los pasos de cálculo aparecerán aquí después de calcular la ecuación de la línea.",
+      "graphTitle": "Gráfico de líneas",
+      "graphDescription": "Gráfico interactivo que muestra la línea. Arrastra un punto para cambiarlo o use las teclas de flecha cuando un punto esté enfocado.",
+      "graphAriaLabel": "Gráfica de coordenadas interactiva",
+      "graphEmptyText": "Introduce valores para dibujar la línea."
+    },
+    "templates": {
+      "errorDistinctPoints": "Introduce dos puntos distintos para determinar una única recta.",
+      "errorEmpty": "Comprueba las entradas anteriores: la ecuación de la línea aún no se puede calcular.",
+      "graphDescEmpty": "Aún no se muestra ninguna gráfica. Introduce valores válidos para trazar la recta.",
+      "graphDescVertical": "Gráfica de la recta vertical {equation} a través de {pointA} y {pointB}. La pendiente no está definida.",
+      "graphDescLine": "Gráfica de la recta que pasa por {pointA} y {pointB}. Su ecuación es {equation}.",
+      "noteVertical": "Línea vertical: la pendiente no está definida, por lo que no hay forma pendiente-intersección o punto-pendiente.",
+      "noteHorizontal": "Línea horizontal: la pendiente es 0.",
+      "noteNegative": "Pendiente negativa: la recta baja de izquierda a derecha.",
+      "notePositive": "Pendiente positiva: la recta sube de izquierda a derecha.",
+      "classificationVertical": "linea vertical",
+      "classificationZero": "Pendiente cero",
+      "classificationNegative": "Pendiente negativa",
+      "classificationPositive": "Pendiente positiva",
+      "statusVertical": "Línea vertical {equation}. La pendiente no está definida.",
+      "statusResult": "La ecuación de la recta es {equation}.",
+      "statusReset": "Reinicio de la calculadora. Introduce valores para calcular la ecuación de la línea.",
+      "copyTitle": "Calculadora de ecuaciones de una línea — CalculatorSlope",
+      "copyPoints": "Puntos: A {pointA}, B {pointB}",
+      "copySlope": "Pendiente: {slope}",
+      "copySlopeUndefined": "Pendiente: indefinida",
+      "copySlopeIntercept": "Forma pendiente-intersección: {form}",
+      "copySlopeInterceptEmpty": "Forma pendiente-intersección: —",
+      "copyPointSlope": "Forma punto-pendiente: {form}",
+      "copyPointSlopeEmpty": "Forma punto-pendiente: —",
+      "copyStandard": "Forma estándar: {equation}",
+      "copyGeneral": "Forma general: {equation}",
+      "copyYIntercept": "Intersección en Y: {value}",
+      "copyYInterceptEmpty": "Intersección en Y: -",
+      "copyXIntercept": "Intercepción X: {value}",
+      "copyXInterceptEmpty": "Intercepción X: -",
+      "copySuccess": "Copiado al portapapeles.",
+      "copyFailed": "No se pudo copiar; selecciona los resultados manualmente.",
+      "detailSlopeUndefined": "No definida",
+      "detailSlopeApprox": "{slope} (≈ {decimal})",
+      "detailXInterceptEvery": "Cada punto de la recta",
+      "graphRunLabel": "Recorrido: {run}",
+      "graphRiseLabel": "Subida: {rise}",
+      "graphSlopeLabel": "m = {slope}",
+      "graphUndefinedSlope": "Pendiente no definida",
+      "graphYIntPrefix": "y-int",
+      "graphXIntPrefix": "x-int",
+      "graphPointAriaDraggable": "Apunte {name} a ({x}, {y}). Utiliza las teclas de flecha para moverlo.",
+      "graphPointAriaStatic": "Punto {name} en ({x}, {y})",
+      "stepTitleFindB": "Paso {n}: Encuentra la intersección con el eje y",
+      "stepFindBFormula": "b = y₁ − mx₁",
+      "stepFindBSubstitution": "b = {y1} − {m} × {x1} = {y1} − {mx1} = {b}",
+      "stepFindBDetail": "Sustituye el primer punto en y = mx + b y resuelve para b.",
+      "stepFindBResult": "b = {b}",
+      "stepTitleGeneralForm": "Paso {n}: escribir las formas estándar y general.",
+      "stepGeneralFormFormula": "(y₁ − y₂)x + (x₂ − x₁)y = x₂y₁ − x₁y₂",
+      "stepGeneralFormSubstitution": "({y1} − {y2})x + ({x2} − {x1})y = {x2} × {y1} − {x1} × {y2}",
+      "stepGeneralFormSubstitutionRaw": "({y1} − {y2})x + ({x2} − {x1})y = {x2} × {y1} − {x1} × {y2}, es decir, {raw}",
+      "stepGeneralFormDetail": "La forma general surge directamente de estos dos puntos. Simplificando se obtiene la forma estándar Ax + By = C.",
+      "stepTitleStateResult": "Paso {n}: Indique el resultado",
+      "stepStateResultDetail": "Todas estas formas describen la misma recta: pendiente-intersección {slopeIntercept}, punto-pendiente {pointSlope} y forma estándar {standard}.",
+      "stepTitleIdentifyPS": "Paso {n}: Identificar el punto y la pendiente",
+      "stepIdentifyPSDetail": "La línea pasa por {point}, por lo que x₁ = {x1} e y₁ = {y1}. La pendiente es m = {m}.",
+      "stepIdentifyPSResult": "Punto {point}, m = {m}",
+      "stepTitleWriteSI": "Paso {n}: Escribe la forma pendiente-intersección",
+      "stepWriteSIFormula": "y = mx + b",
+      "stepWriteSIDetail": "Reemplace m con {m} y b con {b}.",
+      "stepTitleWritePS": "Paso {n}: Escribe la forma punto-pendiente",
+      "stepWritePSFormula": "y − y₁ = m(x − x₁)",
+      "stepWritePSDetailTwoPoints": "Utiliza el punto A {point} como ancla.",
+      "stepWritePSDetailPoint": "Utiliza {point} como punto de anclaje.",
+      "stepTitleWriteEquation": "Paso {n}: Escribe la ecuación de la recta.",
+      "stepIdenticalDetail": "Dos puntos idénticos no determinan una recta única, por lo que no es necesario escribir ninguna ecuación.",
+      "stepIdenticalResult": "Sin línea única",
+      "stepVerticalStateDetail": "Una línea vertical no tiene pendiente, por lo que no tiene forma pendiente-intersección ni punto-pendiente. Su ecuación es {standard}."
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "alt": "Ecuación de un diagrama de calculadora lineal: y = 2x + 1 hasta (1, 3) y (4, 9)",
+          "caption": "Calculadora de ecuaciones de una línea: y = 2x + 1 hasta (1, 3) y (4, 9)",
+          "height": 300,
+          "src": "/images/line-equation-calculator-diagram.svg",
+          "type": "visual",
+          "width": 480
+        },
+        {
+          "text": "La ecuación de una recta es una ecuación cuyas soluciones son exactamente los puntos de esa recta. Un punto se encuentra sobre la recta cuando sus coordenadas satisfacen la ecuación y ningún otro punto lo hace. Dos puntos distintos determinan exactamente una recta, por lo que dos puntos son suficientes para encontrar su ecuación.",
+          "type": "p"
+        },
+        {
+          "text": "Una línea se puede escribir de varias formas. La forma pendiente-intersección muestra la pendiente y la intersección con el eje y. La forma punto-pendiente muestra un punto y la pendiente. La forma estándar y la forma general utilizan coeficientes enteros. Parecen diferentes, pero describen la misma línea: cualquier punto que satisfaga una forma las satisfaga todas.",
+          "type": "p"
+        }
+      ],
+      "h2": "¿Cuál es la ecuación de una línea?",
+      "id": "what-is-the-equation-of-a-line"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Todo empieza con la pendiente entre los dos puntos:",
+          "type": "p"
+        },
+        {
+          "tex": "m = \\frac{y_2 - y_1}{x_2 - x_1}",
+          "type": "formula"
+        },
+        {
+          "text": "Entonces la intersección con el eje y proviene del primer punto:",
+          "type": "p"
+        },
+        {
+          "tex": "b = y_1 - mx_1",
+          "type": "formula"
+        },
+        {
+          "text": "Conociendo m y b, la recta se puede escribir en forma pendiente-intersección y en forma punto-pendiente:",
+          "type": "p"
+        },
+        {
+          "tex": "y = mx + b",
+          "type": "formula"
+        },
+        {
+          "tex": "y - y_1 = m(x - x_1)",
+          "type": "formula"
+        },
+        {
+          "text": "La forma estándar utiliza coeficientes enteros, Ax + By = C:",
+          "type": "p"
+        },
+        {
+          "tex": "Ax + By = C",
+          "type": "formula"
+        },
+        {
+          "text": "La forma general se construye directamente a partir de los dos puntos y también funciona para líneas verticales, porque nunca se divide por el cambio horizontal:",
+          "type": "p"
+        },
+        {
+          "tex": "(y_1 - y_2)x + (x_2 - x_1)y = x_2y_1 - x_1y_2",
+          "type": "formula"
+        },
+        {
+          "headers": [
+            "Símbolo",
+            "Significado"
+          ],
+          "rows": [
+            [
+              "<em>m</em>",
+              "Pendiente de la recta"
+            ],
+            [
+              "<em>b</em>",
+              "Intersección con y"
+            ],
+            [
+              "<em>x&#8321;, y&#8321;</em>",
+              "Coordenadas del primer punto."
+            ],
+            [
+              "<em>x&#8322;, y&#8322;</em>",
+              "Coordenadas del segundo punto."
+            ],
+            [
+              "<em>A, B, C</em>",
+              "Coeficientes enteros de la forma estándar."
+            ]
+          ],
+          "type": "table"
+        }
+      ],
+      "h2": "Fórmulas de ecuación de una línea",
+      "id": "equation-of-a-line-formulas"
+    },
+    {
+      "blocks": [
+        {
+          "text": "A partir de dos puntos",
+          "type": "h3"
+        },
+        {
+          "text": "Elige el modo Dos puntos e introduce ambos puntos. La calculadora encuentra la pendiente, luego la intersección con el eje y, luego escribe la recta en forma pendiente-intersección, punto-pendiente, estándar y general. Arrastra cualquiera de los puntos del gráfico para cambiar la línea y observe cómo los cuatro formularios se actualizan juntos.",
+          "type": "p"
+        },
+        {
+          "text": "A partir de un punto y una pendiente",
+          "type": "h3"
+        },
+        {
+          "text": "Elige el modo Punto y pendiente e introduce un punto y la pendiente. La calculadora encuentra la intersección con el eje y de b = y₁ − mx₁ y escribe las mismas cuatro formas.",
+          "type": "p"
+        }
+      ],
+      "h2": "Cómo utilizar la calculadora de ecuación de una línea",
+      "id": "how-to-use"
+    },
+    {
+      "blocks": [
+        {
+          "text": "Cada ejemplo a continuación muestra el cálculo completo. Selecciona &ldquo;Try This Ejemplo&rdquo; para cargarlo en la calculadora de arriba.",
+          "type": "p"
+        },
+        {
+          "answer": "Respuesta: y = 2x + 1, y − 3 = 2(x − 1), y 2x − y = −1, todos en la misma línea.",
+          "given": "Dado: (1, 3) y (4, 9).",
+          "mode": "two-points",
+          "steps": [
+            "Encuentra la pendiente: m = (9 − 3) / (4 − 1) = 6 / 3 = 2.",
+            "Encuentra la intersección con el eje y: b = 3 − 2 × 1 = 1.",
+            "Forma pendiente-intersección: y = 2x + 1.",
+            "Forma punto-pendiente: y − 3 = 2(x − 1).",
+            "Forma estándar y general: 2x − y = −1."
+          ],
+          "title": "Ejemplo 1: dos puntos, las cuatro formas",
+          "type": "example",
+          "values": {
+            "x1": "1",
+            "x2": "4",
+            "y1": "3",
+            "y2": "9"
+          }
+        },
+        {
+          "answer": "Respuesta: x = 4. La pendiente no está definida.",
+          "given": "Dado: (4, 1) y (4, 7).",
+          "mode": "two-points",
+          "steps": [
+            "Las coordenadas x son iguales, por lo que el recorrido es 0 y la pendiente no está definida.",
+            "La línea es vertical, por lo que no tiene forma pendiente-intersección ni punto-pendiente.",
+            "La forma general da x = 4."
+          ],
+          "title": "Ejemplo 2: línea vertical",
+          "type": "example",
+          "values": {
+            "x1": "4",
+            "x2": "4",
+            "y1": "1",
+            "y2": "7"
+          }
+        },
+        {
+          "answer": "Respuesta: y = 5. La pendiente es 0 y la recta es horizontal.",
+          "given": "Dado: (0, 5) y (3, 5).",
+          "mode": "two-points",
+          "steps": [
+            "Encuentra la pendiente: m = (5 − 5) / (3 − 0) = 0 / 3 = 0.",
+            "Encuentra la intersección con el eje y: b = 5 − 0 × 0 = 5.",
+            "La forma pendiente-intersección es y = 0x + 5, que se simplifica a y = 5."
+          ],
+          "title": "Ejemplo 3: línea horizontal",
+          "type": "example",
+          "values": {
+            "x1": "0",
+            "x2": "3",
+            "y1": "5",
+            "y2": "5"
+          }
+        }
+      ],
+      "h2": "Ejemplos de calculadora de ecuaciones de una línea",
+      "id": "examples"
+    },
+    {
+      "blocks": [
+        {
+          "text": "**Líneas verticales.** Cuando ambos puntos comparten la misma coordenada x, la pendiente no está definida y la línea es x = a. No existe una forma pendiente-intersección o punto-pendiente, pero las formas estándar y general aún funcionan.",
+          "type": "p"
+        },
+        {
+          "text": "**Líneas horizontales.** Cuando ambos puntos comparten la misma coordenada y, la pendiente es 0 y la línea es y = b. No tiene una única intersección con el eje x a menos que b = 0, en cuyo caso la línea es el propio eje x.",
+          "type": "p"
+        },
+        {
+          "text": "**Puntos idénticos.** Dos puntos idénticos no determinan una recta única, por lo que no hay ninguna ecuación que encontrar.",
+          "type": "p"
+        }
+      ],
+      "h2": "Casos especiales y limitaciones",
+      "id": "special-cases"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "description": "encontrar la pendiente de una línea desde dos puntos, una ecuación o elevarse y correr.",
+              "href": "/",
+              "name": "Calculadora de pendientes"
+            },
+            {
+              "description": "Escribe una línea que pase por un punto conocido con una pendiente conocida.",
+              "href": "/point-slope-form-calculator/",
+              "name": "Calculadora de forma punto-pendiente"
+            },
+            {
+              "description": "Escribe una línea como y = mx + b.",
+              "href": "/slope-intercept-form-calculator/",
+              "name": "Calculadora de forma pendiente-intersección"
+            },
+            {
+              "description": "encontrar una recta paralela o perpendicular a una recta dada que pasa por un punto.",
+              "href": "/parallel-perpendicular-line-calculator/",
+              "name": "Calculadora de rectas paralelas y perpendiculares"
+            }
+          ],
+          "type": "related"
+        }
+      ],
+      "h2": "Calculadoras relacionadas",
+      "id": "related-calculators"
+    }
+  ],
+  "faqs": {
+    "heading": "Preguntas frecuentes",
+    "items": [
+      {
+        "answer": "Primero encuentra la pendiente con m = (y₂ − y₁) / (x₂ − x₁). Luego encuentra la intersección con b = y₁ − mx₁. La ecuación es y = mx + b. Por ejemplo, los puntos (1, 3) y (4, 9) dan m = 2 y b = 1, por lo que la ecuación es y = 2x + 1.",
+        "question": "¿Cómo se encuentra la ecuación de una recta que parte de dos puntos?"
+      },
+      {
+        "answer": "La misma recta se puede escribir en forma pendiente-intersección (y = mx + b), forma punto-pendiente (y − y₁ = m(x − x₁)), forma estándar (Ax + By = C) y forma general ((y₁ − y₂)x + (x₂ − x₁)y = x₂y₁ − x₁y₂). Cada forma muestra la misma línea desde un ángulo diferente: la forma pendiente-intersección muestra la pendiente y la intersección, la forma punto-pendiente muestra un punto y la pendiente, y las formas estándar y generales usan coeficientes enteros.",
+        "question": "¿Cuáles son las diferentes formas de la ecuación de una recta?"
+      },
+      {
+        "answer": "Una recta vertical tiene la ecuación x = a, donde a es la coordenada x compartida por cada punto de la recta. Por ejemplo, los puntos (4, 1) y (4, 7) dan la recta x = 4. Una línea vertical no tiene pendiente, por lo que no tiene forma pendiente-intersección ni punto-pendiente.",
+        "question": "¿Cómo se encuentra la ecuación de una recta vertical?"
+      },
+      {
+        "answer": "La forma general construida a partir de dos puntos (x₁, y₁) y (x₂, y₂) es (y₁ − y₂)x + (x₂ − x₁)y = x₂y₁ − x₁y₂. Funciona para todas las líneas, incluidas las verticales, porque nunca se divide por el cambio horizontal. Después de simplificar, coincide con la forma estándar Ax + By = C.",
+        "question": "¿Cuál es la forma general de una línea?"
+      },
+      {
+        "answer": "Sí. Las formas son reordenamientos unas de otras, no líneas diferentes. Para los puntos (1, 3) y (4, 9), y = 2x + 1, y − 3 = 2(x − 1), y 2x − y = −1 todos describen la misma recta: cualquier punto que satisfaga uno satisface todos los ellos.",
+        "question": "¿Todos los formularios describen la misma línea?"
+      },
+      {
+        "answer": "Dos puntos idénticos no determinan una línea única (infinidad de líneas pasan por un solo punto), por lo que no hay ninguna ecuación que encontrar. La calculadora informa que los puntos no determinan una recta única.",
+        "question": "¿Qué pasa si los dos puntos son iguales?"
+      }
+    ]
+  },
+  "howto": {
+    "name": "Cómo utilizar la calculadora de ecuación de una línea",
+    "steps": [
+      {
+        "name": "A partir de dos puntos",
+        "text": "Elige el modo Dos puntos e introduce ambos puntos. La calculadora encuentra la pendiente, luego la intersección con el eje y, luego escribe la recta en forma pendiente-intersección, punto-pendiente, estándar y general. Arrastra cualquiera de los puntos del gráfico para cambiar la línea y observe cómo los cuatro formularios se actualizan juntos."
+      },
+      {
+        "name": "A partir de un punto y una pendiente",
+        "text": "Elige el modo Punto y pendiente e introduce un punto y la pendiente. La calculadora encuentra la intersección con el eje y de b = y₁ − mx₁ y escribe las mismas cuatro formas."
+      }
+    ]
+  },
+  "tryIt": "Prueba este ejemplo",
+  "breadcrumbs": [
+    {
+      "href": "/",
+      "label": "Inicio"
+    },
+    {
+      "label": "Calculadora de ecuación de una recta"
+    }
+  ],
+  "authorNote": "<strong>Autor: James Smith</strong><br />\nEl contenido matemático de esta página sigue el CalculatorSlope\nEstándares editoriales: se verifican fórmulas, se trabajan ejemplos\ndesde la propia calculadora, y los casos especiales se indican claramente.\nConsulta la Política editorial <a href=\"/editorial-policy/\"></a> para saber cómo\nSe comprueban fórmulas y ejemplos."
+}
